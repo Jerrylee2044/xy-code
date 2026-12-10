@@ -42,6 +42,12 @@ On first launch, run `/login` inside XY Code CLI and sign in with your DeepSeek 
 Take a look at this project and explain its main directories.
 ```
 
+## Web UI
+
+Prefer a browser? Run `xycode web` to serve the same session state through a local web UI, or open the desktop app.
+
+![XY Code web UI](./docs/media/xycode-web-ui.jpg)
+
 ## Key Features
 
 - **One-command install.** `npm install -g @xy-code/xy-code` and the CLI is ready, with its native runtime fetched for your platform.
