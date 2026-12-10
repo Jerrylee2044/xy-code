@@ -88,7 +88,6 @@ import type { BtwPanelController } from './btw-panel';
 import { isPluginMcpToolName, PluginUpdateNotifier } from './plugin-update-notifier';
 import type { StreamingUIController } from './streaming-ui';
 import type { ProgramStatusController } from './program-status';
-import type { SurveyController } from './survey-controller';
 import type { TasksBrowserController } from './tasks-browser';
 import { SubAgentEventHandler } from './subagent-event-handler';
 import { NotifyController } from './notify';
@@ -163,7 +162,6 @@ export interface SessionEventHost {
   handlePromptPredictionIdle?(): void;
   readonly btwPanelController: BtwPanelController;
   readonly tasksBrowserController: TasksBrowserController;
-  readonly surveyController: SurveyController;
 }
 
 export class SessionEventHandler {
@@ -372,7 +370,6 @@ export class SessionEventHandler {
       case 'compaction.blocked': break;
       case 'compaction.cancelled': this.handleCompactionCancel(event, sendQueued); break;
       case 'subagent.spawned':
-        this.host.surveyController.notifySubagentSpawned(event);
         this.subAgentEventHandler.handleLifecycleEvent(event); break;
       case 'subagent.started':
       case 'subagent.suspended':
@@ -721,7 +718,6 @@ export class SessionEventHandler {
   private handleToolCall(event: ToolCallStartedEvent): void {
     const { streamingUI } = this.host;
     if (isToolCallId(event.toolCallId)) streamingUI.timeline.callStarted(event.toolCallId, event.name);
-    this.host.surveyController.notifyToolCallStarted(event.toolCallId, event.name);
     streamingUI.flushNow();
     const { turnId, step } = streamingUI.getTurnContext();
     const toolCall: ToolCallBlockData = {
@@ -790,7 +786,6 @@ export class SessionEventHandler {
     const { streamingUI } = this.host;
     if (isToolCallId(event.toolCallId)) streamingUI.timeline.callResult(event.toolCallId);
     this.toolStatuses.delete(event.toolCallId);
-    this.host.surveyController.notifyToolCallEnded(event.toolCallId);
     streamingUI.flushNow();
     this.clearStepRetry();
     const resultData: ToolResultBlockData = {
@@ -1252,7 +1247,6 @@ export class SessionEventHandler {
     );
     this.host.recordSessionActivity();
     if (!this.compactionFailed) this.host.noteCompactionFinished();
-    this.host.surveyController.notifyCompactionFinished();
     this.finishCompaction(sendQueued);
   }
 

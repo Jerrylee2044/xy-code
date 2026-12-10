@@ -384,13 +384,6 @@ export const BUILTIN_SLASH_COMMANDS = [
     priority: 60,
   },
   {
-    name: 'feedback',
-    aliases: ['bug'],
-    description: 'Send feedback to make XY Code better',
-    priority: 60,
-    availability: 'always',
-  },
-  {
     name: 'undo',
     aliases: [],
     description: 'Withdraw the last prompt from the transcript',

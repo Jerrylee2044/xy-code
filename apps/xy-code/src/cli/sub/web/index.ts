@@ -21,11 +21,4 @@ export function registerWebCommand(program: Command): void {
   registerRotateTokenCommand(server);
   registerEnsureDaemonCommand(server);
   registerLegacyKillCommand(server);
-  buildWebCommand(
-    program
-      .command('rc')
-      .alias('remote')
-      .description('Run the local XY Code server and open the web UI through Remote Control.'),
-    { forceRemoteControl: true },
-  );
 }

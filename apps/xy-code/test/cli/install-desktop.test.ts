@@ -25,15 +25,15 @@ describe('kimi install-desktop', () => {
     vi.restoreAllMocks();
   });
 
-  it('prints the region-derived desktop app page URL and opens it in the browser', async () => {
+  it('prints the GitHub repository URL and opens it in the browser', async () => {
     const program = new Command('kimi');
     registerInstallDesktopCommand(program);
     const write = vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
 
     await program.parseAsync(['node', 'kimi', 'install-desktop']);
 
-    expect(write).toHaveBeenCalledWith('https://example.com/code\n');
-    expect(mocks.openUrl).toHaveBeenCalledWith('https://example.com/code');
+    expect(write).toHaveBeenCalledWith('https://github.com/Jerrylee2044/xy-code\n');
+    expect(mocks.openUrl).toHaveBeenCalledWith('https://github.com/Jerrylee2044/xy-code');
   });
 
   it('keeps install-app working as a hidden alias', async () => {
@@ -43,7 +43,7 @@ describe('kimi install-desktop', () => {
 
     await program.parseAsync(['node', 'kimi', 'install-app']);
 
-    expect(write).toHaveBeenCalledWith('https://example.com/code\n');
-    expect(mocks.openUrl).toHaveBeenCalledWith('https://example.com/code');
+    expect(write).toHaveBeenCalledWith('https://github.com/Jerrylee2044/xy-code\n');
+    expect(mocks.openUrl).toHaveBeenCalledWith('https://github.com/Jerrylee2044/xy-code');
   });
 });

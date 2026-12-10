@@ -33,7 +33,6 @@ import { resolveHostUserInput } from '../commands/resolve';
 import type { PendingExit, QueuedMessage } from '../types';
 import type { TUIState } from '../tui-state';
 import type { BtwPanelController } from './btw-panel';
-import type { SurveyController } from './survey-controller';
 import type { ModelMigrationController } from './model-migration';
 import type { WorktreeCreationController } from './worktree-creation';
 
@@ -46,7 +45,6 @@ export interface EditorKeyboardHost {
 
   handleUserInput(text: string, delivery?: FollowUpDelivery): void;
   readonly btwPanelController: BtwPanelController;
-  readonly surveyController: SurveyController;
   readonly modelMigration?: ModelMigrationController;
   readonly worktreeCreation?: Pick<WorktreeCreationController, 'busy' | 'cancel'>;
   readonly promptPredictionController?: import('./prompt-prediction').PromptPredictionController;
@@ -108,7 +106,6 @@ export class EditorKeyboardController {
     const editor = host.state.editor;
 
     editor.onSubmit = (text: string) => {
-      if (host.surveyController.handleSubmit(text)) return;
       host.promptPredictionController?.handleSubmit(text);
       const behavior = resolveFollowUpBehavior(host.state.appState.followUpBehavior);
       host.handleUserInput(text, FOLLOW_UP_KEYMAP[behavior][editor.submitKey]);
@@ -117,10 +114,6 @@ export class EditorKeyboardController {
     editor.onPreInput = (data: string) => {
       if (this.disposed) return true;
       if (matchesKey(data, Key.escape)) this.clearPendingExit();
-      if (host.surveyController.handlePreInput(data)) {
-        this.clearPendingUndoEsc();
-        return true;
-      }
       if (host.promptPredictionController?.handlePreInput(data) === true) {
         this.clearPendingUndoEsc();
         return true;
@@ -131,7 +124,6 @@ export class EditorKeyboardController {
     editor.onChange = (text: string) => {
       if (this.pendingExit) this.clearPendingExit();
       host.promptPredictionController?.handleEditorChange(text);
-      host.surveyController.handleEditorChange(text);
       if (text === '') queueMicrotask(() => host.retainSkillVariantSelection?.(editor.getText()));
       else host.retainSkillVariantSelection?.(text);
       host.updateEditorBorderHighlight(text);
@@ -302,7 +294,6 @@ export class EditorKeyboardController {
     };
 
     editor.onOpenExternalEditor = () => {
-      host.surveyController.notifyDisplaced();
       host.track('shortcut_editor');
       void this.openExternalEditor();
     };

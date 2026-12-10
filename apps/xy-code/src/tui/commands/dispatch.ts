@@ -46,7 +46,7 @@ import {
 } from './config';
 import { handleGoalCommand } from './goal';
 import { handleImportSessionsCommand } from './import-sessions';
-import { handleFeedbackCommand, showMcpServers, showStatusReport, showUsage } from './info';
+import { showMcpServers, showStatusReport, showUsage } from './info';
 import { handleAddDirCommand } from './add-dir';
 import { parseSlashInput } from './parse';
 import { handlePluginsCommand } from './plugins';
@@ -452,9 +452,6 @@ async function handleBuiltInSlashCommand(
       return;
     case 'workspace':
       await handleWorkspaceCommand(host);
-      return;
-    case 'feedback':
-      await handleFeedbackCommand(host);
       return;
     case 'btw':
       await handleBtwCommand(host, args, activations);

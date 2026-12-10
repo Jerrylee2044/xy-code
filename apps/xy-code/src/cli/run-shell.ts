@@ -1,5 +1,4 @@
 import { execFileSync, spawnSync } from 'node:child_process';
-import { homedir } from 'node:os';
 
 import {
   createKimiHarness,
@@ -19,7 +18,6 @@ import {
 } from '@xy-code/telemetry';
 
 import { CLI_CLIENT_KIND, CLI_SHUTDOWN_TIMEOUT_MS, CLI_UI_MODE, TUI_HOST_UI_CAPABILITIES } from '#/constant/app';
-import { detectPendingMigration, resolveLegacySourceHome, sameLegacyPath } from '#/migration/index';
 import type { TuiConfig } from '#/tui/config';
 import { loadTuiConfig, resolveAnimationFrameRate, resolveTuiMode, TuiConfigParseError } from '#/tui/config';
 import { CHROME_GUTTER } from '#/tui/constant/rendering';
@@ -109,28 +107,6 @@ export async function runShell(
   });
 
   await harness.ensureConfigFile();
-  const legacySource = resolveLegacySourceHome(process.env, homedir(), process.cwd());
-  const sourceIsTarget = sameLegacyPath(legacySource.sourceHome, harness.homeDir);
-  if (sourceIsTarget) {
-    process.stderr.write(
-      `  KIMI_SHARE_DIR (${legacySource.sourceHome}) points at the XY Code home; legacy migration is disabled. Unset it or point it at the kimi-cli data directory to migrate.\n`,
-    );
-  }
-  const migrationPlan = sourceIsTarget
-    ? null
-    : await detectPendingMigration({
-        sourceHome: legacySource.sourceHome,
-        skillsSourceHome: legacySource.skillsSourceHome,
-        targetHome: harness.homeDir,
-        ignoreMarker: runOptions.migrateOnly,
-      });
-  if (runOptions.migrateOnly === true && migrationPlan === null) {
-    if (!sourceIsTarget) {
-      process.stdout.write(`  Nothing to migrate from ${legacySource.sourceHome}.\n`);
-    }
-    await harness.close();
-    return;
-  }
   const config = await harness.getConfig();
   startupTrace('config:loaded');
   const workLocation = await harness.resolveWorkLocation(workDir);
@@ -157,8 +133,6 @@ export async function runShell(
     isGitRepo: workLocation.isGitRepo,
     worktree: workLocation.worktree,
     startupNotice: combineStartupNotice(configWarning, animationFrameRateResolution.warning),
-    migrationPlan,
-    migrateOnly: runOptions.migrateOnly,
     telemetryDisabled: config.telemetry === false,
     ...(runOptions.programResumeToken === undefined
       ? {}

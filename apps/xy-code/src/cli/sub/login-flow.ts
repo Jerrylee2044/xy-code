@@ -1,135 +1,86 @@
-import {
-  createKimiHarness,
-  loadRuntimeConfigSafe,
-  type ManagedAccountProfile,
-} from '@xy-code/xy-code-sdk';
-import {
-  KIMI_REGION_PROFILES,
-  OAuthAccessDeniedError,
-  type KimiRegion,
-} from '@xy-code/xy-code-oauth';
-import {
-  flushTelemetry,
-  initializeTelemetry,
-  setTelemetryContext,
-  track,
-  withTelemetryContext,
-} from '@xy-code/telemetry';
+import { createKimiHarness } from '@xy-code/xy-code-sdk';
 
 import { finalizeHeadlessRun } from '#/cli/headless-exit';
 import { createXYCodeHostIdentity } from '#/cli/host-identity';
-import { createCliTelemetryBootstrap } from '#/cli/telemetry';
+import { CLI_CLIENT_KIND } from '#/constant/app';
 import {
-  CLI_CLIENT_KIND,
-  CLI_SHUTDOWN_TIMEOUT_MS,
-  CLI_USER_AGENT_PRODUCT,
-} from '#/constant/app';
-import { formatManagedLoginSuccessLabel } from '#/utils/login-workspace-label';
+  applyDeepSeekAccount,
+  loginDeepSeekAccount,
+  removeDeepSeekAccount,
+  type DeepSeekConfigShape,
+} from '#/utils/deepseek-account';
 import { openUrl } from '#/utils/open-url';
-import {
-  currentKimiRegionResolution,
-  persistedKimiOAuthRef,
-  regionForBareLogin,
-} from '#/utils/region';
+import { getDataDir } from '#/utils/paths';
 
-export function parseRegionFlag(value: string): KimiRegion {
-  if (value !== 'mainland-cn' && value !== 'global') {
-    process.stderr.write(`Invalid --region "${value}" (expected "mainland-cn" or "global").\n`);
-    process.exit(1);
-  }
-  return value;
+interface LoginHarness {
+  getConfig(): Promise<DeepSeekConfigShape>;
+  setConfig(patch: DeepSeekConfigShape): Promise<unknown>;
 }
 
-export async function runLoginFlow(options: { region?: KimiRegion } = {}): Promise<void> {
-  const region = options.region ?? regionForBareLogin(persistedKimiOAuthRef());
-  const identity = createXYCodeHostIdentity();
-  const bootstrap = createCliTelemetryBootstrap();
-  const harness = createKimiHarness({
-    homeDir: bootstrap.homeDir,
-    identity,
+function createLoginHarness(): LoginHarness {
+  return createKimiHarness({
+    homeDir: getDataDir(),
+    identity: createXYCodeHostIdentity(),
     uiMode: 'cli',
     clientKind: CLI_CLIENT_KIND,
-    telemetry: {
-      track,
-      withContext: withTelemetryContext,
-      setContext: setTelemetryContext,
-      flush: () => flushTelemetry(),
-    },
-  });
-  const { config } = loadRuntimeConfigSafe(harness.configPath);
-  const resolution = currentKimiRegionResolution();
-  const telemetryRegion = region ?? resolution.region;
-  const telemetryRegionSource = region === undefined ? resolution.source : 'login';
-  initializeTelemetry({
-    homeDir: bootstrap.homeDir,
-    deviceId: bootstrap.deviceId,
-    enabled: config.telemetry !== false,
-    appName: CLI_USER_AGENT_PRODUCT,
-    version: identity.version,
-    uiMode: 'cli',
-    region: telemetryRegion,
-    regionSource: telemetryRegionSource,
-    resolveRegion: () => ({ region: telemetryRegion, source: telemetryRegionSource }),
-    endpoint: () => KIMI_REGION_PROFILES[telemetryRegion].telemetryEndpoint,
-    getAccessToken: async () => (await harness.auth.getCachedAccessToken()) ?? null,
-  });
+  }) as unknown as LoginHarness;
+}
+
+export async function runLoginFlow(): Promise<void> {
   const controller = new AbortController();
   process.once('SIGINT', () => {
     controller.abort();
   });
   let exitCode = 1;
   try {
-    const result = await harness.auth.login(undefined, {
+    const harness = createLoginHarness();
+    const token = await loginDeepSeekAccount({
+      version: createXYCodeHostIdentity().version,
       signal: controller.signal,
-      region,
-      onDeviceCode: (data) => {
-        const url = data.verificationUriComplete || data.verificationUri;
+      onAuthorizeUrl: (url) => {
         process.stderr.write(
-          [
-            '',
-            `Opening browser for XY Code device login: ${url}`,
-            `If the browser did not open, paste the URL above and enter code: ${data.userCode}`,
-            data.expiresIn !== null && data.expiresIn !== undefined
-              ? `Code expires in ${data.expiresIn}s.`
-              : undefined,
-            'Waiting for authorization to complete…',
-            '',
-          ]
-            .filter((line): line is string => line !== undefined)
-            .join('\n'),
+          ['', `Opening browser for DeepSeek account login: ${url}`, 'Waiting for authorization to complete…', ''].join(
+            '\n',
+          ),
         );
         try {
           openUrl(url);
         } catch {}
       },
     });
-    let profile: ManagedAccountProfile | undefined;
-    if (typeof harness.auth.getAccountProfile === 'function') {
-      try {
-        const profileRes = await harness.auth.getAccountProfile(result.providerName);
-        if (profileRes.kind === 'ok') {
-          profile = profileRes.profile;
-        }
-      } catch {}
-    }
-    const loginLabel = formatManagedLoginSuccessLabel(
-      profile,
-      `Logged in to ${result.providerName}.`,
-    );
-    process.stderr.write(`${loginLabel}\n`);
+    const config = await harness.getConfig();
+    applyDeepSeekAccount(config, token);
+    await harness.setConfig(config);
+    process.stderr.write('Logged in to DeepSeek account.\n');
     exitCode = 0;
   } catch (error) {
     if (controller.signal.aborted) {
       process.stderr.write('Login cancelled.\n');
-    } else if (error instanceof OAuthAccessDeniedError) {
-      const message = error instanceof Error ? error.message : String(error);
-      process.stderr.write(`Login cancelled: ${message}\n`);
     } else {
       const message = error instanceof Error ? error.message : String(error);
       process.stderr.write(`Login failed: ${message}\n`);
     }
   }
-  await flushTelemetry({ timeoutMs: CLI_SHUTDOWN_TIMEOUT_MS });
+  process.exitCode = exitCode;
+  await finalizeHeadlessRun(process, [process.stdout, process.stderr], () => exitCode);
+}
+
+export async function runLogoutFlow(): Promise<void> {
+  let exitCode = 1;
+  try {
+    const harness = createLoginHarness();
+    const config = await harness.getConfig();
+    if (!removeDeepSeekAccount(config)) {
+      process.stderr.write('Nothing to log out.\n');
+    } else {
+      await harness.setConfig(config);
+      process.stderr.write('Logged out from DeepSeek account.\n');
+    }
+    exitCode = 0;
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    process.stderr.write(`Logout failed: ${message}\n`);
+  }
   process.exitCode = exitCode;
   await finalizeHeadlessRun(process, [process.stdout, process.stderr], () => exitCode);
 }

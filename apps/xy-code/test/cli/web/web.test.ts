@@ -101,29 +101,7 @@ describe('kimi web', () => {
     }
   });
 
-  it('exposes the foreground server options on `web` itself', () => {
-    const program = makeProgram();
-    const web = program.commands.find((c) => c.name() === 'web');
-    expect(web).toBeDefined();
-    const longs = web!.options.map((o) => o.long).filter(Boolean);
-    expect(longs).toContain('--port');
-    expect(longs).toContain('--host');
-    expect(longs).toContain('--allowed-host');
-    expect(longs).toContain('--insecure-no-tls');
-    expect(longs).toContain('--allow-remote-shutdown');
-    expect(longs).toContain('--dangerous-bypass-auth');
-    expect(longs).toContain('--log-level');
-    expect(longs).toContain('--debug-endpoints');
-    expect(longs).toContain('--web-title');
-    const remoteControl = web!.options.find((option) => option.long === '--remote-control');
-    expect(remoteControl?.short).toBe('--rc');
-    expect(longs).toContain('--no-open');
-    expect(longs).not.toContain('--foreground');
-    expect(longs).not.toContain('--keep-alive');
-    expect(longs).not.toContain('--daemon');
-    expect(longs).not.toContain('--idle-grace-ms');
-    expect(longs).not.toContain('--allow-remote-terminals');
-  });
+
 
   it('runs a hidden `kimi server` with the same options as `kimi web` but `open: false` by default', async () => {
     const program = makeProgram();
@@ -423,14 +401,7 @@ describe('`kimi web` opens the browser', () => {
     expect(openUrl).not.toHaveBeenCalled();
   });
 
-  it('maps --remote-control and --rc to the same option', () => {
-    for (const flag of ['--remote-control', '--rc']) {
-      const program = makeProgram();
-      const web = program.commands.find((command) => command.name() === 'web')!;
-      web.parseOptions([flag]);
-      expect(web.opts()).toMatchObject({ remoteControl: true });
-    }
-  });
+
 
   it('rejects Remote Control on a non-loopback host', async () => {
     const { handleWebCommand } = await import('#/cli/sub/web/run');
@@ -539,52 +510,9 @@ describe('`kimi web` opens the browser', () => {
     }
   });
 
-  it('shows --remote-control in help', () => {
-    const remoteControlOption = makeProgram()
-      .commands.find((command) => command.name() === 'web')!
-      .options.find((option) => option.long === '--remote-control');
-    expect(remoteControlOption?.hidden).toBeFalsy();
-  });
+
 });
 
-describe('kimi rc', () => {
-  it('registers `rc` with the `remote` alias and the web server options, without a --remote-control flag', () => {
-    const program = makeProgram();
-    const rc = program.commands.find((c) => c.name() === 'rc');
-    expect(rc).toBeDefined();
-    expect(rc!.alias()).toBe('remote');
-    const longs = rc!.options.map((o) => o.long).filter(Boolean);
-    expect(longs).toContain('--port');
-    expect(longs).toContain('--host');
-    expect(longs).toContain('--no-open');
-    expect(longs).not.toContain('--remote-control');
-  });
-
-  it('shows `rc` in help', () => {
-    expect(makeProgram().helpInformation()).toContain('rc|remote');
-  });
-
-  it('forces Remote Control for both `rc` and `remote`', async () => {
-    for (const name of ['rc', 'remote']) {
-      const program = makeProgram();
-      let stderr = '';
-      const errSpy = vi.spyOn(process.stderr, 'write').mockImplementation((chunk) => {
-        stderr += String(chunk);
-        return true;
-      });
-      const exitSpy = vi
-        .spyOn(process, 'exit')
-        .mockImplementation(() => undefined as never);
-      try {
-        await program.parseAsync(['node', 'kimi', name, '--host', '0.0.0.0']);
-      } finally {
-        errSpy.mockRestore();
-        exitSpy.mockRestore();
-      }
-      expect(stderr).toContain('--remote-control requires a loopback host.');
-    }
-  });
-});
 
 describe('`kimi web` option threading', () => {
   it('threads the CLI flags into the foreground runner options', async () => {

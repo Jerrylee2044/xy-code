@@ -782,98 +782,9 @@ describe('EditorKeyboardController follow-up delivery', () => {
     expect(harness.host.handleUserInput).toHaveBeenCalledExactlyOnceWith('hello', delivery);
   });
 
-  it.each(['enter', 'mod-enter', 'ctrl-q'] as const)('lets the survey intercept a %s submit first', (submitKey) => {
-    const harness = createHarness({ streamingPhase: 'waiting' });
-    harness.survey.handleSubmit.mockReturnValueOnce(true);
-
-    submitWith(harness, 'steer', submitKey);
-
-    expect(harness.host.handleUserInput).not.toHaveBeenCalled();
-  });
 });
 
-describe('EditorKeyboardController survey wiring', () => {
-  it('clears the pending undo-escape sequence only when the survey consumes Escape', () => {
-    const { editor, openUndoSelector, survey } = createHarness();
-    const onPreInput = editor['onPreInput'] as unknown as (data: string) => boolean;
 
-    pressEscape(editor);
-    survey.handlePreInput.mockReturnValueOnce(true);
-    onPreInput('\u001B');
-    pressEscape(editor);
-    expect(openUndoSelector).not.toHaveBeenCalled();
-
-    pressEscape(editor);
-    pressEscape(editor);
-    expect(openUndoSelector).toHaveBeenCalledOnce();
-  });
-
-  it('clears a pending exit when Escape arrives through the survey pre-input hook', () => {
-    const { host, editor } = createHarness();
-    const onPreInput = editor['onPreInput'] as unknown as (data: string) => boolean;
-
-    pressCtrlD(editor);
-    onPreInput('\u001B');
-    pressCtrlD(editor);
-
-    expect(host.requestExit).not.toHaveBeenCalled();
-  });
-
-  it('routes raw keys to the survey pre-input hook first', () => {
-    const { editor, survey, prediction } = createHarness();
-    const onPreInput = editor['onPreInput'] as unknown as (data: string) => boolean;
-
-    survey.handlePreInput.mockReturnValueOnce(true);
-    expect(onPreInput('\u001B[D')).toBe(true);
-    expect(survey.handlePreInput).toHaveBeenCalledWith('\u001B[D');
-    expect(prediction.handlePreInput).not.toHaveBeenCalled();
-
-    survey.handlePreInput.mockReturnValueOnce(false);
-    expect(onPreInput('x')).toBe(false);
-    expect(prediction.handlePreInput).toHaveBeenCalledWith('x');
-  });
-
-  it('forwards editor text changes to the survey', () => {
-    const { editor, survey } = createHarness();
-    const onChange = editor['onChange'] as unknown as (text: string) => void;
-
-    onChange('1');
-
-    expect(survey.handleEditorChange).toHaveBeenCalledWith('1');
-  });
-
-  it('lets the survey intercept a submit instead of sending it', () => {
-    const { host, editor, survey } = createHarness();
-    const onSubmit = editor['onSubmit'] as unknown as (text: string) => void;
-
-    survey.handleSubmit.mockReturnValueOnce(true);
-    onSubmit('1');
-
-    expect(survey.handleSubmit).toHaveBeenCalledWith('1');
-    expect(host.handleUserInput).not.toHaveBeenCalled();
-  });
-
-  it('sends the submit when the survey passes it through', () => {
-    const { host, editor, survey } = createHarness();
-    const onSubmit = editor['onSubmit'] as unknown as (text: string) => void;
-
-    survey.handleSubmit.mockReturnValueOnce(false);
-    onSubmit('hello');
-
-    expect(host.handleUserInput).toHaveBeenCalledWith('hello', 'default');
-  });
-
-  it('displaces the survey when the external editor opens', () => {
-    vi.stubEnv('VISUAL', '');
-    vi.stubEnv('EDITOR', '');
-    const { editor, survey } = createHarness();
-    const onOpenExternalEditor = editor['onOpenExternalEditor'] as unknown as () => void;
-
-    onOpenExternalEditor();
-
-    expect(survey.notifyDisplaced).toHaveBeenCalled();
-  });
-});
 
 describe('EditorKeyboardController fullscreen selection copy', () => {
   async function mountSelectedTranscript(copyOnSelect = false): Promise<{

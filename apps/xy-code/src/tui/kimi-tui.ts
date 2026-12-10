@@ -31,7 +31,6 @@ import type {
   Unsubscribe,
   WorkspaceTrustInfo,
 } from '@xy-code/xy-code-sdk';
-import { isTelemetryDisabledByEnv } from '@xy-code/telemetry';
 import type { MigrationPlan } from '@xy-code/migration-legacy';
 import {
   deleteAllKittyImages,
@@ -57,15 +56,11 @@ import { getInputHistoryFile } from '#/utils/paths';
 import { refreshModelSwitchConfirmConfig } from '#/utils/model-switch-confirm-config';
 import { applyRecommendedEffort } from '#/utils/recommended-effort';
 import { getRecommendedEffortConfig } from '#/utils/recommended-effort-config';
-import { migrateLegacySurveySetting } from '#/utils/survey-setting';
 import { detectFdPath, ensureFdPath } from '#/utils/process/fd-detect';
 import { isDirectoryAsync, resumeElsewhereHint } from '#/utils/session-directory';
 import { quoteShellArg } from '#/utils/shell-quote';
 import { restoreTerminalModes } from '#/utils/terminal-restore';
 
-import { BannerProvider } from './banner/banner-provider';
-import { resolveBannerAudienceContext, type BannerAudienceContext } from './banner/audience';
-import { readBannerDisplayState, writeBannerDisplayState } from './banner/state';
 import {
   buildPluginSlashCommands,
   buildSkillSlashCommands,
@@ -81,7 +76,6 @@ import { resolveHostUserInput, skillVariantPathsForInput } from './commands/reso
 import { applyTranscriptPresentation, runQueuedModelSwitch } from './commands/config';
 import { promptSshPassword } from './commands/prompts';
 import { CacheHintController } from './controllers/cache-hint-controller';
-import { BannerComponent } from './components/chrome/banner';
 import { DeviceCodeBoxComponent } from './components/chrome/device-code-box';
 import type { FooterGitBinding } from './components/chrome/footer';
 import { MoonLoader, type SpinnerLabel, type SpinnerStyle } from './components/chrome/moon-loader';
@@ -130,7 +124,6 @@ import {
   LastTurnSummary,
 } from './components/panes/activity-pane';
 import {
-  removeLegacySurveySetting,
   resolveFollowUpBehavior,
   resolveWheelScrollLines,
   transcriptGroupingActive,
@@ -174,7 +167,6 @@ import { showSessionOccupancyPrompt } from './controllers/session-occupancy';
 import { SessionReplayRenderer } from './controllers/session-replay';
 import { StagingLeaseTracker, type StagingLease } from './controllers/staging-leases';
 import { StreamingUIController } from './controllers/streaming-ui';
-import { SurveyController } from './controllers/survey-controller';
 import { TasksBrowserController } from './controllers/tasks-browser';
 import { WorktreeCreationController } from './controllers/worktree-creation';
 import { WorktreeExitController } from './controllers/worktree-exit';
@@ -445,7 +437,7 @@ export class KimiTUI {
   private readonly approvalController = new ApprovalController();
   private readonly questionController = new QuestionController();
   private readonly reverseRpcDisposers: Array<() => void> = [];
-  private surveySettingSubscription: Unsubscribe | undefined;
+  private configSectionSubscription: Unsubscribe | undefined;
   private configDiagnosticsSubscription: Unsubscribe | undefined;
   private shownConfigWarnings: ReadonlySet<string> | undefined;
   private experimentalRefreshGeneration = 0;
@@ -499,7 +491,6 @@ export class KimiTUI {
   readonly sessionEventHandler: SessionEventHandler;
   readonly sessionReplay: SessionReplayRenderer;
   readonly tasksBrowserController: TasksBrowserController;
-  readonly surveyController: SurveyController;
   readonly editorKeyboard: EditorKeyboardController;
   readonly modelMigration: ModelMigrationController;
   readonly tuiModePrompt: TuiModePromptController;
@@ -639,11 +630,7 @@ export class KimiTUI {
         },
       }),
     );
-    this.surveySettingSubscription = this.harness.onConfigSectionChanged((change) => {
-      if (change.domain === 'disableFeedbackSurvey') {
-        this.setAppState({ disableFeedbackSurvey: change.value === true ? true : undefined });
-        return;
-      }
+    this.configSectionSubscription = this.harness.onConfigSectionChanged((change) => {
       if (change.domain === 'experimental') {
         void this.refreshExperimentalFeaturesFromConfig();
       }
@@ -658,10 +645,6 @@ export class KimiTUI {
     this.sessionEventHandler = new SessionEventHandler(this);
     this.sessionReplay = new SessionReplayRenderer(this);
     this.tasksBrowserController = new TasksBrowserController(this);
-    this.surveyController = new SurveyController(this, {
-      accessToken: () => this.harness.auth.getCachedAccessToken(),
-      telemetryDisabled: () => isTelemetryDisabledByEnv() || this.telemetryDisabled,
-    });
     this.modelMigration = new ModelMigrationController(this);
     this.tuiModePrompt = new TuiModePromptController(this);
     this.promptPredictionController = new PromptPredictionController(this);
@@ -949,56 +932,6 @@ export class KimiTUI {
     }
   }
 
-  private async loadBanner(): Promise<void> {
-    const provider = new BannerProvider(this.state.appState.version);
-    const displayState = await readBannerDisplayState();
-    const now = new Date();
-    const audience = this.harness.auth.getCachedAccessToken().then(
-      (accessToken) => resolveBannerAudienceContext(accessToken),
-      (): BannerAudienceContext => ({ login: 'unknown' }),
-    );
-    const banner = await provider.load({
-      state: displayState,
-      now,
-      audience,
-    });
-    this.state.appState.banner = banner;
-    if (banner === null) return;
-
-    this.renderBanner();
-    this.state.ui.requestRender();
-
-    if (banner.display === 'always') return;
-    try {
-      await writeBannerDisplayState({
-        version: 1,
-        shown: {
-          ...displayState.shown,
-          [banner.key]: { lastShownAt: now.toISOString() },
-        },
-      });
-    } catch {}
-  }
-
-  private renderBanner(): void {
-    if (this.state.appState.banner === null || this.state.appState.banner === undefined) {
-      return;
-    }
-    if (this.state.transcriptContainer.children.some((child) => child instanceof BannerComponent)) {
-      return;
-    }
-    const welcomeIndex = this.state.transcriptContainer.children.findIndex(
-      (child) => child instanceof WelcomeComponent,
-    );
-    const banner = new BannerComponent(this.state.appState.banner);
-    if (welcomeIndex >= 0) {
-      this.state.transcriptContainer.insertChild(welcomeIndex + 1, banner);
-    } else {
-      this.state.transcriptContainer.insertChild(0, banner);
-    }
-    this.state.transcriptContainer.invalidate();
-  }
-
   private async initMainTui(): Promise<boolean> {
     const shouldReplayHistory = await this.init();
 
@@ -1027,7 +960,6 @@ export class KimiTUI {
 
     mountFooter(this.state);
     this.renderWelcome();
-    void this.loadBanner();
     void this.authFlow.refreshManagedWorkspaceInBackground();
     this.setupAutocomplete();
     void this.loadPersistedInputHistory();
@@ -1145,35 +1077,12 @@ export class KimiTUI {
     } catch {}
   }
 
-  private async migrateLegacySurveySetting(): Promise<void> {
-    const legacyValue = this.state.appState.disableFeedbackSurvey;
-    try {
-      const outcome = await migrateLegacySurveySetting({
-        legacyValue,
-        getConfig: () => this.harness.getConfig(),
-        setConfig: (patch) => this.harness.setConfig(patch),
-        dropLegacy: removeLegacySurveySetting,
-        warn: (message) => {
-          this.showStatus(message, 'warning');
-        },
-      });
-      this.setAppState({ disableFeedbackSurvey: outcome.value });
-      if (outcome.action === undefined) return;
-      this.track('survey_setting_migration', {
-        legacy: legacyValue,
-        configured: outcome.configured ?? 'absent',
-        action: outcome.action,
-      });
-    } catch {}
-  }
-
   private async finishStartup(shouldReplayHistory: boolean): Promise<void> {
     if (this.startupNotice !== undefined) {
       this.showStatus(this.startupNotice);
       this.startupNotice = undefined;
     }
     void this.showTmuxKeyboardWarningIfNeeded();
-    void this.migrateLegacySurveySetting();
     void this.showConfigWarningsIfAny();
     if (this.state.startupState === 'picker') {
       await this.bootstrapFromPicker();
@@ -1454,9 +1363,8 @@ export class KimiTUI {
     this.promptPredictionController.dispose();
     this.worktreeCreation.dispose();
     this.editorKeyboard.dispose();
-    this.surveyController.dispose();
-    this.surveySettingSubscription?.();
-    this.surveySettingSubscription = undefined;
+    this.configSectionSubscription?.();
+    this.configSectionSubscription = undefined;
     this.configDiagnosticsSubscription?.();
     this.configDiagnosticsSubscription = undefined;
     this.state.footer.dispose();
@@ -1668,7 +1576,6 @@ export class KimiTUI {
 
   handleInputModeChange(mode: 'prompt' | 'bash'): void {
     this.setAppState({ inputMode: mode });
-    this.surveyController.notifyInputModeChanged(mode);
     this.updateEditorBorderHighlight();
   }
 
@@ -2464,13 +2371,11 @@ export class KimiTUI {
   handleTurnStarted(event: TurnStartedEvent): void {
     this.promptPredictionController.handleTurnStarted();
     this.staging.handleTurnStarted(event);
-    this.surveyController.notifyTurnStarted(event.origin);
     this.programStatus.beginTurn(event.origin);
   }
 
   handleTurnEnded(event: TurnEndedEvent): void {
     this.staging.handleTurnEnded(event);
-    this.surveyController.notifyTurnEnded(event.requestId);
     this.programStatus.finishTurn(event);
     this.state.footer.refreshGitStatus();
     if (event.reason === 'completed') void this.maybeAutoGenerateSessionTitle();
@@ -3753,14 +3658,13 @@ export class KimiTUI {
 
   async setSession(
     session: Session,
-    initialUserTurnCount = session.getResumeState()?.agents[MAIN_AGENT_ID]?.userTurnCount,
+    _initialUserTurnCount = session.getResumeState()?.agents[MAIN_AGENT_ID]?.userTurnCount,
   ): Promise<void> {
     const previous = this.unloadCurrentSession('switching session');
     if (previous !== undefined && previous !== session) await previous.close();
     if (previous !== undefined) this.staging.releaseAll();
     this.session = session;
     this.hasSessionHistory = true;
-    this.surveyController.seedUserTurnCount(initialUserTurnCount);
     this.harness.setTelemetryContext({ sessionId: session.id });
     this.registerSessionHandlers(session);
     this.syncAdditionalDirs(session);
@@ -4056,7 +3960,6 @@ export class KimiTUI {
     this.aborted = false;
     this.cacheHint.resetRuntime();
     this.promptPredictionController.reset();
-    this.surveyController.reset();
     this.streamingUI.discardPending();
     this.streamingUI.resetContinuation();
     this.resetSteerDeliveries();
@@ -4195,9 +4098,6 @@ export class KimiTUI {
 
       this.resetSessionRuntime({ keepQueuedMessages: true });
       this.session = session;
-      this.surveyController.seedUserTurnCount(
-        session.getResumeState()?.agents[MAIN_AGENT_ID]?.userTurnCount,
-      );
       this.harness.setTelemetryContext({ sessionId: session.id });
       this.registerSessionHandlers(session);
       try {
@@ -4228,7 +4128,6 @@ export class KimiTUI {
 
   private applyResumedSessionState(session: Session | undefined): void {
     const resumeState = session?.getResumeState();
-    this.surveyController.seedFromResumedAgents(resumeState?.sessionMetadata.agents ?? {});
     if (resumeState?.warning !== undefined) {
       this.showStatus(`Warning: ${resumeState.warning}`, 'warning');
     }
@@ -5315,7 +5214,6 @@ export class KimiTUI {
     this.editorReplacementOnDisplaced = onDisplaced;
     this.editorReplacementOnReplaced = onReplaced;
     this.editorReplacementOwner = owner;
-    this.surveyController.notifyDisplaced();
     if (this.state.activeDialog === 'model-switch-confirm') this.state.activeDialog = null;
     this.disposeEditorReplacement();
     this.state.editorReplacementMounted = true;

@@ -1,5 +1,5 @@
 import { CLI_COMMAND_NAME } from '#/constant/app';
-import { registerMigrateCommand, type MigrateCommandOptions } from '#/migration/index';
+import type { MigrateCommandOptions } from '#/migration/index';
 import { registerImportSessionsCommand } from '#/session-import/index';
 import { Command, InvalidArgumentError, Option } from 'commander';
 
@@ -159,7 +159,6 @@ export function createProgram(
   registerVisCommand(program);
   registerInstallDesktopCommand(program);
   registerAppCommand(program);
-  registerMigrateCommand(program, onMigrate);
   registerImportSessionsCommand(program);
   program
     .command('upgrade')

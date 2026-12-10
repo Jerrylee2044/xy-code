@@ -140,27 +140,34 @@ describe('kimi acp', () => {
     expect(stderr).toContain('acp');
   });
 
-  it('signs in without starting the ACP server when --login is passed, and leaves the process to exit on its own with 0', async () => {
-    const loginStub = vi.fn(async () => ({ providerName: 'xy-code' }));
+  it('signs in to DeepSeek without starting the ACP server when --login is passed, and exits with 0', async () => {
+    const loginStub = vi.fn(async () => 'token-123');
+    const setConfigStub = vi.fn(async () => undefined);
     vi.doMock(import('@xy-code/xy-code-sdk'), async (importOriginal) => {
       const actual = await importOriginal();
       return {
         ...actual,
         createKimiHarness: () =>
           ({
-            auth: { login: loginStub },
+            getConfig: async () => ({ providers: {}, models: {} }),
+            setConfig: setConfigStub,
           }) as unknown as ReturnType<typeof actual.createKimiHarness>,
       };
+    });
+    vi.doMock('#/utils/deepseek-account', async (importOriginal) => {
+      const actual = await importOriginal<typeof import('#/utils/deepseek-account')>();
+      return { ...actual, loginDeepSeekAccount: loginStub };
     });
     vi.resetModules();
     const { registerAcpCommand: freshRegister } = await import('#/cli/sub/acp');
     try {
-      const program = new Command('kimi').exitOverride();
+      const program = new Command('xycode').exitOverride();
       freshRegister(program);
 
-      await program.parseAsync(['node', 'kimi', 'acp', '--login']);
+      await program.parseAsync(['node', 'xycode', 'acp', '--login']);
 
       expect(loginStub).toHaveBeenCalledTimes(1);
+      expect(setConfigStub).toHaveBeenCalledTimes(1);
       expect(runAcpServer).not.toHaveBeenCalled();
       expect(exitSpy).not.toHaveBeenCalled();
       expect(process.exitCode).toBe(0);
@@ -168,6 +175,7 @@ describe('kimi acp', () => {
       expect(vi.mocked(freshFinalize).mock.calls[0]?.[2]()).toBe(0);
     } finally {
       process.exitCode = undefined;
+      vi.doUnmock('#/utils/deepseek-account');
       vi.doUnmock('@xy-code/xy-code-sdk');
       vi.resetModules();
     }

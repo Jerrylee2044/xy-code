@@ -1012,11 +1012,6 @@ sources:
     reason: Writes the conversation to a Markdown file.
 
   - kind: command
-    name: feedback
-    affects: nothing
-    reason: Sends feedback to the developers.
-
-  - kind: command
     name: find
     affects: nothing
     reason: Searches the conversation in the client.

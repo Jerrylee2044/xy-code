@@ -21,12 +21,12 @@ vi.mock('#/utils/region', async (importOriginal) => {
 });
 
 describe('handleDesktopCommand', () => {
-  it('shows the region-derived desktop app page URL and opens it in the browser', async () => {
+  it('shows the GitHub repository URL and opens it in the browser', async () => {
     const host = { showStatus: vi.fn() } as unknown as SlashCommandHost;
 
     await handleDesktopCommand(host);
 
-    expect(host.showStatus).toHaveBeenCalledWith(expect.stringContaining('https://example.com/code'));
-    expect(mocks.openUrl).toHaveBeenCalledWith('https://example.com/code');
+    expect(host.showStatus).toHaveBeenCalledWith(expect.stringContaining('https://github.com/Jerrylee2044/xy-code'));
+    expect(mocks.openUrl).toHaveBeenCalledWith('https://github.com/Jerrylee2044/xy-code');
   });
 });

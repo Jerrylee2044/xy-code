@@ -6,7 +6,7 @@ import { getVersion } from '#/cli/version';
 import { XY_CODE_HOME_ENV, PROMPT_CLEANUP_TIMEOUT_MS } from '#/constant/app';
 import { getDataDir } from '#/utils/paths';
 
-import { parseRegionFlag, runLoginFlow } from './login-flow';
+import { runLoginFlow } from './login-flow';
 
 const ACP_SHUTDOWN_SIGNALS = ['SIGINT', 'SIGTERM', 'SIGHUP'] as const;
 
@@ -16,11 +16,10 @@ export function registerAcpCommand(parent: Command): void {
     .description('Run xy-code as an Agent Client Protocol (ACP) server over stdio.')
     .option(
       '--login',
-      'Run the device-code login flow then exit (entry point for ACP terminal-auth).',
+      'Log in to your DeepSeek account, then exit (entry point for ACP terminal-auth).',
       false,
     )
-    .option('--region <region>', 'Login region used together with --login: "mainland-cn" (Mainland China) or "global" (Global).')
-    .action(async (opts: { login?: boolean; region?: string }) => {
+    .action(async (opts: { login?: boolean }) => {
       const rootOptions = parent.opts<{ environment?: string; environmentCwd?: string }>();
       if (rootOptions.environment !== undefined) {
         process.stderr.write(
@@ -35,9 +34,7 @@ export function registerAcpCommand(parent: Command): void {
         process.exit(1);
       }
       if (opts.login === true) {
-        await runLoginFlow({
-          region: opts.region === undefined ? undefined : parseRegionFlag(opts.region),
-        });
+        await runLoginFlow();
         return;
       }
       const sandboxHome = process.env[XY_CODE_HOME_ENV];
