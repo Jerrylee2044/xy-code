@@ -14,31 +14,15 @@ The CLI is written in TypeScript, distributed via npm, and runs on Node.js.
 
 ## Installation
 
-Two installation options are available: the official install script (recommended, no pre-installed Node.js required) and a global npm install.
+XY Code CLI is distributed on npm and needs Node.js 24.16.0 or later.
 
 ::: tip Before you install
 XY Code CLI is a fully interactive TUI application. For the best visual experience, run it in a terminal with true-color and ligature support, such as [Kitty](https://sw.kovidgoyal.net/kitty/) or [Ghostty](https://ghostty.org/).
 :::
 
-### Install script (recommended)
+### Install from npm
 
-::: code-group
-
-```sh [macOS / Linux]
-curl -fsSL https://code.kimi.ai/xy-code/install.sh | bash
-```
-
-```powershell [Windows (PowerShell)]
-irm https://code.kimi.ai/xy-code/install.ps1 | iex
-```
-
-:::
-
-The script automatically downloads the latest release, verifies the checksum, and places the `xycode` executable on your `PATH`.
-
-### npm installation
-
-Requires Node.js 22.19.0 or later:
+Requires Node.js 24.16.0 or later:
 
 ```sh
 node --version
@@ -83,10 +67,7 @@ On first launch you need to configure an API source. In the interactive UI, ente
 /login
 ```
 
-`/login` opens a platform selector supporting two options:
-
-- **XY Code (OAuth)** — device-code flow; open the link on any device, sign in, and enter the code to authorize
-- **Kimi Platform API key** — enter an API key from `platform.kimi.com` or `platform.kimi.ai`
+`/login` starts the DeepSeek account flow: it opens an authorization page in your browser, and the credentials are stored locally in `~/.xy-code/` when you approve.
 
 To sign out, enter `/logout` to clear the current credentials.
 
@@ -160,7 +141,7 @@ xycode --version
 npm install -g @xy-code/xy-code@latest
 ```
 
-**Uninstall**: if you installed via the script, delete the `xycode` executable. If you installed via npm:
+**Uninstall**:
 
 ```sh
 npm uninstall -g @xy-code/xy-code

@@ -3,7 +3,7 @@ import { computed } from 'vue';
 import { MANAGED_XY_CODE_PROVIDER_ID } from '@xy-code/app-core/api';
 import { matchProviderPreset, matchProviderPresetByBaseUrl } from '@xy-code/app-core/lib';
 import { useXYCodeWebClient } from '@xy-code/app-client/client';
-import xyCodeSvg from '@lobehub/icons-static-svg/icons/xycode.svg?raw';
+import xyCodeSvg from '../assets/brand/xycode.svg?raw';
 import zaiSvg from '@lobehub/icons-static-svg/icons/zai.svg?raw';
 import zhipuSvg from '@lobehub/icons-static-svg/icons/zhipu.svg?raw';
 import deepseekSvg from '@lobehub/icons-static-svg/icons/deepseek.svg?raw';

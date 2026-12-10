@@ -61,7 +61,7 @@ XY Code CLI discovers agent files by scope; more specific scopes take higher pri
 - `$XY_CODE_HOME/agents/` (default: `~/.xy-code/agents/`)
 - `~/.agents/agents/`
 
-The Kimi-specific user agent directory moves with `XY_CODE_HOME`, while the generic `~/.agents/agents/` directory stays under the real OS home so it can be shared across tools.
+The XY Code-specific user agent directory moves with `XY_CODE_HOME`, while the generic `~/.agents/agents/` directory stays under the real OS home so it can be shared across tools.
 
 **Project level** (project root = the nearest directory containing `.git`, searching upward from the working directory):
 - `.xy-code/agents/`
@@ -187,7 +187,7 @@ Like the body of a regular agent file, SYSTEM.md is rendered as a template each 
 Unknown variables stay verbatim, a bare `$` is never special, and a variable with no context value renders as an empty string. Four pre-composed blocks (`${windows_notes}`, `${additional_dirs_section}`, `${skills_section}`, and `${plugin_sections}`) render the matching built-in prompt section, or an empty string when it does not apply. The built-in default prompt already includes `${plugin_sections}`, so do not add it again when `${base_prompt}` already expands to that prompt. The variables are enough to rebuild the skeleton of the built-in prompt, for example:
 
 ```markdown
-You are Kimi, running at ${cwd} on ${os}.
+You are XY Code, running at ${cwd} on ${os}.
 
 ${agents_md}
 
@@ -200,7 +200,7 @@ ${plugin_sections}
 
 Administrators of a business workspace can publish organization-level system instructions. After you sign in to that workspace, XY Code freezes the currently available version when creating a new session and applies the same version to the main agent and its sub-agents. Resumed sessions keep the version captured when they were created. Organization instructions take priority over personal and project instructions and require no local configuration.
 
-Global Kimi-specific instructions can live at `$XY_CODE_HOME/AGENTS.md` (default: `~/.xy-code/AGENTS.md`). When you relocate the data root with `XY_CODE_HOME`, this global instruction file moves with it. Generic cross-tool instructions can still live under `~/.agents/AGENTS.md` in the real OS home, and project-level instructions remain under the project tree, for example `.xy-code/AGENTS.md` or `AGENTS.md`.
+Global XY Code-specific instructions can live at `$XY_CODE_HOME/AGENTS.md` (default: `~/.xy-code/AGENTS.md`). When you relocate the data root with `XY_CODE_HOME`, this global instruction file moves with it. Generic cross-tool instructions can still live under `~/.agents/AGENTS.md` in the real OS home, and project-level instructions remain under the project tree, for example `.xy-code/AGENTS.md` or `AGENTS.md`.
 
 ## Storage Location in the Session Directory
 

@@ -90,7 +90,7 @@ XY Code CLI 按作用域分四档扫描，越具体的作用域优先级越高�
 - `$XY_CODE_HOME/skills/`（默认：`~/.xy-code/skills/`）
 - `~/.agents/skills/`
 
-Kimi 专属用户级 Skill 目录会随 `XY_CODE_HOME` 移动，隔离数据根时也会隔离 Kimi 专属 Skills。通用 `~/.agents/skills/` 目录仍放在真实 OS home 下，以便跨工具共享。
+XY Code 专属用户级 Skill 目录会随 `XY_CODE_HOME` 移动，隔离数据根时也会隔离 XY Code 专属 Skills。通用 `~/.agents/skills/` 目录仍放在真实 OS home 下，以便跨工具共享。
 
 **项目级**（项目根 = 工作目录向上最近的含 `.git` 的目录）：
 - `.xy-code/skills/`

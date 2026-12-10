@@ -7,7 +7,7 @@ XY Code CLI 的长期偏好都写在 `~/.xy-code/` 下的 TOML 文件里：运�
 CLI 从 `~/.xy-code/config.toml` 读取配置，首次运行时自动创建。如需把数据目录迁移到别处，可用 `XY_CODE_HOME` 环境变量覆盖：
 
 ```sh
-export XY_CODE_HOME=/path/to/kimi-home
+export XY_CODE_HOME=/path/to/xycode-home
 ```
 
 此时配置文件路径变为 `$XY_CODE_HOME/config.toml`。无论目录在哪里，文件名固定是 `config.toml`。
@@ -32,8 +32,8 @@ merge_all_available_skills = true
 telemetry = true
 
 [providers."managed:xy-code"]
-type = "kimi"
-base_url = "https://api.kimi.com/coding/v1"
+type = "xycode"
+base_url = "https://api.deepseek.com/v1"
 api_key = ""
 
 [models."xy-code/k3"]
@@ -45,15 +45,15 @@ display_name = "K3"
 support_efforts = [ "low", "high", "max" ]
 default_effort = "max"
 
-[models."xy-code/kimi-for-coding"]
+[models."xy-code/xy-code-for-coding"]
 provider = "managed:xy-code"
-model = "kimi-for-coding"
+model = "xy-code-for-coding"
 max_context_size = 262144
 capabilities = [ "thinking", "always_thinking", "image_in", "video_in", "tool_use" ]
 
-[models."xy-code/kimi-for-coding-highspeed"]
+[models."xy-code/xy-code-for-coding-highspeed"]
 provider = "managed:xy-code"
-model = "kimi-for-coding-highspeed"
+model = "xy-code-for-coding-highspeed"
 max_context_size = 262144
 capabilities = [ "thinking", "always_thinking", "image_in", "video_in", "tool_use" ]
 
@@ -70,11 +70,11 @@ reserved_context_size = 50000
 keep_alive_on_exit = false
 
 [services.web_search]
-base_url = "https://api.kimi.com/coding/v1/search"
+base_url = "https://api.deepseek.com/v1/search"
 api_key = ""
 
 [services.web_fetch]
-base_url = "https://api.kimi.com/coding/v1/fetch"
+base_url = "https://api.deepseek.com/v1/fetch"
 api_key = ""
 
 [[permission.rules]]
@@ -143,9 +143,9 @@ timeout = 5
 **`env` 子表**：可以把供应商惯用的键名（如 `XY_CODE_API_KEY`）写在 `[providers.<name>.env]` 里，作为 `api_key` / `base_url` 的备用来源。这个子表**只在配置文件里读取**，不会修改 shell 环境：
 
 ```toml
-[providers.kimi.env]
+[providers.xycode.env]
 XY_CODE_API_KEY = "sk-xxx"
-XY_CODE_BASE_URL = "https://api.moonshot.ai/v1"
+XY_CODE_BASE_URL = "https://api.deepseek.com/v1"
 ```
 
 优先级：`api_key` 或 `api_key_env`（互斥替代项，只能设置其中一个）> `env` 子表键（两者都不存在时才读）> 全部缺失时启动报错。刷新 `/models` 时，声明的变量未设置或为空的供应商会被记为失败，不影响其他供应商。
@@ -185,19 +185,19 @@ max_context_size = 1047576
 如果某些用户覆盖需要在 provider-model 刷新后保留，请写到 `[models."<alias>".overrides]`。运行时读取的是 effective 值：有 override 时用 override，否则用顶层字段。
 
 ```toml
-[models."xy-code/kimi-for-coding"]
+[models."xy-code/xy-code-for-coding"]
 provider = "managed:xy-code"
-model = "kimi-for-coding"
+model = "xy-code-for-coding"
 max_context_size = 262144
 
-[models."xy-code/kimi-for-coding".overrides]
+[models."xy-code/xy-code-for-coding".overrides]
 max_context_size = 131072
-display_name = "Kimi for Coding (custom)"
+display_name = "XY Code for Coding (custom)"
 ```
 
 `[models."<alias>".overrides]` 接受普通模型字段，例如 `max_context_size`、`max_input_size`、`max_output_size`、`capabilities`、`display_name`、`reasoning_key`、`adaptive_thinking`、`support_efforts`、`default_effort` 和 `off_effort`。不接受身份 / 路由字段（`provider`、`model`、`protocol`、`beta_api` 和 `base_url`），也不接受由 registry 管理的 `upgrade` 元数据。
 
-无需修改配置文件也可以临时切换模型：通过 `XY_CODE_MODEL_*` 环境变量在内存里合成一个临时供应商，详见[用环境变量定义模型](./env-vars.md#用环境变量定义模型-kimi-model)。
+无需修改配置文件也可以临时切换模型：通过 `XY_CODE_MODEL_*` 环境变量在内存里合成一个临时供应商，详见[用环境变量定义模型](./env-vars.md#用环境变量定义模型-xycode-model)。
 
 ## `secondary_model`
 
@@ -211,7 +211,7 @@ subagent 默认继承 main agent 正在运行的模型。`[secondary_model]` 节
 
 ```toml
 [secondary_model]
-default_model = "xy-code/kimi-for-coding-highspeed"
+default_model = "xy-code/xy-code-for-coding-highspeed"
 ```
 
 | 字段 | 类型 | 默认值 | 说明 |
@@ -234,11 +234,11 @@ default_model = "xy-code/kimi-for-coding-highspeed"
 
 ```toml
 [secondary_model]
-default_model = "xy-code/kimi-for-coding-highspeed"
+default_model = "xy-code/xy-code-for-coding-highspeed"
 [secondary_model.models]
 "xy-code/k3" = "难题选它。擅长复杂推理、算法设计、深度调试、数学和系统性难题。"
-"xy-code/kimi-for-coding-highspeed" = "速度快但单价较高。适合日常重构、代码解释、小改动、总结等看重响应速度的任务。"
-"xy-code/kimi-for-coding" = "均衡的编码主力。适合大多数功能开发和代码修改任务。"
+"xy-code/xy-code-for-coding-highspeed" = "速度快但单价较高。适合日常重构、代码解释、小改动、总结等看重响应速度的任务。"
+"xy-code/xy-code-for-coding" = "均衡的编码主力。适合大多数功能开发和代码修改任务。"
 ```
 
 派生时按以下顺序解析 subagent 的模型：
@@ -545,11 +545,11 @@ wait_for = true
 
 ```toml
 [services.web_search]
-base_url = "https://api.moonshot.cn/v1/search"
+base_url = "https://api.deepseek.com/v1/search"
 api_key = "sk-xxx"
 
 [services.web_fetch]
-base_url = "https://api.moonshot.cn/v1/fetch"
+base_url = "https://api.deepseek.com/v1/fetch"
 api_key = "sk-xxx"
 ```
 
@@ -760,9 +760,9 @@ additional_dir = ["/absolute/path/to/shared"]
 
 | 平台 | 默认目录 |
 | --- | --- |
-| macOS | `/Library/Application Support/Kimi/Code/` |
-| Linux | `/etc/kimi/code/` |
-| Windows | `C:\Program Files\Kimi\Code\` |
+| macOS | `/Library/Application Support/XYCode/Code/` |
+| Linux | `/etc/xycode/code/` |
+| Windows | `C:\Program Files\XY Code\Code\` |
 
 该路径固定由操作系统决定，不能通过环境变量或用户配置修改，防止普通用户将查找路径重定向到空目录以绕过管控。目录不存在时，XY Code 的行为与之前完全一致。
 
@@ -776,7 +776,7 @@ additional_dir = ["/absolute/path/to/shared"]
 | `AGENTS.md` | 追加到系统提示词末尾的组织级指令 |
 | `rules/*.md` | 额外指令分片，按文件名排序追加在 `AGENTS.md` 之后 |
 | `mcp.json` | 只读的 `managed` MCP 来源（`{ "mcpServers": { ... } }`），优先级高于所有其他 MCP 来源 |
-| `plugins/<dir>/` | 只读的受管插件包（`kimi.plugin.json` 或 `.kimi-plugin/plugin.json`），同名时遮蔽用户自装插件且不可被禁用或卸载 |
+| `plugins/<dir>/` | 只读的受管插件包（`xy-code.plugin.json` 或 `.xycode-plugin/plugin.json`），同名时遮蔽用户自装插件且不可被禁用或卸载 |
 
 受管 `config.toml` 与 `config.d/*.toml` 中的配置值覆盖用户 `config.toml`、环境变量覆盖项和运行时设置。其中两节采用追加而非替换用户数组：`[[hooks]]` 先于用户和插件 hooks 执行，`[[permission.rules]]` 先于所有其他权限规则评估。
 
@@ -790,7 +790,7 @@ additional_dir = ["/absolute/path/to/shared"]
 
 ```toml
 [models]
-allowed_providers = ["kimi"]
+allowed_providers = ["xycode"]
 allowed_models = ["xy-code/*"]
 denied_models = ["*/legacy-*"]
 
@@ -838,6 +838,6 @@ denied_plugins = ["acme-legacy-*"]
 
 ## 下一步
 
-- [平台与模型](./providers.md) — 各供应商类型（Kimi、Claude、OpenAI、Gemini）的接入示例
+- [平台与模型](./providers.md) — 各供应商类型（XY Code、Claude、OpenAI、Gemini）的接入示例
 - [配置覆盖](./overrides.md) — CLI 选项、配置文件、环境变量的优先级规则
 - [环境变量](./env-vars.md) — `XY_CODE_HOME` 等运行时变量的完整列表

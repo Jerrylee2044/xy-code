@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   prepare:
-    if: github.repository_owner == 'MoonshotAI'
+    if: github.repository_owner == 'Jerrylee2044'
     runs-on: ubuntu-latest
     permissions:
       contents: read

@@ -243,7 +243,7 @@ function makeHarness(session = makeSession(), overrides: Record<string, unknown>
   const harness = {
     getConfig: vi.fn(async () => ({
       models: {
-        k2: { model: 'moonshot-v1', maxContextSize: 100 },
+        k2: { model: 'example-v1', maxContextSize: 100 },
       },
     })),
     resolveSessionEnvironment: vi.fn(async (options: { workDir?: string; environmentId?: string; environmentCwd?: string }) => ({ environmentId: options.environmentId ?? 'local', cwd: options.environmentCwd })),
@@ -491,7 +491,7 @@ describe('XYCodeTUI startup', () => {
     const harness = makeHarness(makeSession(), {
       getConfig: vi.fn(async () => ({
         models: {
-          k2: { model: 'moonshot-v1', maxContextSize: 200 },
+          k2: { model: 'example-v1', maxContextSize: 200 },
         },
         defaultModel: 'k2',
         defaultPermissionMode: 'auto',
@@ -563,7 +563,7 @@ describe('XYCodeTUI startup', () => {
     const harness = makeHarness(makeSession(), {
       getConfig: vi.fn(async () => ({
         models: {
-          k2: { model: 'moonshot-v1', maxContextSize: 200 },
+          k2: { model: 'example-v1', maxContextSize: 200 },
         },
         defaultModel: 'k2',
         defaultPermissionMode: 'auto',
@@ -591,7 +591,7 @@ describe('XYCodeTUI startup', () => {
       getConfig: vi.fn(async () => ({
         models: {
           k2: {
-            model: 'moonshot-v1',
+            model: 'example-v1',
             maxContextSize: 200,
             capabilities: ['thinking'],
             supportEfforts: ['low', 'medium', 'high'],
@@ -615,7 +615,7 @@ describe('XYCodeTUI startup', () => {
       getConfig: vi.fn(async () => ({
         models: {
           k2: {
-            model: 'moonshot-v1',
+            model: 'example-v1',
             maxContextSize: 200,
             capabilities: ['thinking'],
             supportEfforts: ['low', 'medium', 'high'],
@@ -666,7 +666,7 @@ describe('XYCodeTUI startup', () => {
     const harness = makeHarness(makeSession(), {
       getConfig: vi.fn(async () => ({
         models: {
-          k2: { model: 'moonshot-v1', maxContextSize: 100 },
+          k2: { model: 'example-v1', maxContextSize: 100 },
         },
         defaultModel: 'k2',
       })),
@@ -793,7 +793,7 @@ describe('XYCodeTUI startup', () => {
     });
     const harness = makeHarness(session, {
       getConfig: vi.fn(async () => ({
-        models: { k2: { model: 'moonshot-v1', maxContextSize: 100 } },
+        models: { k2: { model: 'example-v1', maxContextSize: 100 } },
         defaultModel: 'k2',
       })),
     });
@@ -819,7 +819,7 @@ describe('XYCodeTUI startup', () => {
     });
     const harness = makeHarness(session, {
       getConfig: vi.fn(async () => ({
-        models: { k2: { model: 'moonshot-v1', maxContextSize: 100 } },
+        models: { k2: { model: 'example-v1', maxContextSize: 100 } },
         defaultModel: 'k2',
       })),
     });
@@ -838,7 +838,7 @@ describe('XYCodeTUI startup', () => {
     });
     const harness = makeHarness(session, {
       getConfig: vi.fn(async () => ({
-        models: { k2: { model: 'moonshot-v1', maxContextSize: 100 } },
+        models: { k2: { model: 'example-v1', maxContextSize: 100 } },
         defaultModel: 'k2',
       })),
     });
@@ -858,7 +858,7 @@ describe('XYCodeTUI startup', () => {
     });
     const harness = makeHarness(session, {
       getConfig: vi.fn(async () => ({
-        models: { k2: { model: 'moonshot-v1', maxContextSize: 100 } },
+        models: { k2: { model: 'example-v1', maxContextSize: 100 } },
         defaultModel: 'k2',
       })),
     });

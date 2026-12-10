@@ -12,7 +12,7 @@
 
 | 命令 | 别名 | 说明 | 随时可用 |
 | --- | --- | --- | --- |
-| `/login` | — | 选择账号或平台并登录：XY Code 走 OAuth 验证码流程，Kimi Platform 通过 API 密钥登录 | 否 |
+| `/login` | — | 选择账号或平台并登录：XY Code 走 OAuth 验证码流程，XY Code Platform 通过 API 密钥登录 | 否 |
 | `/logout` | — | 清除当前所选账号的凭据 | 否 |
 | `/workspace` | — | 在 XY Code 账号的个人空间与企业空间之间切换 | 否 |
 | `/provider` | — | 打开交互式供应商管理器，查看、添加和删除已配置的供应商。详见[平台与模型 — `/provider` 与供应商管理](../configuration/providers.md#provider-—-交互式供应商管理) | 是 |
@@ -41,13 +41,13 @@
 | `/reload-tui` | — | 仅重新加载 `tui.toml` 界面偏好（主题、编辑器、通知等），不重建会话 | 是 |
 | `/init` | — | 分析当前代码库并生成 `AGENTS.md` | 否 |
 | `/export-md [<path>]` | `/export` | 将当前会话导出为 Markdown 文件 | 否 |
-| `/export-debug-zip` | — | 将当前会话导出为调试用 ZIP 压缩包（与 [`xycode export`](./kimi-command.md#xycode-export) 行为一致） | 否 |
-| `/import-sessions` | — | 将最近 15 天或 30 天的 Claude Code 和 Codex 会话导入为普通会话（与 [`xycode import-sessions`](./kimi-command.md#xycode-import-sessions) 行为一致） | 否 |
+| `/export-debug-zip` | — | 将当前会话导出为调试用 ZIP 压缩包（与 [`xycode export`](./xycode-command.md#xycode-export) 行为一致） | 否 |
+| `/import-sessions` | — | 将最近 15 天或 30 天的 Claude Code 和 Codex 会话导入为普通会话（与 [`xycode import-sessions`](./xycode-command.md#xycode-import-sessions) 行为一致） | 否 |
 | `/copy` | — | 将最后一条 AI 回复复制到剪贴板 | 否 |
 | `/find [<query>]` | — | 在全屏模式下搜索当前对话内容 | 是 |
 | `/add-dir [<path>]` | — | 为当前会话添加额外的工作目录。不带路径（或传入 `list`）运行时列出已配置的目录。添加时可选择是否将目录记入工作区注册表（持久保留） | 否 |
-| `/web` | — | 在 web UI 中打开当前会话：选择一个运行中的实例进行连接，或在 TUI 退出后新开一个前台服务器。参见 [`xycode web`](./kimi-command.md#xycode-web) | 是 |
-| `/desktop` | `/install-desktop` | 在浏览器中打开 XY Code 桌面端页面（地址随当前区域而定：`https://www.kimi.com/code` 或 `https://www.kimi.ai/code`）。参见 [`xycode install-desktop`](./kimi-command.md#xycode-install-desktop) | 是 |
+| `/web` | — | 在 web UI 中打开当前会话：选择一个运行中的实例进行连接，或在 TUI 退出后新开一个前台服务器。参见 [`xycode web`](./xycode-command.md#xycode-web) | 是 |
+| `/desktop` | `/install-desktop` | 在浏览器中打开 XY Code 桌面端页面（地址随当前区域而定：`https://github.com/Jerrylee2044/xy-code 或 `https://github.com/Jerrylee2044/xy-code [`xycode install-desktop`](./xycode-command.md#xycode-install-desktop) | 是 |
 
 ## 模式与运行控制
 

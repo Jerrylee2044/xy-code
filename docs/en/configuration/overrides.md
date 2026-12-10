@@ -28,7 +28,7 @@ When an IT administrator deploys [organization-managed policy](./config-files.md
 A small number of environment variables explicitly override specific config file fields. For example, `XY_CODE_BACKGROUND_KEEP_ALIVE_ON_EXIT` has higher priority than `[background].keep_alive_on_exit`. These exceptions are noted in [Environment variables](./env-vars.md) and in the relevant field descriptions in [Configuration files](./config-files.md).
 
 ::: warning
-**Ordinary runtime parameters do not fall back to shell environment variables.** Provider `api_key` / `base_url` are read only from `config.toml` (including the `[providers.<name>.env]` sub-table) and do not fall back to `export`-ed shell variables. The only exceptions are the `XY_CODE_MODEL_*` family and a provider's `api_key_env` field, two explicit channels that *do* read credentials from the shell; see [Define a model from environment variables](./env-vars.md#define-a-model-from-environment-variables-kimi_model_) and [Provider credentials](#provider-credentials).
+**Ordinary runtime parameters do not fall back to shell environment variables.** Provider `api_key` / `base_url` are read only from `config.toml` (including the `[providers.<name>.env]` sub-table) and do not fall back to `export`-ed shell variables. The only exceptions are the `XY_CODE_MODEL_*` family and a provider's `api_key_env` field, two explicit channels that *do* read credentials from the shell; see [Define a model from environment variables](./env-vars.md#define-a-model-from-environment-variables-xy_code_model_) and [Provider credentials](#provider-credentials).
 :::
 
 The CLI currently reads a single user-level config file and has no project-level config file mechanism. To isolate config between different projects, point `XY_CODE_HOME` at different data directories; see [Common scenarios](#common-scenarios) below.
@@ -90,13 +90,13 @@ Mutual exclusion rules (startup fails if violated):
 **Isolated test environment**: use a separate data directory to avoid polluting the main config and sessions:
 
 ```sh
-XY_CODE_HOME="$PWD/.kimi-sandbox" xycode
+XY_CODE_HOME="$PWD/.xy-code-sandbox" xycode
 ```
 
 **One-off test key**: since provider credentials are read only from the config file, write a test key into the `env` sub-table:
 
 ```toml
-[providers.kimi.env]
+[providers.xycode.env]
 XY_CODE_API_KEY = "sk-test"
 ```
 

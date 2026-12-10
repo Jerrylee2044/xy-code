@@ -1,6 +1,6 @@
 # `xycode acp` 子命令
 
-`xycode acp` 把 XY Code CLI 切换到 **ACP (Agent Client Protocol)** 模式：在标准输入/输出上以 JSON-RPC 形式与 ACP 客户端（如 Zed、JetBrains AI Chat 等）对话，让 IDE 直接驱动 kimi 的会话、prompt 与工具调用。
+`xycode acp` 把 XY Code CLI 切换到 **ACP (Agent Client Protocol)** 模式：在标准输入/输出上以 JSON-RPC 形式与 ACP 客户端（如 Zed、JetBrains AI Chat 等）对话，让 IDE 直接驱动 xycode 的会话、prompt 与工具调用。
 
 ```sh
 xycode acp
@@ -10,7 +10,7 @@ xycode acp
 
 客户端关闭 stdin 时命令退出。收到 `SIGINT`、`SIGTERM` 或 `SIGHUP` 时，命令会关闭会话以及它拉起的 MCP 服务和命令，然后以 `128` 加信号编号的退出码退出（例如 `SIGTERM` 为 `143`），最多等 8 秒。再收到一次信号会立即退出，这些进程同样会被结束。
 
-Kimi 自己发起回合时（汇报已完成的后台任务、`Stop` hook 拦截后续跑、执行定时任务），`xycode acp` 会通过 `session/update` 把回复和工具调用发送给 IDE，即使上一次 `session/prompt` 已经结束。这时提交新消息会收到 `turn.agent_busy`，可以等这个回合结束后重发。
+XY Code 自己发起回合时（汇报已完成的后台任务、`Stop` hook 拦截后续跑、执行定时任务），`xycode acp` 会通过 `session/update` 把回复和工具调用发送给 IDE，即使上一次 `session/prompt` 已经结束。这时提交新消息会收到 `turn.agent_busy`，可以等这个回合结束后重发。
 
 ::: tip 谁会调用它？
 你通常不需要手动跑 `xycode acp`——这个命令是给 IDE 的子进程入口准备的。IDE 端的配置见[在 IDE 中使用](../customization/ides.md)。
@@ -94,12 +94,12 @@ Kimi 自己发起回合时（汇报已完成的后台任务、`Stop` hook 拦截
 
 ACP 客户端在 `session/new` 或 `session/load` 中提供 `mcpServers` 时，ACP server 做如下转换：
 
-- `http` → kimi 的 `transport: 'http'` 配置
-- `stdio` → kimi 的 `transport: 'stdio'` 配置
-- `sse` → kimi 的 `transport: 'sse'` 配置
+- `http` → xycode 的 `transport: 'http'` 配置
+- `stdio` → xycode 的 `transport: 'stdio'` 配置
+- `sse` → xycode 的 `transport: 'sse'` 配置
 - `acp` → 丢弃并写一条 warn 日志
 
 ## 下一步
 
 - [在 IDE 中使用](../customization/ides.md) — Zed / JetBrains 配置步骤和故障排查
-- [xycode 命令参考](./kimi-command.md) — 完整子命令列表
+- [xycode 命令参考](./xycode-command.md) — 完整子命令列表

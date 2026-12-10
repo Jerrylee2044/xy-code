@@ -8,10 +8,10 @@ Run `/worktree` in a local Git repository to list, create, switch into, and dele
 
 ## Starting in a worktree from the CLI with `xycode -w`
 
-Run `xycode -w` (or `xycode --worktree`) inside a local Git repository to create a managed worktree under `$XY_CODE_HOME/worktrees/` and start working there. Because managed worktrees live under your Kimi data directory, they never add untracked folders to your repository and require no `.gitignore` changes.
+Run `xycode -w` (or `xycode --worktree`) inside a local Git repository to create a managed worktree under `$XY_CODE_HOME/worktrees/` and start working there. Because managed worktrees live under your XY Code data directory, they never add untracked folders to your repository and require no `.gitignore` changes.
 
 ```sh
-# Create from the current HEAD with an auto-generated name (for example, 1202-kimi)
+# Create from the current HEAD with an auto-generated name (for example, 1202-xycode)
 xycode -w
 
 # Choose a name
@@ -23,7 +23,7 @@ xycode -w fix-auth --worktree-base main
 
 New worktrees start on a detached HEAD (not tied to a local branch), so they do not occupy existing branches or copy uncommitted edits from the source checkout.
 
-`-w` also works in non-interactive [print mode](../reference/kimi-command.md#print-mode):
+`-w` also works in non-interactive [print mode](../reference/xycode-command.md#print-mode):
 
 ```sh
 xycode -p "Fix the login retry logic and run the tests" -w fix-auth
@@ -50,5 +50,5 @@ When exiting the TUI from a managed worktree that is not open in another window,
 ## Next steps
 
 - [Sessions and context](./sessions.md) — resume and manage sessions
-- [xycode command reference](../reference/kimi-command.md) — full launch option reference
+- [xycode command reference](../reference/xycode-command.md) — full launch option reference
 - [Data locations](../configuration/data-locations.md) — see where managed worktrees are stored

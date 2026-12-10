@@ -32,7 +32,7 @@ describe('modelDisplayName', () => {
   });
 
   it('strips the provider prefix for aliases missing from the catalog', () => {
-    expect(modelDisplayName('provider/moonshot-v1-128k', catalog)).toBe('moonshot-v1-128k');
+    expect(modelDisplayName('provider/example-v1-128k', catalog)).toBe('example-v1-128k');
     expect(modelDisplayName('k2.5', catalog)).toBe('k2.5');
   });
 

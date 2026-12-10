@@ -16,11 +16,11 @@ If you need to move the data directory elsewhere (for example, to isolate config
 export XY_CODE_HOME="$HOME/.config/xy-code"
 ```
 
-Once set, **all** XY Code data lands under the new path: config, sessions, logs, OAuth credentials, Kimi-specific user Skills, global `AGENTS.md`, and more. For the full reference on `XY_CODE_HOME`, see [Environment variables](./env-vars.md).
+Once set, **all** XY Code data lands under the new path: config, sessions, logs, OAuth credentials, XY Code-specific user Skills, global `AGENTS.md`, and more. For the full reference on `XY_CODE_HOME`, see [Environment variables](./env-vars.md).
 
 ::: tip Note
 
-**Generic `.agents` resources** stay under the real OS home so they can be shared across tools. For example, user-level generic Skills remain at `~/.agents/skills/`, while Kimi-specific user Skills move with `XY_CODE_HOME` as `$XY_CODE_HOME/skills/`.
+**Generic `.agents` resources** stay under the real OS home so they can be shared across tools. For example, user-level generic Skills remain at `~/.agents/skills/`, while XY Code-specific user Skills move with `XY_CODE_HOME` as `$XY_CODE_HOME/skills/`.
 :::
 
 ## Directory layout
@@ -29,9 +29,9 @@ Once set, **all** XY Code data lands under the new path: config, sessions, logs,
 $XY_CODE_HOME  (default: ~/.xy-code)
 ├── config.toml             # User configuration
 ├── tui.toml                # Terminal UI preferences (including auto-update toggle)
-├── AGENTS.md               # Global Kimi-specific agent instructions (optional)
+├── AGENTS.md               # Global XY Code-specific agent instructions (optional)
 ├── mcp.json                # User-level MCP server declarations (optional)
-├── skills/                 # Kimi-specific user-level Skills (optional)
+├── skills/                 # XY Code-specific user-level Skills (optional)
 ├── plugins/
 │   ├── installed.json      # Installed plugin records and enabled state
 │   └── managed/            # Plugin copies installed from zip/local paths
@@ -43,7 +43,7 @@ $XY_CODE_HOME  (default: ~/.xy-code)
 │       └── <key>-<suffix>.json
 ├── sessions/               # Session data (see below)
 │   └── <workDirKey>/<sessionId>/
-├── worktrees/              # Kimi-managed Git worktrees
+├── worktrees/              # XY Code-managed Git worktrees
 │   └── <repoKey>/<name>/
 ├── locks/
 │   └── sessions/           # Cross-process occupancy locks while a client writes a session
@@ -67,12 +67,12 @@ Each top-level file under the data root serves a specific purpose; most are mana
 
 - **`config.toml`**: the main runtime configuration file, storing user-level settings such as providers, models, and loop control. See [Configuration files](./config-files.md).
 - **`tui.toml`**: terminal UI client preferences, including `[upgrade].auto_install` (auto-update, on by default). You can disable it in `/settings` or by manually setting `auto_install = false`.
-- **`AGENTS.md`**: global Kimi-specific agent instructions. This file moves with `XY_CODE_HOME`; generic cross-tool instructions can still live under `~/.agents/AGENTS.md`.
+- **`AGENTS.md`**: global XY Code-specific agent instructions. This file moves with `XY_CODE_HOME`; generic cross-tool instructions can still live under `~/.agents/AGENTS.md`.
 - **`mcp.json`**: user-level MCP server declarations, merged with the project-local `.xy-code/mcp.json` on startup. See [MCP](../customization/mcp.md).
-- **`skills/`**: Kimi-specific user-level Skills. This directory moves with `XY_CODE_HOME`; generic cross-tool Skills can still live under `~/.agents/skills/`. See [Agent Skills](../customization/skills.md).
+- **`skills/`**: XY Code-specific user-level Skills. This directory moves with `XY_CODE_HOME`; generic cross-tool Skills can still live under `~/.agents/skills/`. See [Agent Skills](../customization/skills.md).
 - **`plugins/installed.json`**: records installed plugins, each plugin's enabled state, and MCP server capability state changes made via `/plugins` or `/plugins mcp disable|enable`. Files installed from local paths or zip URLs are copied to `plugins/managed/<id>/`. See [Plugins](../customization/plugins.md).
 - **`credentials/`**: OAuth credential directory, with permissions `0o700` (directory) / `0o600` (files), readable and writable only by the current user. Managed provider credentials are stored as `credentials/<name>.json`; MCP server credentials are stored under `credentials/mcp/`. Credentials are written using an atomic flow (tmp → fsync → rename) to prevent corruption.
-- **`worktrees/`**: Kimi-managed [Git worktrees](../guides/worktrees.md), stored under `worktrees/<repoKey>/<name>/`. Remove them via `/worktree` or the exit prompt rather than deleting folders directly so Git does not leave stale worktree records.
+- **`worktrees/`**: XY Code-managed [Git worktrees](../guides/worktrees.md), stored under `worktrees/<repoKey>/<name>/`. Remove them via `/worktree` or the exit prompt rather than deleting folders directly so Git does not leave stale worktree records.
 
 ## Session data
 
@@ -100,7 +100,7 @@ The first time the `Grep` tool needs ripgrep, the CLI can automatically download
 - **`logs/xy-code.log`** (global): records startup, login, export, and other cross-session events.
 - **`<sessionDir>/logs/xy-code.log`** (session-level): records diagnostic events within a single session.
 
-When reporting a bug, prefer exporting the relevant session with `xycode export` (see [xycode command](../reference/kimi-command.md)); the session log is included in the export by default. Add `--no-include-global-log` if you do not want to share the global log.
+When reporting a bug, prefer exporting the relevant session with `xycode export` (see [xycode command](../reference/xycode-command.md)); the session log is included in the export by default. Add `--no-include-global-log` if you do not want to share the global log.
 
 The files under `updates/` (`latest.json`, `install.json`, `install.lock`, `rollout.log`) are maintained automatically by the auto-update mechanism and normally do not need manual editing. `rollout.log` records which staged-rollout case each update check hit, which helps explain when a device will receive a new release.
 
@@ -124,9 +124,9 @@ Deleting the data root directory (`~/.xy-code/` or the path set by `XY_CODE_HOME
 | Clear provider OAuth login state | Run `/logout`, or delete the corresponding `credentials/<name>.json` |
 | Clear MCP server OAuth login state | Delete `credentials/mcp/` (`/logout` does not clear MCP credentials) |
 | Remove user-level MCP declarations | Delete `$XY_CODE_HOME/mcp.json` (default `~/.xy-code/mcp.json`) |
-| Clear global Kimi-specific agent instructions | Delete `$XY_CODE_HOME/AGENTS.md` (default `~/.xy-code/AGENTS.md`) |
+| Clear global XY Code-specific agent instructions | Delete `$XY_CODE_HOME/AGENTS.md` (default `~/.xy-code/AGENTS.md`) |
 | Clear plugin install records | Delete `$XY_CODE_HOME/plugins/` (local plugin source directories are not affected) |
-| Clear Kimi-specific user-level Skills | Delete `$XY_CODE_HOME/skills/` (default `~/.xy-code/skills/`) |
+| Clear XY Code-specific user-level Skills | Delete `$XY_CODE_HOME/skills/` (default `~/.xy-code/skills/`) |
 
 ## Next steps
 

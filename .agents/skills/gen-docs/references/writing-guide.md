@@ -189,4 +189,4 @@ Body…
 - **模型 ID**：用 `xycode-for-coding`，不用带版本号的模型名
 - **登录命令**：`/login`，不是 `/setup`
 - **产品全称**：**XY Code CLI** 或 **XY Code for VS Code**，绝不能写成「XYCode CLI」
-- **平台 URL**：XY Code 平台用 `api.xycode.com/coding/…`；Open Platform 用 `api.moonshot.cn/v1`，两者绝不能混用
+- **平台 URL**：DeepSeek 账号使用 `https://api.deepseek.com/anthropic`；用户自建供应商的端点由用户在 `config.toml` 里填写，绝不能混淆

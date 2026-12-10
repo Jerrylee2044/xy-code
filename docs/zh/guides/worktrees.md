@@ -8,10 +8,10 @@ Git worktree（Git 工作树，指同一个 Git 仓库额外检出的独立工�
 
 ## 在 CLI 中用 `xycode -w` 启动
 
-在本地 Git 仓库中运行 `xycode -w`（或 `xycode --worktree`），XY Code CLI 会在 `$XY_CODE_HOME/worktrees/` 下新建一个独立工作树并直接进入工作。工作树存放在 Kimi 数据目录下，不会在项目仓库里留下未跟踪目录，无需修改 `.gitignore`。
+在本地 Git 仓库中运行 `xycode -w`（或 `xycode --worktree`），XY Code CLI 会在 `$XY_CODE_HOME/worktrees/` 下新建一个独立工作树并直接进入工作。工作树存放在 XY Code 数据目录下，不会在项目仓库里留下未跟踪目录，无需修改 `.gitignore`。
 
 ```sh
-# 从当前 HEAD 创建，自动生成名称（如 1202-kimi）
+# 从当前 HEAD 创建，自动生成名称（如 1202-xycode）
 xycode -w
 
 # 指定名称
@@ -23,7 +23,7 @@ xycode -w fix-auth --worktree-base main
 
 新工作树默认从 detached HEAD（分离头指针）检出，不占用现有分支，也不带入原目录未提交的改动。
 
-`-w` 同样支持非交互式 [print 模式](../reference/kimi-command.md#print-模式)：
+`-w` 同样支持非交互式 [print 模式](../reference/xycode-command.md#print-模式)：
 
 ```sh
 xycode -p "修复登录重试逻辑并运行测试" -w fix-auth
@@ -50,5 +50,5 @@ config/local.json
 ## 下一步
 
 - [会话与上下文](./sessions.md) — 恢复与管理会话
-- [xycode 命令](../reference/kimi-command.md) — 查看完整启动参数
+- [xycode 命令](../reference/xycode-command.md) — 查看完整启动参数
 - [数据路径](../configuration/data-locations.md) — 查看托管工作树的存储位置

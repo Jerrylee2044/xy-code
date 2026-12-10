@@ -14,7 +14,7 @@ export interface WebSearchApiProviderOptions {
   fetchImpl?: typeof fetch;
 }
 
-interface MoonshotSearchResult {
+interface ExampleSearchResult {
   site_name?: string;
   title?: string;
   url?: string;
@@ -25,8 +25,8 @@ interface MoonshotSearchResult {
   mime?: string;
 }
 
-interface MoonshotSearchResponse {
-  search_results?: MoonshotSearchResult[];
+interface ExampleSearchResponse {
+  search_results?: ExampleSearchResult[];
 }
 
 export class WebSearchApiProvider implements WebSearchProvider {
@@ -77,7 +77,7 @@ export class WebSearchApiProvider implements WebSearchProvider {
       );
     }
 
-    const json = (await response.json()) as MoonshotSearchResponse;
+    const json = (await response.json()) as ExampleSearchResponse;
     const raw = Array.isArray(json.search_results) ? json.search_results : [];
 
     return raw.map((r): WebSearchResult => {

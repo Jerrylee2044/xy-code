@@ -91,17 +91,17 @@ describe('isToolExchangeAdjacencyStatusError', () => {
     expect(isToolExchangeAdjacencyStatusError(422, ANTHROPIC_MISSING_RESULT)).toBe(true);
   });
 
-  const MOONSHOT_TOOL_CALL_ID_NOT_FOUND = '400 tool_call_id  is not found';
+  const VENDOR_TOOL_CALL_ID_NOT_FOUND = '400 tool_call_id  is not found';
 
-  it('matches the OpenAI/Moonshot tool_call_id-not-found 400', () => {
-    expect(isToolExchangeAdjacencyStatusError(400, MOONSHOT_TOOL_CALL_ID_NOT_FOUND)).toBe(true);
+  it('matches the upstream tool_call_id-not-found 400', () => {
+    expect(isToolExchangeAdjacencyStatusError(400, VENDOR_TOOL_CALL_ID_NOT_FOUND)).toBe(true);
     expect(isToolExchangeAdjacencyStatusError(400, "tool_call_id 'call_abc123' is not found")).toBe(
       true,
     );
   });
 
   it('also matches a 422 tool_call_id-not-found', () => {
-    expect(isToolExchangeAdjacencyStatusError(422, MOONSHOT_TOOL_CALL_ID_NOT_FOUND)).toBe(true);
+    expect(isToolExchangeAdjacencyStatusError(422, VENDOR_TOOL_CALL_ID_NOT_FOUND)).toBe(true);
   });
 
   it('matches the OpenAI/DeepSeek role-tool-without-tool_calls 400', () => {
@@ -155,7 +155,7 @@ describe('isRequestStructureStatusError', () => {
     ).toBe(true);
   });
 
-  it('matches the OpenAI/Moonshot tool_call_id-not-found 400', () => {
+  it('matches the upstream tool_call_id-not-found 400', () => {
     expect(isRequestStructureStatusError(400, '400 tool_call_id  is not found')).toBe(true);
   });
 
@@ -200,7 +200,7 @@ describe('isRequestStructureStatusError', () => {
     ).toBe(true);
   });
 
-  it('matches the Moonshot/XYCode vacuous-message rejection', () => {
+  it('matches the upstream vacuous-message rejection', () => {
     expect(
       isRequestStructureStatusError(
         400,

@@ -83,8 +83,8 @@ export default {
   managedReadonly: 'Built-in provider. Configuration is read-only.',
   chipManual: 'Custom',
   presets: {
-    xyCodeForCoding: { name: 'XYCode For Coding', desc: 'Moonshot Coding Plan subscription via API key' },
-    xyCodeForCodingGlobal: { name: 'XYCode For Coding (xycode.ai)', desc: 'Moonshot Coding Plan subscription via API key · xycode.ai' },
+    xyCodeForCoding: { name: 'XYCode For Coding', desc: 'Coding Plan subscription via API key' },
+    xyCodeForCodingGlobal: { name: 'XYCode For Coding (Global)', desc: 'Coding Plan subscription via API key · global endpoint' },
     zaiIntl: { name: 'Z.ai Coding Plan', desc: 'GLM models · Coding Plan subscription · z.ai' },
     zaiCn: { name: 'BigModel Coding Plan', desc: 'GLM models · Coding Plan subscription · bigmodel.cn' },
     deepseek: { name: 'DeepSeek', desc: 'Official DeepSeek API' },

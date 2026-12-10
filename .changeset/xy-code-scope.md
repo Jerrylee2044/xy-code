@@ -17,4 +17,4 @@
 'xy-code': minor
 ---
 
-Publish every workspace package under the `@xy-code` scope instead of `@moonshot-ai`.
+Publish every workspace package under the `@xy-code` scope.

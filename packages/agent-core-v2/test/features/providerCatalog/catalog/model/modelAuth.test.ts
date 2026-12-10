@@ -121,7 +121,7 @@ describe('resolveModelAuthMaterial', () => {
     ).toEqual({ apiKey: 'vertex-env-key' });
     expect(
       authMaterial({
-        model: { model: 'global.moonshotai.xycode-k3' },
+        model: { model: 'global.xycode-k3' },
         provider: {
           type: 'bedrock',
           env: {
@@ -133,7 +133,7 @@ describe('resolveModelAuthMaterial', () => {
     ).toEqual({ apiKey: 'bedrock-static-key' });
     expect(
       authMaterial({
-        model: { model: 'global.moonshotai.xycode-k3' },
+        model: { model: 'global.xycode-k3' },
         provider: {
           type: 'bedrock',
           env: { AWS_REGION: 'us-west-2', AWS_PROFILE: 'bedrock-test' },
@@ -205,10 +205,10 @@ describe('deriveProviderId', () => {
     expect(resolveModelProtocol({ model: 'global.openai.gpt-6-astra' }, provider)).toBe(
       'openai_responses',
     );
-    expect(resolveModelProtocol({ model: 'global.moonshotai.xycode-k3' }, provider)).toBe('openai');
+    expect(resolveModelProtocol({ model: 'global.xycode-k3' }, provider)).toBe('openai');
     expect(
       resolveModelProtocol(
-        { model: 'global.moonshotai.xycode-k3', protocol: 'openai_responses' },
+        { model: 'global.xycode-k3', protocol: 'openai_responses' },
         provider,
       ),
     ).toBe('openai_responses');
@@ -219,7 +219,7 @@ describe('deriveProviderId', () => {
     vi.stubEnv('AWS_DEFAULT_REGION', undefined);
     expect(() =>
       resolveEndpointBaseUrl(
-        { model: 'global.moonshotai.xycode-k3' },
+        { model: 'global.xycode-k3' },
         { type: 'bedrock', env: {} },
         'aws-prod',
       ),

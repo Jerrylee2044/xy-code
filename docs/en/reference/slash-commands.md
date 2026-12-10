@@ -12,7 +12,7 @@ Some commands are only available in the idle state. Executing these commands whi
 
 | Command | Alias | Description | Always available |
 | --- | --- | --- | --- |
-| `/login` | — | Select an account or platform and log in: XY Code uses OAuth device-code flow; Kimi Platform uses API key login | No |
+| `/login` | — | Select an account or platform and log in: XY Code uses OAuth device-code flow; XY Code Platform uses API key login | No |
 | `/logout` | — | Clear credentials for the currently selected account | No |
 | `/workspace` | — | Switch between your personal workspace and business workspaces on a XY Code account | No |
 | `/provider` | — | Open the interactive provider manager to view, add, and remove configured providers. See [Platforms & Models — `/provider` and provider management](../configuration/providers.md#provider-—-interactive-provider-management) | Yes |
@@ -41,13 +41,13 @@ Some commands are only available in the idle state. Executing these commands whi
 | `/reload-tui` | — | Reload only the `tui.toml` UI preferences (theme, editor, notifications, etc.) without rebuilding the session | Yes |
 | `/init` | — | Analyze the current codebase and generate `AGENTS.md` | No |
 | `/export-md [<path>]` | `/export` | Export the current session as a Markdown file | No |
-| `/export-debug-zip` | — | Export the current session as a debug ZIP archive (same behavior as [`xycode export`](./kimi-command.md#xycode-export)) | No |
-| `/import-sessions` | — | Import Claude Code and Codex sessions from the last 15 or 30 days as regular sessions (same behavior as [`xycode import-sessions`](./kimi-command.md#xycode-import-sessions)) | No |
+| `/export-debug-zip` | — | Export the current session as a debug ZIP archive (same behavior as [`xycode export`](./xycode-command.md#xycode-export)) | No |
+| `/import-sessions` | — | Import Claude Code and Codex sessions from the last 15 or 30 days as regular sessions (same behavior as [`xycode import-sessions`](./xycode-command.md#xycode-import-sessions)) | No |
 | `/copy` | — | Copy the last assistant message to the clipboard | No |
 | `/find [<query>]` | — | Search the current conversation in fullscreen mode | Yes |
 | `/add-dir [<path>]` | — | Add an extra workspace directory to the current session. Run without a path (or with `list`) to list configured directories. When adding, choose whether to remember the directory in the workspace registry | No |
-| `/web` | — | Open the current session in the web UI: pick a running server to connect to, or start a new foreground server after the TUI exits. See [`xycode web`](./kimi-command.md#xycode-web) | Yes |
-| `/desktop` | `/install-desktop` | Open the XY Code desktop app page in your browser (URL follows the active region: `https://www.kimi.com/code` or `https://www.kimi.ai/code`). See [`xycode install-desktop`](./kimi-command.md#xycode-install-desktop) | Yes |
+| `/web` | — | Open the current session in the web UI: pick a running server to connect to, or start a new foreground server after the TUI exits. See [`xycode web`](./xycode-command.md#xycode-web) | Yes |
+| `/desktop` | `/install-desktop` | Open the XY Code desktop app page in your browser (URL follows the active region: `https://github.com/Jerrylee2044/xy-code or `https://github.com/Jerrylee2044/xy-code). See [`xycode install-desktop`](./xycode-command.md#xycode-install-desktop) | Yes |
 
 ## Modes & Run Control
 

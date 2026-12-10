@@ -125,15 +125,15 @@ function isolateEnvServiceCredentials(
   return { ...rest, apiKey };
 }
 
-const stripMoonshotSearchEnv = stripEnvBoundFields(webSearchEnvBindings);
-const stripMoonshotFetchEnv = stripEnvBoundFields(webFetchEnvBindings);
+const stripExampleSearchEnv = stripEnvBoundFields(webSearchEnvBindings);
+const stripExampleFetchEnv = stripEnvBoundFields(webFetchEnvBindings);
 
 export const stripServicesEnv: ConfigStripEnv<ServicesConfig> = (value, raw, getEnv) => {
   if (!isPlainObject(value)) return value;
   let out: ServicesConfig | undefined;
   for (const [key, strip] of [
-    ['webSearch', stripMoonshotSearchEnv],
-    ['webFetch', stripMoonshotFetchEnv],
+    ['webSearch', stripExampleSearchEnv],
+    ['webFetch', stripExampleFetchEnv],
   ] as const) {
     const entry = value[key];
     if (entry === undefined) continue;

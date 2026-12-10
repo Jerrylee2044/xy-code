@@ -83,8 +83,8 @@ export default {
   managedReadonly: '内置供应商，配置为只读',
   chipManual: '自定义',
   presets: {
-    xyCodeForCoding: { name: 'XYCode For Coding', desc: '月之暗面 · Coding Plan 订阅，API Key 接入' },
-    xyCodeForCodingGlobal: { name: 'XYCode For Coding (xycode.ai)', desc: '月之暗面 · Coding Plan 订阅，API Key 接入 · xycode.ai' },
+    xyCodeForCoding: { name: 'XYCode For Coding', desc: 'Coding Plan 订阅，API Key 接入' },
+    xyCodeForCodingGlobal: { name: 'XYCode For Coding（全球）', desc: 'Coding Plan 订阅，API Key 接入 · 全球端点' },
     zaiIntl: { name: 'Z.ai Coding Plan', desc: 'GLM 系列模型 · Coding Plan 订阅 · z.ai' },
     zaiCn: { name: 'BigModel Coding Plan', desc: 'GLM 系列模型 · Coding Plan 订阅 · bigmodel.cn' },
     deepseek: { name: 'DeepSeek', desc: '深度求索官方 API' },

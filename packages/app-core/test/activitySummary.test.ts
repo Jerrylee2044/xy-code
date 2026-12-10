@@ -161,14 +161,14 @@ describe('summarizeLive', () => {
   });
 
   it('shortens an absolute path to its filename and keeps the full path in the tooltip', () => {
-    const current = tool('write', { arg: '{"path":"/Users/moonshot/project/docs/new.md"}', status: 'running' });
+    const current = tool('write', { arg: '{"path":"/Users/example/project/docs/new.md"}', status: 'running' });
     const s = summarizeLive(t, [tool('read'), current], current);
     expect(render([s.current!])).toBe('正在写入 new.md');
-    expect(s.plain).toBe('正在写入 /Users/moonshot/project/docs/new.md · 已读取了 1 个文件');
+    expect(s.plain).toBe('正在写入 /Users/example/project/docs/new.md · 已读取了 1 个文件');
   });
 
   it('shows only the action while tool arguments are incomplete JSON', () => {
-    const current = tool('write', { arg: '{"path":"/Users/moonshot/project/docs/new', status: 'running' });
+    const current = tool('write', { arg: '{"path":"/Users/example/project/docs/new', status: 'running' });
     const s = summarizeLive(t, [], current);
     expect(render([s.current!])).toBe('正在写入…');
     expect(s.plain).toBe('正在写入…');
@@ -178,10 +178,10 @@ describe('summarizeLive', () => {
     ['write', 'content', '正在写入'],
     ['edit', 'old_string', '正在编辑'],
   ])('uses the completed path of an in-flight %s before its content finishes', (name, field, action) => {
-    const current = tool(name, { arg: `{"path":"/Users/moonshot/project/docs/new.md","${field}":"unfinished`, status: 'running' });
+    const current = tool(name, { arg: `{"path":"/Users/example/project/docs/new.md","${field}":"unfinished`, status: 'running' });
     const s = summarizeLive(t, [], current);
     expect(render([s.current!])).toBe(`${action} new.md`);
-    expect(s.plain).toBe(`${action} /Users/moonshot/project/docs/new.md`);
+    expect(s.plain).toBe(`${action} /Users/example/project/docs/new.md`);
   });
 
   it('uses the FetchURL host instead of raw JSON', () => {

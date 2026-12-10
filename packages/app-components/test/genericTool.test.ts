@@ -240,23 +240,23 @@ describe('Write and Edit streaming rows', () => {
   ])('shows the completed path of %s before later content finishes', (name, field) => {
     const tool = {
       name,
-      arg: `{"path":"/Users/moonshot/project/docs/new.md","${field}":"unfinished`,
+      arg: `{"path":"/Users/example/project/docs/new.md","${field}":"unfinished`,
       status: 'running',
     } as ToolCall;
     mount(tool, 'zh', resolveToolRenderer(tool));
     expect(host.querySelector('.tl-file')?.textContent).toBe('new.md');
-    expect(host.querySelector('.tl-lead')?.textContent).not.toContain('/Users/moonshot');
+    expect(host.querySelector('.tl-lead')?.textContent).not.toContain('/Users/example');
     expect(host.querySelector('.tl-lead')?.textContent).not.toContain('{"path"');
   });
 
   it('shows only the filename for Read and keeps the full path in its tooltip', async () => {
-    const path = '/Users/moonshot/project/docs/new.md';
+    const path = '/Users/example/project/docs/new.md';
     const tool = { name: 'Read', arg: JSON.stringify({ path }), status: 'running' } as ToolCall;
     mount(tool, 'zh', resolveToolRenderer(tool));
     await nextTick();
     const button = host.querySelector<HTMLButtonElement>('.tl-file')!;
     expect(button.textContent).toBe('new.md');
-    expect(host.querySelector('.tl-lead')?.textContent).not.toContain('/Users/moonshot');
+    expect(host.querySelector('.tl-lead')?.textContent).not.toContain('/Users/example');
     vi.useFakeTimers();
     try {
       document.dispatchEvent(new MouseEvent('pointermove', { bubbles: true, clientX: 10, clientY: 10 }));

@@ -20,12 +20,12 @@ describe('Bedrock provider', () => {
         'global.anthropic.claude-sonnet-4-6',
         'openai.gpt-oss-120b-1:0',
         'global.openai.gpt-6-astra',
-        'global.moonshotai.xycode-k3',
+        'global.xycode-k3',
         'meta.llama-4',
       ].map(inferBedrockProtocol),
-    ).toEqual(['anthropic', 'openai', 'openai_responses', 'openai', undefined]);
-    expect(stripBedrockInferenceProfilePrefix('apac.moonshotai.xycode-k3')).toBe(
-      'moonshotai.xycode-k3',
+    ).toEqual(['anthropic', 'openai', 'openai_responses', undefined, undefined]);
+    expect(stripBedrockInferenceProfilePrefix('apac.vendor.xycode-k3')).toBe(
+      'vendor.xycode-k3',
     );
     expect(resolveBedrockBaseUrl('anthropic', { AWS_REGION: 'us-west-2' })).toBe(
       'https://bedrock-runtime.us-west-2.amazonaws.com/anthropic',

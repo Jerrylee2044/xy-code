@@ -1,14 +1,14 @@
 # 与其他 Agent 协作
 
-XY Code CLI 与桌面端内置了 **Kimi Agent Protocol (KAP)** 本地服务，让你可以在 Claude Code、Codex、Cursor 等其他 AI Agent 中直接与本机 XY Code 交互——在两个 Agent 之间双向交接会话、整理本机各工作区的历史会话，或组装 Agent Team 进行多轮方案讨论。
+XY Code CLI 与桌面端内置了 **XY Code Agent Protocol (KAP)** 本地服务，让你可以在 Claude Code、Codex、Cursor 等其他 AI Agent 中直接与本机 XY Code 交互——在两个 Agent 之间双向交接会话、整理本机各工作区的历史会话，或组装 Agent Team 进行多轮方案讨论。
 
 ## 选择接入方式
 
 | 你想做什么                | 协议和使用方式                              | 特点                                                                                                                          |
 | -------------------- | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
-| 执行一次性任务，如 benchmark 测试，仅需结果的任务派发等             | `xycode -p`，详见 [print 模式](../reference/kimi-command.md#print-模式) | 执行一次性无交互任务，跑完即退出。                                                                                 |
-| 在其他客户端中集成 XY Code，如 IDE、自己开发的客户端等  | ACP 协议，命令为 `xycode acp`，详见 [XY Code ACP](../reference/kimi-acp.md) | 接入 Zed、JetBrains 等支持 ACP 的编辑器，与当前窗口绑定并由编辑器执行文件与终端操作。                                                                        |
-| 在其他 Agent 中协同开发或管理会话 | Kimi Agent 协议（本页教程）                  | 连接本机 XY Code 进行更复杂的会话交互，如双向交接任务、整理本机历史会话、进行 Agent-to-Agent 讨论等。|
+| 执行一次性任务，如 benchmark 测试，仅需结果的任务派发等             | `xycode -p`，详见 [print 模式](../reference/xycode-command.md#print-模式) | 执行一次性无交互任务，跑完即退出。                                                                                 |
+| 在其他客户端中集成 XY Code，如 IDE、自己开发的客户端等  | ACP 协议，命令为 `xycode acp`，详见 [XY Code ACP](../reference/xycode-acp.md) | 接入 Zed、JetBrains 等支持 ACP 的编辑器，与当前窗口绑定并由编辑器执行文件与终端操作。                                                                        |
+| 在其他 Agent 中协同开发或管理会话 | XY Code Agent 协议（本页教程）                  | 连接本机 XY Code 进行更复杂的会话交互，如双向交接任务、整理本机历史会话、进行 Agent-to-Agent 讨论等。|
 
 ## 前置准备
 
@@ -24,12 +24,12 @@ XY Code CLI 与桌面端内置了 **Kimi Agent Protocol (KAP)** 本地服务，�
 使用命令行安装：
 
 ```sh
-npx skills add https://code.kimi.com/xy-code/skills/use-xy-code.md -g
+npx skills add https://github.com/Jerrylee2044/xy-code -g
 ```
 
 使用 Agent 安装：
 
-> 请阅读 `https://code.kimi.com/xy-code/skills/use-xy-code.md` ，保存为本地 `use-xy-code` skill。
+> 请阅读 `https://github.com/Jerrylee2044/xy-code ，保存为本地 `use-xy-code` skill。
 
 ### 示例场景一：对话交接 / HandOff
 
@@ -53,5 +53,5 @@ npx skills add https://code.kimi.com/xy-code/skills/use-xy-code.md -g
 
 ## 相关文档
 
-- [print 模式](../reference/kimi-command.md#print-模式) — 单次执行、结构化输出与退出码
+- [print 模式](../reference/xycode-command.md#print-模式) — 单次执行、结构化输出与退出码
 - [在 IDE 中使用](./ides.md) — 通过 `xycode acp` 接入 Zed 与 JetBrains IDE

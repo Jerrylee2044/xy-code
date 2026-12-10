@@ -13,7 +13,7 @@
   - Guides 包含 getting-started、migration、use-cases、interaction、sessions、worktrees、tower、web、remote-control、remote-environment。
   - Customization: mcp, skills, plugins, agents, hooks, ides, other-agents, themes
   - Configuration: config-files, providers, overrides, env-vars, data-locations
-  - Reference: kimi-command, tools, slash-commands, keyboard
+  - Reference: xycode-command, tools, slash-commands, keyboard
   - Release notes: changelog
 - 导航栏和侧边栏定义在 `docs/.vitepress/config.ts` 里。新增或重命名的页面，必须在这里为两个语言版本都配置好。
 - 外部 agent 接入 XY Code 的中英文用户指南放在 `docs/{en,zh}/customization/other-agents.md`。`skills/use-xy-code/SKILL.md` 是跨版本的公开技能，构建时复制到 `/skills/use-xy-code.md`。`packages/kap-server/docs/kap.md` 是与运行版本匹配的 KAP 协议指南，由服务通过 `GET /api/v1/kap.md` 提供。公开技能里不要写具体端点的载荷，让 agent 从运行中的服务读取 API 用法（`GET /api/v1/kap.md`）和字段定义（`GET /openapi.json`）。
@@ -97,7 +97,7 @@ XY Code 文档面向两类有重叠的读者。写作时要同时照顾这两类
 | Node.js | Node.js | yes | yes |
 | npm | npm | yes | yes |
 | pnpm | pnpm | yes | yes |
-| kimi | kimi | yes | yes |
+| xycode | xycode | yes | yes |
 | 审批请求 | approval request | no | no |
 | 斜杠命令 | slash command | no | no |
 | 工具调用 | tool call | no | no |
@@ -110,22 +110,21 @@ XY Code 文档面向两类有重叠的读者。写作时要同时照顾这两类
 | Prompt Flow | Prompt Flow | yes | yes |
 | Diff | diff | yes | no |
 
-### Kimi 平台规则
+### 平台规则
 
-有两个不同的平台，绝不能混用：
+产品默认使用 DeepSeek 账号（`xycode login`），或用户自己在 `config.toml` 里配置的供应商：
 
-| | XY Code 平台 | Kimi Open Platform |
+| | DeepSeek 账号 | 自建供应商 |
 |---|---|---|
-| 目标用户 | 个人开发者，订阅制 | 企业 / 产品集成，按 token 计费 |
-| OpenAI 兼容的 base URL | `https://api.kimi.com/coding/v1` | `https://api.moonshot.cn/v1` |
-| Anthropic 兼容的 base URL | `https://api.kimi.com/coding/` | 不支持 |
-| API 密钥入口 | [XY Code 控制台](https://www.kimi.com/code/console) | [platform.kimi.com](https://platform.kimi.com) |
+| 目标用户 | 个人开发者 | 企业 / 产品集成，按 token 计费 |
+| Anthropic 兼容的 base URL | `https://api.deepseek.com/anthropic` | 由用户填写 |
+| OpenAI 兼容的 base URL | `https://api.deepseek.com/v1` | 由用户填写 |
+| API 密钥入口 | [DeepSeek 开放平台](https://platform.deepseek.com) | 用户自己的控制台 |
 
 规则：
-- 为 XY Code CLI 或 VS Code 写文档时：始终用 `api.kimi.com/coding/…`。在这种语境下，绝不要写 `api.moonshot.cn`。
-- 为 Open Platform 的接入写文档时：用 `api.moonshot.cn/v1`。
-- 明确区分语境：「in XY Code CLI / VS Code」与「in third-party tools / your own product」。
-- 产品全称：**XY Code CLI** 和 **XY Code for VS Code**。不要缩写成「Kimi CLI」。
+- 为 XY Code CLI 或 VS Code 写文档时，默认按 DeepSeek 账号描述登录和端点；不要写任何第三方品牌端点。
+- 为第三方工具接入写文档时，说明用户需要填写自己供应商的 `base_url` 和 `api_key`。
+- 产品全称：**XY Code CLI** 和 **XY Code for VS Code**。
 
 ## 格式选择
 

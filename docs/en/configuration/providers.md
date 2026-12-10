@@ -8,7 +8,7 @@ The `type` field in the `providers` table determines which protocol implementati
 
 | Type | Protocol | Typical use |
 | --- | --- | --- |
-| [`xycode`](#kimi) | OpenAI-compatible | XY Code managed service, Kimi Platform API key |
+| [`xycode`](#xycode) | OpenAI-compatible | XY Code managed service, XY Code Platform API key |
 | [`anthropic`](#anthropic) | Anthropic Messages | Claude model family |
 | [`openai`](#openai) | OpenAI Chat Completions | OpenAI and compatible services, DeepSeek, Qwen, etc. |
 | [`openai_responses`](#openai_responses) | OpenAI Responses API | OpenAI's newer Responses interface |
@@ -45,7 +45,7 @@ Two paths when adding:
 
   A registry provider entry may also declare optional `search_url` and `feedback_url` strings (stored as `search_url` and `feedback_url` on `[providers.<id>]`). When non-empty, `WebSearch` and `/feedback` for models under that provider send requests to those URLs authenticated with the provider's credential instead of requiring a managed XY Code OAuth login; omitting or removing a field disables it on the next refresh.
 
-  These fields are a Kimi registry extension, not part of the models.dev schema:
+  These fields are a XY Code registry extension, not part of the models.dev schema:
 
   ```json
   {
@@ -68,20 +68,20 @@ Two paths when adding:
 XY Code OAuth managed accounts logged in via `/login` do not appear in `/provider`. Use `/login` and `/logout` to manage them.
 :::
 
-The same operations are also available in non-interactive environments via the shell command: [`xycode provider`](../reference/kimi-command.md#xycode-provider).
+The same operations are also available in non-interactive environments via the shell command: [`xycode provider`](../reference/xycode-command.md#xycode-provider).
 
 ## `xycode`
 
-For connecting to Moonshot AI's OpenAI-compatible interface, including the XY Code managed service and Kimi Platform API keys.
+For connecting to an OpenAI-compatible interface that follows the XY Code request dialect.
 
-- Default `base_url`: `https://api.moonshot.ai/v1`
+- Default `base_url`: `https://api.deepseek.com/v1`
 - Credential key names: `XY_CODE_API_KEY`, `XY_CODE_BASE_URL`
 - Additional capability: supports video upload
 
 ```toml
-[providers.kimi]
-type = "kimi"
-base_url = "https://api.moonshot.ai/v1"
+[providers.xycode]
+type = "xycode"
+base_url = "https://api.deepseek.com/v1"
 api_key = "sk-xxxxx"
 ```
 
@@ -162,7 +162,7 @@ base_url = "https://your-gateway.example"
 
 ## `bedrock`
 
-For connecting to Amazon Bedrock. One `bedrock` provider can serve models over the Anthropic Messages API or the OpenAI-compatible APIs — the wire protocol is inferred per model from the Bedrock model ID, so Claude, GPT, and Kimi models can share a single provider entry.
+For connecting to Amazon Bedrock. One `bedrock` provider can serve models over the Anthropic Messages API or the OpenAI-compatible APIs — the wire protocol is inferred per model from the Bedrock model ID, so Claude, GPT, and XY Code models can share a single provider entry.
 
 ### Authentication
 
@@ -192,7 +192,6 @@ Bedrock model IDs use the form `<vendor>.<model>`, optionally with a cross-regio
 - `anthropic.*` → Anthropic Messages API
 - `openai.gpt-oss*` → OpenAI Chat Completions API (the only OpenAI API these open-weight models serve on `bedrock-runtime`)
 - other `openai.*` → OpenAI Responses API (the only API GPT-6 / GPT-5.6 models serve; OpenAI's preferred direction)
-- `moonshotai.*` / `moonshot.*` → OpenAI Chat Completions API (recommended on the Kimi model cards)
 
 Any other prefix defaults to the OpenAI Chat Completions API. To pick a different API for a model that serves more than one, set `protocol` on the model alias explicitly:
 
@@ -212,10 +211,10 @@ provider = "bedrock"
 model = "openai.gpt-oss-120b-1:0"     # infers the OpenAI Chat Completions API
 max_context_size = 128000
 
-[models."kimi-k3-responses"]
+[models."xycode-k3-responses"]
 provider = "bedrock"
-model = "global.moonshotai.kimi-k3"
-protocol = "openai_responses"         # explicit override: Kimi K3 also serves the Responses API
+model = "global.xycode-k3"
+protocol = "openai_responses"         # explicit override: XY Code K3 also serves the Responses API
 max_context_size = 1000000
 ```
 
@@ -238,7 +237,7 @@ GOOGLE_CLOUD_LOCATION = "us-central1"
 
 ```sh
 gcloud auth application-default login   # one-time authentication
-kimi
+xycode
 ```
 
 To route Vertex requests through a custom (e.g. proxied) endpoint, set `base_url` (or the `GOOGLE_VERTEX_BASE_URL` env var); when omitted, the SDK default regional `*-aiplatform.googleapis.com` host is used. A trailing `/v1beta1` is stripped before the request. The SDK appends `/v1beta1/publishers/google/models/…` itself.

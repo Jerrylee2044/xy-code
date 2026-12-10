@@ -3,13 +3,13 @@
   <id>com.xycode.code.desktop</id>
   <name>XY Code</name>
   <summary>Everything you love about XY Code, now on desktop</summary>
-  <developer id="ai.moonshot">
-    <name>Moonshot AI</name>
+  <developer id="com.xy-code">
+    <name>XY Code</name>
   </developer>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>LicenseRef-proprietary</project_license>
   <launchable type="desktop-id">xy-code.desktop</launchable>
-  <url type="homepage">https://xycode.com/code</url>
+  <url type="homepage">https://github.com/Jerrylee2044/xy-code</url>
   <icon type="stock">xy-code</icon>
   <categories>
     <category>Development</category>

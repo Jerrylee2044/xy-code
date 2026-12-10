@@ -10,9 +10,9 @@
 
 | 平台 | 默认目录 |
 | --- | --- |
-| macOS | `/Library/Application Support/Kimi/Code/` |
-| Linux | `/etc/kimi/code/` |
-| Windows | `C:\Program Files\Kimi\Code\` |
+| macOS | `/Library/Application Support/XYCode/Code/` |
+| Linux | `/etc/xycode/code/` |
+| Windows | `C:\Program Files\XY Code\Code\` |
 
 受管根目录路径固定由操作系统决定，不能通过环境变量或用户配置修改，防止普通用户将查找路径重定向到空目录以绕过管控。Windows 下 `C:\Program Files` 默认仅管理员可写，普通用户无法预先创建或篡改受管目录，因此无需读取环境变量或启动子进程做 ACL 校验。受管目录和文件仍须通过[信任校验](#信任校验与失败语义)。即使会话绑定了[远程环境](../guides/remote-environment.md)，受管目录也始终从运行 XY Code 引擎的**本机**文件系统读取。
 
@@ -30,7 +30,7 @@
 ├── AGENTS.md             # 组织指令主文件
 ├── rules/*.md            # 组织指令分片，按文件名排序拼接在 AGENTS.md 之后
 ├── mcp.json              # 受管 MCP 来源（{ "mcpServers": { ... } }）
-└── plugins/<dir>/        # 受管插件包（kimi.plugin.json 或 .kimi-plugin/plugin.json）
+└── plugins/<dir>/        # 受管插件包（xy-code.plugin.json 或 .xycode-plugin/plugin.json）
 ```
 
 加载遵循以下规则：
@@ -204,7 +204,7 @@ hook 的完整输入输出协议、退出码 `2` 阻断语义见 [Hooks](../cust
 
 | 字段 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `allow_managed_only` | `boolean` | `false` | 设为 `true` 时仅加载受管目录 `plugins/` 下的插件，忽略用户 `~/.xy-code/plugins/installed.json` 中的自装插件以及内置能力（如 `kimi-cu`、`kimi-webbridge`）的自动安装 |
+| `allow_managed_only` | `boolean` | `false` | 设为 `true` 时仅加载受管目录 `plugins/` 下的插件，忽略用户 `~/.xy-code/plugins/installed.json` 中的自装插件以及内置能力（如 `xy-code-cu`、`xy-code-webbridge`）的自动安装 |
 | `allowed_plugins` | `array<string>` | — | 允许的插件 ID 白名单，对所有来源（含受管插件）生效 |
 | `denied_plugins` | `array<string>` | — | 拒绝的插件 ID 黑名单，对所有来源（含受管插件）生效，优先于 `allowed_plugins` |
 
@@ -304,7 +304,7 @@ MCP 来源优先级从低到高如下（同名 server 由高优先级来源接�
 
 ## 受管插件：`plugins/`
 
-管理员可以把标准[插件包](../customization/plugins.md)直接放入 `<osManagedRoot>/plugins/<dir>/`，每个直属子目录是一个插件根目录，包含 `kimi.plugin.json` 或 `.kimi-plugin/plugin.json` 清单。XY Code 原地只读加载这些插件，不会把它们复制到 `~/.xy-code`，也不会写入用户的 `plugins/installed.json`。
+管理员可以把标准[插件包](../customization/plugins.md)直接放入 `<osManagedRoot>/plugins/<dir>/`，每个直属子目录是一个插件根目录，包含 `xy-code.plugin.json` 或 `.xycode-plugin/plugin.json` 清单。XY Code 原地只读加载这些插件，不会把它们复制到 `~/.xy-code`，也不会写入用户的 `plugins/installed.json`。
 
 ### 冲突与只读保护
 

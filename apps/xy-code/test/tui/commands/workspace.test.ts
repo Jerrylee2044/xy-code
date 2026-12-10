@@ -34,7 +34,7 @@ function makeWorkspaces(): readonly ManagedWorkspace[] {
       key: 'business:biz-1',
       target: { kind: 'business', businessId: 'biz-1' },
       businessId: 'biz-1',
-      name: 'Moonshot Enterprise',
+      name: 'Example Enterprise',
       status: 'STATUS_ACTIVE',
       kindLabel: 'Business workspace',
       current: false,
@@ -76,7 +76,7 @@ function createHostStub(overrides: {
       handleBusinessMembershipRevoked: vi.fn(),
       waitForRevocationLogout: vi.fn(async () => {}),
       switchWorkspace: vi.fn(async () => ({
-        displayName: 'Moonshot Enterprise',
+        displayName: 'Example Enterprise',
       })),
     },
     setAppState: vi.fn(),
@@ -147,11 +147,11 @@ describe('handleWorkspaceCommand', () => {
 
     expect(host.authFlow.switchWorkspace).toHaveBeenCalledWith(
       { kind: 'business', businessId: 'biz-1' },
-      expect.objectContaining({ businessId: 'biz-1', name: 'Moonshot Enterprise' }),
+      expect.objectContaining({ businessId: 'biz-1', name: 'Example Enterprise' }),
     );
     expect(stopSpinner).toHaveBeenCalledWith({
       ok: true,
-      label: 'Switched to Moonshot Enterprise. Usage will be billed accordingly.',
+      label: 'Switched to Example Enterprise. Usage will be billed accordingly.',
     });
   });
 
@@ -200,7 +200,7 @@ describe('handleWorkspaceCommand', () => {
             key: 'business:biz-1',
             target: { kind: 'business', businessId: 'biz-1' },
             businessId: 'biz-1',
-            name: 'Moonshot Enterprise',
+            name: 'Example Enterprise',
             status: 'STATUS_ACTIVE',
             kindLabel: 'Business workspace',
             current: true,

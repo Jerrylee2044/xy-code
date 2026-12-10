@@ -64,7 +64,7 @@ XY Code CLI 按作用域发现 Agent 文件，作用域越具体，优先级越�
 - `$XY_CODE_HOME/agents/`（默认：`~/.xy-code/agents/`）
 - `~/.agents/agents/`
 
-Kimi 专属的用户 Agent 目录随 `XY_CODE_HOME` 移动，通用的 `~/.agents/agents/` 目录留在真实用户目录下，便于跨工具共享。
+XY Code 专属的用户 Agent 目录随 `XY_CODE_HOME` 移动，通用的 `~/.agents/agents/` 目录留在真实用户目录下，便于跨工具共享。
 
 **项目级**：项目根目录指从工作目录向上查找、最近的包含 `.git` 的目录。可用位置：
 
@@ -193,7 +193,7 @@ SYSTEM.md 是纯 Markdown 正文，不需要也不读取 Frontmatter。文件缺
 内置默认提示词已经包含 `${plugin_sections}`；当 `${base_prompt}` 已展开为该提示词时，不要再重复加入此变量。利用这些变量可以重建内置提示词的骨架，例如：
 
 ```markdown
-You are Kimi, running at ${cwd} on ${os}.
+You are XY Code, running at ${cwd} on ${os}.
 
 ${agents_md}
 
@@ -206,7 +206,7 @@ ${plugin_sections}
 
 企业工作区的管理员可以下发组织级系统提示词。登录企业工作区后，XY Code 会在创建新会话时固化当前已获取的组织指令版本，并将同一版本应用到 main agent 及其派发的 subagent；恢复旧会话时继续使用该会话创建时的版本。组织指令优先于个人和项目指令，不需要本地配置。
 
-全局 Kimi 专属指令可放在 `$XY_CODE_HOME/AGENTS.md`（默认：`~/.xy-code/AGENTS.md`）。当你用 `XY_CODE_HOME` 移动数据根时，这份全局指令文件也会一起移动。跨工具通用指令仍可放在真实 OS home 下的 `~/.agents/AGENTS.md`，项目级指令仍放在项目目录中，例如 `.xy-code/AGENTS.md` 或 `AGENTS.md`。
+全局 XY Code 专属指令可放在 `$XY_CODE_HOME/AGENTS.md`（默认：`~/.xy-code/AGENTS.md`）。当你用 `XY_CODE_HOME` 移动数据根时，这份全局指令文件也会一起移动。跨工具通用指令仍可放在真实 OS home 下的 `~/.agents/AGENTS.md`，项目级指令仍放在项目目录中，例如 `.xy-code/AGENTS.md` 或 `AGENTS.md`。
 
 ## 会话目录中的存储位置
 

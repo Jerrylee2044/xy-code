@@ -7,8 +7,8 @@ Plugins 把可复用的 XY Code CLI 能力打包成可安装单元：可以添�
 在 TUI 中运行 `/plugins` 打开 plugin 管理器，面板内有四个 tab：
 
 - **Installed**：管理已安装的 plugin
-- **Official**：Kimi 官方 marketplace plugin
-- **Curated**：默认 marketplace 中来自 Kimi 合作伙伴的第三方 plugin
+- **Official**：XY Code 官方 marketplace plugin
+- **Curated**：默认 marketplace 中来自 XY Code 合作伙伴的第三方 plugin
 - **Custom**：从 URL 安装
 
 滚动列表或切换 tab 时，面板宽高保持不变。使用 `↑` / `↓` 逐项浏览较长的 plugin 目录。Official 和 Curated 中的简介最多显示三行，不再显示 ID、分类和 keywords 元数据行。
@@ -84,11 +84,11 @@ Marketplace 条目还可以通过 `clients`（`desktop`、`cli` 或两者）和 
 
 ## 官方插件
 
-官方插件是 Kimi 官方维护的 plugin 和内置产品能力，目前有以下三种：
+官方插件是 XY Code 官方维护的 plugin 和内置产品能力，目前有以下三种：
 
-- **[Kimi Datasource](#kimi-datasource)**：用自然语言查询金融行情、财经资讯、宏观经济、企业工商、学术文献、法律法规和国际组织官方数据
-- **[Kimi Browser Extension](#kimi-browser-extension)**：让 AI 直接操控你自己的浏览器，完成各类网页操作
-- **[Kimi Computer Use](#kimi-computer-use)**：让 AI 操作你的桌面应用（macOS 和 Windows）
+- **[XY Code Datasource](#xy-code-datasource)**：用自然语言查询金融行情、财经资讯、宏观经济、企业工商、学术文献、法律法规和国际组织官方数据
+- **[XY Code Browser Extension](#xy-code-browser-extension)**：让 AI 直接操控你自己的浏览器，完成各类网页操作
+- **[XY Code Computer Use](#xycode-computer-use)**：让 AI 操作你的桌面应用（macOS 和 Windows）
 
 ### 安装与升级
 
@@ -99,14 +99,14 @@ Marketplace 条目还可以通过 `clients`（`desktop`、`cli` 或两者）和 
 3. 安装完成后运行 `/reload` 或 `/new` 激活
 
 ::: info 说明
-Kimi Browser Extension 分两步安装：完成上述步骤后，还需要[安装浏览器扩展](#install-the-browser-extension)才能使用。
+XY Code Browser Extension 分两步安装：完成上述步骤后，还需要[安装浏览器扩展](#install-the-browser-extension)才能使用。
 :::
 
 官方插件不会自动更新，使用旧版时会提示更新。升级到新版本只需重复上述安装步骤。
 
-### Kimi Datasource <Badge type="tip" text="v3.4.0" />
+### XY Code Datasource <Badge type="tip" text="v3.4.0" />
 
-Kimi Datasource 是 XY Code 官方数据插件。用自然语言直接查询金融行情、财经资讯、宏观经济、企业工商、学术文献、中国法律法规和国际组织官方数据，无需手动调用接口或申请数据账号。
+XY Code Datasource 是 XY Code 官方数据插件。用自然语言直接查询金融行情、财经资讯、宏观经济、企业工商、学术文献、中国法律法规和国际组织官方数据，无需手动调用接口或申请数据账号。
 
 数据来源包括世界银行、IMF、OECD、FRED、WHO、FAO、国家统计局、Wind、S&P Capital IQ、SEC EDGAR、财新、新华财经、恒生聚源等权威机构与知名数据库，信源可溯源。
 
@@ -115,7 +115,7 @@ Kimi Datasource 是 XY Code 官方数据插件。用自然语言直接查询金�
 #### 使用方式
 
 1. 直接用自然语言描述需求，XY Code 会自动调用数据能力
-2. 通过 `/skill:kimi-datasource:kimi-datasource` 明确触发数据查询 Skill
+2. 通过 `/skill:xy-code-datasource:xy-code-datasource` 明确触发数据查询 Skill
 
 #### 能做什么
 
@@ -171,98 +171,24 @@ Kimi Datasource 是 XY Code 官方数据插件。用自然语言直接查询金�
 - 技术指标（MACD、KDJ 等）及实时行情仅在交易时段内可用
 - AI 输出内容仅供参考，不构成任何投资或商业决策建议
 
-<a id="kimi-webbridge"></a>
-
-### Kimi Browser Extension <Badge type="tip" text="v2.0.11" />
-
-Kimi Browser Extension 让 AI 直接操控你的浏览器，带着你的登录状态和 Cookie 打开网页、阅读内容、点击按钮、填写表单、截图保存，把重复的网页操作交给它完成。产品介绍见 [Kimi Browser Extension 官网](https://www.kimi.com/products/kimi-browser-extension)。
-
-<a id="install-the-browser-extension"></a>
-
-#### 安装浏览器扩展
-
-通过 `/plugins` 安装后，还需要在浏览器中安装 Kimi Browser Extension 扩展才能使用。有两种安装方式：
-
-**方式一：应用商店安装（推荐）**
-
-打开 [Chrome 应用商店](https://chromewebstore.google.com/detail/kimi-webbridge/fldmhceldgbpfpkbgopacenieobmligc) 或 [Edge 应用商店](https://microsoftedge.microsoft.com/addons/detail/kimi-webbridge/bnlffdbcfnanfbknnlaflhlhkocccckg)，点击添加即可。
-
-**方式二：手动安装**
-
-无法访问应用商店时使用这种方式，按以下步骤操作：
-
-1. [下载扩展安装包](https://kimi-web-img.moonshot.cn/webbridge/latest/extension/kimi-webbridge-extension.zip) 并解压
-2. 在浏览器地址栏输入 `chrome://extensions/` 打开扩展管理页，开启右上角的**开发者模式**
-
-   ![开启开发者模式](../../media/webbridge-dev-mode.jpeg)
-
-3. 点击左上角的**加载未打包的扩展程序**，选择解压后的 `kimi-webbridge-extension` 文件夹
-
-   ![加载未打包的扩展程序](../../media/webbridge-load-unpacked.jpeg)
-
-4. 安装完成后，浏览器工具栏会出现 Kimi Browser Extension 图标，即表示安装成功
-
-   ![工具栏出现 Kimi Browser Extension 图标](../../media/webbridge-install-success.jpeg)
-
-#### 能做什么
-
-- **网页操作自动化**：你说话，AI 帮你点网页、填表单、读内容、截图，把重复性的网页操作交给它
-- **社媒热点选题**：自动浏览 X（Twitter）、微博、小红书的热门话题，筛选你感兴趣的方向，逐个打开高赞内容截图、提取核心观点，整理成素材库并给出选题建议
-- **求职信息搜集**：在招聘网站按条件筛选岗位（关键词、城市、岗位类型），把岗位名称、链接、公司、薪资、投递方式整理成表格
-- **竞品分析**：自动在多个 AI 产品间批量发问并采集回答，生成横向对比报告
-- **机票比价**：在多个旅行平台查询同一行程，按价格排序记录航司、起降时间和原始链接，给出推荐方案
-
-### Kimi Computer Use <Badge type="tip" text="v0.5.4" />
-
-Kimi Computer Use 让 AI 直接操作你的桌面应用，可以完成点击、拖拽、滚动、输入等操作。macOS 版全程在后台静默运行，不抢占你的鼠标；少量弹窗操作仍会唤起前台 App。Windows 版的差异见 [Windows 版注意事项](#windows-版注意事项)。
-
-#### 授权（macOS）
-
-安装后首次使用时，Kimi Computer Use 会弹出授权窗口，按照提示操作即可：
-
-1. 点击**辅助功能**和**屏幕录制**右侧的**去授权**，在系统设置中开启这两项权限。前者用于执行点击、输入与滚动，后者用于读取屏幕内容、识别需要操作的位置。
-2. 在**接入本地 Agent**中打开 **XY Code** 开关，重启 XY Code 后生效。
-
-<div style="max-width: 380px; margin: 0 auto;">
-
-![Kimi Computer Use 授权窗口](../../media/kimi-computer-use-auth.jpeg)
-
-</div>
-
-#### Windows 版注意事项
-
-- **会短暂占用键鼠**：Windows 版无法像 macOS 版那样稳定地全程后台输入，执行操作时可能短暂激活目标窗口并使用你的鼠标键盘
-- **系统要求**：Windows 10 version 1903（Build 18362）或更新版本 / Windows 11，x64；需要真实交互式桌面会话，Windows Server 需要 Desktop Experience
-- **无需额外授权**：Windows 不需要 macOS 那样的**辅助功能**和**屏幕录制**权限
-- **权限对等**：目标应用以管理员权限运行时，KimiCU 也需要以同等权限运行
-
-#### 能做什么
-
-- **在桌面软件整理和录入信息**：让 AI 把散落在各处的信息整理进备忘录、表格或笔记软件，不用手动逐条输入
-- **测试网站和应用流程**：将重复的测试步骤交给 AI，截图确认渲染和跳转是否正常
-- **处理重复操作**：反复打开、复制、粘贴、检查类型的工作，让 AI 在后台静默完成，不抢占鼠标
-- **操作无接口的软件**：操作没有 CLI 或 API 的桌面端应用，例如把剪映里这段视频的片头剪掉三秒再导出
-
-::: warning 注意
-涉及资金、账号和对外发布的操作不建议使用此能力。
-:::
+<a id="xy-code-webbridge"></a>
 
 ## Plugin manifest
 
 Plugin 是一个带 manifest 的目录或 zip 文件。Manifest 可以放在以下任一位置：
 
 ```text
-<plugin_root>/kimi.plugin.json
-<plugin_root>/.kimi-plugin/plugin.json
+<plugin_root>/xy-code.plugin.json
+<plugin_root>/.xycode-plugin/plugin.json
 ```
 
-两个文件同时存在时，以 `kimi.plugin.json` 为准。
+两个文件同时存在时，以 `xy-code.plugin.json` 为准。
 
 示例：
 
 ```json
 {
-  "name": "kimi-finance",
+  "name": "xy-code-finance",
   "version": "1.0.0",
   "description": "Finance data and analysis workflows for XY Code CLI",
   "skills": "./skills/",
@@ -271,7 +197,7 @@ Plugin 是一个带 manifest 的目录或 zip 文件。Manifest 可以放在以�
     "skill": "using-finance"
   },
   "interface": {
-    "displayName": "Kimi Finance",
+    "displayName": "XY Code Finance",
     "shortDescription": "Market data and financial analysis workflows"
   }
 }
@@ -343,17 +269,17 @@ Plugin 通过 `systemPrompt` 和 `systemPromptPath` 两个字段向 Agent 的系
 下面是一个最小完整例子，插件目录结构：
 
 ```text
-kimi-finance/
-  kimi.plugin.json
+xy-code-finance/
+  xy-code.plugin.json
   commands/
     report.md
 ```
 
-manifest（`kimi.plugin.json`）用 `commands` 字段指出命令文件的位置：
+manifest（`xy-code.plugin.json`）用 `commands` 字段指出命令文件的位置：
 
 ```json
 {
-  "name": "kimi-finance",
+  "name": "xy-code-finance",
   "version": "1.0.0",
   "commands": "./commands/"
 }
@@ -372,10 +298,10 @@ description: 拉取指定股票的财报并总结
 安装并启用后，在对话里输入：
 
 ```text
-/kimi-finance:report TSLA
+/xy-code-finance:report TSLA
 ```
 
-Kimi 会把正文里的 `$ARGUMENTS` 替换成 `TSLA`，再执行这段提示词。三处细节分述如下。
+XY Code 会把正文里的 `$ARGUMENTS` 替换成 `TSLA`，再执行这段提示词。三处细节分述如下。
 
 ### 声明命令（`commands` 字段）
 
@@ -394,7 +320,7 @@ Kimi 会把正文里的 `$ARGUMENTS` 替换成 `TSLA`，再执行这段提示词
 
 ### 调用命令与传参
 
-命令自动以插件 id 作前缀注册成 `<插件名>:<命令名>`，所以上面的命令实际叫 `/kimi-finance:report`，不同插件的同名命令因此不会冲突。
+命令自动以插件 id 作前缀注册成 `<插件名>:<命令名>`，所以上面的命令实际叫 `/xy-code-finance:report`，不同插件的同名命令因此不会冲突。
 
 命令后输入的文字会替换正文里的 `$ARGUMENTS`。若正文没写 `$ARGUMENTS` 却传了参数，参数不会丢弃，而是以 `ARGUMENTS: <你输入的内容>` 追加到正文末尾。
 
@@ -404,7 +330,7 @@ Plugin Skills 使用与普通 [Agent Skills](./skills.md) 相同的 `SKILL.md` �
 
 ```text
 my-plugin/
-  kimi.plugin.json
+  xy-code.plugin.json
   skills/
     using-my-plugin/
       SKILL.md
@@ -424,7 +350,7 @@ Plugin 可以携带自定义 Agent：在 manifest 的 `agents` 字段里声明�
 
 ```text
 my-plugin/
-  kimi.plugin.json
+  xy-code.plugin.json
   agents/
     reviewer.md
 ```
@@ -442,7 +368,7 @@ Stdio server（本地命令）：
   "mcpServers": {
     "finance": {
       "command": "uvx",
-      "args": ["kimi-finance-mcp"]
+      "args": ["xy-code-finance-mcp"]
     }
   }
 }
@@ -465,10 +391,10 @@ HTTP server（远程服务）：
 Plugin MCP servers 会在 `/reload` 后或新会话中启动。启用或禁用某个 server：
 
 ```sh
-/plugins mcp disable kimi-finance finance
+/plugins mcp disable xy-code-finance finance
 /reload
 
-/plugins mcp enable kimi-finance finance
+/plugins mcp enable xy-code-finance finance
 /reload
 ```
 

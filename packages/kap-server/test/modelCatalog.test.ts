@@ -402,7 +402,7 @@ describe('server-v2 /api/v1 model/provider catalog', () => {
       changed: [
         { provider_id: 'managed:xy-code', provider_name: 'XY Code', added: 2, removed: 1 },
       ],
-      unchanged: ['moonshot-cn'],
+      unchanged: ['example-platform'],
       failed: [],
     }));
     const seeds = [[IProviderDiscoveryService, discoveryStub(refreshProviderModels)]] as unknown as ScopeSeed;

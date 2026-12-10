@@ -146,4 +146,3 @@ defaultCwd = 'C:\work\project'
 ## 下一步
 
 - [`environments` 配置参考](../configuration/config-files.md#environments)：查看全部字段。
-- [远程控制](./remote-control.md)：从手机或另一台电脑查看进度、处理审批并继续操控本机会话。

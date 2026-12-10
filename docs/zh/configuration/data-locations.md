@@ -16,11 +16,11 @@ XY Code CLI 把配置文件、会话历史、登录凭据、诊断日志等运�
 export XY_CODE_HOME="$HOME/.config/xy-code"
 ```
 
-设置后，配置、会话、日志、OAuth 凭据、Kimi 专属用户级 Skills、全局 `AGENTS.md` 等 **XY Code 数据**都会落到新路径下。`XY_CODE_HOME` 的完整说明见[环境变量](./env-vars.md)。
+设置后，配置、会话、日志、OAuth 凭据、XY Code 专属用户级 Skills、全局 `AGENTS.md` 等 **XY Code 数据**都会落到新路径下。`XY_CODE_HOME` 的完整说明见[环境变量](./env-vars.md)。
 
 ::: tip 提示
 
-**通用 `.agents` 资源**仍放在真实 OS home 下，以便跨工具共享。例如，用户级通用 Skills 仍位于 `~/.agents/skills/`，而 Kimi 专属用户级 Skills 会随 `XY_CODE_HOME` 移动到 `$XY_CODE_HOME/skills/`。
+**通用 `.agents` 资源**仍放在真实 OS home 下，以便跨工具共享。例如，用户级通用 Skills 仍位于 `~/.agents/skills/`，而 XY Code 专属用户级 Skills 会随 `XY_CODE_HOME` 移动到 `$XY_CODE_HOME/skills/`。
 :::
 
 ## 目录结构
@@ -29,9 +29,9 @@ export XY_CODE_HOME="$HOME/.config/xy-code"
 $XY_CODE_HOME  （默认 ~/.xy-code）
 ├── config.toml             # 用户配置
 ├── tui.toml                # 终端界面偏好（含自动更新开关）
-├── AGENTS.md               # 全局 Kimi 专属 Agent 指令（可选）
+├── AGENTS.md               # 全局 XY Code 专属 Agent 指令（可选）
 ├── mcp.json                # 用户级 MCP server 声明（可选）
-├── skills/                 # Kimi 专属用户级 Skills（可选）
+├── skills/                 # XY Code 专属用户级 Skills（可选）
 ├── plugins/
 │   ├── installed.json      # 已安装 plugin 记录与启用状态
 │   └── managed/            # zip/本地路径安装的 plugin 副本
@@ -43,7 +43,7 @@ $XY_CODE_HOME  （默认 ~/.xy-code）
 │       └── <key>-<suffix>.json
 ├── sessions/               # 会话数据（详见下文）
 │   └── <workDirKey>/<sessionId>/
-├── worktrees/              # Kimi 托管的 Git worktree
+├── worktrees/              # XY Code 托管的 Git worktree
 │   └── <repoKey>/<name>/
 ├── locks/
 │   └── sessions/           # 客户端写会话期间持有的跨进程占用锁
@@ -67,12 +67,12 @@ $XY_CODE_HOME  （默认 ~/.xy-code）
 
 - **`config.toml`**：主运行时配置，存放供应商、模型、循环控制等用户级设置。详见[配置文件](./config-files.md)。
 - **`tui.toml`**：终端界面客户端偏好，包括自动更新开关 `[upgrade].auto_install`（默认开启）。可在 `/settings` 关闭，或手动设为 `auto_install = false`。
-- **`AGENTS.md`**：全局 Kimi 专属 Agent 指令。该文件会随 `XY_CODE_HOME` 移动；跨工具通用指令仍可放在 `~/.agents/AGENTS.md`。
+- **`AGENTS.md`**：全局 XY Code 专属 Agent 指令。该文件会随 `XY_CODE_HOME` 移动；跨工具通用指令仍可放在 `~/.agents/AGENTS.md`。
 - **`mcp.json`**：用户级 MCP server 声明，启动时与项目内的 `.xy-code/mcp.json` 合并加载。详见 [MCP](../customization/mcp.md)。
-- **`skills/`**：Kimi 专属用户级 Skills。该目录会随 `XY_CODE_HOME` 移动；跨工具通用 Skills 仍可放在 `~/.agents/skills/`。详见 [Agent Skills](../customization/skills.md)。
+- **`skills/`**：XY Code 专属用户级 Skills。该目录会随 `XY_CODE_HOME` 移动；跨工具通用 Skills 仍可放在 `~/.agents/skills/`。详见 [Agent Skills](../customization/skills.md)。
 - **`plugins/installed.json`**：记录已安装的 plugin、每个 plugin 的启用状态，以及通过 `/plugins` 或 `/plugins mcp disable|enable` 修改的 MCP server 能力状态。本地路径和 zip URL 安装的文件会复制到 `plugins/managed/<id>/`。详见 [Plugins](../customization/plugins.md)。
 - **`credentials/`**：OAuth 凭据目录，权限 `0o700`（目录）/ `0o600`（文件），仅当前用户可读写。托管供应商凭据存为 `credentials/<name>.json`，MCP server 凭据存在 `credentials/mcp/` 子目录下。凭据写入使用原子流程（tmp → fsync → rename）防止写损。
-- **`worktrees/`**：Kimi 托管的 [Git worktree](../guides/worktrees.md)，按 `worktrees/<repoKey>/<name>/` 存放。建议通过 `/worktree` 或退出提示删除，避免残留 Git worktree 记录。
+- **`worktrees/`**：XY Code 托管的 [Git worktree](../guides/worktrees.md)，按 `worktrees/<repoKey>/<name>/` 存放。建议通过 `/worktree` 或退出提示删除，避免残留 Git worktree 记录。
 
 ## 会话数据
 
@@ -100,7 +100,7 @@ $XY_CODE_HOME  （默认 ~/.xy-code）
 - **`logs/xy-code.log`**（全局）：记录启动、登录、导出等跨会话事件。
 - **`<sessionDir>/logs/xy-code.log`**（会话级）：记录单个会话内的诊断事件。
 
-报 bug 时，优先用 `xycode export` 导出相关会话（详见 [xycode 命令](../reference/kimi-command.md)）；会话日志默认包含在导出包里。不想分享全局日志时加 `--no-include-global-log`。
+报 bug 时，优先用 `xycode export` 导出相关会话（详见 [xycode 命令](../reference/xycode-command.md)）；会话日志默认包含在导出包里。不想分享全局日志时加 `--no-include-global-log`。
 
 `updates/` 下的文件（`latest.json`、`install.json`、`install.lock`、`rollout.log`）由自动更新机制维护，通常无需手动编辑。`rollout.log` 记录每次更新检查命中的灰度分批情况，可用于排查设备何时能收到新版本。
 
@@ -124,9 +124,9 @@ $XY_CODE_HOME  （默认 ~/.xy-code）
 | 清除供应商 OAuth 登录态 | 运行 `/logout`，或删除对应的 `credentials/<name>.json` |
 | 清除 MCP server OAuth 登录态 | 删除 `credentials/mcp/`（`/logout` 不会清理 MCP 凭据） |
 | 移除用户级 MCP 声明 | 删除 `$XY_CODE_HOME/mcp.json`（默认为 `~/.xy-code/mcp.json`） |
-| 清理全局 Kimi 专属 Agent 指令 | 删除 `$XY_CODE_HOME/AGENTS.md`（默认为 `~/.xy-code/AGENTS.md`） |
+| 清理全局 XY Code 专属 Agent 指令 | 删除 `$XY_CODE_HOME/AGENTS.md`（默认为 `~/.xy-code/AGENTS.md`） |
 | 清理 plugin 安装记录 | 删除 `$XY_CODE_HOME/plugins/`（本地 plugin 源码不受影响） |
-| 清空 Kimi 专属用户级 Skills | 删除 `$XY_CODE_HOME/skills/`（默认为 `~/.xy-code/skills/`） |
+| 清空 XY Code 专属用户级 Skills | 删除 `$XY_CODE_HOME/skills/`（默认为 `~/.xy-code/skills/`） |
 
 ## 下一步
 

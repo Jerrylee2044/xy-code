@@ -1,21 +1,21 @@
 <script setup lang="ts">
-import logoUrl from '../Kimi.png'
+import logoUrl from '../XYCode.png'
 
 withDefaults(defineProps<{ size?: number }>(), { size: 56 })
 </script>
 
 <template>
   <img
-    class="KimiLogo"
+    class="XYCodeLogo"
     :src="logoUrl"
     :width="size"
     :height="size"
-    alt="Kimi"
+    alt="XY Code"
   />
 </template>
 
 <style scoped>
-.KimiLogo {
+.XYCodeLogo {
   display: block;
   object-fit: contain;
 }

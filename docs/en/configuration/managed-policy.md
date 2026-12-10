@@ -10,9 +10,9 @@ The managed root directory is a local system directory that holds all organizati
 
 | Platform | Default directory |
 | --- | --- |
-| macOS | `/Library/Application Support/Kimi/Code/` |
-| Linux | `/etc/kimi/code/` |
-| Windows | `C:\Program Files\Kimi\Code\` |
+| macOS | `/Library/Application Support/XYCode/Code/` |
+| Linux | `/etc/xycode/code/` |
+| Windows | `C:\Program Files\XY Code\Code\` |
 
 The managed root path is fixed per operating system and cannot be changed through environment variables or user configuration, preventing regular users from redirecting lookups to an empty directory to bypass enforcement. On Windows, `C:\Program Files` is writable only by Administrators by default, so regular users cannot pre-create or modify the managed directory, and no environment-variable lookup or subprocess ACL check is needed. Managed directories and files must still pass [trust checks](#trust-checks-and-failure-semantics). Even when a session binds to a [remote environment](../guides/remote-environment.md), the managed directory is always read from the **local** filesystem running the XY Code engine.
 
@@ -30,7 +30,7 @@ All seven kinds of files and subdirectories under the managed root are optional:
 ├── AGENTS.md             # Primary organization instructions file
 ├── rules/*.md            # Organization instruction fragments, appended after AGENTS.md in file-name order
 ├── mcp.json              # Managed MCP source ({ "mcpServers": { ... } })
-└── plugins/<dir>/        # Managed plugin packages (kimi.plugin.json or .kimi-plugin/plugin.json)
+└── plugins/<dir>/        # Managed plugin packages (xy-code.plugin.json or .xycode-plugin/plugin.json)
 ```
 
 Loading follows these rules:
@@ -204,7 +204,7 @@ Restricts plugin sources and plugin IDs (normalized to lowercase before glob mat
 
 | Field | Type | Default | Description |
 | --- | --- | --- | --- |
-| `allow_managed_only` | `boolean` | `false` | When `true`, loads only plugins from the managed `plugins/` directory, ignoring user-installed plugins in `~/.xy-code/plugins/installed.json` and automatic installation of built-in capabilities (such as `kimi-cu` and `kimi-webbridge`) |
+| `allow_managed_only` | `boolean` | `false` | When `true`, loads only plugins from the managed `plugins/` directory, ignoring user-installed plugins in `~/.xy-code/plugins/installed.json` and automatic installation of built-in capabilities (such as `xy-code-cu` and `xy-code-webbridge`) |
 | `allowed_plugins` | `array<string>` | — | Allowed plugin ID list; applies to all sources, including managed plugins |
 | `denied_plugins` | `array<string>` | — | Denied plugin ID list; applies to all sources, including managed plugins, and takes precedence over `allowed_plugins` |
 
@@ -304,7 +304,7 @@ Setting an entry to `{ "enabled": false }` in managed `mcp.json` **globally veto
 
 ## Managed plugins: `plugins/`
 
-Administrators can place standard [plugin packages](../customization/plugins.md) directly under `<osManagedRoot>/plugins/<dir>/`, where each direct subdirectory is a plugin root containing a `kimi.plugin.json` or `.kimi-plugin/plugin.json` manifest. XY Code loads these plugins read-only in place: it never copies them into `~/.xy-code` and never writes them to the user's `plugins/installed.json`.
+Administrators can place standard [plugin packages](../customization/plugins.md) directly under `<osManagedRoot>/plugins/<dir>/`, where each direct subdirectory is a plugin root containing a `xy-code.plugin.json` or `.xycode-plugin/plugin.json` manifest. XY Code loads these plugins read-only in place: it never copies them into `~/.xy-code` and never writes them to the user's `plugins/installed.json`.
 
 ### Conflicts and read-only protection
 

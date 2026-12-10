@@ -99,7 +99,7 @@ function injectLinuxMetainfo(context) {
 module.exports = {
   appId: preview ? 'com.xycode.code.desktop.preview' : canary ? 'com.xycode.code.desktop.canary' : 'com.xycode.code.desktop',
   productName: preview ? 'XY Code Preview' : canary ? 'XY Code Canary' : 'XY Code',
-  copyright: 'Copyright © Moonshot AI',
+  copyright: 'Copyright © XY Code',
 
   afterPack: async (context) => {
     await embedTahoeIconCatalog(context);
@@ -219,7 +219,7 @@ module.exports = {
     category: 'Development',
     target: ['AppImage', 'deb', 'rpm'],
     artifactName,
-    maintainer: 'Moonshot AI',
+    maintainer: 'XY Code',
     executableName: canary ? 'xy-code-canary' : 'xy-code',
     ...(canary ? { icon: 'build/icon-canary.png' } : {}),
     description: 'XY Code Desktop - Everything you love about XY Code, now on desktop',

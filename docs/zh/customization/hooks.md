@@ -32,7 +32,7 @@ Hooks（钩子）是一种自动触发机制：你预先告诉 XY Code CLI"每�
 [[hooks]]
 event = "Notification"           # 触发时机：后台任务状态变化时
 matcher = "task\\.completed"     # 只关心"已完成"的通知
-command = "terminal-notifier -title Kimi -message 'Task done'"
+command = "terminal-notifier -title XY Code -message 'Task done'"
 ```
 
 保存配置后，运行中的会话也会自动加载新规则（需保持文件监听开启），下次后台任务完成时就会弹出通知。

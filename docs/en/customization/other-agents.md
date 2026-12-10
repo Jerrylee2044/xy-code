@@ -1,14 +1,14 @@
 # Working with Other Agents
 
-XY Code CLI and the XY Code desktop app include a built-in **Kimi Agent Protocol (KAP)** local server, allowing other AI agents — such as Claude Code, Codex, and Cursor — to interact directly with your local XY Code: handing off sessions in either direction, organizing session history across workspaces, or assembling an Agent Team for multi-round plan discussions.
+XY Code CLI and the XY Code desktop app include a built-in **XY Code Agent Protocol (KAP)** local server, allowing other AI agents — such as Claude Code, Codex, and Cursor — to interact directly with your local XY Code: handing off sessions in either direction, organizing session history across workspaces, or assembling an Agent Team for multi-round plan discussions.
 
 ## Choosing an integration method
 
 | What you want to do | Protocol & usage | Characteristics |
 | --- | --- | --- |
-| Run one-shot tasks such as benchmarks or fire-and-collect prompts | `xycode -p` — see [Print mode](../reference/kimi-command.md#print-mode) | Executes a single unattended prompt and exits once finished. |
-| Embed XY Code into another client such as an IDE or custom client | ACP via `xycode acp` — see [XY Code ACP](../reference/kimi-acp.md) | Connects to ACP-capable editors (Zed, JetBrains, etc.), bound to the host window with editor-delegated file and terminal operations. |
-| Collaborate across agents or manage sessions | Kimi Agent Protocol (this guide) | Connects to your local XY Code for richer multi-turn workflows: bidirectional session handoff, cross-workspace session cleanup, and Agent-to-Agent discussions. |
+| Run one-shot tasks such as benchmarks or fire-and-collect prompts | `xycode -p` — see [Print mode](../reference/xycode-command.md#print-mode) | Executes a single unattended prompt and exits once finished. |
+| Embed XY Code into another client such as an IDE or custom client | ACP via `xycode acp` — see [XY Code ACP](../reference/xycode-acp.md) | Connects to ACP-capable editors (Zed, JetBrains, etc.), bound to the host window with editor-delegated file and terminal operations. |
+| Collaborate across agents or manage sessions | XY Code Agent Protocol (this guide) | Connects to your local XY Code for richer multi-turn workflows: bidirectional session handoff, cross-workspace session cleanup, and Agent-to-Agent discussions. |
 
 ## Prerequisites
 
@@ -24,12 +24,12 @@ You can install the `use-xy-code` Skill:
 Install via CLI:
 
 ```sh
-npx skills add https://code.kimi.ai/xy-code/skills/use-xy-code.md -g
+npx skills add https://code.xycode.ai/xy-code/skills/use-xy-code.md -g
 ```
 
 Install via your agent:
 
-> Read `https://code.kimi.ai/xy-code/skills/use-xy-code.md` and save it as a local `use-xy-code` skill.
+> Read `https://code.xycode.ai/xy-code/skills/use-xy-code.md` and save it as a local `use-xy-code` skill.
 
 ### Example 1: Session Handoff
 
@@ -51,9 +51,9 @@ Review recent sessions across workspaces, replace vague titles, and batch-archiv
 
 A minimal example — combine and adapt freely for your workflow:
 
-> Use the `use-xy-code` skill to discuss this plan with Kimi K3.1 Pro for up to 5 rounds, then bring me the conclusion.
+> Use the `use-xy-code` skill to discuss this plan with XY Code K3.1 Pro for up to 5 rounds, then bring me the conclusion.
 
 ## Related docs
 
-- [Print mode](../reference/kimi-command.md#print-mode) — one-shot runs, structured JSONL output, and exit codes
+- [Print mode](../reference/xycode-command.md#print-mode) — one-shot runs, structured JSONL output, and exit codes
 - [Using in IDEs](./ides.md) — connect Zed and JetBrains IDEs via `xycode acp`

@@ -161,7 +161,7 @@ AWS_REGION = "us-east-1"
 
 [models."bedrock/xycode"]
 provider = "bedrock"
-model = "global.moonshotai.xycode-k3"
+model = "global.xycode-k3"
 protocol = "openai"
 max_context_size = 1000000
 `;

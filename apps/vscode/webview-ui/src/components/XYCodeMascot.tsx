@@ -25,5 +25,5 @@ export function XYCodeMascot({ className }: { className?: string }) {
     return null;
   }
 
-  return <img src={logoUrl} alt="KIMI" className={className} aria-label="KIMI" />;
+  return <img src={logoUrl} alt="XY Code" className={className} aria-label="XY Code" />;
 }

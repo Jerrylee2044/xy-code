@@ -2,7 +2,7 @@
 
 XY Code Web 是 XY Code CLI 内置的浏览器图形界面：在终端运行 `xycode web`，就能在浏览器里新建会话、对话、处理审批、查看文件改动——界面更易读，会话和数据仍全部保存在你的本机。
 
-![XY Code Web 界面](../../media/kimi-web-ui.jpg)
+![XY Code Web 界面](../../media/xycode-web-ui.jpg)
 
 ## 开始使用
 
@@ -52,7 +52,6 @@ Stop:    Ctrl+C
 | `/compact` | 压缩当前会话上下文 |
 | `/tower` | [Tower 多 Agent 协作](./tower.md)（实验功能）；`/tower <base-branch>` 指定基准分支，但不发送任务目标 |
 | `/export` | 导出会话内容与故障排查日志为 ZIP |
-| `/remote-control` | 开启远程控制，从远程访问本地 Web 会话 |
 
 
 ## 与 CLI 的关系
@@ -82,7 +81,7 @@ Web 支持的斜杠命令见上文 [常用斜杠命令](#常用斜杠命令)，�
 ## 安全注意
 
 - **建议设置并列凭证**：绑定局域网地址后，额外设置 `XY_CODE_PASSWORD` 环境变量，服务端会对鉴权失败自动限流。
-- **不要彻底关闭鉴权**：`--dangerous-bypass-auth` 会关闭所有鉴权，任何能访问该端口的人都能控制你的会话、文件系统和 shell。仅在可信网络或自有鉴权代理之后使用，详见 [xycode 命令参考](../reference/kimi-command.md#xycode-web)。
+- **不要彻底关闭鉴权**：`--dangerous-bypass-auth` 会关闭所有鉴权，任何能访问该端口的人都能控制你的会话、文件系统和 shell。仅在可信网络或自有鉴权代理之后使用，详见 [xycode 命令参考](../reference/xycode-command.md#xycode-web)。
 
 
 ## 常见问题
@@ -105,7 +104,6 @@ Web 支持的斜杠命令见上文 [常用斜杠命令](#常用斜杠命令)，�
 
 ## 下一步
 
-- [print 模式](../reference/kimi-command.md#print-模式) — 单次执行、结构化输出与退出码
+- [print 模式](../reference/xycode-command.md#print-模式) — 单次执行、结构化输出与退出码
 - [与其他 Agent 协作](../customization/other-agents.md) — 从 Claude Code、Codex、Cursor 等 Agent 驱动与交接会话
-- [xycode 命令](../reference/kimi-command.md#xycode-web) — `xycode web` 的全部命令行选项
-- [远程控制](./remote-control.md) — 从公网任意设备远程查看和接管本机会话
+- [xycode 命令](../reference/xycode-command.md#xycode-web) — `xycode web` 的全部命令行选项

@@ -15,7 +15,7 @@ Preferred channel:
 
 Alternative channel:
 
-- Email: code@moonshot.ai (please include "[security]" in the subject)
+- Open a private security advisory at https://github.com/Jerrylee2044/xy-code/security/advisories/new
 
 ## What to Include
 

@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://github.com/moonshot-ai/xy-code/blob/main/apps/xy-code/src/tui/theme/theme-schema.json",
+  "$id": "https://github.com/Jerrylee2044/xy-code/blob/main/apps/xy-code/src/tui/theme/theme-schema.json",
   "title": "XY Code Custom Theme",
   "description": "Schema for XY Code TUI custom theme definitions",
   "type": "object",

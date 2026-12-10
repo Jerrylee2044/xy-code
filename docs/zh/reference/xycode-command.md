@@ -58,7 +58,7 @@ xycode <subcommand> [options]
 直接运行开启新会话：
 
 ```sh
-kimi
+xycode
 ```
 
 从上次中断的地方继续（自动找到当前目录最近的会话）：
@@ -128,7 +128,7 @@ xycode -p --agent reviewer "审查这个分支上的改动"
 xycode -p "总结当前仓库的改动"
 
 # 临时指定本次使用的模型
-xycode -m xy-code/kimi-for-coding -p "解释最近一次提交的 diff"
+xycode -m xy-code/xy-code-for-coding -p "解释最近一次提交的 diff"
 ```
 
 默认以纯文本输出，且输出与进度自动分离。最终回复正文写入 `stdout`，每段以 `• ` 开头，可直接重定向到文件或传给下游管道；思考过程、工具执行进度和结尾的会话恢复提示写入 `stderr`，不会混入结果文件。
@@ -192,7 +192,7 @@ xycode login
 
 ### `xycode acp`
 
-把 XY Code CLI 切换到 ACP（Agent Client Protocol）模式，在标准输入/输出上以 JSON-RPC 形式与 IDE 对话，让编辑器直接驱动 kimi 的会话和工具调用。通常不需要手动运行——IDE 会把它作为子进程入口启动。配置方式见[在 IDE 中使用](../customization/ides.md)，技术细节见 [xycode acp 参考](./kimi-acp.md)。
+把 XY Code CLI 切换到 ACP（Agent Client Protocol）模式，在标准输入/输出上以 JSON-RPC 形式与 IDE 对话，让编辑器直接驱动 xycode 的会话和工具调用。通常不需要手动运行——IDE 会把它作为子进程入口启动。配置方式见[在 IDE 中使用](../customization/ides.md)，技术细节见 [xycode acp 参考](./xycode-acp.md)。
 
 ```sh
 xycode acp
@@ -200,7 +200,7 @@ xycode acp
 
 ### `xycode web`
 
-在当前终端前台运行本地 Kimi 服务 —— 同一个进程同时挂载 REST + WebSocket API 与 web UI —— 并在服务就绪后用默认浏览器打开 web UI。命令收到 `SIGINT`、`SIGTERM` 或 `SIGHUP`（例如按 `Ctrl-C` 或关闭终端）时开始关闭。成功关闭时退出码为 `0`。清理失败时，即使关闭了服务日志，命令也会将错误写入 `stderr` 并以退出码 `1` 退出。关闭过程中再收到信号会立即退出，退出码为 `128` 加信号编号，例如再按一次 `Ctrl-C` 时为 `130`；两种情况下服务拉起的后台进程都会被结束。
+在当前终端前台运行本地 XY Code 服务 —— 同一个进程同时挂载 REST + WebSocket API 与 web UI —— 并在服务就绪后用默认浏览器打开 web UI。命令收到 `SIGINT`、`SIGTERM` 或 `SIGHUP`（例如按 `Ctrl-C` 或关闭终端）时开始关闭。成功关闭时退出码为 `0`。清理失败时，即使关闭了服务日志，命令也会将错误写入 `stderr` 并以退出码 `1` 退出。关闭过程中再收到信号会立即退出，退出码为 `128` 加信号编号，例如再按一次 `Ctrl-C` 时为 `130`；两种情况下服务拉起的后台进程都会被结束。
 
 服务运行时，`GET /api/v1/kap.md` 会返回当前版本的 KAP 接口说明，`GET /openapi.json` 会返回 REST OpenAPI 文档，`GET /asyncapi.json` 会返回本地 WebSocket 协议的 AsyncAPI 文档。在其他 Agent 中交互与交接会话见[与其他 Agent 协作](../customization/other-agents.md)。
 
@@ -222,7 +222,7 @@ xycode web --port 58628    # 指定绑定端口
 | `--dangerous-bypass-auth` | 关闭所有 REST 与 WebSocket 路由的 bearer token 鉴权，使 web UI 无需 token 即可连接；仅用于可信网络或自有鉴权代理之后 |
 | `--web-title <title>` | 自定义 web UI 的浏览器标签页标题；默认为工作区目录名 |
 | `--no-open` | 就绪后不自动打开浏览器 |
-| `--json` | 以机器可读模式启动：不自动打开浏览器，为当前进程生成一次性内存 token，就绪后向 `stdout` 输出单行 JSON，其中包含 `origin`、`ws_url`、`token`、`kimi_agent_protocol_version`；日志输出到 `stderr` |
+| `--json` | 以机器可读模式启动：不自动打开浏览器，为当前进程生成一次性内存 token，就绪后向 `stdout` 输出单行 JSON，其中包含 `origin`、`ws_url`、`token`、`xycode_agent_protocol_version`；日志输出到 `stderr` |
 
 `xycode web` 默认只绑定本机 loopback 地址，并在启动横幅中打印 bearer token；web UI 通过 URL 的 `#token=` 片段自动完成鉴权。
 
@@ -253,8 +253,7 @@ xycode app ~/project
 
 ### `xycode install-desktop`
 
-打印 XY Code 桌面端页面地址并在默认浏览器中打开，无需离开终端即可下载并安装桌面端应用。页面地址随当前区域而定：国内区域为 `https://www.kimi.com/code`，全球区域为 `https://www.kimi.ai/code`。
-
+打印 XY Code 桌面端页面地址并在默认浏览器中打开，无需离开终端即可下载并安装桌面端应用。页面地址随当前区域而定：国内区域为 `https://github.com/Jerrylee2044/xy-code `https://github.com/Jerrylee2044/xy-code
 ```sh
 xycode install-desktop
 ```
@@ -318,13 +317,13 @@ xycode export 01HZ...XYZ -o ./bug-report.zip --no-include-global-log
 
 ### `xycode migrate`
 
-将旧版 kimi-cli 的本地数据迁移到 xy-code，包括历史会话和配置文件。纯交互式运行，会引导你完成全流程。
+将旧版 xy-code-cli 的本地数据迁移到 xy-code，包括历史会话和配置文件。纯交互式运行，会引导你完成全流程。
 
 ```sh
 xycode migrate
 ```
 
-完整迁移说明见[从 kimi-cli 迁移](../guides/migration.md)。
+完整迁移说明见[从 xy-code-cli 迁移](../guides/migration.md)。
 
 ### `xycode import-sessions`
 

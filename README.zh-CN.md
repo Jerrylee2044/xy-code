@@ -10,22 +10,14 @@
 
 ## 什么是 XY Code CLI
 
-XY Code CLI 是一个运行在终端里的 AI 编程 agent，可以帮你读写代码、执行 shell 命令、检索文件、抓取网页，并根据反馈自主决定下一步动作。开箱即用对接 Moonshot AI 的 XYCode 模型，也可指向其他兼容厂商。
+XY Code CLI 是一个运行在终端里的 AI 编程 agent，可以帮你读写代码、执行 shell 命令、检索文件、抓取网页，并根据反馈自主决定下一步动作。开箱即用对接 DeepSeek 账号，也可指向其他 OpenAI 或 Anthropic 兼容厂商。
 
 ## 安装
 
-推荐使用官方安装脚本，不需要提前安装 Node.js。
-
-- **macOS / Linux**：
+需要 Node.js ≥ 24.16.0。
 
 ```sh
-curl -fsSL https://code.xycode.com/xy-code/install.sh | bash
-```
-
-- **Windows（PowerShell）**：
-
-```powershell
-irm https://code.xycode.com/xy-code/install.ps1 | iex
+npm install -g @xy-code/xy-code
 ```
 
 > Windows 用户首次启动前还需要安装 [Git for Windows](https://gitforwindows.org/)，XY Code CLI 会使用其中的 Git Bash 作为 Shell 环境。如果 Git Bash 安装在非标准路径，请把 `XY_CODE_SHELL_PATH` 设为 `bash.exe` 的绝对路径。
@@ -36,7 +28,7 @@ irm https://code.xycode.com/xy-code/install.ps1 | iex
 xycode --version
 ```
 
-npm 安装、升级、卸载方式，见[快速上手](https://jerrylee2044.github.io/xy-code/zh/guides/getting-started)。
+升级、卸载方式见[快速上手](https://jerrylee2044.github.io/xy-code/zh/guides/getting-started)。
 
 ## 快速开始
 
@@ -47,7 +39,7 @@ cd your-project
 xycode
 ```
 
-首次启动时，在 XY Code CLI 里输入 `/login`，选择 XY Code OAuth 或 Moonshot AI Open Platform API 密钥登录。登录完成后，可以先让它熟悉项目：
+首次启动时，在 XY Code CLI 里输入 `/login`，用 DeepSeek 账号登录。登录完成后，可以先让它熟悉项目：
 
 ```
 帮我看一下这个项目的目录结构，简单介绍一下每个目录是做什么的

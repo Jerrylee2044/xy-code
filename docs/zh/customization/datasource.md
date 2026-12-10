@@ -2,9 +2,9 @@
 head:
   - - meta
     - http-equiv: refresh
-      content: 0; url=./plugins.html#kimi-datasource
+      content: 0; url=./plugins.html#xy-code-datasource
 ---
 
-# Kimi Datasource
+# XY Code Datasource
 
-本页已迁移到 [Plugins：Kimi Datasource](./plugins.md#kimi-datasource)。
+本页已迁移到 [Plugins：XY Code Datasource](./plugins.md#xy-code-datasource)。

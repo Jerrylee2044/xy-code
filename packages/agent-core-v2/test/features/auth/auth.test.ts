@@ -2212,7 +2212,7 @@ describe('AuthSummaryService', () => {
     providers['bedrock-main'] = { type: 'bedrock', env: { AWS_REGION: 'us-east-1' } };
     models['bedrock'] = {
       provider: 'bedrock-main',
-      model: 'global.moonshotai.xycode-k3.1',
+      model: 'global.xycode-k3.1',
       maxContextSize: 128000,
     };
     await expect(createSummary().ensureReady('openai')).resolves.toBeUndefined();

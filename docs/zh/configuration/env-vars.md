@@ -5,7 +5,7 @@ XY Code CLI 通过环境变量控制少数运行时行为：迁移数据目录�
 ::: warning 重要：API 密钥不在这里配置
 `XY_CODE_API_KEY`、`ANTHROPIC_API_KEY`、`OPENAI_API_KEY` 等密钥变量**不会**从 shell 环境变量自动读取。在终端里 `export XY_CODE_API_KEY=xxx` 不会让任何供应商获得密钥。密钥必须写在 `config.toml` 的 `[providers.<name>]` 段或 `[providers.<name>.env]` 子表里。
 
-例外包括：`XY_CODE_MODEL_*` 系列、供应商的 `api_key_env` 字段，以及少数由厂商 SDK 直接从 shell 读取的凭证（`GOOGLE_APPLICATION_CREDENTIALS`，以及 Amazon Bedrock 的 AWS 凭证链）。详见[用环境变量定义模型](#用环境变量定义模型kimi_model_)和[供应商凭证键](#供应商凭证键写在-configtoml-里)。
+例外包括：`XY_CODE_MODEL_*` 系列、供应商的 `api_key_env` 字段，以及少数由厂商 SDK 直接从 shell 读取的凭证（`GOOGLE_APPLICATION_CREDENTIALS`，以及 Amazon Bedrock 的 AWS 凭证链）。详见[用环境变量定义模型](#用环境变量定义模型xy_code_model_)和[供应商凭证键](#供应商凭证键写在-configtoml-里)。
 
 背景说明见[配置覆盖：供应商凭证](./overrides.md#供应商凭证)。
 :::
@@ -34,7 +34,7 @@ export XY_CODE_DISABLE_TELEMETRY=1
 
 ### `XY_CODE_MODEL_*` 系列
 
-不修改 `config.toml` 临时切换模型：设置 `XY_CODE_MODEL_NAME` 后，CLI 在内存里合成一个临时供应商，重启后失效。详见[用环境变量定义模型](#用环境变量定义模型kimi_model_)。
+不修改 `config.toml` 临时切换模型：设置 `XY_CODE_MODEL_NAME` 后，CLI 在内存里合成一个临时供应商，重启后失效。详见[用环境变量定义模型](#用环境变量定义模型xy_code_model_)。
 
 ### `XY_CODE_CUSTOM_HEADERS`
 
@@ -50,7 +50,7 @@ export XY_CODE_CUSTOM_HEADERS=$'X-Gateway-Cluster: my-cluster\nX-Custom-Tag: deb
 
 格式与 `ANTHROPIC_CUSTOM_HEADERS` 一致：由换行分隔的 `Name: Value` 行，键名和值两端的空白会被去除，不含冒号的行会被忽略。
 
-> 优先级：Kimi 身份头（`User-Agent`、`X-Msh-*`）和 `config.toml` 里供应商的 `custom_headers`（见 [配置文件](./config-files.md#providers)）会覆盖这里的同名条目。认证头的行为因协议而异：在 `xycode`、`openai`、`openai_responses` 协议上，`Authorization` 条目会替换生成的 bearer token；`/models` 列表请求始终使用自己的认证头。`authorization` 这类大小写变体不会被当作同名头。它会与真正的头合并，可能导致请求失败。不要用它设置认证等保留头。需要按供应商区分请求头时，请改用 `custom_headers`。
+> 优先级：XY Code 身份头（`User-Agent`、`X-Msh-*`）和 `config.toml` 里供应商的 `custom_headers`（见 [配置文件](./config-files.md#providers)）会覆盖这里的同名条目。认证头的行为因协议而异：在 `xycode`、`openai`、`openai_responses` 协议上，`Authorization` 条目会替换生成的 bearer token；`/models` 列表请求始终使用自己的认证头。`authorization` 这类大小写变体不会被当作同名头。它会与真正的头合并，可能导致请求失败。不要用它设置认证等保留头。需要按供应商区分请求头时，请改用 `custom_headers`。
 
 ## 供应商凭证键（写在 config.toml 里）
 
@@ -61,17 +61,17 @@ export XY_CODE_CUSTOM_HEADERS=$'X-Gateway-Cluster: my-cluster\nX-Custom-Tag: deb
 这样设计是为了让你保留熟悉的键名写法，同时把密钥放在配置文件里统一管理：
 
 ```toml
-[providers.kimi.env]
+[providers.xycode.env]
 XY_CODE_API_KEY = "sk-xxx"
-XY_CODE_BASE_URL = "https://api.moonshot.ai/v1"
+XY_CODE_BASE_URL = "https://api.deepseek.com/v1"
 ```
 
 各供应商对应的键名：
 
 | 键名 | 适用供应商 | 默认值 |
 | --- | --- | --- |
-| `XY_CODE_API_KEY` | Kimi / Moonshot | 无 |
-| `XY_CODE_BASE_URL` | Kimi / Moonshot | `https://api.moonshot.ai/v1` |
+| `XY_CODE_API_KEY` | XY Code | 无 |
+| `XY_CODE_BASE_URL` | XY Code | `https://api.deepseek.com/v1` |
 | `ANTHROPIC_API_KEY` | Anthropic | 无 |
 | `ANTHROPIC_BASE_URL` | Anthropic | Anthropic SDK 默认值 |
 | `OPENAI_API_KEY` | OpenAI（`openai` 和 `openai_responses`） | 无 |
@@ -104,12 +104,12 @@ XY_CODE_BASE_URL = "https://api.moonshot.ai/v1"
 | 环境变量 | 用途 | 默认值 |
 | --- | --- | --- |
 | `XY_CODE_OAUTH_HOST` | OAuth 认证 host，优先级最高 | 未设时回退到 `XY_CODE_OAUTH_HOST` |
-| `XY_CODE_OAUTH_HOST` | OAuth 认证 host，作为上一个的 fallback | 未设时使用 `https://auth.kimi.com` |
-| `XY_CODE_BASE_URL` | OAuth 登录后的托管 API base URL | `https://api.kimi.com/coding/v1` |
+| `XY_CODE_OAUTH_HOST` | OAuth 认证 host，作为上一个的 fallback | 未设时使用 `https://auth.xycode.com` |
+| `XY_CODE_BASE_URL` | OAuth 登录后的托管 API base URL | `https://api.deepseek.com/v1` |
 | `XY_CODE_REGION_MARKER` | 安装渠道标记和未登录时的本地区域推断 | 默认启用；设为 `off` 同时禁用并使用 `mainland-cn` 默认值 |
 
 ::: warning
-`XY_CODE_BASE_URL`（OAuth 托管服务，指向 `kimi.com`）和 `XY_CODE_BASE_URL`（API 密钥直连，指向 `moonshot.ai`）是两个不同的变量，请按场景区分。
+`XY_CODE_BASE_URL` 会覆盖 OAuth 托管账号使用的端点。自己配置的供应商则在 `config.toml` 里用 `base_url` 指定端点；这是两个不同的设置，请按场景区分。
 :::
 
 ## 用环境变量定义模型（`XY_CODE_MODEL_*`）
@@ -117,7 +117,7 @@ XY_CODE_BASE_URL = "https://api.moonshot.ai/v1"
 测试时想换个模型但不想动 `config.toml`？设置 `XY_CODE_MODEL_NAME` 后，CLI 会从 `XY_CODE_MODEL_*` 系列变量在内存里合成出一个临时供应商和模型别名，不写回配置文件。优先级高于 `config.toml` 的 `default_model`，但低于启动时 `-m <alias>` 选项。
 
 ```sh
-export XY_CODE_MODEL_NAME="kimi-for-coding"
+export XY_CODE_MODEL_NAME="xy-code-for-coding"
 export XY_CODE_MODEL_API_KEY="YOUR_API_KEY"
 export XY_CODE_MODEL_BASE_URL="https://api.example.com/v1"
 export XY_CODE_MODEL_MAX_CONTEXT_SIZE="262144"
@@ -194,7 +194,7 @@ xycode
 | `XY_CODE_TOKEN_COUNTING_STRATEGY` | 对外上报的上下文 token 计数，优先级高于 `config.toml` 的 `[token_counting] strategy` | `measured+estimated`、`measured`、`estimated`（不区分大小写）；非法值被忽略 |
 | `XY_CODE_WEB_SEARCH_BASE_URL` | 网页搜索（`WebSearch`）服务的 API URL，优先级高于配置文件；凭据与自定义 header 不发往该端点 | 非空字符串；空白值被忽略 |
 | `XY_CODE_WEB_SEARCH_API_KEY` | 网页搜索（`WebSearch`）服务的 API 密钥；设置后同时替换配置中的 API 密钥和 OAuth 凭据 | 非空字符串；空白值被忽略 |
-| `XY_CODE_WEB_FETCH_BASE_URL` | 网页抓取（`FetchURL`）服务的 API URL，优先级高于配置文件；未指定端点时已登录用户走 Kimi OAuth 托管抓取，再回退本地直连；凭据不发往该端点 | 非空字符串；空白值被忽略 |
+| `XY_CODE_WEB_FETCH_BASE_URL` | 网页抓取（`FetchURL`）服务的 API URL，优先级高于配置文件；未指定端点时已登录用户走 XY Code OAuth 托管抓取，再回退本地直连；凭据不发往该端点 | 非空字符串；空白值被忽略 |
 | `XY_CODE_WEB_FETCH_API_KEY` | 网页抓取（`FetchURL`）服务的 API 密钥；设置后同时替换配置中的 API 密钥和 OAuth 凭据 | 非空字符串；空白值被忽略 |
 | `XY_CODE_EXPERIMENTAL_FLAG` | 在当前进程启用所有 Beta 功能（持久配置等价于 `config.toml` 中 `[experimental.cli]` 或 `[experimental.desktop]` 下的 `beta = true`；单项 `XY_CODE_EXPERIMENTAL_<NAME>` 优先级更高，不开启 `Experimental` 阶段功能，且桌面端忽略登录 Shell 配置中的 `XY_CODE_EXPERIMENTAL_*`） | `1`、`true`、`yes`、`on` |
 | `XY_CODE_SHELL_PATH` | 指定 Windows 上使用的 Bash。未设置时，CLI 和桌面端会查找 Git Bash。如果 Git Bash 缺失、启动检查失败，或 Windows 使用自定义临时目录，桌面端会使用内置 Bash。 | `bash.exe` 的绝对路径 |

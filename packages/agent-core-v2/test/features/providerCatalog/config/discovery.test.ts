@@ -781,10 +781,10 @@ describe('refreshProviderModels api_key_env credentials', () => {
     vi.stubGlobal('fetch', fetchMock);
     const { host, discovery, models } = await createHost({
       providers: {
-        'moonshot-cn': {
+        'example-platform': {
           type: 'xycode',
           apiKeyEnv: 'XY_CODE_TEST_OPEN_PLATFORM_KEY',
-          oauth: { storage: 'file', key: 'oauth/moonshot' },
+          oauth: { storage: 'file', key: 'oauth/example' },
         },
         acme: {
           type: 'openai',
@@ -797,7 +797,7 @@ describe('refreshProviderModels api_key_env credentials', () => {
     try {
       const result = await discovery.refreshProviderModels({ scope: 'all' });
       expect(result.failed).toHaveLength(1);
-      expect(result.failed[0]).toMatchObject({ provider: 'moonshot-cn' });
+      expect(result.failed[0]).toMatchObject({ provider: 'example-platform' });
       expect(result.failed[0]?.reason).toContain('mutually exclusive');
       expect(result.changed).toEqual([
         { provider_id: 'acme', provider_name: 'Acme', added: 1, removed: 0 },

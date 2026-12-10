@@ -7,27 +7,19 @@
 
 ## What is XY Code CLI
 
-XY Code CLI is an AI coding agent that runs in your terminal — it can read and edit code, run shell commands, search files, fetch web pages, and choose the next step based on the feedback it receives. It works out of the box with Moonshot AI’s XYCode models and can also be configured to use other compatible providers.
+XY Code CLI is an AI coding agent that runs in your terminal — it can read and edit code, run shell commands, search files, fetch web pages, and choose the next step based on the feedback it receives. It works out of the box with a DeepSeek account and can also be configured to use other OpenAI- or Anthropic-compatible providers.
 
 ## Install
 
-Install with the official script. No Node.js required.
-
-- **macOS or Linux**:
+XY Code CLI requires Node.js ≥ 24.16.0.
 
 ```sh
-curl -fsSL https://code.xycode.com/xy-code/install.sh | bash
-```
-
-- **Windows (PowerShell)**:
-
-```powershell
-irm https://code.xycode.com/xy-code/install.ps1 | iex
+npm install -g @xy-code/xy-code
 ```
 
 > On Windows, install [Git for Windows](https://gitforwindows.org/) before first launch because XY Code CLI uses the bundled Git Bash as its shell environment. If Git Bash is installed in a custom location, set `XY_CODE_SHELL_PATH` to the absolute path of `bash.exe`.
 
-Then, run it with a new shell session:
+Then check the installation:
 
 ```sh
 xycode --version
@@ -44,7 +36,7 @@ cd your-project
 xycode
 ```
 
-On first launch, run `/login` inside XY Code CLI and choose either XY Code OAuth or a Moonshot AI Open Platform API key. After login, try your first task:
+On first launch, run `/login` inside XY Code CLI and sign in with your DeepSeek account. After login, try your first task:
 
 ```
 Take a look at this project and explain its main directories.
@@ -52,7 +44,7 @@ Take a look at this project and explain its main directories.
 
 ## Key Features
 
-- **Single-binary distribution.** Install with one command: no Node.js setup, PATH gymnastics, or global module conflicts.
+- **One-command install.** `npm install -g @xy-code/xy-code` and the CLI is ready, with its native runtime fetched for your platform.
 - **Blazing-fast startup.** The TUI is ready in milliseconds, so starting a session never feels heavy.
 - **Purpose-built TUI.** A carefully tuned interface, optimized end to end for long, focused agent sessions.
 - **Video input.** Drop a screen recording or demo clip into the chat and let the agent watch what is hard to describe in words — turn a reference clip into a LUT, a long video into a short, a screen recording into working code, and more.

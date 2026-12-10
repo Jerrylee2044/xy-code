@@ -8,7 +8,7 @@ XY Code CLI 支持同时接入多家模型供应商服务，模型在供应商�
 
 | 类型 | 协议 | 典型用途 |
 | --- | --- | --- |
-| [`xycode`](#kimi) | OpenAI 兼容 | XY Code 托管服务、Kimi Platform API 密钥 |
+| [`xycode`](#xycode) | OpenAI 兼容 | XY Code 托管服务、XY Code Platform API 密钥 |
 | [`anthropic`](#anthropic) | Anthropic Messages | Claude 系列模型 |
 | [`openai`](#openai) | OpenAI Chat Completions | OpenAI 及兼容服务、DeepSeek、Qwen 等 |
 | [`openai_responses`](#openai_responses) | OpenAI Responses API | OpenAI 较新的 Responses 接口 |
@@ -45,7 +45,7 @@ XY Code CLI 支持同时接入多家模型供应商服务，模型在供应商�
 
   registry 中的供应商条目还可以声明可选字符串字段 `search_url` 和 `feedback_url`（导入后存为 `[providers.<id>]` 下的 `search_url` 和 `feedback_url`）。字段非空时，该供应商下模型的 `WebSearch` 与 `/feedback` 会直接携带该供应商的凭证发往对应地址，无需登录托管的 XY Code OAuth 账号；省略或在上游移除字段后，下次刷新会自动清除。
 
-  这些字段是 Kimi registry 的扩展，不属于 models.dev 的 schema：
+  这些字段是 XY Code registry 的扩展，不属于 models.dev 的 schema：
 
   ```json
   {
@@ -68,20 +68,20 @@ XY Code CLI 支持同时接入多家模型供应商服务，模型在供应商�
 通过 `/login` 登录的 XY Code OAuth 托管账号不会在 `/provider` 里显示，请用 `/login` 和 `/logout` 管理。
 :::
 
-非交互环境下也可以用 shell 命令完成同样操作：[`xycode provider`](../reference/kimi-command.md#xycode-provider)。
+非交互环境下也可以用 shell 命令完成同样操作：[`xycode provider`](../reference/xycode-command.md#xycode-provider)。
 
 ## `xycode`
 
-用于对接 Moonshot AI 的 OpenAI 兼容接口，包括 XY Code 托管服务和 Kimi Platform API 密钥。
+用于对接 遵循 XY Code 请求方言的 OpenAI 兼容接口。
 
-- 默认 `base_url`：`https://api.moonshot.ai/v1`
+- 默认 `base_url`：`https://api.deepseek.com/v1`
 - 凭证键名：`XY_CODE_API_KEY`、`XY_CODE_BASE_URL`
 - 额外能力：支持视频上传
 
 ```toml
-[providers.kimi]
-type = "kimi"
-base_url = "https://api.moonshot.ai/v1"
+[providers.xycode]
+type = "xycode"
+base_url = "https://api.deepseek.com/v1"
 api_key = "sk-xxxxx"
 ```
 
@@ -162,7 +162,7 @@ base_url = "https://your-gateway.example"
 
 ## `bedrock`
 
-用于接入 Amazon Bedrock。一个 `bedrock` 供应商可以承载 Anthropic Messages API 或 OpenAI 兼容 API 的模型——CLI 会按 Bedrock 模型 ID 逐个推断线路协议，因此 Claude、GPT 和 Kimi 模型可以共用同一个供应商条目。
+用于接入 Amazon Bedrock。一个 `bedrock` 供应商可以承载 Anthropic Messages API 或 OpenAI 兼容 API 的模型——CLI 会按 Bedrock 模型 ID 逐个推断线路协议，因此 Claude、GPT 和 XY Code 模型可以共用同一个供应商条目。
 
 ### 认证
 
@@ -192,7 +192,6 @@ Bedrock 模型 ID 形如 `<vendor>.<model>`，并可带有跨区域推理 profil
 - `anthropic.*` → Anthropic Messages API
 - `openai.gpt-oss*` → OpenAI Chat Completions API（这些开放权重模型在 `bedrock-runtime` 上仅提供此 API）
 - 其他 `openai.*` → OpenAI Responses API（GPT-6 / GPT-5.6 系列仅提供此 API，也是 OpenAI 推荐的方向）
-- `moonshotai.*` / `moonshot.*` → OpenAI Chat Completions API（Kimi 模型卡片推荐）
 
 其他前缀默认使用 OpenAI Chat Completions API。要为同时提供多种 API 的模型另行选择时，请在模型别名上显式设置 `protocol`：
 
@@ -212,10 +211,10 @@ provider = "bedrock"
 model = "openai.gpt-oss-120b-1:0"     # 推断为 OpenAI Chat Completions API
 max_context_size = 128000
 
-[models."kimi-k3-responses"]
+[models."xycode-k3-responses"]
 provider = "bedrock"
-model = "global.moonshotai.kimi-k3"
-protocol = "openai_responses"         # 显式覆盖：Kimi K3 同时提供 Responses API
+model = "global.xycode-k3"
+protocol = "openai_responses"         # 显式覆盖：XY Code K3 同时提供 Responses API
 max_context_size = 1000000
 ```
 
@@ -238,7 +237,7 @@ GOOGLE_CLOUD_LOCATION = "us-central1"
 
 ```sh
 gcloud auth application-default login   # 一次性完成认证
-kimi
+xycode
 ```
 
 如需让 Vertex 请求走自定义（如代理）端点，可设置 `base_url`（或 `GOOGLE_VERTEX_BASE_URL` 环境变量）；不填时使用 SDK 默认的区域化 `*-aiplatform.googleapis.com` 地址。结尾的 `/v1beta1` 会在请求前去掉。SDK 随后自行追加 `/v1beta1/publishers/google/models/…`。

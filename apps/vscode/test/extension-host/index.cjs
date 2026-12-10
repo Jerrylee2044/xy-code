@@ -4,7 +4,7 @@ const os = require("node:os");
 const path = require("node:path");
 const vscode = require("vscode");
 
-const EXTENSION_ID = "moonshot-ai.xy-code";
+const EXTENSION_ID = "xy-code.xy-code";
 const EXPECTED_COMMANDS = [
   "xycode.clearAllState",
   "xycode.focusInput",

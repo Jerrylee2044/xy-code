@@ -15,7 +15,7 @@ AI coding assistant for VS Code, built for long-context workflows and complex co
 
 XY Code requires VS Code 1.100.0 or later.
 
-1. Install from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=moonshot-ai.xy-code)
+1. Install from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=xy-code.xy-code)
 2. Open a folder in VS Code
 3. Click the XYCode icon in the Activity Bar
 4. Sign in with a [xycode.com/code](https://www.xycode.com/code) subscription, or use a provider already configured in the shared `config.toml`

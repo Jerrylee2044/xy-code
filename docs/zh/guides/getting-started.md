@@ -14,31 +14,15 @@ XY Code CLI 是一个运行在终端中的 AI Agent，帮助你完成软件开�
 
 ## 安装
 
-提供两种安装方式：官方安装脚本（推荐，无需预装 Node.js）和 npm 全局安装。
+XY Code CLI 通过 npm 分发，需要 Node.js 24.16.0 或更高版本。
 
 ::: tip 安装之前
 XY Code CLI 为全交互式 TUI 应用，推荐在支持真彩色与连字的现代终端中运行以获得最佳体验，例如 [Kitty](https://sw.kovidgoyal.net/kitty/) 或 [Ghostty](https://ghostty.org/)。
 :::
 
-### 脚本安装（推荐）
+### 从 npm 安装
 
-::: code-group
-
-```sh [macOS / Linux]
-curl -fsSL https://code.kimi.com/xy-code/install.sh | bash
-```
-
-```powershell [Windows (PowerShell)]
-irm https://code.kimi.com/xy-code/install.ps1 | iex
-```
-
-:::
-
-脚本会自动下载最新版本、校验 checksum，并把 `xycode` 可执行文件放到你的 `PATH` 中。
-
-### npm 安装
-
-需要 Node.js 22.19.0 或更高版本：
+需要 Node.js 24.16.0 或更高版本：
 
 ```sh
 node --version
@@ -83,10 +67,7 @@ xycode -c
 /login
 ```
 
-`/login` 会弹出平台选择器，支持两种方式：
-
-- **XY Code（OAuth）** — 验证码流程，在任意设备打开链接、登录并输入验证码即可授权
-- **Kimi Platform API 密钥** — 输入来自 `platform.kimi.com` 或 `platform.kimi.ai` 的 API 密钥
+`/login` 会启动 DeepSeek 账号登录：在浏览器中打开授权页面，确认后凭证保存在本机的 `~/.xy-code/` 目录。
 
 需要退出登录时，输入 `/logout` 清除当前凭证。
 
@@ -160,7 +141,7 @@ xycode --version
 npm install -g @xy-code/xy-code@latest
 ```
 
-**卸载**：脚本安装的用户删除 `xycode` 可执行文件即可；npm 安装的用户：
+**卸载**：
 
 ```sh
 npm uninstall -g @xy-code/xy-code

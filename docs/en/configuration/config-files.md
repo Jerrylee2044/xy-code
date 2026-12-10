@@ -7,7 +7,7 @@ XY Code CLI writes all long-term preferences into TOML (plain-text configuration
 The CLI reads configuration from `~/.xy-code/config.toml`, created automatically on first run. To relocate the data directory, override it with the `XY_CODE_HOME` environment variable:
 
 ```sh
-export XY_CODE_HOME=/path/to/kimi-home
+export XY_CODE_HOME=/path/to/xycode-home
 ```
 
 The config file path then becomes `$XY_CODE_HOME/config.toml`. Regardless of where the directory lives, the file name is always `config.toml`.
@@ -32,8 +32,8 @@ merge_all_available_skills = true
 telemetry = true
 
 [providers."managed:xy-code"]
-type = "kimi"
-base_url = "https://api.kimi.com/coding/v1"
+type = "xycode"
+base_url = "https://api.deepseek.com/v1"
 api_key = ""
 
 [models."xy-code/k3"]
@@ -45,15 +45,15 @@ display_name = "K3"
 support_efforts = [ "low", "high", "max" ]
 default_effort = "max"
 
-[models."xy-code/kimi-for-coding"]
+[models."xy-code/xy-code-for-coding"]
 provider = "managed:xy-code"
-model = "kimi-for-coding"
+model = "xy-code-for-coding"
 max_context_size = 262144
 capabilities = [ "thinking", "always_thinking", "image_in", "video_in", "tool_use" ]
 
-[models."xy-code/kimi-for-coding-highspeed"]
+[models."xy-code/xy-code-for-coding-highspeed"]
 provider = "managed:xy-code"
-model = "kimi-for-coding-highspeed"
+model = "xy-code-for-coding-highspeed"
 max_context_size = 262144
 capabilities = [ "thinking", "always_thinking", "image_in", "video_in", "tool_use" ]
 
@@ -70,11 +70,11 @@ reserved_context_size = 50000
 keep_alive_on_exit = false
 
 [services.web_search]
-base_url = "https://api.kimi.com/coding/v1/search"
+base_url = "https://api.deepseek.com/v1/search"
 api_key = ""
 
 [services.web_fetch]
-base_url = "https://api.kimi.com/coding/v1/fetch"
+base_url = "https://api.deepseek.com/v1/fetch"
 api_key = ""
 
 [[permission.rules]]
@@ -143,9 +143,9 @@ Each entry in the `providers` table defines an API provider, keyed by a unique n
 **`env` sub-table**: You can write provider-conventional key names (such as `XY_CODE_API_KEY`) inside `[providers.<name>.env]` as a fallback source for `api_key` / `base_url`. This sub-table is **read only from the config file** and does not modify the shell environment:
 
 ```toml
-[providers.kimi.env]
+[providers.xycode.env]
 XY_CODE_API_KEY = "sk-xxx"
-XY_CODE_BASE_URL = "https://api.moonshot.ai/v1"
+XY_CODE_BASE_URL = "https://api.deepseek.com/v1"
 ```
 
 Priority: `api_key` or `api_key_env` (mutually exclusive alternatives — set exactly one) > `env` sub-table key (only when neither is present) > if all are absent, startup fails with an error. During a `/models` refresh, a provider whose declared variable is unset or empty is reported as failed without affecting other providers.
@@ -185,19 +185,19 @@ max_context_size = 1047576
 Use `[models."<alias>".overrides]` for user overrides that must survive provider-model refreshes. Environment consumers read the effective value: the override when present, otherwise the top-level field.
 
 ```toml
-[models."xy-code/kimi-for-coding"]
+[models."xy-code/xy-code-for-coding"]
 provider = "managed:xy-code"
-model = "kimi-for-coding"
+model = "xy-code-for-coding"
 max_context_size = 262144
 
-[models."xy-code/kimi-for-coding".overrides]
+[models."xy-code/xy-code-for-coding".overrides]
 max_context_size = 131072
-display_name = "Kimi for Coding (custom)"
+display_name = "XY Code for Coding (custom)"
 ```
 
 `[models."<alias>".overrides]` accepts ordinary model fields such as `max_context_size`, `max_input_size`, `max_output_size`, `capabilities`, `display_name`, `reasoning_key`, `adaptive_thinking`, `support_efforts`, `default_effort`, and `off_effort`. It does not accept identity / routing fields (`provider`, `model`, `protocol`, `beta_api`, and `base_url`) or registry-managed `upgrade` metadata.
 
-You can also switch models temporarily without touching the config file: setting `XY_CODE_MODEL_*` environment variables synthesizes a temporary provider in memory that does not persist after restart. See [Define a model from environment variables](./env-vars.md#define-a-model-from-environment-variables-kimi-model).
+You can also switch models temporarily without touching the config file: setting `XY_CODE_MODEL_*` environment variables synthesizes a temporary provider in memory that does not persist after restart. See [Define a model from environment variables](./env-vars.md#define-a-model-from-environment-variables-xycode-model).
 
 ## `secondary_model`
 
@@ -211,7 +211,7 @@ The minimal configuration is one line. A lone `default_model` is a pool with a s
 
 ```toml
 [secondary_model]
-default_model = "xy-code/kimi-for-coding-highspeed"
+default_model = "xy-code/xy-code-for-coding-highspeed"
 ```
 
 | Field | Type | Default | Description |
@@ -234,11 +234,11 @@ When `[secondary_model]` is configured, subagents only run on models listed in t
 
 ```toml
 [secondary_model]
-default_model = "xy-code/kimi-for-coding-highspeed"
+default_model = "xy-code/xy-code-for-coding-highspeed"
 [secondary_model.models]
 "xy-code/k3" = "Pick this for hard problems. Strong at complex reasoning, algorithm design, deep debugging, math, and systematic challenges."
-"xy-code/kimi-for-coding-highspeed" = "Fast but priced higher. Good for latency-sensitive tasks: daily refactoring, code explanation, small edits, and summaries."
-"xy-code/kimi-for-coding" = "A balanced coding workhorse. Good for most feature development and code-change tasks."
+"xy-code/xy-code-for-coding-highspeed" = "Fast but priced higher. Good for latency-sensitive tasks: daily refactoring, code explanation, small edits, and summaries."
+"xy-code/xy-code-for-coding" = "A balanced coding workhorse. Good for most feature development and code-change tasks."
 ```
 
 A spawn resolves the subagent's model in this order:
@@ -546,11 +546,11 @@ wait_for = true
 
 ```toml
 [services.web_search]
-base_url = "https://api.moonshot.cn/v1/search"
+base_url = "https://api.deepseek.com/v1/search"
 api_key = "sk-xxx"
 
 [services.web_fetch]
-base_url = "https://api.moonshot.cn/v1/fetch"
+base_url = "https://api.deepseek.com/v1/fetch"
 api_key = "sk-xxx"
 ```
 
@@ -761,9 +761,9 @@ The managed root directory depends on the platform:
 
 | Platform | Default directory |
 | --- | --- |
-| macOS | `/Library/Application Support/Kimi/Code/` |
-| Linux | `/etc/kimi/code/` |
-| Windows | `C:\Program Files\Kimi\Code\` |
+| macOS | `/Library/Application Support/XYCode/Code/` |
+| Linux | `/etc/xycode/code/` |
+| Windows | `C:\Program Files\XY Code\Code\` |
 
 This path is fixed per operating system and cannot be changed through environment variables or user configuration, preventing regular users from redirecting lookups to an empty directory to bypass enforcement. When the directory does not exist, XY Code behaves exactly as before.
 
@@ -777,7 +777,7 @@ This path is fixed per operating system and cannot be changed through environmen
 | `AGENTS.md` | Organization instructions appended to the end of the system prompt |
 | `rules/*.md` | Extra instruction fragments, appended in file-name order after `AGENTS.md` |
 | `mcp.json` | Read-only `managed` MCP source (`{ "mcpServers": { ... } }`) that outranks every other MCP source |
-| `plugins/<dir>/` | Read-only managed plugin packages (`kimi.plugin.json` or `.kimi-plugin/plugin.json`) that shadow same-ID user plugins and cannot be disabled or removed |
+| `plugins/<dir>/` | Read-only managed plugin packages (`xy-code.plugin.json` or `.xycode-plugin/plugin.json`) that shadow same-ID user plugins and cannot be disabled or removed |
 
 Configuration values from the managed `config.toml` and `config.d/*.toml` override the user `config.toml`, environment-variable overrides, and runtime settings. Two sections are additive instead of replacing user arrays: `[[hooks]]` run before user and plugin hooks, and `[[permission.rules]]` are evaluated before all other permission rules.
 
@@ -791,7 +791,7 @@ Servers in `mcp.json` join session startup as the read-only `managed` source, ev
 
 ```toml
 [models]
-allowed_providers = ["kimi"]
+allowed_providers = ["xycode"]
 allowed_models = ["xy-code/*"]
 denied_models = ["*/legacy-*"]
 
@@ -839,6 +839,6 @@ When the managed `config.toml` sets `default_model` or `default_permission_mode`
 
 ## Next steps
 
-- [Providers and models](./providers.md) — connection examples for each provider type (Kimi, Claude, OpenAI, Gemini)
+- [Providers and models](./providers.md) — connection examples for each provider type (XY Code, Claude, OpenAI, Gemini)
 - [Config overrides](./overrides.md) — priority rules for CLI options, config file, and environment variables
 - [Environment variables](./env-vars.md) — complete list of runtime variables like `XY_CODE_HOME`

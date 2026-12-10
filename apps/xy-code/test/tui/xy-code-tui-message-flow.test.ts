@@ -349,7 +349,7 @@ function makeHarness(session = makeSession(), overrides: Record<string, unknown>
   const harness = {
     getConfig: vi.fn(async () => ({
       models: {
-        k2: { model: 'moonshot-v1', maxContextSize: 100 },
+        k2: { model: 'example-v1', maxContextSize: 100 },
       },
     })),
     setConfig: vi.fn(async () => ({ providers: {} })),
@@ -2604,7 +2604,7 @@ describe('XYCodeTUI message flow', () => {
       session,
       {
         getConfig: vi.fn(async () => ({
-          models: { k2: { model: 'moonshot-v1', maxContextSize: 100 } },
+          models: { k2: { model: 'example-v1', maxContextSize: 100 } },
           defaultModel: 'k2',
           defaultPlanMode: true,
         })),
@@ -2861,7 +2861,7 @@ describe('XYCodeTUI message flow', () => {
     const session = makeSession({ id: 'ses-lazy' });
     const getConfig = vi.fn(
       async (): Promise<{ models: Record<string, unknown>; defaultModel?: string }> => ({
-        models: { k2: { model: 'moonshot-v1', maxContextSize: 100 } },
+        models: { k2: { model: 'example-v1', maxContextSize: 100 } },
       }),
     );
     const startupInput: XYCodeTUIStartupInput = {
@@ -2872,7 +2872,7 @@ describe('XYCodeTUI message flow', () => {
     expect(driver.state.appState.model).toBe('');
 
     getConfig.mockResolvedValue({
-      models: { k2: { model: 'moonshot-v1', maxContextSize: 100 } },
+      models: { k2: { model: 'example-v1', maxContextSize: 100 } },
       defaultModel: 'k2',
     });
     driver.handleUserInput('/reload');
@@ -2889,7 +2889,7 @@ describe('XYCodeTUI message flow', () => {
     const session = makeSession({ id: 'ses-lazy' });
     const getConfig = vi.fn(
       async (): Promise<{ models: Record<string, unknown>; defaultModel?: string }> => ({
-        models: { k2: { model: 'moonshot-v1', maxContextSize: 100 } },
+        models: { k2: { model: 'example-v1', maxContextSize: 100 } },
         defaultModel: 'k2',
       }),
     );
@@ -2902,7 +2902,7 @@ describe('XYCodeTUI message flow', () => {
     expect(driver.state.appState.maxContextTokens).toBe(100);
 
     getConfig.mockResolvedValue({
-      models: { k2: { model: 'moonshot-v1', maxContextSize: 100 } },
+      models: { k2: { model: 'example-v1', maxContextSize: 100 } },
     });
     driver.handleUserInput('/reload');
 
@@ -2933,7 +2933,7 @@ describe('XYCodeTUI message flow', () => {
       session,
       {
         getConfig: vi.fn(async () => ({
-          models: { k2: { model: 'moonshot-v1', maxContextSize: 100 } },
+          models: { k2: { model: 'example-v1', maxContextSize: 100 } },
           defaultModel: 'k2',
           defaultPlanMode: true,
         })),
@@ -2987,7 +2987,7 @@ describe('XYCodeTUI message flow', () => {
         defaultModel?: string;
         defaultPermissionMode?: string;
       }> => ({
-        models: { k2: { model: 'moonshot-v1', maxContextSize: 100 } },
+        models: { k2: { model: 'example-v1', maxContextSize: 100 } },
         defaultModel: 'k2',
         defaultPermissionMode: 'auto',
       }),
@@ -3000,7 +3000,7 @@ describe('XYCodeTUI message flow', () => {
     expect(driver.state.appState.permissionMode).toBe('auto');
 
     getConfig.mockResolvedValue({
-      models: { k2: { model: 'moonshot-v1', maxContextSize: 100 } },
+      models: { k2: { model: 'example-v1', maxContextSize: 100 } },
       defaultModel: 'k2',
     });
     driver.handleUserInput('/reload');
@@ -3031,7 +3031,7 @@ describe('XYCodeTUI message flow', () => {
       session,
       {
         getConfig: vi.fn(async () => ({
-          models: { k2: { model: 'moonshot-v1', maxContextSize: 100 } },
+          models: { k2: { model: 'example-v1', maxContextSize: 100 } },
           defaultModel: 'k2',
           defaultPlanMode: true,
         })),

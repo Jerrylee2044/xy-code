@@ -53,7 +53,7 @@ Fill in the following:
 
 | Field | Value |
 | --- | --- |
-| GitHub Organization | `MoonshotAI` |
+| GitHub Organization | `Jerrylee2044` |
 | GitHub Repository | `xy-code` |
 | GitHub Workflow | `release.yml` |
 | Environment | leave empty |

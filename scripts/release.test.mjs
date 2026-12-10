@@ -376,7 +376,7 @@ void test('VS Code publish supports manual dispatch only for commits on a releas
   const workflow = parse(readFileSync(fileURLToPath(new URL('../.github/workflows/vscode-publish.yml', import.meta.url)), 'utf8'));
   assert.equal(workflow.on.workflow_dispatch.inputs.sha.required, false);
   assert.equal(workflow.on.workflow_dispatch.inputs.sha.default, '');
-  assert.equal(workflow.jobs.publish.if, "github.repository_owner == 'MoonshotAI'");
+  assert.equal(workflow.jobs.publish.if, "github.repository_owner == 'Jerrylee2044'");
   const [branchCheck, checkout] = workflow.jobs.publish.steps;
   assert.equal(branchCheck.id, 'branch');
   assert.equal(checkout.uses, 'actions/checkout@v6');

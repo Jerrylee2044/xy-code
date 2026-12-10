@@ -1,6 +1,6 @@
 # `xycode acp` Subcommand
 
-`xycode acp` switches XY Code CLI to **ACP (Agent Client Protocol)** mode: it communicates with an ACP client (such as Zed, JetBrains AI Chat, etc.) via JSON-RPC over stdin/stdout, letting the IDE directly drive kimi's sessions, prompts, and tool calls.
+`xycode acp` switches XY Code CLI to **ACP (Agent Client Protocol)** mode: it communicates with an ACP client (such as Zed, JetBrains AI Chat, etc.) via JSON-RPC over stdin/stdout, letting the IDE directly drive xycode's sessions, prompts, and tool calls.
 
 ```sh
 xycode acp
@@ -10,7 +10,7 @@ Once started, the command prints no banner and immediately waits for the ACP cli
 
 The command exits when the client closes stdin. On `SIGINT`, `SIGTERM` or `SIGHUP` it closes its sessions and the MCP servers and commands it started, then exits with code `128` plus the signal number, for example `143` for `SIGTERM`, within 8 seconds. A second signal exits at once, still stopping those processes.
 
-When Kimi starts a turn on its own — to report a completed background task, to continue after a `Stop` hook blocks, or to run a scheduled task — `xycode acp` sends the reply and tool calls to the IDE through `session/update`, even after the previous `session/prompt` has ended. A new prompt sent while that turn is running receives `turn.agent_busy` and can be retried when the turn is complete.
+When XY Code starts a turn on its own — to report a completed background task, to continue after a `Stop` hook blocks, or to run a scheduled task — `xycode acp` sends the reply and tool calls to the IDE through `session/update`, even after the previous `session/prompt` has ended. A new prompt sent while that turn is running receives `turn.agent_busy` and can be retried when the turn is complete.
 
 ::: tip Who calls this?
 You typically do not need to run `xycode acp` manually — this command is the subprocess entry point for IDEs. For IDE-side configuration, see [Using in IDEs](../customization/ides.md).
@@ -94,12 +94,12 @@ All methods not listed above return `methodNotFound`.
 
 When an ACP client provides `mcpServers` in `session/new` or `session/load`, the ACP server performs the following conversions:
 
-- `http` → kimi's `transport: 'http'` configuration
-- `stdio` → kimi's `transport: 'stdio'` configuration
-- `sse` → kimi's `transport: 'sse'` configuration
+- `http` → xycode's `transport: 'http'` configuration
+- `stdio` → xycode's `transport: 'stdio'` configuration
+- `sse` → xycode's `transport: 'sse'` configuration
 - `acp` → discarded with a warn log entry
 
 ## Next steps
 
 - [Using in IDEs](../customization/ides.md) — Zed / JetBrains configuration steps and troubleshooting
-- [`xycode` Command Reference](./kimi-command.md) — Complete subcommand list
+- [`xycode` Command Reference](./xycode-command.md) — Complete subcommand list

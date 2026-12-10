@@ -114,7 +114,7 @@ You can also export from inside the TUI without leaving the interactive session:
 - **`/export-debug-zip`**: produces the same debug ZIP as `xycode export`.
 - **`/export-md`** (alias `/export`): exports the conversation as a human-readable Markdown file, suitable for sharing or archiving. Accepts an optional path argument; without one, it writes to `xycode-export-<short-id>-<timestamp>.md` in the current working directory.
 
-In the web UI, `/export` downloads the current session as a diagnostic ZIP. It includes the persisted session data, diagnostic logs, and a bounded metadata-only `logs/kimi-web.jsonl` record of key browser events. Prompt text, WebSocket payloads, and console arguments are not copied into this browser log. This web command differs from the TUI `/export` alias above.
+In the web UI, `/export` downloads the current session as a diagnostic ZIP. It includes the persisted session data, diagnostic logs, and a bounded metadata-only `logs/xycode-web.jsonl` record of key browser events. Prompt text, WebSocket payloads, and console arguments are not copied into this browser log. This web command differs from the TUI `/export` alias above.
 
 ::: tip
 Exported files may contain code, command output, and file paths that are sensitive. Review the content before sharing.
@@ -137,4 +137,4 @@ Conversion runs locally: the original session files are not changed and no model
 ## Next steps
 
 - [Data locations](../configuration/data-locations.md) — full directory layout for session files
-- [xycode command reference](../reference/kimi-command.md) — complete parameter reference for `--continue`, `--session`, `export`, and other commands
+- [xycode command reference](../reference/xycode-command.md) — complete parameter reference for `--continue`, `--session`, `export`, and other commands

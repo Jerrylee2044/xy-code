@@ -58,7 +58,7 @@ When resuming a session, you can override its saved permission or plan mode by a
 Start a new session directly:
 
 ```sh
-kimi
+xycode
 ```
 
 Pick up where you left off (automatically finds the most recent session in the current directory):
@@ -117,7 +117,7 @@ xycode -p --agent reviewer "Review the changes on this branch"
 
 ## Print mode
 
-Use `-p` or `--prompt` to run a single task without opening the interactive terminal UI. Kimi prints the result to standard output and exits automatically, making it well suited for shell scripts, Git hooks, and CI pipelines.
+Use `-p` or `--prompt` to run a single task without opening the interactive terminal UI. XY Code prints the result to standard output and exits automatically, making it well suited for shell scripts, Git hooks, and CI pipelines.
 
 ### Basic usage
 
@@ -128,10 +128,10 @@ Pass a prompt directly to run a single task, and add `-m` when you want to overr
 xycode -p "Summarize the current repository status"
 
 # Override the model for this run
-xycode -m xy-code/kimi-for-coding -p "Explain the latest diff"
+xycode -m xy-code/xy-code-for-coding -p "Explain the latest diff"
 ```
 
-By default, Kimi outputs plain text with output and progress separated. The final reply goes to `stdout`, with each paragraph prefixed by `• `, ready for file redirection or shell pipes; thinking traces, tool progress, and session-resume hints go to `stderr` so they never pollute redirected output.
+By default, XY Code outputs plain text with output and progress separated. The final reply goes to `stdout`, with each paragraph prefixed by `• `, ready for file redirection or shell pipes; thinking traces, tool progress, and session-resume hints go to `stderr` so they never pollute redirected output.
 
 ::: warning Unattended auto-approval
 `-p` runs without interactive approval prompts. Regular file operations and shell commands are allowed automatically, while `deny` rules in your configuration file still apply.
@@ -192,7 +192,7 @@ This subcommand has no flags. Press `Ctrl-C` at any time during polling to cance
 
 ### `xycode acp`
 
-Switch XY Code CLI to ACP (Agent Client Protocol) mode, communicating with an IDE via JSON-RPC over stdin/stdout so the editor can directly drive kimi's sessions and tool calls. You typically do not need to run this manually — the IDE starts it as a subprocess entry point. For configuration, see [Using in IDEs](../customization/ides.md); for technical details, see the [xycode acp reference](./kimi-acp.md).
+Switch XY Code CLI to ACP (Agent Client Protocol) mode, communicating with an IDE via JSON-RPC over stdin/stdout so the editor can directly drive xycode's sessions and tool calls. You typically do not need to run this manually — the IDE starts it as a subprocess entry point. For configuration, see [Using in IDEs](../customization/ides.md); for technical details, see the [xycode acp reference](./xycode-acp.md).
 
 ```sh
 xycode acp
@@ -200,7 +200,7 @@ xycode acp
 
 ### `xycode web`
 
-Run the local Kimi server in the foreground of the current terminal — a single process that exposes the REST + WebSocket API and serves the web UI from the same origin — and open the web UI in the default browser once it is ready. The command stays attached to the terminal and shuts down on `SIGINT`, `SIGTERM` or `SIGHUP`, for example when you press `Ctrl-C` or close the terminal. A successful shutdown exits with code `0`. On a cleanup failure, the command reports the error on `stderr` even with server logging off and exits with code `1`. A second signal during shutdown exits at once with code `128` plus the signal number, for example `130` for a second `Ctrl-C`; background processes the server started are stopped either way.
+Run the local XY Code server in the foreground of the current terminal — a single process that exposes the REST + WebSocket API and serves the web UI from the same origin — and open the web UI in the default browser once it is ready. The command stays attached to the terminal and shuts down on `SIGINT`, `SIGTERM` or `SIGHUP`, for example when you press `Ctrl-C` or close the terminal. A successful shutdown exits with code `0`. On a cleanup failure, the command reports the error on `stderr` even with server logging off and exits with code `1`. A second signal during shutdown exits at once with code `128` plus the signal number, for example `130` for a second `Ctrl-C`; background processes the server started are stopped either way.
 
 When the server is running, `GET /api/v1/kap.md` returns the version-matched KAP runtime guide, `GET /openapi.json` returns the REST OpenAPI document, and `GET /asyncapi.json` returns the local WebSocket AsyncAPI document. For interacting with or handing off sessions from other agents, see [Working with Other Agents](../customization/other-agents.md).
 
@@ -222,7 +222,7 @@ Multiple instances can share one home directory: each registers itself under `~/
 | `--dangerous-bypass-auth` | Disable bearer-token auth on all REST and WebSocket routes so the web UI connects without a token; only for trusted networks or behind an authenticating proxy |
 | `--web-title <title>` | Custom browser tab title for the web UI; defaults to the workspace directory name |
 | `--no-open` | Do not open the browser once the server is ready |
-| `--json` | Machine-readable startup mode: skips opening the browser, mints an in-memory bearer token for this process, prints a single JSON line containing `origin`, `ws_url`, `token`, and `kimi_agent_protocol_version` on `stdout` once ready, and routes logs to `stderr` |
+| `--json` | Machine-readable startup mode: skips opening the browser, mints an in-memory bearer token for this process, prints a single JSON line containing `origin`, `ws_url`, `token`, and `xycode_agent_protocol_version` on `stdout` once ready, and routes logs to `stderr` |
 
 `xycode web` binds to local loopback only by default and prints the bearer token in the startup banner; the web UI authenticates automatically via the `#token=` URL fragment.
 
@@ -253,7 +253,7 @@ If the system reports that it cannot open the app, the command suggests `xycode 
 
 ### `xycode install-desktop`
 
-Print the XY Code desktop app page and open it in the default browser, so you can download and install the desktop app without leaving the terminal. The URL follows the active region: `https://www.kimi.com/code` on the mainland region, `https://www.kimi.ai/code` on the global region.
+Print the XY Code desktop app page and open it in the default browser, so you can download and install the desktop app without leaving the terminal. The URL follows the active region: `https://github.com/Jerrylee2044/xy-code on the mainland region, `https://github.com/Jerrylee2044/xy-code on the global region.
 
 ```sh
 xycode install-desktop
@@ -318,13 +318,13 @@ xycode export 01HZ...XYZ -o ./bug-report.zip --no-include-global-log
 
 ### `xycode migrate`
 
-Migrate local data from a legacy kimi-cli installation to xy-code, including session history and configuration files. Runs entirely interactively, guiding you through the full process.
+Migrate local data from a legacy xy-code-cli installation to xy-code, including session history and configuration files. Runs entirely interactively, guiding you through the full process.
 
 ```sh
 xycode migrate
 ```
 
-For full migration instructions, see [Migrating from kimi-cli](../guides/migration.md).
+For full migration instructions, see [Migrating from xy-code-cli](../guides/migration.md).
 
 ### `xycode import-sessions`
 

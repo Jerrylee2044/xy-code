@@ -45,7 +45,7 @@ export class RemoteFetchURLProvider implements UrlFetcher {
   ): Promise<UrlFetchResult> {
     const attempt: { credentialResolved: boolean } = { credentialResolved: false };
     try {
-      const content = await this.fetchViaMoonshot(
+      const content = await this.fetchViaExample(
         url,
         options?.toolCallId,
         options?.signal,
@@ -62,7 +62,7 @@ export class RemoteFetchURLProvider implements UrlFetcher {
     }
   }
 
-  private async fetchViaMoonshot(
+  private async fetchViaExample(
     url: string,
     toolCallId: string | undefined,
     signal: AbortSignal | undefined,

@@ -5,7 +5,7 @@ XY Code CLI uses environment variables to control a small number of runtime beha
 ::: warning Important: API keys are not configured here
 Credential variables such as `XY_CODE_API_KEY`, `ANTHROPIC_API_KEY`, and `OPENAI_API_KEY` are **not** read automatically from shell environment variables. Running `export XY_CODE_API_KEY=xxx` in the terminal does not give any provider its key. They must be written in `config.toml` under `[providers.<name>]` or the `[providers.<name>.env]` sub-table.
 
-The exceptions are the `XY_CODE_MODEL_*` family, a provider's `api_key_env` field, and a small set of credentials read from the shell directly by the vendor SDKs (`GOOGLE_APPLICATION_CREDENTIALS`, and the AWS credential chain for Amazon Bedrock). See [Define a model from environment variables](#define-a-model-from-environment-variables-kimi_model_) and [Provider credential key names](#provider-credential-key-names-written-in-configtoml).
+The exceptions are the `XY_CODE_MODEL_*` family, a provider's `api_key_env` field, and a small set of credentials read from the shell directly by the vendor SDKs (`GOOGLE_APPLICATION_CREDENTIALS`, and the AWS credential chain for Amazon Bedrock). See [Define a model from environment variables](#define-a-model-from-environment-variables-xy_code_model_) and [Provider credential key names](#provider-credential-key-names-written-in-configtoml).
 
 For background, see [Config overrides: provider credentials](./overrides.md#provider-credentials).
 :::
@@ -34,7 +34,7 @@ export XY_CODE_DISABLE_TELEMETRY=1
 
 ### `XY_CODE_MODEL_*` family
 
-Switch models temporarily without modifying `config.toml`: when `XY_CODE_MODEL_NAME` is set, the CLI synthesizes a temporary provider in memory, and the change does not persist after restart. See [Define a model from environment variables](#define-a-model-from-environment-variables-kimi_model_).
+Switch models temporarily without modifying `config.toml`: when `XY_CODE_MODEL_NAME` is set, the CLI synthesizes a temporary provider in memory, and the change does not persist after restart. See [Define a model from environment variables](#define-a-model-from-environment-variables-xy_code_model_).
 
 ### `XY_CODE_CUSTOM_HEADERS`
 
@@ -50,7 +50,7 @@ export XY_CODE_CUSTOM_HEADERS=$'X-Gateway-Cluster: my-cluster\nX-Custom-Tag: deb
 
 The format mirrors `ANTHROPIC_CUSTOM_HEADERS`: newline-separated `Name: Value` lines. Names and values are trimmed, and lines without a colon are ignored.
 
-> Precedence: the Kimi identity headers (`User-Agent`, `X-Msh-*`) and a provider's `custom_headers` in `config.toml` (see [Config files](./config-files.md#providers)) override same-named entries here. Authentication is protocol-dependent: on the `xycode`, `openai`, and `openai_responses` protocols an exact `Authorization` entry replaces the generated bearer token, while `/models` listing requests keep their own authentication. A case variant such as `authorization` is never treated as the same name. It merges with the real header, which can break requests. Do not use this variable for authentication or other reserved headers. Use `custom_headers` when headers need to differ per provider.
+> Precedence: the XY Code identity headers (`User-Agent`, `X-Msh-*`) and a provider's `custom_headers` in `config.toml` (see [Config files](./config-files.md#providers)) override same-named entries here. Authentication is protocol-dependent: on the `xycode`, `openai`, and `openai_responses` protocols an exact `Authorization` entry replaces the generated bearer token, while `/models` listing requests keep their own authentication. A case variant such as `authorization` is never treated as the same name. It merges with the real header, which can break requests. Do not use this variable for authentication or other reserved headers. Use `custom_headers` when headers need to differ per provider.
 
 ## Provider credential key names (written in config.toml)
 
@@ -61,17 +61,17 @@ These conventional names are fixed per provider type. If you would rather keep t
 This design lets you keep familiar key name conventions while centralizing secret management in the config file:
 
 ```toml
-[providers.kimi.env]
+[providers.xycode.env]
 XY_CODE_API_KEY = "sk-xxx"
-XY_CODE_BASE_URL = "https://api.moonshot.ai/v1"
+XY_CODE_BASE_URL = "https://api.deepseek.com/v1"
 ```
 
 Key names per provider:
 
 | Key | Applicable provider | Default |
 | --- | --- | --- |
-| `XY_CODE_API_KEY` | Kimi / Moonshot | None |
-| `XY_CODE_BASE_URL` | Kimi / Moonshot | `https://api.moonshot.ai/v1` |
+| `XY_CODE_API_KEY` | XY Code | None |
+| `XY_CODE_BASE_URL` | XY Code | `https://api.deepseek.com/v1` |
 | `ANTHROPIC_API_KEY` | Anthropic | None |
 | `ANTHROPIC_BASE_URL` | Anthropic | Follows Anthropic SDK default |
 | `OPENAI_API_KEY` | OpenAI (`openai` and `openai_responses`) | None |
@@ -104,12 +104,12 @@ This group of variables redirects OAuth authentication and managed service endpo
 | Variable | Purpose | Default |
 | --- | --- | --- |
 | `XY_CODE_OAUTH_HOST` | OAuth auth host; highest priority | Falls back to `XY_CODE_OAUTH_HOST` when unset |
-| `XY_CODE_OAUTH_HOST` | OAuth auth host; fallback for `XY_CODE_OAUTH_HOST` | Falls back to `https://auth.kimi.com` when unset |
-| `XY_CODE_BASE_URL` | Managed API base URL used after OAuth login | `https://api.kimi.com/coding/v1` |
+| `XY_CODE_OAUTH_HOST` | OAuth auth host; fallback for `XY_CODE_OAUTH_HOST` | Falls back to `https://auth.xycode.com` when unset |
+| `XY_CODE_BASE_URL` | Managed API base URL used after OAuth login | `https://api.deepseek.com/v1` |
 | `XY_CODE_REGION_MARKER` | Install-channel marker and logged-out local region inference | Enabled; set `off` to disable both and use the `mainland-cn` default |
 
 ::: warning
-`XY_CODE_BASE_URL` (OAuth-managed service, targeting `kimi.com`) and `XY_CODE_BASE_URL` (direct API key connection, targeting `moonshot.ai`) are two distinct variables. Use each one in its appropriate context.
+`XY_CODE_BASE_URL` overrides the endpoint used by OAuth-managed accounts. Providers you configure yourself set their endpoint with `base_url` in `config.toml` instead; these are two distinct settings. Use each one in its appropriate context.
 :::
 
 ## Define a model from environment variables (`XY_CODE_MODEL_*`)
@@ -117,7 +117,7 @@ This group of variables redirects OAuth authentication and managed service endpo
 Want to switch models for testing without touching `config.toml`? When `XY_CODE_MODEL_NAME` is set, the CLI synthesizes a temporary provider and model alias from the `XY_CODE_MODEL_*` variables in memory; nothing is written back to the config file. These variables take priority over `default_model` in `config.toml`, but the `-m <alias>` option at startup still has the highest priority.
 
 ```sh
-export XY_CODE_MODEL_NAME="kimi-for-coding"
+export XY_CODE_MODEL_NAME="xy-code-for-coding"
 export XY_CODE_MODEL_API_KEY="YOUR_API_KEY"
 export XY_CODE_MODEL_BASE_URL="https://api.example.com/v1"
 export XY_CODE_MODEL_MAX_CONTEXT_SIZE="262144"
@@ -194,7 +194,7 @@ Switches that control the behavior of subsystems such as telemetry, background t
 | `XY_CODE_TOKEN_COUNTING_STRATEGY` | Context token count reported externally; higher priority than `[token_counting] strategy` | `measured+estimated`, `measured`, `estimated` (case-insensitive); invalid values are ignored |
 | `XY_CODE_WEB_SEARCH_BASE_URL` | Web search (`WebSearch`) service API URL; higher priority than the config file; credentials and custom headers not forwarded | Non-blank string; blank values are ignored |
 | `XY_CODE_WEB_SEARCH_API_KEY` | Web search (`WebSearch`) service API key; replaces both the configured key and the OAuth credential | Non-blank string; blank values are ignored |
-| `XY_CODE_WEB_FETCH_BASE_URL` | Web fetch (`FetchURL`) service API URL; higher priority than the config file; credentials not forwarded. Without an endpoint, signed-in users get the managed Kimi OAuth fetch service before direct local requests | Non-blank string; blank values are ignored |
+| `XY_CODE_WEB_FETCH_BASE_URL` | Web fetch (`FetchURL`) service API URL; higher priority than the config file; credentials not forwarded. Without an endpoint, signed-in users get the managed XY Code OAuth fetch service before direct local requests | Non-blank string; blank values are ignored |
 | `XY_CODE_WEB_FETCH_API_KEY` | Web fetch (`FetchURL`) service API key; replaces both the configured key and the OAuth credential | Non-blank string; blank values are ignored |
 | `XY_CODE_EXPERIMENTAL_FLAG` | Enable all Beta features for this process (persistent equivalent: `beta = true` under `[experimental.cli]` or `[experimental.desktop]` in `config.toml`; individual `XY_CODE_EXPERIMENTAL_<NAME>` variables take precedence, `Experimental`-tier features are not enabled, and the desktop app ignores `XY_CODE_EXPERIMENTAL_*` from login-shell profiles) | `1`, `true`, `yes`, `on` |
 | `XY_CODE_SHELL_PATH` | Select Bash on Windows. When unset, the CLI and desktop app look for Git Bash. The desktop app uses bundled Bash if Git Bash is missing, fails its startup check, or Windows uses a custom temporary directory. | Absolute path to `bash.exe` |

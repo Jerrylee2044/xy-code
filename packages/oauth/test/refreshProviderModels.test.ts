@@ -1174,7 +1174,7 @@ describe('refreshProviderModels', () => {
           baseUrl: 'https://gateway.example.test/v1',
           apiKey: 'sk-gateway-key',
         },
-        'moonshot-lookalike': {
+        'example-lookalike': {
           type: 'xycode',
           baseUrl: 'https://api.example.cn/v1',
           apiKey: 'sk-platform-key',

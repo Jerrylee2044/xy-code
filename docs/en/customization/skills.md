@@ -90,7 +90,7 @@ XY Code CLI scans four tiers by scope; more specific scopes take higher priority
 - `$XY_CODE_HOME/skills/` (default: `~/.xy-code/skills/`)
 - `~/.agents/skills/`
 
-The Kimi-specific user Skill directory moves with `XY_CODE_HOME`, so isolated data roots also get isolated Kimi-specific Skills. The generic `~/.agents/skills/` directory stays under the real OS home so it can be shared across tools.
+The XY Code-specific user Skill directory moves with `XY_CODE_HOME`, so isolated data roots also get isolated XY Code-specific Skills. The generic `~/.agents/skills/` directory stays under the real OS home so it can be shared across tools.
 
 **Project level** (project root = the nearest directory containing `.git`, searching upward from the working directory):
 - `.xy-code/skills/`

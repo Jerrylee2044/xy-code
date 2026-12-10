@@ -2,7 +2,7 @@
 
 XY Code Web is the browser-based graphical interface built into XY Code CLI: run `xycode web` in a terminal, and you can start sessions, chat, handle approvals, and review file changes in a browser — a friendlier interface, while sessions and data still live entirely on your machine.
 
-![XY Code Web UI](../../media/kimi-web-ui.jpg)
+![XY Code Web UI](../../media/xycode-web-ui.jpg)
 
 ## Getting started
 
@@ -52,7 +52,6 @@ The `#token=` fragment is the access credential — don't share it. Stop the ser
 | `/compact` | Compact the current session's context |
 | `/tower` | [Tower multi-agent collaboration](./tower.md) (experimental); `/tower <base-branch>` sets the base branch without sending an objective |
 | `/export` | Export the session content and troubleshooting logs as a ZIP |
-| `/remote-control` | Enable remote control to access the local web session remotely |
 
 ## Relationship with the CLI
 
@@ -81,7 +80,7 @@ How the two sides compare:
 ## Security notes
 
 - **Set a parallel credential**: when binding a LAN address, also set the `XY_CODE_PASSWORD` environment variable; the server then rate-limits authentication failures automatically.
-- **Don't disable authentication entirely**: `--dangerous-bypass-auth` turns off all authentication — anyone who can reach the port can control your sessions, file system, and shell. Only use it on trusted networks or behind your own authenticating proxy. See the [xycode command reference](../reference/kimi-command.md#xycode-web).
+- **Don't disable authentication entirely**: `--dangerous-bypass-auth` turns off all authentication — anyone who can reach the port can control your sessions, file system, and shell. Only use it on trusted networks or behind your own authenticating proxy. See the [xycode command reference](../reference/xycode-command.md#xycode-web).
 
 ## FAQ
 
@@ -103,7 +102,6 @@ Make sure you started with `--host` (bare is fine), and use the LAN URL from the
 
 ## Next steps
 
-- [Print mode](../reference/kimi-command.md#print-mode) — one-shot runs, structured JSONL output, and exit codes
+- [Print mode](../reference/xycode-command.md#print-mode) — one-shot runs, structured JSONL output, and exit codes
 - [Working with Other Agents](../customization/other-agents.md) — drive and hand off sessions from Claude Code, Codex, and Cursor
-- [xycode command](../reference/kimi-command.md#xycode-web) — all `xycode web` command-line options
-- [Remote Control](./remote-control.md) — remotely view and take over local sessions from any device over the public internet
+- [xycode command](../reference/xycode-command.md#xycode-web) — all `xycode web` command-line options
