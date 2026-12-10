@@ -133,9 +133,10 @@ module.exports = {
     ? null
     : [
         {
-          provider: 'generic',
-          url: 'https://code.xycode.com/xy-code/desktop/',
-          channel: canary ? 'canary' : 'latest',
+          provider: 'github',
+          owner: 'Jerrylee2044',
+          repo: 'xy-code',
+          releaseType: canary ? 'prerelease' : 'release',
         },
       ],
 
