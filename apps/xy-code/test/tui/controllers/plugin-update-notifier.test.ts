@@ -242,8 +242,8 @@ describe('PluginUpdateNotifier', () => {
   });
 
   it('resolves plugin tools whose qualified name core truncated before the separator', async () => {
-    const serverName = `plugin-xycode-datasource:${'s'.repeat(27)}`;
-    const sanitized = `plugin-xycode-datasource_${'s'.repeat(27)}`;
+    const serverName = `plugin-xycode-datasource:${'s'.repeat(25)}`;
+    const sanitized = `plugin-xycode-datasource_${'s'.repeat(25)}`;
     expect(`mcp__${sanitized}`.length).toBe(55);
     const truncatedToolName = `mcp__${sanitized}_a1b2c3d4`;
 

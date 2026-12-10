@@ -1649,8 +1649,8 @@ describe('TranscriptRowComponent', () => {
       'wider than the terminal',
       'pnpm --filter xy-code exec vitest run test/tui --reporter verbose --coverage',
       40,
-      '● Bash pnpm --filter xy-code exec vit…',
-      ['● Bash pnpm --filter xy-code exec', '       vitest run test/tui --reporter', '       verbose --coverage'],
+      '● Bash pnpm --filter xy-code exec vites…',
+      ['● Bash pnpm --filter xy-code exec vitest', '       run test/tui --reporter verbose', '       --coverage'],
     ],
     [
       'written over several lines',
