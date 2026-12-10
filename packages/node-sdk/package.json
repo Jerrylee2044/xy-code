@@ -75,10 +75,10 @@
     "@google/genai": "^1.49.0",
     "@moonshot-ai/agent-core-v2": "workspace:^",
     "@moonshot-ai/core": "workspace:^",
-    "@moonshot-ai/xy-code-oauth": "workspace:^",
-    "@moonshot-ai/xy-code-product": "workspace:^",
     "@moonshot-ai/klient": "workspace:^",
     "@moonshot-ai/testkit": "workspace:^",
+    "@moonshot-ai/xy-code-oauth": "workspace:^",
+    "@moonshot-ai/xy-code-product": "workspace:^",
     "@types/yazl": "^2.4.6",
     "jimp": "^1.6.1",
     "openai": "^6.34.0"
