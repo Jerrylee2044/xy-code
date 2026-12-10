@@ -50,5 +50,5 @@ config/local.json
 ## 下一步
 
 - [会话与上下文](./sessions.md) — 恢复与管理会话
-- [kimi 命令](../reference/kimi-command.md) — 查看完整启动参数
+- [xycode 命令](../reference/kimi-command.md) — 查看完整启动参数
 - [数据路径](../configuration/data-locations.md) — 查看托管工作树的存储位置

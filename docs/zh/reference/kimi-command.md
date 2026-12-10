@@ -3,8 +3,8 @@
 `xycode` 是 XY Code CLI 的主命令，用于在终端中启动一次交互式会话。不带任何参数运行时，它会在当前工作目录下开启一个新会话；配合不同的 flag，可以续上历史会话、跳过审批、从 Plan 模式开始，或者指定自定义的 Skills 目录。
 
 ```sh
-kimi [options]
-kimi <subcommand> [options]
+xycode [options]
+xycode <subcommand> [options]
 ```
 
 ## 主命令选项

@@ -3,8 +3,8 @@
 `xycode` is the main command for XY Code CLI, used to start an interactive session in the terminal. Running it without any arguments opens a new session in the current working directory; combined with different flags, you can resume a previous session, skip approvals, start in Plan mode, or load Skills from a custom directory.
 
 ```sh
-kimi [options]
-kimi <subcommand> [options]
+xycode [options]
+xycode <subcommand> [options]
 ```
 
 ## Main Command Options

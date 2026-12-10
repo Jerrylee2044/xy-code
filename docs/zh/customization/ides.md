@@ -93,4 +93,4 @@ Paseo 的通用 ACP 适配层不会帮你走登录流程，所以请先完成终
 ## 下一步
 
 - [xycode acp 参考](../reference/kimi-acp.md) — ACP 能力矩阵和方法覆盖详情
-- [kimi 命令参考](../reference/kimi-command.md) — 完整子命令列表
+- [xycode 命令参考](../reference/kimi-command.md) — 完整子命令列表
