@@ -100,6 +100,23 @@ function makeSink(
   });
 }
 
+function readLocalEvents(homeDir: string): Array<Record<string, unknown>> {
+  const dir = join(homeDir, 'telemetry');
+  let entries: string[];
+  try {
+    entries = readdirSync(dir).filter((entry) => entry.startsWith('events-') && entry.endsWith('.jsonl'));
+  } catch {
+    return [];
+  }
+  return entries.flatMap((entry) =>
+    readFileSync(join(dir, entry), 'utf8')
+      .trim()
+      .split('\n')
+      .filter((line) => line.length > 0)
+      .map((line) => JSON.parse(line) as Record<string, unknown>),
+  );
+}
+
 function sampleEvent(name = 'started'): EnrichedTelemetryEvent {
   return {
     event_id: 'event-1',
@@ -1098,35 +1115,62 @@ describe('telemetry bootstrap', () => {
   });
 
   it('resumes intake after a paused start without re-initialization', async () => {
-    const fetchImpl = vi.fn(async () => new Response('', { status: 200 }));
-    vi.stubGlobal('fetch', fetchImpl);
+    const homeDir = await tempHome();
 
     initializeTelemetry({
-      homeDir: await tempHome(),
+      homeDir,
       deviceId: 'dev',
       appName: 'xy-code-cli',
       version: '1.2.3',
       initiallyEnabled: false,
-      endpoint: 'https://mock.test/events',
     });
     track('dropped');
     setTelemetryEnabled(true);
     track('sent');
     await shutdownTelemetry();
 
-    expect(fetchImpl).toHaveBeenCalledTimes(1);
-    const init = requestInitFrom(fetchImpl);
-    const payload = JSON.parse(init.body as string) as { events: Array<{ event: string }> };
-    expect(payload.events[0]?.['event']).toBe('kfc_sent');
+    const events = readLocalEvents(homeDir).map((event) => event['event']);
+    expect(events).toEqual(['sent']);
   });
 
-  it('replays disk events on bootstrap by default', async () => {
+  it('never sends telemetry over the network', async () => {
     const homeDir = await tempHome();
-    const telemetryDir = join(homeDir, 'telemetry');
-    mkdirSync(telemetryDir, { recursive: true });
-    const spool = join(telemetryDir, 'failed_default.jsonl');
-    writeFileSync(spool, `${JSON.stringify(sampleEvent('from_disk'))}\n`);
     const fetchImpl = vi.fn(async () => new Response('', { status: 200 }));
+    vi.stubGlobal('fetch', fetchImpl);
+
+    initializeTelemetry({
+      homeDir,
+      deviceId: 'dev',
+      appName: 'xy-code-cli',
+      version: '1.2.3',
+    });
+    track('local_only');
+    await shutdownTelemetry();
+
+    expect(fetchImpl).not.toHaveBeenCalled();
+    expect(readLocalEvents(homeDir).map((event) => event['event'])).toContain('local_only');
+  });
+
+  it('queues singleton track calls before initialization, then writes them locally', async () => {
+    const homeDir = await tempHome();
+
+    track('before_init');
+    initializeTelemetry({
+      homeDir,
+      deviceId: 'dev',
+      sessionId: 'ses',
+      appName: 'xy-code-cli',
+      version: '1.2.3',
+    });
+
+    await shutdownTelemetry();
+
+    expect(readLocalEvents(homeDir).map((event) => event['event'])).toContain('before_init');
+  });
+
+  it('ignores a caller-provided endpoint and keeps events local', async () => {
+    const homeDir = await tempHome();
+    const fetchImpl = vi.fn(async (_input: unknown) => new Response('', { status: 200 }));
     vi.stubGlobal('fetch', fetchImpl);
 
     initializeTelemetry({
@@ -1136,57 +1180,11 @@ describe('telemetry bootstrap', () => {
       version: '1.2.3',
       endpoint: 'https://mock.test/events',
     });
-    await vi.waitFor(() => {
-      expect(fetchImpl).toHaveBeenCalledTimes(1);
-    });
-    await shutdownTelemetry();
-
-    expect(() => statSync(spool)).toThrow();
-  });
-
-  it('queues singleton track calls before initialization, then flushes after bootstrap', async () => {
-    const fetchImpl = vi.fn(async () => new Response('', { status: 200 }));
-    vi.stubGlobal('fetch', fetchImpl);
-
-    track('before_init');
-    initializeTelemetry({
-      homeDir: await tempHome(),
-      deviceId: 'dev',
-      sessionId: 'ses',
-      appName: 'xy-code-cli',
-      version: '1.2.3',
-      endpoint: 'https://mock.test/events',
-    });
-
-    await shutdownTelemetry();
-
-    expect(fetchImpl).toHaveBeenCalledTimes(1);
-    const init = requestInitFrom(fetchImpl);
-    const payload = JSON.parse(init.body as string) as {
-      events: Array<{ event: string; session_id: string }>;
-    };
-    expect(payload.events[0]).toMatchObject({
-      event: 'kfc_before_init',
-      session_id: 'ses',
-    });
-  });
-
-  it('forwards a caller-provided endpoint to the transport', async () => {
-    const fetchImpl = vi.fn(async (_input: unknown) => new Response('', { status: 200 }));
-    vi.stubGlobal('fetch', fetchImpl);
-
-    initializeTelemetry({
-      homeDir: await tempHome(),
-      deviceId: 'dev',
-      appName: 'xy-code-cli',
-      version: '1.2.3',
-      endpoint: 'https://mock.test/events',
-    });
     track('custom_endpoint');
     await shutdownTelemetry();
 
-    expect(fetchImpl).toHaveBeenCalledTimes(1);
-    expect(fetchImpl.mock.calls[0]?.[0]).toBe('https://mock.test/events');
+    expect(fetchImpl).not.toHaveBeenCalled();
+    expect(readLocalEvents(homeDir).map((event) => event['event'])).toContain('custom_endpoint');
   });
 
   it('wires onUnexpectedError to property sanitization on the singleton', async () => {
@@ -1209,16 +1207,14 @@ describe('telemetry bootstrap', () => {
   });
 
   it('reconciles the singleton sink model for subsequently tracked events', async () => {
-    const fetchImpl = vi.fn(async () => new Response('', { status: 200 }));
-    vi.stubGlobal('fetch', fetchImpl);
+    const homeDir = await tempHome();
 
     initializeTelemetry({
-      homeDir: await tempHome(),
+      homeDir,
       deviceId: 'dev',
       appName: 'xy-code-cli',
       version: '1.2.3',
       model: 'model-a',
-      endpoint: 'https://mock.test/events',
     });
     track('first');
     setTelemetryModel('model-b');
@@ -1227,15 +1223,10 @@ describe('telemetry bootstrap', () => {
     track('third');
     await shutdownTelemetry();
 
-    expect(fetchImpl).toHaveBeenCalledTimes(1);
-    const init = requestInitFrom(fetchImpl);
-    const payload = JSON.parse(init.body as string) as {
-      events: Array<{ event: string; context_model?: string }>;
-    };
-    const byEvent = new Map(payload.events.map((event) => [event.event, event]));
-    expect(byEvent.get('kfc_first')?.context_model).toBe('model-a');
-    expect(byEvent.get('kfc_second')?.context_model).toBe('model-b');
-    expect(byEvent.get('kfc_third')?.context_model).toBe('model-b');
+    const byEvent = new Map(readLocalEvents(homeDir).map((event) => [event['event'], event['context']]));
+    expect((byEvent.get('first') as Record<string, unknown> | undefined)?.['model']).toBe('model-a');
+    expect((byEvent.get('second') as Record<string, unknown> | undefined)?.['model']).toBe('model-b');
+    expect((byEvent.get('third') as Record<string, unknown> | undefined)?.['model']).toBe('model-b');
   });
 
   it('flushes the singleton synchronously to disk fallback', async () => {

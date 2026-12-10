@@ -6,7 +6,7 @@ import {
   nativeManifestUrl,
   selectPlatformEntry,
 } from '#/cli/update/native-manifest';
-import { xyCodeCdnBinariesBase } from '#/constant/app';
+import { xyCodeReleaseDownloadBase } from '#/constant/app';
 
 const VERSION = '0.7.0';
 
@@ -193,9 +193,9 @@ describe('selectPlatformEntry', () => {
 
 describe('url helpers', () => {
   it('builds the manifest and binary URLs from the binaries base', () => {
-    expect(nativeManifestUrl(VERSION)).toBe(`${xyCodeCdnBinariesBase()}/${VERSION}/manifest.json`);
+    expect(nativeManifestUrl(VERSION)).toBe(`${xyCodeReleaseDownloadBase(VERSION)}/manifest.json`);
     expect(nativeBinaryUrl(VERSION, 'xy-code-win32-x64.zip')).toBe(
-      `${xyCodeCdnBinariesBase()}/${VERSION}/xy-code-win32-x64.zip`,
+      `${xyCodeReleaseDownloadBase(VERSION)}/xy-code-win32-x64.zip`,
     );
   });
 });

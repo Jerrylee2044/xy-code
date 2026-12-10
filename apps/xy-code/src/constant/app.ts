@@ -57,23 +57,18 @@ export const FEEDBACK_VERSION_PREFIX = 'xy-code-';
 
 export const FEEDBACK_TELEMETRY_EVENT = 'feedback_submitted';
 
-export function xyCodeCdnBase(): string {
-  return currentKimiProfile().cdnBase;
+export const XY_CODE_GITHUB_REPO = 'Jerrylee2044/xy-code';
+
+export function xyCodeGitHubReleasesApiUrl(): string {
+  return `https://api.github.com/repos/${XY_CODE_GITHUB_REPO}/releases?per_page=30`;
 }
-export function xyCodeCdnLatestUrl(): string {
-  return `${xyCodeCdnBase()}/latest`;
+
+export function xyCodeReleaseTag(version: string): string {
+  return `v${version}`;
 }
-export function xyCodeCdnLatestJsonUrl(): string {
-  return `${xyCodeCdnBase()}/latest.json`;
-}
-export function xyCodeCdnCanaryChannelUrl(): string {
-  return `${xyCodeCdnBase()}/channels/canary.json`;
-}
-export function xyCodeCdnStableChannelUrl(): string {
-  return `${xyCodeCdnBase()}/channels/stable.json`;
-}
-export function xyCodeCdnBinariesBase(): string {
-  return `${xyCodeCdnBase()}/binaries`;
+
+export function xyCodeReleaseDownloadBase(version: string): string {
+  return `https://github.com/${XY_CODE_GITHUB_REPO}/releases/download/${xyCodeReleaseTag(version)}`;
 }
 export {
   isTrustedPluginMarketplaceUrl as isTrustedXYCodePluginMarketplace,
@@ -87,19 +82,13 @@ export function xyCodePluginMarketplaceUrl(): string {
 export const MARKETPLACE_VERSION_LOOKUP_TIMEOUT_MS = 5000;
 export const INTERACTIVE_UPDATE_CHECK_TIMEOUT_MS = 10_000;
 export const QUOTA_CONSUMING_PLUGIN_IDS: readonly string[] = ['kimi-datasource'];
-export function xyCodeInstallShUrl(): string {
-  return `${xyCodeCdnBase()}/install.sh`;
-}
-export function xyCodeInstallPs1Url(): string {
-  return `${xyCodeCdnBase()}/install.ps1`;
-}
 export function xyCodeOfficialInstallUrl(): string {
-  return `${currentKimiProfile().siteBase}/code`;
+  return `https://github.com/${XY_CODE_GITHUB_REPO}`;
 }
 
 export function nativeInstallCommandUnix(): string {
-  return `curl -fsSL ${xyCodeInstallShUrl()} | bash`;
+  return `npm install -g ${NPM_PACKAGE_NAME}`;
 }
 export function nativeInstallCommandWin(): string {
-  return `irm ${xyCodeInstallPs1Url()} | iex`;
+  return `npm install -g ${NPM_PACKAGE_NAME}`;
 }

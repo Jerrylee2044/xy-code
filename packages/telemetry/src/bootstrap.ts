@@ -1,7 +1,7 @@
 import { getDefaultTelemetryClient } from './client';
 import { EventSink } from './sink';
 import { SystemMetricsCollector } from './systemMetrics';
-import { AsyncTransport } from './transport';
+import { LocalTransport } from './localTransport';
 import type { TelemetryRegion, TelemetryRegionResolution } from './types';
 
 export const TELEMETRY_DISABLE_ENV = 'KIMI_DISABLE_TELEMETRY';
@@ -55,12 +55,7 @@ export function initializeTelemetry(options: TelemetryBootstrapOptions): void {
     sessionId: options.sessionId,
   });
 
-  const transport = new AsyncTransport({
-    homeDir: options.homeDir,
-    deviceId: options.deviceId,
-    endpoint: options.endpoint,
-    getAccessToken: options.getAccessToken,
-  });
+  const transport = new LocalTransport({ homeDir: options.homeDir });
   const sink = new EventSink({
     transport,
     resolveRegion: options.resolveRegion,
