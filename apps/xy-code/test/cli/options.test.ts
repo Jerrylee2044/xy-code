@@ -94,7 +94,6 @@ describe('CLI options parsing', () => {
         () => {
           throw new Error('main action should not run');
         },
-        () => {},
         (entry, args) => {
           pluginRunnerCalls.push({ entry, args });
         },
@@ -579,7 +578,6 @@ describe('CLI options parsing', () => {
           throw new Error('main action should not run');
         },
         () => {},
-        () => {},
         (yes) => {
           upgradeYes.push(yes);
         },
@@ -602,7 +600,6 @@ describe('CLI options parsing', () => {
         () => {
           throw new Error('main action should not run');
         },
-        () => {},
         () => {},
         (yes) => {
           upgradeYes.push(yes);
@@ -635,13 +632,11 @@ describe('CLI options parsing', () => {
         'session',
         'acp',
         'web',
-        'rc',
         'login',
         'doctor',
         'vis',
         'install-desktop',
         'app',
-        'migrate',
         'import-sessions',
         'upgrade',
       ]);

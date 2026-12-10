@@ -11,7 +11,6 @@ import {
   type WorktreeListing,
   type WorktreeRemovalCheck,
 } from '@xy-code/xy-code-sdk/lite';
-import type { MigrationPlan } from '@xy-code/migration-legacy';
 import type { Component, Focusable } from '@xy-code/pi-tui';
 import { removeDirectory } from '@xy-code/testkit/fixtures';
 import { useXYCodeServices } from '@xy-code/testkit/vitest';
@@ -98,27 +97,19 @@ interface ThemeTrackingDriver extends StartupDriver {
   refreshTerminalThemeTracking(): void;
 }
 
-interface MigrateExitDriver extends StartupDriver {
+interface StartupInternalsDriver extends StartupDriver {
   start(): Promise<void>;
   onExit?: (code?: number) => Promise<void>;
-  runMigrationScreen(plan: unknown): Promise<unknown>;
   initMainTui(): Promise<boolean>;
   terminalFocusTrackingDispose?: () => void;
 }
 
-const MIGRATION_PLAN: MigrationPlan = {
-  sourceHome: '/x/.xycode',
-  hasConfig: false,
-  hasMcp: false,
-  hasUserHistory: false,
-  hasSkills: false,
-  hasPlans: false,
-  oauthCredentials: [],
-  workdirs: [],
-  detectedPlugins: [],
-  detectedMcpOauthServers: [],
-  totalSessions: 0,
-};
+function stubStartupCompletion(driver: StartupInternalsDriver): void {
+  vi.spyOn(driver, 'initMainTui').mockResolvedValue(false);
+  vi
+    .spyOn(driver as unknown as { finishStartup(): Promise<void> }, 'finishStartup')
+    .mockResolvedValue();
+}
 
 function makeStartupInput(
   cliOptions: Partial<XYCodeTUIStartupInput['cliOptions']> = {},
@@ -444,7 +435,7 @@ describe('XYCodeTUI startup', () => {
         throw new Error('invalid workspace directories');
       }),
     });
-    const driver = makeDriver(harness, makeStartupInput({ model: 'k2' })) as unknown as MigrateExitDriver;
+    const driver = makeDriver(harness, makeStartupInput({ model: 'k2' })) as unknown as StartupInternalsDriver;
     vi.spyOn(
       driver as unknown as { maybeRunWorkspaceTrustPrompt(): Promise<boolean> },
       'maybeRunWorkspaceTrustPrompt',
@@ -2247,7 +2238,7 @@ describe('XYCodeTUI startup', () => {
     const stop = vi.spyOn(driver, 'stop').mockResolvedValue(undefined);
     copyTextToClipboardMock.mockClear();
 
-    await expect((driver as unknown as MigrateExitDriver).initMainTui()).resolves.toBe(false);
+    await expect((driver as unknown as StartupInternalsDriver).initMainTui()).resolves.toBe(false);
     await (driver as unknown as { bootstrapFromPicker(): Promise<void> }).bootstrapFromPicker();
 
     const picker = driver.state.editorContainer.children[0] as { handleInput(data: string): void };
@@ -2286,7 +2277,7 @@ describe('XYCodeTUI startup', () => {
     const stop = vi.spyOn(driver, 'stop').mockResolvedValue(undefined);
     copyTextToClipboardMock.mockClear();
 
-    await expect((driver as unknown as MigrateExitDriver).initMainTui()).resolves.toBe(false);
+    await expect((driver as unknown as StartupInternalsDriver).initMainTui()).resolves.toBe(false);
     await (driver as unknown as { bootstrapFromPicker(): Promise<void> }).bootstrapFromPicker();
 
     const picker = driver.state.editorContainer.children[0] as { handleInput(data: string): void };
@@ -2356,7 +2347,7 @@ describe('XYCodeTUI startup', () => {
     const driver = makeDriver(harness, makeStartupInput({ session: '' }));
     const stop = vi.spyOn(driver, 'stop').mockResolvedValue(undefined);
 
-    await expect((driver as unknown as MigrateExitDriver).initMainTui()).resolves.toBe(false);
+    await expect((driver as unknown as StartupInternalsDriver).initMainTui()).resolves.toBe(false);
     await (driver as unknown as { bootstrapFromPicker(): Promise<void> }).bootstrapFromPicker();
 
     const picker = driver.state.editorContainer.children[0] as { handleInput(data: string): void };
@@ -3270,29 +3261,9 @@ describe('XYCodeTUI startup', () => {
     expect(driver.state.appState.sessionId).toBe('');
   });
 
-  it('disposes terminal focus/theme tracking on the xycode migrate exit', async () => {
-    const harness = makeHarness();
-    const driver = makeDriver(harness, {
-      ...makeStartupInput(),
-      migrationPlan: MIGRATION_PLAN,
-      migrateOnly: true,
-    }) as unknown as MigrateExitDriver;
-    vi.spyOn(driver.state.ui, 'start').mockImplementation(() => {});
-    vi.spyOn(driver.state.ui, 'stop').mockImplementation(() => {});
-    vi.spyOn(driver.state.terminal, 'write').mockImplementation(() => {});
-    vi.spyOn(driver, 'runMigrationScreen').mockResolvedValue({ decision: 'later' });
-    const onExit = vi.fn(async () => {});
-    driver.onExit = onExit;
-
-    await driver.start();
-
-    expect(driver.terminalFocusTrackingDispose).toBeUndefined();
-    expect(onExit).toHaveBeenCalledWith(0);
-  });
-
   it('removes the startup progress row once ready and keeps the failure row', async () => {
-    const startDriver = (initMainTui: () => Promise<boolean>): MigrateExitDriver => {
-      const driver = makeDriver(makeHarness(), makeStartupInput()) as unknown as MigrateExitDriver;
+    const startDriver = (initMainTui: () => Promise<boolean>): StartupInternalsDriver => {
+      const driver = makeDriver(makeHarness(), makeStartupInput()) as unknown as StartupInternalsDriver;
       vi.spyOn(driver.state.ui, 'start').mockImplementation(() => {});
       vi.spyOn(driver.state.ui, 'stop').mockImplementation(() => {});
       vi.spyOn(driver.state.terminal, 'write').mockImplementation(() => {});
@@ -3300,7 +3271,7 @@ describe('XYCodeTUI startup', () => {
       vi.spyOn(driver as unknown as { finishStartup(): Promise<void> }, 'finishStartup').mockResolvedValue();
       return driver;
     };
-    const transcriptText = (driver: MigrateExitDriver): string =>
+    const transcriptText = (driver: StartupInternalsDriver): string =>
       driver.state.transcriptContainer.children.flatMap((child) => child.render(80)).join('\n');
 
     const ready = startDriver(async () => false);
@@ -3313,144 +3284,6 @@ describe('XYCodeTUI startup', () => {
     });
     await expect(failed.start()).rejects.toThrow('startup boom');
     expect(transcriptText(failed)).toContain('Startup failed.');
-  });
-
-  it('disposes terminal tracking when post-migration startup fails', async () => {
-    const harness = makeHarness();
-    const driver = makeDriver(harness, {
-      ...makeStartupInput(),
-      migrationPlan: MIGRATION_PLAN,
-      migrateOnly: false,
-    }) as unknown as MigrateExitDriver;
-    vi.spyOn(driver.state.ui, 'start').mockImplementation(() => {});
-    vi.spyOn(driver.state.ui, 'stop').mockImplementation(() => {});
-    vi.spyOn(driver.state.terminal, 'write').mockImplementation(() => {});
-    vi.spyOn(driver, 'runMigrationScreen').mockResolvedValue({ decision: 'later' });
-    vi.spyOn(driver, 'initMainTui').mockRejectedValue(new Error('resume boom'));
-
-    await expect(driver.start()).rejects.toThrow('resume boom');
-
-    expect(driver.terminalFocusTrackingDispose).toBeUndefined();
-  });
-
-  it('checks workspace trust before entering the migration screen', async () => {
-    const getWorkspaceTrustInfo = vi.fn(async () => ({
-      trusted: true,
-      projectRoot: '/tmp/proj-a',
-      gatedMcpServers: [],
-      gatedAdditionalDirs: [], additionalDirSources: [], warnings: [],
-      instructionSources: { agentsMdPaths: [], skills: [], agentProfiles: [], paths: [] },
-      }));
-    const harness = makeHarness(makeSession(), { getWorkspaceTrustInfo });
-    const driver = makeDriver(harness, {
-      ...makeStartupInput({ environment: 'fake-box', environmentCwd: '/remote/work' }),
-      migrationPlan: MIGRATION_PLAN,
-      migrateOnly: true,
-    }) as unknown as MigrateExitDriver;
-    vi.spyOn(driver.state.ui, 'start').mockImplementation(() => {});
-    vi.spyOn(driver.state.ui, 'stop').mockImplementation(() => {});
-    vi.spyOn(driver.state.terminal, 'write').mockImplementation(() => {});
-    const migrationSpy = vi
-      .spyOn(driver, 'runMigrationScreen')
-      .mockResolvedValue({ decision: 'later' });
-    const onExit = vi.fn(async () => {});
-    driver.onExit = onExit;
-
-    await driver.start();
-
-    expect(getWorkspaceTrustInfo).toHaveBeenCalledWith('/tmp/proj-a', {
-      additionalDirs: [],
-      environmentId: 'fake-box',
-      environmentCwd: '/remote/work',
-    });
-    expect(getWorkspaceTrustInfo.mock.invocationCallOrder[0]!).toBeLessThan(
-      migrationSpy.mock.invocationCallOrder[0]!,
-    );
-    expect(onExit).toHaveBeenCalledWith(0);
-  });
-
-  it('prompts for workspace trust before migrating an untrusted workspace', async () => {
-    const getWorkspaceTrustInfo = vi.fn(async () => ({
-      trusted: false,
-      projectRoot: '/tmp/proj-a',
-      gatedMcpServers: [],
-      gatedAdditionalDirs: [], additionalDirSources: [], warnings: [],
-      instructionSources: { agentsMdPaths: [], skills: [], agentProfiles: [], paths: [] },
-      }));
-    const trustWorkspace = vi.fn(async () => {});
-    const harness = makeHarness(makeSession(), { getWorkspaceTrustInfo, trustWorkspace });
-    const driver = makeDriver(harness, {
-      ...makeStartupInput(),
-      migrationPlan: MIGRATION_PLAN,
-      migrateOnly: true,
-    }) as unknown as MigrateExitDriver & {
-      mountEditorReplacement(panel: { handleInput(data: string): void }): void;
-    };
-    vi.spyOn(driver.state.ui, 'start').mockImplementation(() => {});
-    vi.spyOn(driver.state.ui, 'stop').mockImplementation(() => {});
-    vi.spyOn(driver.state.terminal, 'write').mockImplementation(() => {});
-    const migrationSpy = vi
-      .spyOn(driver, 'runMigrationScreen')
-      .mockResolvedValue({ decision: 'later' });
-    const mountSpy = vi.spyOn(driver, 'mountEditorReplacement');
-    const onExit = vi.fn(async () => {});
-    driver.onExit = onExit;
-
-    const startPromise = driver.start();
-    await vi.waitFor(() => {
-      expect(mountSpy).toHaveBeenCalled();
-    });
-    mountSpy.mock.calls[0]![0].handleInput('\u001B[A');
-    mountSpy.mock.calls[0]![0].handleInput('\r');
-    await startPromise;
-
-    expect(trustWorkspace).toHaveBeenCalledWith('/tmp/proj-a');
-    expect(getWorkspaceTrustInfo.mock.invocationCallOrder[0]!).toBeLessThan(
-      migrationSpy.mock.invocationCallOrder[0]!,
-    );
-    expect(onExit).toHaveBeenCalledWith(0);
-  });
-
-  it('prompts for workspace trust when trust info cannot be read', async () => {
-    const getWorkspaceTrustInfo = vi.fn(async () => ({
-      trusted: false,
-      projectRoot: '/tmp/app',
-      gatedMcpServers: [],
-      gatedAdditionalDirs: [], additionalDirSources: [], warnings: ['Could not inspect project settings.'],
-      instructionSources: { agentsMdPaths: [], skills: [], agentProfiles: [], paths: [] },
-    }));
-    const trustWorkspace = vi.fn(async () => {});
-    const harness = makeHarness(makeSession(), { getWorkspaceTrustInfo, trustWorkspace });
-    const driver = makeDriver(harness, {
-      ...makeStartupInput(),
-      migrationPlan: MIGRATION_PLAN,
-      migrateOnly: true,
-    }) as unknown as MigrateExitDriver & {
-      mountEditorReplacement(panel: { handleInput(data: string): void; render(width: number): string[] }): void;
-    };
-    vi.spyOn(driver.state.ui, 'start').mockImplementation(() => {});
-    vi.spyOn(driver.state.ui, 'stop').mockImplementation(() => {});
-    vi.spyOn(driver.state.terminal, 'write').mockImplementation(() => {});
-    vi.spyOn(driver, 'runMigrationScreen').mockResolvedValue({ decision: 'later' });
-    const mountSpy = vi.spyOn(driver, 'mountEditorReplacement');
-    const onExit = vi.fn(async () => {});
-    driver.onExit = onExit;
-
-    const startPromise = driver.start();
-    await vi.waitFor(() => {
-      expect(mountSpy).toHaveBeenCalled();
-    });
-    const text = mountSpy.mock.calls[0]![0].render(80).join('\n').replaceAll(/\u001B\[[0-9;]*m/g, '');
-    mountSpy.mock.calls[0]![0].handleInput('\u001B[A');
-    mountSpy.mock.calls[0]![0].handleInput('\r');
-    await startPromise;
-
-    expect(text).toContain('Trust this project?');
-    expect(text).toContain('/tmp/app');
-    expect(text).not.toContain('/tmp/proj-a');
-    expect(text).toContain('Could not inspect project settings.');
-    expect(trustWorkspace).toHaveBeenCalledWith('/tmp/proj-a');
-    expect(onExit).toHaveBeenCalledWith(0);
   });
 
   describe('workspace trust of a session resumed at startup', () => {
@@ -3477,16 +3310,13 @@ describe('XYCodeTUI startup', () => {
     function startupDriver(harness: ReturnType<typeof makeHarness>, session: string) {
       const driver = makeDriver(harness, {
         ...makeStartupInput({ session }),
-        migrationPlan: MIGRATION_PLAN,
-        migrateOnly: true,
-      }) as unknown as MigrateExitDriver & {
+      }) as unknown as StartupInternalsDriver & {
         mountEditorReplacement(panel: { handleInput(data: string): void; render(width: number): string[] }): void;
       };
       vi.spyOn(driver.state.ui, 'start').mockImplementation(() => {});
       vi.spyOn(driver.state.ui, 'stop').mockImplementation(() => {});
       vi.spyOn(driver.state.terminal, 'write').mockImplementation(() => {});
-      vi.spyOn(driver, 'runMigrationScreen').mockResolvedValue({ decision: 'later' });
-      driver.onExit = vi.fn(async () => {});
+      stubStartupCompletion(driver);
       return { driver, mountSpy: vi.spyOn(driver, 'mountEditorReplacement') };
     }
 
@@ -3561,31 +3391,29 @@ describe('XYCodeTUI startup', () => {
       });
       const driver = makeDriver(harness, {
         ...makeStartupInput(),
-        migrationPlan: MIGRATION_PLAN,
-        migrateOnly: true,
-      }) as unknown as MigrateExitDriver & { mountEditorReplacement(panel: unknown): void };
+      }) as unknown as StartupInternalsDriver & { mountEditorReplacement(panel: unknown): void };
       vi.spyOn(driver.state.ui, 'start').mockImplementation(() => {});
       vi.spyOn(driver.state.ui, 'stop').mockImplementation(() => {});
       vi.spyOn(driver.state.terminal, 'write').mockImplementation(() => {});
-      const migrationSpy = vi.spyOn(driver, 'runMigrationScreen').mockResolvedValue({ decision: 'later' });
-      driver.onExit = vi.fn(async () => {});
-      return { driver, trustWorkspace, migrationSpy, mountSpy: vi.spyOn(driver, 'mountEditorReplacement') };
+      stubStartupCompletion(driver);
+      const initMainTuiSpy = vi.spyOn(driver, 'initMainTui');
+      return { driver, trustWorkspace, initMainTuiSpy, mountSpy: vi.spyOn(driver, 'mountEditorReplacement') };
     }
 
     it('stops startup with the reason and the next step instead of offering to trust', async () => {
-      const { driver, trustWorkspace, migrationSpy, mountSpy } = unreadableTrust(new Error('failed to decode workspace-trust/wd_proj-a as json'));
+      const { driver, trustWorkspace, initMainTuiSpy, mountSpy } = unreadableTrust(new Error('failed to decode workspace-trust/wd_proj-a as json'));
 
       const failure = await driver.start().then(() => undefined, (error: unknown) => error as Error);
 
       expect(failure?.message).toContain('Could not check whether this project is trusted: failed to decode workspace-trust/wd_proj-a as json');
       expect(failure?.message).toContain('The project was not opened. Fix the problem and run xycode again; trust settings are kept in /home/example/.xy-code.');
       expect(mountSpy).not.toHaveBeenCalled();
-      expect(migrationSpy).not.toHaveBeenCalled();
+      expect(initMainTuiSpy).not.toHaveBeenCalled();
       expect(trustWorkspace).not.toHaveBeenCalled();
     });
 
     it('starts without offering to trust when the reason is a missing Git Bash, which startup reports on its own', async () => {
-      const { driver, trustWorkspace, migrationSpy, mountSpy } = unreadableTrust(
+      const { driver, trustWorkspace, initMainTuiSpy, mountSpy } = unreadableTrust(
         new XYCodeError(ErrorCodes.SHELL_GIT_BASH_NOT_FOUND, 'Git Bash missing'),
       );
 
@@ -3593,7 +3421,7 @@ describe('XYCodeTUI startup', () => {
 
       expect(mountSpy).not.toHaveBeenCalled();
       expect(trustWorkspace).not.toHaveBeenCalled();
-      expect(migrationSpy).toHaveBeenCalled();
+      expect(initMainTuiSpy).toHaveBeenCalled();
     });
   });
 
@@ -3611,20 +3439,15 @@ describe('XYCodeTUI startup', () => {
     const harness = makeHarness(makeSession(), { getWorkspaceTrustInfo, trustWorkspace });
     const driver = makeDriver(harness, {
       ...makeStartupInput(),
-      migrationPlan: MIGRATION_PLAN,
-      migrateOnly: true,
-    }) as unknown as MigrateExitDriver & {
+    }) as unknown as StartupInternalsDriver & {
       mountEditorReplacement(panel: { handleInput(data: string): void }): void;
     };
     vi.spyOn(driver.state.ui, 'start').mockImplementation(() => {});
     vi.spyOn(driver.state.ui, 'stop').mockImplementation(() => {});
     vi.spyOn(driver.state.terminal, 'write').mockImplementation(() => {});
-    const migrationSpy = vi
-      .spyOn(driver, 'runMigrationScreen')
-      .mockResolvedValue({ decision: 'later' });
+    stubStartupCompletion(driver);
+    const initMainTuiSpy = vi.spyOn(driver, 'initMainTui');
     const mountSpy = vi.spyOn(driver, 'mountEditorReplacement');
-    const onExit = vi.fn(async () => {});
-    driver.onExit = onExit;
 
     const startPromise = driver.start();
     await vi.waitFor(() => {
@@ -3635,8 +3458,7 @@ describe('XYCodeTUI startup', () => {
     await startPromise;
 
     expect(trustWorkspace).toHaveBeenCalledWith('/tmp/proj-a');
-    expect(migrationSpy).toHaveBeenCalled();
-    expect(onExit).toHaveBeenCalledWith(0);
+    expect(initMainTuiSpy).toHaveBeenCalled();
   });
 
   it('does not mount the footer when resuming a missing session fails', async () => {
@@ -3646,7 +3468,7 @@ describe('XYCodeTUI startup', () => {
     const driver = makeDriver(
       harness,
       makeStartupInput({ session: 'missing-session' }),
-    ) as unknown as MigrateExitDriver;
+    ) as unknown as StartupInternalsDriver;
 
     await expect(driver.initMainTui()).rejects.toThrow('Session "missing-session" not found.');
     expect(uiContainsFooter(driver)).toBe(false);
@@ -3660,7 +3482,7 @@ describe('XYCodeTUI startup', () => {
     const driver = makeDriver(
       harness,
       makeStartupInput({ session: 'ses-target' }),
-    ) as unknown as MigrateExitDriver;
+    ) as unknown as StartupInternalsDriver;
 
     expect(uiContainsFooter(driver)).toBe(false);
 
@@ -3813,8 +3635,7 @@ describe('XYCodeTUI resume location and sessions tabs', () => {
   interface ResumeDriver extends StartupDriver {
     start(): Promise<void>;
     onExit?: (code?: number) => Promise<void>;
-    runMigrationScreen(plan: unknown): Promise<unknown>;
-    locateStartupSession(): Promise<void>;
+      locateStartupSession(): Promise<void>;
     finishStartup(shouldReplayHistory: boolean): Promise<void>;
     showSessionPicker(): Promise<void>;
     handleSessionPickerSelect(session: SessionRow, applyStartupModes: boolean): Promise<void>;

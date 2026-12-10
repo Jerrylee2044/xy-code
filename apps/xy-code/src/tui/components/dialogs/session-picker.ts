@@ -7,7 +7,7 @@ import {
   type TuiMouseEvent,
   type TuiMouseEventResult,
 } from '@xy-code/pi-tui';
-import { formatSessionLabel } from '#/migration/index';
+import { formatSessionLabel } from '#/session-import/badge';
 import { DockSection, type DockLayout, type DockPart } from '#/tui/components/chrome/dock-section';
 import { CURRENT_MARK, SELECT_POINTER } from '#/tui/constant/symbols';
 import { currentTheme } from '#/tui/theme';

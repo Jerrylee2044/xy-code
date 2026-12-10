@@ -73,7 +73,6 @@
         ./packages/core
         ./packages/kap-server
         ./packages/klient
-        ./packages/migration-legacy
         ./packages/node-sdk
         ./packages/oauth
         ./packages/pi-tui
@@ -107,7 +106,6 @@
         "@xy-code/app-ui"
         "@xy-code/core"
         "@xy-code/kap-server"
-        "@xy-code/migration-legacy"
         "@xy-code/xy-code-sdk"
         "@xy-code/xy-code-oauth"
         "@xy-code/klient"

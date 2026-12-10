@@ -40,7 +40,7 @@ import { createXYCodeHostIdentity } from './host-identity';
 export async function runShell(
   opts: CLIOptions,
   version: string,
-  runOptions: { readonly migrateOnly?: boolean; readonly programResumeToken?: string } = {},
+  runOptions: { readonly programResumeToken?: string } = {},
 ): Promise<void> {
   const startedAt = Date.now();
   const configStartedAt = startedAt;

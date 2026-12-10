@@ -7,10 +7,9 @@
 '@xy-code/acp-server': minor
 '@xy-code/core': minor
 '@xy-code/kap-server': minor
-'@xy-code/migration-legacy': minor
 '@xy-code/remote-control': minor
 'xy-code-app': minor
 'xy-code': minor
 ---
 
-Rename the product and packages from XYCode Code to XY Code. Existing `~/.xycode-code` data remains readable as a compatibility fallback, and XYCode service names and URLs are unchanged where they still point at XYCode infrastructure.
+Rename the product and every workspace package to XY Code and the `@xy-code` scope. Existing data directories keep their compatibility fallbacks so previously written sessions and configuration remain readable.

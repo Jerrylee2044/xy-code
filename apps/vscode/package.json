@@ -1,6 +1,6 @@
 {
   "name": "xy-code",
-  "publisher": "moonshot-ai",
+  "publisher": "xy-code",
   "displayName": "XY Code",
   "description": "Official XY Code plugin for VS Code",
   "version": "0.11.0",
@@ -39,9 +39,8 @@
     "skills",
     "json",
     "autocomplete",
-    "moonshot",
     "xycode",
-    "moonshot-ai"
+    "xy-code"
   ],
   "pricing": "Free",
   "activationEvents": [],
@@ -142,10 +141,6 @@
         "command": "xycode.logout",
         "title": "XY Code: Logout",
         "icon": "$(sign-out)"
-      },
-      {
-        "command": "xycode.migrateLegacyData",
-        "title": "XY Code: Migrate Legacy Data"
       }
     ],
     "keybindings": [
@@ -228,16 +223,12 @@
         {
           "command": "xycode.logout",
           "when": "xycode.isLoggedIn"
-        },
-        {
-          "command": "xycode.migrateLegacyData",
-          "when": "true"
         }
       ],
       "editor/context": [
         {
           "command": "xycode.insertMention",
-          "group": "moonshot-ai",
+          "group": "navigation",
           "when": "editorTextFocus"
         }
       ]

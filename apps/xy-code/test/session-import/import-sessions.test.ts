@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 
 import { encodeWorkDirKey } from '@xy-code/agent-core-v2/_base/utils/workdir-slug';
 import { createXYCodeHarness, type XYCodeHarness } from '@xy-code/xy-code-sdk';
-import { importedSessionDir } from '@xy-code/migration-legacy';
+import { importedSessionDir } from '#/session-import/imported-session';
 import { createGitWorktree, slashPathOf } from '@xy-code/testkit/fixtures';
 import { Command } from 'commander';
 import { afterEach, describe, expect, it, vi } from 'vitest';

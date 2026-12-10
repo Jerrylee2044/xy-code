@@ -597,21 +597,6 @@ describe('main entry command handling', () => {
     expect(mocks.runShell).toHaveBeenCalledWith(opts, '0.0.1-alpha.2', {
       programResumeToken: 'osc-main-token',
     });
-
-    const migrateAction = programArgs[2] as (options: {
-      run?: boolean;
-      configOnly?: boolean;
-    }) => void;
-    migrateAction({ run: false, configOnly: false });
-    await waitForAssertion(() => {
-      expect(mocks.runShell).toHaveBeenCalledTimes(2);
-    });
-    expect(mocks.runShell).toHaveBeenNthCalledWith(
-      2,
-      expect.any(Object),
-      '0.0.1-alpha.2',
-      { migrateOnly: true },
-    );
   });
 
   it('strips OSC7577_TOKEN before runPrompt in print mode', async () => {

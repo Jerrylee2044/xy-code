@@ -39,7 +39,6 @@
 - `packages/vite-preset`：共享的 Vite 构建配置。
 - `packages/acp-server`：Agent Client Protocol（ACP）宿主，直接基于 agent-core-v2。
 - `packages/product`：客户端和宿主共用的 XY Code 产品逻辑。
-- `packages/migration-legacy`：把 xycode-cli 的数据（`~/.xycode/`）迁移到 xy-code（`~/.xy-code/`）。
 - `packages/pi-tui`：终端 UI 库，从上游 `earendil-works/pi` 的 `packages/tui` 引入的 fork。
 - `packages/testkit`：假模型与 KAP 夹具。
 - `tests/scenarios`：真实 KAP 场景测试。
