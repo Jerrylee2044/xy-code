@@ -762,7 +762,7 @@ describe('SessionEventBroadcaster', () => {
   let bc: SessionEventBroadcaster;
 
   beforeEach(async () => {
-    dir = await mkdtemp(join(tmpdir(), 'kimi-broadcaster-test-'));
+    dir = await mkdtemp(join(tmpdir(), 'xycode-broadcaster-test-'));
     sessions = new Map();
     eventBus = new FakeEventBus();
     managerEvents = new FakeManagerEvents();
@@ -1342,7 +1342,7 @@ describe('SessionEventBroadcaster', () => {
       eventBus.emit({
         type: 'event.capability.changed',
         payload: {
-          capability_id: 'kimi-webbridge',
+          capability_id: 'xycode-webbridge',
           install: { running: true, step: 'download', percent: 42 },
         },
       });
@@ -1354,7 +1354,7 @@ describe('SessionEventBroadcaster', () => {
       });
       expect(globalView.envelopes[1]).toMatchObject({
         type: 'event.capability.changed',
-        capability_id: 'kimi-webbridge',
+        capability_id: 'xycode-webbridge',
         install: { running: true, step: 'download', percent: 42 },
       });
     });
@@ -1365,7 +1365,7 @@ describe('SessionEventBroadcaster', () => {
       eventBus.emit({
         type: 'event.capability.changed',
         payload: {
-          capability_id: 'kimi-cu',
+          capability_id: 'xycode-cu',
           install: { running: false, confirmationRequired: 'stop-processes' },
         },
       });
@@ -1388,18 +1388,18 @@ describe('SessionEventBroadcaster', () => {
       });
       eventBus.emit({
         type: 'event.capability.changed',
-        payload: { capability_id: 'kimi-cu' },
+        payload: { capability_id: 'xycode-cu' },
       });
 
       eventBus.emit({
         type: 'event.capability.changed',
-        payload: { capability_id: 'kimi-cu', install: { running: false } },
+        payload: { capability_id: 'xycode-cu', install: { running: false } },
       });
 
       await vi.waitFor(() => expect(globalView.envelopes).toHaveLength(1));
       expect(globalView.envelopes[0]).toMatchObject({
         type: 'event.capability.changed',
-        capability_id: 'kimi-cu',
+        capability_id: 'xycode-cu',
         install: { running: false },
       });
     });

@@ -54,8 +54,8 @@ describe('Workspace MCP initialization', () => {
   let oauthService: McpOAuthService | undefined;
 
   beforeEach(() => {
-    cwd = mkdtempSync(join(tmpdir(), 'kimi-session-mcp-cwd-'));
-    homeDir = mkdtempSync(join(tmpdir(), 'kimi-session-mcp-home-'));
+    cwd = mkdtempSync(join(tmpdir(), 'xycode-session-mcp-cwd-'));
+    homeDir = mkdtempSync(join(tmpdir(), 'xycode-session-mcp-home-'));
     disposables = new DisposableStore();
     service = undefined;
     sessions = [];

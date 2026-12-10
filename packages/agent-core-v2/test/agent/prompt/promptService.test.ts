@@ -933,7 +933,7 @@ describe('prompt queue', () => {
       id: 'prompt-steer-daemon',
       message: {
         role: 'user',
-        content: [{ type: 'image_url', imageUrl: { url: 'kimi-file://file_1' } }],
+        content: [{ type: 'image_url', imageUrl: { url: 'xycode-file://file_1' } }],
         origin: { kind: 'user' },
       },
     });
@@ -1037,7 +1037,7 @@ describe('prompt queue', () => {
     await enqueue(loop, {
       id: 'a',
       message: bundledMessage('review', 'a text', [
-        { type: 'image_url', imageUrl: { url: 'kimi-file://file_1' } },
+        { type: 'image_url', imageUrl: { url: 'xycode-file://file_1' } },
       ]),
     });
     await enqueue(loop, { id: 'b', message: message('b') });

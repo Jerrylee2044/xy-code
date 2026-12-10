@@ -33,8 +33,8 @@ describe('rendererUrl', () => {
   it('builds app:// URL with query + token fragment', () => {
     const u = rendererUrl('http://127.0.0.1:54321', 'abc def');
     expect(u).toMatch(/^app:\/\/renderer\/index\.html\?/);
-    expect(u).toContain('kimi_desktop=1');
-    expect(u).toContain('kimi_origin=http%3A%2F%2F127.0.0.1%3A54321');
+    expect(u).toContain('xycode_desktop=1');
+    expect(u).toContain('xycode_origin=http%3A%2F%2F127.0.0.1%3A54321');
     expect(u).toMatch(/#token=abc%20def$/);
   });
   it('omits token fragment when undefined', () => {
@@ -43,18 +43,18 @@ describe('rendererUrl', () => {
   it('uses the given dev server base instead of app://renderer', () => {
     const u = rendererUrl('http://127.0.0.1:54321', 'abc', 'http://127.0.0.1:5174/');
     expect(u).toMatch(/^http:\/\/127\.0\.0\.1:5174\/\?/);
-    expect(u).toContain('kimi_desktop=1');
-    expect(u).toContain('kimi_origin=http%3A%2F%2F127.0.0.1%3A54321');
+    expect(u).toContain('xycode_desktop=1');
+    expect(u).toContain('xycode_origin=http%3A%2F%2F127.0.0.1%3A54321');
     expect(u).toMatch(/#token=abc$/);
   });
   it('pins the vibrancy state on every boot', () => {
-    expect(rendererUrl('http://127.0.0.1:1', undefined, undefined, false, false)).toContain('kimi_vibrancy=0');
-    expect(rendererUrl('http://127.0.0.1:1', undefined, undefined, false, true)).toContain('kimi_vibrancy=1');
-    expect(rendererUrl('http://127.0.0.1:1', undefined)).toContain('kimi_vibrancy=1');
+    expect(rendererUrl('http://127.0.0.1:1', undefined, undefined, false, false)).toContain('xycode_vibrancy=0');
+    expect(rendererUrl('http://127.0.0.1:1', undefined, undefined, false, true)).toContain('xycode_vibrancy=1');
+    expect(rendererUrl('http://127.0.0.1:1', undefined)).toContain('xycode_vibrancy=1');
   });
   it('pins the native title bar opt-out only when requested', () => {
-    expect(rendererUrl('http://127.0.0.1:1', undefined, undefined, false, true, false, true)).toContain('kimi_native_titlebar=1');
-    expect(rendererUrl('http://127.0.0.1:1', undefined)).not.toContain('kimi_native_titlebar');
+    expect(rendererUrl('http://127.0.0.1:1', undefined, undefined, false, true, false, true)).toContain('xycode_native_titlebar=1');
+    expect(rendererUrl('http://127.0.0.1:1', undefined)).not.toContain('xycode_native_titlebar');
   });
 });
 
@@ -74,7 +74,7 @@ describe('rendererDevBase', () => {
 
 describe('handleRendererRequest', () => {
   async function makeRoot() {
-    const root = await mkdtemp(join(tmpdir(), 'kimi-renderer-'));
+    const root = await mkdtemp(join(tmpdir(), 'xycode-renderer-'));
     await mkdir(join(root, 'assets'), { recursive: true });
     await writeFile(join(root, 'index.html'), '<h1>ok</h1>');
     await writeFile(join(root, 'assets', 'app.js'), 'console.log(1)');
@@ -135,7 +135,7 @@ describe('handleRendererRequest', () => {
   });
 
   it('404s an extensionless path when index.html itself is missing', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'kimi-renderer-'));
+    const root = await mkdtemp(join(tmpdir(), 'xycode-renderer-'));
     const res = await handleRendererRequest(
       { url: 'app://renderer/sessions/abc' } as any,
       () => root,
@@ -165,17 +165,17 @@ describe('handleRendererRequest', () => {
 
   it('never serves a file outside the root via literal or encoded `..`', async () => {
     const root = await makeRoot();
-    const outside = join(root, '..', 'kimi-renderer-secret.txt');
+    const outside = join(root, '..', 'xycode-renderer-secret.txt');
     await writeFile(outside, 'leaked');
 
     const literal = await handleRendererRequest(
-      { url: 'app://renderer/../kimi-renderer-secret.txt' } as any,
+      { url: 'app://renderer/../xycode-renderer-secret.txt' } as any,
       () => root,
     );
     expect(literal.status).toBe(403);
 
     const encoded = await handleRendererRequest(
-      { url: 'app://renderer/assets/%2e%2e/%2e%2e/kimi-renderer-secret.txt' } as any,
+      { url: 'app://renderer/assets/%2e%2e/%2e%2e/xycode-renderer-secret.txt' } as any,
       () => root,
     );
     expect(encoded.status).not.toBe(200);
@@ -184,7 +184,7 @@ describe('handleRendererRequest', () => {
   describe('preview session serving', () => {
     it('serves the preview dist for the same paths the main session maps to its own root', async () => {
       const root = await makeRoot();
-      const preview = await mkdtemp(join(tmpdir(), 'kimi-preview-'));
+      const preview = await mkdtemp(join(tmpdir(), 'xycode-preview-'));
       await mkdir(join(preview, 'assets'), { recursive: true });
       await writeFile(join(preview, 'index.html'), '<h1>preview</h1>');
       await writeFile(join(preview, 'assets', 'p.js'), 'preview-js');
@@ -212,7 +212,7 @@ describe('handleRendererRequest', () => {
     });
 
     it('applies the SPA fallback inside the preview root too', async () => {
-      const preview = await mkdtemp(join(tmpdir(), 'kimi-preview-'));
+      const preview = await mkdtemp(join(tmpdir(), 'xycode-preview-'));
       await writeFile(join(preview, 'index.html'), '<h1>preview</h1>');
       const res = await handleRendererRequest(
         { url: 'app://renderer/sessions/abc' } as any,

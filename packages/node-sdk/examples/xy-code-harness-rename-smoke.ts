@@ -19,7 +19,7 @@ async function main(): Promise<void> {
     const session = await harness.createSession({
       id: 'ses_rename_smoke',
       workDir,
-      model: 'xy-code/kimi-for-coding',
+      model: 'xy-code/xycode-for-coding',
     });
     const events: Event[] = [];
     session.onEvent((event) => {

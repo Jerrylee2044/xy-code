@@ -2,14 +2,14 @@ import { TEST_MODEL, testModule } from '../../../harness';
 import type { XYCodeOpenAIEncodeFixture } from '../types';
 
 export const xyCodeOpenAIEncodeFixtures = [{
-  name: 'kimi-openai-thinking-and-tools',
+  name: 'xycode-openai-thinking-and-tools',
   module: testModule({
     model: {
       ...TEST_MODEL,
       spec: {
         ...TEST_MODEL.spec,
-        provider: 'kimi',
-        name: 'kimi-for-coding',
+        provider: 'xycode',
+        name: 'xycode-for-coding',
         maxContextSize: 1000,
         capability: { ...TEST_MODEL.spec.capability, dynamically_loaded_tools: true },
       },
@@ -69,7 +69,7 @@ export const xyCodeOpenAIEncodeFixtures = [{
   }),
   expected: {
     params: {
-      model: 'kimi-for-coding',
+      model: 'xycode-for-coding',
       messages: [
         {
           role: 'system',
@@ -122,7 +122,7 @@ export const xyCodeOpenAIEncodeFixtures = [{
     },
   },
 }, {
-  name: 'kimi-openai-empty-text-cleanup',
+  name: 'xycode-openai-empty-text-cleanup',
   module: testModule({
     messages: [
       {
@@ -191,15 +191,15 @@ export const xyCodeOpenAIEncodeFixtures = [{
     },
   },
 }, {
-  name: 'kimi-openai-cache-key',
+  name: 'xycode-openai-cache-key',
   module: testModule({
-    model: { ...TEST_MODEL, cacheKey: 'kimi-cache-1' },
+    model: { ...TEST_MODEL, cacheKey: 'xycode-cache-1' },
   }),
   expected: {
     params: {
       model: 'test-model',
       messages: [{ role: 'user', content: 'hi' }],
-      prompt_cache_key: 'kimi-cache-1',
+      prompt_cache_key: 'xycode-cache-1',
     },
   },
 }] satisfies XYCodeOpenAIEncodeFixture[];

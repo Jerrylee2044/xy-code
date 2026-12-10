@@ -120,7 +120,7 @@ function applyXYCodeMessageExtras(
   return native;
 }
 
-const xyCodeImageMimes = providerImagePolicy('kimi').acceptedMimes;
+const xyCodeImageMimes = providerImagePolicy('xycode').acceptedMimes;
 
 function withXYCodeErrors(base: {
   readonly decodeError: (error: unknown, source?: 'stream') => LlmRemoteErrorMessage;

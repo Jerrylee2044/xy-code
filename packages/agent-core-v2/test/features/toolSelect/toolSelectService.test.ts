@@ -58,7 +58,7 @@ import {
   toolSelectKey,
 } from '#/features/toolSelect/toolSelectOps';
 import { SelectToolsTool } from '#/features/toolSelect/tools/select-tools/selectToolsTool';
-import { xyCodeOpenAIProtocol } from '@xy-code/core/llm/builtin/provider/kimi/protocol';
+import { xyCodeOpenAIProtocol } from '@xy-code/core/llm/builtin/provider/xycode/protocol';
 import { ITelemetryService } from '#/app/telemetry/telemetry';
 import { IWireService } from '#/wire/wire';
 import { IEventDispatcher } from '#/state/eventDispatcher';
@@ -993,7 +993,7 @@ describe('AgentToolSelectService view shaping (gate open)', () => {
       expect(resolved.content.messages).toContainEqual({ role: 'system', content: [{ type: 'text', text: 'keep body' }] });
       expect(resolved.content.messages).toContainEqual({ role: 'assistant', content: [], toolCalls: [earlierCall] });
       const encoded = xyCodeOpenAIProtocol.encode({
-        model: { spec: { provider: 'kimi', name: 'test-model' } },
+        model: { spec: { provider: 'xycode', name: 'test-model' } },
         profile: resolved.profile ?? {},
         content: resolved.content,
         options: undefined,
@@ -1052,7 +1052,7 @@ describe('AgentToolSelectService view shaping (gate open)', () => {
         capabilities,
       });
       return xyCodeOpenAIProtocol.encode({
-        model: { spec: { provider: 'kimi', name: 'test-model', capability: capabilities } },
+        model: { spec: { provider: 'xycode', name: 'test-model', capability: capabilities } },
         profile: resolved.profile ?? {},
         content: resolved.content,
         options: undefined,
@@ -1114,7 +1114,7 @@ describe('AgentToolSelectService view shaping (gate open)', () => {
       meta: { kind: 'tool_lifecycle', added: [MCP_ALPHA], removed: [MCP_ALPHA] },
     });
     const encoded = xyCodeOpenAIProtocol.encode({
-      model: { spec: { provider: 'kimi', name: 'test-model', capability: capabilities } },
+      model: { spec: { provider: 'xycode', name: 'test-model', capability: capabilities } },
       profile: resolved.profile ?? {},
       content: resolved.content,
       options: undefined,
@@ -1193,7 +1193,7 @@ describe('AgentToolSelectService view shaping (gate open)', () => {
     expect(h.contextMemory.history()).toHaveLength(4);
 
     const encoded = xyCodeOpenAIProtocol.encode({
-      model: { spec: { provider: 'kimi', name: 'test-model', capability: capabilities } },
+      model: { spec: { provider: 'xycode', name: 'test-model', capability: capabilities } },
       profile: resolved.profile ?? {},
       content: resolved.content,
       options: undefined,
@@ -1252,7 +1252,7 @@ describe('AgentToolSelectService view shaping (gate open)', () => {
     expect(reverted.content.messages.flatMap((message) => toolsOf(message) ?? []).map((tool) => tool.parameters))
       .toEqual([original.parameters, updated.parameters, third.parameters, original.parameters]);
     const revertedWire = xyCodeOpenAIProtocol.encode({
-      model: { spec: { provider: 'kimi', name: 'test-model', capability: capabilities } },
+      model: { spec: { provider: 'xycode', name: 'test-model', capability: capabilities } },
       profile: reverted.profile ?? {},
       content: reverted.content,
       options: undefined,
@@ -1291,7 +1291,7 @@ describe('AgentToolSelectService view shaping (gate open)', () => {
       capabilities,
     });
     const neverLoadedWire = xyCodeOpenAIProtocol.encode({
-      model: { spec: { provider: 'kimi', name: 'test-model', capability: capabilities } },
+      model: { spec: { provider: 'xycode', name: 'test-model', capability: capabilities } },
       profile: neverLoadedResolved.profile ?? {},
       content: neverLoadedResolved.content,
       options: undefined,
@@ -1376,7 +1376,7 @@ describe('AgentToolSelectService view shaping (gate open)', () => {
     const encoded = xyCodeOpenAIProtocol.encode({
       model: {
         spec: {
-          provider: 'kimi',
+          provider: 'xycode',
           name: 'test-model',
           capability: makeCapabilities({ tool_use: true, dynamically_loaded_tools: true }),
         },

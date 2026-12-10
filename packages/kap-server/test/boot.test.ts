@@ -50,7 +50,7 @@ describe('server-v2 boot', () => {
   });
 
   it('boots agent-core-v2 and serves the basic /api/v1 routes', async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-'));
     server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,
       host: '127.0.0.1',
@@ -101,7 +101,7 @@ describe('server-v2 boot', () => {
   });
 
   it('reports opts.serverVersion as server_version instead of the package version', async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-version-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-version-'));
     server = await startServer({
       hostIdentity: {
         productName: 'test-host',
@@ -136,7 +136,7 @@ describe('server-v2 boot', () => {
   });
 
   it('seeds default XYCode identity headers from hostIdentity that opts.seeds can override', async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-ua-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-ua-'));
     server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,
       host: '127.0.0.1',
@@ -164,7 +164,7 @@ describe('server-v2 boot', () => {
   });
 
   it('rejects invalid idle reclaim config before registering an instance', async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-idle-reclaim-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-idle-reclaim-'));
     await expect(
       startServer({
         hostIdentity: TEST_HOST_IDENTITY,
@@ -179,7 +179,7 @@ describe('server-v2 boot', () => {
   });
 
   it('seeds explicit skill dirs into the core scope when skillDirs is provided', async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-skills-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-skills-'));
     server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,
       host: '127.0.0.1',
@@ -205,7 +205,7 @@ describe('server-v2 boot', () => {
   });
 
   it('does not shut down a host-injected telemetry service when server telemetry is disabled', async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-host-telemetry-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-host-telemetry-'));
     await writeFile(join(home, 'config.toml'), 'telemetry = false\n', 'utf8');
     const shutdown = vi.fn(async () => {});
 
@@ -225,7 +225,7 @@ describe('server-v2 boot', () => {
   });
 
   it('resolves close only after the engine has finished disposing its services', async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-engine-dispose-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-engine-dispose-'));
     const events: string[] = [];
     let releaseDispose!: () => void;
     const disposeGate = new Promise<void>((resolve) => {
@@ -266,7 +266,7 @@ describe('server-v2 boot', () => {
   });
 
   it('closes a connection on which the client has sent no request and finishes closing without waiting for the client', async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-unused-connection-close-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-unused-connection-close-'));
     server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,
       host: '127.0.0.1',
@@ -291,7 +291,7 @@ describe('server-v2 boot', () => {
   });
 
   it('answers a request that was in flight when closing began, closes its connection and finishes closing', async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-in-flight-close-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-in-flight-close-'));
     let requestArrived!: () => void;
     const arrived = new Promise<void>((resolve) => {
       requestArrived = resolve;
@@ -357,7 +357,7 @@ describe('server-v2 boot', () => {
   });
 
   it('answers every request pipelined on a connection before closing began, then closes the connection', async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-pipelined-close-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-pipelined-close-'));
     let heldRequests = 0;
     let bothArrived!: () => void;
     const arrived = new Promise<void>((resolve) => {
@@ -423,7 +423,7 @@ describe('server-v2 boot', () => {
   });
 
   it('disconnects open WebSocket clients and finishes closing without waiting for them to leave', async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-ws-close-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-ws-close-'));
     server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,
       host: '127.0.0.1',
@@ -450,7 +450,7 @@ describe('server-v2 boot', () => {
   });
 
   it('completes server cleanup when owned telemetry shutdown fails', async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-telemetry-failure-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-telemetry-failure-'));
     const storage = new InMemoryStorageService();
     const write = storage.write.bind(storage);
     vi.spyOn(storage, 'write').mockImplementation(async (scope, key, data, options) => {
@@ -487,7 +487,7 @@ describe('server-v2 boot', () => {
   });
 
   it('logs process-level exceptions without exiting and removes the handlers on close', async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-'));
     const lines: string[] = [];
     const stream = new Writable({
       write(chunk, _encoding, callback) {
@@ -539,8 +539,8 @@ describe('server-v2 boot', () => {
   });
 
   it('rejects missing web assets before writing to the home directory', async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-'));
-    const emptyAssets = await mkdtemp(join(tmpdir(), 'kimi-server-v2-assets-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-'));
+    const emptyAssets = await mkdtemp(join(tmpdir(), 'xycode-server-v2-assets-'));
     try {
       await expect(
         startServer({
@@ -559,7 +559,7 @@ describe('server-v2 boot', () => {
   });
 
   it('releases the instance registration, the core and process handlers when startup fails after boot', async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-'));
     const createApp = vi.spyOn(Scope, 'createApp');
     vi.spyOn(RemoteEnvironmentProviderFactory.prototype, 'attach').mockRejectedValue(
       new Error('remote environments unavailable'),
@@ -727,7 +727,7 @@ describe('server-v2 boot — port retry', () => {
   });
 
   it('retries on port+1 and advertises the bound port in the instance registry', async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-port-retry-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-port-retry-'));
     const { port, next } = await allocateAdjacentFreePair();
     const occupant = await listenOnPort('127.0.0.1', port);
     try {

@@ -19,7 +19,7 @@ export async function prepareDevEnvironment(baseDir = defaultBaseDir) {
     root,
     userData: join(root, 'user-data'),
     extensions: join(root, 'extensions'),
-    xyCodeHome: join(root, 'kimi-home'),
+    xyCodeHome: join(root, 'xycode-home'),
     workspace: join(root, 'workspace'),
   };
   await Promise.all(

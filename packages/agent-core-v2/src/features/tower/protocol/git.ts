@@ -129,7 +129,7 @@ async function gitCommit(cwd: string, args: readonly string[]): Promise<void> {
       '-c',
       'user.name=XYCode Tower',
       '-c',
-      'user.email=kimi-tower@localhost',
+      'user.email=xycode-tower@localhost',
       ...args,
     ]);
   }

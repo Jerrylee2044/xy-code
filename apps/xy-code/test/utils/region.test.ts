@@ -14,7 +14,7 @@ import {
 let home: string;
 
 beforeEach(() => {
-  home = mkdtempSync(join(tmpdir(), 'kimi-region-test-'));
+  home = mkdtempSync(join(tmpdir(), 'xycode-region-test-'));
   vi.stubEnv('XY_CODE_HOME', home);
   vi.stubEnv('XY_CODE_OAUTH_HOST', undefined);
   vi.stubEnv('XY_CODE_OAUTH_HOST', undefined);
@@ -46,12 +46,12 @@ describe('currentXYCodeRegion', () => {
       join(home, 'config.toml'),
       [
         '[providers."managed:xy-code"]',
-        'type = "kimi"',
+        'type = "xycode"',
         '',
         '[providers."managed:xy-code".oauth]',
         'storage = "file"',
         'key = "oauth/xy-code-env-0123456789abcdef"',
-        'oauthHost = "https://auth.kimi.ai"',
+        'oauthHost = "https://auth.xycode.ai"',
         '',
       ].join('\n'),
     );
@@ -81,7 +81,7 @@ describe('regionForBareLogin', () => {
     expect(
       regionForBareLogin({
         key: 'oauth/xy-code-env-0123456789abcdef',
-        oauthHost: 'https://auth.kimi.ai',
+        oauthHost: 'https://auth.xycode.ai',
       }),
     ).toBeUndefined();
   });

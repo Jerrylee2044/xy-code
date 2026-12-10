@@ -29,7 +29,7 @@ function call(operation: string, args: Record<string, unknown> = {}, result?: Re
   return {
     id: `call-${serial}`,
     name: 'mcp__desktop_browser__run',
-    arg: JSON.stringify({ protocol: 'kimi.browser/1.0.0', operation, ...args }),
+    arg: JSON.stringify({ protocol: 'xycode.browser/1.0.0', operation, ...args }),
     status,
     output: result === undefined ? undefined : [JSON.stringify({ operation, ...result })],
   };
@@ -264,7 +264,7 @@ describe('browser activity clauses', () => {
   });
 
   it('never reports a recovered failure as a failure, even without pages', () => {
-    const invalid: ToolCall = { ...call('page.text.snapshot', { tabId: 'tab-9', scope: 'document' }), status: 'error', output: ['Invalid kimi.browser/1.0.0 request. /scope: must be object'] };
+    const invalid: ToolCall = { ...call('page.text.snapshot', { tabId: 'tab-9', scope: 'document' }), status: 'error', output: ['Invalid xycode.browser/1.0.0 request. /scope: must be object'] };
     const read = call('page.text.snapshot', { tabId: 'tab-9', scope: { kind: 'document' } }, ok({ text: { blocks: [] } }));
     const provider = browserClauseProvider(t, { recovered: new Set([invalid]) });
     expect(render(summarizeActivity(t, summaryItems([invalid, read]), { providers: [provider] }).clauses)).toBe('执行了 2 次浏览器操作 · 重试 1 次(faint)');
@@ -390,7 +390,7 @@ describe('browser retry folding', () => {
     const blocked = call('tab.navigate', { tabId: 'tab-1', url: POST_A }, failure('TAB_NOT_ACTIVE'), 'error');
     const activate = call('browser.activate_tab', { tabId: 'tab-1' }, ok({ tab: tab(SEARCH, 'jeju') }));
     const navigate = call('tab.navigate', { tabId: 'tab-1', url: `${POST_A}#x` }, ok({ tab: tab(POST_A, 'A') }));
-    const invalid: ToolCall = { ...call('page.visual.scroll', { tabId: 'tab-1', x: 1 }), status: 'error', output: ['Invalid kimi.browser/1.0.0 request. Missing required parameters: deltaX.'] };
+    const invalid: ToolCall = { ...call('page.visual.scroll', { tabId: 'tab-1', x: 1 }), status: 'error', output: ['Invalid xycode.browser/1.0.0 request. Missing required parameters: deltaX.'] };
     const scroll = call('page.visual.scroll', { tabId: 'tab-1', snapshotId: 'v', x: 1, y: 1, deltaX: 0, deltaY: 400 }, ok({ tab: tab(POST_A, 'A') }));
     const folded = foldBrowserRetries(items([blocked, activate, navigate, invalid, scroll]), () => undefined);
     expect(folded.items).toMatchObject([

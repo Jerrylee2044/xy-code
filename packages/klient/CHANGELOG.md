@@ -14,7 +14,7 @@
 
 - [#5417](https://github.com/Jerrylee2044/xy-code/pull/5417) [`ff4cf7b`](https://github.com/Jerrylee2044/xy-code/commit/ff4cf7badda7c292afeee8123484b9ef89cee4ed) Thanks [@sailist](https://github.com/sailist)! - Forward turn retry events to ACP clients as capability-gated notices or assistant-visible fallback messages.
 
-- [#5182](https://github.com/Jerrylee2044/xy-code/pull/5182) [`859b5f0`](https://github.com/Jerrylee2044/xy-code/commit/859b5f019c2f257821cad01377d687af84f3719c) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Expose environment-provided values during configuration inspection and preserve explicit print-mode overrides that match registered defaults.
+- [#5182](https://github.com/Jerrylee2044/xy-code/pull/5182) [`859b5f0`](https://github.com/Jerrylee2044/xy-code/commit/859b5f019c2f257821cad01377d687af84f3719c) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Expose environment-provided values during configuration inspection and preserve explicit print-mode overrides that match registered defaults.
 
 - [#5206](https://github.com/Jerrylee2044/xy-code/pull/5206) [`c6dec96`](https://github.com/Jerrylee2044/xy-code/commit/c6dec96ae1713925ba8d02b09f1ecdb21c9d2cab) Thanks [@Grapedge](https://github.com/Grapedge)! - Rename the Workspace concept in code to Project; on-disk formats, KAP fields and behavior are unchanged.
 

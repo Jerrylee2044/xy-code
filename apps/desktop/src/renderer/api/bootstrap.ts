@@ -63,7 +63,7 @@ if (import.meta.hot) {
 }
 
 if (import.meta.env.DEV && typeof window !== 'undefined') {
-  (window as unknown as { __kimiApi: unknown }).__kimiApi = api;
+  (window as unknown as { __xycodeApi: unknown }).__xycodeApi = api;
 }
 
 export function getXYCodeWebApi(): XYCodeWebApi {

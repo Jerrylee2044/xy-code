@@ -96,11 +96,11 @@ export class PluginMarketplaceService implements IPluginMarketplaceService {
     expectedSha256?: string,
     marketplaceSource?: string,
   ): Promise<MarketplacePluginInstall> {
-    if (marketplaceId === 'kimi-webbridge') {
+    if (marketplaceId === 'xycode-webbridge') {
       throw new Error2(
         ErrorCodes.VALIDATION_FAILED,
-        'Marketplace plugin "kimi-webbridge" is legacy; install "kimi-browser-extension" instead',
-        { details: { marketplaceId, replacementId: 'kimi-browser-extension' } },
+        'Marketplace plugin "xycode-webbridge" is legacy; install "xycode-browser-extension" instead',
+        { details: { marketplaceId, replacementId: 'xycode-browser-extension' } },
       );
     }
     const { marketplace, context } = await this.load(marketplaceSource);

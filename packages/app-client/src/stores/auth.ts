@@ -53,7 +53,7 @@ function normalizeWorkspacesWithNickname(
   );
 }
 
-export const useAuthStore = defineStore('kimi.auth', () => {
+export const useAuthStore = defineStore('xycode.auth', () => {
   const managedProviderStatus = ref<string | null>(null);
   const managedUserInfo = ref<ManagedUserInfo | null>(null);
   const managedMembership = ref<ManagedMembership>(null);

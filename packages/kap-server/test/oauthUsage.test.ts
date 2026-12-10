@@ -36,7 +36,7 @@ describe('server-v2 GET /api/v1/oauth/usage', () => {
   let base: string;
 
   beforeEach(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-oauth-usage-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-oauth-usage-'));
   });
 
   afterEach(async () => {
@@ -164,7 +164,7 @@ describe('server-v2 GET /api/v1/oauth/userinfo', () => {
   let base: string;
 
   beforeEach(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-oauth-userinfo-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-oauth-userinfo-'));
   });
 
   afterEach(async () => {
@@ -296,7 +296,7 @@ describe('server-v2 /api/v1/oauth/workspaces and /switch', () => {
   let base: string;
 
   beforeEach(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-oauth-workspaces-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-oauth-workspaces-'));
   });
 
   afterEach(async () => {

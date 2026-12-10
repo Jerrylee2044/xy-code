@@ -24,7 +24,7 @@ beforeEach(() => {
     close: vi.fn(),
   }));
   clientApiMock.inspectWorktrees = vi.fn(async (paths: string[]) => ({
-    items: paths.map((path) => ({ path, branch: 'kimi/a', uncommittedFiles: 2, unpushedCommits: 0, sessions: [] })),
+    items: paths.map((path) => ({ path, branch: 'xycode/a', uncommittedFiles: 2, unpushedCommits: 0, sessions: [] })),
     errors: {},
   }));
   clientApiMock.listWorktrees = vi.fn(async () => ({ items: [] }));
@@ -74,7 +74,7 @@ function session(id: string, extra: Partial<AppSession> = {}): AppSession {
 }
 
 function worktree(status: AppSessionWorktree['setup']['status'], extra: Partial<AppSessionWorktree> = {}) {
-  return sessionWorktree(status, { path: '/wt/a', branch: 'kimi/a', ...extra });
+  return sessionWorktree(status, { path: '/wt/a', branch: 'xycode/a', ...extra });
 }
 
 function waitFor(check: () => void): Promise<void> {
@@ -108,7 +108,7 @@ describe('deleting a worktree session', () => {
       kind: 'session',
       sessionId: 's1',
       title: 'title-s1',
-      branch: 'kimi/a',
+      branch: 'xycode/a',
       otherSessions: 0,
       risk: { uncommittedFiles: 2, unpushedCommits: 0 },
     });
@@ -159,7 +159,7 @@ describe('deleting a worktree session', () => {
     expect(opened).toHaveBeenCalledOnce();
     expect(worktrees.removalFor('/wt/a')).toMatchObject({
       state: 'failed',
-      branch: 'kimi/a',
+      branch: 'xycode/a',
       deleteBranch: true,
       reason: 'unknown',
       output: 'Directory not empty',
@@ -329,24 +329,24 @@ describe('deleteSessionWithToast', () => {
     try {
       sessions.setSessions([session('s1'), session('s2')]);
       sessions.setActiveSessionId('s1');
-      stored.set('kimi-web.draft.s1', 'private draft');
-      stored.set('kimi-web.draft-atts.s1', '[]');
-      stored.set('kimi-web.draft.s2', 'other draft');
+      stored.set('xycode-web.draft.s1', 'private draft');
+      stored.set('xycode-web.draft-atts.s1', '[]');
+      stored.set('xycode-web.draft.s2', 'other draft');
       const draft = scope.run(() => useComposerDraft({ sessionId: () => sessions.activeSessionId }))!;
       const pending = client.deleteSessionWithToast('s1');
       await confirmDialog.runAction();
       await pending;
       await nextTick();
       expect(draft.text.value).toBe('other draft');
-      expect(stored.has('kimi-web.draft.s1')).toBe(false);
-      expect(stored.has('kimi-web.draft-atts.s1')).toBe(false);
+      expect(stored.has('xycode-web.draft.s1')).toBe(false);
+      expect(stored.has('xycode-web.draft-atts.s1')).toBe(false);
       const entries = [{ attId: 'a1', key: 'file:///secret.txt', kind: 'file' as const, name: 'secret.txt', refCount: 1, uploading: false }];
       draft.saveDraft('s1', 'late draft');
       draft.saveDraftAttachments('s1', entries);
       persistComposerDraftSnapshot('s1', 'late failed send', entries);
-      expect(stored.has('kimi-web.draft.s1')).toBe(false);
-      expect(stored.has('kimi-web.draft-atts.s1')).toBe(false);
-      expect(stored.get('kimi-web.draft.s2')).toBe('other draft');
+      expect(stored.has('xycode-web.draft.s1')).toBe(false);
+      expect(stored.has('xycode-web.draft-atts.s1')).toBe(false);
+      expect(stored.get('xycode-web.draft.s2')).toBe('other draft');
     } finally {
       scope.stop();
     }

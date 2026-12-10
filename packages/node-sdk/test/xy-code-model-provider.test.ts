@@ -22,7 +22,7 @@ describe('XYCodeForCodingProvider OAuth error mapping', () => {
   let homeDir: string;
 
   beforeEach(async () => {
-    homeDir = await mkdtemp(join(tmpdir(), 'kimi-for-coding-provider-'));
+    homeDir = await mkdtemp(join(tmpdir(), 'xycode-for-coding-provider-'));
   });
 
   afterEach(async () => {
@@ -32,7 +32,7 @@ describe('XYCodeForCodingProvider OAuth error mapping', () => {
 
   function resolveAuth() {
     const provider = new XYCodeForCodingProvider({ homeDir, ...TEST_IDENTITY });
-    return provider.resolveAuth('kimi-for-coding');
+    return provider.resolveAuth('xycode-for-coding');
   }
 
   it('maps unauthorized token failures to auth.login_required', async () => {

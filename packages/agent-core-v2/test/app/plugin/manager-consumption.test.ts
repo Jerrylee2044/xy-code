@@ -18,7 +18,7 @@ import { PluginManager } from '#/app/plugin/manager';
 import { stubSkill } from '../../features/skill/catalog/stubs';
 
 async function isolatedTmpdir(): Promise<string> {
-  const dir = await mkdtemp(path.join(tmpdir(), 'kimi-isolated-tmp-'));
+  const dir = await mkdtemp(path.join(tmpdir(), 'xycode-isolated-tmp-'));
   vi.stubEnv('TMPDIR', dir);
   vi.stubEnv('TMP', dir);
   vi.stubEnv('TEMP', dir);
@@ -26,11 +26,11 @@ async function isolatedTmpdir(): Promise<string> {
 }
 
 async function zipTempLeftovers(dir: string): Promise<readonly string[]> {
-  return (await readdir(dir)).filter((entry) => entry.startsWith('kimi-plugin-zip-'));
+  return (await readdir(dir)).filter((entry) => entry.startsWith('xycode-plugin-zip-'));
 }
 
 async function makeXYCodeHome(): Promise<string> {
-  return mkdtemp(path.join(tmpdir(), 'kimi-home-'));
+  return mkdtemp(path.join(tmpdir(), 'xycode-home-'));
 }
 
 async function managedPluginRoot(manager: PluginManager, id: string): Promise<string> {
@@ -351,7 +351,7 @@ describe('PluginManager consumption plane', () => {
     });
 
     expect(message).toContain(url);
-    expect(message).not.toContain('kimi-plugin-zip');
+    expect(message).not.toContain('xycode-plugin-zip');
     expect(await zipTempLeftovers(isolated)).toEqual([]);
     await rm(sourceRoot, { recursive: true, force: true });
     await rm(isolated, { recursive: true, force: true });
@@ -373,7 +373,7 @@ describe('PluginManager consumption plane', () => {
     });
 
     expect(message).toContain(`Cannot install plugin from ${source}:`);
-    expect(message).not.toContain('kimi-plugin-zip');
+    expect(message).not.toContain('xycode-plugin-zip');
     await rm(home, { recursive: true, force: true });
     await rm(sourceRoot, { recursive: true, force: true });
     await rm(isolated, { recursive: true, force: true });

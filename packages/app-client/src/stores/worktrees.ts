@@ -61,7 +61,7 @@ function loadRemindedLevel(): number {
   return Number.isFinite(raw) && raw > 0 ? Math.floor(raw) : 0;
 }
 
-export const useWorktreesStore = defineStore('kimi.worktrees', () => {
+export const useWorktreesStore = defineStore('xycode.worktrees', () => {
   const items = ref<AppWorktree[]>([]);
   const totalSizeBytes = ref<number | undefined>(undefined);
   const loaded = ref(false);

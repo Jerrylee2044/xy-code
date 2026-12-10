@@ -13,8 +13,8 @@ import {
 describe('PROVIDER_PRESETS', () => {
   it('keeps the curated brand order with regions as separate presets', () => {
     expect(PROVIDER_PRESETS.map((p) => p.key)).toEqual([
-      'kimi-for-coding',
-      'kimi-global',
+      'xycode-for-coding',
+      'xycode-global',
       'zai-intl',
       'zai-cn',
       'deepseek',
@@ -36,7 +36,7 @@ describe('PROVIDER_PRESETS', () => {
 
 describe('matchProviderPreset', () => {
   it('matches by catalog id', () => {
-    expect(matchProviderPreset('kimi-for-coding')?.preset.key).toBe('kimi-for-coding');
+    expect(matchProviderPreset('xycode-for-coding')?.preset.key).toBe('xycode-for-coding');
     expect(matchProviderPreset('zai-coding-plan')?.preset.key).toBe('zai-intl');
     expect(matchProviderPreset('zhipuai-coding-plan')?.preset.key).toBe('zai-cn');
     expect(matchProviderPreset('minimax-coding-plan')?.preset.key).toBe('minimax-intl');
@@ -47,7 +47,7 @@ describe('matchProviderPreset', () => {
   });
 
   it('matches by candidate catalog ids', () => {
-    expect(matchProviderPreset('xy-code-plan-cn')?.preset.key).toBe('kimi-for-coding');
+    expect(matchProviderPreset('xy-code-plan-cn')?.preset.key).toBe('xycode-for-coding');
   });
 
   it('matches by catalog display name when entries are provided', () => {
@@ -61,8 +61,8 @@ describe('matchProviderPreset', () => {
   });
 
   it('matches by candidate entry display name', () => {
-    const entries = [{ id: 'xy-code-plan-cn', name: 'XYCode For Coding (kimi.com)' }];
-    expect(matchProviderPreset('XYCode For Coding', entries)?.preset.key).toBe('kimi-for-coding');
+    const entries = [{ id: 'xy-code-plan-cn', name: 'XYCode For Coding (xycode.com)' }];
+    expect(matchProviderPreset('XYCode For Coding', entries)?.preset.key).toBe('xycode-for-coding');
   });
 
   it('returns null for unknown providers', () => {
@@ -91,10 +91,10 @@ describe('matchProviderPresetByBaseUrl', () => {
     expect(matchProviderPresetByBaseUrl('https://coding.dashscope.aliyuncs.com/v1', entries)?.preset.key).toBe('alibaba-cn');
   });
 
-  it('matches kimi override endpoints regardless of catalog presence', () => {
-    expect(matchProviderPresetByBaseUrl('https://api.kimi.com/coding/v1', entries)?.preset.key).toBe('kimi-for-coding');
-    expect(matchProviderPresetByBaseUrl('https://api.kimi.com/coding', entries)?.preset.key).toBe('kimi-for-coding');
-    expect(matchProviderPresetByBaseUrl('https://api.kimi.ai/coding/v1', entries)?.preset.key).toBe('kimi-global');
+  it('matches xycode override endpoints regardless of catalog presence', () => {
+    expect(matchProviderPresetByBaseUrl('https://api.xycode.com/coding/v1', entries)?.preset.key).toBe('xycode-for-coding');
+    expect(matchProviderPresetByBaseUrl('https://api.xycode.com/coding', entries)?.preset.key).toBe('xycode-for-coding');
+    expect(matchProviderPresetByBaseUrl('https://api.xycode.ai/coding/v1', entries)?.preset.key).toBe('xycode-global');
   });
 
   it('returns null for unknown hosts and missing urls', () => {
@@ -109,19 +109,19 @@ describe('presetCatalogId', () => {
   const preset = PROVIDER_PRESETS[0]!;
 
   it('prefers newer candidate ids when present', () => {
-    const entries = [{ id: 'xy-code-plan-cn' }, { id: 'kimi-for-coding' }];
+    const entries = [{ id: 'xy-code-plan-cn' }, { id: 'xycode-for-coding' }];
     expect(presetCatalogId(preset, entries)).toBe('xy-code-plan-cn');
   });
 
   it('falls back to older ids when newer ones are absent', () => {
-    expect(presetCatalogId(preset, [{ id: 'kimi-for-coding' }])).toBe('kimi-for-coding');
-    expect(presetCatalogId(preset, [])).toBe('kimi-for-coding');
+    expect(presetCatalogId(preset, [{ id: 'xycode-for-coding' }])).toBe('xycode-for-coding');
+    expect(presetCatalogId(preset, [])).toBe('xycode-for-coding');
   });
 });
 
 describe('catalogNameToProviderId', () => {
   it('keeps clean names as-is', () => {
-    expect(catalogNameToProviderId('XYCode For Coding', 'kimi-for-coding')).toBe('XYCode For Coding');
+    expect(catalogNameToProviderId('XYCode For Coding', 'xycode-for-coding')).toBe('XYCode For Coding');
     expect(catalogNameToProviderId('DeepSeek', 'deepseek')).toBe('DeepSeek');
   });
 
@@ -172,22 +172,22 @@ describe('presetProviderId', () => {
 });
 
 describe('xyCodeCodingProviderFor', () => {
-  it('maps kimi catalog ids to the kimi protocol with v1 endpoints', () => {
-    expect(xyCodeCodingProviderFor('kimi-for-coding')).toEqual({
-      type: 'kimi',
-      baseUrl: 'https://api.kimi.com/coding/v1',
+  it('maps xycode catalog ids to the xycode protocol with v1 endpoints', () => {
+    expect(xyCodeCodingProviderFor('xycode-for-coding')).toEqual({
+      type: 'xycode',
+      baseUrl: 'https://api.xycode.com/coding/v1',
     });
-    expect(xyCodeCodingProviderFor('kimi-for-coding-global')).toEqual({
-      type: 'kimi',
-      baseUrl: 'https://api.kimi.ai/coding/v1',
+    expect(xyCodeCodingProviderFor('xycode-for-coding-global')).toEqual({
+      type: 'xycode',
+      baseUrl: 'https://api.xycode.ai/coding/v1',
     });
     expect(xyCodeCodingProviderFor('xy-code-plan-cn')).toEqual({
-      type: 'kimi',
-      baseUrl: 'https://api.kimi.com/coding/v1',
+      type: 'xycode',
+      baseUrl: 'https://api.xycode.com/coding/v1',
     });
     expect(xyCodeCodingProviderFor('xy-code-plan-global')).toEqual({
-      type: 'kimi',
-      baseUrl: 'https://api.kimi.ai/coding/v1',
+      type: 'xycode',
+      baseUrl: 'https://api.xycode.ai/coding/v1',
     });
   });
 

@@ -9,8 +9,8 @@ import type { XYCodeConfig, XYCodeConfigPatch, ModelAlias } from '@xy-code/xy-co
 import { applyRecommendedEffort } from '#/utils/recommended-effort';
 import type { RecommendedEffortConfig } from '#/utils/recommended-effort-config';
 
-const OFFICIAL_COM = 'https://api.kimi.com/coding/v1';
-const OFFICIAL_AI = 'https://api.kimi.ai/coding/v1';
+const OFFICIAL_COM = 'https://api.xycode.com/coding/v1';
+const OFFICIAL_AI = 'https://api.xycode.ai/coding/v1';
 const GATEWAY = 'https://gateway.example.com/coding/v1';
 
 const NOW = new Date('2026-09-05T02:00:00.000Z');
@@ -29,7 +29,7 @@ function makeModelEntry(overrides: Partial<ModelAlias> = {}): ModelAlias {
 function makeConfig(overrides: Partial<XYCodeConfig> = {}): XYCodeConfig {
   return {
     providers: {
-      'managed:xy-code': { type: 'kimi', baseUrl: OFFICIAL_COM },
+      'managed:xy-code': { type: 'xycode', baseUrl: OFFICIAL_COM },
     },
     defaultModel: 'main',
     models: { main: makeModelEntry() },
@@ -72,7 +72,7 @@ describe('applyRecommendedEffort', () => {
   let stateFile: string;
 
   beforeEach(async () => {
-    dir = await mkdtemp(join(tmpdir(), 'kimi-recommended-effort-'));
+    dir = await mkdtemp(join(tmpdir(), 'xycode-recommended-effort-'));
     stateFile = join(dir, 'recommended-effort-state.json');
     vi.stubEnv('XY_CODE_BASE_URL', undefined);
   });
@@ -207,7 +207,7 @@ describe('applyRecommendedEffort', () => {
   it('matches the global official endpoint as well', async () => {
     const h = makeHarness(
       makeConfig({
-        providers: { 'managed:xy-code': { type: 'kimi', baseUrl: OFFICIAL_AI } },
+        providers: { 'managed:xy-code': { type: 'xycode', baseUrl: OFFICIAL_AI } },
       }),
       { k3: CAMPAIGN },
       stateFile,
@@ -221,7 +221,7 @@ describe('applyRecommendedEffort', () => {
   it('prefers the entry-level base_url over the provider one, both ways', async () => {
     const entryOfficial = makeHarness(
       makeConfig({
-        providers: { 'managed:xy-code': { type: 'kimi', baseUrl: GATEWAY } },
+        providers: { 'managed:xy-code': { type: 'xycode', baseUrl: GATEWAY } },
         models: { main: makeModelEntry({ baseUrl: OFFICIAL_COM }) },
       }),
       { k3: CAMPAIGN },
@@ -245,8 +245,8 @@ describe('applyRecommendedEffort', () => {
 
   it('does nothing for self-hosted endpoints', async () => {
     for (const config of [
-      makeConfig({ providers: { 'managed:xy-code': { type: 'kimi', baseUrl: GATEWAY } } }),
-      makeConfig({ providers: { 'managed:xy-code': { type: 'kimi' } } }),
+      makeConfig({ providers: { 'managed:xy-code': { type: 'xycode', baseUrl: GATEWAY } } }),
+      makeConfig({ providers: { 'managed:xy-code': { type: 'xycode' } } }),
     ]) {
       const h = makeHarness(config, { k3: CAMPAIGN }, stateFile);
 

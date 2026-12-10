@@ -215,7 +215,7 @@ describe('ChatPane retry indicator', () => {
 
   it('keeps the full raw reason in one flex row for narrow-column ellipsis and reveals it on hover', async () => {
     const longMessage =
-      'request reached user+model max RPM: 50 (current: 184) for model kimi-k2.5; please retry after the rate limit window resets';
+      'request reached user+model max RPM: 50 (current: 184) for model xycode-k2.5; please retry after the rate limit window resets';
     mount({
       nextAttempt: 2,
       maxAttempts: 10,

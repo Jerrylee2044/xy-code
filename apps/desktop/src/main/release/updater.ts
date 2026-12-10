@@ -112,7 +112,7 @@ async function runBeforeRestart(beforeRestart: (() => Promise<void>) | undefined
       (error: unknown) => {
         if (!timedOut) {
           log.warn(
-            `[kimi-desktop] update pre-restart cleanup failed (${error instanceof Error ? error.message : String(error)})`,
+            `[xycode-desktop] update pre-restart cleanup failed (${error instanceof Error ? error.message : String(error)})`,
           );
         }
         return 'failed' as const;
@@ -131,7 +131,7 @@ async function runBeforeRestart(beforeRestart: (() => Promise<void>) | undefined
     ]);
     if (outcome === 'timeout') {
       log.warn(
-        `[kimi-desktop] update pre-restart cleanup timed out after ${BEFORE_RESTART_TIMEOUT_MS} ms`,
+        `[xycode-desktop] update pre-restart cleanup timed out after ${BEFORE_RESTART_TIMEOUT_MS} ms`,
       );
     }
   } finally {
@@ -191,12 +191,12 @@ export function startAutoUpdater(deps: StartAutoUpdaterDeps): UpdateController |
     const deviceId = resolveDeviceId();
     if (typeof deviceId === 'string') {
       const eligible = isUpdateRolloutEligible(info, deviceId, new Date());
-      if (!eligible) log.info(`[kimi-desktop] update held by rollout: ${info.version}`);
+      if (!eligible) log.info(`[xycode-desktop] update held by rollout: ${info.version}`);
       return eligible;
     }
     return deviceId.then((value) => {
       const eligible = isUpdateRolloutEligible(info, value, new Date());
-      if (!eligible) log.info(`[kimi-desktop] update held by rollout: ${info.version}`);
+      if (!eligible) log.info(`[xycode-desktop] update held by rollout: ${info.version}`);
       return eligible;
     });
   };
@@ -236,7 +236,7 @@ export function startAutoUpdater(deps: StartAutoUpdaterDeps): UpdateController |
     automaticDownloadInFlight = updater.autoDownload;
     if (bypassRollout) manuallyApprovedVersion = info.version;
     setStatus({ state: 'available', version: info.version, releaseDate: info.releaseDate });
-    log.info(`[kimi-desktop] update available: ${info.version}`);
+    log.info(`[xycode-desktop] update available: ${info.version}`);
     requestNotes(info.version);
   });
   updater.on('update-not-available', () => {
@@ -257,7 +257,7 @@ export function startAutoUpdater(deps: StartAutoUpdaterDeps): UpdateController |
     automaticDownloadInFlight = false;
     if (manuallyApprovedVersion === info.version) manuallyApprovedVersion = null;
     setStatus({ state: 'downloaded', version: info.version, releaseDate: info.releaseDate });
-    log.info(`[kimi-desktop] update downloaded: ${info.version}`);
+    log.info(`[xycode-desktop] update downloaded: ${info.version}`);
     requestNotes(info.version);
   });
   updater.on('error', (error) => {
@@ -273,9 +273,9 @@ export function startAutoUpdater(deps: StartAutoUpdaterDeps): UpdateController |
         { state: 'error', version: current.version, releaseDate: current.releaseDate, message: error.message },
         error.name,
       );
-      log.error('[kimi-desktop] update download failed', error);
+      log.error('[xycode-desktop] update download failed', error);
     } else {
-      log.warn(`[kimi-desktop] background update check failed: ${error.message}`);
+      log.warn(`[xycode-desktop] background update check failed: ${error.message}`);
     }
   });
 
@@ -355,7 +355,7 @@ export function startAutoUpdater(deps: StartAutoUpdaterDeps): UpdateController |
           }),
         ]);
         if (!settled) {
-          log.warn('[kimi-desktop] previous update check still hung — skipping this round');
+          log.warn('[xycode-desktop] previous update check still hung — skipping this round');
           return undefined;
         }
         await new Promise((resolve) => {
@@ -483,7 +483,7 @@ export function startAutoUpdater(deps: StartAutoUpdaterDeps): UpdateController |
     const automatic = automaticDownloadInFlight && current.state === 'available';
     setStatus({ state: 'downloading', version: current.version, releaseDate: current.releaseDate, percent: 0 });
     if (automatic) return;
-    log.info(`[kimi-desktop] update download started: ${current.version ?? 'unknown'}`);
+    log.info(`[xycode-desktop] update download started: ${current.version ?? 'unknown'}`);
     void updater.downloadUpdate().catch(() => {});
   };
 
@@ -499,17 +499,17 @@ export function startAutoUpdater(deps: StartAutoUpdaterDeps): UpdateController |
       installPending = true;
       try {
         const decision = await deps.confirmRestart().catch((error: unknown): RestartDecision => {
-          log.warn(`[kimi-desktop] update quit confirmation skipped: check failed (${error instanceof Error ? error.message : String(error)})`);
+          log.warn(`[xycode-desktop] update quit confirmation skipped: check failed (${error instanceof Error ? error.message : String(error)})`);
           return { proceed: true, continueSessionIds: [] };
         });
         if (!decision.proceed) return;
         try {
           deps.prepareSessionContinue(decision.continueSessionIds);
         } catch (error) {
-          log.warn(`[kimi-desktop] sessions will not continue after the update restart (${error instanceof Error ? error.message : String(error)})`);
+          log.warn(`[xycode-desktop] sessions will not continue after the update restart (${error instanceof Error ? error.message : String(error)})`);
         }
         await runBeforeRestart(deps.beforeRestart);
-        log.info(`[kimi-desktop] installing update ${current.version ?? 'unknown'} (quitAndInstall)`);
+        log.info(`[xycode-desktop] installing update ${current.version ?? 'unknown'} (quitAndInstall)`);
         markQuitting();
         updater.quitAndInstall(true, true);
       } finally {

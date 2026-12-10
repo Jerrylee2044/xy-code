@@ -54,7 +54,7 @@ const FOUND: readonly { readonly finding: string; readonly sequence: SavedSequen
   {
     finding: 'resending an undone turn compacts the history first when a kept reminder fills the small context window',
     sequence: {
-      config: { provider: 'kimi', images: false, thinking: true, smallWindow: true, toolLoading: true, hooks: false },
+      config: { provider: 'xycode', images: false, thinking: true, smallWindow: true, toolLoading: true, hooks: false },
       commands: [
         { type: 'PlanModeCommand', fields: {} },
         { type: 'PromptCommand', fields: { plan: { toolSteps: [['text+noNote'], ['parts+note+error', 'crash']], thinking: false, answers: [] }, kind: 'prompt' } },
@@ -92,7 +92,7 @@ const FOUND: readonly { readonly finding: string; readonly sequence: SavedSequen
   {
     finding: 'a background task still running at the end comes back as a lost-task notice that takes the resumed agent past the compaction threshold',
     sequence: {
-      config: { provider: 'kimi', images: false, thinking: false, smallWindow: true, toolLoading: false, hooks: false },
+      config: { provider: 'xycode', images: false, thinking: false, smallWindow: true, toolLoading: false, hooks: false },
       commands: [
         { type: 'PromptCommand', fields: { plan: { toolSteps: [['todo'], ['mcp']], thinking: false, answers: [], retry: { step: 0, cause: 'stream error' } }, kind: 'prompt' } },
         { type: 'PlanModeCommand', fields: {} },
@@ -128,7 +128,7 @@ const FOUND: readonly { readonly finding: string; readonly sequence: SavedSequen
   {
     finding: 'with tools loaded on demand, the first request after an undo and a restart announces another tool list, the same known bug, though the resume check found no finished request to compare',
     sequence: {
-      config: { provider: 'kimi', images: false, thinking: false, smallWindow: true, toolLoading: true, hooks: false },
+      config: { provider: 'xycode', images: false, thinking: false, smallWindow: true, toolLoading: true, hooks: false },
       commands: [
         { type: 'SwarmCommand', fields: {} },
         { type: 'McpToolsCommand', fields: { change: 'add' } },
@@ -225,7 +225,7 @@ const FOUND: readonly { readonly finding: string; readonly sequence: SavedSequen
   {
     finding: 'the retry of a compaction the provider rejects as too long still carries the reminders an undo left behind, the known bug, so they stay excused until a compaction goes through',
     sequence: {
-      config: { provider: 'kimi', images: false, thinking: true, smallWindow: false, toolLoading: true, hooks: true },
+      config: { provider: 'xycode', images: false, thinking: true, smallWindow: false, toolLoading: true, hooks: true },
       commands: [
         { type: 'PlanModeCommand', fields: {} },
         { type: 'PromptCommand', fields: { plan: { toolSteps: [['text+noNote'], ['guarded:blocked']], thinking: false, answers: [], retry: { step: 0, cause: 'stream error' } }, kind: 'skill' } },

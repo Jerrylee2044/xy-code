@@ -455,7 +455,7 @@ Before the final report, read back the instruction targets and check each
 newly appended block against content XYCode actually loads in the same or a
 broader scope:
 
-- User-global instructions: `<kimi home>/AGENTS.md` and the first readable,
+- User-global instructions: `<xycode home>/AGENTS.md` and the first readable,
   non-empty `~/.agents/AGENTS.md` or `~/.agents/agents.md`.
 - Project instructions: those global files, plus each directory from the
   project root to the target's owning directory. At each level XYCode reads

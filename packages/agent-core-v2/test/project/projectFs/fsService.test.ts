@@ -1669,7 +1669,7 @@ describe('WorkspaceFsService.suggest', () => {
   });
 
   it('bootstraps a self-signed fd on an OpenHarmony target when fd is missing', async () => {
-    const fixtureDir = mkdtempSync(join(tmpdir(), 'kimi-fs-ohos-fd-'));
+    const fixtureDir = mkdtempSync(join(tmpdir(), 'xycode-fs-ohos-fd-'));
     try {
       const archive = await buildUnsignedOhosFdArchive(fixtureDir);
       vi.spyOn(binaryArchive, 'verifyBinaryArchiveChecksum').mockResolvedValue();
@@ -1723,7 +1723,7 @@ describe('WorkspaceFsService.suggest', () => {
       expect(fetchMock).toHaveBeenCalledTimes(1);
       expect(fetchMock).toHaveBeenCalledWith(
         expect.stringMatching(
-          /^https:\/\/code\.kimi\.(?:com|ai)\/xy-code\/fd\/fd-v10\.4\.2-aarch64-unknown-linux-ohos\.tar\.gz$/,
+          /^https:\/\/code\.xycode\.(?:com|ai)\/xy-code\/fd\/fd-v10\.4\.2-aarch64-unknown-linux-ohos\.tar\.gz$/,
         ),
         expect.objectContaining({ signal: expect.any(AbortSignal) }),
       );
@@ -1734,7 +1734,7 @@ describe('WorkspaceFsService.suggest', () => {
   });
 
   it('bootstraps a self-signed fd for a local OpenHarmony environment', async () => {
-    const fixtureDir = mkdtempSync(join(tmpdir(), 'kimi-fs-local-ohos-fd-'));
+    const fixtureDir = mkdtempSync(join(tmpdir(), 'xycode-fs-local-ohos-fd-'));
     const shareDir = slashPathOf(join(fixtureDir, 'home'));
     const installedFd = join(shareDir, 'bin', 'fd');
     const savedPlatform = process.platform;
@@ -1802,7 +1802,7 @@ describe('WorkspaceFsService.suggest', () => {
   });
 
   it('keeps an in-flight OpenHarmony fd bootstrap alive across keystroke cancellations', async () => {
-    const fixtureDir = mkdtempSync(join(tmpdir(), 'kimi-fs-ohos-fd-abort-'));
+    const fixtureDir = mkdtempSync(join(tmpdir(), 'xycode-fs-ohos-fd-abort-'));
     try {
       const archive = await buildUnsignedOhosFdArchive(fixtureDir);
       vi.spyOn(binaryArchive, 'verifyBinaryArchiveChecksum').mockResolvedValue();
@@ -1925,7 +1925,7 @@ describe('WorkspaceFsService.suggest', () => {
 
   it('serves rg fallback while an OpenHarmony fd download outlives the suggest deadline', async () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
-    const fixtureDir = mkdtempSync(join(tmpdir(), 'kimi-fs-ohos-fd-deadline-'));
+    const fixtureDir = mkdtempSync(join(tmpdir(), 'xycode-fs-ohos-fd-deadline-'));
     try {
       const archive = await buildUnsignedOhosFdArchive(fixtureDir);
       vi.spyOn(binaryArchive, 'verifyBinaryArchiveChecksum').mockResolvedValue();
@@ -2405,17 +2405,17 @@ describe('WorkspaceFsService.suggest', () => {
 
   it('does not treat dot segments of an additional root itself as hidden', async () => {
     const fs = makeSession(
-      { '/x/.config/kimi/foo.ts': '' },
+      { '/x/.config/xycode/foo.ts': '' },
       rgMultiRootHandler({
         '/repo': [],
-        '/x/.config/kimi': ['foo.ts'],
+        '/x/.config/xycode': ['foo.ts'],
       }),
       [],
       defaultGitStub(),
       [],
       undefined,
       {},
-      ['/x/.config/kimi'],
+      ['/x/.config/xycode'],
     );
     const result = await fs.suggest({
       query: 'foo',
@@ -2423,7 +2423,7 @@ describe('WorkspaceFsService.suggest', () => {
       follow_gitignore: true,
       show_hidden: false,
     });
-    expect(result.items.map((i) => i.path)).toEqual(['/x/.config/kimi/foo.ts']);
+    expect(result.items.map((i) => i.path)).toEqual(['/x/.config/xycode/foo.ts']);
   });
 
   it('applies the limit to the merged ranking across roots', async () => {

@@ -14,7 +14,7 @@ import { getBannerStateFile } from '#/utils/paths';
 let dir: string;
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'kimi-banner-state-'));
+  dir = mkdtempSync(join(tmpdir(), 'xycode-banner-state-'));
   vi.stubEnv('XY_CODE_HOME', dir);
 });
 

@@ -26,7 +26,7 @@ afterEach(() => {
   host?.remove();
   host = null;
   platform.windows = false;
-  useFontPrefs().setFontPref('ui', { mode: 'kimi', families: [] });
+  useFontPrefs().setFontPref('ui', { mode: 'xycode', families: [] });
 });
 
 const TARGETS: FontTarget[] = ['ui', 'transcript', 'code', 'terminal'];
@@ -150,24 +150,24 @@ describe('font settings child page', () => {
     {
       locale: 'en' as const,
       system: 'Use your operating system’s default fonts This option sharpens text strokes on lower-resolution displays',
-      kimi: 'Use the font pairing XY Code has always used',
+      xycode: 'Use the font pairing XY Code has always used',
       custom: 'Customize font stacks and their order, with CSS font fallback support',
       tooltip: 'If a character is missing from a font earlier in the stack, a later font renders it. If the character is missing from every specified font, a system font renders it.',
     },
     {
       locale: 'zh' as const,
       system: '使用操作系统的默认字体在较低分辨率屏幕上使用此选项时，文字笔画会更加清晰锐利',
-      kimi: '使用 XY Code 一直以来使用的字体搭配',
+      xycode: '使用 XY Code 一直以来使用的字体搭配',
       custom: '自定义字体搭配和顺序，支持 CSS 字体回退机制',
       tooltip: '如果顺序靠前的字体中缺失某个字符，则会使用顺序靠后的字体进行渲染。若某字符在所有指定字体中都缺失，则会使用系统自带字体渲染。',
     },
-  ])('appends the Windows sentence and shows $locale copy', async ({ locale, system, kimi, custom, tooltip }) => {
+  ])('appends the Windows sentence and shows $locale copy', async ({ locale, system, xycode, custom, tooltip }) => {
     platform.windows = true;
     const { row, page } = mount(locale);
     row('ui').click();
     await flush();
     expect(page()?.textContent).toContain(system);
-    expect(page()?.textContent).toContain(kimi);
+    expect(page()?.textContent).toContain(xycode);
     expect(page()?.textContent).toContain(custom);
     expect(page()?.querySelector('.fs-fallback-info')?.getAttribute('aria-label')).toBe(tooltip);
   });

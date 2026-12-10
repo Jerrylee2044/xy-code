@@ -50,8 +50,8 @@ describe('ProgramMcp', () => {
 
   beforeEach(() => {
     vi.stubEnv('XY_CODE_WATCH', 'false');
-    homeDir = tempDir('kimi-program-mcp-home-');
-    primary = tempDir('kimi-program-mcp-primary-');
+    homeDir = tempDir('xycode-program-mcp-home-');
+    primary = tempDir('xycode-program-mcp-primary-');
     trusted = true;
     sessions = [];
     oauth = new McpOAuthService({ store: createMemoryMcpOAuthStore() });
@@ -195,7 +195,7 @@ describe('ProgramMcp', () => {
     untrusted.dispose();
 
     await rm(primary, { recursive: true });
-    primary = tempDir('kimi-program-mcp-moved-');
+    primary = tempDir('xycode-program-mcp-moved-');
     await writeServers({ after: stdioServer() });
     trusted = true;
     const view = await connected(await mcp.acquire());

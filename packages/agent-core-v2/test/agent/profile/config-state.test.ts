@@ -58,16 +58,16 @@ describe('ConfigState model capabilities', () => {
   it('computes provider and model capabilities from config metadata', () => {
     xyCodeConfig = {
       providers: {
-        kimi: {
-          type: 'kimi',
+        xycode: {
+          type: 'xycode',
           apiKey: 'test-key',
           baseUrl: 'https://api.example.test/v1',
         },
       },
       models: {
-        'xy-code/kimi-for-coding': {
-          provider: 'kimi',
-          model: 'kimi-for-coding',
+        'xy-code/xycode-for-coding': {
+          provider: 'xycode',
+          model: 'xycode-for-coding',
           maxContextSize: 1_000_000,
           supportEfforts: ['low', 'high'],
           capabilities: ['image_in', 'video_in', 'thinking', 'tool_use'],
@@ -75,11 +75,11 @@ describe('ConfigState model capabilities', () => {
       },
     };
 
-    profile.update({ modelAlias: 'xy-code/kimi-for-coding' });
+    profile.update({ modelAlias: 'xy-code/xycode-for-coding' });
 
-    expect(profile.getModel()).toBe('xy-code/kimi-for-coding');
-    expect(ctx.modelResolver.get('xy-code/kimi-for-coding').spec.name).toBe('kimi-for-coding');
-    expect(ctx.modelResolver.get('xy-code/kimi-for-coding').spec.maxContextSize).toBe(1_000_000);
+    expect(profile.getModel()).toBe('xy-code/xycode-for-coding');
+    expect(ctx.modelResolver.get('xy-code/xycode-for-coding').spec.name).toBe('xycode-for-coding');
+    expect(ctx.modelResolver.get('xy-code/xycode-for-coding').spec.maxContextSize).toBe(1_000_000);
     expect(profile.getModelCapabilities()).toMatchObject({
       image_in: true,
       video_in: true,
@@ -92,22 +92,22 @@ describe('ConfigState model capabilities', () => {
   it('republishes the model status slice on demand', () => {
     xyCodeConfig = {
       providers: {
-        kimi: {
-          type: 'kimi',
+        xycode: {
+          type: 'xycode',
           apiKey: 'test-key',
           baseUrl: 'https://api.example.test/v1',
         },
       },
       models: {
-        'xy-code/kimi-for-coding': {
-          provider: 'kimi',
-          model: 'kimi-for-coding',
+        'xy-code/xycode-for-coding': {
+          provider: 'xycode',
+          model: 'xycode-for-coding',
           maxContextSize: 1_000_000,
           supportEfforts: ['low', 'high'],
         },
       },
     };
-    profile.update({ modelAlias: 'xy-code/kimi-for-coding' });
+    profile.update({ modelAlias: 'xy-code/xycode-for-coding' });
     const before = ctx.allEvents.filter((entry) => entry.event === 'agent.status.updated').length;
 
     profile.republishStatus();
@@ -115,7 +115,7 @@ describe('ConfigState model capabilities', () => {
     const statuses = ctx.allEvents.filter((entry) => entry.event === 'agent.status.updated');
     expect(statuses).toHaveLength(before + 1);
     expect(statuses.at(-1)?.args).toMatchObject({
-      model: 'xy-code/kimi-for-coding',
+      model: 'xy-code/xycode-for-coding',
       maxContextTokens: 1_000_000,
     });
   });
@@ -133,23 +133,23 @@ describe('ConfigState model capabilities', () => {
   it('tracks thinking_toggle with the effort payload when effort changes', () => {
     xyCodeConfig = {
       providers: {
-        kimi: {
-          type: 'kimi',
+        xycode: {
+          type: 'xycode',
           apiKey: 'test-key',
           baseUrl: 'https://api.example.test/v1',
         },
       },
       models: {
-        'xy-code/kimi-for-coding': {
-          provider: 'kimi',
-          model: 'kimi-for-coding',
+        'xy-code/xycode-for-coding': {
+          provider: 'xycode',
+          model: 'xycode-for-coding',
           maxContextSize: 1_000_000,
           capabilities: ['thinking'],
           supportEfforts: ['low', 'high'],
         },
       },
     };
-    profile.update({ modelAlias: 'xy-code/kimi-for-coding' });
+    profile.update({ modelAlias: 'xy-code/xycode-for-coding' });
     profile.setThinking('off');
     records.length = 0;
 
@@ -163,9 +163,9 @@ describe('ConfigState model capabilities', () => {
         effort: 'low',
         from: 'off',
         mode: 'agent',
-        model: 'xy-code/kimi-for-coding',
+        model: 'xy-code/xycode-for-coding',
         protocol: 'openai',
-        provider_type: 'kimi',
+        provider_type: 'xycode',
       },
     });
   });
@@ -173,26 +173,26 @@ describe('ConfigState model capabilities', () => {
   it('writes the bound model into the ambient telemetry context', () => {
     xyCodeConfig = {
       providers: {
-        kimi: {
-          type: 'kimi',
+        xycode: {
+          type: 'xycode',
           apiKey: 'test-key',
           baseUrl: 'https://api.example.test/v1',
         },
       },
       models: {
-        'xy-code/kimi-for-coding': {
-          provider: 'kimi',
-          model: 'kimi-for-coding',
+        'xy-code/xycode-for-coding': {
+          provider: 'xycode',
+          model: 'xycode-for-coding',
           maxContextSize: 1_000_000,
         },
       },
     };
 
-    profile.update({ modelAlias: 'xy-code/kimi-for-coding' });
+    profile.update({ modelAlias: 'xy-code/xycode-for-coding' });
 
     expect(ctx.get(ITelemetryService).getContext()).toMatchObject({
-      model: 'xy-code/kimi-for-coding',
-      provider_type: 'kimi',
+      model: 'xy-code/xycode-for-coding',
+      provider_type: 'xycode',
       protocol: 'openai',
     });
   });
@@ -208,16 +208,16 @@ describe('ConfigState model capabilities', () => {
   it('restores the ambient model after a cold resume', async () => {
     xyCodeConfig = {
       providers: {
-        kimi: {
-          type: 'kimi',
+        xycode: {
+          type: 'xycode',
           apiKey: 'test-key',
           baseUrl: 'https://api.example.test/v1',
         },
       },
       models: {
-        'xy-code/kimi-for-coding': {
-          provider: 'kimi',
-          model: 'kimi-for-coding',
+        'xy-code/xycode-for-coding': {
+          provider: 'xycode',
+          model: 'xycode-for-coding',
           maxContextSize: 1_000_000,
         },
       },
@@ -229,7 +229,7 @@ describe('ConfigState model capabilities', () => {
       telemetryServices(recordingTelemetry(resumedRecords)),
       wireRecordPersistenceServices(
         new InMemoryWireRecordPersistence([
-          { type: 'config.update', agentId: 'main', modelAlias: 'xy-code/kimi-for-coding' },
+          { type: 'config.update', agentId: 'main', modelAlias: 'xy-code/xycode-for-coding' },
         ]),
       ),
     );
@@ -245,8 +245,8 @@ describe('ConfigState model capabilities', () => {
 
       expect(configSnapshots).toHaveBeenCalledTimes(1);
       expect(resumed.get(ITelemetryService).getContext()).toMatchObject({
-        model: 'xy-code/kimi-for-coding',
-        provider_type: 'kimi',
+        model: 'xy-code/xycode-for-coding',
+        provider_type: 'xycode',
         protocol: 'openai',
       });
       const coreLoop = loopService.loop;
@@ -269,9 +269,9 @@ describe('ConfigState model capabilities', () => {
       expect(setRequester).toHaveBeenCalledTimes(4);
 
       await config.set('models', {
-        'xy-code/kimi-for-coding': {
-          provider: 'kimi',
-          model: 'kimi-for-coding',
+        'xy-code/xycode-for-coding': {
+          provider: 'xycode',
+          model: 'xycode-for-coding',
           maxContextSize: 1_000_000,
           maxOutputSize: 4_096,
           capabilities: ['thinking'],
@@ -299,15 +299,15 @@ describe('ConfigState model capabilities', () => {
   it('does not infer XYCode capabilities from the provider catalogue', () => {
     xyCodeConfig = {
       providers: {
-        kimi: {
-          type: 'kimi',
+        xycode: {
+          type: 'xycode',
           apiKey: 'test-key',
           baseUrl: 'https://api.example.test/v1',
         },
       },
       models: {
         'xy-code': {
-          provider: 'kimi',
+          provider: 'xycode',
           model: 'xy-code',
           maxContextSize: 128_000,
         },
@@ -389,15 +389,15 @@ describe('ConfigState prompt cache hint', () => {
   beforeEach(() => {
     xyCodeConfig = {
       providers: {
-        kimi: {
-          type: 'kimi',
+        xycode: {
+          type: 'xycode',
           apiKey: 'test-key',
           baseUrl: 'https://api.example.test/v1',
         },
       },
       models: {
         'xy-code': {
-          provider: 'kimi',
+          provider: 'xycode',
           model: 'xy-code',
           maxContextSize: 128_000,
         },
@@ -423,7 +423,7 @@ describe('ConfigState prompt cache hint', () => {
 
     const model = ctx.modelResolver.get('xy-code');
     expect(model.protocol).toBe('openai');
-    expect(model.providerType).toBe('kimi');
+    expect(model.providerType).toBe('xycode');
     expect('sessionId' in ctx).toBe(false);
   });
 });
@@ -437,39 +437,39 @@ describe('ConfigState thinking clamp for always-thinking models', () => {
 
   beforeEach(() => {
     xyCodeConfig = {
-      providers: { kimi: { type: 'kimi', apiKey: 'test-key', baseUrl: 'https://api.example.test/v1' } },
+      providers: { xycode: { type: 'xycode', apiKey: 'test-key', baseUrl: 'https://api.example.test/v1' } },
       models: {
         'xy-code/deep': {
-          provider: 'kimi',
-          model: 'kimi-deep-coder',
+          provider: 'xycode',
+          model: 'xycode-deep-coder',
           maxContextSize: 128_000,
           capabilities: ['thinking', 'always_thinking', 'tool_use'],
           supportEfforts: ['low', 'high', 'max'],
         },
         'xy-code/toggle': {
-          provider: 'kimi',
-          model: 'kimi-for-coding',
+          provider: 'xycode',
+          model: 'xycode-for-coding',
           maxContextSize: 128_000,
           capabilities: ['thinking'],
         },
         'xy-code/custom': {
-          provider: 'kimi',
-          model: 'kimi-custom-coder',
+          provider: 'xycode',
+          model: 'xycode-custom-coder',
           maxContextSize: 128_000,
           capabilities: ['thinking'],
           supportEfforts: ['low', 'medium', 'max'],
           defaultEffort: 'max',
         },
         'xy-code/ultra': {
-          provider: 'kimi',
-          model: 'kimi-ultra',
+          provider: 'xycode',
+          model: 'xycode-ultra',
           maxContextSize: 128_000,
           capabilities: ['thinking'],
           supportEfforts: ['low', 'high', 'ultra'],
           defaultEffort: 'ultra',
         },
         'xy-code/compatible': {
-          provider: 'kimi',
+          provider: 'xycode',
           protocol: 'anthropic',
           model: 'compatible-model',
           maxContextSize: 128_000,
@@ -613,16 +613,16 @@ describe('ConfigState.provider applies global XY_CODE_MODEL_* request config', (
 
   beforeEach(() => {
     xyCodeConfig = {
-      providers: { kimi: { type: 'kimi', apiKey: 'test-key', baseUrl: 'https://api.example.test/v1' } },
+      providers: { xycode: { type: 'xycode', apiKey: 'test-key', baseUrl: 'https://api.example.test/v1' } },
       models: {
         'xy-code': {
-          provider: 'kimi',
+          provider: 'xycode',
           model: 'xy-code',
           maxContextSize: 128_000,
           capabilities: ['thinking'],
         },
         'xy-code-anthropic': {
-          provider: 'kimi',
+          provider: 'xycode',
           protocol: 'anthropic',
           model: 'xy-code-anthropic',
           maxContextSize: 128_000,

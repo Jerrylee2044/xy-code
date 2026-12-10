@@ -9,12 +9,12 @@ const webPort = Number(process.env.WEB_PORT) || 5175;
 const serverTarget = process.env.XY_CODE_SERVER_URL || 'http://127.0.0.1:58627';
 
 const iconsDir = fileURLToPath(
-  new URL('./src/icons/kimi', import.meta.resolve('@xy-code/app-ui/package.json')),
+  new URL('./src/icons/xycode', import.meta.resolve('@xy-code/app-ui/package.json')),
 );
 
 function rcDevicesStubPlugin(): Plugin {
   return {
-    name: 'kimi-rc-devices-stub',
+    name: 'xycode-rc-devices-stub',
     configureServer(server) {
       if (process.env.XY_CODE_RC_DEVICES_STUB !== '1') return;
       server.middlewares.use('/v1/remote/devices', (_req, res) => {
@@ -100,7 +100,7 @@ export default defineConfig({
     ...(preset.plugins ?? []),
     rcDevicesStubPlugin(),
     {
-      name: 'kimi-web-html-variant',
+      name: 'xycode-web-html-variant',
       transformIndexHtml(html) {
         return html.replace('<title>XY Code</title>', '<title>XY Code Web</title>');
       },

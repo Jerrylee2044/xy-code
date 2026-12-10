@@ -176,7 +176,7 @@ describe('quotaUsageRows', () => {
     ]);
   });
 
-  it('clamps the kimi share against float noise and over-100 code shares', () => {
+  it('clamps the xycode share against float noise and over-100 code shares', () => {
     const rows = quotaUsageRows({
       usages: {
         monthTotal: { usedRatio: 0.2 },

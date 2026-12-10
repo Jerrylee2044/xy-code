@@ -327,7 +327,7 @@ describe('chip-era draft adoption', () => {
   });
 
   function seedChipDraft(entries: Array<Record<string, unknown>>, sid = 'sess_1'): void {
-    localStorage.setItem(`kimi-web.attachment-draft.${sid}`, JSON.stringify(entries));
+    localStorage.setItem(`xycode-web.attachment-draft.${sid}`, JSON.stringify(entries));
   }
 
   const fileDraft = { fileId: 'f_file', kind: 'file', name: 'legacy.pdf', mediaType: 'application/pdf', size: 24 };
@@ -341,7 +341,7 @@ describe('chip-era draft adoption', () => {
 
     expect(adoptFileAttachment).not.toHaveBeenCalled();
     expect(adoptMediaAttachment).not.toHaveBeenCalled();
-    expect(localStorage.getItem('kimi-web.attachment-draft.sess_1')).toBeNull();
+    expect(localStorage.getItem('xycode-web.attachment-draft.sess_1')).toBeNull();
 
     att.adoptStoredDrafts();
     expect(adoptFileAttachment).toHaveBeenCalledOnce();
@@ -358,12 +358,12 @@ describe('chip-era draft adoption', () => {
     seedChipDraft([fileDraft, imageDraft]);
     const att = setup({ uploadImage: uploadOk });
 
-    expect(localStorage.getItem('kimi-web.attachment-draft.sess_1')).toBeNull();
+    expect(localStorage.getItem('xycode-web.attachment-draft.sess_1')).toBeNull();
     att.adoptStoredDrafts();
   });
 
   it('skips malformed entries and adopts only the well-formed ones', () => {
-    localStorage.setItem('kimi-web.attachment-draft.sess_1', 'not json{');
+    localStorage.setItem('xycode-web.attachment-draft.sess_1', 'not json{');
     const adoptFileAttachment = vi.fn<AdoptFileAttachment>();
     setup({ uploadImage: uploadOk, adoptFileAttachment });
     expect(adoptFileAttachment).not.toHaveBeenCalled();
@@ -393,7 +393,7 @@ describe('chip-era draft adoption', () => {
     return nextTick().then(() => {
       expect(adoptFileAttachment).not.toHaveBeenCalled();
       expect(adoptMediaAttachment).not.toHaveBeenCalled();
-      expect(localStorage.getItem('kimi-web.attachment-draft.sess_1')).toBeNull();
+      expect(localStorage.getItem('xycode-web.attachment-draft.sess_1')).toBeNull();
 
       att.adoptStoredDrafts();
       expect(adoptFileAttachment).toHaveBeenCalledOnce();

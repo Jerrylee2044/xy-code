@@ -78,15 +78,15 @@ describe('native assets', () => {
   it('uses XY_CODE_CACHE_DIR as the native cache base when present', () => {
     expect(
       getNativeCacheBase({
-        env: { XY_CODE_CACHE_DIR: '/tmp/kimi-cache' },
-        homeDir: '/home/kimi',
+        env: { XY_CODE_CACHE_DIR: '/tmp/xycode-cache' },
+        homeDir: '/home/xycode',
         platform: 'linux',
       }),
-    ).toBe('/tmp/kimi-cache');
+    ).toBe('/tmp/xycode-cache');
   });
 
   it('extracts package assets and repairs corrupted cache files', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'kimi-native-assets-'));
+    const dir = mkdtempSync(join(tmpdir(), 'xycode-native-assets-'));
     try {
       const { manifest, source } = fakeManifest({
         'node_modules/fake-native/package.json': '{"main":"index.js"}',
@@ -118,7 +118,7 @@ describe('native assets', () => {
   });
 
   it('loads a package from extracted native assets', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'kimi-native-require-'));
+    const dir = mkdtempSync(join(tmpdir(), 'xycode-native-require-'));
     try {
       const { manifest, source } = fakeManifest({
         'node_modules/fake-native/package.json': '{"main":"index.js"}',

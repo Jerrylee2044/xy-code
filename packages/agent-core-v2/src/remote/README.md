@@ -2,7 +2,7 @@
 
 Remote execution protocol and bridge: a self-contained NDJSON line-framed RPC
 (codex exec-server dialect) between the local `ExecBridge` and the light
-`kimi exec-server` executor, and the provider that registers each declared
+`xycode exec-server` executor, and the provider that registers each declared
 remote target as an engine `Environment` (`src/environment/`).
 
 The fs/process RPC stubs are an OS backend, so they live next to the
@@ -35,7 +35,7 @@ packages/agent-core-v2/src/
 - `@xy-code/agent-core-v2/remote/askpass` — the SSH askpass helper side: env contract and `runSshAskpass` (light entry). The listener half is `remote/client/sshAskpass`; hosts opt into the password retry with `sshPassword: { prompt, askpassCommand }`, where `askpassCommand` re-enters a process whose entry dispatches to `runSshAskpass` when `isSshAskpassEnvironment()` holds.
 
 The CLI consumes only the server entry: argv pre-dispatch
-(`kimi exec-server --listen stdio`) then `await import('@xy-code/xy-code-sdk/exec-server')`
+(`xycode exec-server --listen stdio`) then `await import('@xy-code/xy-code-sdk/exec-server')`
 (a light SDK subpath re-exporting this entry) and `runExecServer({ version })`.
 The fs/process handlers are protocol adapters over the same node-local
 `HostFileSystem` / `HostProcessService` implementations the local environment
@@ -165,7 +165,7 @@ can serve as the SSH default shell. Docker retains
 - **Missing executor** — the launcher exited 127 (the remote shell could not
   find the executor binary) or 126 (the remote shell found the executor but
   could not execute it, e.g. a missing exec bit), or the handshake **timed out**.
-  The error gains install guidance: download the `kimi` binary for the target
+  The error gains install guidance: download the `xycode` binary for the target
   platform from the XY Code release CDN and install it at the executor path
   the launcher invokes (named in the message; `command` environments append
   `<remoteBin> exec-server` to their args and are pointed at that `remoteBin`,

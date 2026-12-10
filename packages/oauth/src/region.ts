@@ -30,18 +30,18 @@ export const XY_CODE_REGION_PROFILES: Record<XYCodeRegion, XYCodeRegionProfile> 
   'mainland-cn': {
     oauthHost: DEFAULT_XY_CODE_OAUTH_HOST,
     baseUrl: DEFAULT_XY_CODE_BASE_URL,
-    cdnBase: 'https://code.kimi.com/xy-code',
-    siteBase: 'https://www.kimi.com',
-    telemetryEndpoint: 'https://telemetry-logs.kimi.com/v1/event',
-    relayOrigin: 'https://code-rc.kimi.com',
+    cdnBase: 'https://code.xycode.com/xy-code',
+    siteBase: 'https://www.xycode.com',
+    telemetryEndpoint: 'https://telemetry-logs.xycode.com/v1/event',
+    relayOrigin: 'https://code-rc.xycode.com',
   },
   global: {
-    oauthHost: 'https://auth.kimi.ai',
-    baseUrl: 'https://api.kimi.ai/coding/v1',
-    cdnBase: 'https://code.kimi.ai/xy-code',
-    siteBase: 'https://www.kimi.ai',
-    telemetryEndpoint: 'https://telemetry-logs.kimi.ai/v1/event',
-    relayOrigin: 'https://code-rc.kimi.ai',
+    oauthHost: 'https://auth.xycode.ai',
+    baseUrl: 'https://api.xycode.ai/coding/v1',
+    cdnBase: 'https://code.xycode.ai/xy-code',
+    siteBase: 'https://www.xycode.ai',
+    telemetryEndpoint: 'https://telemetry-logs.xycode.ai/v1/event',
+    relayOrigin: 'https://code-rc.xycode.ai',
   },
 };
 
@@ -50,7 +50,7 @@ export function xyCodeRegionProfile(region: XYCodeRegion): XYCodeRegionProfile {
 }
 
 export function xyCodeCdnContentUrl(path: string): string {
-  return `https://cdn.kimi.com/${path.replace(/^\/+/, '')}`;
+  return `https://cdn.xycode.com/${path.replace(/^\/+/, '')}`;
 }
 
 export function xyCodeRegionLoginHosts(

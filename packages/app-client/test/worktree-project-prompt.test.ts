@@ -92,7 +92,7 @@ describe('adding a directory that is a worktree of an existing project', () => {
   });
 
   it('does not ask for a worktree whose repository is not a project', async () => {
-    api.lookupWorktree.mockResolvedValue({ repoRoot: '/code/unknown', branch: 'kimi/a', sessionCount: 1 });
+    api.lookupWorktree.mockResolvedValue({ repoRoot: '/code/unknown', branch: 'xycode/a', sessionCount: 1 });
 
     expect(await addWorkspaceByPath('/wt/a')).toBe(true);
 
@@ -111,7 +111,7 @@ describe('adding a directory that is a worktree of an existing project', () => {
   it('does not ask again for a directory that is already a project', async () => {
     const store = workspacesStore();
     store.workspaces = [project, makeWorkspace('wm_wt', '/wt/a')];
-    api.lookupWorktree.mockResolvedValue({ repoRoot: '/code/repo', branch: 'kimi/a', workspace: project, sessionCount: 0 });
+    api.lookupWorktree.mockResolvedValue({ repoRoot: '/code/repo', branch: 'xycode/a', workspace: project, sessionCount: 0 });
 
     expect(await addWorkspaceByPath('/wt/a')).toBe(true);
 
@@ -120,12 +120,12 @@ describe('adding a directory that is a worktree of an existing project', () => {
   });
 
   it('asks with the project, branch and session count, then switches to the existing project', async () => {
-    api.lookupWorktree.mockResolvedValue({ repoRoot: '/code/repo', branch: 'kimi/a', workspace: project, sessionCount: 2 });
+    api.lookupWorktree.mockResolvedValue({ repoRoot: '/code/repo', branch: 'xycode/a', workspace: project, sessionCount: 2 });
     const store = workspacesStore();
 
     const adding = addWorkspaceByPath('/wt/a');
     await prompted();
-    expect(dialogs.projectPrompt.value).toEqual({ project: 'repo', branch: 'kimi/a', sessionCount: 2 });
+    expect(dialogs.projectPrompt.value).toEqual({ project: 'repo', branch: 'xycode/a', sessionCount: 2 });
     expect(api.addWorkspace).not.toHaveBeenCalled();
 
     dialogs.answerExistingWorktreeProject('switch');
@@ -155,7 +155,7 @@ describe('adding a directory that is a worktree of an existing project', () => {
   });
 
   it('adds nothing when the prompt is dismissed and reports the cancellation once', async () => {
-    api.lookupWorktree.mockResolvedValue({ repoRoot: '/code/repo', branch: 'kimi/a', workspace: project, sessionCount: 0 });
+    api.lookupWorktree.mockResolvedValue({ repoRoot: '/code/repo', branch: 'xycode/a', workspace: project, sessionCount: 0 });
     const store = workspacesStore();
 
     const adding = addWorkspaceByPath('/wt/a');
@@ -170,7 +170,7 @@ describe('adding a directory that is a worktree of an existing project', () => {
   });
 
   it('applies the same prompt to the project dialog', async () => {
-    api.lookupWorktree.mockResolvedValue({ repoRoot: '/code/repo', branch: 'kimi/a', workspace: project, sessionCount: 0 });
+    api.lookupWorktree.mockResolvedValue({ repoRoot: '/code/repo', branch: 'xycode/a', workspace: project, sessionCount: 0 });
 
     const switching = createWorkspace({ paths: ['/wt/a'], name: 'Mine' });
     await prompted();

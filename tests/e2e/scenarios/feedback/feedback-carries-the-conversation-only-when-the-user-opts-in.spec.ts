@@ -9,7 +9,7 @@ scenario(
     onlyOn: ['desktop', 'web'],
     reason: 'Feedback goes out from the /feedback dialog of Desktop and Web. The driver does not drive the panel the terminal UI opens for /feedback yet, and ACP has no request that sends feedback.',
   },
-  async ({ product, model, kimi }) => {
+  async ({ product, model, xycode }) => {
     model.script(say('The deploy script looks fine.'));
     await product.send('Check the deploy script.');
     await product.waitIdle();
@@ -18,9 +18,9 @@ scenario(
 
     await product.sendFeedback('The review missed nothing.');
     await product.sendFeedback('Please look at this review.', { conversation: true });
-    await expect.poll(() => kimi.feedback()[1]?.uploads[0]?.completion, { timeout: 30_000 }).toBeDefined();
+    await expect.poll(() => xycode.feedback()[1]?.uploads[0]?.completion, { timeout: 30_000 }).toBeDefined();
 
-    const [plain, shared, ...more] = kimi.feedback();
+    const [plain, shared, ...more] = xycode.feedback();
     expect(more).toEqual([]);
     expect(plain?.body).toMatchObject({ content: 'The review missed nothing.', info: { upload_session: false } });
     expect(plain?.uploads).toEqual([]);

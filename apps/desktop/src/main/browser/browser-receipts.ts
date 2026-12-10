@@ -124,7 +124,7 @@ async function store(directory: string, id: string, data: Buffer, meta: object):
     await writeFile(image, data, { flag: 'wx', mode: 0o600 });
     await writeFile(details, JSON.stringify(meta), { flag: 'wx', mode: 0o600 });
   } catch (error) {
-    log.warn(`[kimi-desktop] browser action receipt could not be saved: ${reason(error)}`);
+    log.warn(`[xycode-desktop] browser action receipt could not be saved: ${reason(error)}`);
     await Promise.all([rm(image, { force: true }), rm(details, { force: true })]).catch(() => undefined);
   }
 }
@@ -132,19 +132,19 @@ async function store(directory: string, id: string, data: Buffer, meta: object):
 function receiptWorker(): CropWorker {
   if (cropWorker !== null) return cropWorker;
   const current: CropWorker = {
-    worker: new Worker(fileURLToPath(new URL('./browser-receipt-worker.cjs', import.meta.url)), { name: 'kimi-browser-receipts' }),
+    worker: new Worker(fileURLToPath(new URL('./browser-receipt-worker.cjs', import.meta.url)), { name: 'xycode-browser-receipts' }),
     jobs: new Map(),
   };
   const { worker, jobs } = current;
   worker.unref();
   const fail = (message: string) => {
     if (cropWorker === current) cropWorker = null;
-    if (jobs.size > 0) log.warn(`[kimi-desktop] browser action receipt worker stopped: ${message}`);
+    if (jobs.size > 0) log.warn(`[xycode-desktop] browser action receipt worker stopped: ${message}`);
     for (const settle of jobs.values()) settle(null);
     jobs.clear();
   };
   worker.on('message', (message: { id: number; bitmap: ReceiptBitmap | null; error?: string }) => {
-    if (message.error !== undefined) log.warn(`[kimi-desktop] browser action receipt could not be cropped: ${message.error}`);
+    if (message.error !== undefined) log.warn(`[xycode-desktop] browser action receipt could not be cropped: ${message.error}`);
     jobs.get(message.id)?.(message.bitmap);
     jobs.delete(message.id);
   });
@@ -164,7 +164,7 @@ function cropInWorker(receipt: CapturedReceipt): Promise<ReceiptBitmap | null> {
       owner.worker.postMessage({ id, data: receipt.data, viewport: receipt.frame.viewport, crop: receipt.frame.crop, maxWidth: MAX_OUTPUT_WIDTH });
     } catch (error) {
       owner?.jobs.delete(id);
-      log.warn(`[kimi-desktop] browser action receipt worker could not start: ${reason(error)}`);
+      log.warn(`[xycode-desktop] browser action receipt worker could not start: ${reason(error)}`);
       resolve(null);
     }
   });
@@ -205,7 +205,7 @@ export async function captureBrowserReceipt(contents: WebContents, frameCode: st
   let timedOut = false;
   let timer: ReturnType<typeof setTimeout> | undefined;
   const work = capture(contents, current.sessionId, frameCode, () => timedOut).catch((error: unknown) => {
-    log.warn(`[kimi-desktop] browser action receipt was not captured: ${reason(error)}`);
+    log.warn(`[xycode-desktop] browser action receipt was not captured: ${reason(error)}`);
     return undefined;
   });
   current.receipt = await Promise.race([
@@ -221,7 +221,7 @@ export async function withBrowserReceipt<T>(sessionId: string | undefined, work:
   const { receipt } = current;
   if (receipt === undefined || sessionId === undefined || deletedSessions.has(sessionId)) return { value, receiptId: undefined };
   trackWrite(sessionId, finish(sessionId, receipt).catch((error: unknown) => {
-    log.warn(`[kimi-desktop] browser action receipt could not be saved: ${reason(error)}`);
+    log.warn(`[xycode-desktop] browser action receipt could not be saved: ${reason(error)}`);
   }));
   return { value, receiptId: receipt.id };
 }
@@ -295,7 +295,7 @@ export async function pruneBrowserReceipts(now = Date.now()): Promise<void> {
       }));
       await rmdir(directory).catch(() => undefined);
     } catch (error) {
-      log.warn(`[kimi-desktop] browser action receipts could not be pruned: ${reason(error)}`);
+      log.warn(`[xycode-desktop] browser action receipts could not be pruned: ${reason(error)}`);
     }
   }));
 }

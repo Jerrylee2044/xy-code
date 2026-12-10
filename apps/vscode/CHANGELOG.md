@@ -83,7 +83,7 @@
 
 - [#5414](https://github.com/Jerrylee2044/xy-code/pull/5414) [`132c4e8`](https://github.com/Jerrylee2044/xy-code/commit/132c4e88b1d316a7d9a9b2f20df4d59a88061dc7) Thanks [@liruifengv](https://github.com/liruifengv)! - Automatically approve statically verified read-only Bash commands in Always Ask mode. Add an `ask` permission rule to keep confirming them.
 
-- [#5414](https://github.com/Jerrylee2044/xy-code/pull/5414) [`132c4e8`](https://github.com/Jerrylee2044/xy-code/commit/132c4e88b1d316a7d9a9b2f20df4d59a88061dc7) Thanks [@liruifengv](https://github.com/liruifengv)! - Skip the legacy `[experimental]` section when migrating configuration from kimi-cli instead of carrying entries such as `tower` or `wait_for`.
+- [#5414](https://github.com/Jerrylee2044/xy-code/pull/5414) [`132c4e8`](https://github.com/Jerrylee2044/xy-code/commit/132c4e88b1d316a7d9a9b2f20df4d59a88061dc7) Thanks [@liruifengv](https://github.com/liruifengv)! - Skip the legacy `[experimental]` section when migrating configuration from xycode-cli instead of carrying entries such as `tower` or `wait_for`.
 
 - [#5414](https://github.com/Jerrylee2044/xy-code/pull/5414) [`132c4e8`](https://github.com/Jerrylee2044/xy-code/commit/132c4e88b1d316a7d9a9b2f20df4d59a88061dc7) Thanks [@liruifengv](https://github.com/liruifengv)! - Fix MCP servers being started when listing skills or suggesting files before a session is open.
 
@@ -166,7 +166,7 @@
 
 - [#3371](https://github.com/Jerrylee2044/xy-code/pull/3371) [`9e88152`](https://github.com/Jerrylee2044/xy-code/commit/9e881528a89945a373002b0b229f91735e8f2c4f) Thanks [@tpoisonooo](https://github.com/tpoisonooo)! - Fix prompts remaining queued forever after reopening a session.
 
-- [#3366](https://github.com/Jerrylee2044/xy-code/pull/3366) [`9619277`](https://github.com/Jerrylee2044/xy-code/commit/961927739ef34819d67d76fa5870cbe4ba7a01ff) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Use the Unicode ellipsis "…" in user-facing TUI and VS Code webview text.
+- [#3366](https://github.com/Jerrylee2044/xy-code/pull/3366) [`9619277`](https://github.com/Jerrylee2044/xy-code/commit/961927739ef34819d67d76fa5870cbe4ba7a01ff) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Use the Unicode ellipsis "…" in user-facing TUI and VS Code webview text.
 
 ## 0.7.3
 
@@ -201,7 +201,7 @@
 
 ### Minor Changes
 
-- [#2916](https://github.com/Jerrylee2044/xy-code/pull/2916) [`7475c2e`](https://github.com/Jerrylee2044/xy-code/commit/7475c2e2e3dd86ac0b8a8d51d4f1d233ed7df797) Thanks [@Grapedge](https://github.com/Grapedge)! - Run the extension on the v2 agent engine by default; the interface, sessions, and workflows are unchanged. To roll back, enable the `kimi.useAgentCoreV1` setting and reload the window.
+- [#2916](https://github.com/Jerrylee2044/xy-code/pull/2916) [`7475c2e`](https://github.com/Jerrylee2044/xy-code/commit/7475c2e2e3dd86ac0b8a8d51d4f1d233ed7df797) Thanks [@Grapedge](https://github.com/Grapedge)! - Run the extension on the v2 agent engine by default; the interface, sessions, and workflows are unchanged. To roll back, enable the `xycode.useAgentCoreV1` setting and reload the window.
 
 ### Patch Changes
 
@@ -302,8 +302,8 @@
 - Legacy XYCode Code OAuth credentials and MCP OAuth credentials are deliberately
   not migrated. Sign in to XYCode Code again and re-authorize affected MCP
   servers after upgrading.
-- Removed the `kimi.executablePath` and `kimi.environmentVariables` settings.
-  The old `kimi.environmentVariables.XY_CODE_SHARE_DIR` value is consulted only to
+- Removed the `xycode.executablePath` and `xycode.environmentVariables` settings.
+  The old `xycode.environmentVariables.XY_CODE_SHARE_DIR` value is consulted only to
   discover legacy data during migration; it is not applied to the new runtime.
   The system-level `XY_CODE_CODE_HOME` environment variable remains supported.
 
@@ -334,7 +334,7 @@
 
 ### Fixed
 
-- The `kimi.yoloMode` setting now reaches the permission engine: enabling it
+- The `xycode.yoloMode` setting now reaches the permission engine: enabling it
   maps to the core `yolo` permission mode and takes effect when a session
   attaches, including sessions that previously stored a disabled auto-approve
   state.

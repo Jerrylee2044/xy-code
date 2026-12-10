@@ -108,7 +108,7 @@ function planLegacyLocalExperimentalMigration(
   return { patch, clearImmediately };
 }
 
-export const useConfigStore = defineStore('kimi.config', () => {
+export const useConfigStore = defineStore('xycode.config', () => {
   const config = ref<AppConfig | null>(null);
   const serverVersion = ref('');
   const availableOpenInApps = ref<string[]>([]);

@@ -38,7 +38,7 @@ export async function restoreRemoteControlOnStartup(
     }
   } catch (error) {
     log.warn(
-      `[kimi-desktop] failed to restore Remote Control state: ${error instanceof Error ? error.message : String(error)}`,
+      `[xycode-desktop] failed to restore Remote Control state: ${error instanceof Error ? error.message : String(error)}`,
     );
   } finally {
     onFinished();

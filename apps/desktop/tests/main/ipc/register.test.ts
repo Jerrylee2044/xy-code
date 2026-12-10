@@ -653,8 +653,8 @@ describe('openExternal whitelist', () => {
     expect(() => handler(IPC.openExternal)({}, 'javascript:alert(1)')).toThrow('http(s)');
     expect(mocks.openExternal).not.toHaveBeenCalled();
 
-    await handler(IPC.openExternal)({}, 'https://kimi.com');
-    expect(mocks.openExternal).toHaveBeenCalledWith('https://kimi.com');
+    await handler(IPC.openExternal)({}, 'https://xycode.com');
+    expect(mocks.openExternal).toHaveBeenCalledWith('https://xycode.com');
   });
 });
 
@@ -921,7 +921,7 @@ describe('native browser IPC', () => {
   it('opens only existing absolute local HTML files, and only for the main renderer', async () => {
     const mainSender = {};
     mocks.getMainWindow.mockReturnValue({ isDestroyed: () => false, webContents: mainSender });
-    const dir = mkdtempSync(join(tmpdir(), 'kimi-local-html-'));
+    const dir = mkdtempSync(join(tmpdir(), 'xycode-local-html-'));
     const page = join(dir, 'index.html');
     writeFileSync(page, '<title>Local</title>');
     writeFileSync(join(dir, 'notes.txt'), 'notes');
@@ -951,7 +951,7 @@ describe('native browser IPC', () => {
   it('accepts upper-case extensions, spaces, percent signs and symlinked pages, and rejects broken links', async () => {
     const mainSender = {};
     mocks.getMainWindow.mockReturnValue({ isDestroyed: () => false, webContents: mainSender });
-    const dir = mkdtempSync(join(tmpdir(), 'kimi-local-html-'));
+    const dir = mkdtempSync(join(tmpdir(), 'xycode-local-html-'));
     mkdirSync(join(dir, 'my site'));
     const page = join(dir, 'my site', '100% #1.HTM');
     writeFileSync(page, '<title>Odd</title>');
@@ -978,7 +978,7 @@ describe('native browser IPC', () => {
   ])('rejects and discards the tab when loading the local file %s', async (_case, arrange) => {
     const mainSender = {};
     mocks.getMainWindow.mockReturnValue({ isDestroyed: () => false, webContents: mainSender });
-    const dir = mkdtempSync(join(tmpdir(), 'kimi-local-html-'));
+    const dir = mkdtempSync(join(tmpdir(), 'xycode-local-html-'));
     const page = join(dir, 'index.html');
     writeFileSync(page, '<title>Local</title>');
     arrange();
@@ -1028,7 +1028,7 @@ describe('native browser IPC', () => {
   it('drops a typed local file navigation that a newer navigation replaced', async () => {
     const mainSender = {};
     mocks.getMainWindow.mockReturnValue({ isDestroyed: () => false, webContents: mainSender });
-    const dir = mkdtempSync(join(tmpdir(), 'kimi-local-html-'));
+    const dir = mkdtempSync(join(tmpdir(), 'xycode-local-html-'));
     const page = join(dir, 'report.html');
     writeFileSync(page, '<h1>Hi</h1>');
     let release: () => void = () => {};
@@ -1045,7 +1045,7 @@ describe('native browser IPC', () => {
   it('drops a local file open when the renderer navigated meanwhile', async () => {
     const mainSender = {};
     mocks.getMainWindow.mockReturnValue({ isDestroyed: () => false, webContents: mainSender });
-    const dir = mkdtempSync(join(tmpdir(), 'kimi-local-html-'));
+    const dir = mkdtempSync(join(tmpdir(), 'xycode-local-html-'));
     const page = join(dir, 'report.html');
     writeFileSync(page, '<h1>Hi</h1>');
     mocks.terminalManager.generation.mockReturnValueOnce(3).mockReturnValue(4);
@@ -1058,7 +1058,7 @@ describe('native browser IPC', () => {
   it('closes the entry when the renderer navigated while the local page was loading', async () => {
     const mainSender = {};
     mocks.getMainWindow.mockReturnValue({ isDestroyed: () => false, webContents: mainSender });
-    const dir = mkdtempSync(join(tmpdir(), 'kimi-local-html-'));
+    const dir = mkdtempSync(join(tmpdir(), 'xycode-local-html-'));
     const page = join(dir, 'report.html');
     writeFileSync(page, '<h1>Hi</h1>');
     mocks.terminalManager.generation.mockReturnValueOnce(3).mockReturnValueOnce(3).mockReturnValue(4);
@@ -1072,7 +1072,7 @@ describe('native browser IPC', () => {
   it('drops a typed local file navigation when the renderer navigated meanwhile', async () => {
     const mainSender = {};
     mocks.getMainWindow.mockReturnValue({ isDestroyed: () => false, webContents: mainSender });
-    const dir = mkdtempSync(join(tmpdir(), 'kimi-local-html-'));
+    const dir = mkdtempSync(join(tmpdir(), 'xycode-local-html-'));
     const page = join(dir, 'report.html');
     writeFileSync(page, '<h1>Hi</h1>');
     mocks.terminalManager.generation.mockReturnValueOnce(3).mockReturnValue(4);
@@ -1094,7 +1094,7 @@ describe('native browser IPC', () => {
   it('falls back to the source preview when this build cannot keep local pages from reading other files', async () => {
     const mainSender = {};
     mocks.getMainWindow.mockReturnValue({ isDestroyed: () => false, webContents: mainSender });
-    const dir = mkdtempSync(join(tmpdir(), 'kimi-local-html-'));
+    const dir = mkdtempSync(join(tmpdir(), 'xycode-local-html-'));
     const page = join(dir, 'index.html');
     writeFileSync(page, '<title>Local</title>');
     mocks.localPagesAllowed.mockResolvedValueOnce(false);
@@ -1108,7 +1108,7 @@ describe('native browser IPC', () => {
   it('keeps the query and fragment of a local file URL', async () => {
     const mainSender = {};
     mocks.getMainWindow.mockReturnValue({ isDestroyed: () => false, webContents: mainSender });
-    const dir = mkdtempSync(join(tmpdir(), 'kimi-local-html-'));
+    const dir = mkdtempSync(join(tmpdir(), 'xycode-local-html-'));
     const page = join(dir, 'report.html');
     writeFileSync(page, '<h1 id="intro">Intro</h1>');
     await handler(IPC.browserOpenLocalFile)({ sender: mainSender }, { browserId: 'browser-1', address: `${pathToFileURL(page).href}?tab=2#intro` });
@@ -1118,7 +1118,7 @@ describe('native browser IPC', () => {
   it('appends the URL suffix of a workspace file link after validating its path', async () => {
     const mainSender = {};
     mocks.getMainWindow.mockReturnValue({ isDestroyed: () => false, webContents: mainSender });
-    const dir = mkdtempSync(join(tmpdir(), 'kimi-local-html-'));
+    const dir = mkdtempSync(join(tmpdir(), 'xycode-local-html-'));
     const page = join(dir, 'report.html');
     writeFileSync(page, '<h1 id="intro">Intro</h1>');
     await handler(IPC.browserOpenLocalFile)({ sender: mainSender }, { browserId: 'browser-1', address: page, urlSuffix: '?tab=2#intro' });

@@ -14,7 +14,7 @@ const COMPLETED = [
   'status: completed',
   'started_at: 1755523200000',
   'ended_at: 1755523242100',
-  'output_path: /tmp/kimi/tasks/bg_7f3a.log',
+  'output_path: /tmp/xycode/tasks/bg_7f3a.log',
   'output_size_bytes: 512',
   'output_preview_bytes: 512',
   'output_truncated: false',

@@ -18,15 +18,15 @@ fi
 workspace_hash="$(printf '%s' "${REPO_ROOT}" | cksum | awk '{print $1}')"
 RUN_ID="${XY_CODE_SERVER_E2E_RUN_ID:-${workspace_slug}-${workspace_hash}}"
 
-BASE_IMAGE="${XY_CODE_SERVER_E2E_BASE_IMAGE:-kimi-server-e2e-base:${RUN_ID}}"
-IMAGE="${XY_CODE_SERVER_E2E_IMAGE:-kimi-server-e2e:${RUN_ID}}"
-CONTAINER="${XY_CODE_SERVER_E2E_CONTAINER:-kimi-server-e2e-${RUN_ID}}"
+BASE_IMAGE="${XY_CODE_SERVER_E2E_BASE_IMAGE:-xycode-server-e2e-base:${RUN_ID}}"
+IMAGE="${XY_CODE_SERVER_E2E_IMAGE:-xycode-server-e2e:${RUN_ID}}"
+CONTAINER="${XY_CODE_SERVER_E2E_CONTAINER:-xycode-server-e2e-${RUN_ID}}"
 STATE_ROOT="${XY_CODE_SERVER_E2E_STATE_ROOT:-${HOME}/.xy-code-server-dev}"
 PORT="${XY_CODE_SERVER_E2E_PORT:-58627}"
 
 XY_CODE_HOME_HOST="${XY_CODE_SERVER_E2E_XY_CODE_HOME_HOST:-${STATE_ROOT}/docker-e2e/${RUN_ID}/xy-code-home}"
 XY_CODE_HOME_CONTAINER="/data/docker-e2e/xy-code-home"
-SEED_HOME_HOST="${XY_CODE_SERVER_E2E_SEED_XY_CODE_HOME_HOST:-${STATE_ROOT}/kimi-home/xy-code-home}"
+SEED_HOME_HOST="${XY_CODE_SERVER_E2E_SEED_XY_CODE_HOME_HOST:-${STATE_ROOT}/xycode-home/xy-code-home}"
 
 if [[ -n "${XY_CODE_SERVER_E2E_REPORT_DIR_HOST:-}" ]]; then
   REPORT_DIR_HOST="${XY_CODE_SERVER_E2E_REPORT_DIR_HOST}"
@@ -46,7 +46,7 @@ NM_ROOT="${STATE_ROOT}/docker-e2e/${RUN_ID}/nm"
 workspace_node_modules=(
   "root:/workspace/xy-code/node_modules"
   "apps_xy-code:/workspace/xy-code/apps/xy-code/node_modules"
-  "apps_kimi-web:/workspace/xy-code/apps/kimi-web/node_modules"
+  "apps_kimi-web:/workspace/xy-code/apps/xycode-web/node_modules"
   "apps_vis:/workspace/xy-code/apps/vis/node_modules"
   "apps_vis_server:/workspace/xy-code/apps/vis/server/node_modules"
   "apps_vis_web:/workspace/xy-code/apps/vis/web/node_modules"

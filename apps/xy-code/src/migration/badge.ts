@@ -1,5 +1,5 @@
 const IMPORTED_BADGE = '[imported]';
-const IMPORTED_FLAG_KEY = 'imported_from_kimi_cli';
+const IMPORTED_FLAG_KEY = 'imported_from_xycode_cli';
 const SOURCE_BADGES: Readonly<Record<string, string>> = {
   'claude-code': '[Claude Code]',
   codex: '[Codex]',

@@ -295,7 +295,7 @@ async function resolveExportPath(args: string, workDir: string, defaultName: str
 
 function defaultExportName(sessionId: string, now: Date): string {
   const timestamp = now.toISOString().replaceAll(/[-:]/g, "").replace("T", "-").slice(0, 15);
-  return `kimi-export-${sessionId.slice(0, 8)}-${timestamp}.md`;
+  return `xycode-export-${sessionId.slice(0, 8)}-${timestamp}.md`;
 }
 
 function resolveUserPath(value: string, workDir: string): string {

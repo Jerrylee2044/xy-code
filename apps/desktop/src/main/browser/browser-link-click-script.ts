@@ -3,8 +3,8 @@ export const BROWSER_LINK_CLICK_QUERY_TIMEOUT_MS = 1000;
 
 export function browserLinkClickTrackingScript(): string {
   return String.raw`(() => {
-    if (globalThis.__kimiBrowserLinkClick) return;
-    const state = globalThis.__kimiBrowserLinkClick = { last: null };
+    if (globalThis.__xycodeBrowserLinkClick) return;
+    const state = globalThis.__xycodeBrowserLinkClick = { last: null };
     const linkUrl = node => {
       if (node instanceof HTMLAnchorElement || node instanceof HTMLAreaElement) return node.href || null;
       if (!(node instanceof SVGAElement)) return null;
@@ -24,7 +24,7 @@ export function browserLinkClickTrackingScript(): string {
 
 export function browserLinkClickedScript(url: string): string {
   return String.raw`(() => {
-    const state = globalThis.__kimiBrowserLinkClick;
+    const state = globalThis.__xycodeBrowserLinkClick;
     const last = state?.last;
     if (state) state.last = null;
     return last != null && last.url === ${JSON.stringify(url)} && Date.now() - last.at < ${BROWSER_LINK_CLICK_MAX_AGE_MS};

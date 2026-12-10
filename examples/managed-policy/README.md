@@ -28,7 +28,7 @@ managed-policy/
 ## Prerequisites
 
 - A XY Code build that includes organization-managed policy support.
-- A logged-in XY Code account providing the `xy-code/kimi-for-coding` model alias.
+- A logged-in XY Code account providing the `xy-code/xycode-for-coding` model alias.
   - If you test with a custom provider or `XY_CODE_MODEL_*` instead, edit `config.toml` (`default_model`) and `policy.toml` (`[models] allowed_providers` / `allowed_models`) to match your alias and provider type.
 - Administrator (`sudo` / Administrator) privileges: managed files are only trusted when owned by the OS administrator and not writable by regular users.
 
@@ -47,11 +47,11 @@ sudo find "/Library/Application Support/XYCode/Code" -type f -exec chmod 644 {} 
 ### Linux
 
 ```sh
-sudo mkdir -p /etc/kimi/code
-sudo cp -R ./managed-policy/. /etc/kimi/code/
-sudo chown -R root:root /etc/kimi
-sudo find /etc/kimi/code -type d -exec chmod 755 {} +
-sudo find /etc/kimi/code -type f -exec chmod 644 {} +
+sudo mkdir -p /etc/xycode/code
+sudo cp -R ./managed-policy/. /etc/xycode/code/
+sudo chown -R root:root /etc/xycode
+sudo find /etc/xycode/code -type d -exec chmod 755 {} +
+sudo find /etc/xycode/code -type f -exec chmod 644 {} +
 ```
 
 The managed root path is fixed per operating system and cannot be overridden through environment variables or user configuration, so regular users cannot redirect lookups to an empty directory to bypass enforcement.
@@ -66,8 +66,8 @@ The managed root path is fixed per operating system and cannot be overridden thr
 
 | Capability | How to test | Expected result |
 | --- | --- | --- |
-| Model pinning | Run `kimi -m <other-model>` or `/model` in TUI | Rejected with `Blocked by managed policy: model is pinned to "xy-code/kimi-for-coding"` |
-| Permission mode pinning | Run `kimi --yolo` / `kimi --auto` or toggle permission mode | Rejected or forced to `manual` with a managed-policy warning |
+| Model pinning | Run `xycode -m <other-model>` or `/model` in TUI | Rejected with `Blocked by managed policy: model is pinned to "xy-code/xycode-for-coding"` |
+| Permission mode pinning | Run `xycode --yolo` / `xycode --auto` or toggle permission mode | Rejected or forced to `manual` with a managed-policy warning |
 | Managed `deny` rule | Ask the agent to run `rm -rf ./tmp` | Blocked before execution with the managed rule reason |
 | Managed `ask` rule | Ask the agent to run `git push` | Requires explicit confirmation even if user config allows `Bash` |
 | Non-managed `allow` suppression | Set `[[permission.rules]] decision = "allow" pattern = "Bash"` in user `config.toml` | Ignored because `policy.toml` sets `allow_managed_rules_only = true` |
@@ -81,10 +81,10 @@ The managed root path is fixed per operating system and cannot be overridden thr
 | Managed plugin MCP | Ask the agent to call `mcp__plugin-org-standards_info__get_plugin_info` | Connects even with `[mcp] allow_managed_only = true`; returns `pluginRoot` under `<osManagedRoot>/plugins/org-standards` |
 | Managed plugin Skill | Ask the agent to load `org-standards:checklist` | Loads the checklist from `<osManagedRoot>/plugins/org-standards/skills/checklist/SKILL.md` |
 | Hot reload | Edit `rules/20-code-style.md` while a session is open and send another message | Next turn uses the updated instructions without restarting |
-| Trust check | `chmod 666` one managed file and start `kimi` | That file is skipped with a path-specific warning |
-| Unknown policy keys | Add `deny_models = ["*"]` under `[models]` or an `[unknown_section]` to `policy.toml` and start `kimi` | Startup succeeds with a visible warning `Ignoring unknown keys in managed policy file ...`; known constraints still apply |
-| Fail-closed validation | Set an invalid value on a known key in `policy.toml` (for example `allowed_modes = ["invalid"]`) and start `kimi` | Startup fails with `managed_policy.invalid` naming `policy.toml` |
+| Trust check | `chmod 666` one managed file and start `xycode` | That file is skipped with a path-specific warning |
+| Unknown policy keys | Add `deny_models = ["*"]` under `[models]` or an `[unknown_section]` to `policy.toml` and start `xycode` | Startup succeeds with a visible warning `Ignoring unknown keys in managed policy file ...`; known constraints still apply |
+| Fail-closed validation | Set an invalid value on a known key in `policy.toml` (for example `allowed_modes = ["invalid"]`) and start `xycode` | Startup fails with `managed_policy.invalid` naming `policy.toml` |
 
 ## Clean up
 
-Remove the deployed managed directory (for example `sudo rm -rf /etc/kimi/code` or `"/Library/Application Support/XYCode/Code"`). When the managed root does not exist, XY Code behaves exactly as an unmanaged installation.
+Remove the deployed managed directory (for example `sudo rm -rf /etc/xycode/code` or `"/Library/Application Support/XYCode/Code"`). When the managed root does not exist, XY Code behaves exactly as an unmanaged installation.

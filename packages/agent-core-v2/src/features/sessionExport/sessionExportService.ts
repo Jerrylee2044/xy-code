@@ -46,8 +46,8 @@ const EXCLUDED_SESSION_DIRS: ReadonlySet<string> = new Set([
 ]);
 const SESSION_LOG_REL = 'logs/xy-code.log';
 const GLOBAL_LOG_REL = 'logs/global/xy-code.log';
-const WEB_LOG_REL = 'logs/kimi-web.jsonl';
-const DESKTOP_LOG_REL = 'logs/kimi-desktop.log';
+const WEB_LOG_REL = 'logs/xycode-web.jsonl';
+const DESKTOP_LOG_REL = 'logs/xycode-desktop.log';
 
 export class SessionExportService implements ISessionExportService {
   declare readonly _serviceBrand: undefined;
@@ -388,7 +388,7 @@ interface OptionalLogSlot {
 function defaultExportZipName(sessionId: string, now: Date): string {
   const shortId = sessionId.slice(0, 8);
   const timestamp = now.toISOString().replaceAll(/[-:]/g, '').replace(/T/, '-').slice(0, 15);
-  return `kimi-debug-${shortId}-${timestamp}.zip`;
+  return `xycode-debug-${shortId}-${timestamp}.zip`;
 }
 
 function sessionZipEntryPath(entry: SessionZipEntry): string {

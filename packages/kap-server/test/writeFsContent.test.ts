@@ -16,7 +16,7 @@ describe('PUT /api/v1/fs:content', () => {
   let base: string;
   let server: RunningServer;
   beforeAll(async () => {
-    root = await mkdtemp(join(tmpdir(), 'kimi-fs-content-'));
+    root = await mkdtemp(join(tmpdir(), 'xycode-fs-content-'));
     home = join(root, 'custom-home');
     server = await startServer({ hostIdentity: TEST_HOST_IDENTITY, host: '127.0.0.1', port: 0, homeDir: home, logLevel: 'silent' });
     base = `http://127.0.0.1:${server.port}`;

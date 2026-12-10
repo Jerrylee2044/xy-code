@@ -5285,7 +5285,7 @@ export class XYCodeTUI {
     this.restoreEditor();
     if (result.decision === 'never') {
       try {
-        writeFileSync(join(this.harness.homeDir, '.skip-migration-from-kimi-cli'), '', 'utf-8');
+        writeFileSync(join(this.harness.homeDir, '.skip-migration-from-xycode-cli'), '', 'utf-8');
       } catch {}
     }
     return result;

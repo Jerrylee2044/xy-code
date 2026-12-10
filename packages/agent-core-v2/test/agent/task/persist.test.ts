@@ -21,7 +21,7 @@ let persistence: AgentTaskPersistence;
 beforeEach(async () => {
   sessionDir = join(
     tmpdir(),
-    `kimi-bg-persist-${Date.now()}-${Math.random().toString(36).slice(2)}`,
+    `xycode-bg-persist-${Date.now()}-${Math.random().toString(36).slice(2)}`,
   );
   await mkdir(sessionDir, { recursive: true });
   bytes = new FileStorageService(sessionDir, 0o700);

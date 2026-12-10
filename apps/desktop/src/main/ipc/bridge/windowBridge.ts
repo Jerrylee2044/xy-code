@@ -172,38 +172,38 @@ export type WindowBridge = {
 };
 
 export const windowBridge: WindowBridge = {
-  sessionLinksSupported: process.argv.includes('--kimi-session-links'),
+  sessionLinksSupported: process.argv.includes('--xycode-session-links'),
   setTheme: (scheme) => {
     if (scheme === 'light' || scheme === 'dark' || scheme === 'system') {
-      ipcRenderer.send('kimi:theme', scheme);
+      ipcRenderer.send('xycode:theme', scheme);
     }
   },
-  popupWindowsMenu: (request) => ipcRenderer.invoke('kimi:menu-popup', request),
+  popupWindowsMenu: (request) => ipcRenderer.invoke('xycode:menu-popup', request),
   setDockIconChoice: (choice) => {
     if (choice === 'light' || choice === 'dark') {
-      ipcRenderer.send('kimi:dock-icon-choice', choice);
+      ipcRenderer.send('xycode:dock-icon-choice', choice);
     }
   },
   onMenuAction: (cb) => {
     const listener = (_event: unknown, id: string) => cb(id);
-    ipcRenderer.on('kimi:menu-action', listener);
-    return () => ipcRenderer.removeListener('kimi:menu-action', listener);
+    ipcRenderer.on('xycode:menu-action', listener);
+    return () => ipcRenderer.removeListener('xycode:menu-action', listener);
   },
   onShortcut: (cb) => {
     const listener = (_event: unknown, accel: string) => cb(accel);
-    ipcRenderer.on('kimi:shortcut', listener);
-    return () => ipcRenderer.removeListener('kimi:shortcut', listener);
+    ipcRenderer.on('xycode:shortcut', listener);
+    return () => ipcRenderer.removeListener('xycode:shortcut', listener);
   },
-  setOnboarded: () => ipcRenderer.send('kimi:set-onboarded'),
-  isFullscreen: () => ipcRenderer.invoke('kimi:is-fullscreen'),
+  setOnboarded: () => ipcRenderer.send('xycode:set-onboarded'),
+  isFullscreen: () => ipcRenderer.invoke('xycode:is-fullscreen'),
   onFullscreenChanged: (cb) => {
     const listener = (_event: unknown, flag: unknown) => cb(flag === true);
-    ipcRenderer.on('kimi:fullscreen-changed', listener);
-    return () => ipcRenderer.removeListener('kimi:fullscreen-changed', listener);
+    ipcRenderer.on('xycode:fullscreen-changed', listener);
+    return () => ipcRenderer.removeListener('xycode:fullscreen-changed', listener);
   },
   setTrayAttention: (attention) => {
     if (asTrayAttention(attention)) {
-      ipcRenderer.send('kimi:tray-attention', attention);
+      ipcRenderer.send('xycode:tray-attention', attention);
     }
   },
   onTraySelectSession: (cb) => {
@@ -212,55 +212,55 @@ export const windowBridge: WindowBridge = {
         cb(sessionId);
       }
     };
-    ipcRenderer.on('kimi:tray-select-session', listener);
-    return () => ipcRenderer.removeListener('kimi:tray-select-session', listener);
+    ipcRenderer.on('xycode:tray-select-session', listener);
+    return () => ipcRenderer.removeListener('xycode:tray-select-session', listener);
   },
   setLocale: (locale) => {
     if (locale === 'en' || locale === 'zh') {
-      ipcRenderer.send('kimi:locale', locale);
+      ipcRenderer.send('xycode:locale', locale);
     }
   },
   setMenuShortcuts: (bindings) => {
     if (bindings !== null && typeof bindings === 'object' && !Array.isArray(bindings)) {
-      ipcRenderer.send('kimi:menu-shortcut', bindings);
+      ipcRenderer.send('xycode:menu-shortcut', bindings);
     }
   },
   setMenuSuspended: (suspended) => {
     if (typeof suspended === 'boolean') {
-      ipcRenderer.send('kimi:menu-suspend', suspended);
+      ipcRenderer.send('xycode:menu-suspend', suspended);
     }
   },
   setTerminalMenuFocus: (focused) => {
     if (typeof focused === 'boolean') {
-      ipcRenderer.send('kimi:menu-terminal-focus', focused);
+      ipcRenderer.send('xycode:menu-terminal-focus', focused);
     }
   },
   setGlobalShortcut: async (action, binding) => {
     if (typeof action !== 'string' || (binding !== null && typeof binding !== 'string')) {
       return { ok: false, reason: 'invalid' };
     }
-    const result: unknown = await ipcRenderer.invoke('kimi:global-shortcut', { action, binding });
+    const result: unknown = await ipcRenderer.invoke('xycode:global-shortcut', { action, binding });
     return asGlobalShortcutResult(result) ?? { ok: false, reason: 'conflicted' };
   },
   setGlobalShortcutSuspended: async (suspended) => {
     if (typeof suspended !== 'boolean') {
       return false;
     }
-    const result: unknown = await ipcRenderer.invoke('kimi:global-shortcut-suspend', suspended);
+    const result: unknown = await ipcRenderer.invoke('xycode:global-shortcut-suspend', suspended);
     return result === true;
   },
   showWindow: () => {
-    ipcRenderer.send('kimi:show-window');
+    ipcRenderer.send('xycode:show-window');
   },
   hideWindow: () => {
-    ipcRenderer.send('kimi:hide-window');
+    ipcRenderer.send('xycode:hide-window');
   },
   showSelectionContextMenu: (selectionText) => {
-    ipcRenderer.send('kimi:selection-context-menu', selectionText);
+    ipcRenderer.send('xycode:selection-context-menu', selectionText);
   },
   setJumpList: (workspaces) => {
     if (asJumpListWorkspaces(workspaces)) {
-      ipcRenderer.send('kimi:jump-list', workspaces);
+      ipcRenderer.send('xycode:jump-list', workspaces);
     }
   },
   onLaunchAction: (cb) => {
@@ -270,8 +270,8 @@ export const windowBridge: WindowBridge = {
         cb(action);
       }
     };
-    ipcRenderer.on('kimi:launch-action', listener);
-    return () => ipcRenderer.removeListener('kimi:launch-action', listener);
+    ipcRenderer.on('xycode:launch-action', listener);
+    return () => ipcRenderer.removeListener('xycode:launch-action', listener);
   },
   onQuitConfirm: (cb) => {
     const listener = (_event: unknown, requestId: unknown, reasons: unknown, details: unknown) => {
@@ -281,8 +281,8 @@ export const windowBridge: WindowBridge = {
         : [];
       cb(requestId, list, asQuitConfirmDetails(details));
     };
-    ipcRenderer.on('kimi:quit-confirm', listener);
-    return () => ipcRenderer.removeListener('kimi:quit-confirm', listener);
+    ipcRenderer.on('xycode:quit-confirm', listener);
+    return () => ipcRenderer.removeListener('xycode:quit-confirm', listener);
   },
   onQuitConfirmCancel: (cb) => {
     const listener = (_event: unknown, requestId: unknown) => {
@@ -290,13 +290,13 @@ export const windowBridge: WindowBridge = {
         cb(requestId);
       }
     };
-    ipcRenderer.on('kimi:quit-confirm-cancel', listener);
-    return () => ipcRenderer.removeListener('kimi:quit-confirm-cancel', listener);
+    ipcRenderer.on('xycode:quit-confirm-cancel', listener);
+    return () => ipcRenderer.removeListener('xycode:quit-confirm-cancel', listener);
   },
   respondQuitConfirm: (choice, requestId, continueSessions) => {
     if (choice !== 'quit' && choice !== 'cancel' && choice !== 'unavailable') return Promise.resolve();
     if (typeof requestId !== 'number' || !Number.isInteger(requestId)) return Promise.resolve();
-    return ipcRenderer.invoke('kimi:quit-confirm-response', {
+    return ipcRenderer.invoke('xycode:quit-confirm-response', {
       choice,
       requestId,
       continueSessions: continueSessions === true,
@@ -304,19 +304,19 @@ export const windowBridge: WindowBridge = {
   },
   onDeepLinkAuth: (cb) => {
     const listener = () => cb();
-    ipcRenderer.on('kimi:deep-link-auth', listener);
-    return () => ipcRenderer.removeListener('kimi:deep-link-auth', listener);
+    ipcRenderer.on('xycode:deep-link-auth', listener);
+    return () => ipcRenderer.removeListener('xycode:deep-link-auth', listener);
   },
   setVibrancy: (enabled) => {
     if (typeof enabled === 'boolean') {
-      ipcRenderer.send('kimi:vibrancy', enabled);
+      ipcRenderer.send('xycode:vibrancy', enabled);
     }
   },
-  getVibrancy: async () => (await ipcRenderer.invoke('kimi:get-vibrancy')) !== false,
+  getVibrancy: async () => (await ipcRenderer.invoke('xycode:get-vibrancy')) !== false,
   setLinuxNativeTitleBar: (enabled) => {
     if (typeof enabled !== 'boolean') return Promise.resolve({ status: 'unavailable' as const });
     return ipcRenderer
-      .invoke('kimi:linux-native-titlebar', enabled)
+      .invoke('xycode:linux-native-titlebar', enabled)
       .then((result) => asLinuxNativeTitleBarResult(result) ?? { status: 'unavailable' as const });
   },
 };

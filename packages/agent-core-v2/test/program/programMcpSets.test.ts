@@ -84,8 +84,8 @@ describe('ProgramMcpSets', () => {
     vi.stubEnv('XY_CODE_WATCH', 'false');
     disposables = new DisposableStore();
     tempDirs = [];
-    homeDir = tempDir('kimi-mcp-sets-home-');
-    checkout = tempDir('kimi-mcp-sets-checkout-');
+    homeDir = tempDir('xycode-mcp-sets-home-');
+    checkout = tempDir('xycode-mcp-sets-checkout-');
     primary = checkout;
     dirsChanges = disposables.add(new Emitter<void>());
     trusted = true;
@@ -121,7 +121,7 @@ describe('ProgramMcpSets', () => {
   }
 
   function worktreeOf(main: string): string {
-    return linkedWorktree(join(main, '.git'), tempDir('kimi-mcp-sets-worktree-'));
+    return linkedWorktree(join(main, '.git'), tempDir('xycode-mcp-sets-worktree-'));
   }
 
   const userFile = () => join(homeDir, 'mcp.json');
@@ -252,7 +252,7 @@ describe('ProgramMcpSets', () => {
   }, PROCESS_TIMEOUT_MS);
 
   it.each([
-    ['beside the main checkout', () => tempDir('kimi-mcp-sets-worktree-')],
+    ['beside the main checkout', () => tempDir('xycode-mcp-sets-worktree-')],
     ['inside the main checkout', () => join(checkout, 'worktrees', 'fix')],
   ])('gives a linked worktree %s its own servers, read from and started in its root, and shares them with its subdirectories', async (_label, place) => {
     mainCheckout(checkout);
@@ -278,8 +278,8 @@ describe('ProgramMcpSets', () => {
   }, PROCESS_TIMEOUT_MS);
 
   it('gives the worktrees of a bare repository their own servers at the root of their checkout', async () => {
-    primary = bareRepository(tempDir('kimi-mcp-sets-bare-'));
-    const worktree = linkedWorktree(primary, tempDir('kimi-mcp-sets-worktree-'));
+    primary = bareRepository(tempDir('xycode-mcp-sets-bare-'));
+    const worktree = linkedWorktree(primary, tempDir('xycode-mcp-sets-worktree-'));
     const src = join(worktree, 'src');
     await writeMcpJson(checkoutFile(worktree), { shared: stdioServer('shared') });
     await writeMcpJson(workDirFile(src), { planted: stdioServer('planted') });
@@ -349,7 +349,7 @@ describe('ProgramMcpSets', () => {
 
   it.each([
     ['a link to it from another repository', async (worktree: string) => {
-      const other = mainCheckout(tempDir('kimi-mcp-sets-other-'));
+      const other = mainCheckout(tempDir('xycode-mcp-sets-other-'));
       await writeMcpJson(checkoutFile(other), { foreign: stdioServer('foreign') });
       const link = join(other, 'fix');
       await symlink(worktree, link, 'dir');
@@ -374,11 +374,11 @@ describe('ProgramMcpSets', () => {
   }, PROCESS_TIMEOUT_MS);
 
   it.each([
-    ['another repository', async () => mainCheckout(tempDir('kimi-mcp-sets-other-'))],
-    ['a directory outside any repository', async () => tempDir('kimi-mcp-sets-plain-')],
+    ['another repository', async () => mainCheckout(tempDir('xycode-mcp-sets-other-'))],
+    ['a directory outside any repository', async () => tempDir('xycode-mcp-sets-plain-')],
     ['a repository nested in the checkout', async () => mainCheckout(await subdir('vendor', 'nested'))],
     ['a directory whose forged .git file borrows a worktree of the repository', async () => forgedPointer(
-      tempDir('kimi-mcp-sets-forged-'),
+      tempDir('xycode-mcp-sets-forged-'),
       join(checkout, '.git', 'worktrees', basename(worktreeOf(checkout))),
     )],
     ['a directory in the checkout whose .git file names a worktree the repository does not have', async () => {
@@ -388,7 +388,7 @@ describe('ProgramMcpSets', () => {
     }],
     ['a link in the checkout that leaves it', async () => {
       const link = join(checkout, 'outside');
-      await symlink(tempDir('kimi-mcp-sets-target-'), link, 'dir');
+      await symlink(tempDir('xycode-mcp-sets-target-'), link, 'dir');
       return link;
     }],
     ['a link that leads back to itself', async () => {
@@ -397,7 +397,7 @@ describe('ProgramMcpSets', () => {
       return link;
     }],
     ['another spelling of the primary directory', async () => {
-      const link = join(tempDir('kimi-mcp-sets-link-'), 'app');
+      const link = join(tempDir('xycode-mcp-sets-link-'), 'app');
       await symlink(checkout, link, 'dir');
       return link;
     }],
@@ -462,7 +462,7 @@ describe('ProgramMcpSets', () => {
 
   it.each([
     ['in the checkout', () => join(checkout, 'gone')],
-    ['elsewhere', () => join(tempDir('kimi-mcp-sets-gone-'), 'worktree')],
+    ['elsewhere', () => join(tempDir('xycode-mcp-sets-gone-'), 'worktree')],
   ])('leaves a working directory %s that no longer exists without the servers of the primary directory', async (_label, place) => {
     mainCheckout(checkout);
     const gone = place();
@@ -480,7 +480,7 @@ describe('ProgramMcpSets', () => {
 
   it('leaves a working directory that no longer exists in another repository without the servers of that repository', async () => {
     mainCheckout(checkout);
-    const other = mainCheckout(tempDir('kimi-mcp-sets-other-'));
+    const other = mainCheckout(tempDir('xycode-mcp-sets-other-'));
     const gone = join(other, 'sub');
     await writeMcpJson(userFile(), { user: stdioServer('user') });
     await writeMcpJson(checkoutFile(other), { other: stdioServer('other') });
@@ -494,9 +494,9 @@ describe('ProgramMcpSets', () => {
   }, PROCESS_TIMEOUT_MS);
 
   it.each([
-    ['elsewhere', () => tempDir('kimi-mcp-sets-gone-')],
+    ['elsewhere', () => tempDir('xycode-mcp-sets-gone-')],
     ['in the checkout', () => checkout],
-    ['in another repository', () => mainCheckout(tempDir('kimi-mcp-sets-other-'))],
+    ['in another repository', () => mainCheckout(tempDir('xycode-mcp-sets-other-'))],
   ])('leaves a working directory under what is now a file %s without the servers of any project', async (_label, place) => {
     mainCheckout(checkout);
     const root = place();
@@ -516,7 +516,7 @@ describe('ProgramMcpSets', () => {
 
   it('serves a working directory that comes back by the rules of a checkout, not from the set it had while it was missing', async () => {
     mainCheckout(checkout);
-    const later = join(tempDir('kimi-mcp-sets-later-'), 'worktree');
+    const later = join(tempDir('xycode-mcp-sets-later-'), 'worktree');
     await writeMcpJson(userFile(), { user: disabledServer() });
     const sets = createSets();
     const whileMissing = await sets.acquire(later);
@@ -547,7 +547,7 @@ describe('ProgramMcpSets', () => {
   it('moves only the set of the primary directory when the primary changes', async () => {
     mainCheckout(checkout);
     const worktree = worktreeOf(checkout);
-    const next = tempDir('kimi-mcp-sets-next-');
+    const next = tempDir('xycode-mcp-sets-next-');
     await writeMcpJson(userFile(), { user: stdioServer('user') });
     await writeMcpJson(workDirFile(checkout), { home: stdioServer('home') });
     await writeMcpJson(workDirFile(worktree), { worktree: stdioServer('worktree') });
@@ -697,7 +697,7 @@ describe('ProgramMcpSets', () => {
     mainCheckout(checkout);
     const worktree = worktreeOf(checkout);
     const src = join(worktree, 'src');
-    const elsewhere = tempDir('kimi-mcp-sets-other-');
+    const elsewhere = tempDir('xycode-mcp-sets-other-');
     await mkdir(src);
     await writeMcpJson(workDirFile(checkout), { home: disabledServer() });
     await writeMcpJson(workDirFile(worktree), { worktree: disabledServer() });

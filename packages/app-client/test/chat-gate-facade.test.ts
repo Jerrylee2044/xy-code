@@ -70,7 +70,7 @@ async function freshFacade() {
 }
 
 const MODEL = { id: 'openai/gpt-4o', model: 'gpt-4o', provider: 'openai' } as never;
-const MANAGED_MODEL = { id: 'managed:xy-code/kimi-k2', model: 'kimi-k2', provider: 'managed:xy-code' } as never;
+const MANAGED_MODEL = { id: 'managed:xy-code/xycode-k2', model: 'xycode-k2', provider: 'managed:xy-code' } as never;
 
 function session(id: string, model = ''): AppSession {
   return {
@@ -237,7 +237,7 @@ describe('ensureChatReady — the §2.3 decision flow', () => {
     clientApiMock.getAuth = vi.fn();
     auth.managedProviderStatus = 'authenticated';
     models.setModels([MANAGED_MODEL]);
-    models.setDefaultModel('managed:xy-code/kimi-k2');
+    models.setDefaultModel('managed:xy-code/xycode-k2');
     clientApiMock.getUserInfo = vi.fn(async () => ({ kind: 'error', message: 'payment required', status: 402 }));
 
     await expect(client.ensureChatReady()).resolves.toBe('upgrade');
@@ -251,7 +251,7 @@ describe('ensureChatReady — the §2.3 decision flow', () => {
     auth.managedProviderStatus = 'authenticated';
     auth.managedMembership = 'free';
     models.setModels([MANAGED_MODEL]);
-    models.setDefaultModel('managed:xy-code/kimi-k2');
+    models.setDefaultModel('managed:xy-code/xycode-k2');
     clientApiMock.getUserInfo = vi.fn(async () => ({
       kind: 'ok',
       userInfo: { userId: 'u', nickname: 'n', status: 'active', region: 'global', userLevel: 30, userLevelName: 'Vivace', domain: 1, domainName: 'd' },
@@ -268,7 +268,7 @@ describe('ensureChatReady — the §2.3 decision flow', () => {
     auth.managedProviderStatus = 'authenticated';
     auth.managedMembership = 'member';
     models.setModels([MANAGED_MODEL]);
-    models.setDefaultModel('managed:xy-code/kimi-k2');
+    models.setDefaultModel('managed:xy-code/xycode-k2');
 
     await expect(client.ensureChatReady()).resolves.toBe('ok');
     expect(clientApiMock.getUserInfo).not.toHaveBeenCalled();
@@ -294,7 +294,7 @@ describe('ensureChatReady — the §2.3 decision flow', () => {
     clientApiMock.getAuth = vi.fn();
     auth.managedProviderStatus = 'authenticated';
     models.setModels([MANAGED_MODEL]);
-    models.setDefaultModel('managed:xy-code/kimi-k2');
+    models.setDefaultModel('managed:xy-code/xycode-k2');
     clientApiMock.getUserInfo = vi.fn(async () => ({
       kind: 'ok',
       userInfo: { userId: 'u', nickname: 'n', status: 'active', region: 'global', userLevel: 15, userLevelName: 'Andante', domain: 1, domainName: 'd', goodsVersion: 2 },
@@ -308,7 +308,7 @@ describe('ensureChatReady — the §2.3 decision flow', () => {
     clientApiMock.getAuth = vi.fn();
     auth.managedProviderStatus = 'authenticated';
     models.setModels([MANAGED_MODEL]);
-    models.setDefaultModel('managed:xy-code/kimi-k2');
+    models.setDefaultModel('managed:xy-code/xycode-k2');
     clientApiMock.getUserInfo = vi.fn(async () => ({
       kind: 'ok',
       userInfo: { userId: 'u', nickname: 'n', status: 'active', region: 'global', userLevel: 16, userLevelName: 'Allegro', domain: 1, domainName: 'd', goodsVersion: 2 },
@@ -389,7 +389,7 @@ describe('ensureChatReady — the §2.3 decision flow', () => {
     auth.managedProviderStatus = 'authenticated';
     auth.managedMembership = 'member';
     models.setModels([MANAGED_MODEL]);
-    models.setDefaultModel('managed:xy-code/kimi-k2');
+    models.setDefaultModel('managed:xy-code/xycode-k2');
 
     let resolveSwitch!: (value: unknown) => void;
     clientApiMock.switchManagedWorkspace = vi.fn(
@@ -415,7 +415,7 @@ describe('ensureChatReady — the §2.3 decision flow', () => {
     clientApiMock.listModels = vi.fn(async () => [MANAGED_MODEL]);
     clientApiMock.getConfig = vi.fn(async () => ({
       providers: {},
-      defaultModel: 'managed:xy-code/kimi-k2',
+      defaultModel: 'managed:xy-code/xycode-k2',
     }));
 
     const switching = auth.switchManagedWorkspace({ kind: 'personal' }, 'Personal');
@@ -443,10 +443,10 @@ describe('ensureChatReady — the §2.3 decision flow', () => {
     auth.managedProviderStatus = 'authenticated';
     auth.managedMembership = 'member';
     models.setModels([MANAGED_MODEL]);
-    models.setDefaultModel('managed:xy-code/kimi-k2');
+    models.setDefaultModel('managed:xy-code/xycode-k2');
     sessions.setSessions([
       {
-        ...session('s-busy', 'managed:xy-code/kimi-k2'),
+        ...session('s-busy', 'managed:xy-code/xycode-k2'),
         busy: true,
       },
     ]);
@@ -558,7 +558,7 @@ describe('remote chat isolation', () => {
     await nextTick();
     clientApiMock.deviceApi = vi.fn(() => ({
       listModels: vi.fn(async () => [MANAGED_MODEL]),
-      getConfig: vi.fn(async () => ({ defaultModel: 'managed:xy-code/kimi-k2' })),
+      getConfig: vi.fn(async () => ({ defaultModel: 'managed:xy-code/xycode-k2' })),
       listProviders: vi.fn(async () => []),
     }));
     await facade.models.loadHostCatalog('devbox');
@@ -573,7 +573,7 @@ describe('remote chat isolation', () => {
     const { client, sessions } = await remoteFacade();
     expect(client.chatGateVerdict.value).toBe('ok');
     await expect(client.ensureChatReady()).resolves.toBe('ok');
-    sessions.setSessions([{ ...session('remote', 'managed:xy-code/kimi-k2'), hostId: 'devbox' }]);
+    sessions.setSessions([{ ...session('remote', 'managed:xy-code/xycode-k2'), hostId: 'devbox' }]);
     sessions.setActiveSessionId('remote');
     await expect(client.ensureChatReady()).resolves.toBe('ok');
     expect(clientApiMock.getAuth).not.toHaveBeenCalled();
@@ -582,7 +582,7 @@ describe('remote chat isolation', () => {
 
   it('reports remote auth failures without redirecting to the local account', async () => {
     const f = await remoteFacade();
-    f.sessions.setSessions([{ ...session('remote', 'managed:xy-code/kimi-k2'), hostId: 'devbox' }]);
+    f.sessions.setSessions([{ ...session('remote', 'managed:xy-code/xycode-k2'), hostId: 'devbox' }]);
     f.sessions.setActiveSessionId('remote');
     clientApiMock.submitPrompt = vi.fn(async () => {
       throw authError(f, 40111, { provider_id: 'managed:xy-code' });
@@ -599,8 +599,8 @@ describe('remote chat isolation', () => {
     models.setDefaultModel('openai/gpt-4o');
     clientApiMock.getConfig = vi.fn(async () => ({ providers: {}, defaultModel: 'openai/gpt-4o' }));
     clientApiMock.setConfig = vi.fn(async (patch) => patch);
-    await client.selectModel('managed:xy-code/kimi-k2');
-    await client.saveModelSelection('managed:xy-code/kimi-k2');
+    await client.selectModel('managed:xy-code/xycode-k2');
+    await client.saveModelSelection('managed:xy-code/xycode-k2');
     expect(clientApiMock.setConfig).not.toHaveBeenCalled();
     expect(models.defaultModel).toBe('openai/gpt-4o');
     workspaces.workspaces = [];
@@ -721,7 +721,7 @@ describe('chatGateVerdict — the sync facade computed', () => {
 
     auth.managedProviderStatus = 'authenticated';
     models.setModels([MANAGED_MODEL]);
-    models.setDefaultModel('managed:xy-code/kimi-k2');
+    models.setDefaultModel('managed:xy-code/xycode-k2');
     expect(client.chatGateVerdict.value).toBe('ok');
 
     auth.managedMembership = 'free';

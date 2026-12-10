@@ -173,7 +173,7 @@ describe('browserMenuTemplate', () => {
     writeTextMock.mockRejectedValueOnce(new Error('pasteboard unavailable'));
     const template = browserMenuTemplate({ isEditable: false, selectionText: '', linkURL: 'https://example.test/link', pageURL: 'https://example.test/page', x: 0, y: 0, editFlags: { canCopy: false, canPaste: false } }, 'en', vi.fn(), undefined, vi.fn());
     (template.find((item) => item.label === 'Copy Link Address') as { click(): void }).click();
-    await vi.waitFor(() => expect(warnMock).toHaveBeenCalledExactlyOnceWith('[kimi-desktop] clipboard write failed: pasteboard unavailable'));
+    await vi.waitFor(() => expect(warnMock).toHaveBeenCalledExactlyOnceWith('[xycode-desktop] clipboard write failed: pasteboard unavailable'));
   });
   it('enables new tab for a file link on a local page, but keeps new window web-only', () => {
     const open = vi.fn();

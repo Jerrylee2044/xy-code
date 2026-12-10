@@ -2,9 +2,9 @@ import { constants as fsConstants, promises as fs } from 'node:fs';
 
 import { executableCandidates, pathFlavor } from './platform.mjs';
 
-const LEGACY_BIN = 'kimi';
-const LEGACY_RENAME = 'kimi-legacy';
-const PYTHON_MARKER = 'kimi_cli';
+const LEGACY_BIN = 'xycode';
+const LEGACY_RENAME = 'xycode-legacy';
+const PYTHON_MARKER = 'xycode_cli';
 
 const SHIM_SNIFF_BYTES_POSIX = 4096;
 const SHIM_SNIFF_BYTES_WINDOWS_MAX = 256 * 1024;

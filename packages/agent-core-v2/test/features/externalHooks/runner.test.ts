@@ -14,7 +14,7 @@ const hostProcess = new HostProcessService();
 describe('runHook process runner', () => {
   it('runs the hook in the given cwd with hook env layered over the parent environment', async () => {
     vi.stubEnv('XY_CODE_HOOK_PARENT_ENV', 'inherited');
-    const cwd = await mkdtemp(join(tmpdir(), 'kimi-hook-cwd-'));
+    const cwd = await mkdtemp(join(tmpdir(), 'xycode-hook-cwd-'));
     try {
       await writeFile(join(cwd, 'marker.txt'), 'in-cwd');
       const result = await runHook(

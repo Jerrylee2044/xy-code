@@ -18,8 +18,8 @@ let homeDir: string;
 let workDir: string;
 
 beforeEach(async () => {
-  homeDir = await mkdtemp(join(tmpdir(), 'kimi-cli-log-home-'));
-  workDir = await mkdtemp(join(tmpdir(), 'kimi-cli-log-work-'));
+  homeDir = await mkdtemp(join(tmpdir(), 'xycode-cli-log-home-'));
+  workDir = await mkdtemp(join(tmpdir(), 'xycode-cli-log-work-'));
   vi.stubEnv('XY_CODE_HOME', homeDir);
   vi.stubEnv('XY_CODE_LOG_LEVEL', 'info');
 });
@@ -85,7 +85,7 @@ describe.skipIf(!ENABLED)('local logging export e2e', () => {
 });
 
 async function runXYCodeExport(args: string[]): Promise<void> {
-  const program = new Command('kimi');
+  const program = new Command('xycode');
   const stdout: string[] = [];
   const stderr: string[] = [];
   registerExportCommand(program, {
@@ -102,10 +102,10 @@ async function runXYCodeExport(args: string[]): Promise<void> {
       },
     },
     exit: (code: number): never => {
-      throw new Error(`kimi export exited ${code}: ${stderr.join('')}`);
+      throw new Error(`xycode export exited ${code}: ${stderr.join('')}`);
     },
   });
-  await program.parseAsync(['node', 'kimi', 'export', ...args]);
+  await program.parseAsync(['node', 'xycode', 'export', ...args]);
 }
 
 function readZipEntries(buf: Buffer): Map<string, Buffer> {

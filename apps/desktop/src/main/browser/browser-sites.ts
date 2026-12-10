@@ -11,7 +11,7 @@ import { log } from '../diagnostics/log';
 import { resolveBrowserAutoplayPolicy, type BrowserAutoplayPolicy, type BrowserSiteAutoplay } from '../../shared/browser-autoplay';
 import { resolveBrowserSoundMuted, type BrowserSiteSound } from '../../shared/browser-sound';
 
-export const BROWSER_PARTITION = 'persist:kimi-browser';
+export const BROWSER_PARTITION = 'persist:xycode-browser';
 let records: Map<string, BrowserSiteRecord> | null = null;
 const pending = new Map<string, { request: BrowserPermissionRequest; key: string; finish: (decision?: BrowserPermissionDecision['decision']) => void; callbacks: Array<(allowed: boolean) => void> }>();
 const protectedContents = new WeakSet<WebContents>();
@@ -33,7 +33,7 @@ export function getBrowserPermissionRequests(): BrowserPermissionRequest[] {
 
 function publishPermissionRequests(): void {
   const host = permissionHost();
-  if (host && !host.isDestroyed() && !host.webContents.isDestroyed()) host.webContents.send('kimi:browser-permission-requests', getBrowserPermissionRequests());
+  if (host && !host.isDestroyed() && !host.webContents.isDestroyed()) host.webContents.send('xycode:browser-permission-requests', getBrowserPermissionRequests());
 }
 
 export function resolveBrowserPermissionRequest(answer: BrowserPermissionDecision): boolean {
@@ -76,7 +76,7 @@ export function recordBrowserSiteVisit(url: string): void {
   if (origin === null || (!storedSites().has(origin) && storedSites().size >= 2000)) return;
   const next = new Map(storedSites());
   next.set(origin, { ...siteRecord(origin), lastVisitedAt: Date.now() });
-  try { saveSites(next); } catch (error) { log.warn(`[kimi-desktop] site history could not be saved: ${String(error)}`); }
+  try { saveSites(next); } catch (error) { log.warn(`[xycode-desktop] site history could not be saved: ${String(error)}`); }
 }
 
 export function forgetBrowserSiteVisits(): void {
@@ -164,7 +164,7 @@ export function configureBrowserSitePermissions(browserSession: Session, host: (
         try {
           if (decision !== 'allow-once') setPermission(origin, requested, decision === 'allow-always' ? 'allow' : 'block');
           allowed = decision !== 'block';
-        } catch (error) { log.warn(`[kimi-desktop] permission decision could not be saved: ${String(error)}`); }
+        } catch (error) { log.warn(`[xycode-desktop] permission decision could not be saved: ${String(error)}`); }
       }
       publishPermissionRequests();
       for (const cb of callbacks) cb(allowed);

@@ -3,8 +3,8 @@ import { z } from 'zod';
 import { fetchManagedJson, type ManagedEndpointFetchOptions } from './managed-fetch';
 import { isRecord } from './utils';
 
-export const DEFAULT_XY_CODE_BASE_URL = 'https://api.kimi.com/coding/v1';
-export const GLOBAL_XY_CODE_BASE_URL = 'https://api.kimi.ai/coding/v1';
+export const DEFAULT_XY_CODE_BASE_URL = 'https://api.xycode.com/coding/v1';
+export const GLOBAL_XY_CODE_BASE_URL = 'https://api.xycode.ai/coding/v1';
 
 export function xyCodeBaseUrl(): string {
   return (process.env['XY_CODE_BASE_URL'] ?? DEFAULT_XY_CODE_BASE_URL).replace(/\/+$/, '');

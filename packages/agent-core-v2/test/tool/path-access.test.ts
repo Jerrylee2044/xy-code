@@ -116,7 +116,7 @@ describe('resolvePathAccess shell path bridge', () => {
     homeDir: 'C:\\Users\\test',
     osKind: 'Windows',
     shellName: 'bash' as const,
-    shellPath: 'C:\\kimi-test-nonexistent\\Git\\bin\\bash.exe',
+    shellPath: 'C:\\xycode-test-nonexistent\\Git\\bin\\bash.exe',
   };
 
   it('routes win32 file-tool paths through the shell path bridge', () => {

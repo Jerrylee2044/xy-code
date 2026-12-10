@@ -54,7 +54,7 @@ async function configureFakeProvider(harness: XYCodeHarness): Promise<void> {
   await harness.setConfig({
     providers: {
       local: {
-        type: 'kimi',
+        type: 'xycode',
         baseUrl: 'https://model.example.test/v1',
         apiKey: 'sk-test',
       },
@@ -105,8 +105,8 @@ describe('worktree session move & KV prefix cache', () => {
     homeDir: string;
     repo: string;
   }> {
-    const homeDir = await realpath(await mkdtemp(join(tmpdir(), 'kimi-wt-move-home-')));
-    const repoDir = await mkdtemp(join(tmpdir(), 'kimi-wt-move-repo-'));
+    const homeDir = await realpath(await mkdtemp(join(tmpdir(), 'xycode-wt-move-home-')));
+    const repoDir = await mkdtemp(join(tmpdir(), 'xycode-wt-move-repo-'));
     tempDirs.push(homeDir, repoDir);
     await git(repoDir, 'init', '-q', '-b', 'main');
     await git(repoDir, 'config', 'user.email', 'test@example.com');
@@ -128,8 +128,8 @@ describe('worktree session move & KV prefix cache', () => {
   }
 
   it('preserves clientKind and visibility in session_index.jsonl across worktree session moves', async () => {
-    const homeDir = await realpath(await mkdtemp(join(tmpdir(), 'kimi-wt-move-tags-home-')));
-    const repoDir = await mkdtemp(join(tmpdir(), 'kimi-wt-move-tags-repo-'));
+    const homeDir = await realpath(await mkdtemp(join(tmpdir(), 'xycode-wt-move-tags-home-')));
+    const repoDir = await mkdtemp(join(tmpdir(), 'xycode-wt-move-tags-repo-'));
     tempDirs.push(homeDir, repoDir);
     await git(repoDir, 'init', '-q', '-b', 'main');
     await git(repoDir, 'config', 'user.email', 'test@example.com');
@@ -381,7 +381,7 @@ describe('worktree session move & KV prefix cache', () => {
 
   it('rejects moving across projects or while a turn is running without corrupting the session', async () => {
     const { harness, repo } = await makeRepoHarness();
-    const otherRepo = await realpath(await mkdtemp(join(tmpdir(), 'kimi-wt-other-repo-')));
+    const otherRepo = await realpath(await mkdtemp(join(tmpdir(), 'xycode-wt-other-repo-')));
     tempDirs.push(otherRepo);
     await mkdir(otherRepo, { recursive: true });
     await git(otherRepo, 'init', '-q', '-b', 'main');

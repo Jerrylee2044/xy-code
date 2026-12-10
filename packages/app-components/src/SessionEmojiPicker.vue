@@ -44,7 +44,7 @@ const grouped = EMOJI_GROUPS.map((id) => ({
   emojis: EMOJI_ENTRIES.filter((e) => e.group === id).map((e) => e.emoji),
 }));
 
-const STORAGE_KEY = 'kimi-web.recent-emojis';
+const STORAGE_KEY = 'xycode-web.recent-emojis';
 const recents = ref<string[]>(readRecents());
 function readRecents(): string[] {
   try {

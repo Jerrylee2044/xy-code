@@ -22,7 +22,7 @@ describe('browser overlay locale sync', () => {
   beforeEach(() => {
     vi.resetModules();
     appUse.mockClear();
-    storage = new Map([['kimi-locale', 'zh']]);
+    storage = new Map([['xycode-locale', 'zh']]);
     const localStorageMock = {
       getItem: (key: string) => storage.get(key) ?? null,
       setItem: (key: string, value: string) => { storage.set(key, value); },
@@ -38,14 +38,14 @@ describe('browser overlay locale sync', () => {
     vi.stubGlobal('navigator', { language: 'zh-CN' });
   });
 
-  it('starts with the stored locale and follows kimi-locale storage changes from the main window', async () => {
+  it('starts with the stored locale and follows xycode-locale storage changes from the main window', async () => {
     await import('../../src/renderer/browser-overlay');
     const i18n = appUse.mock.calls[0]?.[0] as XYCodeI18n;
     expect(i18n.global.locale.value).toBe('zh');
     expect(i18n.global.t('status.recentModels')).toBe('最近使用');
 
-    storage.set('kimi-locale', 'en');
-    windowTarget.dispatchEvent(Object.assign(new Event('storage'), { key: 'kimi-locale', newValue: 'en' }));
+    storage.set('xycode-locale', 'en');
+    windowTarget.dispatchEvent(Object.assign(new Event('storage'), { key: 'xycode-locale', newValue: 'en' }));
     expect(i18n.global.locale.value).toBe('en');
     expect(i18n.global.t('status.recentModels')).toBe('Recently used');
     expect(i18n.global.t('status.switchProvider')).toBe('Provider');

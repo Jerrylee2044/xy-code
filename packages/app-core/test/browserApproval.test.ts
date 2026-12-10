@@ -5,12 +5,12 @@ import { buildApprovalBlock } from '../src/client/toolCalls';
 const request: AppApprovalRequest = {
   approvalId: 'approval', sessionId: 'session', toolCallId: 'tool',
   toolName: 'mcp__desktop_browser__run', action: 'Approve mcp__desktop_browser__run',
-  display: { kind: 'generic', detail: { protocol: 'kimi.browser/1.0.0', operation: 'tab.navigate', url: 'https://example.com/path' } },
+  display: { kind: 'generic', detail: { protocol: 'xycode.browser/1.0.0', operation: 'tab.navigate', url: 'https://example.com/path' } },
 };
 
 it('preserves browser operation arguments for localized approval rendering', () => {
   expect(buildApprovalBlock(request)).toEqual({
-    kind: 'browser', input: { protocol: 'kimi.browser/1.0.0', operation: 'tab.navigate', url: 'https://example.com/path' },
+    kind: 'browser', input: { protocol: 'xycode.browser/1.0.0', operation: 'tab.navigate', url: 'https://example.com/path' },
   });
 });
 

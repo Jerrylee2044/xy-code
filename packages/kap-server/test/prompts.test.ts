@@ -120,20 +120,20 @@ const PROMPT_TOML_OTHER_DEFAULT = [
 const PROMPT_TOML_XY_CODE_VISION = [
   PROMPT_TOML,
   '[providers.vision]',
-  'type = "kimi"',
+  'type = "xycode"',
   'base_url = "http://127.0.0.1:9999"',
   'api_key = "sk-test"',
   '',
-  '[models.kimi-vision]',
+  '[models.xycode-vision]',
   'provider = "vision"',
-  'model = "kimi-vision"',
+  'model = "xycode-vision"',
   'max_context_size = 1000',
   '',
 ].join('\n');
 
 const PROMPT_TOML_XY_CODE_VISION_DEFAULT = PROMPT_TOML_XY_CODE_VISION.replace(
   'default_model = "stub"',
-  'default_model = "kimi-vision"',
+  'default_model = "xycode-vision"',
 );
 
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
@@ -244,7 +244,7 @@ describe('server-v2 /api/v1 prompts', () => {
   let base: string;
 
   beforeAll(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-prompts-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-prompts-'));
     await writeConfigToml(home, PROMPT_TOML);
     server = await startServer({ hostIdentity: TEST_HOST_IDENTITY, host: '127.0.0.1', port: 0, homeDir: home, logLevel: 'silent' });
     base = `http://127.0.0.1:${server.port}`;
@@ -1112,7 +1112,7 @@ describe('server-v2 /api/v1 prompts', () => {
     expect(session!.accessor.get(IAgentLifecycleService).handleOf('main')).toBeUndefined();
   });
 
-  it('carries an uploaded video into the prompt as an internal kimi-file reference', async () => {
+  it('carries an uploaded video into the prompt as an internal xycode-file reference', async () => {
     const id = await createSession(home as string);
     await createMainAgent(id);
     const videoBytes = Buffer.from('tiny fake mp4 bytes');
@@ -1146,7 +1146,7 @@ describe('server-v2 /api/v1 prompts', () => {
     await expectSessionMedia(server!, id, `${uploaded.data.id}.mp4`, videoBytes);
   });
 
-  it('carries a compressed uploaded image into the prompt as an internal kimi-file reference', async () => {
+  it('carries a compressed uploaded image into the prompt as an internal xycode-file reference', async () => {
     const id = await createSession(home as string);
     await createMainAgent(id);
     const bigPng = solidPng(3600, 1800);
@@ -1188,7 +1188,7 @@ describe('server-v2 /api/v1 prompts', () => {
       expect(result).toMatchObject({ code: 'file.not_found' });
     });
 
-    expect(JSON.stringify(content)).not.toContain('kimi-file://');
+    expect(JSON.stringify(content)).not.toContain('xycode-file://');
 
     const session = getLiveSessionById(server!.core.accessor, id);
     const main = session!.accessor.get(IAgentLifecycleService).handleOf('main')!;
@@ -1241,7 +1241,7 @@ describe('server-v2 /api/v1 prompts', () => {
     }
   });
 
-  it('carries an uncompressed uploaded image into the prompt as an internal kimi-file reference', async () => {
+  it('carries an uncompressed uploaded image into the prompt as an internal xycode-file reference', async () => {
     const id = await createSession(home as string);
     await createMainAgent(id);
     const smallPng = solidPng(10, 10);
@@ -1260,7 +1260,7 @@ describe('server-v2 /api/v1 prompts', () => {
     const mediaPath = await expectSessionMedia(server!, id, `${uploaded.id}.png`, smallPng);
     expect(JSON.stringify(normalize(content, { paths: { '<session-media>': mediaPath } }))).not.toContain('<session-media>');
 
-    expect(JSON.stringify(content)).not.toContain('kimi-file://');
+    expect(JSON.stringify(content)).not.toContain('xycode-file://');
   });
 
   it('accepts a stored session-media reference after the transient upload is deleted', async () => {
@@ -1307,7 +1307,7 @@ describe('server-v2 /api/v1 prompts', () => {
       expect(replayedMessage).toBeDefined();
       expect(replayedMessage!.content).toContainEqual({
         type: 'image_url',
-        imageUrl: { url: `kimi-file://${uploaded.id}`, id: uploaded.id, name: 'small.png' },
+        imageUrl: { url: `xycode-file://${uploaded.id}`, id: uploaded.id, name: 'small.png' },
       });
     });
   });
@@ -1338,7 +1338,7 @@ describe('server-v2 /api/v1 prompts', () => {
         expect(message).toBeDefined();
         expect(message!.content).toContainEqual({
           type: 'image_url',
-          imageUrl: { url: `kimi-file://${uploaded.id}`, name: 'small.png' },
+          imageUrl: { url: `xycode-file://${uploaded.id}`, name: 'small.png' },
         });
       });
 
@@ -1436,7 +1436,7 @@ describe('server-v2 /api/v1 prompts', () => {
     await (server as RunningServer).core.accessor.get(IConfigService).reload();
     const id = await createSession(home as string);
     await createMainAgent(id);
-    await setSessionModel(id, 'kimi-vision');
+    await setSessionModel(id, 'xycode-vision');
 
     const submitted = await call<PromptItemWire>('POST', `/api/v1/sessions/${id}/prompts`, {
       content: [
@@ -1465,7 +1465,7 @@ describe('server-v2 /api/v1 prompts', () => {
     await setSessionModel(id, 'stub');
 
     const submitted = await call<PromptItemWire>('POST', `/api/v1/sessions/${id}/prompts`, {
-      model: 'kimi-vision',
+      model: 'xycode-vision',
       content: [
         {
           type: 'image',
@@ -1710,7 +1710,7 @@ describe('server-v2 /api/v1 prompts', () => {
   it('attaches a server-local file by path without copying it', async () => {
     const id = await createSession(home as string);
     await createMainAgent(id);
-    const outside = await mkdtemp(join(tmpdir(), 'kimi-attach-path-'));
+    const outside = await mkdtemp(join(tmpdir(), 'xycode-attach-path-'));
     try {
       const sourcePath = join(outside, 'notes.txt');
       const bytes = Buffer.from('path attachment body');
@@ -1823,7 +1823,7 @@ describe('server-v2 /api/v1 prompts', () => {
     });
     expect(missing.body.code).toBe(40001);
 
-    const remoteRoot = await realpath(await mkdtemp(join(tmpdir(), 'kimi-prompt-fake-remote-')));
+    const remoteRoot = await realpath(await mkdtemp(join(tmpdir(), 'xycode-prompt-fake-remote-')));
     try {
       const instance = server!.core.accessor.get(IProjectInstanceManager).get(workspaceId);
       const fake = new FakeEnvironment(
@@ -1859,7 +1859,7 @@ describe('server-v2 /api/v1 prompts', () => {
   });
 
   async function createRemoteBoundSession(): Promise<{ id: string; remoteTempDir: string; dispose(): Promise<void> }> {
-    const remoteRoot = await realpath(await mkdtemp(join(tmpdir(), 'kimi-prompt-remote-')));
+    const remoteRoot = await realpath(await mkdtemp(join(tmpdir(), 'xycode-prompt-remote-')));
     const remoteTempDir = join(remoteRoot, 'remote-tmp');
     const provider = await server!.core.accessor.get(IEnvironmentService).addProvider({
       id: 'prompt-remote-provider',
@@ -1933,7 +1933,7 @@ describe('server-v2 /api/v1 prompts', () => {
 
   it('fails loudly instead of writing the server-local disk when the environment fs write fails', async () => {
     const id = await createSession(home as string);
-    const remoteRoot = await realpath(await mkdtemp(join(tmpdir(), 'kimi-prompt-broken-remote-')));
+    const remoteRoot = await realpath(await mkdtemp(join(tmpdir(), 'xycode-prompt-broken-remote-')));
     const session = getLiveSessionById(server!.core.accessor, id);
     const workspaceId = session!.accessor.get(ISessionContext).workspaceId;
     try {
@@ -2003,10 +2003,10 @@ describe('server-v2 /api/v1 prompts', () => {
     expect(body.code).toBe(40001);
   });
 
-  it('carries a server-local image by path as an internal kimi-file reference', async () => {
+  it('carries a server-local image by path as an internal xycode-file reference', async () => {
     const id = await createSession(home as string);
     await createMainAgent(id);
-    const outside = await mkdtemp(join(tmpdir(), 'kimi-attach-img-'));
+    const outside = await mkdtemp(join(tmpdir(), 'xycode-attach-img-'));
     try {
       const smallPng = solidPng(10, 10);
       const sourcePath = join(outside, 'small.png');
@@ -2023,7 +2023,7 @@ describe('server-v2 /api/v1 prompts', () => {
       expect(image.type).toBe('image');
       expect(image.source.kind).toBe('session_media');
       await expectSessionMedia(server!, id, `${image.source.file_id}.png`, smallPng);
-      expect(JSON.stringify(content)).not.toContain('kimi-file://');
+      expect(JSON.stringify(content)).not.toContain('xycode-file://');
       expect(JSON.stringify(normalize(content, { paths: { '<source>': sourcePath } }))).not.toContain('<source>');
     } finally {
       await rm(outside, { recursive: true, force: true });
@@ -2033,7 +2033,7 @@ describe('server-v2 /api/v1 prompts', () => {
   it('compresses a server-local image by path and captions the original path', async () => {
     const id = await createSession(home as string);
     await createMainAgent(id);
-    const outside = await mkdtemp(join(tmpdir(), 'kimi-attach-big-'));
+    const outside = await mkdtemp(join(tmpdir(), 'xycode-attach-big-'));
     try {
       const bigPng = solidPng(3600, 1800);
       const sourcePath = join(outside, 'big.png');
@@ -2066,10 +2066,10 @@ describe('server-v2 /api/v1 prompts', () => {
     }
   });
 
-  it('carries a server-local video by path as an internal kimi-file reference', async () => {
+  it('carries a server-local video by path as an internal xycode-file reference', async () => {
     const id = await createSession(home as string);
     await createMainAgent(id);
-    const outside = await mkdtemp(join(tmpdir(), 'kimi-attach-vid-'));
+    const outside = await mkdtemp(join(tmpdir(), 'xycode-attach-vid-'));
     try {
       const videoBytes = Buffer.from('tiny fake mp4 bytes');
       const sourcePath = join(outside, 'clip.mp4');

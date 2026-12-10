@@ -57,12 +57,12 @@ function deactivateAll(): void {
 
 function activate(action: GlobalShortcutAction, binding: string): GlobalShortcutResult {
   if (action === 'captureScreenshot' && !isScreenshotShortcutEnabled(app.getVersion())) {
-    log.warn(`[kimi-desktop] screenshot global shortcut is disabled on this build (${app.getVersion()})`);
+    log.warn(`[xycode-desktop] screenshot global shortcut is disabled on this build (${app.getVersion()})`);
     return { ok: false, reason: 'channel-disabled' };
   }
   const accelerator = bindingToAccelerator(binding);
   if (accelerator === undefined) {
-    log.warn(`[kimi-desktop] global shortcut binding ${binding} cannot be expressed as an accelerator`);
+    log.warn(`[xycode-desktop] global shortcut binding ${binding} cannot be expressed as an accelerator`);
     trackDesktopEvent('global_shortcut_register_failed', { action, reason: 'invalid' });
     return { ok: false, reason: 'invalid' };
   }
@@ -72,7 +72,7 @@ function activate(action: GlobalShortcutAction, binding: string): GlobalShortcut
   }
   const ok = globalShortcut.register(accelerator, () => invokeAction(action));
   if (!ok) {
-    log.warn(`[kimi-desktop] global shortcut ${accelerator} not registered (already taken)`);
+    log.warn(`[xycode-desktop] global shortcut ${accelerator} not registered (already taken)`);
     trackDesktopEvent('global_shortcut_register_failed', { action, reason: 'conflicted' });
     return { ok: false, reason: 'conflicted' };
   }

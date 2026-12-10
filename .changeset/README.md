@@ -10,7 +10,7 @@ Current publishable packages:
 
 | Package | Directory | Description |
 | --- | --- | --- |
-| `@xy-code/xy-code` | `apps/xy-code` | CLI / TUI application — provides the `kimi` command after install |
+| `@xy-code/xy-code` | `apps/xy-code` | CLI / TUI application — provides the `xycode` command after install |
 | `@xy-code/xy-code-sdk` | `packages/node-sdk` | Public TypeScript SDK |
 
 All other workspace packages are private internal packages, are not published to npm, and are excluded via `ignore` in `.changeset/config.json`:
@@ -145,7 +145,7 @@ The root-level `pnpm run publish` first runs typecheck, lint, sherif, test, buil
 - Release PRs require human review and approval. They do not publish before merge; merging the approved PR authorizes the release workflow, which publishes after its direct unit-test gate passes.
 - Do not add release changesets for private internal packages; only select `@xy-code/xy-code` and `@xy-code/xy-code-sdk`.
 - If a change in an underlying internal package alters user-visible behavior or public API of a publishable package, add a changeset to the affected publishable package. For example, when a bug fixed in `@xy-code/agent-core-v2` resolves an issue CLI users encounter, add a changeset to `@xy-code/xy-code` describing the user-visible fix.
-- `@xy-code/xy-code` is the official CLI package name; after a global install it provides the `kimi` command.
+- `@xy-code/xy-code` is the official CLI package name; after a global install it provides the `xycode` command.
 - Make sure each publishable package on npm has a Trusted Publisher configured.
 
 ## References

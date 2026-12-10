@@ -68,7 +68,7 @@ export function daemonSocketPath(homeDir: string): string {
   const direct = join(homeDir, 'server', SOCKET_FILE);
   if (Buffer.byteLength(direct) <= 100) return direct;
   const hash = createHash('sha256').update(homeDir).digest('hex').slice(0, 16);
-  return join(tmpdir(), `kimi-daemon-${hash}.sock`);
+  return join(tmpdir(), `xycode-daemon-${hash}.sock`);
 }
 
 function pidAlive(pid: number): boolean {

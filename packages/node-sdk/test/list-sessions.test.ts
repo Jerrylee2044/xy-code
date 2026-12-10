@@ -48,7 +48,7 @@ async function removeTempDir(dir: string): Promise<void> {
 }
 
 async function makeTempDir(): Promise<string> {
-  const dir = await mkdtemp(join(tmpdir(), 'kimi-sdk-list-'));
+  const dir = await mkdtemp(join(tmpdir(), 'xycode-sdk-list-'));
   tempDirs.push(dir);
   return dir;
 }

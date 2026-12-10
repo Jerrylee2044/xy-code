@@ -56,7 +56,7 @@ describe('chip registry', () => {
   it('Read chip describes media results instead of line counts', () => {
     const mediaOutput = JSON.stringify([
       { type: 'text', text: '<image path="/tmp/shot.png">' },
-      { type: 'image_url', imageUrl: { url: 'kimi-file://f_1' } },
+      { type: 'image_url', imageUrl: { url: 'xycode-file://f_1' } },
       { type: 'text', text: '</image>' },
     ]);
     expect(chipFor('Read', { path: '/tmp/shot.png' }, result(mediaOutput))).toBe('image · uploaded');
@@ -178,7 +178,7 @@ describe('chip registry', () => {
   });
 
   it('WebSearch chip shows result count', () => {
-    expect(chipFor('WebSearch', { query: 'kimi' }, result('1. Alpha\n2. Beta\n3. Gamma'))).toBe(
+    expect(chipFor('WebSearch', { query: 'xycode' }, result('1. Alpha\n2. Beta\n3. Gamma'))).toBe(
       '3 results',
     );
   });
@@ -470,7 +470,7 @@ describe('Glob chip with unreadable directories', () => {
 
 describe('chips and the per-line spill pointer', () => {
   const pointer =
-    '[Per-line truncation occurred; the complete output was saved to a file.\noutput_path: /tmp/kimi/tool-output.txt\nnext_step: Use Read with output_path to page through the saved output, or Grep to search it.]';
+    '[Per-line truncation occurred; the complete output was saved to a file.\noutput_path: /tmp/xycode/tool-output.txt\nnext_step: Use Read with output_path to page through the saved output, or Grep to search it.]';
 
   it('leave the appended pointer out of line and file counts', () => {
     const chip = pickChip('Bash')!;

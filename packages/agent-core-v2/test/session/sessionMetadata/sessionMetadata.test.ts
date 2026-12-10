@@ -149,7 +149,7 @@ describe('SessionMetadata', () => {
   });
 
   it('writes clientKind and visibility on initial creation and mirrors them', async () => {
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-home', {}, { clientKind: 'vscode' }));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-home', {}, { clientKind: 'vscode' }));
     const meta = ix.get(ISessionMetadata);
     expect(await meta.read()).toMatchObject({
       clientKind: 'vscode',
@@ -162,7 +162,7 @@ describe('SessionMetadata', () => {
   });
 
   it('does not backfill clientKind or visibility when reading or updating a legacy document', async () => {
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-home', {}, { clientKind: 'cli' }));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-home', {}, { clientKind: 'cli' }));
     const store = ix.get(IAtomicDocumentStore);
     await store.set(META_SCOPE, 'state.json', {
       id: 's1',
@@ -213,7 +213,7 @@ describe('SessionMetadata', () => {
   }
 
   it('addVisibleClients widens state.json, mirror, session_index.jsonl, and parent project without touching updatedAt', async () => {
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-home', {}, { clientKind: 'cli' }));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-home', {}, { clientKind: 'cli' }));
     const projects = stubProjects(['cli']);
     ix.set(IAppendLogStore, new SyncDescriptor(AppendLogStore));
     const meta = ix.get(ISessionMetadata);
@@ -249,7 +249,7 @@ describe('SessionMetadata', () => {
   });
 
   it('addVisibleClients repairs the parent project even when the session already contains the target visibility', async () => {
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-home', {}, { clientKind: 'cli' }));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-home', {}, { clientKind: 'cli' }));
     let failProjectWrite = true;
     let project: Project = {
       id: 'wd_test',
@@ -289,7 +289,7 @@ describe('SessionMetadata', () => {
   });
 
   it('addVisibleClients leaves unrestricted legacy sessions and already-visible desktop sessions untouched', async () => {
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-home', {}, { clientKind: 'desktop' }));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-home', {}, { clientKind: 'desktop' }));
     const projects = stubProjects();
     ix.set(IAppendLogStore, new SyncDescriptor(AppendLogStore));
     const meta = ix.get(ISessionMetadata);
@@ -302,7 +302,7 @@ describe('SessionMetadata', () => {
   });
 
   it('applyPromptMetadataUpdate widens visibility for the prompting client including attachment-only prompts', async () => {
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-home', {}, { clientKind: 'cli' }));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-home', {}, { clientKind: 'cli' }));
     stubProjects(['cli']);
     ix.set(IAppendLogStore, new SyncDescriptor(AppendLogStore));
     const meta = ix.get(ISessionMetadata);

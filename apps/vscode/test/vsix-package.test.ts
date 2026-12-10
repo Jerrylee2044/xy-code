@@ -18,7 +18,7 @@ afterEach(async () => {
 
 describe('VSIX package CLI (target planning and validation)', () => {
   it('plans all six supported targets when no target is supplied', async () => {
-    const outputDir = await makeTempDir('kimi-package-plan-');
+    const outputDir = await makeTempDir('xycode-package-plan-');
 
     const result = runNode(packageScript, ['--dry-run', '--out-dir', outputDir]);
 
@@ -33,7 +33,7 @@ describe('VSIX package CLI (target planning and validation)', () => {
   });
 
   it('accepts a Windows ARM target when the output path contains spaces', async () => {
-    const root = await makeTempDir('kimi-package-windows-');
+    const root = await makeTempDir('xycode-package-windows-');
     const outputDir = join(root, 'output with spaces');
 
     const result = runNode(packageScript, [
@@ -59,7 +59,7 @@ describe('VSIX package CLI (target planning and validation)', () => {
   });
 
   it('bundles uuid into the extension entry', async () => {
-    const outputDir = await makeTempDir('kimi-extension-bundle-');
+    const outputDir = await makeTempDir('xycode-extension-bundle-');
     const result = await build({
       cwd: appRoot,
       config: join(appRoot, 'tsdown.config.ts'),
@@ -196,7 +196,7 @@ describe('VSIX verifier CLI (package contract and failure details)', () => {
 
 describe('Extension Development Host setup (isolated local state)', () => {
   it('creates the complete isolated directory layout for a debug launch', async () => {
-    const parent = await makeTempDir('kimi-dev-profile-');
+    const parent = await makeTempDir('xycode-dev-profile-');
     const baseDir = join(parent, 'vscode-extension-dev');
 
     const result = runNode(prepareDevScript, ['--base-dir', baseDir]);
@@ -207,11 +207,11 @@ describe('Extension Development Host setup (isolated local state)', () => {
     );
     await expect(directoryExists(join(baseDir, 'user-data'))).resolves.toBe(true);
     await expect(directoryExists(join(baseDir, 'extensions'))).resolves.toBe(true);
-    await expect(directoryExists(join(baseDir, 'kimi-home'))).resolves.toBe(true);
+    await expect(directoryExists(join(baseDir, 'xycode-home'))).resolves.toBe(true);
   });
 
   it('refuses to clear a directory without the dedicated safety suffix', async () => {
-    const unsafeDir = await makeTempDir('kimi-dev-unsafe-');
+    const unsafeDir = await makeTempDir('xycode-dev-unsafe-');
     await writeFile(join(unsafeDir, 'keep.txt'), 'keep');
 
     const result = runNode(prepareDevScript, ['--base-dir', unsafeDir]);
@@ -229,7 +229,7 @@ async function makeTempDir(prefix: string): Promise<string> {
 }
 
 async function makeVsixFixture(target: string): Promise<string> {
-  const root = await makeTempDir('kimi-vsix-fixture-');
+  const root = await makeTempDir('xycode-vsix-fixture-');
   const extensionDir = join(root, 'extension');
   const distDir = join(extensionDir, 'dist');
   const resourcesDir = join(extensionDir, 'resources');
@@ -252,10 +252,10 @@ async function makeVsixFixture(target: string): Promise<string> {
       join(distDir, 'extension.js'),
       "/** @type {import('../types/index').Extension} */\nimport * as vscode from 'vscode';\nexport function activate() { return vscode; }\n",
     ),
-    writeFile(join(distDir, 'webview.js'), 'globalThis.__kimiWebview = true;\n'),
+    writeFile(join(distDir, 'webview.js'), 'globalThis.__xycodeWebview = true;\n'),
     writeFile(join(distDir, 'xy-code-banner-dark.svg'), '<svg />'),
     writeFile(join(distDir, 'xy-code-banner-light.svg'), '<svg />'),
-    writeFile(join(distDir, 'kimi-logo.png'), 'fixture'),
+    writeFile(join(distDir, 'xycode-logo.png'), 'fixture'),
     writeFile(join(resourcesDir, 'xy-code-icon-storefront.png'), 'fixture'),
     writeFile(join(resourcesDir, 'xy-code-icon.svg'), '<svg />'),
   ]);

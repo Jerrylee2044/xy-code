@@ -3,7 +3,7 @@
 import { setCustomComponents } from 'markstream-vue';
 import MarkdownImage from './MarkdownImage.vue';
 
-setCustomComponents('kimi-markdown', { image: MarkdownImage });
+setCustomComponents('xycode-markdown', { image: MarkdownImage });
 </script>
 
 <script setup lang="ts">
@@ -861,7 +861,7 @@ watch([() => numberedDiffs.size, segments], async () => {
     <Frontmatter v-if="frontmatter !== null" :source="frontmatter" />
     <template v-for="(seg, i) in segments" :key="i">
       <MarkdownRender
-        custom-id="kimi-markdown"
+        custom-id="xycode-markdown"
         v-if="seg.kind === 'md'"
         :content="seg.text"
         :custom-markdown-it="configureMarkdownIt"
@@ -934,7 +934,7 @@ watch([() => numberedDiffs.size, segments], async () => {
       <Teleport :to="entry.container">
         <div v-if="previewedCode.has(entry.sourceIndex)" class="markdown-code-preview">
           <MarkdownRender
-            custom-id="kimi-markdown"
+            custom-id="xycode-markdown"
             :content="entry.code"
             :render-code-blocks-as-pre="entry.plan.renderCodeBlocksAsPre"
             @copy="copyCodeBlockFallback"

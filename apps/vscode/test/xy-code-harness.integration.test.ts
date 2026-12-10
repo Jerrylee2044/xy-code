@@ -85,7 +85,7 @@ afterEach(async () => {
 });
 
 async function createRuntimeRig(extraAliases: readonly string[] = []): Promise<RuntimeRig> {
-  const rootDir = await mkdtemp(join(tmpdir(), "kimi-vscode-harness-"));
+  const rootDir = await mkdtemp(join(tmpdir(), "xycode-vscode-harness-"));
   const homeDir = join(rootDir, "home");
   const workDir = join(rootDir, "workspace");
   await Promise.all([mkdir(homeDir), mkdir(workDir)]);
@@ -154,7 +154,7 @@ async function createPlainHarness(homeDir: string): Promise<XYCodeHarness> {
 }
 
 async function createMcpHandlerRig(): Promise<McpHandlerRig> {
-  const homeDir = await mkdtemp(join(tmpdir(), "kimi-vscode-mcp-handler-"));
+  const homeDir = await mkdtemp(join(tmpdir(), "xycode-vscode-mcp-handler-"));
   cleanups.push(() => removeDirectory(homeDir));
   const harness = await createPlainHarness(homeDir);
   const broadcasts: BroadcastRecord[] = [];
@@ -228,7 +228,7 @@ support_efforts = ["low", "high"]
     `default_model = "${MODEL_ALIAS}"
 
 [providers.local]
-type = "kimi"
+type = "xycode"
 base_url = "${baseUrl}"
 api_key = "${PROVIDER_TOKEN}"
 
@@ -486,7 +486,7 @@ describe("VS Code XYCode harness integration (shares one in-process SDK home)", 
 
   it("keeps project-layer servers in the list refreshed after every mutation", async () => {
     const rig = await createMcpHandlerRig();
-    const project = await mkdtemp(join(tmpdir(), "kimi-vscode-mcp-project-"));
+    const project = await mkdtemp(join(tmpdir(), "xycode-vscode-mcp-project-"));
     cleanups.push(() => removeDirectory(project));
     await mkdir(join(project, ".git"), { recursive: true });
     await writeFile(
@@ -1054,7 +1054,7 @@ describe("VS Code XYCode harness integration (shares one in-process SDK home)", 
     const migrated = await plain.createSession({
       id: "ses_preexisting_migration",
       workDir: rig.workDir,
-      metadata: { kimi_cli_source_path: legacySessionDir },
+      metadata: { xycode_cli_source_path: legacySessionDir },
     });
     await migrated.close();
 
@@ -1076,7 +1076,7 @@ describe("VS Code XYCode harness integration (shares one in-process SDK home)", 
     const migrated = await plain.createSession({
       id: "ses_corrupt_preexisting_migration",
       workDir: rig.workDir,
-      metadata: { kimi_cli_source_path: legacySessionDir },
+      metadata: { xycode_cli_source_path: legacySessionDir },
     });
     await migrated.close();
 

@@ -30,4 +30,4 @@
 - `XY_CODE_SERVER_URL=http://127.0.0.1:58627 pnpm --filter @xy-code/klient test`：连上正在运行的服务端，把 legacy 的真实服务端用例也包括进来。
 - `pnpm --filter @xy-code/klient docker:e2e`：docker e2e；运行时根据当前工作区推导 runner 的名称/命名空间，避免不同工作区之间互相冲突。
 - `pnpm --filter @xy-code/klient typecheck` / `pnpm smoke`（基于 memory 传输方式的进程内冒烟测试；见 `examples/smoke.ts`）。
-- `pnpm --filter @xy-code/klient smoke:select-tools`：针对 kimi 类型 provider 的 select_tools（渐进式工具披露）探针：先用 stub 验证动态工具声明的 kimi 专有 wire 编码，再对每个真实的 kimi 模型实际跑一遍两步的 select→use 流程（见 `examples/xy-code-select-tools.ts`）。
+- `pnpm --filter @xy-code/klient smoke:select-tools`：针对 xycode 类型 provider 的 select_tools（渐进式工具披露）探针：先用 stub 验证动态工具声明的 xycode 专有 wire 编码，再对每个真实的 xycode 模型实际跑一遍两步的 select→use 流程（见 `examples/xy-code-select-tools.ts`）。

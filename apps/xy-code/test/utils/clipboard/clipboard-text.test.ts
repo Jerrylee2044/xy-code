@@ -61,7 +61,7 @@ function stubEnv(env: Record<string, string>): void {
 const CLIPBOARD_TOOLS = ['pbcopy', 'clip.exe', 'termux-clipboard-set', 'wl-copy', 'xclip', 'xsel'];
 
 function makeToolDir(): string {
-  const dir = mkdtempSync(join(tmpdir(), 'kimi-clipboard-tools-'));
+  const dir = mkdtempSync(join(tmpdir(), 'xycode-clipboard-tools-'));
   for (const tool of CLIPBOARD_TOOLS) writeFileSync(join(dir, tool), '', { mode: 0o755 });
   return dir;
 }

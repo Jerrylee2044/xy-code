@@ -1,7 +1,7 @@
 
 import { ref } from 'vue';
 
-const KEY_PASTE_IMAGE_AUTO_MENTION = 'kimi-web.paste-image-auto-mention';
+const KEY_PASTE_IMAGE_AUTO_MENTION = 'xycode-web.paste-image-auto-mention';
 
 function storageGet(key: string): string | null {
   try {

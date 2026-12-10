@@ -156,7 +156,7 @@ describe('sessionExport', () => {
 
     try {
       expect(dirname(result.zipPath)).toBe(resolve('.'));
-      expect(basename(result.zipPath)).toMatch(/^kimi-debug-ses_defa-\d{8}-\d{6}\.zip$/);
+      expect(basename(result.zipPath)).toMatch(/^xycode-debug-ses_defa-\d{8}-\d{6}\.zip$/);
       await expect(stat(result.zipPath)).resolves.toMatchObject({ size: expect.any(Number) });
     } finally {
       await rm(result.zipPath, { force: true });
@@ -325,7 +325,7 @@ describe('sessionExport', () => {
       await expect(handle.stat()).rejects.toMatchObject({ code: 'EBADF' });
     }
     await expect(stat(outputPath)).rejects.toMatchObject({ code: 'ENOENT' });
-    expect((await readdir(tmp)).filter((entry) => entry.startsWith('.kimi-session-export-'))).toEqual(
+    expect((await readdir(tmp)).filter((entry) => entry.startsWith('.xycode-session-export-'))).toEqual(
       [],
     );
   });
@@ -508,9 +508,9 @@ describe('sessionExport', () => {
       webLog,
     });
 
-    expect(result.entries).toContain('logs/kimi-web.jsonl');
-    expect(result.manifest.webLogPath).toBe('logs/kimi-web.jsonl');
-    await expect(readZipEntry(outputPath, 'logs/kimi-web.jsonl')).resolves.toEqual(
+    expect(result.entries).toContain('logs/xycode-web.jsonl');
+    expect(result.manifest.webLogPath).toBe('logs/xycode-web.jsonl');
+    await expect(readZipEntry(outputPath, 'logs/xycode-web.jsonl')).resolves.toEqual(
       Buffer.from(webLog, 'utf8'),
     );
   });
@@ -539,9 +539,9 @@ describe('sessionExport', () => {
       desktopLogPath,
     });
 
-    expect(result.entries).toContain('logs/kimi-desktop.log');
-    expect(result.manifest.desktopLogPath).toBe('logs/kimi-desktop.log');
-    await expect(readZipEntry(outputPath, 'logs/kimi-desktop.log')).resolves.toEqual(
+    expect(result.entries).toContain('logs/xycode-desktop.log');
+    expect(result.manifest.desktopLogPath).toBe('logs/xycode-desktop.log');
+    await expect(readZipEntry(outputPath, 'logs/xycode-desktop.log')).resolves.toEqual(
       Buffer.from(desktopLog, 'utf8'),
     );
   });
@@ -565,7 +565,7 @@ describe('sessionExport', () => {
       desktopLogPath: join(tmp, 'logs', 'does-not-exist.log'),
     });
 
-    expect(result.entries).not.toContain('logs/kimi-desktop.log');
+    expect(result.entries).not.toContain('logs/xycode-desktop.log');
     expect(result.manifest.desktopLogPath).toBeUndefined();
   });
 
@@ -725,19 +725,19 @@ describe('sessionExport', () => {
         'logs/xy-code.log',
         'state.json',
         'logs/global/xy-code.log',
-        'logs/kimi-desktop.log',
+        'logs/xycode-desktop.log',
       ]);
       expect(result.skippedFiles).toBe(1);
       expect(result.lockRetries).toBe(3);
       expect(result.manifest).toMatchObject({
         sessionLogPath: 'logs/xy-code.log',
         globalLogPath: 'logs/global/xy-code.log',
-        desktopLogPath: 'logs/kimi-desktop.log',
+        desktopLogPath: 'logs/xycode-desktop.log',
         skippedFiles: 1,
       });
       await expect(readZipEntry(outputPath, 'logs/xy-code.log')).resolves.toEqual(Buffer.from('session log\n'));
       await expect(readZipEntry(outputPath, 'logs/global/xy-code.log')).resolves.toEqual(Buffer.from('global log\n'));
-      await expect(readZipEntry(outputPath, 'logs/kimi-desktop.log')).resolves.toEqual(Buffer.from('desktop log\n'));
+      await expect(readZipEntry(outputPath, 'logs/xycode-desktop.log')).resolves.toEqual(Buffer.from('desktop log\n'));
       expect(openedLogHandles.length).toBeGreaterThanOrEqual(6);
       for (const handle of openedLogHandles) {
         await expect(handle.stat()).rejects.toMatchObject({ code: 'EBADF' });

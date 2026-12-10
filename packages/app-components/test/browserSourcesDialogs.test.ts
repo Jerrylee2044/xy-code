@@ -14,7 +14,7 @@ function call(operation: string, result: Record<string, unknown>): ToolCall {
   return {
     id: `call-${serial}`,
     name: 'mcp__desktop_browser__run',
-    arg: JSON.stringify({ protocol: 'kimi.browser/1.0.0', operation, tabId: 'tab-1' }),
+    arg: JSON.stringify({ protocol: 'xycode.browser/1.0.0', operation, tabId: 'tab-1' }),
     status: 'ok',
     output: [JSON.stringify({ ok: true, operation, ...result })],
   };

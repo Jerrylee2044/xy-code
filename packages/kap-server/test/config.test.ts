@@ -43,7 +43,7 @@ describe('server-v2 /api/v1/config', () => {
   let base: string;
 
   beforeAll(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-config-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-config-'));
     server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,
       host: '127.0.0.1',
@@ -268,7 +268,7 @@ describe('server-v2 config changed WS notifications', () => {
   const sockets: WebSocket[] = [];
 
   beforeAll(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-config-ws-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-config-ws-'));
     server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,
       host: '127.0.0.1',
@@ -427,7 +427,7 @@ describe('server-v2 config changed WS notifications', () => {
   });
 
   it('returns startup managed diagnostics in GET /config for clients that connect after startup', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'kimi-server-v2-config-managed-'));
+    const root = await mkdtemp(join(tmpdir(), 'xycode-server-v2-config-managed-'));
     const managedDir = join(root, 'managed');
     const homeDir = join(root, 'home');
     let managedServer: RunningServer | undefined;

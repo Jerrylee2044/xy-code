@@ -6,7 +6,7 @@ export default {
   module: testModule({
     model: {
       ...TEST_MODEL,
-      spec: { ...TEST_MODEL.spec, provider: 'kimi', name: 'kimi-for-coding' },
+      spec: { ...TEST_MODEL.spec, provider: 'xycode', name: 'xycode-for-coding' },
       maxOutputTokens: 1024,
     },
     messages: [{
@@ -22,7 +22,7 @@ export default {
       id: 'msg-heic',
       type: 'message',
       role: 'assistant',
-      model: 'kimi-for-coding',
+      model: 'xycode-for-coding',
       content: [{ type: 'text', text: 'received' }],
       stop_reason: 'end_turn',
       usage: { input_tokens: 1, output_tokens: 1 },

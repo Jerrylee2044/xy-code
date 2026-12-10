@@ -10,7 +10,7 @@ import { isMainModule } from "./vsix-targets.mjs";
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const appDir = resolve(scriptDir, "..");
-const defaultCachePath = join(tmpdir(), "kimi-vscode-test-cache");
+const defaultCachePath = join(tmpdir(), "xycode-vscode-test-cache");
 
 export async function runExtensionHostSmoke(options = {}) {
   const version = options.version ?? "stable";
@@ -115,7 +115,7 @@ async function writeHarnessManifest(directory) {
   await writeFile(
     join(directory, "package.json"),
     JSON.stringify({
-      name: "kimi-vscode-extension-host-smoke",
+      name: "xycode-vscode-extension-host-smoke",
       displayName: "XYCode VSCode Extension Host Smoke",
       publisher: "local-test",
       version: "0.0.0",

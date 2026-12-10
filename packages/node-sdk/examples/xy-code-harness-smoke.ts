@@ -16,7 +16,7 @@ async function main(): Promise<void> {
   });
   try {
     const config = await harness.getConfig();
-    const model = config.defaultModel ?? 'xy-code/kimi-for-coding';
+    const model = config.defaultModel ?? 'xy-code/xycode-for-coding';
 
     const session = await harness.createSession({ workDir, model });
     const created = (await harness.listSessions({ workDir })).find(

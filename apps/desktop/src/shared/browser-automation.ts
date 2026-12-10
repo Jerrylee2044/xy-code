@@ -8,7 +8,7 @@ import { BrowserDeviceModeRequestSchema } from './browser-device';
 import { browserAddressKind, type BrowserSearchEngine } from './browser-search';
 import { BROWSER_STATE_URL_MAX, type BrowserState } from './browser';
 
-export const BROWSER_AUTOMATION_PROTOCOL = 'kimi.browser/1.0.0' as const;
+export const BROWSER_AUTOMATION_PROTOCOL = 'xycode.browser/1.0.0' as const;
 export const BROWSER_DRAG_PATH_MAX_POINTS = 500;
 
 const Id = BrowserIdSchema;

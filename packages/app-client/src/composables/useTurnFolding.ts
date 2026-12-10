@@ -1,7 +1,7 @@
 
 import { ref } from 'vue';
 
-const KEY_TURN_FOLDING = 'kimi-web.turn-folding';
+const KEY_TURN_FOLDING = 'xycode-web.turn-folding';
 
 function storageGet(key: string): string | null {
   try {

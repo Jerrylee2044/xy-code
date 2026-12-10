@@ -234,7 +234,7 @@ function ensureOverlay(): WebContentsView | null {
     if (overlay !== view) return;
     if (current) takeOverBrowser(current.browserId, 'overlay_failure');
     destroyOverlay();
-    log.error('[kimi-desktop] browser control surface failed to load', error);
+    log.error('[xycode-desktop] browser control surface failed to load', error);
   });
   return view;
 }

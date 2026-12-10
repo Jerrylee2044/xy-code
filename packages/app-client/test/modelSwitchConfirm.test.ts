@@ -11,8 +11,8 @@ const CLOUD_CONFIG = {
   enable: true,
   rules: [
     {
-      from: 'kimi-k2.5',
-      to: 'kimi-k2-turbo-preview',
+      from: 'xycode-k2.5',
+      to: 'xycode-k2-turbo-preview',
       session_type: 'old',
       hint: { en: 'Cache lost.', zh: '缓存失效。' },
     },

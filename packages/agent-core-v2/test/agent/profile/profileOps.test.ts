@@ -103,7 +103,7 @@ function createTestModel(
     protocol: options.protocol ?? 'openai',
     spec: {
       provider: providerType ?? options.protocol ?? 'openai',
-      name: 'kimi-for-coding',
+      name: 'xycode-for-coding',
       capability: {
         image_in: false,
         video_in: false,
@@ -112,15 +112,15 @@ function createTestModel(
         tool_use: false,
       },
       thinking: {
-        supportEfforts: providerType === 'kimi' ? ['low', 'medium', 'high', 'max'] : undefined,
-        defaultEffort: providerType === 'kimi' ? 'high' : undefined,
+        supportEfforts: providerType === 'xycode' ? ['low', 'medium', 'high', 'max'] : undefined,
+        defaultEffort: providerType === 'xycode' ? 'high' : undefined,
         alwaysThinking: false,
       },
       maxContextSize: 1000,
     },
     endpoint: { baseUrl: 'https://example.test/v1', headers: {} },
     providerType,
-    providerName: 'kimi',
+    providerName: 'xycode',
   };
 }
 
@@ -692,7 +692,7 @@ describe('AgentProfileService (wire-backed config.update)', () => {
 
   it('applies thinking.keep model override when thinking is enabled', () => {
     modelCatalog = createModelCatalogStub({
-      'xy-code': createTestModel({ providerType: 'kimi' }),
+      'xy-code': createTestModel({ providerType: 'xycode' }),
     });
     const host = buildHost('profile-thinking-keep');
     host.svc.configure({ emitStatusUpdated: () => undefined });
@@ -711,7 +711,7 @@ describe('AgentProfileService (wire-backed config.update)', () => {
 
   it('exposes the provider type of the bound model, or nothing before a model binds', () => {
     modelCatalog = createModelCatalogStub({
-      'xy-code': createTestModel({ providerType: 'kimi' }),
+      'xy-code': createTestModel({ providerType: 'xycode' }),
       'claude-code': createTestModel({ id: 'claude-code', protocol: 'anthropic' }),
     });
     const host = buildHost('profile-provider-type');
@@ -719,7 +719,7 @@ describe('AgentProfileService (wire-backed config.update)', () => {
 
     expect(host.svc.getModelProviderType()).toBeUndefined();
     host.svc.update({ modelAlias: 'xy-code' });
-    expect(host.svc.getModelProviderType()).toBe('kimi');
+    expect(host.svc.getModelProviderType()).toBe('xycode');
     host.svc.update({ modelAlias: 'claude-code' });
     expect(host.svc.getModelProviderType()).toBeUndefined();
     host.svc.update({ modelAlias: 'unknown-model' });
@@ -728,34 +728,34 @@ describe('AgentProfileService (wire-backed config.update)', () => {
 
   it('resolves the provider type of another catalog model without rebinding', () => {
     modelCatalog = createModelCatalogStub({
-      'xy-code': createTestModel({ providerType: 'kimi' }),
+      'xy-code': createTestModel({ providerType: 'xycode' }),
       'claude-code': createTestModel({ id: 'claude-code', protocol: 'anthropic' }),
     });
     const host = buildHost('profile-provider-type-of-alias');
     host.svc.configure({ emitStatusUpdated: () => undefined });
     host.svc.update({ modelAlias: 'claude-code' });
 
-    expect(host.svc.getModelProviderType('xy-code')).toBe('kimi');
+    expect(host.svc.getModelProviderType('xy-code')).toBe('xycode');
     expect(host.svc.getModelProviderType('missing-model')).toBeUndefined();
     expect(host.svc.getModel()).toBe('claude-code');
   });
 
   it('falls back to the configured default model when nothing binds and no alias is given', () => {
     modelCatalog = createModelCatalogStub({
-      'xy-code': createTestModel({ providerType: 'kimi' }),
+      'xy-code': createTestModel({ providerType: 'xycode' }),
       'claude-code': createTestModel({ id: 'claude-code', protocol: 'anthropic' }),
     });
     configValues['defaultModel'] = 'xy-code';
     const host = buildHost('profile-provider-type-default-fallback');
     host.svc.configure({ emitStatusUpdated: () => undefined });
 
-    expect(host.svc.getModelProviderType()).toBe('kimi');
+    expect(host.svc.getModelProviderType()).toBe('xycode');
     host.svc.update({ modelAlias: 'claude-code' });
     expect(host.svc.getModelProviderType()).toBeUndefined();
-    expect(host.svc.getModelProviderType('xy-code')).toBe('kimi');
+    expect(host.svc.getModelProviderType('xy-code')).toBe('xycode');
   });
 
-  it('stays undefined when the configured default model resolves outside the kimi set or nowhere', () => {
+  it('stays undefined when the configured default model resolves outside the xycode set or nowhere', () => {
     modelCatalog = createModelCatalogStub({
       'claude-code': createTestModel({ id: 'claude-code', protocol: 'anthropic' }),
     });
@@ -771,7 +771,7 @@ describe('AgentProfileService (wire-backed config.update)', () => {
 
   it('uses the resolved XYCode effort instead of the configured default', () => {
     modelCatalog = createModelCatalogStub({
-      'xy-code': createTestModel({ providerType: 'kimi' }),
+      'xy-code': createTestModel({ providerType: 'xycode' }),
     });
     const host = buildHost('profile-thinking-effort-resolved');
     host.svc.configure({ emitStatusUpdated: () => undefined });
@@ -786,7 +786,7 @@ describe('AgentProfileService (wire-backed config.update)', () => {
 
   it('forces the environment XYCode effort instead of the resolved effort', () => {
     modelCatalog = createModelCatalogStub({
-      'xy-code': createTestModel({ providerType: 'kimi' }),
+      'xy-code': createTestModel({ providerType: 'xycode' }),
     });
     const host = buildHost('profile-thinking-effort-force');
     host.svc.configure({ emitStatusUpdated: () => undefined });
@@ -804,7 +804,7 @@ describe('AgentProfileService (wire-backed config.update)', () => {
 
   it('does not leak a forced XYCode effort when switching to a non-XYCode model', () => {
     modelCatalog = createModelCatalogStub({
-      'xy-code': createTestModel({ providerType: 'kimi' }),
+      'xy-code': createTestModel({ providerType: 'xycode' }),
       'other-code': createTestModel({ id: 'other-code', protocol: 'anthropic' }),
     });
     const host = buildHost('profile-thinking-effort-force-switch');
@@ -843,7 +843,7 @@ describe('AgentProfileService (wire-backed config.update)', () => {
 
   it('forces XYCode effort through Anthropic without XYCode generation kwargs', () => {
     modelCatalog = createModelCatalogStub({
-      'xy-code': createTestModel({ protocol: 'anthropic', providerType: 'kimi' }),
+      'xy-code': createTestModel({ protocol: 'anthropic', providerType: 'xycode' }),
     });
     const host = buildHost('profile-thinking-effort-force-anthropic');
     host.svc.configure({ emitStatusUpdated: () => undefined });
@@ -859,7 +859,7 @@ describe('AgentProfileService (wire-backed config.update)', () => {
 
   it('defaults thinking.keep to "all" when thinking is enabled on XYCode', () => {
     modelCatalog = createModelCatalogStub({
-      'xy-code': createTestModel({ providerType: 'kimi' }),
+      'xy-code': createTestModel({ providerType: 'xycode' }),
     });
     const host = buildHost('profile-thinking-keep-default');
     host.svc.configure({ emitStatusUpdated: () => undefined });
@@ -873,7 +873,7 @@ describe('AgentProfileService (wire-backed config.update)', () => {
 
   it('treats an off env thinking.keep override as disabled on XYCode', () => {
     modelCatalog = createModelCatalogStub({
-      'xy-code': createTestModel({ providerType: 'kimi' }),
+      'xy-code': createTestModel({ providerType: 'xycode' }),
     });
     const host = buildHost('profile-thinking-keep-env-off');
     host.svc.configure({ emitStatusUpdated: () => undefined });
@@ -904,7 +904,7 @@ describe('AgentProfileService (wire-backed config.update)', () => {
 
   it('does not apply thinking.keep model override when thinking is off', () => {
     modelCatalog = createModelCatalogStub({
-      'xy-code': createTestModel({ providerType: 'kimi' }),
+      'xy-code': createTestModel({ providerType: 'xycode' }),
     });
     const host = buildHost('profile-thinking-keep-off');
     host.svc.configure({ emitStatusUpdated: () => undefined });
@@ -925,7 +925,7 @@ describe('AgentProfileService (wire-backed config.update)', () => {
 
   it('uses the session id as a XYCode prompt cache hint', () => {
     modelCatalog = createModelCatalogStub({
-      'xy-code': createTestModel({ providerType: 'kimi' }),
+      'xy-code': createTestModel({ providerType: 'xycode' }),
     });
     const host = buildHost('profile-prompt-cache-key');
     host.svc.configure({ emitStatusUpdated: () => undefined });

@@ -2,8 +2,8 @@ import { ref } from 'vue';
 
 export type RunningSendMode = 'steer' | 'queue';
 
-const KEY_RUNNING_SEND_MODE = 'kimi-web.running-send-mode';
-const KEY_RUNNING_SEND_TIP_SEEN = 'kimi-web.running-send-steer-tip-seen';
+const KEY_RUNNING_SEND_MODE = 'xycode-web.running-send-mode';
+const KEY_RUNNING_SEND_TIP_SEEN = 'xycode-web.running-send-steer-tip-seen';
 
 function storageGet(key: string): string | null {
   try {

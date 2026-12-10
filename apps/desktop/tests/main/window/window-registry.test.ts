@@ -73,12 +73,12 @@ describe('window registry', () => {
 
   it('sends to the live main renderer and ignores missing, destroyed, crashed or throwing targets', async () => {
     const registry = await import('../../../src/main/window/window-registry');
-    expect(() => registry.sendToRenderer('kimi:menu-action' as never, 'undo')).not.toThrow();
+    expect(() => registry.sendToRenderer('xycode:menu-action' as never, 'undo')).not.toThrow();
 
     const live = fakeContents();
     registry.setMainWindow(fakeMainWindow(live) as never);
-    registry.sendToRenderer('kimi:menu-action' as never, 'undo', 1);
-    expect(live.send).toHaveBeenCalledWith('kimi:menu-action', 'undo', 1);
+    registry.sendToRenderer('xycode:menu-action' as never, 'undo', 1);
+    expect(live.send).toHaveBeenCalledWith('xycode:menu-action', 'undo', 1);
 
     for (const broken of [
       fakeMainWindow(fakeContents(), { isDestroyed: () => true }),
@@ -87,7 +87,7 @@ describe('window registry', () => {
       fakeMainWindow(fakeContents({ send: vi.fn(() => { throw new Error('gone'); }) })),
     ]) {
       registry.setMainWindow(broken as never);
-      expect(() => registry.sendToRenderer('kimi:menu-action' as never)).not.toThrow();
+      expect(() => registry.sendToRenderer('xycode:menu-action' as never)).not.toThrow();
     }
   });
 

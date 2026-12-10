@@ -81,32 +81,32 @@ function modelWith(spec: {
 }
 
 describe('supportedProtocols', () => {
-  it('lists the four wire protocols and contains neither kimi nor vertexai', () => {
+  it('lists the four wire protocols and contains neither xycode nor vertexai', () => {
     const protocols = registry.supportedProtocols();
     expect(protocols).toHaveLength(4);
     expect([...protocols].toSorted()).toEqual(
       ['anthropic', 'google-genai', 'openai', 'openai_responses'].toSorted(),
     );
-    expect(protocols).not.toContain('kimi');
+    expect(protocols).not.toContain('xycode');
     expect(protocols).not.toContain('vertexai');
   });
 });
 
 describe('resolveAdapterIdentity', () => {
-  it('resolves the kimi pair registrations to their vendor protocol bindings', () => {
-    expect(registry.resolveAdapterIdentity('openai', 'kimi').baseId).toBe('openai');
-    expect(registry.resolveAdapterIdentity('openai', 'kimi').thinkingDriven).toBe(true);
-    expect(registry.resolveAdapterIdentity('openai', 'kimi').strictThinkingValidation).toBe(true);
-    expect(registry.resolveAdapterIdentity('anthropic', 'kimi').baseId).toBe('anthropic');
-    expect(registry.resolveAdapterIdentity('anthropic', 'kimi').thinkingDriven).toBe(true);
-    expect(registry.resolveAdapterIdentity('openai_responses', 'kimi').baseId).toBe(
+  it('resolves the xycode pair registrations to their vendor protocol bindings', () => {
+    expect(registry.resolveAdapterIdentity('openai', 'xycode').baseId).toBe('openai');
+    expect(registry.resolveAdapterIdentity('openai', 'xycode').thinkingDriven).toBe(true);
+    expect(registry.resolveAdapterIdentity('openai', 'xycode').strictThinkingValidation).toBe(true);
+    expect(registry.resolveAdapterIdentity('anthropic', 'xycode').baseId).toBe('anthropic');
+    expect(registry.resolveAdapterIdentity('anthropic', 'xycode').thinkingDriven).toBe(true);
+    expect(registry.resolveAdapterIdentity('openai_responses', 'xycode').baseId).toBe(
       'openai_responses',
     );
-    expect(registry.resolveAdapterIdentity('openai_responses', 'kimi').thinkingDriven).toBe(true);
+    expect(registry.resolveAdapterIdentity('openai_responses', 'xycode').thinkingDriven).toBe(true);
   });
 
   it('resolves unregistered pairs to the protocol itself with no vendor trait', () => {
-    const google = registry.resolveAdapterIdentity('google-genai', 'kimi');
+    const google = registry.resolveAdapterIdentity('google-genai', 'xycode');
     expect(google.baseId).toBe('google-genai');
     expect(google.thinkingDriven).toBeUndefined();
     const unknown = registry.resolveAdapterIdentity('openai', 'no-such-vendor');
@@ -123,12 +123,12 @@ describe('resolveAdapterIdentity', () => {
 
 describe('resolveProviderBaseId', () => {
   it('returns the pair registration’s baseProtocol — the protocol itself by construction', () => {
-    expect(registry.resolveProviderBaseId('openai', 'kimi')).toBe('openai');
-    expect(registry.resolveProviderBaseId('anthropic', 'kimi')).toBe('anthropic');
+    expect(registry.resolveProviderBaseId('openai', 'xycode')).toBe('openai');
+    expect(registry.resolveProviderBaseId('anthropic', 'xycode')).toBe('anthropic');
   });
 
   it('returns the protocol itself otherwise', () => {
-    expect(registry.resolveProviderBaseId('google-genai', 'kimi')).toBe('google-genai');
+    expect(registry.resolveProviderBaseId('google-genai', 'xycode')).toBe('google-genai');
     expect(registry.resolveProviderBaseId('openai', 'no-such-vendor')).toBe('openai');
     expect(registry.resolveProviderBaseId('openai')).toBe('openai');
   });
@@ -148,15 +148,15 @@ describe('resolveCapability', () => {
     expect(registry.resolveCapability('anthropic', 'claude-opus-4-1')?.thinking).toBe(true);
   });
 
-  it('kimi declares no vendor-level capability — the base catalog answers instead', () => {
-    expect(registry.resolveCapability('openai', 'kimi-for-coding', 'kimi')).toBeUndefined();
-    expect(registry.resolveCapability('openai', 'gpt-4o', 'kimi')?.image_in).toBe(true);
+  it('xycode declares no vendor-level capability — the base catalog answers instead', () => {
+    expect(registry.resolveCapability('openai', 'xycode-for-coding', 'xycode')).toBeUndefined();
+    expect(registry.resolveCapability('openai', 'gpt-4o', 'xycode')?.image_in).toBe(true);
   });
 });
 
 describe('ProviderCatalogService routes', () => {
-  it('routes kimi+openai to the kimi trait with the video upload media', () => {
-    const resolved = requesterFactory.createRequester(modelWith({ protocol: 'openai', providerType: 'kimi' }));
+  it('routes xycode+openai to the xycode trait with the video upload media', () => {
+    const resolved = requesterFactory.createRequester(modelWith({ protocol: 'openai', providerType: 'xycode' }));
     expect(contentsOf(resolved).model?.spec?.provider).toBe('openai');
     expect(contentsOf(resolved).model?.spec?.name).toBe('wire-model');
     expect(supportsLlmUpload(resolved.request({ content: { messages: [] } }), 'video')).toBe(true);
@@ -183,7 +183,7 @@ describe('ProviderCatalogService routes', () => {
   });
 
   it('keeps stream business codes out of the real HTTP status at the registry boundary', () => {
-    const resolved = requesterFactory.createRequester(modelWith({ protocol: 'openai', providerType: 'kimi' }));
+    const resolved = requesterFactory.createRequester(modelWith({ protocol: 'openai', providerType: 'xycode' }));
     const decodeError = contentsOf(resolved).protocol?.base?.decodeError;
     const rawError = new RawOpenAISDKAPIError(
       429,
@@ -226,8 +226,8 @@ describe('ProviderCatalogService routes', () => {
     });
   });
 
-  it('routes kimi+anthropic with media and explicit beta opt-in', async () => {
-    const resolved = requesterFactory.createRequester(modelWith({ protocol: 'anthropic', providerType: 'kimi' }));
+  it('routes xycode+anthropic with media and explicit beta opt-in', async () => {
+    const resolved = requesterFactory.createRequester(modelWith({ protocol: 'anthropic', providerType: 'xycode' }));
     expect(contentsOf(resolved).model?.spec?.provider).toBe('anthropic');
     expect(supportsLlmUpload(resolved.request({ content: { messages: [] } }), 'video')).toBe(true);
     expect(supportsLlmUpload(resolved.request({ content: { messages: [] } }), 'image')).toBe(true);
@@ -269,7 +269,7 @@ describe('ProviderCatalogService routes', () => {
     }) as typeof fetch);
     const generate = async (providerOptions?: Model['providerOptions']) => {
       const routed = requesterFactory.createRequester(
-        modelWith({ protocol: 'anthropic', providerType: 'kimi', providerOptions }),
+        modelWith({ protocol: 'anthropic', providerType: 'xycode', providerOptions }),
       );
       try {
         for await (const event of streamLlmRequest(
@@ -309,17 +309,17 @@ describe('ProviderCatalogService routes', () => {
 });
 
 describe('resolveProviderEndpoint', () => {
-  it('resolves the kimi endpoint chain from process.env', () => {
-    vi.stubEnv('XY_CODE_API_KEY', 'sk-kimi-env');
-    expect(resolveProviderEndpoint('kimi')).toEqual({
-      apiKey: 'sk-kimi-env',
+  it('resolves the xycode endpoint chain from process.env', () => {
+    vi.stubEnv('XY_CODE_API_KEY', 'sk-xycode-env');
+    expect(resolveProviderEndpoint('xycode')).toEqual({
+      apiKey: 'sk-xycode-env',
       baseUrl: 'https://api.moonshot.ai/v1',
     });
   });
 
   it('reads a caller-supplied env bag instead of process.env', () => {
-    vi.stubEnv('XY_CODE_API_KEY', 'sk-kimi-env');
-    expect(resolveProviderEndpoint('kimi', { XY_CODE_BASE_URL: 'https://example.com/v1' })).toEqual({
+    vi.stubEnv('XY_CODE_API_KEY', 'sk-xycode-env');
+    expect(resolveProviderEndpoint('xycode', { XY_CODE_BASE_URL: 'https://example.com/v1' })).toEqual({
       baseUrl: 'https://example.com/v1',
     });
   });
@@ -352,11 +352,11 @@ describe('resolveProviderEndpoint', () => {
   });
 });
 
-describe('kimi provider definitions', () => {
+describe('xycode provider definitions', () => {
   it('registers one definition per transport, with shared vendor-level facts', () => {
-    const native = getProviderDefinition('kimi', 'openai');
-    const anthropic = getProviderDefinition('kimi', 'anthropic');
-    const responses = getProviderDefinition('kimi', 'openai_responses');
+    const native = getProviderDefinition('xycode', 'openai');
+    const anthropic = getProviderDefinition('xycode', 'anthropic');
+    const responses = getProviderDefinition('xycode', 'openai_responses');
     expect(native?.baseProtocol).toBe('openai');
     expect(native?.requester).toBeDefined();
     expect(anthropic?.baseProtocol).toBe('anthropic');
@@ -375,9 +375,9 @@ describe('kimi provider definitions', () => {
   });
 
   it('answers id-level queries and reports unregistered pairs', () => {
-    expect(getProviderDefinition('kimi')?.baseProtocol).toBe('openai');
-    expect(getProviderDefinitions('kimi')).toHaveLength(3);
-    expect(getProviderDefinition('kimi', 'google-genai')).toBeUndefined();
+    expect(getProviderDefinition('xycode')?.baseProtocol).toBe('openai');
+    expect(getProviderDefinitions('xycode')).toHaveLength(3);
+    expect(getProviderDefinition('xycode', 'google-genai')).toBeUndefined();
   });
 
   it('allows the same id on several protocols but rejects a duplicate (id, baseProtocol) pair', () => {
@@ -399,7 +399,7 @@ describe('kimi provider definitions', () => {
     ).toThrow(/already registered/);
     expect(() =>
       registerProviderDefinition({
-        id: 'kimi',
+        id: 'xycode',
         baseProtocol: 'openai',
       }),
     ).toThrow(/already registered/);

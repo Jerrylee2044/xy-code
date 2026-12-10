@@ -163,7 +163,7 @@ describe('session cron wire persistence', () => {
   });
 
   it('stops the poll timer on dispose without unhandled rejections', async () => {
-    const clockDir = mkdtempSync(join(tmpdir(), 'kimi-cron-dispose-'));
+    const clockDir = mkdtempSync(join(tmpdir(), 'xycode-cron-dispose-'));
     const frozenClockFile = join(clockDir, 'clock.txt');
     writeFileSync(frozenClockFile, String(Date.UTC(2026, 0, 1, 0, 0, 30)));
     const unhandled: unknown[] = [];

@@ -16,22 +16,22 @@ async function main(): Promise<void> {
   }
 
   await harness.setConfig({
-    defaultModel: 'xy-code/kimi-for-coding',
+    defaultModel: 'xy-code/xycode-for-coding',
     thinking: { enabled: true },
     defaultPermissionMode: 'manual',
     defaultPlanMode: false,
     providers: {
       'managed:xy-code': {
-        type: 'kimi',
-        baseUrl: 'https://api.kimi.com/coding/v1',
+        type: 'xycode',
+        baseUrl: 'https://api.xycode.com/coding/v1',
         apiKey: '',
         oauth: { storage: 'file', key: 'oauth/xy-code' },
       },
     },
     models: {
-      'xy-code/kimi-for-coding': {
+      'xy-code/xycode-for-coding': {
         provider: 'managed:xy-code',
-        model: 'kimi-for-coding',
+        model: 'xycode-for-coding',
         maxContextSize: 262144,
         capabilities: ['image_in', 'thinking', 'video_in'],
         displayName: 'XYCode for Coding',
@@ -45,12 +45,12 @@ async function main(): Promise<void> {
     },
     services: {
       moonshotSearch: {
-        baseUrl: 'https://api.kimi.com/coding/v1/search',
+        baseUrl: 'https://api.xycode.com/coding/v1/search',
         apiKey: '',
         oauth: { storage: 'file', key: 'oauth/xy-code' },
       },
       moonshotFetch: {
-        baseUrl: 'https://api.kimi.com/coding/v1/fetch',
+        baseUrl: 'https://api.xycode.com/coding/v1/fetch',
         apiKey: '',
         oauth: { storage: 'file', key: 'oauth/xy-code' },
       },
@@ -60,11 +60,11 @@ async function main(): Promise<void> {
   const configPath = join(homeDir, 'config.toml');
   const text = await readFile(configPath, 'utf-8');
   for (const expected of [
-    'default_model = "xy-code/kimi-for-coding"',
+    'default_model = "xy-code/xycode-for-coding"',
     'default_permission_mode = "manual"',
     '[providers."managed:xy-code"]',
     '[providers."managed:xy-code".oauth]',
-    '[models."xy-code/kimi-for-coding"]',
+    '[models."xy-code/xycode-for-coding"]',
     '[services.moonshot_search]',
   ]) {
     if (!text.includes(expected)) {
@@ -73,7 +73,7 @@ async function main(): Promise<void> {
   }
 
   const reloaded = await harness.getConfig({ reload: true });
-  if (reloaded.defaultModel !== 'xy-code/kimi-for-coding') {
+  if (reloaded.defaultModel !== 'xy-code/xycode-for-coding') {
     throw new Error('reloaded config did not preserve defaultModel');
   }
   if (reloaded.providers['managed:xy-code']?.oauth?.key !== 'oauth/xy-code') {

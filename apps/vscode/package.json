@@ -40,7 +40,7 @@
     "json",
     "autocomplete",
     "moonshot",
-    "kimi",
+    "xycode",
     "moonshot-ai"
   ],
   "pricing": "Free",
@@ -51,37 +51,37 @@
     "configuration": {
       "title": "XY Code",
       "properties": {
-        "kimi.yoloMode": {
+        "xycode.yoloMode": {
           "type": "boolean",
           "default": false,
           "description": "Auto-approve regular tool calls; the agent may still ask questions"
         },
-        "kimi.autosave": {
+        "xycode.autosave": {
           "type": "boolean",
           "default": true,
           "description": "Automatically save files before XY Code reads or writes them"
         },
-        "kimi.enableNewConversationShortcut": {
+        "xycode.enableNewConversationShortcut": {
           "type": "boolean",
           "default": false,
           "description": "Use Cmd/Ctrl+N to start a new conversation when XY Code is focused"
         },
-        "kimi.useCtrlEnterToSend": {
+        "xycode.useCtrlEnterToSend": {
           "type": "boolean",
           "default": false,
           "description": "Use Ctrl/Cmd+Enter to send prompts instead of Enter"
         },
-        "kimi.showThinkingContent": {
+        "xycode.showThinkingContent": {
           "type": "boolean",
           "default": true,
           "description": "Show thinking/reasoning content in the chat UI"
         },
-        "kimi.showThinkingExpanded": {
+        "xycode.showThinkingExpanded": {
           "type": "boolean",
           "default": false,
           "description": "Auto-expand thinking/reasoning sections when shown (requires 'Show Thinking Content' to be enabled)"
         },
-        "kimi.editorContext": {
+        "xycode.editorContext": {
           "type": "string",
           "default": "never",
           "enum": [
@@ -100,62 +100,62 @@
     },
     "commands": [
       {
-        "command": "kimi.clearAllState",
+        "command": "xycode.clearAllState",
         "title": "XY Code: [DEBUG] Clear All State"
       },
       {
-        "command": "kimi.openInTab",
+        "command": "xycode.openInTab",
         "title": "XY Code: Open in New Tab",
         "icon": "$(link-external)"
       },
       {
-        "command": "kimi.openInSideBar",
+        "command": "xycode.openInSideBar",
         "title": "XY Code: Open in Side Panel",
         "icon": "$(layout-sidebar-left)"
       },
       {
-        "command": "kimi.focusInput",
+        "command": "xycode.focusInput",
         "title": "XY Code: Focus Input",
         "icon": "$(edit)"
       },
       {
-        "command": "kimi.insertMention",
+        "command": "xycode.insertMention",
         "title": "XY Code: Insert Current File",
         "icon": "$(mention)"
       },
       {
-        "command": "kimi.newConversation",
+        "command": "xycode.newConversation",
         "title": "XY Code: New Conversation",
         "icon": "$(add)"
       },
       {
-        "command": "kimi.showLogs",
+        "command": "xycode.showLogs",
         "title": "XY Code: Show Logs",
         "icon": "$(output)"
       },
       {
-        "command": "kimi.resetXYCode",
+        "command": "xycode.resetXYCode",
         "title": "XY Code: Reset (in case of any issues/no response)",
         "icon": "$(refresh)"
       },
       {
-        "command": "kimi.logout",
+        "command": "xycode.logout",
         "title": "XY Code: Logout",
         "icon": "$(sign-out)"
       },
       {
-        "command": "kimi.migrateLegacyData",
+        "command": "xycode.migrateLegacyData",
         "title": "XY Code: Migrate Legacy Data"
       }
     ],
     "keybindings": [
       {
-        "command": "kimi.focusInput",
+        "command": "xycode.focusInput",
         "key": "ctrl+shift+k",
         "mac": "cmd+shift+k"
       },
       {
-        "command": "kimi.insertMention",
+        "command": "xycode.insertMention",
         "key": "alt+k",
         "mac": "alt+k",
         "when": "editorTextFocus"
@@ -164,17 +164,17 @@
     "viewsContainers": {
       "activitybar": [
         {
-          "id": "kimi-sidebar",
+          "id": "xycode-sidebar",
           "title": "XY Code",
           "icon": "resources/xy-code-icon.svg"
         }
       ]
     },
     "views": {
-      "kimi-sidebar": [
+      "xycode-sidebar": [
         {
           "type": "webview",
-          "id": "kimi.webview",
+          "id": "xycode.webview",
           "name": "XY Code"
         }
       ]
@@ -182,61 +182,61 @@
     "menus": {
       "view/title": [
         {
-          "command": "kimi.openInTab",
-          "when": "view == kimi.webview",
+          "command": "xycode.openInTab",
+          "when": "view == xycode.webview",
           "group": "navigation"
         },
         {
-          "command": "kimi.newConversation",
-          "when": "view == kimi.webview",
+          "command": "xycode.newConversation",
+          "when": "view == xycode.webview",
           "group": "navigation"
         }
       ],
       "commandPalette": [
         {
-          "command": "kimi.clearAllState",
+          "command": "xycode.clearAllState",
           "when": "isDevelopment"
         },
         {
-          "command": "kimi.openInTab",
+          "command": "xycode.openInTab",
           "when": "true"
         },
         {
-          "command": "kimi.openInSideBar",
+          "command": "xycode.openInSideBar",
           "when": "true"
         },
         {
-          "command": "kimi.focusInput",
+          "command": "xycode.focusInput",
           "when": "true"
         },
         {
-          "command": "kimi.insertMention",
+          "command": "xycode.insertMention",
           "when": "true"
         },
         {
-          "command": "kimi.newConversation",
+          "command": "xycode.newConversation",
           "when": "true"
         },
         {
-          "command": "kimi.showLogs",
+          "command": "xycode.showLogs",
           "when": "true"
         },
         {
-          "command": "kimi.resetXYCode",
+          "command": "xycode.resetXYCode",
           "when": "true"
         },
         {
-          "command": "kimi.logout",
-          "when": "kimi.isLoggedIn"
+          "command": "xycode.logout",
+          "when": "xycode.isLoggedIn"
         },
         {
-          "command": "kimi.migrateLegacyData",
+          "command": "xycode.migrateLegacyData",
           "when": "true"
         }
       ],
       "editor/context": [
         {
-          "command": "kimi.insertMention",
+          "command": "xycode.insertMention",
           "group": "moonshot-ai",
           "when": "editorTextFocus"
         }

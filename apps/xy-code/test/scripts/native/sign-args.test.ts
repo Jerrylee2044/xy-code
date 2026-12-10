@@ -6,17 +6,17 @@ describe('buildCodesignArgs', () => {
   it('returns ad-hoc args for identity "-"', () => {
     const args = buildCodesignArgs({
       identity: '-',
-      executable: '/path/kimi',
+      executable: '/path/xycode',
       entitlementsPath: '/path/entitlements.plist',
       keychainPath: null,
     });
-    expect(args).toEqual(['--sign', '-', '/path/kimi']);
+    expect(args).toEqual(['--sign', '-', '/path/xycode']);
   });
 
   it('returns hardened-runtime args for Developer ID identity', () => {
     const args = buildCodesignArgs({
       identity: 'Developer ID Application: Moonshot AI (ABCD1234)',
-      executable: '/path/kimi',
+      executable: '/path/xycode',
       entitlementsPath: '/path/entitlements.plist',
       keychainPath: '/tmp/sign.keychain-db',
     });
@@ -31,14 +31,14 @@ describe('buildCodesignArgs', () => {
       '--keychain',
       '/tmp/sign.keychain-db',
       '--force',
-      '/path/kimi',
+      '/path/xycode',
     ]);
   });
 
   it('omits --keychain when keychainPath is null but uses Developer ID otherwise', () => {
     const args = buildCodesignArgs({
       identity: 'Developer ID Application: Moonshot AI (ABCD1234)',
-      executable: '/path/kimi',
+      executable: '/path/xycode',
       entitlementsPath: '/path/entitlements.plist',
       keychainPath: null,
     });
@@ -53,12 +53,12 @@ describe('buildAzureSignCommand', () => {
       endpoint: 'https://eus.codesigning.azure.net',
       accountName: 'test-account',
       profileName: 'test-profile',
-      executable: 'C:\\out\\kimi.exe',
+      executable: 'C:\\out\\xycode.exe',
     });
     expect(command).toBe(
       "Invoke-TrustedSigning -Endpoint 'https://eus.codesigning.azure.net' -CertificateProfileName 'test-profile' " +
         "-CodeSigningAccountName 'test-account' -TimestampRfc3161 'http://timestamp.acs.microsoft.com' " +
-        "-TimestampDigest 'SHA256' -FileDigest 'SHA256' -Files 'C:\\out\\kimi.exe'",
+        "-TimestampDigest 'SHA256' -FileDigest 'SHA256' -Files 'C:\\out\\xycode.exe'",
     );
   });
 });

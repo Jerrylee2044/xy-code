@@ -74,7 +74,7 @@ describe('server-v2 worktree inventory', () => {
     expect(listed.items.some((item) => item.path === slashPathOf(root))).toBe(false);
     const product = mine.find((item) => item.path === slashPathOf(path))!;
     expect(product).toMatchObject({
-      name: session.worktree!.branch!.slice('kimi/'.length),
+      name: session.worktree!.branch!.slice('xycode/'.length),
       repo_root: slashPathOf(root),
       workspace_id: workspaceId,
       workspace_name: 'inventory',
@@ -121,7 +121,7 @@ describe('server-v2 worktree inventory', () => {
     gitOutput(cliRoot, 'worktree', 'add', '-q', '-b', 'cli-manual', join(fixture.scratch, 'visibility-cli-wt'));
 
     const base = `http://127.0.0.1:${fixture.server.port}`;
-    const desktopHeaders = { 'x-kimi-caller-client-kind': 'desktop' };
+    const desktopHeaders = { 'x-xycode-caller-client-kind': 'desktop' };
     const listed = (await (
       await authedFetch(fixture.server, base, '/api/v1/worktrees', { headers: desktopHeaders })
     ).json()) as Envelope<{ items: WorktreeWire[] }>;

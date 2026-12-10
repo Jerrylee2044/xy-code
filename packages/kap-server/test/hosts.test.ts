@@ -95,7 +95,7 @@ async function withFakeSsh(
   script: string | ((dir: string) => string),
   run: (ssh: string, dir: string) => Promise<void>,
 ): Promise<void> {
-  const dir = mkdtempSync(join(tmpdir(), 'kimi-fake-ssh-'));
+  const dir = mkdtempSync(join(tmpdir(), 'xycode-fake-ssh-'));
   const ssh = join(dir, 'fake-ssh.mjs');
   const children: { child: ChildProcess; closed: Promise<void> }[] = [];
   fakeSshChildren.set(ssh, children);
@@ -138,12 +138,12 @@ describe('host proxy path', () => {
         origin: 'http://example.test',
         host: '127.0.0.1:58627',
         connection: 'keep-alive',
-        'x-kimi-client-id': 'client',
+        'x-xycode-client-id': 'client',
       }),
     ).toEqual({
       host: '127.0.0.1',
-      'x-kimi-client-id': 'client',
-      'x-kimi-caller-client-kind': undefined,
+      'x-xycode-client-id': 'client',
+      'x-xycode-caller-client-kind': undefined,
     });
   });
 
@@ -151,15 +151,15 @@ describe('host proxy path', () => {
     expect(
       upstreamHeaders(
         {
-          'x-kimi-caller-client-kind': 'acp',
-          'x-kimi-access-channel': 'rc',
+          'x-xycode-caller-client-kind': 'acp',
+          'x-xycode-access-channel': 'rc',
         },
         'desktop',
       ),
     ).toEqual({
       host: '127.0.0.1',
-      'x-kimi-access-channel': 'rc',
-      'x-kimi-caller-client-kind': 'desktop',
+      'x-xycode-access-channel': 'rc',
+      'x-xycode-caller-client-kind': 'desktop',
     });
   });
 });
@@ -172,10 +172,10 @@ describe('host configuration', () => {
   });
 
   it('maps the wire entry to the config entry through one schema', () => {
-    expect(hostWireSchema.parse({ host: 'dev-box', identity_file: '~/.ssh/key', remote_bin: 'kimi' })).toEqual({
+    expect(hostWireSchema.parse({ host: 'dev-box', identity_file: '~/.ssh/key', remote_bin: 'xycode' })).toEqual({
       host: 'dev-box',
       identityFile: '~/.ssh/key',
-      remoteBin: 'kimi',
+      remoteBin: 'xycode',
     });
   });
 
@@ -188,10 +188,10 @@ describe('host configuration', () => {
 
 describe('ssh bootstrap', () => {
   it('quotes the remote binary while keeping home expansion', () => {
-    expect(remoteBinCommand(undefined)).toBe(`"$HOME"/'.xy-code/bin/kimi'`);
-    expect(remoteBinCommand('kimi')).toBe('kimi');
-    expect(remoteBinCommand('/opt/my kimi')).toBe(`'/opt/my kimi'`);
-    expect(remoteXYCodeCommand('kimi', 'server ensure-daemon')).toBe('kimi --version; kimi server ensure-daemon');
+    expect(remoteBinCommand(undefined)).toBe(`"$HOME"/'.xy-code/bin/xycode'`);
+    expect(remoteBinCommand('xycode')).toBe('xycode');
+    expect(remoteBinCommand('/opt/my xycode')).toBe(`'/opt/my xycode'`);
+    expect(remoteXYCodeCommand('xycode', 'server ensure-daemon')).toBe('xycode --version; xycode server ensure-daemon');
   });
 
   it('finds the marker line among shell startup noise', () => {
@@ -206,7 +206,7 @@ describe('ssh bootstrap', () => {
     );
     expect(error.failure).toBe('executor_outdated');
     expect(error.remoteVersion).toBe('0.40.0');
-    expect(error.message).toContain('kimi upgrade');
+    expect(error.message).toContain('xycode upgrade');
     expect(thrown(() => checkBootstrapOutput('0.40.0\n__XY_CODE_ENSURE_DAEMON__{"protocol":0}\n')).remoteVersion).toBe('0.40.0');
   });
 
@@ -217,7 +217,7 @@ describe('ssh bootstrap', () => {
       const error = thrown(() => checkBootstrapOutput(marker(apiLevel)));
       expect(error.failure).toBe('executor_outdated');
       expect(error.remoteVersion).toBe('2.5.2');
-      expect(error.message).toContain('kimi upgrade');
+      expect(error.message).toContain('xycode upgrade');
     }
     expect(checkBootstrapOutput(marker(HOST_API_LEVEL + 1))).toBe(true);
   });
@@ -238,7 +238,7 @@ describe('ssh bootstrap', () => {
     expect(checkBootstrapOutput(`__XY_CODE_ENSURE_DAEMON__{"protocol":${String(HOST_PROTOCOL_VERSION)},"api_level":${String(HOST_API_LEVEL)},"version":"2.0.0"}\n`)).toBe(true);
   });
 
-  it('reports an older kimi without the probe as outdated with its version', () =>
+  it('reports an older xycode without the probe as outdated with its version', () =>
     withFakeSsh(`
 console.log('motd line');
 console.log('0.40.0');
@@ -259,10 +259,10 @@ process.exitCode = 1;
     ['ssh: connect to host dev port 22: Operation timed out', 255, 'connect_timeout'],
     ['user@dev: Permission denied (publickey).', 255, 'authentication_failed'],
     ['Host key verification failed.', 255, 'host_key_changed'],
-    ['bash: kimi: command not found', 127, 'executor_not_found'],
+    ['bash: xycode: command not found', 127, 'executor_not_found'],
     ["error: unknown command 'ensure-daemon'", 1, 'executor_outdated'],
-    ['`kimi server` has been deprecated and no longer works.', 1, 'executor_outdated'],
-    ["error: unknown command 'web'. See 'kimi --help'.", 1, 'executor_outdated'],
+    ['`xycode server` has been deprecated and no longer works.', 1, 'executor_outdated'],
+    ["error: unknown command 'web'. See 'xycode --help'.", 1, 'executor_outdated'],
     ["error: too many arguments for 'web'. Expected 0 arguments but got 1.", 1, 'executor_outdated'],
     ["error: unknown option '--probe'", 1, 'executor_outdated'],
     ['something else', 1, 'unknown'],
@@ -1050,7 +1050,7 @@ describe('jsonl rpc stream', () => {
 
 describe('host management routes', () => {
   it('tests, creates, updates and removes hosts through the real HTTP API', async () => {
-    const home = await mkdtemp(join(tmpdir(), 'kimi-hosts-routes-'));
+    const home = await mkdtemp(join(tmpdir(), 'xycode-hosts-routes-'));
     const server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,
       host: '127.0.0.1',
@@ -1286,8 +1286,8 @@ async function withManagedHostPair(
   fetchImpl: (input: unknown, init?: RequestInit) => Promise<Response>,
   run: (pair: ManagedHostPair) => Promise<void>,
 ): Promise<void> {
-  const localHome = await mkdtemp(join(tmpdir(), 'kimi-host-local-'));
-  const remoteHome = await mkdtemp(join(tmpdir(), 'kimi-host-remote-'));
+  const localHome = await mkdtemp(join(tmpdir(), 'xycode-host-local-'));
+  const remoteHome = await mkdtemp(join(tmpdir(), 'xycode-host-remote-'));
   vi.stubGlobal('fetch', vi.fn(fetchImpl));
   writeFileSync(join(localHome, 'config.toml'), '[hosts.dev]\nhost = "dev"\n');
   const env = { XY_CODE_MODEL_CATALOG_REFRESH_ON_START: '0', XY_CODE_MODEL_CATALOG_REFRESH_INTERVAL_MS: '0' };
@@ -1563,7 +1563,7 @@ describe('stdio rpc transport', () => {
   });
 
   it.skipIf(process.platform === 'win32')('routes HTTP requests and WebSocket frames over a unix domain socket', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'kimi-rpc-sock-'));
+    const dir = mkdtempSync(join(tmpdir(), 'xycode-rpc-sock-'));
     const socketPath = join(dir, 'daemon.sock');
     const app = Fastify();
     app.post('/api/v1/echo', async (req) => ({ body: req.body, host: req.headers.host }));
@@ -1610,7 +1610,7 @@ describe('stdio rpc transport', () => {
   });
 
   it.skipIf(process.platform === 'win32')('drops a cancelled response and keeps serving later requests', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'kimi-rpc-cancel-'));
+    const dir = mkdtempSync(join(tmpdir(), 'xycode-rpc-cancel-'));
     const app = Fastify();
     let started!: () => void;
     const requestStarted = new Promise<void>((resolve) => { started = resolve; });
@@ -1642,7 +1642,7 @@ describe('stdio rpc transport', () => {
   });
 
   it.skipIf(process.platform === 'win32')('stops reading an oversized response and returns 413', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'kimi-rpc-limit-'));
+    const dir = mkdtempSync(join(tmpdir(), 'xycode-rpc-limit-'));
     const app = Fastify();
     app.get('/large', async () => Buffer.alloc(HOST_RPC_MAX_BODY_BYTES + 1));
     const rpcServer = await startUnixRpcServer(join(dir, 'daemon.sock'), {

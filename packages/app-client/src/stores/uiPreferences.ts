@@ -30,7 +30,7 @@ function isUnreachable(error: unknown): boolean {
   return isDaemonNetworkError(error) && error.status === undefined;
 }
 
-export const useUiPreferencesStore = defineStore('kimi.uiPreferences', () => {
+export const useUiPreferencesStore = defineStore('xycode.uiPreferences', () => {
   const mode = ref<UiPreferencesMode>(uiPreferences.mode);
   const synced = ref(!uiPreferences.bound || uiPreferences.mode === 'server');
   const clientId = randomUUID();

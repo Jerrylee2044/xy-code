@@ -31,7 +31,7 @@ describe('context-projector', () => {
         data: {
           type: 'usage.record',
           agentId: 'main',
-          model: 'kimi-k2',
+          model: 'xycode-k2',
           usage: { inputOther: 7, output: 2, inputCacheRead: 1, inputCacheCreation: 3 },
           usageScope: 'prediction',
         },
@@ -50,7 +50,7 @@ describe('context-projector', () => {
     expect(proj.usage.byScope.prediction).toEqual({
       inputOther: 7, output: 2, inputCacheRead: 1, inputCacheCreation: 3,
     });
-    expect(proj.usage.byModel['kimi-k2']).toEqual({
+    expect(proj.usage.byModel['xycode-k2']).toEqual({
       inputOther: 17, output: 7, inputCacheRead: 1, inputCacheCreation: 3,
     });
 

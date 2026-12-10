@@ -114,7 +114,7 @@ describe('MCP authorization card', () => {
 });
 
 describe('GenericTool computer use row', () => {
-  const tool = { name: 'mcp__kimi-cu__get_app_state', arg: '{"mode":"image","app":"com.google.Chrome"}' };
+  const tool = { name: 'mcp__xycode-cu__get_app_state', arg: '{"mode":"image","app":"com.google.Chrome"}' };
 
   it.each([
     ['en', 'Screenshot app'],
@@ -139,9 +139,9 @@ describe('GenericTool computer use row', () => {
   });
 
   const realCalls = [
-    { name: 'mcp__plugin-kimi-cu_mac__list_windows', arg: '{"app":"com.anysphere.sand"}', label: 'List windows', dim: 'com.anysphere.sand' },
-    { name: 'mcp__plugin-kimi-cu_mac__activate_window', arg: '{"pid":67483,"window_id":120281}', label: 'Activate window', dim: undefined },
-    { name: 'mcp__plugin-kimi-cu_mac__get_window_state', arg: '{"pid":67483,"window_id":120281,"include_screenshot":true}', label: 'Get window state', dim: undefined },
+    { name: 'mcp__plugin-xycode-cu_mac__list_windows', arg: '{"app":"com.anysphere.sand"}', label: 'List windows', dim: 'com.anysphere.sand' },
+    { name: 'mcp__plugin-xycode-cu_mac__activate_window', arg: '{"pid":67483,"window_id":120281}', label: 'Activate window', dim: undefined },
+    { name: 'mcp__plugin-xycode-cu_mac__get_window_state', arg: '{"pid":67483,"window_id":120281,"include_screenshot":true}', label: 'Get window state', dim: undefined },
   ];
 
   it.each(realCalls)('shows $label collapsed without raw args', ({ name, arg, label, dim }) => {
@@ -163,7 +163,7 @@ describe('GenericTool computer use row', () => {
   });
 
   it('translates window tool labels and their remaining argument keys in zh', async () => {
-    mount({ name: 'mcp__kimi-cu__get_window_state', arg: '{"include_text":true,"rect":"r"}' }, 'zh');
+    mount({ name: 'mcp__xycode-cu__get_window_state', arg: '{"include_text":true,"rect":"r"}' }, 'zh');
     expect(host.querySelector('.tl-name')?.textContent).toBe('获取窗口状态');
     host.querySelector<HTMLElement>('[aria-expanded="false"]')?.click();
     await nextTick();

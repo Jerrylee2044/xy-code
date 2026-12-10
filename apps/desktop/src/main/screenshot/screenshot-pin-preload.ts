@@ -1,11 +1,11 @@
 import { contextBridge, ipcRenderer } from 'electron';
 
 const CHANNELS = {
-  close: 'kimi:shot-pin-close',
-  ready: 'kimi:shot-pin-ready',
-  resizeEdge: 'kimi:shot-pin-resize-edge',
-  resize: 'kimi:shot-pin-resize',
-  move: 'kimi:shot-pin-move',
+  close: 'xycode:shot-pin-close',
+  ready: 'xycode:shot-pin-ready',
+  resizeEdge: 'xycode:shot-pin-resize-edge',
+  resize: 'xycode:shot-pin-resize',
+  move: 'xycode:shot-pin-move',
 } as const;
 
 contextBridge.exposeInMainWorld('pinBridge', {

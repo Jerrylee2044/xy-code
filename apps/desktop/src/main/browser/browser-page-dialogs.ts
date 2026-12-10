@@ -44,7 +44,7 @@ interface PageHooks {
 
 const FILE_DIALOG_TIMEOUT_MS = 10 * 60_000;
 const USER_INPUT_HOLD_MS = 2_000;
-const PRINT_MARKER = `kimi-print-blocked-${randomUUID()}`;
+const PRINT_MARKER = `xycode-print-blocked-${randomUUID()}`;
 const PRINT_GUARD = `(() => { const debug = console.debug.bind(console); const print = function print() { debug(${JSON.stringify(PRINT_MARKER)}); }; for (const target of [window, Window.prototype]) { try { Object.defineProperty(target, 'print', { value: print, writable: false, configurable: false, enumerable: true }); } catch {} } })()`;
 const PROMPT_RESTORE = `(() => { if (typeof window.prompt === 'function' && window.prompt.name === 'prompt') return; try { const frame = document.createElement('iframe'); (document.documentElement || document).appendChild(frame); const native = frame.contentWindow.prompt; frame.remove(); if (typeof native !== 'function') return; const prompt = native.bind(window); Object.defineProperty(prompt, 'name', { value: 'prompt' }); Object.defineProperty(window, 'prompt', { value: prompt, writable: true, configurable: true, enumerable: true }); } catch {} })()`;
 const PAGE_GUARDS = `${PRINT_GUARD};${PROMPT_RESTORE}`;
@@ -264,7 +264,7 @@ async function handleFileChooser(contents: WebContents, state: PageHooks, params
 
 function handleDebuggerMessage(contents: WebContents, state: PageHooks, method: string, params: Record<string, unknown>): void {
   if (method === 'Page.fileChooserOpened') {
-    void handleFileChooser(contents, state, params as { frameId?: unknown; mode?: string; backendNodeId?: number }).catch(error => log.warn(`[kimi-desktop] browser file chooser failed: ${String(error)}`));
+    void handleFileChooser(contents, state, params as { frameId?: unknown; mode?: string; backendNodeId?: number }).catch(error => log.warn(`[xycode-desktop] browser file chooser failed: ${String(error)}`));
     return;
   }
   if (method === 'Fetch.requestPaused') {
@@ -281,17 +281,17 @@ function handlePausedDocument(contents: WebContents, mainFrameId: string | undef
   const requestId = params['requestId'];
   const post = mainFrameId === undefined ? null : mainFramePostRequest(mainFrameId, params);
   if (post?.data !== undefined && interceptPost?.(post.url, true) === true) {
-    void send(contents, 'Fetch.failRequest', { requestId, errorReason: 'Aborted' }).catch(error => log.warn(`[kimi-desktop] browser POST interception failed: ${String(error)}`));
+    void send(contents, 'Fetch.failRequest', { requestId, errorReason: 'Aborted' }).catch(error => log.warn(`[xycode-desktop] browser POST interception failed: ${String(error)}`));
     onRequested?.(post.url, 'formSubmissionPost', post.data);
     return;
   }
   const url = (params['request'] as { url?: unknown } | undefined)?.url;
   if (post === null && mainFrameId !== undefined && params['frameId'] === mainFrameId && typeof url === 'string' && interceptPost?.(url, false) === true) {
-    void send(contents, 'Fetch.failRequest', { requestId, errorReason: 'Aborted' }).catch(error => log.warn(`[kimi-desktop] browser redirect interception failed: ${String(error)}`));
+    void send(contents, 'Fetch.failRequest', { requestId, errorReason: 'Aborted' }).catch(error => log.warn(`[xycode-desktop] browser redirect interception failed: ${String(error)}`));
     onRequested?.(url, 'redirect');
     return;
   }
-  void send(contents, 'Fetch.continueRequest', { requestId }).catch(error => log.warn(`[kimi-desktop] browser document request could not continue: ${String(error)}`));
+  void send(contents, 'Fetch.continueRequest', { requestId }).catch(error => log.warn(`[xycode-desktop] browser document request could not continue: ${String(error)}`));
 }
 
 function mainFramePostRequest(mainFrameId: string | undefined, params: Record<string, unknown>): { url: string; data?: BrowserNavigationPostData } | null {
@@ -340,7 +340,7 @@ function syncAgentMode(contents: WebContents, state: PageHooks): Promise<void> {
       state.enabling = false;
     }
     state.applied = enabled;
-  }).catch(error => log.warn(`[kimi-desktop] browser dialog interception failed: ${String(error)}`)).finally(() => { state.pending -= 1; });
+  }).catch(error => log.warn(`[xycode-desktop] browser dialog interception failed: ${String(error)}`)).finally(() => { state.pending -= 1; });
   return state.syncing;
 }
 
@@ -354,7 +354,7 @@ function attach(contents: WebContents, state: PageHooks): Promise<void> {
   try {
     ensureBrowserDebugger(contents, 'dialogs');
   } catch (error) {
-    log.warn(`[kimi-desktop] browser dialog debugger could not attach: ${String(error)}`);
+    log.warn(`[xycode-desktop] browser dialog debugger could not attach: ${String(error)}`);
     return Promise.resolve();
   }
   state.applied = false;
@@ -371,7 +371,7 @@ function attach(contents: WebContents, state: PageHooks): Promise<void> {
       state.initialized = true;
       return syncAgentMode(contents, state);
     })
-    .catch(error => log.warn(`[kimi-desktop] browser dialog debugger setup failed: ${String(error)}`))
+    .catch(error => log.warn(`[xycode-desktop] browser dialog debugger setup failed: ${String(error)}`))
     .finally(() => { if (state.initializing === initializing) state.initializing = undefined; });
   state.initializing = initializing;
   return initializing;
@@ -407,7 +407,7 @@ export function installBrowserPageDialogs(contents: WebContents, options: Browse
   contents.on('console-message', (event) => {
     if ((event as { message?: unknown }).message !== PRINT_MARKER) return;
     if (!options.isAgentControlled()) {
-      void contents.executeJavaScriptInIsolatedWorld(BROWSER_ANNOTATION_WORLD, [{ code: 'window.print()' }], true).catch(error => log.warn(`[kimi-desktop] browser print failed: ${String(error)}`));
+      void contents.executeJavaScriptInIsolatedWorld(BROWSER_ANNOTATION_WORLD, [{ code: 'window.print()' }], true).catch(error => log.warn(`[xycode-desktop] browser print failed: ${String(error)}`));
       return;
     }
     pushAgentBrowserNotice(options.browserId, 'The page tried to open the print dialog. Printing is blocked while the browser tool controls the tab; ask the user to print if needed.', { kind: 'print', origin: browserPageOrigin(contents.getURL()) });
@@ -441,7 +441,7 @@ export function watchBrowserNavigationRequests(contents: WebContents, onRequeste
     try {
       ensureBrowserDebugger(contents, 'dialogs');
     } catch (error) {
-      log.warn(`[kimi-desktop] browser navigation debugger could not attach: ${String(error)}`);
+      log.warn(`[xycode-desktop] browser navigation debugger could not attach: ${String(error)}`);
       return;
     }
     mainFrameId = undefined;
@@ -452,7 +452,7 @@ export function watchBrowserNavigationRequests(contents: WebContents, onRequeste
         mainFrameId = mainFrameIdOf(tree);
         initialized = mainFrameId !== undefined;
       })
-      .catch(error => log.warn(`[kimi-desktop] browser navigation debugger setup failed: ${String(error)}`))
+      .catch(error => log.warn(`[xycode-desktop] browser navigation debugger setup failed: ${String(error)}`))
       .finally(() => { initializing = false; });
   };
   contents.on('did-start-navigation', (details) => {

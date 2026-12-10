@@ -106,7 +106,7 @@ async function postWithRc<T>(
   return started.client.rest.request<T>(path, {
     method: 'POST',
     body,
-    headers: { 'x-kimi-access-channel': 'rc' },
+    headers: { 'x-xycode-access-channel': 'rc' },
   });
 }
 

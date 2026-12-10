@@ -109,7 +109,7 @@ describe('background question answer receipts', () => {
         body: 'Wall time: 47.461 seconds\nRun gh auth login device flow and wait for browser authorization completed.',
         createdAt: '2026-10-29T05:23:00.000Z',
         outputFile: {
-          path: '/Users/demo/.kimi/sessions/019a7c40/agents/main/tasks/bash-wcoonksc/output.log',
+          path: '/Users/demo/.xycode/sessions/019a7c40/agents/main/tasks/bash-wcoonksc/output.log',
           bytes: 787,
         },
       },

@@ -51,7 +51,7 @@ function call(operation: string, args: Record<string, unknown> = {}, result?: Re
   return {
     id: `run-call-${serial}`,
     name: 'mcp__desktop_browser__run',
-    arg: JSON.stringify({ protocol: 'kimi.browser/1.0.0', operation, ...args }),
+    arg: JSON.stringify({ protocol: 'xycode.browser/1.0.0', operation, ...args }),
     status,
     output: result === undefined ? undefined : [JSON.stringify({ operation, ...result })],
   };

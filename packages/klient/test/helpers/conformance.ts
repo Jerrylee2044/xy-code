@@ -595,10 +595,10 @@ export function defineKlientConformance(
         sub.dispose();
       }
 
-      const xyCodeId = '__klient_kimi_thinking__';
-      const xyCodeProviderId = '__klient_kimi_provider__';
+      const xyCodeId = '__klient_xycode_thinking__';
+      const xyCodeProviderId = '__klient_xycode_provider__';
       await kosong.addProvider(xyCodeProviderId, {
-        type: 'kimi',
+        type: 'xycode',
         baseUrl: 'https://example.test/v1',
         auth: { method: 'api-key', apiKey: 'conf-key' },
       });
@@ -608,7 +608,7 @@ export function defineKlientConformance(
         xyCodeId,
         {
           provider: xyCodeProviderId,
-          model: 'conf-kimi',
+          model: 'conf-xycode',
           maxContextSize: 4096,
           capabilities: ['thinking'],
           supportEfforts: ['low', 'high'],
@@ -617,13 +617,13 @@ export function defineKlientConformance(
       ]);
       await expect(target.call({}, 'modelService', 'get', [xyCodeId])).resolves.toMatchObject({
         provider: xyCodeProviderId,
-        model: 'conf-kimi',
+        model: 'conf-xycode',
       });
       const configuredModels = (await target.call({}, 'modelService', 'list', [])) as Record<
         string,
         unknown
       >;
-      expect(configuredModels[xyCodeId]).toMatchObject({ provider: xyCodeProviderId, model: 'conf-kimi' });
+      expect(configuredModels[xyCodeId]).toMatchObject({ provider: xyCodeProviderId, model: 'conf-xycode' });
       await expect(
         target.call({}, 'modelResolver', 'setDefaultModel', [xyCodeId]),
       ).resolves.toMatchObject({ default_model: xyCodeId });

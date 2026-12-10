@@ -3,7 +3,7 @@ import type { ChatTurn } from '@xy-code/app-core/client/types';
 import { turnHasOutput } from '../chatTurnRendering';
 
 const MAX_TRACKED_SESSIONS = 64;
-const STORAGE_KEY = 'kimi-web.settled-steer-turns';
+const STORAGE_KEY = 'xycode-web.settled-steer-turns';
 const settledBySession = new Map<string, Set<string>>();
 
 function readStoredMap(): Record<string, string[]> {

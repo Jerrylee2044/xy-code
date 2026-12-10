@@ -737,9 +737,9 @@ describe('messageCopyEntryFor (the shared copy-flavor entry constructor)', () =>
   it('keeps the original target filename when a sent media pill uses a generated label', () => {
     expect(messageCopyEntryFor(
       { attId: 'm2', name: 'Image 2', kind: 'image' },
-      { kind: 'image', name: 'kimi-with-icon.png', fileId: 'f_a', sessionId: 's_1', mediaOrdinal: 2 },
+      { kind: 'image', name: 'xycode-with-icon.png', fileId: 'f_a', sessionId: 's_1', mediaOrdinal: 2 },
     )).toMatchObject({
-      name: 'kimi-with-icon.png',
+      name: 'xycode-with-icon.png',
       mediaOrdinal: 2,
     });
   });

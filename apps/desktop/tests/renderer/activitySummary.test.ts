@@ -46,7 +46,7 @@ describe('summarizeActivity', () => {
 
 describe('summarizeLive', () => {
   it('names the running browser operation instead of the browser in general', () => {
-    const current = tool('mcp__desktop_browser__run', { arg: '{"protocol":"kimi.browser/1.0.0","operation":"tab.reload"}', status: 'running' });
+    const current = tool('mcp__desktop_browser__run', { arg: '{"protocol":"xycode.browser/1.0.0","operation":"tab.reload"}', status: 'running' });
     const s = summarizeLive(t, [tool('mcp__desktop_browser__run'), current], current);
     expect(render([s.current!])).toBe('正在刷新页面');
     expect(render(s.done)).toBe('已执行了 1 次浏览器操作(faint)');

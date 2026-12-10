@@ -35,28 +35,28 @@ describe('server-v2 /api/v1 capabilities', () => {
     expect(body.code).toBe(0);
     const parsed = listCapabilitiesResponseSchema.parse(body.data);
     const ids = parsed.capabilities.map((c) => c.id).toSorted();
-    expect(ids).toEqual(['kimi-cu', 'kimi-webbridge']);
+    expect(ids).toEqual(['xycode-cu', 'xycode-webbridge']);
     for (const capability of parsed.capabilities) {
       expect(capabilityStatusSchema.parse(capability)).toBeTruthy();
       expect(capability.install.running).toBe(false);
     }
-    const xyCodeCu = parsed.capabilities.find((c) => c.id === 'kimi-cu');
+    const xyCodeCu = parsed.capabilities.find((c) => c.id === 'xycode-cu');
     if (process.platform === 'darwin' || (process.platform === 'win32' && process.arch === 'x64')) {
       expect(xyCodeCu?.supported).toBe(true);
     } else {
       expect(xyCodeCu?.supported).toBe(false);
       expect(xyCodeCu?.state).toBe('unsupported');
     }
-    const webbridge = parsed.capabilities.find((c) => c.id === 'kimi-webbridge');
+    const webbridge = parsed.capabilities.find((c) => c.id === 'xycode-webbridge');
     expect(webbridge?.supported).toBe(true);
     expect(webbridge?.steps.find((s) => s.id === 'skill')?.state).toBe('missing');
     expect(webbridge?.steps.find((s) => s.id === 'extension')?.optional).toBe(true);
   });
 
   it('gets a single capability and 40418s on an unknown id', async () => {
-    const { body } = await getJson<unknown>('/api/v1/capabilities/kimi-webbridge');
+    const { body } = await getJson<unknown>('/api/v1/capabilities/xycode-webbridge');
     expect(body.code).toBe(0);
-    expect(capabilityStatusSchema.parse(body.data).id).toBe('kimi-webbridge');
+    expect(capabilityStatusSchema.parse(body.data).id).toBe('xycode-webbridge');
 
     const missing = await getJson<unknown>('/api/v1/capabilities/nope');
     expect(missing.body.code).toBe(40418);
@@ -76,16 +76,16 @@ describe('server-v2 /api/v1 capabilities', () => {
   });
 
   it('rejects bare ids and unknown actions with 40001', async () => {
-    const bare = await postJson<unknown>('/api/v1/capabilities/kimi-cu');
+    const bare = await postJson<unknown>('/api/v1/capabilities/xycode-cu');
     expect(bare.body.code).toBe(40001);
-    const bogus = await postJson<unknown>('/api/v1/capabilities/kimi-cu:uninstall');
+    const bogus = await postJson<unknown>('/api/v1/capabilities/xycode-cu:uninstall');
     expect(bogus.body.code).toBe(40001);
   });
 
   it.skipIf(process.platform === 'darwin' || (process.platform === 'win32' && process.arch === 'x64'))(
-    'rejects kimi-cu install on unsupported platforms with 40925',
+    'rejects xycode-cu install on unsupported platforms with 40925',
     async () => {
-      const { body } = await postJson<unknown>('/api/v1/capabilities/kimi-cu:install');
+      const { body } = await postJson<unknown>('/api/v1/capabilities/xycode-cu:install');
       expect(body.code).toBe(40925);
     },
   );
@@ -94,7 +94,7 @@ describe('server-v2 /api/v1 capabilities', () => {
     const missing = await postJson<unknown>('/api/v1/capabilities/nope:request-permissions');
     expect(missing.body.code).toBe(40418);
 
-    const webbridge = await postJson<unknown>('/api/v1/capabilities/kimi-webbridge:request-permissions');
+    const webbridge = await postJson<unknown>('/api/v1/capabilities/xycode-webbridge:request-permissions');
     expect(webbridge.body.code).toBe(40925);
 
     const { body } = await getJson<unknown>('/api/v1/capabilities');
@@ -105,9 +105,9 @@ describe('server-v2 /api/v1 capabilities', () => {
   });
 
   it.skipIf(process.platform === 'darwin')(
-    'rejects kimi-cu request-permissions off macOS with 40925',
+    'rejects xycode-cu request-permissions off macOS with 40925',
     async () => {
-      const cu = await postJson<unknown>('/api/v1/capabilities/kimi-cu:request-permissions');
+      const cu = await postJson<unknown>('/api/v1/capabilities/xycode-cu:request-permissions');
       expect(cu.body.code).toBe(40925);
     },
   );

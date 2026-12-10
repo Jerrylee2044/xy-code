@@ -187,7 +187,7 @@ describe('workspace boot foreground and follow-up reads', () => {
   it('selects the target and initializes before slow non-target hydration and pinned backfills', async () => {
     const live = deferred<AppSession>();
     const pinned = deferred<'ok'>();
-    storage.set('kimi-web.pinned-sessions', JSON.stringify(['pin']));
+    storage.set('xycode-web.pinned-sessions', JSON.stringify(['pin']));
     api.getSession.mockReturnValue(live.promise);
     const { boot, deps } = setup();
     deps.sessionSelection.backfillPinnedSession.mockReturnValue(pinned.promise);
@@ -347,7 +347,7 @@ describe('workspace boot cancellation', () => {
 
   it.each(['restart', 'cancel', 'reset-list'] as const)('ignores late stale pin outcomes after %s', async (action) => {
     const pinned = deferred<'stale'>();
-    storage.set('kimi-web.pinned-sessions', JSON.stringify(['pin']));
+    storage.set('xycode-web.pinned-sessions', JSON.stringify(['pin']));
     const { boot, deps } = setup();
     deps.sessionSelection.backfillPinnedSession.mockReturnValueOnce(pinned.promise);
     await boot.load();
@@ -364,7 +364,7 @@ describe('workspace boot cancellation', () => {
   });
 
   it('unpins only successful stale outcomes and preserves failed backfills', async () => {
-    storage.set('kimi-web.pinned-sessions', JSON.stringify(['gone', 'offline']));
+    storage.set('xycode-web.pinned-sessions', JSON.stringify(['gone', 'offline']));
     const { boot, deps } = setup();
     deps.sessionSelection.backfillPinnedSession.mockResolvedValueOnce('stale').mockResolvedValueOnce('error');
     await boot.load();

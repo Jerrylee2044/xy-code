@@ -679,7 +679,7 @@ describe('stageNativeUpdate', () => {
     const fetchImpl = mockCdnFetch({ payload: PAYLOAD });
     await expect(
       stageNativeUpdate({
-        version: 'x/../../kimi',
+        version: 'x/../../xycode',
         exePath,
         platform: 'linux',
         arch: 'x64',

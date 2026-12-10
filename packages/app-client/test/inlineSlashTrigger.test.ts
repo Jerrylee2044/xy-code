@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-const KEY = 'kimi-web.inline-slash-trigger';
+const KEY = 'xycode-web.inline-slash-trigger';
 
 function stubStorage(initial: Record<string, string> = {}) {
   const map = new Map(Object.entries(initial));
@@ -36,21 +36,21 @@ describe('useInlineSlashTrigger', () => {
   });
 
   it('shares the setting and persists it across a reload', async () => {
-    const map = stubStorage({ 'kimi-web.draft.s1': 'keep this draft' });
+    const map = stubStorage({ 'xycode-web.draft.s1': 'keep this draft' });
     const first = await import('../src/composables/useInlineSlashTrigger');
     const one = first.useInlineSlashTrigger();
     const two = first.useInlineSlashTrigger();
     one.setInlineSlashTrigger(false);
     expect(two.inlineSlashTrigger.value).toBe(false);
     expect(map.get(KEY)).toBe('0');
-    expect(map.get('kimi-web.draft.s1')).toBe('keep this draft');
+    expect(map.get('xycode-web.draft.s1')).toBe('keep this draft');
 
     vi.resetModules();
     const reloaded = await import('../src/composables/useInlineSlashTrigger');
     expect(reloaded.useInlineSlashTrigger().inlineSlashTrigger.value).toBe(false);
     reloaded.useInlineSlashTrigger().setInlineSlashTrigger(true);
     expect(map.get(KEY)).toBe('1');
-    expect(map.get('kimi-web.draft.s1')).toBe('keep this draft');
+    expect(map.get('xycode-web.draft.s1')).toBe('keep this draft');
   });
 
   it('stays ON after a reload when storage throws', async () => {
@@ -76,7 +76,7 @@ describe('useInlineSlashTrigger', () => {
     const { useInlineSlashTrigger } = await import('../src/composables/useInlineSlashTrigger');
     const { inlineSlashTrigger } = useInlineSlashTrigger();
 
-    window.dispatchEvent(new StorageEvent('storage', { key: 'kimi-web.paste-image-auto-mention', newValue: '1' }));
+    window.dispatchEvent(new StorageEvent('storage', { key: 'xycode-web.paste-image-auto-mention', newValue: '1' }));
     expect(inlineSlashTrigger.value).toBe(true);
 
     window.dispatchEvent(new StorageEvent('storage', { key: KEY, newValue: '0' }));

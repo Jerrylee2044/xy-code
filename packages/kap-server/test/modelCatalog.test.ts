@@ -29,8 +29,8 @@ interface Envelope<T> {
 const CATALOG_TOML = [
   'default_model = "k2"',
   '',
-  '[providers.kimi]',
-  'type = "kimi"',
+  '[providers.xycode]',
+  'type = "xycode"',
   'api_key = "sk-test"',
   'base_url = "https://api.example.test/v1"',
   '',
@@ -38,15 +38,15 @@ const CATALOG_TOML = [
   'type = "openai"',
   '',
   '[models.k2]',
-  'provider = "kimi"',
-  'model = "kimi-k2"',
+  'provider = "xycode"',
+  'model = "xycode-k2"',
   'max_context_size = 131072',
   'display_name = "XYCode K2"',
   'capabilities = ["thinking"]',
   '',
   '[models.turbo]',
-  'provider = "kimi"',
-  'model = "kimi-turbo"',
+  'provider = "xycode"',
+  'model = "xycode-turbo"',
   'max_context_size = 32768',
   'display_name = "XYCode Turbo"',
   '',
@@ -65,7 +65,7 @@ describe('server-v2 /api/v1 model/provider catalog', () => {
   let base: string;
 
   beforeAll(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-model-catalog-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-model-catalog-'));
     server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,
       host: '127.0.0.1',
@@ -148,14 +148,14 @@ describe('server-v2 /api/v1 model/provider catalog', () => {
     expect(body.code).toBe(0);
     expect(body.data.items).toEqual([
       {
-        provider: 'kimi',
+        provider: 'xycode',
         model: 'k2',
         display_name: 'XYCode K2',
         max_context_size: 131072,
         capabilities: ['thinking'],
       },
       {
-        provider: 'kimi',
+        provider: 'xycode',
         model: 'turbo',
         display_name: 'XYCode Turbo',
         max_context_size: 32768,
@@ -209,8 +209,8 @@ describe('server-v2 /api/v1 model/provider catalog', () => {
     expect(list.body.code).toBe(0);
     expect(list.body.data.items).toEqual([
       {
-        id: 'kimi',
-        type: 'kimi',
+        id: 'xycode',
+        type: 'xycode',
         base_url: 'https://api.example.test/v1',
         default_model: 'k2',
         has_api_key: true,
@@ -226,11 +226,11 @@ describe('server-v2 /api/v1 model/provider catalog', () => {
       },
     ]);
 
-    const single = await getJson<unknown>('/api/v1/providers/kimi');
+    const single = await getJson<unknown>('/api/v1/providers/xycode');
     expect(single.body.code).toBe(0);
     expect(single.body.data).toEqual({
-      id: 'kimi',
-      type: 'kimi',
+      id: 'xycode',
+      type: 'xycode',
       base_url: 'https://api.example.test/v1',
       default_model: 'k2',
       has_api_key: true,
@@ -251,7 +251,7 @@ describe('server-v2 /api/v1 model/provider catalog', () => {
     expect(body.data).toEqual({
       default_model: 'turbo',
       model: {
-        provider: 'kimi',
+        provider: 'xycode',
         model: 'turbo',
         display_name: 'XYCode Turbo',
         max_context_size: 32768,

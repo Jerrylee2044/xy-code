@@ -40,31 +40,31 @@ describe('workdirMoveReminder', () => {
     const current = extractProjectAgentsMdFiles(
       new Map([
         ['/Users/alice/.xy-code/AGENTS.md', 'global rules'],
-        ['/Users/alice/.xy-code/worktrees/repo/1126-kimi/AGENTS.md', 'project rules v1'],
+        ['/Users/alice/.xy-code/worktrees/repo/1126-xycode/AGENTS.md', 'project rules v1'],
       ]),
-      '/Users/alice/.xy-code/worktrees/repo/1126-kimi',
+      '/Users/alice/.xy-code/worktrees/repo/1126-xycode',
       globals,
     );
 
     const result = buildWorkdirMovedReminder({
       baseline,
-      currentCwd: '/Users/alice/.xy-code/worktrees/repo/1126-kimi',
-      currentCheckoutRoot: '/Users/alice/.xy-code/worktrees/repo/1126-kimi',
+      currentCwd: '/Users/alice/.xy-code/worktrees/repo/1126-xycode',
+      currentCheckoutRoot: '/Users/alice/.xy-code/worktrees/repo/1126-xycode',
       currentProjectFiles: current,
     });
 
     expect(result).toBeDefined();
     expect(result?.content).toBe(
-      'The current working directory has moved from `/Users/alice/repo` to `/Users/alice/.xy-code/worktrees/repo/1126-kimi`.',
+      'The current working directory has moved from `/Users/alice/repo` to `/Users/alice/.xy-code/worktrees/repo/1126-xycode`.',
     );
     expect(result?.disclosure).toEqual({
       kind: 'workdir_moved',
-      cwd: '/Users/alice/.xy-code/worktrees/repo/1126-kimi',
-      checkoutRoot: '/Users/alice/.xy-code/worktrees/repo/1126-kimi',
+      cwd: '/Users/alice/.xy-code/worktrees/repo/1126-xycode',
+      checkoutRoot: '/Users/alice/.xy-code/worktrees/repo/1126-xycode',
       projectAgentsMd: [
         {
           relativePath: 'AGENTS.md',
-          path: '/Users/alice/.xy-code/worktrees/repo/1126-kimi/AGENTS.md',
+          path: '/Users/alice/.xy-code/worktrees/repo/1126-xycode/AGENTS.md',
           hash: sha256Hex('project rules v1'),
         },
       ],
@@ -77,25 +77,25 @@ describe('workdirMoveReminder', () => {
       '/Users/alice/repo/AGENTS.md': 'main branch rules',
     });
     const current = extractProjectAgentsMdFiles(
-      new Map([['/Users/alice/.xy-code/worktrees/repo/1126-kimi/AGENTS.md', largeRules]]),
-      '/Users/alice/.xy-code/worktrees/repo/1126-kimi',
+      new Map([['/Users/alice/.xy-code/worktrees/repo/1126-xycode/AGENTS.md', largeRules]]),
+      '/Users/alice/.xy-code/worktrees/repo/1126-xycode',
       globals,
     );
 
     const result = buildWorkdirMovedReminder({
       baseline,
-      currentCwd: '/Users/alice/.xy-code/worktrees/repo/1126-kimi',
-      currentCheckoutRoot: '/Users/alice/.xy-code/worktrees/repo/1126-kimi',
+      currentCwd: '/Users/alice/.xy-code/worktrees/repo/1126-xycode',
+      currentCheckoutRoot: '/Users/alice/.xy-code/worktrees/repo/1126-xycode',
       currentProjectFiles: current,
     });
 
     expect(result?.content).toBe(
       [
-        'The current working directory has moved from `/Users/alice/repo` to `/Users/alice/.xy-code/worktrees/repo/1126-kimi`.',
+        'The current working directory has moved from `/Users/alice/repo` to `/Users/alice/.xy-code/worktrees/repo/1126-xycode`.',
         '',
         'The instructions from `/Users/alice/repo/AGENTS.md` no longer apply. The following `AGENTS.md` instructions now apply:',
         '',
-        '<!-- From: /Users/alice/.xy-code/worktrees/repo/1126-kimi/AGENTS.md -->',
+        '<!-- From: /Users/alice/.xy-code/worktrees/repo/1126-xycode/AGENTS.md -->',
         largeRules,
       ].join('\n'),
     );
@@ -104,25 +104,25 @@ describe('workdirMoveReminder', () => {
   it('omits the invalidation clause when AGENTS.md is newly added in the target worktree', () => {
     const baseline = baselineOf('/Users/alice/repo', '/Users/alice/repo', {});
     const current = extractProjectAgentsMdFiles(
-      new Map([['/Users/alice/.xy-code/worktrees/repo/1126-kimi/AGENTS.md', 'added rules']]),
-      '/Users/alice/.xy-code/worktrees/repo/1126-kimi',
+      new Map([['/Users/alice/.xy-code/worktrees/repo/1126-xycode/AGENTS.md', 'added rules']]),
+      '/Users/alice/.xy-code/worktrees/repo/1126-xycode',
       globals,
     );
 
     const result = buildWorkdirMovedReminder({
       baseline,
-      currentCwd: '/Users/alice/.xy-code/worktrees/repo/1126-kimi',
-      currentCheckoutRoot: '/Users/alice/.xy-code/worktrees/repo/1126-kimi',
+      currentCwd: '/Users/alice/.xy-code/worktrees/repo/1126-xycode',
+      currentCheckoutRoot: '/Users/alice/.xy-code/worktrees/repo/1126-xycode',
       currentProjectFiles: current,
     });
 
     expect(result?.content).toBe(
       [
-        'The current working directory has moved from `/Users/alice/repo` to `/Users/alice/.xy-code/worktrees/repo/1126-kimi`.',
+        'The current working directory has moved from `/Users/alice/repo` to `/Users/alice/.xy-code/worktrees/repo/1126-xycode`.',
         '',
         'The following `AGENTS.md` instructions now apply:',
         '',
-        '<!-- From: /Users/alice/.xy-code/worktrees/repo/1126-kimi/AGENTS.md -->',
+        '<!-- From: /Users/alice/.xy-code/worktrees/repo/1126-xycode/AGENTS.md -->',
         'added rules',
       ].join('\n'),
     );
@@ -135,14 +135,14 @@ describe('workdirMoveReminder', () => {
 
     const result = buildWorkdirMovedReminder({
       baseline,
-      currentCwd: '/Users/alice/.xy-code/worktrees/repo/1126-kimi',
-      currentCheckoutRoot: '/Users/alice/.xy-code/worktrees/repo/1126-kimi',
+      currentCwd: '/Users/alice/.xy-code/worktrees/repo/1126-xycode',
+      currentCheckoutRoot: '/Users/alice/.xy-code/worktrees/repo/1126-xycode',
       currentProjectFiles: [],
     });
 
     expect(result?.content).toBe(
       [
-        'The current working directory has moved from `/Users/alice/repo` to `/Users/alice/.xy-code/worktrees/repo/1126-kimi`.',
+        'The current working directory has moved from `/Users/alice/repo` to `/Users/alice/.xy-code/worktrees/repo/1126-xycode`.',
         '',
         'The instructions from `/Users/alice/repo/AGENTS.md` no longer apply.',
       ].join('\n'),

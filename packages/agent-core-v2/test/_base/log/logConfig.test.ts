@@ -16,9 +16,9 @@ import { createScopedTestHost } from '#/_base/di/test';
 
 describe('resolveLoggingConfig', () => {
   it('uses defaults when env is empty', () => {
-    const cfg = resolveLoggingConfig({ homeDir: '/home/kimi', env: {} });
+    const cfg = resolveLoggingConfig({ homeDir: '/home/xycode', env: {} });
     expect(cfg.level).toBe(DEFAULT_LOG_LEVEL);
-    expect(cfg.globalLogPath).toBe('/home/kimi/logs/xy-code.log');
+    expect(cfg.globalLogPath).toBe('/home/xycode/logs/xy-code.log');
     expect(cfg.globalMaxBytes).toBe(DEFAULT_GLOBAL_MAX_BYTES);
     expect(cfg.globalFiles).toBe(DEFAULT_GLOBAL_FILES);
     expect(cfg.sessionMaxBytes).toBe(DEFAULT_SESSION_MAX_BYTES);
@@ -65,7 +65,7 @@ describe('resolveLoggingConfig', () => {
 
 describe('path resolution', () => {
   it('resolves the global log path under homeDir/logs', () => {
-    expect(resolveGlobalLogPath('/home/kimi')).toBe('/home/kimi/logs/xy-code.log');
+    expect(resolveGlobalLogPath('/home/xycode')).toBe('/home/xycode/logs/xy-code.log');
   });
 
   it('resolves the session log path under sessionDir/logs', () => {

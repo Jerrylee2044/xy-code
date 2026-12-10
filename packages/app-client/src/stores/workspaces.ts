@@ -120,7 +120,7 @@ function applyWorkspaceNameOverrides(workspaces: AppWorkspace[]): AppWorkspace[]
   });
 }
 
-export const useWorkspacesStore = defineStore('kimi.workspaces', () => {
+export const useWorkspacesStore = defineStore('xycode.workspaces', () => {
   const workspaces = ref<AppWorkspace[]>([]);
   const storedActiveWorkspaceId = ref<string | null>(loadActiveWorkspace());
   const fsHome = ref<string | null>(null);

@@ -135,7 +135,7 @@ export function operationFailureNotice(
   };
 }
 
-export const useWarningsStore = defineStore('kimi.warnings', () => {
+export const useWarningsStore = defineStore('xycode.warnings', () => {
   const warnings = ref<AppNotice[]>([]);
   const shownSessionWarningKeys = new Map<string, Set<string>>();
   let configWarningKeys = new Set<string>();

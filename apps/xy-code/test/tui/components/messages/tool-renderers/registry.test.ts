@@ -263,7 +263,7 @@ describe('tool-result registry', () => {
   it('WebSearch renders no body when collapsed', () => {
     const renderer = pickResultRenderer('WebSearch');
     const out = joinRender(
-      renderer(call('WebSearch', { query: 'kimi' }), result('1. Alpha\n2. Beta'), ctx),
+      renderer(call('WebSearch', { query: 'xycode' }), result('1. Alpha\n2. Beta'), ctx),
     );
     expect(out.trim()).toBe('');
   });
@@ -552,7 +552,7 @@ const SPILLED_OUTPUT = [
   'tool_name: Grep',
   'tool_call_id: call_1',
   'output_size_chars: 61234',
-  'output_path: /tmp/kimi/tool-output.txt',
+  'output_path: /tmp/xycode/tool-output.txt',
   'next_step: Use Read with output_path to page through the saved output, or Grep to search it.',
   '',
   '[preview: chars [0, 20)]',

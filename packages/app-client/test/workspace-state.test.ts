@@ -288,7 +288,7 @@ function createState(): ExtendedState {
     get experimentalFlags() {
       return configStore().experimentalFlags;
     },
-    workspaceName: 'kimi-web',
+    workspaceName: 'xycode-web',
     connection: 'connected',
     get thinking() {
       return modeStore().thinking;
@@ -855,7 +855,7 @@ describe('mergeWorkspaces', () => {
   });
 });
 
-describe('kimi.workspaces — renameWorkspace', () => {
+describe('xycode.workspaces — renameWorkspace', () => {
   beforeEach(() => {
     apiMock.updateWorkspace.mockReset();
     installStorage(createMemoryStorage());
@@ -915,7 +915,7 @@ describe('kimi.workspaces — renameWorkspace', () => {
   });
 });
 
-describe('kimi.workspaces — addWorkspaceByPath', () => {
+describe('xycode.workspaces — addWorkspaceByPath', () => {
   beforeEach(() => {
     apiMock.addWorkspace.mockReset();
     workspacesStore().resetCreateWorkspaceAttempt();
@@ -4546,7 +4546,7 @@ describe('useWorkspaceState — recency-ordered restore/fork', () => {
   });
 });
 
-describe('kimi.files — searchFiles (fs:suggest with fs:search fallback)', () => {
+describe('xycode.files — searchFiles (fs:suggest with fs:search fallback)', () => {
   beforeEach(() => {
     apiMock.suggestFiles.mockReset();
     apiMock.searchFiles.mockReset();
@@ -5071,7 +5071,7 @@ describe('useWorkspaceState — grouped initial session load (view=by_workspace)
 
   it('keeps a pinned backfill that lands during the background drain', async () => {
     const store = new Map<string, string>([
-      ['kimi-web.pinned-sessions', JSON.stringify(['pin_1'])],
+      ['xycode-web.pinned-sessions', JSON.stringify(['pin_1'])],
     ]);
     vi.stubGlobal('localStorage', {
       getItem: (key: string) => store.get(key) ?? null,

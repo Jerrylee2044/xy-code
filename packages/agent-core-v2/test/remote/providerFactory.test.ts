@@ -378,7 +378,7 @@ describe('SSH password fallback', () => {
     const prompt = vi.fn(async () => 'secret');
     const factory = new RemoteEnvironmentProviderFactory({
       connect,
-      sshPassword: { prompt, askpassCommand: ['/bin/kimi'] },
+      sshPassword: { prompt, askpassCommand: ['/bin/xycode'] },
     });
     const attachment = await factory.attach(fakeHost(baseServices(registry, { config: config.service }), registry));
     const target = registry.current('dev-box')!;
@@ -388,7 +388,7 @@ describe('SSH password fallback', () => {
     expect(connect).toHaveBeenCalledTimes(2);
     expect(connect.mock.calls[0]![0].sshAuth).toBeUndefined();
     expect(connect.mock.calls[1]![0].sshAuth).toEqual({
-      password: 'secret', command: ['/bin/kimi'],
+      password: 'secret', command: ['/bin/xycode'],
     });
 
     produced[0]!.close({ reason: 'offline' });
@@ -416,7 +416,7 @@ describe('SSH password fallback', () => {
     });
     const factory = new RemoteEnvironmentProviderFactory({
       connect,
-      sshPassword: { prompt: async () => undefined, askpassCommand: ['/bin/kimi'] },
+      sshPassword: { prompt: async () => undefined, askpassCommand: ['/bin/xycode'] },
     });
     const attachment = await factory.attach(fakeHost(baseServices(registry), registry));
 

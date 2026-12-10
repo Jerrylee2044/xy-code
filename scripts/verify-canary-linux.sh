@@ -41,8 +41,8 @@ for extension in AppImage deb rpm; do
 done
 for format in deb rpm; do
   grep -q '/usr/share/applications/xy-code-canary.desktop' "$tmp_dir/$format-files"
-  grep -q '/usr/share/metainfo/com.kimi.code.desktop.canary.metainfo.xml' "$tmp_dir/$format-files"
-  if grep -Eq '/usr/share/(applications/xy-code\.desktop|metainfo/com\.kimi\.code\.desktop\.metainfo\.xml)$' "$tmp_dir/$format-files"; then
+  grep -q '/usr/share/metainfo/com.xycode.code.desktop.canary.metainfo.xml' "$tmp_dir/$format-files"
+  if grep -Eq '/usr/share/(applications/xy-code\.desktop|metainfo/com\.xycode\.code\.desktop\.metainfo\.xml)$' "$tmp_dir/$format-files"; then
     echo "Canary package contains stable application metadata"; exit 1
   fi
 done

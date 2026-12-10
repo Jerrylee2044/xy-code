@@ -30,7 +30,7 @@ export const PROVIDERS_SECTION = 'providers';
 
 export const DEFAULT_PROVIDER_SECTION = 'defaultProvider';
 
-export const ENV_MODEL_PROVIDER_KEY = '__kimi_env__';
+export const ENV_MODEL_PROVIDER_KEY = '__xycode_env__';
 
 export const ProviderTypeSchema = z.string();
 

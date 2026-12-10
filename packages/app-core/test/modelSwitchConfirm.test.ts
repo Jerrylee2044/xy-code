@@ -216,13 +216,13 @@ describe('upstreamModelIdFromConfigModels', () => {
   const models = {
     'xy-code/k3': { provider: 'xy-code', model: 'k3' },
     'xy-code/k3-256k': { provider: 'xy-code', model: 'k3-256k' },
-    'free-tokens_kimi/kimi-k3': { provider: 'free-tokens_kimi', model: 'kimi-k3' },
+    'free-tokens_xycode/xycode-k3': { provider: 'free-tokens_xycode', model: 'xycode-k3' },
   };
 
   it('resolves the upstream model id from the alias definition', () => {
     expect(upstreamModelIdFromConfigModels(models, 'xy-code/k3')).toBe('k3');
     expect(upstreamModelIdFromConfigModels(models, 'xy-code/k3-256k')).toBe('k3-256k');
-    expect(upstreamModelIdFromConfigModels(models, 'free-tokens_kimi/kimi-k3')).toBe('kimi-k3');
+    expect(upstreamModelIdFromConfigModels(models, 'free-tokens_xycode/xycode-k3')).toBe('xycode-k3');
   });
 
   it('returns undefined for unknown aliases and malformed entries', () => {

@@ -23,8 +23,8 @@ describe('getDataDir', () => {
   });
 
   it('returns XY_CODE_HOME when set', () => {
-    vi.stubEnv('XY_CODE_HOME', '/tmp/kimi-test-data');
-    expect(getDataDir()).toBe('/tmp/kimi-test-data');
+    vi.stubEnv('XY_CODE_HOME', '/tmp/xycode-test-data');
+    expect(getDataDir()).toBe('/tmp/xycode-test-data');
   });
 
   it('returns XY_CODE_HOME even if it is a relative path', () => {

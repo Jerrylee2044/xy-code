@@ -9,11 +9,11 @@ export default {
   response: {
     headers: { 'x-trace-id': 'trace-anthropic' },
     json: {
-      id: 'msg-kimi',
+      id: 'msg-xycode',
       type: 'message',
       role: 'assistant',
       model: 'test-model',
-      content: [{ type: 'text', text: 'kimi anthropic' }],
+      content: [{ type: 'text', text: 'xycode anthropic' }],
       stop_reason: 'end_turn',
       usage: { input_tokens: 1, output_tokens: 1 },
     },
@@ -26,10 +26,10 @@ export default {
       requestId: 'trace-anthropic',
       message: {
         role: 'assistant',
-        content: [{ type: 'text', text: 'kimi anthropic' }],
+        content: [{ type: 'text', text: 'xycode anthropic' }],
         toolCalls: [],
       },
-      messageId: 'msg-kimi',
+      messageId: 'msg-xycode',
     },
   },
 } satisfies XYCodeAnthropicTransportFixture;

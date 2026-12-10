@@ -76,7 +76,7 @@ describe('managed policy enforcement and resume realignment', () => {
   });
 
   function loadManaged(files: Readonly<Record<string, string>>): IManagedPolicyService {
-    const dir = mkdtempSync(join(tmpdir(), 'kimi-managed-enforce-'));
+    const dir = mkdtempSync(join(tmpdir(), 'xycode-managed-enforce-'));
     tempDirs.push(dir);
     writeTree(dir, files);
     const ix = disposables.add(new TestInstantiationService());

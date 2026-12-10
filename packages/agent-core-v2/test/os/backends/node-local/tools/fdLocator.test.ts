@@ -144,10 +144,10 @@ describe('fd asset mapping', () => {
     expect(getFdAssetName('openharmony', 'x64')).toBeNull();
     expect(getRemoteFdAssetName('openharmony', 'arm64')).toBe(OHOS_FD_ASSET);
     expect(fdArchiveUrl(OHOS_FD_ASSET, () => 'mainland-cn')).toBe(
-      `https://code.kimi.com/xy-code/fd/${OHOS_FD_ASSET}`,
+      `https://code.xycode.com/xy-code/fd/${OHOS_FD_ASSET}`,
     );
     expect(fdArchiveUrl(OHOS_FD_ASSET, () => 'global')).toBe(
-      `https://code.kimi.ai/xy-code/fd/${OHOS_FD_ASSET}`,
+      `https://code.xycode.ai/xy-code/fd/${OHOS_FD_ASSET}`,
     );
   });
 
@@ -162,7 +162,7 @@ describe('fd asset mapping', () => {
     expect(getRemoteFdAssetName('Linux', 'x64')).toBe('fd-v10.4.2-x86_64-unknown-linux-musl.tar.gz');
     expect(getFdAssetName('freebsd', 'x64')).toBeNull();
     expect(fdArchiveUrl('fd-v10.4.2-x86_64-unknown-linux-musl.tar.gz', () => 'global')).toBe(
-      'https://code.kimi.ai/xy-code/fd/fd-v10.4.2-x86_64-unknown-linux-musl.tar.gz',
+      'https://code.xycode.ai/xy-code/fd/fd-v10.4.2-x86_64-unknown-linux-musl.tar.gz',
     );
   });
 
@@ -212,7 +212,7 @@ describe('ensureFdPath probing and platform downloads', () => {
   beforeEach(() => {
     fakeShare = join(
       tmpdir(),
-      `kimi-fd-${String(Date.now())}-${String(Math.random()).slice(2)}`,
+      `xycode-fd-${String(Date.now())}-${String(Math.random()).slice(2)}`,
     );
     mkdirSync(join(fakeShare, 'bin'), { recursive: true });
     savedFetch = globalThis.fetch;
@@ -328,7 +328,7 @@ describe('ensureFdPath OpenHarmony branch', () => {
   beforeEach(() => {
     fakeShare = join(
       tmpdir(),
-      `kimi-fd-ohos-${String(Date.now())}-${String(Math.random()).slice(2)}`,
+      `xycode-fd-ohos-${String(Date.now())}-${String(Math.random()).slice(2)}`,
     );
     mkdirSync(join(fakeShare, 'bin'), { recursive: true });
     savedFetch = globalThis.fetch;
@@ -353,8 +353,8 @@ describe('ensureFdPath OpenHarmony branch', () => {
   });
 
   it.each([
-    { region: 'mainland-cn' as const, cdnBase: 'https://code.kimi.com/xy-code' },
-    { region: 'global' as const, cdnBase: 'https://code.kimi.ai/xy-code' },
+    { region: 'mainland-cn' as const, cdnBase: 'https://code.xycode.com/xy-code' },
+    { region: 'global' as const, cdnBase: 'https://code.xycode.ai/xy-code' },
   ])('enforces the pinned OpenHarmony $region CDN URL and SHA-256 before installing', async ({ region, cdnBase }) => {
     const fetchMock = vi.fn().mockResolvedValue(okResponse(Buffer.from('tampered archive')));
     globalThis.fetch = fetchMock as unknown as typeof fetch;
@@ -572,7 +572,7 @@ describe('ensureFdPath OpenHarmony branch', () => {
 
     expect(resolution).toEqual({ path: remoteBin, source: 'share-bin-downloaded' });
     expect(fetchMock).toHaveBeenCalledWith(
-      `https://code.kimi.ai/xy-code/fd/${OHOS_FD_ASSET}`,
+      `https://code.xycode.ai/xy-code/fd/${OHOS_FD_ASSET}`,
       expect.objectContaining({ signal: expect.any(AbortSignal) }),
     );
     expect(rename).toHaveBeenCalledWith(expect.stringContaining(`${remoteBin}.download-`), remoteBin);

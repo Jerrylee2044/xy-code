@@ -30,7 +30,7 @@ const BRIDGES = new Set([
   'page.element.scroll_into_view',
 ]);
 
-const INVALID_REQUEST_PREFIX = 'Invalid kimi.browser/1.0.0 request';
+const INVALID_REQUEST_PREFIX = 'Invalid xycode.browser/1.0.0 request';
 
 const SNAPSHOT_FAILURES = new Set(['STALE_SNAPSHOT', 'SNAPSHOT_EXPIRED']);
 

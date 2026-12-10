@@ -16,7 +16,7 @@ test('records a KAP first turn at visible stream checkpoints, with a second clie
   const { id } = await kap.createSession();
   const page = () => kap.rest.get<KapTurnsPage>(`/api/v1/sessions/${id}/agents/main/turns`);
   const initial = await page();
-  const meta = await kap.rest.get<{ kimi_agent_protocol_version: string }>('/api/v1/meta');
+  const meta = await kap.rest.get<{ xycode_agent_protocol_version: string }>('/api/v1/meta');
   const recorder = new KapRecorder(id);
   recorder.watch('primary', socket);
   await socket.subscribe(id);
@@ -45,7 +45,7 @@ test('records a KAP first turn at visible stream checkpoints, with a second clie
   const spec = await (await kap.rest.raw('/openapi.json')).json() as { info: { version: string } };
   const recording = recorder.recording({
     serverVersion: spec.info.version,
-    kapVersion: meta.kimi_agent_protocol_version,
+    kapVersion: meta.xycode_agent_protocol_version,
     pages: { primary: { initial, final }, late: { initial: lateInitial, final } },
   });
   await expectGolden(fileURLToPath(new URL('./recordings/first-turn/trace.json', import.meta.url)), recording, {

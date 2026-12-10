@@ -206,8 +206,8 @@ describe('DaemonXYCodeWebApi.updateProvider', () => {
     vi.stubGlobal('fetch', fetchMock);
 
     await makeApi().updateProvider('managed:xy-code', {
-      type: 'kimi',
-      models: [{ model: 'kimi-for-coding', maxContextSize: 262144 }],
+      type: 'xycode',
+      models: [{ model: 'xycode-for-coding', maxContextSize: 262144 }],
     });
 
     const [url] = fetchMock.mock.calls[0] as [string];

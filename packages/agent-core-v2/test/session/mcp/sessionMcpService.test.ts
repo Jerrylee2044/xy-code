@@ -86,7 +86,7 @@ describe('SessionMcpService', () => {
   let environmentServices: IEnvironmentService;
 
   beforeEach(() => {
-    cwd = mkdtempSync(join(tmpdir(), 'kimi-session-mcp-cwd-'));
+    cwd = mkdtempSync(join(tmpdir(), 'xycode-session-mcp-cwd-'));
     disposables = new DisposableStore();
     dirsChanges = disposables.add(new Emitter<void>());
     primaryDirs = {
@@ -341,7 +341,7 @@ describe('SessionMcpService', () => {
   it('uses the project source stdio cwd rather than the session cwd and skips empty overlays', async () => {
     const project = createProject();
     await project.ready;
-    const sessionCwd = mkdtempSync(join(tmpdir(), 'kimi-session-mcp-other-cwd-'));
+    const sessionCwd = mkdtempSync(join(tmpdir(), 'xycode-session-mcp-other-cwd-'));
     try {
       const empty = createSession(project.sources(), {}, { sessionCwd });
       await empty.ready;
@@ -682,7 +682,7 @@ describe('SessionMcpService pre-connect arbitration', () => {
   let environmentServices: IEnvironmentService;
 
   beforeEach(() => {
-    cwd = mkdtempSync(join(tmpdir(), 'kimi-session-arb-cwd-'));
+    cwd = mkdtempSync(join(tmpdir(), 'xycode-session-arb-cwd-'));
     disposables = new DisposableStore();
     sessions = [];
     managers = [];
@@ -842,7 +842,7 @@ describe('SessionMcpService pre-connect arbitration', () => {
       'workspace-only': stdioServer(),
     });
     const managedPolicy = stubManagedPolicyService({
-      mcpPath: '/etc/kimi/code/mcp.json',
+      mcpPath: '/etc/xycode/code/mcp.json',
       mcpServers: { shared: stdioServer(), 'org-only': stdioServer() },
     });
     const spawn = vi.spyOn(HostProcessService.prototype, 'spawn');

@@ -1361,7 +1361,7 @@ describe('WorktreeService', () => {
     });
 
     it('detects initialized git submodules and requires force to remove the worktree', async () => {
-      const subSource = mkdtempSync(join(tmpdir(), 'kimi-sub-source-'));
+      const subSource = mkdtempSync(join(tmpdir(), 'xycode-sub-source-'));
       try {
         git(subSource, 'init', '-q');
         git(subSource, 'config', 'user.email', 'test@example.com');

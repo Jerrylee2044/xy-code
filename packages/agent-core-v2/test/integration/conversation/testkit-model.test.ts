@@ -278,7 +278,7 @@ base('fails an engine test whose agent sends a request without a model', async (
   expect(takeRequestsWithoutModel()).toEqual([expect.stringContaining('api.example.test')]);
 });
 
-test('sends an object parameter schema for empty-schema user tools on the kimi protocol', async ({ agent, model }) => {
+test('sends an object parameter schema for empty-schema user tools on the xycode protocol', async ({ agent, model }) => {
   agent.get(IAgentUserToolService).register({
     name: 'EmptyUserTool',
     description: 'Tool with an empty parameter schema',

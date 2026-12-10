@@ -8,7 +8,7 @@
 
 ### Patch Changes
 
-- [#5741](https://github.com/Jerrylee2044/xy-code/pull/5741) [`7ed0981`](https://github.com/Jerrylee2044/xy-code/commit/7ed09816db7ae7c7887badbed9206d68592c1650) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Bound feedback storage part uploads to five minutes, raise upload URL and completion timeouts to 30s and 60s with bounded completion retries, support per-request proxy dispatchers, retry transient session export file locks while skipping locked non-core files, and report proxy, retry, and skipped-file counters in upload telemetry.
+- [#5741](https://github.com/Jerrylee2044/xy-code/pull/5741) [`7ed0981`](https://github.com/Jerrylee2044/xy-code/commit/7ed09816db7ae7c7887badbed9206d68592c1650) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Bound feedback storage part uploads to five minutes, raise upload URL and completion timeouts to 30s and 60s with bounded completion retries, support per-request proxy dispatchers, retry transient session export file locks while skipping locked non-core files, and report proxy, retry, and skipped-file counters in upload telemetry.
 
 - [#5579](https://github.com/Jerrylee2044/xy-code/pull/5579) [`6c6021b`](https://github.com/Jerrylee2044/xy-code/commit/6c6021b89e556277b9456ab92f8c52e85143178a) Thanks [@Grapedge](https://github.com/Grapedge)! - Add managed OAuth workspace listing and switching endpoints, preserve upstream provider error codes on failed turns and OAuth profile responses, reload rotated OAuth refresh tokens in Remote Control tunnels, and clear cached Remote Control device sessions on workspace switches.
 
@@ -68,6 +68,6 @@
 
 ### Patch Changes
 
-- [#52](https://github.com/Jerrylee2044/xy-code/pull/52) [`064343a`](https://github.com/Jerrylee2044/xy-code/commit/064343a6e565a525fbf38b3a1f70f7ff0235a5ed) - Correct the `X-Msh-Platform` header value to `kimi_code_cli`.
+- [#52](https://github.com/Jerrylee2044/xy-code/pull/52) [`064343a`](https://github.com/Jerrylee2044/xy-code/commit/064343a6e565a525fbf38b3a1f70f7ff0235a5ed) - Correct the `X-Msh-Platform` header value to `xycode_code_cli`.
 
 - [#11](https://github.com/Jerrylee2044/xy-code/pull/11) [`15b018f`](https://github.com/Jerrylee2044/xy-code/commit/15b018fc84a36a9ebde598970e5b44bebe5d68c6) - Surface API-provided error messages during feedback, usage, login, and model setup failures.

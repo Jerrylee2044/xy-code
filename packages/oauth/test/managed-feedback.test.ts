@@ -16,14 +16,14 @@ const SAMPLE_BODY: SubmitFeedbackBody = {
   content: 'great tool',
   version: 'xy-code-0.1.1',
   os: 'Darwin 25.3.0',
-  model: 'xy-code/kimi-for-coding',
+  model: 'xy-code/xycode-for-coding',
   contact: 'test@example.com',
   info: { tool: 'xy-code-cli', env: 'test' },
 };
 
 describe('xyCodeFeedbackUrl', () => {
   it('appends /feedback to the default base URL', () => {
-    expect(xyCodeFeedbackUrl()).toBe('https://api.kimi.com/coding/v1/feedback');
+    expect(xyCodeFeedbackUrl()).toBe('https://api.xycode.com/coding/v1/feedback');
   });
 
   it('honours XY_CODE_BASE_URL and trims trailing slashes', () => {

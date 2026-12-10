@@ -21,7 +21,7 @@ export function showFailureFeedback(kind: DesktopFailureKind, zh: FailureDialogC
   try {
     if (sendFailureToast(kind, url)) return;
   } catch (error) {
-    log.warn(`[kimi-desktop] failure toast failed: ${String(error)}`);
+    log.warn(`[xycode-desktop] failure toast failed: ${String(error)}`);
   }
   showFailureDialog(zh, en, url);
 }
@@ -42,9 +42,9 @@ export function showFailureDialog(zh: FailureDialogCopy, en: FailureDialogCopy, 
     }).then(async ({ response }) => {
       if (copyLink !== undefined && response === 1) await clipboard.writeText(copyLink.url);
     }).catch((error: unknown) => {
-      log.warn(`[kimi-desktop] failure dialog failed: ${String(error)}`);
+      log.warn(`[xycode-desktop] failure dialog failed: ${String(error)}`);
     });
   } catch (error) {
-    log.warn(`[kimi-desktop] failure dialog failed: ${String(error)}`);
+    log.warn(`[xycode-desktop] failure dialog failed: ${String(error)}`);
   }
 }

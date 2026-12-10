@@ -8,7 +8,7 @@ const { t } = useI18n();
 
 withDefaults(defineProps<{ position?: FileTreePosition }>(), { position: 'right' });
 
-const TREE_WIDTH_KEY = 'kimi-web.file-tree-width';
+const TREE_WIDTH_KEY = 'xycode-web.file-tree-width';
 
 function cssWidthToken(name: string, fallback: number): number {
   const raw = getComputedStyle(document.documentElement).getPropertyValue(name).trim();

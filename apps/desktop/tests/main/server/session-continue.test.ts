@@ -51,7 +51,7 @@ function requestedUrls(fetcher: ReturnType<typeof vi.fn>): string[] {
 }
 
 beforeEach(() => {
-  mocks.userData = mkdtempSync(join(tmpdir(), 'kimi-session-continue-'));
+  mocks.userData = mkdtempSync(join(tmpdir(), 'xycode-session-continue-'));
   mocks.version = '1.5.0';
   vi.clearAllMocks();
   vi.useFakeTimers({ toFake: ['Date'] });

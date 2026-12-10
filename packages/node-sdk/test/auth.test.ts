@@ -63,7 +63,7 @@ describe('XYCodeAuthFacade identity notifications', () => {
   let toolkit: ToolkitStub;
 
   beforeEach(async () => {
-    homeDir = await mkdtemp(join(tmpdir(), 'kimi-auth-facade-'));
+    homeDir = await mkdtemp(join(tmpdir(), 'xycode-auth-facade-'));
     configPath = join(homeDir, 'config.toml');
     await writeFile(configPath, '', 'utf8');
     onIdentityChanged = vi.fn<(change: XYCodeAuthIdentityChange) => void>();
@@ -201,7 +201,7 @@ describe('XYCodeAuthFacade telemetry', () => {
   let toolkit: ToolkitStub;
 
   beforeEach(async () => {
-    homeDir = await mkdtemp(join(tmpdir(), 'kimi-auth-facade-tel-'));
+    homeDir = await mkdtemp(join(tmpdir(), 'xycode-auth-facade-tel-'));
     configPath = join(homeDir, 'config.toml');
     await writeFile(configPath, '', 'utf8');
     telemetry = {
@@ -415,13 +415,13 @@ describe('XYCodeAuthFacade inside the harness', () => {
   const oauthKey = resolveXYCodeOAuthKey({ baseUrl: managedBaseUrl });
   const managedProvider = [
     `[providers."${XY_CODE_PROVIDER_NAME}"]`,
-    'type = "kimi"',
+    'type = "xycode"',
     `base_url = "${managedBaseUrl}"`,
     `oauth = { storage = "file", key = "${oauthKey}" }`,
     '',
-    '[models."xy-code/kimi-for-coding"]',
+    '[models."xy-code/xycode-for-coding"]',
     `provider = "${XY_CODE_PROVIDER_NAME}"`,
-    'model = "kimi-for-coding"',
+    'model = "xycode-for-coding"',
     'max_context_size = 262144',
     '',
   ];
@@ -458,7 +458,7 @@ describe('XYCodeAuthFacade inside the harness', () => {
         String(input).endsWith('/models')
           ? new Response(
               JSON.stringify({
-                data: [{ id: 'kimi-for-coding', limit: { context: 262144 }, reasoning: { type: 'both' } }],
+                data: [{ id: 'xycode-for-coding', limit: { context: 262144 }, reasoning: { type: 'both' } }],
               }),
               { status: 200, headers: { 'Content-Type': 'application/json' } },
             )
@@ -468,7 +468,7 @@ describe('XYCodeAuthFacade inside the harness', () => {
   }
 
   beforeEach(async () => {
-    homeDir = await mkdtemp(join(tmpdir(), 'kimi-auth-harness-'));
+    homeDir = await mkdtemp(join(tmpdir(), 'xycode-auth-harness-'));
     configPath = join(homeDir, 'config.toml');
   });
 
@@ -480,7 +480,7 @@ describe('XYCodeAuthFacade inside the harness', () => {
     await writeFile(
       configPath,
       [
-        'default_model = "xy-code/kimi-for-coding"',
+        'default_model = "xy-code/xycode-for-coding"',
         '',
         ...managedProvider,
         '[providers.gateway]',
@@ -581,7 +581,7 @@ describe('XYCodeAuthFacade inside the harness', () => {
 
       const text = await readFile(configPath, 'utf8');
       expect(text.startsWith(header)).toBe(true);
-      expect(parseToml(text)).toMatchObject({ default_model: 'xy-code/kimi-for-coding' });
+      expect(parseToml(text)).toMatchObject({ default_model: 'xy-code/xycode-for-coding' });
     } finally {
       await client.close();
     }
@@ -601,18 +601,18 @@ describe('XYCodeAuthFacade inside the harness', () => {
     try {
       await expect(client.auth.login()).resolves.toMatchObject({
         ok: true,
-        defaultModel: 'xy-code/kimi-for-coding',
+        defaultModel: 'xy-code/xycode-for-coding',
       });
 
       const config = parseToml(await readFile(configPath, 'utf8'));
       expect(config).toMatchObject({
-        default_model: 'xy-code/kimi-for-coding',
+        default_model: 'xy-code/xycode-for-coding',
         providers: {
-          [XY_CODE_PROVIDER_NAME]: { type: 'kimi', base_url: managedBaseUrl },
+          [XY_CODE_PROVIDER_NAME]: { type: 'xycode', base_url: managedBaseUrl },
           gateway: { type: 'openai', base_url: 'https://gateway.example.test/v1' },
         },
         models: {
-          'xy-code/kimi-for-coding': { provider: XY_CODE_PROVIDER_NAME, max_context_size: 262144 },
+          'xy-code/xycode-for-coding': { provider: XY_CODE_PROVIDER_NAME, max_context_size: 262144 },
           'gateway-model': { provider: 'gateway', model: 'gateway-model' },
         },
       });

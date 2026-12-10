@@ -311,7 +311,7 @@ describe('global capture-screenshot shortcut', () => {
     callback?.();
     expect(focus).not.toHaveBeenCalled();
     expect(noteHotkeyTrigger).toHaveBeenCalledWith(true);
-    expect(sendToRenderer).toHaveBeenCalledWith('kimi:screenshot-hotkey', null);
+    expect(sendToRenderer).toHaveBeenCalledWith('xycode:screenshot-hotkey', null);
     expect(showMainWindow).not.toHaveBeenCalled();
   });
 
@@ -323,7 +323,7 @@ describe('global capture-screenshot shortcut', () => {
     register.mock.calls[0]?.[1]?.();
     expect(captureScreenshot).toHaveBeenCalledOnce();
     expect(noteHotkeyTrigger).toHaveBeenCalledWith(false);
-    expect(sendToRenderer).toHaveBeenCalledWith('kimi:screenshot-hotkey', null);
+    expect(sendToRenderer).toHaveBeenCalledWith('xycode:screenshot-hotkey', null);
   });
 
   it('forwards the capture outcome to the renderer on the hotkey-result channel', async () => {
@@ -340,7 +340,7 @@ describe('global capture-screenshot shortcut', () => {
     resolveCapture(result);
     await Promise.resolve();
     await Promise.resolve();
-    expect(sendToRenderer).toHaveBeenCalledWith('kimi:screenshot-hotkey-result', result);
+    expect(sendToRenderer).toHaveBeenCalledWith('xycode:screenshot-hotkey-result', result);
   });
 
   it('does not start a capture while the renderer is not ready to consume the result', async () => {

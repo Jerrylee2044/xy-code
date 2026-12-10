@@ -47,7 +47,7 @@ const WIRE_SESSION: WireSession = {
   activity: 'idle',
   archived: false,
   worktree: {
-    branch: 'kimi/1118-a3f2',
+    branch: 'xycode/1118-a3f2',
     included_local_changes: true,
     setup: {
       status: 'failed',

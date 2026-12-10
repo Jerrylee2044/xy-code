@@ -794,7 +794,7 @@ describe('AgentConversationUndoService', () => {
         mode: 'agent',
         model: 'mock-model',
         protocol: 'openai',
-        provider_type: 'kimi',
+        provider_type: 'xycode',
       },
     });
     expect(ctx.context.history().map((m) => m.role)).toEqual(['user', 'assistant']);
@@ -890,7 +890,7 @@ describe('AgentConversationUndoService', () => {
           mode: 'agent',
           model: 'mock-model',
           protocol: 'openai',
-          provider_type: 'kimi',
+          provider_type: 'xycode',
         },
       });
     } finally {

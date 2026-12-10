@@ -180,7 +180,7 @@ describe('maybeRelaunchWithStagedNativeUpdate', () => {
   let homeDir: string;
 
   beforeEach(async () => {
-    workDir = await mkdtemp(join(tmpdir(), 'kimi-swap-test-'));
+    workDir = await mkdtemp(join(tmpdir(), 'xycode-swap-test-'));
     homeDir = join(workDir, 'home');
     exePath = join(workDir, 'bin', 'xycode');
     await mkdir(join(workDir, 'bin'), { recursive: true });

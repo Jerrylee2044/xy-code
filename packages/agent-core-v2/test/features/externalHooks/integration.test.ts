@@ -174,7 +174,7 @@ function stubProfileCatalog(name = 'default'): ISessionAgentProfileCatalog {
   } as unknown as ISessionAgentProfileCatalog;
 }
 
-function stubModelService(model = 'kimi-test'): IProviderCatalogService {
+function stubModelService(model = 'xycode-test'): IProviderCatalogService {
   return {
     _serviceBrand: undefined,
     getDefaultModelId: () => model,
@@ -1478,7 +1478,7 @@ describe('IExternalHooksRunnerService integration', () => {
           reg.definePartialInstance(ISessionManager, lifecycle.service);
           reg.defineInstance(ISessionMetadata, stubSessionMetadata('My Session'));
           reg.defineInstance(ISessionAgentProfileCatalog, stubProfileCatalog('coder'));
-          reg.defineInstance(IProviderCatalogService, stubModelService('kimi-k2'));
+          reg.defineInstance(IProviderCatalogService, stubModelService('xycode-k2'));
           reg.definePartialInstance(IAgentLifecycleService, { handleOf: () => undefined });
           reg.definePartialInstance(ISessionSubagentService, {
             hooks: createHooks<AgentTaskHooks, keyof AgentTaskHooks>(['onWillStartAgentTask']),
@@ -1512,7 +1512,7 @@ describe('IExternalHooksRunnerService integration', () => {
       expect(readHookLog(path)).toEqual([
         {
           event: 'SessionStart',
-          model: 'kimi-k2',
+          model: 'xycode-k2',
           profile: 'coder',
           sessionTitle: 'My Session',
           clientType: 'test_platform',

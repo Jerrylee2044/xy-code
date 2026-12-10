@@ -29,8 +29,8 @@ describe('local/local on-disk layout (byte compatibility)', () => {
   const homes: string[] = [];
 
   beforeAll(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-layout-home-'));
-    workDir = await mkdtemp(join(tmpdir(), 'kimi-layout-work-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-layout-home-'));
+    workDir = await mkdtemp(join(tmpdir(), 'xycode-layout-work-'));
     homes.push(home, workDir);
     server = await startServer({
       host: '127.0.0.1',

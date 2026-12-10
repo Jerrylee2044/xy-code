@@ -120,7 +120,7 @@ interface GoogleContents {
   readonly contents?: readonly { readonly parts?: readonly { readonly functionResponse?: { readonly id?: string } }[] }[];
 }
 
-export type SequenceProvider = 'kimi' | 'openai' | 'openai_responses' | 'anthropic' | 'google-genai';
+export type SequenceProvider = 'xycode' | 'openai' | 'openai_responses' | 'anthropic' | 'google-genai';
 
 export interface SequenceConfig {
   readonly provider: SequenceProvider;

@@ -68,14 +68,14 @@ describe("legacy migration manager (discovery and migration coordination)", () =
     await writeLegacyConfig(rig.sourceHome);
     const existingSession = join(rig.targetHome, "sessions", "existing", "state.json");
     await mkdir(join(existingSession, ".."), { recursive: true });
-    await writeFile(existingSession, '{"custom":{"imported_from_kimi_cli":true}}');
+    await writeFile(existingSession, '{"custom":{"imported_from_xycode_cli":true}}');
     await writeSharedMarker(rig.sourceHome, rig.targetHome);
 
     const result = await rig.manager.migrateNow();
 
     expect(result.status).toBe("nothing-to-migrate");
     await expect(readFile(existingSession, "utf-8")).resolves.toContain(
-      "imported_from_kimi_cli",
+      "imported_from_xycode_cli",
     );
     await expect(readFile(join(rig.targetHome, "config.toml"), "utf-8")).rejects.toThrow();
   });
@@ -93,9 +93,9 @@ describe("legacy migration manager (discovery and migration coordination)", () =
 
   it("discovers a relative legacy XY_CODE_SHARE_DIR from the workspace and warns about its resolution", async () => {
     const rig = await createRig({
-      legacyEnvironmentVariables: { XY_CODE_SHARE_DIR: "legacy-kimi" },
+      legacyEnvironmentVariables: { XY_CODE_SHARE_DIR: "legacy-xycode" },
     });
-    const shareHome = join(rig.workspaceRoot, "legacy-kimi");
+    const shareHome = join(rig.workspaceRoot, "legacy-xycode");
     await writeLegacyConfig(shareHome);
 
     const discovery = await rig.manager.discover();
@@ -113,10 +113,10 @@ describe("legacy migration manager (discovery and migration coordination)", () =
 
   it("migrates both the default home and the extra legacy XY_CODE_SHARE_DIR source", async () => {
     const rig = await createRig({
-      legacyEnvironmentVariables: { XY_CODE_SHARE_DIR: "legacy-kimi" },
+      legacyEnvironmentVariables: { XY_CODE_SHARE_DIR: "legacy-xycode" },
     });
     await writeLegacyConfig(rig.sourceHome);
-    const shareHome = join(rig.workspaceRoot, "legacy-kimi");
+    const shareHome = join(rig.workspaceRoot, "legacy-xycode");
     await mkdir(join(shareHome, "skills", "example-skill"), { recursive: true });
     await writeFile(
       join(shareHome, "skills", "example-skill", "SKILL.md"),
@@ -165,7 +165,7 @@ describe("legacy migration manager (discovery and migration coordination)", () =
   it("ignores a relative legacy XY_CODE_SHARE_DIR when no workspace can resolve it", async () => {
     const rig = await createRig({
       workspaceRoot: null,
-      legacyEnvironmentVariables: { XY_CODE_SHARE_DIR: "legacy-kimi" },
+      legacyEnvironmentVariables: { XY_CODE_SHARE_DIR: "legacy-xycode" },
     });
 
     const discovery = await rig.manager.discover();
@@ -268,7 +268,7 @@ describe("legacy migration manager (discovery and migration coordination)", () =
     const workDir = rig.workspaceRoot;
     await mkdir(rig.sourceHome, { recursive: true });
     await writeFile(
-      join(rig.sourceHome, "kimi.json"),
+      join(rig.sourceHome, "xycode.json"),
       JSON.stringify({ work_dirs: [{ path: workDir, kaos: "local" }] }),
     );
     const bucket = join(
@@ -436,7 +436,7 @@ async function createRig(options: RigOptions = {}): Promise<{
 }> {
   const root = await mkdtemp(join(tmpdir(), "vscode-legacy-migration-"));
   temporaryRoots.push(root);
-  const sourceHome = join(root, ".kimi");
+  const sourceHome = join(root, ".xycode");
   const targetHome = join(root, ".xy-code");
   const workspaceRoot = join(root, "workspace");
   await mkdir(options.workspaceRoot === null ? root : workspaceRoot, { recursive: true });
@@ -469,7 +469,7 @@ async function writeCorruptLegacySession(
 ): Promise<void> {
   await mkdir(sourceHome, { recursive: true });
   await writeFile(
-    join(sourceHome, "kimi.json"),
+    join(sourceHome, "xycode.json"),
     JSON.stringify({ work_dirs: [{ path: workDir, kaos: "local" }] }),
   );
   const bucket = createHash("md5").update(workDir).digest("hex");

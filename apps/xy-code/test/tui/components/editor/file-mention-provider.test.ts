@@ -85,7 +85,7 @@ describe('FileMentionProvider', () => {
   let extraDirs: string[];
 
   beforeEach(() => {
-    workDir = mkdtempSync(join(tmpdir(), 'kimi-file-mention-'));
+    workDir = mkdtempSync(join(tmpdir(), 'xycode-file-mention-'));
     extraDirs = [];
   });
 
@@ -97,7 +97,7 @@ describe('FileMentionProvider', () => {
   });
 
   function createExtraDir(): string {
-    const extraDir = mkdtempSync(join(tmpdir(), 'kimi-file-mention-extra-'));
+    const extraDir = mkdtempSync(join(tmpdir(), 'xycode-file-mention-extra-'));
     extraDirs.push(extraDir);
     return extraDir;
   }

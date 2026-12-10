@@ -100,21 +100,21 @@ function createCatalog(): Catalog {
         source: './plugins/relative.zip',
       }),
       catalogEntry({
-        id: 'kimi-browser-extension',
+        id: 'xycode-browser-extension',
         displayName: 'XYCode Browser Extension',
-        source: 'https://cdn.example.test/kimi-browser-extension.zip',
+        source: 'https://cdn.example.test/xycode-browser-extension.zip',
         distribution: { category: 'official', weight: 1 },
       }),
       catalogEntry({
-        id: 'kimi-cu',
+        id: 'xycode-cu',
         displayName: 'XYCode Computer Use',
-        source: 'https://cdn.example.test/kimi-cu.zip',
+        source: 'https://cdn.example.test/xycode-cu.zip',
         distribution: { category: 'official', weight: 1 },
       }),
       catalogEntry({
-        id: 'kimi-cu-win',
+        id: 'xycode-cu-win',
         displayName: 'XYCode Computer Use for Windows',
-        source: 'https://cdn.example.test/kimi-cu-win.zip',
+        source: 'https://cdn.example.test/xycode-cu-win.zip',
         distribution: { category: 'official', weight: 1 },
       }),
       catalogEntry({
@@ -159,7 +159,7 @@ describe('server-v2 /api/v1 plugins', () => {
   const createdDirs: string[] = [];
 
   beforeAll(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-plugins-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-plugins-'));
     services = await startXYCodeServices();
     cdn = await startXYCodeServices();
     catalogUrl = `${services.baseUrl}/plugins/marketplace`;
@@ -262,7 +262,7 @@ describe('server-v2 /api/v1 plugins', () => {
   }
 
   async function makePluginDir(id: string, version: string, withCapabilities = false): Promise<string> {
-    const dir = await mkdtemp(join(tmpdir(), `kimi-test-plugin-${id}-`));
+    const dir = await mkdtemp(join(tmpdir(), `xycode-test-plugin-${id}-`));
     createdDirs.push(dir);
     await writeFile(
       join(dir, 'xy-code.plugin.json'),
@@ -588,7 +588,7 @@ describe('server-v2 /api/v1 plugins', () => {
     expect(
       (await call('POST', '/api/v1/plugins', { source: join(home!, 'no-such-plugin-dir') })).body.code,
     ).toBe(40409);
-    const noManifest = await mkdtemp(join(tmpdir(), 'kimi-no-manifest-'));
+    const noManifest = await mkdtemp(join(tmpdir(), 'xycode-no-manifest-'));
     createdDirs.push(noManifest);
     expect((await call('POST', '/api/v1/plugins', { source: noManifest })).body.code).toBe(40001);
   });
@@ -687,9 +687,9 @@ describe('server-v2 /api/v1 plugins', () => {
       'demo-plugin',
       'third-party-plugin',
       'relative-plugin',
-      'kimi-browser-extension',
-      'kimi-cu',
-      'kimi-cu-win',
+      'xycode-browser-extension',
+      'xycode-cu',
+      'xycode-cu-win',
       'meta-plugin',
       'cloud-only',
       'cloud-and-local',
@@ -714,7 +714,7 @@ describe('server-v2 /api/v1 plugins', () => {
       billing: 'free',
       distribution: { user_level: 'pro' },
     });
-    expect(before.body.data.entries.find((entry) => entry.id === 'kimi-browser-extension')?.capability_id).toBeUndefined();
+    expect(before.body.data.entries.find((entry) => entry.id === 'xycode-browser-extension')?.capability_id).toBeUndefined();
 
     useDemoArtifact({ version: '1.0.0' });
     await call('POST', '/api/v1/plugins', {
@@ -806,22 +806,22 @@ describe('server-v2 /api/v1 plugins', () => {
     );
     expect(body.code).toBe(0);
     expect(
-      body.data.entries.find((entry) => entry.id === 'kimi-browser-extension')?.capability_id,
-    ).toBe('kimi-webbridge');
+      body.data.entries.find((entry) => entry.id === 'xycode-browser-extension')?.capability_id,
+    ).toBe('xycode-webbridge');
     const expectedCuId =
       process.platform === 'darwin'
-        ? 'kimi-cu'
+        ? 'xycode-cu'
         : process.platform === 'win32' && process.arch === 'x64'
-          ? 'kimi-cu-win'
+          ? 'xycode-cu-win'
           : undefined;
     const cuIds = body.data.entries
       .map((entry) => entry.id)
-      .filter((id) => id === 'kimi-cu' || id === 'kimi-cu-win');
+      .filter((id) => id === 'xycode-cu' || id === 'xycode-cu-win');
     expect(cuIds).toEqual(expectedCuId === undefined ? [] : [expectedCuId]);
     if (expectedCuId === undefined) return;
     expect(
       body.data.entries.find((entry) => entry.id === expectedCuId)?.capability_id,
-    ).toBe('kimi-cu');
+    ).toBe('xycode-cu');
 
     const cuSource = await makePluginDir(expectedCuId, '0.5.4');
     await call('POST', '/api/v1/plugins', { source: cuSource });
@@ -849,12 +849,12 @@ describe('server-v2 /api/v1 plugins', () => {
     custom = true;
     catalog.plugins.push(
       catalogEntry({
-        id: 'kimi-webbridge',
+        id: 'xycode-webbridge',
         source: 'https://cdn.example.test/legacy-webbridge.zip',
         distribution: { category: 'official', weight: 1 },
       }),
     );
-    const legacySource = await makePluginDir('kimi-webbridge', '1.0.0');
+    const legacySource = await makePluginDir('xycode-webbridge', '1.0.0');
     await call('POST', '/api/v1/plugins', { source: legacySource });
 
     const { body } = await call<{
@@ -867,26 +867,26 @@ describe('server-v2 /api/v1 plugins', () => {
     }>('GET', '/api/v1/plugins/marketplace');
 
     expect(body.code).toBe(0);
-    expect(body.data.entries.map((entry) => entry.id)).not.toContain('kimi-webbridge');
-    expect(body.data.entries.find((entry) => entry.id === 'kimi-browser-extension')).toMatchObject({
-      capability_id: 'kimi-webbridge',
+    expect(body.data.entries.map((entry) => entry.id)).not.toContain('xycode-webbridge');
+    expect(body.data.entries.find((entry) => entry.id === 'xycode-browser-extension')).toMatchObject({
+      capability_id: 'xycode-webbridge',
       installed: { version: '1.0.0', enabled: true },
       update_available: true,
     });
 
-    catalog.plugins = catalog.plugins.filter((entry) => entry['id'] !== 'kimi-browser-extension');
+    catalog.plugins = catalog.plugins.filter((entry) => entry['id'] !== 'xycode-browser-extension');
     const legacyOnly = await call<{ entries: Array<{ id: string }> }>(
       'GET',
       '/api/v1/plugins/marketplace',
     );
     expect(legacyOnly.body.code).toBe(0);
-    expect(legacyOnly.body.data.entries.map((entry) => entry.id)).not.toContain('kimi-webbridge');
+    expect(legacyOnly.body.data.entries.map((entry) => entry.id)).not.toContain('xycode-webbridge');
     const rejected = await call('POST', '/api/v1/plugins', {
-      marketplace_id: 'kimi-webbridge',
+      marketplace_id: 'xycode-webbridge',
       expected_version: '1.0.0',
     });
     expect(rejected.body.code).toBe(40001);
-    expect(rejected.body.msg).toContain('install "kimi-browser-extension" instead');
+    expect(rejected.body.msg).toContain('install "xycode-browser-extension" instead');
 
     await server?.close();
     vi.stubEnv('XY_CODE_PLUGIN_MARKETPLACE_FROM_DEV_SERVER', undefined);
@@ -904,9 +904,9 @@ describe('server-v2 /api/v1 plugins', () => {
     );
     expect(customLegacyOnly.body.code).toBe(0);
     expect(customLegacyOnly.body.data.entries.map((entry) => entry.id)).not.toContain(
-      'kimi-webbridge',
+      'xycode-webbridge',
     );
-    await call('POST', '/api/v1/plugins/kimi-webbridge:remove');
+    await call('POST', '/api/v1/plugins/xycode-webbridge:remove');
   });
 
   it('maps an unreachable custom marketplace to a catalog error', async () => {
@@ -925,7 +925,7 @@ describe('server-v2 /api/v1 plugins', () => {
 
   it('reads local new-protocol catalogs from plain paths and file URLs', async () => {
     await server?.close();
-    const catalogDir = await mkdtemp(join(tmpdir(), 'kimi-local-catalog-'));
+    const catalogDir = await mkdtemp(join(tmpdir(), 'xycode-local-catalog-'));
     createdDirs.push(catalogDir);
     const fileUrlPluginPath = join(catalogDir, 'plugins', 'file.zip');
     const localCatalog = {
@@ -962,7 +962,7 @@ describe('server-v2 /api/v1 plugins', () => {
 
   it('expands tilde paths in local catalogs and entry sources', async () => {
     await server?.close();
-    const fakeHome = await mkdtemp(join(tmpdir(), 'kimi-tilde-home-'));
+    const fakeHome = await mkdtemp(join(tmpdir(), 'xycode-tilde-home-'));
     createdDirs.push(fakeHome);
     await writeFile(
       join(fakeHome, 'marketplace.json'),
@@ -1234,8 +1234,8 @@ describe('server-v2 /api/v1 plugins', () => {
     }>('GET', '/api/v1/plugins/marketplace');
 
     expect(response.body.code).toBe(0);
-    expect(response.body.data.entries.find((entry) => entry.id === 'kimi-browser-extension')?.capability_id)
-      .toBe('kimi-webbridge');
+    expect(response.body.data.entries.find((entry) => entry.id === 'xycode-browser-extension')?.capability_id)
+      .toBe('xycode-webbridge');
   });
 
   it('keeps strict metadata requirements for the managed catalog', async () => {
@@ -1505,7 +1505,7 @@ describe('server-v2 /api/v1 plugins', () => {
 
   it('uses the global region profile and matching OAuth ref for a fresh global home', async () => {
     await server?.close();
-    const emptyHome = await mkdtemp(join(tmpdir(), 'kimi-global-plugin-home-'));
+    const emptyHome = await mkdtemp(join(tmpdir(), 'xycode-global-plugin-home-'));
     createdDirs.push(emptyHome);
     await writeFile(join(emptyHome, 'region'), 'global');
     vi.stubEnv('XY_CODE_PLUGIN_MARKETPLACE_URL', undefined);
@@ -1549,7 +1549,7 @@ describe('server-v2 /api/v1 plugins', () => {
 
   it('prefers provider baseURL over region and explicit env baseURL over provider', async () => {
     await server?.close();
-    const providerHome = await mkdtemp(join(tmpdir(), 'kimi-provider-plugin-home-'));
+    const providerHome = await mkdtemp(join(tmpdir(), 'xycode-provider-plugin-home-'));
     createdDirs.push(providerHome);
     const providerBaseUrl = 'http://provider.example.test/coding/v1/';
     const providerCatalogUrl = 'http://provider.example.test/coding/v1/plugins/marketplace';
@@ -1565,7 +1565,7 @@ describe('server-v2 /api/v1 plugins', () => {
       join(providerHome, 'config.toml'),
       [
         '[providers."managed:xy-code"]',
-        'type = "kimi"',
+        'type = "xycode"',
         `base_url = "${providerBaseUrl}"`,
         '',
         '[providers."managed:xy-code".oauth]',
@@ -1635,7 +1635,7 @@ describe('server-v2 /api/v1 plugins', () => {
 
   it('allows anonymous default catalog access with an empty home', async () => {
     await server?.close();
-    const emptyHome = await mkdtemp(join(tmpdir(), 'kimi-empty-plugin-home-'));
+    const emptyHome = await mkdtemp(join(tmpdir(), 'xycode-empty-plugin-home-'));
     createdDirs.push(emptyHome);
     vi.stubEnv('XY_CODE_PLUGIN_MARKETPLACE_URL', undefined);
     vi.stubEnv('XY_CODE_BASE_URL', services.baseUrl);

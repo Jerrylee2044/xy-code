@@ -187,7 +187,7 @@ describe('server /api/v1/mcp', () => {
   });
 
   async function boot(stub: McpStub): Promise<void> {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v1-mcp-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v1-mcp-'));
     server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,
       host: '127.0.0.1',

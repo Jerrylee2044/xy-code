@@ -36,7 +36,7 @@ describe('bounded panel snapshots', () => {
 
   it('replaces stale state with content-free descriptors when the origin quota is exhausted', () => {
     const storage = memoryStorage(300);
-    storage.values.set('kimi-web.panel-tabs.v1:session', JSON.stringify({ ...snapshot, tabs: [{ type: 'file', payload: { path: '/closed.md' } }] }));
+    storage.values.set('xycode-web.panel-tabs.v1:session', JSON.stringify({ ...snapshot, tabs: [{ type: 'file', payload: { path: '/closed.md' } }] }));
     writePanelSnapshot(storage, 'session', { ...snapshot, tabs: [{ type: 'file', payload: { path: '/new.md', content: 'x'.repeat(1000) } }, snapshot.tabs[1]!] });
     expect(readPanelSnapshot(storage, 'session')).toEqual({ ...snapshot, tabs: [{ type: 'file', payload: { path: '/new.md' } }, snapshot.tabs[1]] });
     expect(storage.setItem).toHaveBeenCalledTimes(2);
@@ -44,7 +44,7 @@ describe('bounded panel snapshots', () => {
 
   it('removes stale state if even minimal descriptors cannot be written', () => {
     const storage = memoryStorage(1);
-    storage.values.set('kimi-web.panel-tabs.v1:session', 'old state');
+    storage.values.set('xycode-web.panel-tabs.v1:session', 'old state');
     writePanelSnapshot(storage, 'session', snapshot);
     expect(storage.values.size).toBe(0);
   });
@@ -103,10 +103,10 @@ it('reclaims old panel keys when unrelated data leaves little origin quota', () 
     storage.values.set(key, value);
   });
   storage.values.set('unrelated', 'x'.repeat(300));
-  storage.values.set('kimi-web.panel-tabs.v1:old', 'x'.repeat(300));
+  storage.values.set('xycode-web.panel-tabs.v1:old', 'x'.repeat(300));
   writePanelSnapshot(storage, 'new', snapshot);
   expect(readPanelSnapshot(storage, 'new')?.tabs).toHaveLength(2);
-  expect(storage.values.has('kimi-web.panel-tabs.v1:old')).toBe(false);
+  expect(storage.values.has('xycode-web.panel-tabs.v1:old')).toBe(false);
   expect(storage.values.has('unrelated')).toBe(true);
 });
 

@@ -281,7 +281,7 @@ export class MigrationScreenComponent extends Container implements Focusable {
       if (r.notices.detectedPlugins.length > 0) {
         lines.push(
           chalk.hex(colors.warning)(
-            `  ⚠ ${r.notices.detectedPlugins.length} kimi-cli plugins — not yet supported for migration`,
+            `  ⚠ ${r.notices.detectedPlugins.length} xycode-cli plugins — not yet supported for migration`,
           ),
         );
       }
@@ -305,7 +305,7 @@ export class MigrationScreenComponent extends Container implements Focusable {
       if (sum.config.wroteSiblingDueToConflict) {
         lines.push(
           chalk.hex(colors.warning)(
-            '  ⚠ config.toml could not be parsed — review config.migrated-from-kimi-cli.toml',
+            '  ⚠ config.toml could not be parsed — review config.migrated-from-xycode-cli.toml',
           ),
         );
         const sc = sum.config.siblingContents;
@@ -326,14 +326,14 @@ export class MigrationScreenComponent extends Container implements Focusable {
       if (sum.config.wroteTuiSibling) {
         lines.push(
           chalk.hex(colors.warning)(
-            '  ⚠ tui.toml conflicted — review tui.migrated-from-kimi-cli.toml',
+            '  ⚠ tui.toml conflicted — review tui.migrated-from-xycode-cli.toml',
           ),
         );
       }
       if (sum.mcp.wroteSiblingDueToConflict) {
         lines.push(
           chalk.hex(colors.warning)(
-            '  ⚠ mcp.json unreadable — review mcp.migrated-from-kimi-cli.json',
+            '  ⚠ mcp.json unreadable — review mcp.migrated-from-xycode-cli.json',
           ),
         );
       }
@@ -367,7 +367,7 @@ export class MigrationScreenComponent extends Container implements Focusable {
       }
       lines.push('');
       lines.push(
-        chalk.hex(colors.textMuted)(` Old data kept at ${this.opts.sourceHome} — kimi-cli still works.`),
+        chalk.hex(colors.textMuted)(` Old data kept at ${this.opts.sourceHome} — xycode-cli still works.`),
       );
     }
     lines.push('');
@@ -381,7 +381,7 @@ export class MigrationScreenComponent extends Container implements Focusable {
     const spinner = SPINNER_FRAMES[this.spinnerFrame] ?? SPINNER_FRAMES[0];
     const lines: string[] = [
       chalk.hex(colors.primary)('─'.repeat(width)),
-      chalk.hex(colors.primary).bold(' Migrating from kimi-cli'),
+      chalk.hex(colors.primary).bold(' Migrating from xycode-cli'),
       '',
     ];
     if (this.progressTotal > 0) {
@@ -411,11 +411,11 @@ export class MigrationScreenComponent extends Container implements Focusable {
     const step = this.currentStep();
     const lines: string[] = [
       chalk.hex(colors.primary)('─'.repeat(width)),
-      chalk.hex(colors.primary).bold(' Migrate from kimi-cli'),
+      chalk.hex(colors.primary).bold(' Migrate from xycode-cli'),
       '',
     ];
     if (this.phase === 'ask1') {
-      lines.push(chalk.hex(colors.text)(' Found an existing kimi-cli installation:'));
+      lines.push(chalk.hex(colors.text)(' Found an existing xycode-cli installation:'));
       lines.push(chalk.hex(colors.textMuted)(`   ${summarizePlan(this.opts.plan)}`));
       lines.push('');
     }

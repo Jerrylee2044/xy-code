@@ -46,7 +46,7 @@ function pickTreeRoot(root: string): void {
   filesStore().selectFileTreeRoot(client.activeWorkspaceId.value, treeRoots.value, root, cwd.value);
 }
 
-const TREE_OPEN_KEY = 'kimi-web.file-tree-open';
+const TREE_OPEN_KEY = 'xycode-web.file-tree-open';
 const treeOpen = ref(safeGetString(TREE_OPEN_KEY) !== '0');
 watch(treeOpen, (open) => {
   safeSetString(TREE_OPEN_KEY, open ? '1' : '0');

@@ -71,7 +71,7 @@ describe('FeedbackService', () => {
     const svc = service({
       providers: {
         acme: {
-          type: 'kimi',
+          type: 'xycode',
           baseUrl: 'https://registry.example.test/v1',
           apiKey: 'YOUR_API_KEY',
           feedbackUrl: at('/registry/v1/feedback'),
@@ -97,13 +97,13 @@ describe('FeedbackService', () => {
       defaultProvider: 'fallback-provider',
       providers: {
         'fallback-provider': {
-          type: 'kimi',
+          type: 'xycode',
           baseUrl: 'https://fallback.example.test/v1',
           apiKey: 'YOUR_API_KEY',
           feedbackUrl: at('/fallback/v1/feedback'),
         },
         'primary-provider': {
-          type: 'kimi',
+          type: 'xycode',
           baseUrl: 'https://primary.example.test/v1',
           apiKey: 'YOUR_API_KEY',
           feedbackUrl: at('/primary/v1/feedback'),
@@ -144,7 +144,7 @@ describe('FeedbackService', () => {
           env: { OPENAI_API_KEY: 'YOUR_ENV_API_KEY' },
         },
         [XY_CODE_PROVIDER_NAME]: {
-          type: 'kimi',
+          type: 'xycode',
           baseUrl: at('/managed/v1'),
           oauth: { storage: 'file', key: 'oauth/xy-code' },
         },
@@ -170,7 +170,7 @@ describe('FeedbackService', () => {
     const svc = service({
       providers: {
         acme: {
-          type: 'kimi',
+          type: 'xycode',
           baseUrl: 'https://registry.example.test/v1',
           feedbackUrl: at('/registry/v1/feedback'),
           oauth: { storage: 'file', key: 'oauth/acme' },
@@ -193,7 +193,7 @@ describe('FeedbackService', () => {
       providers: {
         acme: { type: 'openai', baseUrl: 'https://registry.example.test/v1', apiKey: 'YOUR_API_KEY' },
         [XY_CODE_PROVIDER_NAME]: {
-          type: 'kimi',
+          type: 'xycode',
           baseUrl: at('/managed/v1'),
           oauth: { storage: 'file', key: 'oauth/xy-code' },
         },
@@ -248,7 +248,7 @@ describe('FeedbackService', () => {
       const svc = service({
         providers: {
           acme: {
-            type: 'kimi',
+            type: 'xycode',
             baseUrl: 'https://registry.example.test/v1',
             apiKey: 'YOUR_API_KEY',
             feedbackUrl: at('/registry/v1/feedback'),
@@ -307,7 +307,7 @@ describe('FeedbackService', () => {
     const svc = service({
       providers: {
         acme: {
-          type: 'kimi',
+          type: 'xycode',
           baseUrl: 'https://registry.example.test/v1',
           apiKey: 'YOUR_API_KEY',
           feedbackUrl: at('/registry/v1/feedback'),
@@ -334,7 +334,7 @@ describe('FeedbackService', () => {
       const svc = service({
         providers: {
           acme: {
-            type: 'kimi',
+            type: 'xycode',
             baseUrl: 'https://registry.example.test/v1',
             apiKey: 'YOUR_API_KEY',
             feedbackUrl: at('/registry/v1/feedback'),

@@ -17,7 +17,7 @@ const {
   logMock: { info: vi.fn(), error: vi.fn() },
   systemMetricsMock: { start: vi.fn(), stop: vi.fn() },
   nativeThemeMock: { shouldUseDarkColors: false },
-  resolveXYCodeHomeMock: vi.fn((): string => '/tmp/kimi-telemetry-test'),
+  resolveXYCodeHomeMock: vi.fn((): string => '/tmp/xycode-telemetry-test'),
   shouldReportFirstLaunchMock: vi.fn((): boolean => false),
   markFirstLaunchReportedMock: vi.fn(),
 }));
@@ -285,7 +285,7 @@ describe('super properties injection', () => {
     nativeThemeMock.shouldUseDarkColors = false;
     setRuntimeLocale(undefined);
     resetDaysSinceInstallCacheForTests();
-    homeDir = await mkdtemp(join(tmpdir(), 'kimi-telemetry-'));
+    homeDir = await mkdtemp(join(tmpdir(), 'xycode-telemetry-'));
     resolveXYCodeHomeMock.mockReturnValue(homeDir);
   });
 

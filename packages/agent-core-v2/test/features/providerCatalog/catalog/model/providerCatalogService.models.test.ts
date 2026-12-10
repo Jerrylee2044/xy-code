@@ -9,7 +9,7 @@ describe('models TOML transforms', () => {
     const from = modelsFromToml({
       k1: {
         provider: 'moonshot',
-        model: 'kimi-k2',
+        model: 'xycode-k2',
         max_context_size: 262144,
         max_output_size: 8192,
         display_name: 'K2',
@@ -23,7 +23,7 @@ describe('models TOML transforms', () => {
     }) as Record<string, Record<string, unknown>>;
     expect(from['k1']).toEqual({
       provider: 'moonshot',
-      model: 'kimi-k2',
+      model: 'xycode-k2',
       maxContextSize: 262144,
       maxOutputSize: 8192,
       displayName: 'K2',
@@ -38,7 +38,7 @@ describe('models TOML transforms', () => {
     const back = modelsToToml(from, undefined) as Record<string, Record<string, unknown>>;
     expect(back['k1']).toEqual({
       provider: 'moonshot',
-      model: 'kimi-k2',
+      model: 'xycode-k2',
       max_context_size: 262144,
       max_output_size: 8192,
       display_name: 'K2',
@@ -69,7 +69,7 @@ describe('ProviderCatalogService', () => {
     await Promise.resolve();
     expect(ready).toBe(false);
 
-    service.loadModelRecords({ k1: { model: 'kimi-k2', maxContextSize: 262144 } }, 'k1');
+    service.loadModelRecords({ k1: { model: 'xycode-k2', maxContextSize: 262144 } }, 'k1');
     await Promise.resolve();
     expect(ready).toBe(false);
     service.loadProviderConfigs({}, undefined);
@@ -89,7 +89,7 @@ describe('ProviderCatalogService', () => {
       events.push({ added: e.added, removed: e.removed, changed: e.changed }),
     );
 
-    const k1: ModelRecord = { provider: 'moonshot', model: 'kimi-k2', maxContextSize: 262144 };
+    const k1: ModelRecord = { provider: 'moonshot', model: 'xycode-k2', maxContextSize: 262144 };
     await service.setModelRecord('k1', k1);
     expect(service.getModelRecord('k1')).toEqual(k1);
     expect(service.listModelRecords()).toEqual({ k1 });
@@ -117,7 +117,7 @@ describe('ProviderCatalogService', () => {
   });
 
   it('fires the pointer event only on real pointer changes', async () => {
-    const service = createService({ k1: { model: 'kimi-k2' } });
+    const service = createService({ k1: { model: 'xycode-k2' } });
     const pointerEvents: Array<string | undefined> = [];
     service.onDidChangeDefaultModel((e) => pointerEvents.push(e.id));
 

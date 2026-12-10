@@ -114,10 +114,10 @@ async function trustWorkspaceIn(window: Page): Promise<void> {
 
 async function seedRenderer(window: Page, origin: string, workspace: string | null, onboarded: boolean): Promise<void> {
   await window.evaluate(async ([serverOrigin, root, done]) => {
-    if (done) localStorage.setItem('kimi-web.onboarded', '1');
-    localStorage.setItem('kimi-locale', 'en');
-    localStorage.setItem('kimi-web.notify-enabled', '0');
-    localStorage.setItem('kimi-web.notify-sound', '0');
+    if (done) localStorage.setItem('xycode-web.onboarded', '1');
+    localStorage.setItem('xycode-locale', 'en');
+    localStorage.setItem('xycode-web.notify-enabled', '0');
+    localStorage.setItem('xycode-web.notify-sound', '0');
     if (root === null) return;
     await fetch(`${serverOrigin}/api/v1/workspaces`, {
       method: 'POST',
@@ -145,7 +145,7 @@ export const test = base.extend<Options & Fixtures>({
 
   // eslint-disable-next-line no-empty-pattern
   scratch: async ({}, use, testInfo) => {
-    const dir = await realpath(await mkdtemp(join(tmpdir(), 'kimi-desktop-e2e-')));
+    const dir = await realpath(await mkdtemp(join(tmpdir(), 'xycode-desktop-e2e-')));
     await use(dir);
     if (testInfo.status === testInfo.expectedStatus) {
       await removeDirectory(dir);
@@ -251,14 +251,14 @@ export const test = base.extend<Options & Fixtures>({
       const report = await electron
         .evaluate(() => {
           const state = globalThis as {
-            __kimiE2eNativeCalls?: NativeCall[];
-            __kimiE2eFocusRequests?: string[];
-            __kimiE2eScriptedAnswers?: Array<{ api: string }>;
+            __xycodeE2eNativeCalls?: NativeCall[];
+            __xycodeE2eFocusRequests?: string[];
+            __xycodeE2eScriptedAnswers?: Array<{ api: string }>;
           };
           return {
-            nativeCalls: state.__kimiE2eNativeCalls ?? [],
-            focusRequests: state.__kimiE2eFocusRequests ?? [],
-            unusedAnswers: (state.__kimiE2eScriptedAnswers ?? []).map(entry => entry.api),
+            nativeCalls: state.__xycodeE2eNativeCalls ?? [],
+            focusRequests: state.__xycodeE2eFocusRequests ?? [],
+            unusedAnswers: (state.__xycodeE2eScriptedAnswers ?? []).map(entry => entry.api),
           };
         })
         .catch(() => ({ nativeCalls: [] as NativeCall[], focusRequests: [] as string[], unusedAnswers: [] as string[] }));
@@ -335,7 +335,7 @@ export const test = base.extend<Options & Fixtures>({
             const errors: string[] = [];
             if (settled === 'timeout') errors.push(`Playwright did not settle ${CLOSE_TIMEOUT_MS} ms after Electron exited (exit code ${child.exitCode}, signal ${child.signalCode}) and its pipes were closed.`);
             if (leftovers.length > 0) errors.push(`Electron exited but left processes running; they were killed: ${leftovers.join(', ')}`);
-            const blocked = [...launch.output.join('').matchAll(/\[kimi-e2e\] blocked native (\S+): ([^\n]*)/g)];
+            const blocked = [...launch.output.join('').matchAll(/\[xycode-e2e\] blocked native (\S+): ([^\n]*)/g)];
             record({ nativeCalls: blocked.map(match => ({ api: match[1]!, detail: match[2]! })), unusedAnswers: [], closeError: errors.length > 0 ? errors.join('\n') : null, leftovers });
           }
           return child.exitCode;
@@ -413,7 +413,7 @@ export const test = base.extend<Options & Fixtures>({
       for (const entry of entries) counts.set(entry, (counts.get(entry) ?? 0) + 1);
       const summary = [...counts].map(([entry, count]) => `${entry} x${count}`).join(', ');
       testInfo.annotations.push({ type, description: summary });
-      process.stderr.write(`[kimi-e2e] ${testInfo.title}: ${type}: ${summary}\n`);
+      process.stderr.write(`[xycode-e2e] ${testInfo.title}: ${type}: ${summary}\n`);
     }
     if (!passed || rendererErrors.length > 0 || closeErrors.length > 0 || nativeCalls.length > 0 || unusedAnswers.length > 0) {
       await attachLog(testInfo, 'renderer-errors', rendererErrors.map(error => error + '\n'));

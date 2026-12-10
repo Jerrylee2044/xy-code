@@ -306,7 +306,7 @@ describe('fake XYCode services: device sign-in', () => {
     const workspaces = await get('/workspaces');
     const refused = await get('/me', 'other');
 
-    expect(await models.json()).toEqual({ data: [{ id: 'kimi-testkit', display_name: 'XYCode testkit', limit: { context: 131072 } }] });
+    expect(await models.json()).toEqual({ data: [{ id: 'xycode-testkit', display_name: 'XYCode testkit', limit: { context: 131072 } }] });
     expect(await profile.json()).toEqual({ user_id: 'testkit-user', nickname: 'Testkit User', status: 'active', user_level: 20, user_level_name: 'Member' });
     expect(await workspaces.json()).toEqual({ workspaces: [{ type: 'personal', current: true, user: { nickname: 'Testkit User' }, roles: [] }] });
     expect(refused.status).toBe(401);
@@ -492,7 +492,7 @@ describe('fake XYCode services: model calls', () => {
     const expired = await chat(services, 'signed-in');
 
     expect(answered.status).toBe(200);
-    expect(await answered.json()).toMatchObject({ object: 'chat.completion', model: 'kimi-testkit' });
+    expect(await answered.json()).toMatchObject({ object: 'chat.completion', model: 'xycode-testkit' });
     expect(expired.status).toBe(401);
     expect(model.requests()).toHaveLength(1);
     expect(services.requests('model').map((request) => request.authorization)).toEqual(['Bearer signed-in', 'Bearer signed-in']);

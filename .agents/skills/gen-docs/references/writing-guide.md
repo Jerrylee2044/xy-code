@@ -184,9 +184,9 @@ Body…
 
 发布之前，确认下面这些值和文档其他部分一致：
 
-- **Base URL**：与 [XYCode 平台规则](../../../../docs/AGENTS.md#kimi-平台规则) 里的表格一致
+- **Base URL**：与 [XYCode 平台规则](../../../../docs/AGENTS.md#xycode-平台规则) 里的表格一致
 - **升级命令**：与对应语言的入门指南一致（[中文](../../../../docs/zh/guides/getting-started.md) / [English](../../../../docs/en/guides/getting-started.md)）
-- **模型 ID**：用 `kimi-for-coding`，不用带版本号的模型名
+- **模型 ID**：用 `xycode-for-coding`，不用带版本号的模型名
 - **登录命令**：`/login`，不是 `/setup`
 - **产品全称**：**XY Code CLI** 或 **XY Code for VS Code**，绝不能写成「XYCode CLI」
-- **平台 URL**：XY Code 平台用 `api.kimi.com/coding/…`；Open Platform 用 `api.moonshot.cn/v1`，两者绝不能混用
+- **平台 URL**：XY Code 平台用 `api.xycode.com/coding/…`；Open Platform 用 `api.moonshot.cn/v1`，两者绝不能混用

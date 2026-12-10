@@ -29,7 +29,7 @@ test('exposes the configured model alias and sends the wire model name through i
 });
 
 const PROVIDERS: ReadonlyArray<{ readonly type: FakeProviderType; readonly protocol: ProtocolName; readonly path: RegExp }> = [
-  { type: 'kimi', protocol: 'openai', path: /^\/v1\/chat\/completions$/ },
+  { type: 'xycode', protocol: 'openai', path: /^\/v1\/chat\/completions$/ },
   { type: 'openai', protocol: 'openai', path: /^\/v1\/chat\/completions$/ },
   { type: 'anthropic', protocol: 'anthropic', path: /^\/v1\/messages/ },
   { type: 'google-genai', protocol: 'google', path: /^\/v1beta\/models\/testkit-model:streamGenerateContent/ },

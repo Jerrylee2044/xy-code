@@ -89,7 +89,7 @@ export async function preparePrint(model: FakeModel, testHome: TestHome) {
     started: async () => (await readMcpStarts(startLog)).map((start) => `${start.server} ${start.cwd}`).toSorted(),
     start: ({ cwd, environment, environmentCwd, relativePath }: PrintSession, set: Readonly<Record<string, string | undefined>> = {}) =>
       TestProcess.start({
-        label: 'kimi -p',
+        label: 'xycode -p',
         command: xyCodeCliCommand(),
         args: [
           ...(environment === undefined ? [] : ['--environment', environment]),

@@ -22,7 +22,7 @@ const DEVICE_CODE_LIFETIME_SECONDS = 600;
 const TOKEN_LIFETIME_SECONDS = 3600;
 const SIGNED_IN_ACCESS_TOKEN = 'testkit-access-token';
 const SIGNED_IN_REFRESH_TOKEN = 'testkit-refresh-token';
-const ACCOUNT_MODELS = [{ id: 'kimi-testkit', display_name: 'XYCode testkit', limit: { context: 131072 } }];
+const ACCOUNT_MODELS = [{ id: 'xycode-testkit', display_name: 'XYCode testkit', limit: { context: 131072 } }];
 const ACCOUNT_NICKNAME = 'Testkit User';
 const ACCOUNT_PROFILE = { user_id: 'testkit-user', nickname: ACCOUNT_NICKNAME, status: 'active', user_level: 20, user_level_name: 'Member' };
 const ACCOUNT_WORKSPACES = { workspaces: [{ type: 'personal', current: true, user: { nickname: ACCOUNT_NICKNAME }, roles: [] }] };
@@ -247,7 +247,7 @@ class XYCodeServicesImpl implements XYCodeServices {
   }
 
   get modelName(): string {
-    return ACCOUNT_MODELS[0]?.id ?? 'kimi-testkit';
+    return ACCOUNT_MODELS[0]?.id ?? 'xycode-testkit';
   }
 
   get modelDisplayName(): string {

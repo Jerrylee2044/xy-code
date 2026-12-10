@@ -412,7 +412,7 @@ async function createLegacySession(
   await mkdir(join(legacySessionDir, 'baseline'), { recursive: true });
   await writeFile(baselinePath, content, 'utf-8');
   return {
-    session: createSession(id, { kimi_cli_source_path: legacySessionDir }),
+    session: createSession(id, { xycode_cli_source_path: legacySessionDir }),
     legacySessionDir,
     baselinePath,
   };

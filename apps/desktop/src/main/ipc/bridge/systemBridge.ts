@@ -140,25 +140,25 @@ export type SystemBridge = Omit<NativeTerminalBridge, 'inspectNativeTerminals'> 
 
 export const systemBridge: SystemBridge = {
   inspectNativeTerminals: async ids => {
-    const result: unknown = await ipcRenderer.invoke('kimi:terminal-inspect', ids);
+    const result: unknown = await ipcRenderer.invoke('xycode:terminal-inspect', ids);
     if (!isTerminalActivityList(result)) throw new Error('Invalid terminal activity response');
     return result;
   },
-  openExternal: (url) => ipcRenderer.invoke('kimi:open-external', url),
-  writeClipboardText: (text) => ipcRenderer.invoke('kimi:write-clipboard-text', text),
-  collectFeedbackDiagnostics: () => ipcRenderer.invoke('kimi:feedback-diagnostics-collect'),
+  openExternal: (url) => ipcRenderer.invoke('xycode:open-external', url),
+  writeClipboardText: (text) => ipcRenderer.invoke('xycode:write-clipboard-text', text),
+  collectFeedbackDiagnostics: () => ipcRenderer.invoke('xycode:feedback-diagnostics-collect'),
   onFailureToast: (cb) => {
     const listener = (_event: unknown, kind: unknown, url: unknown) => {
       if (!isDesktopFailureKind(kind)) return;
       const copyUrl = typeof url === 'string' && (url.startsWith('http://') || url.startsWith('https://')) ? url : undefined;
       cb(kind, copyUrl);
     };
-    ipcRenderer.on('kimi:failure-toast', listener);
-    return () => ipcRenderer.removeListener('kimi:failure-toast', listener);
+    ipcRenderer.on('xycode:failure-toast', listener);
+    return () => ipcRenderer.removeListener('xycode:failure-toast', listener);
   },
-  updateServerCredential: (token) => ipcRenderer.invoke('kimi:server-credential', token),
-  showOpenDialog: (opts) => ipcRenderer.invoke('kimi:dialog-open', opts),
-  showSaveDialog: (opts) => ipcRenderer.invoke('kimi:dialog-save', opts),
+  updateServerCredential: (token) => ipcRenderer.invoke('xycode:server-credential', token),
+  showOpenDialog: (opts) => ipcRenderer.invoke('xycode:dialog-open', opts),
+  showSaveDialog: (opts) => ipcRenderer.invoke('xycode:dialog-save', opts),
   getPathForFile: (file) => {
     try {
       const path = webUtils.getPathForFile(file);
@@ -167,34 +167,34 @@ export const systemBridge: SystemBridge = {
       return null;
     }
   },
-  listOpenInApps: (filePath) => ipcRenderer.invoke('kimi:open-in-list', filePath),
-  openInApp: (appId, path) => ipcRenderer.invoke('kimi:open-in', appId, path),
+  listOpenInApps: (filePath) => ipcRenderer.invoke('xycode:open-in-list', filePath),
+  openInApp: (appId, path) => ipcRenderer.invoke('xycode:open-in', appId, path),
   setPreventSystemSleep: async (mode) => {
     if (!isSleepPreventionMode(mode)) return { system: 'allow-sleep', lid: false, lidSupported: false };
-    return ipcRenderer.invoke('kimi:prevent-system-sleep', mode).then(asPreventSleepState);
+    return ipcRenderer.invoke('xycode:prevent-system-sleep', mode).then(asPreventSleepState);
   },
-  getPreventSystemSleep: async () => (await ipcRenderer.invoke('kimi:get-prevent-system-sleep')) === true,
-  getPreventSleepState: async () => asPreventSleepState(await ipcRenderer.invoke('kimi:prevent-sleep-state')),
+  getPreventSystemSleep: async () => (await ipcRenderer.invoke('xycode:get-prevent-system-sleep')) === true,
+  getPreventSleepState: async () => asPreventSleepState(await ipcRenderer.invoke('xycode:prevent-sleep-state')),
   setPreventLidSleep: async (enabled) => {
     if (typeof enabled !== 'boolean') return { system: 'allow-sleep', lid: false, lidSupported: false };
-    return ipcRenderer.invoke('kimi:set-prevent-lid-sleep', enabled).then(asPreventSleepState);
+    return ipcRenderer.invoke('xycode:set-prevent-lid-sleep', enabled).then(asPreventSleepState);
   },
   log: (level, message, detail) => {
     if (level !== 'info' && level !== 'warn' && level !== 'error') return;
     if (typeof message !== 'string' || message === '') return;
-    ipcRenderer.send('kimi:renderer-log', { level, message, detail });
+    ipcRenderer.send('xycode:renderer-log', { level, message, detail });
   },
   reportStartupMilestone: (milestone, stage) => {
     if (milestone !== 'ui-mounted' && milestone !== 'ui-ready' && milestone !== 'boot-stage') return;
     if (milestone === 'boot-stage') {
-      if (typeof stage === 'string' && stage !== '') ipcRenderer.send('kimi:startup-milestone', { milestone, stage });
+      if (typeof stage === 'string' && stage !== '') ipcRenderer.send('xycode:startup-milestone', { milestone, stage });
       return;
     }
-    ipcRenderer.send('kimi:startup-milestone', { milestone });
+    ipcRenderer.send('xycode:startup-milestone', { milestone });
   },
   track: (event, properties) => {
     if (typeof event === 'string' && event !== '') {
-      ipcRenderer.send('kimi:track', event, properties);
+      ipcRenderer.send('xycode:track', event, properties);
     }
   },
   createNativeTerminal: async (opts) => {
@@ -204,7 +204,7 @@ export const systemBridge: SystemBridge = {
     if (typeof opts?.rows === 'number' && Number.isFinite(opts.rows)) options['rows'] = opts.rows;
     const ssh = normalizeTerminalSshTarget(opts?.ssh);
     if (ssh !== undefined) options['ssh'] = ssh;
-    const info = asNativeTerminalInfo(await ipcRenderer.invoke('kimi:terminal-create', options));
+    const info = asNativeTerminalInfo(await ipcRenderer.invoke('xycode:terminal-create', options));
     if (info === null) {
       throw new Error('terminal-create: invalid response from main process');
     }
@@ -214,32 +214,32 @@ export const systemBridge: SystemBridge = {
     || process.env['XDG_SESSION_TYPE']?.toLowerCase() === 'x11'
     || process.env['WAYLAND_DISPLAY'] === undefined,
   captureScreenshot: async () => {
-    const result = asScreenshotCaptureResult(await ipcRenderer.invoke('kimi:screenshot-capture'));
+    const result = asScreenshotCaptureResult(await ipcRenderer.invoke('xycode:screenshot-capture'));
     return result ?? { status: 'error', reason: 'invalid screenshot-capture response' };
   },
   cancelScreenshotCapture: () => {
-    ipcRenderer.send('kimi:screenshot-cancel');
+    ipcRenderer.send('xycode:screenshot-cancel');
   },
-  getScreenshotGuidance: () => ipcRenderer.invoke('kimi:screenshot-guide-get'),
+  getScreenshotGuidance: () => ipcRenderer.invoke('xycode:screenshot-guide-get'),
   onScreenshotGuidance: (cb) => {
     const listener = (_event: Electron.IpcRendererEvent, guide: ScreenshotGuidance | null) => cb(guide);
-    ipcRenderer.on('kimi:screenshot-guide-changed', listener);
-    return () => ipcRenderer.removeListener('kimi:screenshot-guide-changed', listener);
+    ipcRenderer.on('xycode:screenshot-guide-changed', listener);
+    return () => ipcRenderer.removeListener('xycode:screenshot-guide-changed', listener);
   },
-  screenshotGuidanceAction: (captureId, action) => ipcRenderer.invoke('kimi:screenshot-guide-action', captureId, action),
+  screenshotGuidanceAction: (captureId, action) => ipcRenderer.invoke('xycode:screenshot-guide-action', captureId, action),
   onScreenshotHotkey: (cb) => {
     const listener = () => cb();
-    ipcRenderer.on('kimi:screenshot-hotkey', listener);
-    return () => ipcRenderer.removeListener('kimi:screenshot-hotkey', listener);
+    ipcRenderer.on('xycode:screenshot-hotkey', listener);
+    return () => ipcRenderer.removeListener('xycode:screenshot-hotkey', listener);
   },
   onScreenshotHotkeyResult: (cb) => {
     const listener = (_event: Electron.IpcRendererEvent, result: ScreenshotCaptureResult) => cb(result);
-    ipcRenderer.on('kimi:screenshot-hotkey-result', listener);
-    return () => ipcRenderer.removeListener('kimi:screenshot-hotkey-result', listener);
+    ipcRenderer.on('xycode:screenshot-hotkey-result', listener);
+    return () => ipcRenderer.removeListener('xycode:screenshot-hotkey-result', listener);
   },
   nativeTerminalInput: (id, data) => {
     if (typeof id === 'string' && id !== '' && typeof data === 'string' && data !== '') {
-      ipcRenderer.send('kimi:terminal-input', { id, data });
+      ipcRenderer.send('xycode:terminal-input', { id, data });
     }
   },
   nativeTerminalResize: (id, cols, rows) => {
@@ -251,12 +251,12 @@ export const systemBridge: SystemBridge = {
       typeof rows === 'number' &&
       Number.isFinite(rows)
     ) {
-      ipcRenderer.send('kimi:terminal-resize', { id, cols, rows });
+      ipcRenderer.send('xycode:terminal-resize', { id, cols, rows });
     }
   },
   closeNativeTerminal: (id) => {
     if (typeof id === 'string' && id !== '') {
-      ipcRenderer.send('kimi:terminal-close', { id });
+      ipcRenderer.send('xycode:terminal-close', { id });
     }
   },
   onNativeTerminalOutput: (cb) => {
@@ -267,8 +267,8 @@ export const systemBridge: SystemBridge = {
         cb(id, data);
       }
     };
-    ipcRenderer.on('kimi:terminal-output', listener);
-    return () => ipcRenderer.removeListener('kimi:terminal-output', listener);
+    ipcRenderer.on('xycode:terminal-output', listener);
+    return () => ipcRenderer.removeListener('xycode:terminal-output', listener);
   },
   onNativeTerminalExit: (cb) => {
     const listener = (_event: unknown, payload: unknown) => {
@@ -278,12 +278,12 @@ export const systemBridge: SystemBridge = {
         cb(id, typeof exitCode === 'number' ? exitCode : null);
       }
     };
-    ipcRenderer.on('kimi:terminal-exit', listener);
-    return () => ipcRenderer.removeListener('kimi:terminal-exit', listener);
+    ipcRenderer.on('xycode:terminal-exit', listener);
+    return () => ipcRenderer.removeListener('xycode:terminal-exit', listener);
   },
   fetchProviderModels: async (request) => {
     const result = asProviderModelsFetchResult(
-      await ipcRenderer.invoke('kimi:provider-models-fetch', request),
+      await ipcRenderer.invoke('xycode:provider-models-fetch', request),
     );
     return result;
   },

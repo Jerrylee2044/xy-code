@@ -122,7 +122,7 @@ The SDK resolves the home directory using the normal XY Code rules:
 1. system-level `XY_CODE_HOME`, when set;
 2. otherwise `~/.xy-code`.
 
-The extension does not add a separate `kimi.homeDir` setting and does not pass
+The extension does not add a separate `xycode.homeDir` setting and does not pass
 its own default home to the SDK. VS Code and the TUI share the following data
 only when they resolve the same home:
 
@@ -153,7 +153,7 @@ effort.
 
 ### Environment variables
 
-The old `kimi.environmentVariables` setting existed to populate the environment
+The old `xycode.environmentVariables` setting existed to populate the environment
 of the Python child process. It was removed with that process model.
 
 - Provider-specific environment variables remain in `config.toml`.
@@ -240,7 +240,7 @@ maintain another config/session translator.
 
 ### Sources and target
 
-- default source: `~/.kimi`;
+- default source: `~/.xycode`;
 - optional additional source: a valid legacy `XY_CODE_SHARE_DIR` from the removed
   VS Code setting;
 - target: the SDK-resolved XY Code home.

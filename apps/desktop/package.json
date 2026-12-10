@@ -4,7 +4,7 @@
   "private": true,
   "description": "XY Code Desktop — Everything you love about XY Code, now on desktop",
   "author": "Moonshot AI",
-  "homepage": "https://kimi.com/code",
+  "homepage": "https://xycode.com/code",
   "type": "module",
   "main": "out/main.cjs",
   "scripts": {

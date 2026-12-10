@@ -26,7 +26,7 @@
 - `packages/telemetry`：共享的客户端遥测基础设施。
 - `packages/session-import`：把外部会话转换成一条用户消息的独立 Node.js 模块，不依赖引擎或 UI；调用方提供目标会话的附件目录和上下文预算。
 - `packages/kap-server`：XY Code 服务端，基于 `@xy-code/agent-core-v2`，通过 REST（`/api/v1`）和 WebSocket（`/api/v1/ws`）对外提供 XYCode Agent Protocol（KAP），详见 `packages/kap-server/AGENTS.md` 和 `packages/kap-server/docs/kap.md`。内部反射 RPC 接口 `/api/v1/debug/*` 只在打开 `--debug-endpoints` 且服务绑定回环地址时启用，并要求 bearer 认证。
-- `packages/remote-control`：XYCode Remote Control 隧道客户端，把本机注册到中继并转发本地服务的流量，带全机范围的单实例锁；由 kap-server（`/api/v1/remote-control` 开关）和 CLI（`kimi web --remote-control`）使用。
+- `packages/remote-control`：XYCode Remote Control 隧道客户端，把本机注册到中继并转发本地服务的流量，带全机范围的单实例锁；由 kap-server（`/api/v1/remote-control` 开关）和 CLI（`xycode web --remote-control`）使用。
 - `packages/klient`：客户端 SDK，以契约驱动的 agent-core-v2 门面，按子路径（`@xy-code/klient/ipc|memory`）选择传输方式；e2e 测试套件也放在这里。
 - `packages/tree-sitter-bash`：纯 TypeScript 的 bash 解析器，只负责解析，不做安全判断；调用方必须把中止或 `hasError` 的语法树当作「无法分析」并降级处理，和 tree-sitter-bash 原版的差异见该包 README 的「Known differences from tree-sitter-bash」一节。
 - `packages/app-core`：桌面端和 Web 端共用的 KAP 客户端与会话逻辑。
@@ -39,7 +39,7 @@
 - `packages/vite-preset`：共享的 Vite 构建配置。
 - `packages/acp-server`：Agent Client Protocol（ACP）宿主，直接基于 agent-core-v2。
 - `packages/product`：客户端和宿主共用的 XY Code 产品逻辑。
-- `packages/migration-legacy`：把 kimi-cli 的数据（`~/.kimi/`）迁移到 xy-code（`~/.xy-code/`）。
+- `packages/migration-legacy`：把 xycode-cli 的数据（`~/.xycode/`）迁移到 xy-code（`~/.xy-code/`）。
 - `packages/pi-tui`：终端 UI 库，从上游 `earendil-works/pi` 的 `packages/tui` 引入的 fork。
 - `packages/testkit`：假模型与 KAP 夹具。
 - `tests/scenarios`：真实 KAP 场景测试。
@@ -119,7 +119,7 @@
 ## 实验特性
 
 - 还没公开的功能放在实验开关后面，未配置时一律默认关闭，注册结构不设 `default` 字段；全量转正时直接移除开关（某端先行转正时可在 `stages` 中将该端设为 `'ga'`，不再出现在该端实验列表中，也不受该档案 `config.toml` 子表里写入的关闭值影响）。
-- 实验开关分 `beta` 与 `experimental` 两档，并在 `config.toml` 中按宿主档案拆为 `[experimental.cli]`（`kimi`、`kimi web`、`kimi rc` 共用）和 `[experimental.desktop]`（桌面端及其 Remote Control Web 共用）两张子表；跨端功能共用单一规范 ID，不拆 `_app` 变体。`XY_CODE_EXPERIMENTAL_<NAME>` 控制单个开关（桌面端不从登录 Shell 导入 `XY_CODE_EXPERIMENTAL_*`）；`XY_CODE_EXPERIMENTAL_FLAG` 与对应子表的 `beta = true` 只开启全部 `beta` 功能，不开启 `experimental` 功能。优先级：`beta` 为单项环境变量 > Beta 总开关（`XY_CODE_EXPERIMENTAL_FLAG` 或 `[experimental.<profile>].beta`）> `[experimental.<profile>].<id>` > `false`；`experimental` 为单项环境变量 > `[experimental.<profile>].<id>` > `false`。
+- 实验开关分 `beta` 与 `experimental` 两档，并在 `config.toml` 中按宿主档案拆为 `[experimental.cli]`（`xycode`、`xycode web`、`xycode rc` 共用）和 `[experimental.desktop]`（桌面端及其 Remote Control Web 共用）两张子表；跨端功能共用单一规范 ID，不拆 `_app` 变体。`XY_CODE_EXPERIMENTAL_<NAME>` 控制单个开关（桌面端不从登录 Shell 导入 `XY_CODE_EXPERIMENTAL_*`）；`XY_CODE_EXPERIMENTAL_FLAG` 与对应子表的 `beta = true` 只开启全部 `beta` 功能，不开启 `experimental` 功能。优先级：`beta` 为单项环境变量 > Beta 总开关（`XY_CODE_EXPERIMENTAL_FLAG` 或 `[experimental.<profile>].beta`）> `[experimental.<profile>].<id>` > `false`；`experimental` 为单项环境变量 > `[experimental.<profile>].<id>` > `false`。
   - `packages/agent-core-v2` 和 kap-server 的模块：没有集中的开关目录。在所属领域里用 `registerFlagDefinition` 声明各端 `stages` 与 `effectTiming`，再用 `IFlagService.enabled(id)` 检查。
 - 新增实验开关在各端默认设为 `'experimental'`；某端升入 `'beta'` 会对该端开启 Beta 总开关的用户默认生效，没有明确要求和可用性验证依据时不要直接设为 `'beta'`。阶段按端独立演进且流转可逆：某端已处于 `'beta'` 的功能若推倒重做该端交互或核心实现，应将该端退回 `'experimental'`（不影响未重做的其他端）。
 - 正式功能不得依赖仍处于 `'experimental'` 或 `'beta'` 阶段的能力；建立在未转正实验能力之上的入口、UI 或子功能，必须直接复用底层实验开关，或使用在对应端阶段不高于底层开关（底层为 `'experimental'` 时上层不得设为 `'beta'`）的独立开关并同时校验底层开关已启用（除非先将底层能力独立转正）。

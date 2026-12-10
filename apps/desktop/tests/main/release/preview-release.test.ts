@@ -91,9 +91,9 @@ describe('Preview distribution', () => {
   });
 
   it.each([
-    ['stable', false, false, 'com.kimi.code.desktop', 'XY Code'],
-    ['canary', true, false, 'com.kimi.code.desktop.canary', 'XY Code Canary'],
-    ['preview', false, true, 'com.kimi.code.desktop.preview', 'XY Code Preview'],
+    ['stable', false, false, 'com.xycode.code.desktop', 'XY Code'],
+    ['canary', true, false, 'com.xycode.code.desktop.canary', 'XY Code Canary'],
+    ['preview', false, true, 'com.xycode.code.desktop.preview', 'XY Code Preview'],
   ] as const)('packages %s with a distinct identity and the intended update/deep-link settings', (_, canary, preview, appId, productName) => {
     vi.stubEnv('XY_CODE_DESKTOP_CANARY', String(canary));
     vi.stubEnv('XY_CODE_DESKTOP_PREVIEW', String(preview));

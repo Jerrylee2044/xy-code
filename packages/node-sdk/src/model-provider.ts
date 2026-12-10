@@ -18,7 +18,7 @@ export interface ProviderRequestAuth {
 export type ProviderConfig =
   | ({ type: 'anthropic' } & AnthropicOptions)
   | ({ type: 'openai' } & OpenAILegacyOptions)
-  | ({ type: 'kimi' } & XYCodeOptions)
+  | ({ type: 'xycode' } & XYCodeOptions)
   | ({ type: 'google-genai' } & GoogleGenAIOptions)
   | ({ type: 'openai_responses' } & OpenAIResponsesOptions)
   | ({ type: 'vertexai' } & GoogleGenAIOptions);

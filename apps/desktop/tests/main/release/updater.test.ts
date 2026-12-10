@@ -466,7 +466,7 @@ describe('startAutoUpdater', () => {
       await new Promise<void>((resolve) => setImmediate(resolve));
 
       expect(unhandledRejection).not.toHaveBeenCalled();
-      expect(errorLog).toHaveBeenCalledWith('[kimi-desktop] update download failed', error);
+      expect(errorLog).toHaveBeenCalledWith('[xycode-desktop] update download failed', error);
       expect(controller.getStatus()).toEqual({ state: 'error', version: '1.2.3', message: error.message });
     } finally {
       controller.stop();
@@ -711,8 +711,8 @@ describe('fetchReleaseNotes (production fetch)', () => {
     );
 
     const notes = await fetchReleaseNotes('1.2.3');
-    expect(netFetchMock).toHaveBeenCalledWith('https://code.kimi.com/xy-code/desktop/binaries/1.2.3/changelog.zh.md');
-    expect(netFetchMock).toHaveBeenCalledWith('https://code.kimi.com/xy-code/desktop/binaries/1.2.3/changelog.en.md');
+    expect(netFetchMock).toHaveBeenCalledWith('https://code.xycode.com/xy-code/desktop/binaries/1.2.3/changelog.zh.md');
+    expect(netFetchMock).toHaveBeenCalledWith('https://code.xycode.com/xy-code/desktop/binaries/1.2.3/changelog.en.md');
     expect(notes).toEqual({ zh: '- 中文' });
   });
 
@@ -788,7 +788,7 @@ describe('late region source follow-up', () => {
         isPackaged: true,
         initialDelayMs: 600_000,
         intervalMs: 600_000,
-        resolveFeedUrl: vi.fn().mockResolvedValue('https://code.kimi.ai/xy-code/desktop/'),
+        resolveFeedUrl: vi.fn().mockResolvedValue('https://code.xycode.ai/xy-code/desktop/'),
       });
       if (controller === null) {
         throw new Error('expected a controller for a packaged app');
@@ -845,7 +845,7 @@ describe('feed switching (resolveFeedUrl)', () => {
   }
 
   it('applies the resolved feed before the scheduled check, re-applying only on change', async () => {
-    const resolveFeedUrl = vi.fn().mockResolvedValue('https://code.kimi.ai/xy-code/desktop/');
+    const resolveFeedUrl = vi.fn().mockResolvedValue('https://code.xycode.ai/xy-code/desktop/');
     const { updater, controller } = setupFeed(resolveFeedUrl);
 
     vi.advanceTimersByTime(1_000);
@@ -853,7 +853,7 @@ describe('feed switching (resolveFeedUrl)', () => {
     expect(updater.setFeedURL).toHaveBeenCalledTimes(1);
     expect(updater.setFeedURL).toHaveBeenCalledWith({
       provider: 'generic',
-      url: 'https://code.kimi.ai/xy-code/desktop/',
+      url: 'https://code.xycode.ai/xy-code/desktop/',
       channel: 'latest',
     });
     expect(updater.checkForUpdates).toHaveBeenCalledTimes(1);
@@ -866,13 +866,13 @@ describe('feed switching (resolveFeedUrl)', () => {
     expect(updater.setFeedURL).toHaveBeenCalledTimes(1);
     expect(updater.checkForUpdates).toHaveBeenCalledTimes(2);
 
-    resolveFeedUrl.mockResolvedValue('https://code.kimi.com/xy-code/desktop/');
+    resolveFeedUrl.mockResolvedValue('https://code.xycode.com/xy-code/desktop/');
     vi.advanceTimersByTime(60_000);
     await flush();
     expect(updater.setFeedURL).toHaveBeenCalledTimes(2);
     expect(updater.setFeedURL).toHaveBeenLastCalledWith({
       provider: 'generic',
-      url: 'https://code.kimi.com/xy-code/desktop/',
+      url: 'https://code.xycode.com/xy-code/desktop/',
       channel: 'latest',
     });
     expect(updater.checkForUpdates).toHaveBeenCalledTimes(3);
@@ -880,14 +880,14 @@ describe('feed switching (resolveFeedUrl)', () => {
   });
 
   it('carries the build channel onto the repointed feed (prerelease builds)', async () => {
-    const resolveFeedUrl = vi.fn().mockResolvedValue('https://code.kimi.com/xy-code/desktop/');
+    const resolveFeedUrl = vi.fn().mockResolvedValue('https://code.xycode.com/xy-code/desktop/');
     const { updater, controller } = setupFeed(resolveFeedUrl, { updateChannel: 'alpha' });
 
     vi.advanceTimersByTime(1_000);
     await flush();
     expect(updater.setFeedURL).toHaveBeenCalledWith({
       provider: 'generic',
-      url: 'https://code.kimi.com/xy-code/desktop/',
+      url: 'https://code.xycode.com/xy-code/desktop/',
       channel: 'alpha',
     });
     controller.stop();
@@ -912,7 +912,7 @@ describe('feed switching (resolveFeedUrl)', () => {
   });
 
   it('serializes a manual check behind a scheduled one, with no event cross-talk', async () => {
-    const resolveFeedUrl = vi.fn().mockResolvedValue('https://code.kimi.ai/xy-code/desktop/');
+    const resolveFeedUrl = vi.fn().mockResolvedValue('https://code.xycode.ai/xy-code/desktop/');
     const { updater, controller } = setupFeed(resolveFeedUrl, { initialDelayMs: 1_000 });
     let releaseScheduled!: () => void;
     updater.checkForUpdates
@@ -946,7 +946,7 @@ describe('feed switching (resolveFeedUrl)', () => {
     vi.advanceTimersByTime(30_000);
     await expect(promise).resolves.toEqual({ outcome: 'error', message: UPDATE_CHECK_TIMED_OUT });
 
-    releaseFeed('https://code.kimi.ai/xy-code/desktop/');
+    releaseFeed('https://code.xycode.ai/xy-code/desktop/');
     await flush();
     expect(updater.checkForUpdates).not.toHaveBeenCalled();
     expect(updater.listenerCount('update-available')).toBe(1);
@@ -954,7 +954,7 @@ describe('feed switching (resolveFeedUrl)', () => {
   });
 
   it('resolves the feed before a manual check too', async () => {
-    const resolveFeedUrl = vi.fn().mockResolvedValue('https://code.kimi.ai/xy-code/desktop/');
+    const resolveFeedUrl = vi.fn().mockResolvedValue('https://code.xycode.ai/xy-code/desktop/');
     const { updater, controller } = setupFeed(resolveFeedUrl);
 
     const pending = controller.check();
@@ -970,7 +970,7 @@ describe('feed switching (resolveFeedUrl)', () => {
 
   it('treats a missing stable channel pointer as no update for scheduled and manual checks', async () => {
     const warn = vi.spyOn(log, 'warn').mockImplementation(() => {});
-    const resolveFeedUrl = vi.fn().mockResolvedValue('https://code.kimi.com/xy-code/desktop/');
+    const resolveFeedUrl = vi.fn().mockResolvedValue('https://code.xycode.com/xy-code/desktop/');
     const { updater, controller } = setupFeed(resolveFeedUrl, { updateChannel: 'stable' });
     updater.checkForUpdates.mockImplementation(async () => {
       const error = Object.assign(new Error('Cannot find channel "stable.yml" update info'), {
@@ -999,7 +999,7 @@ describe('feed switching (resolveFeedUrl)', () => {
 
   it('keeps missing channel pointers as errors on non-stable channels', async () => {
     const warn = vi.spyOn(log, 'warn').mockImplementation(() => {});
-    const resolveFeedUrl = vi.fn().mockResolvedValue('https://code.kimi.com/xy-code/desktop/');
+    const resolveFeedUrl = vi.fn().mockResolvedValue('https://code.xycode.com/xy-code/desktop/');
     const { updater, controller } = setupFeed(resolveFeedUrl, { updateChannel: 'canary' });
     updater.checkForUpdates.mockImplementation(async () => {
       const error = Object.assign(new Error('Cannot find channel "canary.yml" update info'), {
@@ -1025,7 +1025,7 @@ describe('feed switching (resolveFeedUrl)', () => {
   });
 
   it('does not swallow a missing channel pointer error during a stable download', async () => {
-    const resolveFeedUrl = vi.fn().mockResolvedValue('https://code.kimi.com/xy-code/desktop/');
+    const resolveFeedUrl = vi.fn().mockResolvedValue('https://code.xycode.com/xy-code/desktop/');
     const { updater, controller } = setupFeed(resolveFeedUrl, { updateChannel: 'stable' });
     updater.emit('update-available', { version: '1.2.0' });
     controller.download();

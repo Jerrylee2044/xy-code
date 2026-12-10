@@ -50,7 +50,7 @@ import {
 } from '../harness';
 
 const MOCK_PROVIDER = {
-  type: 'kimi',
+  type: 'xycode',
   apiKey: 'test-key',
   model: 'mock-model',
 } as const;
@@ -687,7 +687,7 @@ describe('Agent resume', () => {
         status: 'completed',
       }]),
     ] as unknown as WireRecord[]);
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-bg-resume-delivered-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-bg-resume-delivered-'));
     const ctx = resumeAgent(homeDirServices(homeDir), { autoConfigure: false, persistence });
     try {
       const backgroundPersistence = createAgentTaskPersistence(homeDir);
@@ -774,7 +774,7 @@ describe('Agent resume', () => {
         origin: { kind: 'user' },
       },
     ] as unknown as WireRecord[]);
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-bg-resume-undelivered-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-bg-resume-undelivered-'));
     const ctx = resumeAgent(homeDirServices(homeDir), { autoConfigure: false, persistence });
     const writeStarted = deferred();
     const releaseWrite = deferred();

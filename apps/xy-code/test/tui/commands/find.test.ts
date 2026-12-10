@@ -10,7 +10,7 @@ import type { AppState } from '#/tui/types';
 function fakeInitialAppState(tuiMode: 'regular' | 'fullscreen'): AppState {
   return {
     model: 'test-model',
-    workDir: '/tmp/kimi-test',
+    workDir: '/tmp/xycode-test',
     additionalDirs: [],
     sessionId: 'sess-1',
     permissionMode: 'manual',

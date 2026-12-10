@@ -270,7 +270,7 @@ const CUSTOM_PROTOCOL = 'openai';
 const PROVIDER_NAME_BOX = 'My OpenAI';
 const PROVIDER_KEY_BOX = 'sk-…';
 const PROVIDER_URL_BOX = 'https://api.example.com/v1';
-const MODEL_ID_BOX = 'kimi-k3';
+const MODEL_ID_BOX = 'xycode-k3';
 const MODEL_CONTEXT_BOX = '1048576';
 const MODEL_NAME_BOX = 'Optional';
 const ADD_MODEL = 'Add model';
@@ -494,17 +494,17 @@ export class RendererSurface implements DriverActionsOn<'desktop' | 'web'> {
   private steered: string[] = [];
   private terminalReadable = false;
   private reports: BackgroundReports | undefined;
-  private readonly kimi: RendererSignIn | undefined;
+  private readonly xycode: RendererSignIn | undefined;
 
-  constructor(page: Page, workspace: string, menus: MenuPage, kimi: RendererSignIn | undefined) {
+  constructor(page: Page, workspace: string, menus: MenuPage, xycode: RendererSignIn | undefined) {
     this.page = page;
     this.workspace = workspace;
     this.menus = menus;
-    this.kimi = kimi;
+    this.xycode = xycode;
   }
 
   async signIn(): Promise<void> {
-    const signIn = this.kimi;
+    const signIn = this.xycode;
     if (signIn === undefined) throw new Error('signIn() needs the fake XYCode account; give the scenario the xyCodeAccount option.');
     const wizard = this.page.getByRole('dialog', { name: WELCOME_DIALOG });
     const dialog = this.page.getByRole('dialog', { name: SIGN_IN_DIALOG });
@@ -553,7 +553,7 @@ export class RendererSurface implements DriverActionsOn<'desktop' | 'web'> {
   }
 
   async signOut(): Promise<void> {
-    const signIn = this.kimi;
+    const signIn = this.xycode;
     if (signIn === undefined) throw new Error('signOut() needs the fake XYCode account; give the scenario the xyCodeAccount option.');
     if (!(await this.idle())) {
       throw new Error(`signOut() needs an idle product, but a turn is running, a message is queued or an approval is pending.\n${await this.describe()}`);

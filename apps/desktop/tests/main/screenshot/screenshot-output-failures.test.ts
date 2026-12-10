@@ -57,7 +57,7 @@ describe('pinned screenshot save failures', () => {
       await new Promise<void>((resolve) => setImmediate(resolve));
       expect(unhandled).not.toHaveBeenCalled();
       expect(mocks.writeFile).toHaveBeenCalledWith('/private/screenshot.png', pin.png);
-      expect(mocks.error).toHaveBeenCalledWith('[kimi-desktop] pinned screenshot save failed', failure);
+      expect(mocks.error).toHaveBeenCalledWith('[xycode-desktop] pinned screenshot save failed', failure);
       expect(mocks.showFailureFeedback).toHaveBeenCalledWith('screenshot-save', expect.any(Object), expect.any(Object));
     } finally {
       process.removeListener('unhandledRejection', onUnhandled);

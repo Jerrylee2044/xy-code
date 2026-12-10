@@ -161,7 +161,7 @@ async function copyFeedbackLog(source: string, dest: string): Promise<void> {
 }
 
 export async function collectFeedbackDiagnosticsArchive(): Promise<FeedbackDiagnosticsArchive> {
-  const scratch = await mkdtemp(join(app.getPath('temp'), 'kimi-feedback-diagnostics-'));
+  const scratch = await mkdtemp(join(app.getPath('temp'), 'xycode-feedback-diagnostics-'));
   const fileName = diagnosticsFileName();
   const target = join(scratch, fileName);
   try {

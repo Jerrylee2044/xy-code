@@ -55,8 +55,8 @@ const copied = ref(false);
 const phase = ref<'choice' | 'flow'>('choice');
 
 const REGION_CARDS: ReadonlyArray<OAuthLoginCardSpec> = [
-  { region: 'mainland-cn', titleKey: 'login.regionCnHint', domain: 'kimi.com' },
-  { region: 'global', titleKey: 'login.regionOverseasHint', domain: 'kimi.ai' },
+  { region: 'mainland-cn', titleKey: 'login.regionCnHint', domain: 'xycode.com' },
+  { region: 'global', titleKey: 'login.regionOverseasHint', domain: 'xycode.ai' },
 ];
 
 const FALLBACK_CARD = { titleKey: 'login.oauthTitle', hintKey: 'login.oauthHint' } as const;

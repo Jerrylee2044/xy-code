@@ -18,7 +18,7 @@ export default defineConfig({
     ],
   },
   test: {
-    name: 'kimi-sdk',
+    name: 'xycode-sdk',
     include: ['test/**/*.test.ts'],
     setupFiles: ['test/setup.ts'],
     testTimeout: 15_000,

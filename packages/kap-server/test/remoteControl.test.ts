@@ -107,7 +107,7 @@ describe('server-v2 /api/v1/remote-control', () => {
   let base: string;
 
   beforeAll(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-rc-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-rc-'));
     await new FileTokenStorage(join(home, 'credentials')).save(
       resolveXYCodeTokenStorageName({ providerName: XY_CODE_PROVIDER_NAME }),
       TOKEN,
@@ -206,7 +206,7 @@ describe('server-v2 /api/v1/remote-control', () => {
         nonce: 'other-process',
         local_origin: 'http://127.0.0.1:58627',
         device_id: 'other-device',
-        url: 'https://code-rc.kimi.com/devices/other-device/',
+        url: 'https://code-rc.xycode.com/devices/other-device/',
         started_at: Date.now(),
       }),
     );
@@ -218,7 +218,7 @@ describe('server-v2 /api/v1/remote-control', () => {
       pid: process.pid,
       local_origin: 'http://127.0.0.1:58627',
       device_id: 'other-device',
-      url: 'https://code-rc.kimi.com/devices/other-device/',
+      url: 'https://code-rc.xycode.com/devices/other-device/',
     });
     expect(typeof (posted.details as { started_at?: unknown }).started_at).toBe('number');
 
@@ -230,7 +230,7 @@ describe('server-v2 /api/v1/remote-control', () => {
       pid: process.pid,
       local_origin: 'http://127.0.0.1:58627',
       device_id: 'other-device',
-      url: 'https://code-rc.kimi.com/devices/other-device/',
+      url: 'https://code-rc.xycode.com/devices/other-device/',
     });
   });
 
@@ -244,7 +244,7 @@ describe('server-v2 /api/v1/remote-control', () => {
         nonce: 'live-holder',
         local_origin: 'http://127.0.0.1:58627',
         device_id: 'live-device',
-        url: 'https://code-rc.kimi.com/devices/live-device/',
+        url: 'https://code-rc.xycode.com/devices/live-device/',
         started_at: Date.now(),
       }),
     );
@@ -256,7 +256,7 @@ describe('server-v2 /api/v1/remote-control', () => {
       pid: process.pid,
       local_origin: 'http://127.0.0.1:58627',
       device_id: 'live-device',
-      url: 'https://code-rc.kimi.com/devices/live-device/',
+      url: 'https://code-rc.xycode.com/devices/live-device/',
     });
 
     const posted = await postRemoteControl(true);
@@ -269,7 +269,7 @@ describe('server-v2 /api/v1/remote-control', () => {
         nonce: 'dead-holder',
         local_origin: 'http://127.0.0.1:58628',
         device_id: 'dead-device',
-        url: 'https://code-rc.kimi.com/devices/dead-device/',
+        url: 'https://code-rc.xycode.com/devices/dead-device/',
         started_at: Date.now(),
       }),
     );
@@ -442,7 +442,7 @@ describe('server-v2 /api/v1/remote-control', () => {
         nonce: 'holder',
         local_origin: 'http://127.0.0.1:58627',
         device_id: deviceId,
-        url: 'https://code-rc.kimi.com/devices/x/',
+        url: 'https://code-rc.xycode.com/devices/x/',
         started_at: Date.now(),
       }),
     );
@@ -486,7 +486,7 @@ describe('server-v2 /api/v1/remote-control', () => {
         nonce: 'holder',
         local_origin: 'http://127.0.0.1:58627',
         device_id: deviceId,
-        url: 'https://code-rc.kimi.com/devices/x/',
+        url: 'https://code-rc.xycode.com/devices/x/',
         started_at: Date.now(),
       }),
     );
@@ -529,7 +529,7 @@ describe('server-v2 /api/v1/remote-control', () => {
   }, 12000);
 
   it('treats the deterministic device id as local before the lock file exists', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-server-v2-rc-prelock-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-server-v2-rc-prelock-'));
     let disabled = false;
     const service = {
       status: () => ({ enabled: false, state: 'starting', deviceId: undefined }),
@@ -568,7 +568,7 @@ describe('server-v2 /api/v1/remote-control', () => {
   });
 
   it('treats the active tunnel registered id as local when it differs from the recomputed id', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-server-v2-rc-legacy-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-server-v2-rc-legacy-'));
     const events: string[] = [];
     const service = {
       status: () => ({ enabled: true, state: 'on', deviceId: 'legacy-id' }),
@@ -610,7 +610,7 @@ describe('server-v2 /api/v1/remote-control', () => {
   });
 
   it('blocks concurrent starts while the current device is being deactivated', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-server-v2-rc-gated-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-server-v2-rc-gated-'));
     const service = {
       status: () => ({ enabled: false, state: 'off' }),
       disable: async () => ({ enabled: false, state: 'off' }),
@@ -621,7 +621,7 @@ describe('server-v2 /api/v1/remote-control', () => {
           acquireRemoteControlLock(homeDir, {
             localOrigin: 'http://127.0.0.1:58627',
             deviceId: createXYCodeDeviceId(homeDir),
-            url: 'https://code-rc.kimi.com/devices/x/',
+            url: 'https://code-rc.xycode.com/devices/x/',
           }),
         ).rejects.toBeInstanceOf(RemoteControlAlreadyRunningError);
       },
@@ -653,7 +653,7 @@ describe('server-v2 /api/v1/remote-control', () => {
   });
 
   it('keeps the status readable when stale-lock cleanup fails', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-server-v2-rc-stale-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-server-v2-rc-stale-'));
     await mkdir(join(homeDir, 'server'), { recursive: true });
     const child = spawn(process.execPath, ['-e', ''], { stdio: 'ignore' });
     await new Promise((resolve) => child.once('exit', resolve));
@@ -664,7 +664,7 @@ describe('server-v2 /api/v1/remote-control', () => {
         nonce: 'stale',
         local_origin: 'http://127.0.0.1:58627',
         device_id: 'stale-device',
-        url: 'https://code-rc.kimi.com/devices/x/',
+        url: 'https://code-rc.xycode.com/devices/x/',
         started_at: Date.now(),
       }),
     );
@@ -706,7 +706,7 @@ describe('server-v2 /api/v1/remote-control', () => {
   });
 
   it('rechecks the local manager before releasing the deactivation gate', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-server-v2-rc-recheck-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-server-v2-rc-recheck-'));
     let state = 'off';
     const events: string[] = [];
     const service = {
@@ -842,7 +842,7 @@ describe('server-v2 /api/v1/remote-control', () => {
 
 describe('remote-control registration identity', () => {
   it('registers with the host product name and version', async () => {
-    const cliHome = await mkdtemp(join(tmpdir(), 'kimi-server-v2-rc-cli-'));
+    const cliHome = await mkdtemp(join(tmpdir(), 'xycode-server-v2-rc-cli-'));
     const relay = await startRemoteControlRelay();
     let cliServer: RunningServer | undefined;
     try {
@@ -1004,7 +1004,7 @@ describe('oauth logout remote-control cleanup', () => {
         get: (token: unknown) => (token === IOAuthService ? { logout } : undefined),
       },
     } as unknown as Scope;
-    const resolvedHomeDir = homeDir ?? (await mkdtemp(join(tmpdir(), 'kimi-server-v2-logout-')));
+    const resolvedHomeDir = homeDir ?? (await mkdtemp(join(tmpdir(), 'xycode-server-v2-logout-')));
     registerOAuthRoutes(app as never, core, remoteControl, remoteControlDevices, resolvedHomeDir);
     return async (body) => {
       let payload: unknown;
@@ -1037,7 +1037,7 @@ describe('oauth logout remote-control cleanup', () => {
       },
       deactivateDevice: async () => {},
     };
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-server-v2-logout-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-server-v2-logout-'));
     const post = await logoutHandler(
       remoteControl,
       remoteControlDevices,
@@ -1072,7 +1072,7 @@ describe('oauth logout remote-control cleanup', () => {
       },
       deactivateDevice: async () => {},
     };
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-server-v2-logout-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-server-v2-logout-'));
     const post = await logoutHandler(
       remoteControl,
       remoteControlDevices,
@@ -1084,7 +1084,7 @@ describe('oauth logout remote-control cleanup', () => {
           acquireRemoteControlLock(homeDir, {
             localOrigin: 'http://127.0.0.1:58627',
             deviceId: 'racing-device',
-            url: 'https://code-rc.kimi.com/devices/racing-device/',
+            url: 'https://code-rc.xycode.com/devices/racing-device/',
           }),
         ).rejects.toBeInstanceOf(RemoteControlAlreadyRunningError);
         return { logged_out: true, provider: provider ?? 'managed:xy-code' };
@@ -1221,7 +1221,7 @@ describe('oauth logout remote-control cleanup', () => {
   });
 
   it('deactivates a lock held by another process before clearing OAuth credentials', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-server-v2-logout-lock-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-server-v2-logout-lock-'));
     await mkdir(join(homeDir, 'server'), { recursive: true });
     await writeFile(
       remoteControlLockPath(homeDir),
@@ -1230,7 +1230,7 @@ describe('oauth logout remote-control cleanup', () => {
         nonce: 'cli-holder',
         local_origin: 'http://127.0.0.1:58627',
         device_id: 'cli-device',
-        url: 'https://code-rc.kimi.com/devices/cli-device/',
+        url: 'https://code-rc.xycode.com/devices/cli-device/',
         started_at: Date.now(),
       }),
     );
@@ -1273,7 +1273,7 @@ describe('oauth logout remote-control cleanup', () => {
   });
 
   it('blocks logout when deactivating a foreign lock holder fails', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-server-v2-logout-lock-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-server-v2-logout-lock-'));
     await mkdir(join(homeDir, 'server'), { recursive: true });
     await writeFile(
       remoteControlLockPath(homeDir),
@@ -1282,7 +1282,7 @@ describe('oauth logout remote-control cleanup', () => {
         nonce: 'cli-holder',
         local_origin: 'http://127.0.0.1:58627',
         device_id: 'cli-device',
-        url: 'https://code-rc.kimi.com/devices/cli-device/',
+        url: 'https://code-rc.xycode.com/devices/cli-device/',
         started_at: Date.now(),
       }),
     );
@@ -1315,7 +1315,7 @@ describe('oauth logout remote-control cleanup', () => {
   });
 
   it('deactivates a foreign holder that races the start gate before acquiring it', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-server-v2-start-gate-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-server-v2-start-gate-'));
     await mkdir(join(homeDir, 'server'), { recursive: true });
     await writeFile(
       remoteControlLockPath(homeDir),
@@ -1324,7 +1324,7 @@ describe('oauth logout remote-control cleanup', () => {
         nonce: 'cli-holder',
         local_origin: 'http://127.0.0.1:58627',
         device_id: 'cli-device',
-        url: 'https://code-rc.kimi.com/devices/cli-device/',
+        url: 'https://code-rc.xycode.com/devices/cli-device/',
         started_at: Date.now(),
       }),
     );
@@ -1351,7 +1351,7 @@ describe('oauth logout remote-control cleanup', () => {
   });
 
   it('waits for a logout gate held by another server instead of deactivating it', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-server-v2-logout-gate-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-server-v2-logout-gate-'));
     await mkdir(join(homeDir, 'server'), { recursive: true });
     await writeFile(
       remoteControlLockPath(homeDir),
@@ -1398,7 +1398,7 @@ describe('oauth logout remote-control cleanup', () => {
   });
 
   it('waits out another server start gate without deactivating it', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-server-v2-start-gate-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-server-v2-start-gate-'));
     await mkdir(join(homeDir, 'server'), { recursive: true });
     await writeFile(
       remoteControlLockPath(homeDir),

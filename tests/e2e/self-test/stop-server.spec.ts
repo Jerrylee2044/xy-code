@@ -6,7 +6,7 @@ const OFFLINE = 'Are you still there?';
 
 selfTest('stopServer', {
   positive: {
-    'stops kimi web while the page stays open, so the next message cannot go out': {
+    'stops xycode web while the page stays open, so the next message cannot go out': {
       run: async ({ product, model }) => {
         model.script(say('Here before the stop.'), say('Here again.'));
         await product.send('Check in before the stop.');
@@ -23,7 +23,7 @@ selfTest('stopServer', {
     },
   },
   negative: {
-    'fails when kimi web is already stopped': {
+    'fails when xycode web is already stopped': {
       run: async ({ product, model }) => {
         model.script(say('Here before the stop.'), say('Back after one stop.'));
         await product.send('Check in before the stop.');

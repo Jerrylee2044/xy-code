@@ -106,7 +106,7 @@ describe('WS upgrade auth', () => {
 
   describe('/api/v1/debug/ws', () => {
     it('streams xstate inspection envelopes to an authorized client', async () => {
-      const home = await mkdtemp(join(tmpdir(), 'kimi-kap-debug-ws-'));
+      const home = await mkdtemp(join(tmpdir(), 'xycode-kap-debug-ws-'));
       const server = await startServer({
         hostIdentity: TEST_HOST_IDENTITY,
         host: '127.0.0.1',

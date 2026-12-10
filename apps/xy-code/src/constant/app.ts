@@ -81,7 +81,7 @@ export function xyCodePluginMarketplaceUrl(): string {
 }
 export const MARKETPLACE_VERSION_LOOKUP_TIMEOUT_MS = 5000;
 export const INTERACTIVE_UPDATE_CHECK_TIMEOUT_MS = 10_000;
-export const QUOTA_CONSUMING_PLUGIN_IDS: readonly string[] = ['kimi-datasource'];
+export const QUOTA_CONSUMING_PLUGIN_IDS: readonly string[] = ['xycode-datasource'];
 export function xyCodeOfficialInstallUrl(): string {
   return `https://github.com/${XY_CODE_GITHUB_REPO}`;
 }

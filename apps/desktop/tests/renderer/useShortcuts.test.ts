@@ -80,7 +80,7 @@ describe('useShortcuts persisted-override migration', () => {
   it('migrates legacy overrides killed by reservations to explicit unassigned', async () => {
     vi.stubGlobal('localStorage', {
       getItem: (key: string) =>
-        key === 'kimi-web.shortcut-overrides'
+        key === 'xycode-web.shortcut-overrides'
           ? JSON.stringify({ toggleSidebar: 'mod+f', newSession: 'mod+b' })
           : null,
       setItem: vi.fn(),
@@ -94,7 +94,7 @@ describe('useShortcuts persisted-override migration', () => {
   it('a saved rebind of ctrl+` keeps the chord when the toggleTerminal default moves onto it', async () => {
     vi.stubGlobal('localStorage', {
       getItem: (key: string) =>
-        key === 'kimi-web.shortcut-overrides'
+        key === 'xycode-web.shortcut-overrides'
           ? JSON.stringify({ openDiffTab: 'ctrl+`' })
           : null,
       setItem: vi.fn(),
@@ -115,7 +115,7 @@ function stubMacosDesktop(): void {
   vi.stubGlobal('navigator', { platform: 'MacIntel' });
   vi.stubGlobal('window', windowStub({
     xyCodeDesktop: { setGlobalShortcut },
-    location: { search: '?kimi_desktop=1&platform=darwin' },
+    location: { search: '?xycode_desktop=1&platform=darwin' },
   }));
   vi.stubGlobal('sessionStorage', { getItem: vi.fn(() => null), setItem: vi.fn() });
 }

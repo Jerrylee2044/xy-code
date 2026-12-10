@@ -87,7 +87,7 @@ describe('PluginManager', () => {
     const legacyRoot = await mkdtemp(join(tmpdir(), 'plugin-legacy-webbridge-'));
     await writeFile(
       join(legacyRoot, 'xy-code.plugin.json'),
-      JSON.stringify({ name: 'kimi-webbridge', version: '1.0.0' }),
+      JSON.stringify({ name: 'xycode-webbridge', version: '1.0.0' }),
       'utf8',
     );
     await writeFile(
@@ -96,11 +96,11 @@ describe('PluginManager', () => {
         version: 1,
         plugins: [
           {
-            id: 'kimi-webbridge',
+            id: 'xycode-webbridge',
             root: legacyRoot,
             source: 'zip-url',
             origin: 'marketplace',
-            catalogId: 'kimi-webbridge',
+            catalogId: 'xycode-webbridge',
             enabled: false,
             installedAt: '2020-01-01T00:00:00.000Z',
             capabilities: { mcpServers: { mac: { enabled: false } } },
@@ -116,13 +116,13 @@ describe('PluginManager', () => {
     manager: PluginManager,
     fixture: { readonly buffer: Buffer },
   ): ReturnType<PluginManager['installAndReload']> {
-    return manager.installAndReload('https://example.test/kimi-browser-extension.zip', {
+    return manager.installAndReload('https://example.test/xycode-browser-extension.zip', {
       expectedSha256: createHash('sha256').update(fixture.buffer).digest('hex'),
-      expectedPluginId: 'kimi-browser-extension',
+      expectedPluginId: 'xycode-browser-extension',
       origin: 'marketplace',
-      catalogId: 'kimi-browser-extension',
-      migrateFrom: 'kimi-webbridge',
-      requiredSkill: 'kimi-webbridge',
+      catalogId: 'xycode-browser-extension',
+      migrateFrom: 'xycode-webbridge',
+      requiredSkill: 'xycode-webbridge',
       fetchImpl: async () => new Response(fixture.buffer),
     });
   }
@@ -184,7 +184,7 @@ describe('PluginManager', () => {
           },
         },
         mcpServers: {
-          mac: { command: 'sh', args: ['./bin/kimi-cu-mcp'] },
+          mac: { command: 'sh', args: ['./bin/xycode-cu-mcp'] },
         },
       }),
       'utf8',
@@ -312,7 +312,7 @@ describe('PluginManager', () => {
           },
         },
         mcpServers: {
-          mac: { command: 'sh', args: ['./bin/kimi-cu-mcp'] },
+          mac: { command: 'sh', args: ['./bin/xycode-cu-mcp'] },
         },
       }),
       'utf8',
@@ -1007,7 +1007,7 @@ describe('PluginManager', () => {
 
   it('materializes the canonical WebBridge plugin and target skill before committing migration', async () => {
     const legacyRoot = await makeLegacyWebbridge();
-    const fixture = await makeZip('kimi-browser-extension', '2.0.0', 'kimi-webbridge');
+    const fixture = await makeZip('xycode-browser-extension', '2.0.0', 'xycode-webbridge');
     try {
       const manager = new PluginManager({ xyCodeHomeDir: home });
       await manager.load();
@@ -1015,7 +1015,7 @@ describe('PluginManager', () => {
       const { record, summary } = await installWebbridge(manager, fixture);
 
       expect(record).toMatchObject({
-        id: 'kimi-browser-extension',
+        id: 'xycode-browser-extension',
         enabled: false,
         installedAt: '2020-01-01T00:00:00.000Z',
         state: 'ok',
@@ -1023,11 +1023,11 @@ describe('PluginManager', () => {
         capabilities: { mcpServers: { mac: { enabled: false } } },
       });
       expect(summary).toEqual({ added: [], removed: [], errors: [] });
-      expect(manager.get('kimi-webbridge')).toBeUndefined();
+      expect(manager.get('xycode-webbridge')).toBeUndefined();
       const stored = JSON.parse(
         await readFile(join(home, 'plugins', 'installed.json'), 'utf8'),
       ) as { plugins: Array<{ id: string }> };
-      expect(stored.plugins.map((plugin) => plugin.id)).toEqual(['kimi-browser-extension']);
+      expect(stored.plugins.map((plugin) => plugin.id)).toEqual(['xycode-browser-extension']);
     } finally {
       await rm(legacyRoot, { recursive: true, force: true });
       await rm(fixture.dir, { recursive: true, force: true });
@@ -1039,18 +1039,18 @@ describe('PluginManager', () => {
     { label: 'wrong', skillName: 'other-skill' },
   ])('keeps the legacy WebBridge record when the new package has a $label target skill', async ({ skillName }) => {
     const legacyRoot = await makeLegacyWebbridge();
-    const fixture = await makeZip('kimi-browser-extension', '2.0.0', skillName);
+    const fixture = await makeZip('xycode-browser-extension', '2.0.0', skillName);
     try {
       const manager = new PluginManager({ xyCodeHomeDir: home });
       await manager.load();
       const before = await readFile(join(home, 'plugins', 'installed.json'), 'utf8');
 
       await expect(installWebbridge(manager, fixture)).rejects.toThrow(
-        'does not provide required skill "kimi-webbridge"',
+        'does not provide required skill "xycode-webbridge"',
       );
 
-      expect(manager.get('kimi-browser-extension')).toBeUndefined();
-      expect(manager.get('kimi-webbridge')).toMatchObject({
+      expect(manager.get('xycode-browser-extension')).toBeUndefined();
+      expect(manager.get('xycode-webbridge')).toMatchObject({
         enabled: false,
         installedAt: '2020-01-01T00:00:00.000Z',
         capabilities: { mcpServers: { mac: { enabled: false } } },
@@ -1065,7 +1065,7 @@ describe('PluginManager', () => {
   it('ignores unrelated plugin reload errors when validating the WebBridge migration', async () => {
     const legacyRoot = await makeLegacyWebbridge();
     const brokenRoot = await mkdtemp(join(tmpdir(), 'plugin-broken-'));
-    const fixture = await makeZip('kimi-browser-extension', '2.0.0', 'kimi-webbridge');
+    const fixture = await makeZip('xycode-browser-extension', '2.0.0', 'xycode-webbridge');
     try {
       const installedPath = join(home, 'plugins', 'installed.json');
       const installed = JSON.parse(await readFile(installedPath, 'utf8')) as {
@@ -1104,7 +1104,7 @@ describe('PluginManager', () => {
       expect(result.summary.errors).toEqual([
         expect.objectContaining({ id: 'broken-plugin' }),
       ]);
-      expect(manager.get('kimi-browser-extension')?.state).toBe('ok');
+      expect(manager.get('xycode-browser-extension')?.state).toBe('ok');
     } finally {
       await rm(legacyRoot, { recursive: true, force: true });
       await rm(brokenRoot, { recursive: true, force: true });
@@ -1114,7 +1114,7 @@ describe('PluginManager', () => {
 
   it('restores the legacy record and managed copy when WebBridge reload materialization fails', async () => {
     const legacyRoot = await makeLegacyWebbridge();
-    const fixture = await makeZip('kimi-browser-extension', '2.0.0', 'kimi-webbridge');
+    const fixture = await makeZip('xycode-browser-extension', '2.0.0', 'xycode-webbridge');
     try {
       let discoveries = 0;
       const manager = new PluginManager({
@@ -1132,8 +1132,8 @@ describe('PluginManager', () => {
         /failed to reload after installation.*reload materialize failed/,
       );
 
-      expect(manager.get('kimi-browser-extension')).toBeUndefined();
-      expect(manager.get('kimi-webbridge')).toMatchObject({
+      expect(manager.get('xycode-browser-extension')).toBeUndefined();
+      expect(manager.get('xycode-webbridge')).toMatchObject({
         enabled: false,
         installedAt: '2020-01-01T00:00:00.000Z',
       });
@@ -1141,7 +1141,7 @@ describe('PluginManager', () => {
       expect(JSON.parse(restored)).toEqual(JSON.parse(before));
       await expect(
         readFile(
-          join(home, 'plugins', 'managed', 'kimi-browser-extension', 'xy-code.plugin.json'),
+          join(home, 'plugins', 'managed', 'xycode-browser-extension', 'xy-code.plugin.json'),
           'utf8',
         ),
       ).rejects.toThrow();
@@ -1153,7 +1153,7 @@ describe('PluginManager', () => {
 
   it('rejects migration when the target skill is absent from the reloaded canonical plugin', async () => {
     const legacyRoot = await makeLegacyWebbridge();
-    const fixture = await makeZip('kimi-browser-extension', '2.0.0', 'kimi-webbridge');
+    const fixture = await makeZip('xycode-browser-extension', '2.0.0', 'xycode-webbridge');
     try {
       let discoveries = 0;
       const manager = new PluginManager({
@@ -1169,18 +1169,18 @@ describe('PluginManager', () => {
       await manager.load();
 
       await expect(installWebbridge(manager, fixture)).rejects.toThrow(
-        /failed to reload after installation.*does not provide required skill "kimi-webbridge"/,
+        /failed to reload after installation.*does not provide required skill "xycode-webbridge"/,
       );
 
-      expect(manager.get('kimi-browser-extension')).toBeUndefined();
-      expect(manager.get('kimi-webbridge')).toMatchObject({
+      expect(manager.get('xycode-browser-extension')).toBeUndefined();
+      expect(manager.get('xycode-webbridge')).toMatchObject({
         enabled: false,
         installedAt: '2020-01-01T00:00:00.000Z',
       });
       const stored = JSON.parse(
         await readFile(join(home, 'plugins', 'installed.json'), 'utf8'),
       ) as { plugins: Array<{ id: string }> };
-      expect(stored.plugins.map((plugin) => plugin.id)).toEqual(['kimi-webbridge']);
+      expect(stored.plugins.map((plugin) => plugin.id)).toEqual(['xycode-webbridge']);
     } finally {
       await rm(legacyRoot, { recursive: true, force: true });
       await rm(fixture.dir, { recursive: true, force: true });
@@ -1189,7 +1189,7 @@ describe('PluginManager', () => {
 
   it('reports compensation failure while restoring the in-memory legacy WebBridge record', async () => {
     const legacyRoot = await makeLegacyWebbridge();
-    const fixture = await makeZip('kimi-browser-extension', '2.0.0', 'kimi-webbridge');
+    const fixture = await makeZip('xycode-browser-extension', '2.0.0', 'xycode-webbridge');
     try {
       let discoveries = 0;
       const manager = new PluginManager({
@@ -1212,8 +1212,8 @@ describe('PluginManager', () => {
         'previous plugin state could not be fully restored',
       );
       expect((failure as Error).cause).toBeInstanceOf(AggregateError);
-      expect(manager.get('kimi-browser-extension')).toBeUndefined();
-      expect(manager.get('kimi-webbridge')).toMatchObject({
+      expect(manager.get('xycode-browser-extension')).toBeUndefined();
+      expect(manager.get('xycode-webbridge')).toMatchObject({
         enabled: false,
         installedAt: '2020-01-01T00:00:00.000Z',
       });

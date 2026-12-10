@@ -26,9 +26,9 @@ export interface UiPreferencesWriteResult {
 
 type ChangeListener = (keys: readonly string[]) => void;
 
-const CACHE_PREFIX = 'kimi-web.ui-preferences:';
-const IMPORTED_PREFIX = 'kimi-web.ui-preferences-imported:';
-const OUTBOX_PREFIX = 'kimi-web.ui-preferences-outbox:';
+const CACHE_PREFIX = 'xycode-web.ui-preferences:';
+const IMPORTED_PREFIX = 'xycode-web.ui-preferences-imported:';
+const OUTBOX_PREFIX = 'xycode-web.ui-preferences-outbox:';
 const MAX_DIFF_OPS = 50;
 
 function readJson(key: string): unknown {

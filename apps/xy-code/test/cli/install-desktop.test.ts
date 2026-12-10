@@ -20,28 +20,28 @@ vi.mock('#/utils/region', async (importOriginal) => {
   return { ...actual, currentXYCodeProfile: mocks.currentXYCodeProfile };
 });
 
-describe('kimi install-desktop', () => {
+describe('xycode install-desktop', () => {
   afterEach(() => {
     vi.restoreAllMocks();
   });
 
   it('prints the GitHub repository URL and opens it in the browser', async () => {
-    const program = new Command('kimi');
+    const program = new Command('xycode');
     registerInstallDesktopCommand(program);
     const write = vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
 
-    await program.parseAsync(['node', 'kimi', 'install-desktop']);
+    await program.parseAsync(['node', 'xycode', 'install-desktop']);
 
     expect(write).toHaveBeenCalledWith('https://github.com/Jerrylee2044/xy-code\n');
     expect(mocks.openUrl).toHaveBeenCalledWith('https://github.com/Jerrylee2044/xy-code');
   });
 
   it('keeps install-app working as a hidden alias', async () => {
-    const program = new Command('kimi');
+    const program = new Command('xycode');
     registerInstallDesktopCommand(program);
     const write = vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
 
-    await program.parseAsync(['node', 'kimi', 'install-app']);
+    await program.parseAsync(['node', 'xycode', 'install-app']);
 
     expect(write).toHaveBeenCalledWith('https://github.com/Jerrylee2044/xy-code\n');
     expect(mocks.openUrl).toHaveBeenCalledWith('https://github.com/Jerrylee2044/xy-code');

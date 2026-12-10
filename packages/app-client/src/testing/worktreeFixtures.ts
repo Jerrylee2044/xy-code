@@ -68,7 +68,7 @@ export function appSession(overrides: Partial<AppSession> = {}): AppSession {
     busy: false,
     archived: false,
     cwd: '/workspace',
-    model: 'kimi-k3',
+    model: 'xycode-k3',
     usage: {
       inputTokens: 0,
       outputTokens: 0,
@@ -92,7 +92,7 @@ export function appWorktree(name: string, overrides: Partial<AppWorktree> = {}):
     repoRoot: '/repo',
     workspaceId: 'ws-1',
     workspaceName: 'Repo',
-    branch: `kimi/${name}`,
+    branch: `xycode/${name}`,
     origin: 'product',
     sessions: [],
     ...overrides,
@@ -102,7 +102,7 @@ export function appWorktree(name: string, overrides: Partial<AppWorktree> = {}):
 export function worktreeRisk(name: string, overrides: Partial<AppWorktreeRisk> = {}): AppWorktreeRisk {
   return {
     path: `/wt/${name}`,
-    branch: `kimi/${name}`,
+    branch: `xycode/${name}`,
     uncommittedFiles: 0,
     unpushedCommits: 0,
     sessions: [],

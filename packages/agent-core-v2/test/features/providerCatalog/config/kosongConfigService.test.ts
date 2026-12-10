@@ -57,13 +57,13 @@ async function flush(): Promise<void> {
   }
 }
 
-const XY_CODE_PROVIDER: ProviderConfig = { type: 'kimi', apiKey: 'sk-test' };
-const K1_MODEL: ModelRecord = { provider: 'kimi', model: 'kimi-k2', maxContextSize: 1000 };
+const XY_CODE_PROVIDER: ProviderConfig = { type: 'xycode', apiKey: 'sk-test' };
+const K1_MODEL: ModelRecord = { provider: 'xycode', model: 'xycode-k2', maxContextSize: 1000 };
 
 const seededSections: Record<string, unknown> = {
-  providers: { kimi: XY_CODE_PROVIDER },
+  providers: { xycode: XY_CODE_PROVIDER },
   models: { k1: K1_MODEL },
-  defaultProvider: 'kimi',
+  defaultProvider: 'xycode',
   defaultModel: 'k1',
 };
 
@@ -71,8 +71,8 @@ describe('KosongConfigService startup hydration', () => {
   it('loads providers, models, and the default pointers from config and readies the registries', async () => {
     const { providers, models } = await createBridge(seededSections);
 
-    expect(providers.listProviderConfigs()).toEqual({ kimi: XY_CODE_PROVIDER });
-    expect(providers.getDefaultProviderId()).toBe('kimi');
+    expect(providers.listProviderConfigs()).toEqual({ xycode: XY_CODE_PROVIDER });
+    expect(providers.getDefaultProviderId()).toBe('xycode');
     expect(models.listModelRecords()).toEqual({ k1: K1_MODEL });
     expect(models.getDefaultModelId()).toBe('k1');
     await expect(providers.ready).resolves.toBeUndefined();
@@ -98,18 +98,18 @@ describe('KosongConfigService kosong → config persistence', () => {
       await providers.setProviderConfig('openai', { type: 'openai', apiKey: 'sk-o' });
       await flush();
       expect(replaceSpy).toHaveBeenCalledWith(PROVIDERS_SECTION, {
-        kimi: XY_CODE_PROVIDER,
+        xycode: XY_CODE_PROVIDER,
         openai: { type: 'openai', apiKey: 'sk-o' },
       });
       expect(config.get<Record<string, ProviderConfig>>(PROVIDERS_SECTION)).toEqual({
-        kimi: XY_CODE_PROVIDER,
+        xycode: XY_CODE_PROVIDER,
         openai: { type: 'openai', apiKey: 'sk-o' },
       });
 
       await providers.deleteProviderConfig('openai');
       await flush();
       expect(config.get<Record<string, ProviderConfig>>(PROVIDERS_SECTION)).toEqual({
-        kimi: XY_CODE_PROVIDER,
+        xycode: XY_CODE_PROVIDER,
       });
     } finally {
       bridge.dispose();
@@ -119,13 +119,13 @@ describe('KosongConfigService kosong → config persistence', () => {
   it('persists model records and the default-model pointer', async () => {
     const { config, models, bridge } = await createBridge(seededSections);
     try {
-      await models.setModelRecord('k2', { provider: 'kimi', model: 'kimi-k2.5', maxContextSize: 2000 });
+      await models.setModelRecord('k2', { provider: 'xycode', model: 'xycode-k2.5', maxContextSize: 2000 });
       await models.setDefaultModelId('k2');
       await flush();
 
       expect(config.get<Record<string, ModelRecord>>(MODELS_SECTION)).toEqual({
         k1: K1_MODEL,
-        k2: { provider: 'kimi', model: 'kimi-k2.5', maxContextSize: 2000 },
+        k2: { provider: 'xycode', model: 'xycode-k2.5', maxContextSize: 2000 },
       });
       expect(config.get<string>(DEFAULT_MODEL_SECTION)).toBe('k2');
     } finally {
@@ -153,7 +153,7 @@ describe('KosongConfigService awaited-mutation semantics', () => {
     try {
       await providers.setProviderConfig('openai', { type: 'openai', apiKey: 'sk-o' });
       expect(config.get<Record<string, ProviderConfig>>(PROVIDERS_SECTION)).toEqual({
-        kimi: XY_CODE_PROVIDER,
+        xycode: XY_CODE_PROVIDER,
         openai: { type: 'openai', apiKey: 'sk-o' },
       });
 
@@ -187,7 +187,7 @@ describe('KosongConfigService awaited-mutation semantics', () => {
       }
 
       expect(config.get<Record<string, ProviderConfig>>(PROVIDERS_SECTION)).toEqual({
-        kimi: XY_CODE_PROVIDER,
+        xycode: XY_CODE_PROVIDER,
         openai: { type: 'openai' },
       });
       expect(log.warnings).toHaveLength(0);
@@ -212,7 +212,7 @@ describe('KosongConfigService awaited-mutation semantics', () => {
 
       expect(providers.getProviderConfig('openai')).toEqual({ type: 'openai' });
       expect(config.get<Record<string, ProviderConfig>>(PROVIDERS_SECTION)).toEqual({
-        kimi: XY_CODE_PROVIDER,
+        xycode: XY_CODE_PROVIDER,
       });
       expect(log.warnings).toHaveLength(1);
       expect(log.warnings[0]?.message).toBe('kosong config persist failed');
@@ -220,7 +220,7 @@ describe('KosongConfigService awaited-mutation semantics', () => {
       replaceSpy.mockRestore();
       await providers.setProviderConfig('mistral', { type: 'mistral' });
       expect(config.get<Record<string, ProviderConfig>>(PROVIDERS_SECTION)).toEqual({
-        kimi: XY_CODE_PROVIDER,
+        xycode: XY_CODE_PROVIDER,
         openai: { type: 'openai' },
         mistral: { type: 'mistral' },
       });
@@ -236,7 +236,7 @@ describe('KosongConfigService config → kosong sync', () => {
     try {
       await config.set(PROVIDERS_SECTION, { openai: { type: 'openai', apiKey: 'sk-o' } });
       expect(providers.getProviderConfig('openai')).toEqual({ type: 'openai', apiKey: 'sk-o' });
-      expect(providers.getProviderConfig('kimi')).toEqual(XY_CODE_PROVIDER);
+      expect(providers.getProviderConfig('xycode')).toEqual(XY_CODE_PROVIDER);
 
       await config.replace(MODELS_SECTION, { k2: { provider: 'openai', model: 'gpt-5' } });
       expect(models.listModelRecords()).toEqual({ k2: { provider: 'openai', model: 'gpt-5' } });
@@ -302,12 +302,12 @@ describe('KosongConfigService default-provider deletion', () => {
   it('clears the pointer when the default provider is deleted and persists the cleared pointer', async () => {
     const { config, providers, bridge } = await createBridge({
       ...seededSections,
-      providers: { kimi: XY_CODE_PROVIDER, openai: { type: 'openai' } },
+      providers: { xycode: XY_CODE_PROVIDER, openai: { type: 'openai' } },
     });
     try {
       const replaceSpy = vi.spyOn(config, 'replace');
 
-      await providers.deleteProviderConfig('kimi');
+      await providers.deleteProviderConfig('xycode');
       await flush();
 
       expect(providers.getDefaultProviderId()).toBeUndefined();

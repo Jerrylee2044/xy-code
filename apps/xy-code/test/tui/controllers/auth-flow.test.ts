@@ -53,7 +53,7 @@ function makeHost(
       createSession: vi.fn(async () => ({ id: 'ses-new', summary: { title: null } })),
       getConfig: vi.fn(async () => ({
         defaultModel: options.defaultModel,
-        models: { k2: { provider: 'managed:xy-code', model: 'kimi-k2', maxContextSize: 200_000 } },
+        models: { k2: { provider: 'managed:xy-code', model: 'xycode-k2', maxContextSize: 200_000 } },
         providers: {},
       })),
       track: vi.fn(),
@@ -481,7 +481,7 @@ describe('managed workspace state sync', () => {
       models: {
         'k2-next': {
           provider: 'managed:xy-code',
-          model: 'kimi-for-coding',
+          model: 'xycode-for-coding',
           maxContextSize: 256_000,
         },
       },
@@ -523,7 +523,7 @@ describe('managed workspace state sync', () => {
         models: {
           'k2-next': {
             provider: 'managed:xy-code',
-            model: 'kimi-for-coding',
+            model: 'xycode-for-coding',
             maxContextSize: 256_000,
           },
         },
@@ -568,12 +568,12 @@ describe('managed workspace state sync', () => {
       models: {
         'k2-default': {
           provider: 'managed:xy-code',
-          model: 'kimi-k2',
+          model: 'xycode-k2',
           maxContextSize: 200_000,
         },
         'k2-custom-choice': {
           provider: 'managed:xy-code',
-          model: 'kimi-for-coding',
+          model: 'xycode-for-coding',
           maxContextSize: 256_000,
         },
       },
@@ -1088,34 +1088,34 @@ describe('managed workspace state sync', () => {
       list: async () => [...tokens.keys()],
     };
     const persistedConfig: {
-      providers: Record<string, { type: 'kimi' }>;
+      providers: Record<string, { type: 'xycode' }>;
       models: Record<string, { provider: string; model: string; maxContextSize: number }>;
     } = {
       providers: {
-        'managed:xy-code': { type: 'kimi' },
+        'managed:xy-code': { type: 'xycode' },
       },
       models: {
-        'xy-code/kimi-for-coding': {
+        'xy-code/xycode-for-coding': {
           provider: 'managed:xy-code',
-          model: 'kimi-for-coding',
+          model: 'xycode-for-coding',
           maxContextSize: 262_144,
         },
       },
     };
     const toolkit = new XYCodeOAuthToolkit({
-      homeDir: '/tmp/kimi-auth-flow-revocation-test',
+      homeDir: '/tmp/xycode-auth-flow-revocation-test',
       storage,
       now: () => 100,
       configAdapter: {
         read: () => persistedConfig,
         write: () => {},
         apply: () => ({
-          defaultModel: 'xy-code/kimi-for-coding',
+          defaultModel: 'xy-code/xycode-for-coding',
           defaultThinking: true,
         }),
         remove: (cfg) => {
           delete cfg.providers['managed:xy-code'];
-          delete cfg.models['xy-code/kimi-for-coding'];
+          delete cfg.models['xy-code/xycode-for-coding'];
         },
       },
     });

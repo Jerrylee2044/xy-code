@@ -87,8 +87,8 @@ interface FakePlugin {
 
 function fakeMarketplace(
   entries: readonly { id: string; version?: string; sha256sum?: string }[] = [
-    { id: 'kimi-cu', version: '0.5.4' },
-    { id: 'kimi-cu-win', version: '0.2.14' },
+    { id: 'xycode-cu', version: '0.5.4' },
+    { id: 'xycode-cu-win', version: '0.2.14' },
   ],
 ): IPluginMarketplaceService {
   return {
@@ -149,8 +149,8 @@ function fakePlugins(
       return Promise.resolve({
         mcpServers: [
           {
-            name: input.id === 'kimi-cu-win' ? 'win' : 'mac',
-            runtimeName: input.id === 'kimi-cu-win' ? 'win' : 'mac',
+            name: input.id === 'xycode-cu-win' ? 'win' : 'mac',
+            runtimeName: input.id === 'xycode-cu-win' ? 'win' : 'mac',
             enabled: (existing?.enabledMcp ?? 1) === 1,
             transport: 'stdio',
           },
@@ -166,7 +166,7 @@ function fakePlugins(
       await onInstall?.();
       const id = options?.resolved.expectedPluginId ?? ('marketplaceId' in input
         ? input.marketplaceId
-        : input.source.includes('kimi-cu-win') ? 'kimi-cu-win' : 'kimi-cu');
+        : input.source.includes('xycode-cu-win') ? 'xycode-cu-win' : 'xycode-cu');
       const version = options?.resolved.version ??
         ('marketplaceId' in input ? input.expectedVersion : undefined);
       const origin = options?.resolved.origin ??
@@ -258,8 +258,8 @@ describe('windowsPowerShellPath', () => {
 
 describe('elevatedDittoScript', () => {
   it('shell-quotes both paths so spaces and metacharacters stay literal', () => {
-    expect(elevatedDittoScript('/tmp/kimi cu/app', '/Applications/XYCodeCU.app')).toBe(
-      "/usr/bin/ditto '/tmp/kimi cu/app' '/Applications/XYCodeCU.app'",
+    expect(elevatedDittoScript('/tmp/xycode cu/app', '/Applications/XYCodeCU.app')).toBe(
+      "/usr/bin/ditto '/tmp/xycode cu/app' '/Applications/XYCodeCU.app'",
     );
     const script = elevatedDittoScript("$(touch /tmp/pwned); echo '", '/Applications/XYCodeCU.app');
     expect(script).toBe("/usr/bin/ditto '$(touch /tmp/pwned); echo '\\''' '/Applications/XYCodeCU.app'");
@@ -269,7 +269,7 @@ describe('elevatedDittoScript', () => {
 describe('readAppBundleVersion', () => {
   let root: string;
   beforeEach(async () => {
-    root = await mkdtemp(path.join(tmpdir(), 'kimi-cu-version-'));
+    root = await mkdtemp(path.join(tmpdir(), 'xycode-cu-version-'));
   });
   afterEach(async () => {
     await rm(root, { recursive: true, force: true });
@@ -292,11 +292,11 @@ describe('readAppBundleVersion', () => {
   });
 });
 
-describe('kimi-cu entry', () => {
+describe('xycode-cu entry', () => {
   let root: string;
 
   beforeEach(async () => {
-    root = await mkdtemp(path.join(tmpdir(), 'kimi-cu-entry-'));
+    root = await mkdtemp(path.join(tmpdir(), 'xycode-cu-entry-'));
   });
   afterEach(async () => {
     await rm(root, { recursive: true, force: true });
@@ -306,7 +306,7 @@ describe('kimi-cu entry', () => {
     const applicationsDir = path.join(root, 'Applications');
     const macosDir = path.join(applicationsDir, 'XYCodeCU.app', 'Contents', 'MacOS');
     await mkdir(macosDir, { recursive: true });
-    const appBin = path.join(macosDir, 'kimi-cu');
+    const appBin = path.join(macosDir, 'xycode-cu');
     await writeFile(appBin, '#!/bin/sh\n');
     await chmod(appBin, 0o755);
     await writeFile(
@@ -320,7 +320,7 @@ describe('kimi-cu entry', () => {
     return {
       platform: 'darwin',
       arch: 'arm64',
-      xyCodeHomeDir: path.join(root, 'kimi-home'),
+      xyCodeHomeDir: path.join(root, 'xycode-home'),
       userHomeDir: path.join(root, 'user-home'),
       plugins: fakePlugins([]).service,
       marketplace: fakeMarketplace(),
@@ -333,8 +333,8 @@ describe('kimi-cu entry', () => {
     expect(createXYCodeCuEntry(makeCtx()).supported).toBe(true);
     expect(createXYCodeCuEntry(makeCtx({ platform: 'linux' })).supported).toBe(false);
     expect(createXYCodeCuEntry(makeCtx({ platform: 'win32', arch: 'x64' }))).toMatchObject({
-      id: 'kimi-cu',
-      pluginId: 'kimi-cu-win',
+      id: 'xycode-cu',
+      pluginId: 'xycode-cu-win',
       supported: true,
     });
     expect(createXYCodeCuEntry(makeCtx({ platform: 'win32', arch: 'arm64' })).supported).toBe(
@@ -350,7 +350,7 @@ describe('kimi-cu entry', () => {
 
   it('detects the Windows plugin and signed runtime through doctor', async () => {
     const plugins = fakePlugins([
-      { id: 'kimi-cu-win', enabled: true, state: 'ok', version: '0.2.14' },
+      { id: 'xycode-cu-win', enabled: true, state: 'ok', version: '0.2.14' },
     ]);
     const host = fakeHostProcess([
       {
@@ -443,10 +443,10 @@ describe('kimi-cu entry', () => {
     await entry.install((step, percent) => reports.push([step, percent]));
 
     expect(plugins.installs).toEqual([
-      { marketplaceId: 'kimi-cu-win', expectedVersion: '0.2.14' },
+      { marketplaceId: 'xycode-cu-win', expectedVersion: '0.2.14' },
     ]);
     expect(downloads).toEqual([
-      'https://cdn.kimi.com/kimi-computer-use-windows/latest/setup_windows.ps1',
+      'https://cdn.xycode.com/xycode-computer-use-windows/latest/setup_windows.ps1',
     ]);
     expect(reports).toContainEqual(['plugin', undefined]);
     expect(reports).toContainEqual(['download', 0]);
@@ -520,7 +520,7 @@ describe('kimi-cu entry', () => {
       ),
     ).toBe(true);
     expect(plugins.installs).toEqual([
-      { marketplaceId: 'kimi-cu-win', expectedVersion: '0.2.14' },
+      { marketplaceId: 'xycode-cu-win', expectedVersion: '0.2.14' },
     ]);
   });
 
@@ -654,7 +654,7 @@ describe('kimi-cu entry', () => {
 
     await entry.install(() => undefined);
 
-    expect(plugins.installs).toEqual([{ marketplaceId: 'kimi-cu-win', expectedVersion: '0.2.14' }]);
+    expect(plugins.installs).toEqual([{ marketplaceId: 'xycode-cu-win', expectedVersion: '0.2.14' }]);
     expect(downloads).toBe(0);
     expect(calls.some((call) => call.includes('Get-FileHash') || call.includes('setup_windows.ps1'))).toBe(false);
     expect(calls.findLast((call) => call.includes('$matched ='))?.startsWith(
@@ -678,7 +678,7 @@ describe('kimi-cu entry', () => {
   });
 
   it('repairs a missing Windows runtime without replacing a healthy plugin', async () => {
-    const plugins = fakePlugins([{ id: 'kimi-cu-win', enabled: true, state: 'ok' }]);
+    const plugins = fakePlugins([{ id: 'xycode-cu-win', enabled: true, state: 'ok' }]);
     const doctorResults = [
       { code: 3, stdout: '', stderr: '' },
       {
@@ -725,7 +725,7 @@ describe('kimi-cu entry', () => {
   });
 
   it('refreshes the Windows plugin when installation starts fully ready', async () => {
-    const plugins = fakePlugins([{ id: 'kimi-cu-win', enabled: true, state: 'ok' }]);
+    const plugins = fakePlugins([{ id: 'xycode-cu-win', enabled: true, state: 'ok' }]);
     const doctorResults = [
       {
         code: 0,
@@ -772,7 +772,7 @@ describe('kimi-cu entry', () => {
     await entry.install(() => undefined);
 
     expect(plugins.installs).toEqual([
-      { marketplaceId: 'kimi-cu-win', expectedVersion: '0.2.14' },
+      { marketplaceId: 'xycode-cu-win', expectedVersion: '0.2.14' },
     ]);
     expect(doctorResults).toEqual([]);
   });
@@ -880,7 +880,7 @@ describe('kimi-cu entry', () => {
 
   it('detects all four layers with details', async () => {
     const applicationsDir = await fakeAppBundle();
-    const plugins = fakePlugins([{ id: 'kimi-cu', enabled: true, state: 'ok', version: '0.5.4' }]);
+    const plugins = fakePlugins([{ id: 'xycode-cu', enabled: true, state: 'ok', version: '0.5.4' }]);
     const host = fakeHostProcess([
       { match: 'service-status', code: 0, stdout: 'SMAppService status=1 (1=enabled); fallback plist exists=false' },
       { match: 'xpc-ping', code: 0, stdout: 'permissionStatus: accessibility=true screenRecording=false' },
@@ -919,7 +919,7 @@ describe('kimi-cu entry', () => {
 
   it('requests macOS permissions directly without reinstalling plugin or app', async () => {
     const applicationsDir = await fakeAppBundle();
-    const plugins = fakePlugins([{ id: 'kimi-cu', enabled: true, state: 'ok', version: '0.5.4' }]);
+    const plugins = fakePlugins([{ id: 'xycode-cu', enabled: true, state: 'ok', version: '0.5.4' }]);
     const host = fakeHostProcess([
       { match: 'service-status', code: 0, stdout: 'SMAppService status=1' },
       { match: 'xpc-ping', code: 0, stdout: 'permissionStatus: accessibility=true screenRecording=false' },
@@ -932,7 +932,7 @@ describe('kimi-cu entry', () => {
     await entry.requestPermissions?.();
 
     expect(host.calls).toEqual([
-      `${path.join(applicationsDir, 'XYCodeCU.app', 'Contents', 'MacOS', 'kimi-cu')} request-permissions --ax --screen`,
+      `${path.join(applicationsDir, 'XYCodeCU.app', 'Contents', 'MacOS', 'xycode-cu')} request-permissions --ax --screen`,
     ]);
     expect(plugins.installs).toEqual([]);
     expect(plugins.resolvedInstalls).toEqual([]);
@@ -994,7 +994,7 @@ describe('kimi-cu entry', () => {
     try {
       const applicationsDir = await fakeAppBundle();
       const plugins = fakePlugins([
-        { id: 'kimi-cu', enabled: true, state: 'ok', version: '0.5.4' },
+        { id: 'xycode-cu', enabled: true, state: 'ok', version: '0.5.4' },
       ]);
       const host = fakeHostProcess([
         { match: 'service-status', code: 0, stdout: 'SMAppService status=1' },
@@ -1037,12 +1037,12 @@ describe('kimi-cu entry', () => {
     const entry = createXYCodeCuEntry(
       makeCtx({
         plugins: plugins.service,
-        marketplace: fakeMarketplace([{ id: 'kimi-cu-win', version: '0.2.14' }]),
+        marketplace: fakeMarketplace([{ id: 'xycode-cu-win', version: '0.2.14' }]),
       }),
     );
 
     await expect(entry.install(() => {})).rejects.toThrow(
-      'Marketplace plugin "kimi-cu" was not found in the current catalog',
+      'Marketplace plugin "xycode-cu" was not found in the current catalog',
     );
     expect(plugins.installs).toEqual([]);
   });
@@ -1052,12 +1052,12 @@ describe('kimi-cu entry', () => {
     const entry = createXYCodeCuEntry(
       makeCtx({
         plugins: plugins.service,
-        marketplace: fakeMarketplace([{ id: 'kimi-cu' }]),
+        marketplace: fakeMarketplace([{ id: 'xycode-cu' }]),
       }),
     );
 
     await expect(entry.install(() => {})).rejects.toThrow(
-      'Marketplace plugin "kimi-cu" has no version in the current catalog',
+      'Marketplace plugin "xycode-cu" has no version in the current catalog',
     );
     expect(plugins.installs).toEqual([]);
   });
@@ -1074,7 +1074,7 @@ describe('kimi-cu entry', () => {
         applicationsDir,
         plugins: plugins.service,
         marketplace: fakeMarketplace([
-          { id: 'kimi-cu', version: '9.8.7', sha256sum: 'a'.repeat(64) },
+          { id: 'xycode-cu', version: '9.8.7', sha256sum: 'a'.repeat(64) },
         ]),
         hostProcess: host.service,
         fetchImpl: (() => Promise.reject(new Error('download should be skipped'))) as never,
@@ -1086,13 +1086,13 @@ describe('kimi-cu entry', () => {
 
     expect(plugins.installs).toEqual([
       {
-        marketplaceId: 'kimi-cu',
+        marketplaceId: 'xycode-cu',
         expectedVersion: '9.8.7',
         expectedSha256: 'a'.repeat(64),
       },
     ]);
     await expect(plugins.service.listPlugins()).resolves.toMatchObject([
-      { id: 'kimi-cu', version: '9.8.7', origin: 'marketplace', catalogId: 'kimi-cu' },
+      { id: 'xycode-cu', version: '9.8.7', origin: 'marketplace', catalogId: 'xycode-cu' },
     ]);
     expect(reports).toEqual(['plugin']);
     expect(host.calls.every((call) => call.includes('service-status') || call.includes('xpc-ping'))).toBe(true);
@@ -1119,15 +1119,15 @@ describe('kimi-cu entry', () => {
 
     await entry.install(() => {});
 
-    expect(plugins.installs).toEqual([{ marketplaceId: 'kimi-cu' }]);
+    expect(plugins.installs).toEqual([{ marketplaceId: 'xycode-cu' }]);
     expect(plugins.resolvedInstalls).toMatchObject([{
-      source: expect.stringContaining('kimi-computer-use/latest/kimi-cu-plugin.zip'),
+      source: expect.stringContaining('xycode-computer-use/latest/xycode-cu-plugin.zip'),
       origin: 'marketplace',
-      catalogId: 'kimi-cu',
-      expectedPluginId: 'kimi-cu',
+      catalogId: 'xycode-cu',
+      expectedPluginId: 'xycode-cu',
     }]);
     await expect(plugins.service.listPlugins()).resolves.toMatchObject([
-      { origin: 'marketplace', catalogId: 'kimi-cu' },
+      { origin: 'marketplace', catalogId: 'xycode-cu' },
     ]);
   });
 
@@ -1153,28 +1153,28 @@ describe('kimi-cu entry', () => {
 
     await entry.install(() => {});
 
-    expect(plugins.installs).toEqual([{ marketplaceId: 'kimi-cu' }]);
+    expect(plugins.installs).toEqual([{ marketplaceId: 'xycode-cu' }]);
     expect(plugins.resolvedInstalls).toMatchObject([{
-      source: expect.stringContaining('kimi-computer-use/latest/kimi-cu-plugin.zip'),
+      source: expect.stringContaining('xycode-computer-use/latest/xycode-cu-plugin.zip'),
       origin: 'marketplace',
-      catalogId: 'kimi-cu',
-      expectedPluginId: 'kimi-cu',
+      catalogId: 'xycode-cu',
+      expectedPluginId: 'xycode-cu',
     }]);
     await expect(plugins.service.listPlugins()).resolves.toMatchObject([
-      { origin: 'marketplace', catalogId: 'kimi-cu' },
+      { origin: 'marketplace', catalogId: 'xycode-cu' },
     ]);
   });
 
   it('migrates the exact legacy standalone MCP registration after installing the plugin', async () => {
     const applicationsDir = await fakeAppBundle();
-    const appBin = path.join(applicationsDir, 'XYCodeCU.app', 'Contents', 'MacOS', 'kimi-cu');
-    const xyCodeHomeDir = path.join(root, 'kimi-home');
+    const appBin = path.join(applicationsDir, 'XYCodeCU.app', 'Contents', 'MacOS', 'xycode-cu');
+    const xyCodeHomeDir = path.join(root, 'xycode-home');
     await mkdir(xyCodeHomeDir, { recursive: true });
     await writeFile(
       path.join(xyCodeHomeDir, 'mcp.json'),
       `${JSON.stringify({
         mcpServers: {
-          'kimi-cu': { command: appBin, args: ['mcp', '-s', 'user'] },
+          'xycode-cu': { command: appBin, args: ['mcp', '-s', 'user'] },
           custom: { command: 'custom-mcp', args: [] },
         },
       })}\n`,
@@ -1196,7 +1196,7 @@ describe('kimi-cu entry', () => {
     expect((await entry.detect()).steps).toContainEqual({
       id: 'legacy-mcp',
       state: 'missing',
-      detail: 'duplicate standalone kimi-cu MCP registration',
+      detail: 'duplicate standalone xycode-cu MCP registration',
       optional: true,
     });
     const reports: string[] = [];
@@ -1205,22 +1205,22 @@ describe('kimi-cu entry', () => {
     const migrated = JSON.parse(await readFile(path.join(xyCodeHomeDir, 'mcp.json'), 'utf8')) as {
       mcpServers: Record<string, unknown>;
     };
-    expect(migrated.mcpServers['kimi-cu']).toBeUndefined();
+    expect(migrated.mcpServers['xycode-cu']).toBeUndefined();
     expect(migrated.mcpServers['custom']).toEqual({ command: 'custom-mcp', args: [] });
     expect(reports).toEqual(['plugin', 'mcp-config']);
   });
 
   it('leaves the legacy MCP config untouched when it changes during setup', async () => {
     const applicationsDir = await fakeAppBundle();
-    const appBin = path.join(applicationsDir, 'XYCodeCU.app', 'Contents', 'MacOS', 'kimi-cu');
-    const xyCodeHomeDir = path.join(root, 'kimi-home');
+    const appBin = path.join(applicationsDir, 'XYCodeCU.app', 'Contents', 'MacOS', 'xycode-cu');
+    const xyCodeHomeDir = path.join(root, 'xycode-home');
     await mkdir(xyCodeHomeDir, { recursive: true });
     const configPath = path.join(xyCodeHomeDir, 'mcp.json');
     const legacy = { command: appBin, args: ['mcp', '-s', 'user'] };
-    await writeFile(configPath, `${JSON.stringify({ mcpServers: { 'kimi-cu': legacy } })}\n`);
+    await writeFile(configPath, `${JSON.stringify({ mcpServers: { 'xycode-cu': legacy } })}\n`);
     const concurrentConfig = {
       mcpServers: {
-        'kimi-cu': legacy,
+        'xycode-cu': legacy,
         addedDuringSetup: { command: 'another-mcp', args: [] },
       },
     };
@@ -1249,13 +1249,13 @@ describe('kimi-cu entry', () => {
 
   it('does not migrate a customized standalone MCP registration', async () => {
     const applicationsDir = await fakeAppBundle();
-    const appBin = path.join(applicationsDir, 'XYCodeCU.app', 'Contents', 'MacOS', 'kimi-cu');
-    const xyCodeHomeDir = path.join(root, 'kimi-home');
+    const appBin = path.join(applicationsDir, 'XYCodeCU.app', 'Contents', 'MacOS', 'xycode-cu');
+    const xyCodeHomeDir = path.join(root, 'xycode-home');
     await mkdir(xyCodeHomeDir, { recursive: true });
     const configPath = path.join(xyCodeHomeDir, 'mcp.json');
     const custom = {
       mcpServers: {
-        'kimi-cu': { command: appBin, args: ['mcp', '-s', 'user'], env: { CUSTOM: '1' } },
+        'xycode-cu': { command: appBin, args: ['mcp', '-s', 'user'], env: { CUSTOM: '1' } },
       },
     };
     await writeFile(configPath, `${JSON.stringify(custom)}\n`);
@@ -1344,7 +1344,7 @@ describe('kimi-cu entry', () => {
 
   it('re-enables a previously disabled wiring plugin during setup', async () => {
     const applicationsDir = await fakeAppBundle();
-    const plugins = fakePlugins([{ id: 'kimi-cu', enabled: false, state: 'ok', version: '0.5.4' }]);
+    const plugins = fakePlugins([{ id: 'xycode-cu', enabled: false, state: 'ok', version: '0.5.4' }]);
     const host = fakeHostProcess([
       { match: 'service-status', code: 0, stdout: 'SMAppService status=1' },
       { match: 'xpc-ping', code: 0, stdout: 'permissionStatus: accessibility=true screenRecording=true' },
@@ -1354,13 +1354,13 @@ describe('kimi-cu entry', () => {
     );
 
     await entry.install(() => {});
-    expect(plugins.enabledCalls).toEqual([{ id: 'kimi-cu', enabled: true }]);
+    expect(plugins.enabledCalls).toEqual([{ id: 'xycode-cu', enabled: true }]);
   });
 
   it('refreshes the wiring plugin when permissions are the only missing layer', async () => {
     const applicationsDir = await fakeAppBundle();
     const plugins = fakePlugins([
-      { id: 'kimi-cu', enabled: true, state: 'ok', version: '0.5.4' },
+      { id: 'xycode-cu', enabled: true, state: 'ok', version: '0.5.4' },
     ]);
     const host = fakeHostProcess([
       { match: 'service-status', code: 0, stdout: 'SMAppService status=1' },
@@ -1377,7 +1377,7 @@ describe('kimi-cu entry', () => {
     await entry.install(() => {});
 
     expect(plugins.installs).toEqual([
-      { marketplaceId: 'kimi-cu', expectedVersion: '0.5.4' },
+      { marketplaceId: 'xycode-cu', expectedVersion: '0.5.4' },
     ]);
   });
 
@@ -1385,7 +1385,7 @@ describe('kimi-cu entry', () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     try {
       const applicationsDir = await fakeAppBundle();
-      const plugins = fakePlugins([{ id: 'kimi-cu', enabled: true, state: 'ok', version: '0.5.4' }]);
+      const plugins = fakePlugins([{ id: 'xycode-cu', enabled: true, state: 'ok', version: '0.5.4' }]);
       const host = fakeHostProcess([
         { match: 'uninstall', code: 0, hang: true },
         { match: 'service-status', code: 0, stdout: 'SMAppService status=1' },
@@ -1398,7 +1398,7 @@ describe('kimi-cu entry', () => {
             headers: { 'content-length': '3' },
           }),
         )) as never;
-      const appBin = path.join(applicationsDir, 'XYCodeCU.app', 'Contents', 'MacOS', 'kimi-cu');
+      const appBin = path.join(applicationsDir, 'XYCodeCU.app', 'Contents', 'MacOS', 'xycode-cu');
       const cleanupStarted = deferred();
       const hostProcess = {
         spawn: async (command: string, args: readonly string[] = []) => {
@@ -1444,7 +1444,7 @@ describe('kimi-cu entry', () => {
   });
 
   it('reports the plugin layer missing when its MCP server is disabled', async () => {
-    const plugins = fakePlugins([{ id: 'kimi-cu', enabled: true, state: 'ok', version: '0.5.4', enabledMcp: 0 }]);
+    const plugins = fakePlugins([{ id: 'xycode-cu', enabled: true, state: 'ok', version: '0.5.4', enabledMcp: 0 }]);
     const entry = createXYCodeCuEntry(makeCtx({ plugins: plugins.service }));
 
     const detected = await entry.detect();
@@ -1457,7 +1457,7 @@ describe('kimi-cu entry', () => {
 
   it('re-enables disabled MCP servers during setup', async () => {
     const applicationsDir = await fakeAppBundle();
-    const plugins = fakePlugins([{ id: 'kimi-cu', enabled: true, state: 'ok', version: '0.5.4', enabledMcp: 0 }]);
+    const plugins = fakePlugins([{ id: 'xycode-cu', enabled: true, state: 'ok', version: '0.5.4', enabledMcp: 0 }]);
     const host = fakeHostProcess([
       { match: 'service-status', code: 0, stdout: 'SMAppService status=1' },
       { match: 'xpc-ping', code: 0, stdout: 'permissionStatus: accessibility=true screenRecording=true' },
@@ -1467,7 +1467,7 @@ describe('kimi-cu entry', () => {
     );
 
     await entry.install(() => {});
-    expect(plugins.mcpEnabledCalls).toEqual([{ id: 'kimi-cu', server: 'mac', enabled: true }]);
+    expect(plugins.mcpEnabledCalls).toEqual([{ id: 'xycode-cu', server: 'mac', enabled: true }]);
   });
 
   it('never stops the old service when the downloaded archive is corrupt', async () => {
@@ -1495,7 +1495,7 @@ describe('kimi-cu entry', () => {
     );
 
     await expect(entry.install(() => {})).rejects.toThrow(/Failed to unzip/);
-    expect(downloads).toEqual(['https://cdn.kimi.com/kimi-computer-use/latest/XYCodeCU.app.zip']);
+    expect(downloads).toEqual(['https://cdn.xycode.com/xycode-computer-use/latest/XYCodeCU.app.zip']);
     expect(host.calls.some((call) => call.includes('uninstall'))).toBe(false);
     expect(host.calls.some((call) => call.includes('bootout'))).toBe(false);
     expect(host.calls.some((call) => call.includes('pkill'))).toBe(false);
@@ -1512,7 +1512,7 @@ describe('kimi-cu entry', () => {
 
   it.skipIf(process.platform === 'win32')('reads a non-executable leftover app binary as a broken install', async () => {
     const applicationsDir = await fakeAppBundle();
-    await chmod(path.join(applicationsDir, 'XYCodeCU.app', 'Contents', 'MacOS', 'kimi-cu'), 0o644);
+    await chmod(path.join(applicationsDir, 'XYCodeCU.app', 'Contents', 'MacOS', 'xycode-cu'), 0o644);
     const entry = createXYCodeCuEntry(makeCtx({ applicationsDir }));
 
     const detected = await entry.detect();

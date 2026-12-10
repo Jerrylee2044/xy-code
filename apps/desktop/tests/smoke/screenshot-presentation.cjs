@@ -26,7 +26,7 @@ void app.whenReady().then(async () => {
       show: false, transparent, backgroundColor: transparent ? '#00000000' : '#000000',
       webPreferences: { preload: path.join(root, 'out/shotPreload.cjs'), contextIsolation: true, sandbox: true, backgroundThrottling: false } });
     require(path.join(root, 'native/screenshot-window-list/dist/screenshot-overlay.node')).configure(win.getNativeWindowHandle());
-    const loaded = new Promise((resolve) => ipcMain.once('kimi:shot-loaded', resolve));
+    const loaded = new Promise((resolve) => ipcMain.once('xycode:shot-loaded', resolve));
     await win.loadURL(`http://127.0.0.1:${server.address().port}/screenshot/index.html?display=1`);
     await loaded;
     async function sample(phase) {
@@ -47,8 +47,8 @@ void app.whenReady().then(async () => {
     }
     const empty = await sample('warmup');
     for (let cycle = 0; cycle < 3; cycle++) {
-      const ready = new Promise((resolve) => ipcMain.once('kimi:shot-ready', resolve));
-      win.webContents.send('kimi:shot-set-context', {
+      const ready = new Promise((resolve) => ipcMain.once('xycode:shot-ready', resolve));
+      win.webContents.send('xycode:shot-set-context', {
         captureId: String(cycle), displayId: '1', locale: cycle === 2 ? 'zh' : 'en', pointer: { x: 300, y: cycle === 1 ? 50 : 200 },
         windows: [{ id: 'window', x: 80, y: cycle === 1 ? 20 : 80, width: 480, height: cycle === 1 ? 80 : 200 }],
         frameUrl: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400"><path fill="#45a986" d="M0 0h640v400H0z"/></svg>'),
@@ -119,7 +119,7 @@ void app.whenReady().then(async () => {
       assert.ok(tooltip.width <= 280);
       assert.ok(tooltip.text.includes('Shift+Enter'));
       console.log(JSON.stringify({ phase: 'tooltip-' + cycle, ...tooltip }));
-      win.webContents.send('kimi:shot-set-context', null);
+      win.webContents.send('xycode:shot-set-context', null);
       await win.webContents.executeJavaScript('new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))');
       const clearedFrame = await sample('cleared-' + cycle);
       if (transparent) assert.equal(clearedFrame.opaque, 0);

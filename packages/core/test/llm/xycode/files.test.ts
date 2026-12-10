@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { xyCodeFiles } from '#/llm/builtin/provider/kimi/files';
+import { xyCodeFiles } from '#/llm/builtin/provider/xycode/files';
 import { MediaUploadFailedError } from '#/llm/request';
 
 describe('XYCode file uploads', () => {

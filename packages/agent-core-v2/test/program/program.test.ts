@@ -373,7 +373,7 @@ interface LocalityOptions {
 }
 
 async function localityFixture(options: LocalityOptions = {}): Promise<LocalityFixture> {
-  const base = await mkdtemp(join(tmpdir(), 'kimi-program-locality-'));
+  const base = await mkdtemp(join(tmpdir(), 'xycode-program-locality-'));
   const localRoot = join(base, 'local');
   const remoteRoot = join(base, 'target');
   const remoteAltRoot = join(base, 'alt');

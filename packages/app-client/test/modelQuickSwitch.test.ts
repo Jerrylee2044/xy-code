@@ -8,8 +8,8 @@ function model(id: string, provider: string): AppModel {
 
 const catalog = [
   model('openai/gpt-4o', 'openai'),
-  model('managed:xy-code/kimi-k2', 'managed:xy-code'),
-  model('managed:xy-code/kimi-k3', 'managed:xy-code'),
+  model('managed:xy-code/xycode-k2', 'managed:xy-code'),
+  model('managed:xy-code/xycode-k3', 'managed:xy-code'),
   model('anthropic/claude-sonnet', 'anthropic'),
   model('openai/gpt-4o-mini', 'openai'),
 ];
@@ -28,7 +28,7 @@ describe('providerModelsForMenu', () => {
       'openai/gpt-4o-mini',
       'openai/gpt-4o',
     ]);
-    expect(providerModelsForMenu(catalog, 'openai', 'managed:xy-code/kimi-k2').map((m) => m.id)).toEqual([
+    expect(providerModelsForMenu(catalog, 'openai', 'managed:xy-code/xycode-k2').map((m) => m.id)).toEqual([
       'openai/gpt-4o',
       'openai/gpt-4o-mini',
     ]);
@@ -45,15 +45,15 @@ describe('recentModelsForMenu', () => {
         'missing/model',
         'openai/gpt-4o-mini',
         'anthropic/claude-sonnet',
-        'managed:xy-code/kimi-k3',
+        'managed:xy-code/xycode-k3',
         'openai/gpt-4o',
         'google/gemini',
       ],
-      'managed:xy-code/kimi-k2',
+      'managed:xy-code/xycode-k2',
     );
 
     expect(recent.map((model) => model.id)).toEqual([
-      'managed:xy-code/kimi-k2',
+      'managed:xy-code/xycode-k2',
       'anthropic/claude-sonnet',
       'openai/gpt-4o-mini',
     ]);

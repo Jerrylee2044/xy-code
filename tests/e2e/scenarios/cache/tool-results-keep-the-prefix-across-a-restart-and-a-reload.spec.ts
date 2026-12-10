@@ -62,7 +62,7 @@ scenario(
 scenario(
   'keeps the prompt cache prefix when the user reloads the session after the model wrote and edited files',
   {
-    except: { acp: 'ACP has no request to reload a session, and kimi acp does not offer /reload to the editor.' },
+    except: { acp: 'ACP has no request to reload a session, and xycode acp does not offer /reload to the editor.' },
     workspace: { 'notes.txt': 'alpha\n' },
   },
   async ({ product, model, workspace }) => {

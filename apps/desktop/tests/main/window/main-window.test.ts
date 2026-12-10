@@ -228,8 +228,8 @@ vi.mock('electron', () => {
   return {
     app: {
       isPackaged: true,
-      getPath: () => '/tmp/kimi-window-test',
-      getAppPath: () => '/tmp/kimi-window-test/app',
+      getPath: () => '/tmp/xycode-window-test',
+      getAppPath: () => '/tmp/xycode-window-test/app',
       getVersion: () => '1.0.1',
       on: vi.fn(),
     },
@@ -816,7 +816,7 @@ describe('window lifecycle telemetry', () => {
     contents.getURL = () => startupUrl;
     step('server-start');
     step('server-start');
-    expect(executeJavaScript.mock.calls).toEqual([['window.__kimiStartupStage?.("Starting the local server")']]);
+    expect(executeJavaScript.mock.calls).toEqual([['window.__xycodeStartupStage?.("Starting the local server")']]);
 
     contents.getURL = () => 'app://renderer/index.html';
     step('load-url');
@@ -839,8 +839,8 @@ describe('window lifecycle telemetry', () => {
     expect(contents.loadURL).toHaveBeenLastCalledWith(startupUrl);
     expect(mocks.startupListeners).toHaveLength(1);
     contents.emit('did-finish-load');
-    expect(executeJavaScript.mock.calls.filter(([code]) => String(code).includes('__kimiStartupStage'))).toEqual([
-      ['window.__kimiStartupStage?.("Preparing the environment")'],
+    expect(executeJavaScript.mock.calls.filter(([code]) => String(code).includes('__xycodeStartupStage'))).toEqual([
+      ['window.__xycodeStartupStage?.("Preparing the environment")'],
     ]);
 
     win.emit('closed');
@@ -860,11 +860,11 @@ describe('window lifecycle telemetry', () => {
     };
 
     win.webContents.getURL = () => 'data:text/html;charset=utf-8,%3Ch1%3E';
-    expect(navigate('kimi-screen-action:restart-app')).toHaveBeenCalledOnce();
+    expect(navigate('xycode-screen-action:restart-app')).toHaveBeenCalledOnce();
     expect(handler).toHaveBeenCalledWith('restart-app', win);
 
     win.webContents.getURL = () => 'app://renderer/index.html';
-    expect(navigate('kimi-screen-action:restart-app')).toHaveBeenCalledOnce();
+    expect(navigate('xycode-screen-action:restart-app')).toHaveBeenCalledOnce();
     expect(navigate('app://renderer/index.html')).not.toHaveBeenCalled();
     expect(handler).toHaveBeenCalledOnce();
   });
@@ -1017,7 +1017,7 @@ describe('fullscreen state sync', () => {
     vi.resetModules();
     vi.clearAllMocks();
     mocks.windows.length = 0;
-    Object.defineProperty(process, 'resourcesPath', { value: '/tmp/kimi-window-test/resources', configurable: true });
+    Object.defineProperty(process, 'resourcesPath', { value: '/tmp/xycode-window-test/resources', configurable: true });
   });
 
   afterEach(() => {
@@ -1062,7 +1062,7 @@ describe('custom title bar window chrome', () => {
     vi.clearAllMocks();
     mocks.windows.length = 0;
     mocks.isLinuxNativeTitleBar.mockReturnValue(false);
-    Object.defineProperty(process, 'resourcesPath', { value: '/tmp/kimi-window-test/resources', configurable: true });
+    Object.defineProperty(process, 'resourcesPath', { value: '/tmp/xycode-window-test/resources', configurable: true });
   });
 
   afterEach(() => {
@@ -1166,7 +1166,7 @@ describe('custom title bar window chrome', () => {
 describe('Windows taskbar identity', () => {
   it('keeps Preview taskbar grouping and relaunch metadata separate from stable', () => {
     expect(windowsAppDetails('win32', true, 'C:\\Preview\\icon.ico', 'C:\\Preview\\XY Code Preview.exe', 'C:\\Preview', '0.0.25-preview.123.1.g12345678')).toEqual({
-      appId: 'com.kimi.code.desktop.preview',
+      appId: 'com.xycode.code.desktop.preview',
       appIconPath: 'C:\\Preview\\icon.ico',
       appIconIndex: 0,
       relaunchCommand: '"C:\\Preview\\XY Code Preview.exe"',
@@ -1190,7 +1190,7 @@ describe('Windows taskbar identity', () => {
         'C:\\repo\\apps\\desktop',
       ),
     ).toEqual({
-      appId: 'com.kimi.code.desktop.dev',
+      appId: 'com.xycode.code.desktop.dev',
       appIconPath: 'C:\\repo\\apps\\desktop\\build\\icon.ico',
       appIconIndex: 0,
       relaunchCommand:
@@ -1216,7 +1216,7 @@ describe('Windows taskbar identity', () => {
         'C:\\Program Files\\XY Code\\resources\\app.asar',
       ),
     ).toEqual({
-      appId: 'com.kimi.code.desktop',
+      appId: 'com.xycode.code.desktop',
       appIconPath: 'C:\\app\\resources\\build\\icon.ico',
       appIconIndex: 0,
       relaunchCommand: '"C:\\Program Files\\XY Code\\XY Code.exe"',
@@ -1241,7 +1241,7 @@ describe('main window host view', () => {
     mocks.browserOccluded = false;
     mocks.windowFocused = false;
     mocks.contentBounds = { x: 0, y: 0, width: 1280, height: 832 };
-    Object.defineProperty(process, 'resourcesPath', { value: '/tmp/kimi-window-test/resources', configurable: true });
+    Object.defineProperty(process, 'resourcesPath', { value: '/tmp/xycode-window-test/resources', configurable: true });
   });
 
   afterEach(() => {

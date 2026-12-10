@@ -68,7 +68,7 @@ export type PluginCapabilitiesWire = z.infer<typeof pluginCapabilitiesSchema>;
 export const pluginInfoSchema = pluginSummarySchema.extend({
   root: z.string(),
   updated_at: z.string().optional(),
-  manifest_kind: z.enum(['kimi-plugin-root', 'kimi-plugin-dir']).optional(),
+  manifest_kind: z.enum(['xycode-plugin-root', 'xycode-plugin-dir']).optional(),
   manifest_path: z.string().optional(),
   skills: z.array(pluginSkillInfoSchema),
   mcp_servers: z.array(pluginMcpServerInfoSchema),

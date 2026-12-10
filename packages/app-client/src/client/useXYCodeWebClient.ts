@@ -754,7 +754,7 @@ async function whenSessionProfileSettled(sid: string): Promise<boolean> {
 
 function readInjectedOnboarded(): boolean {
   if (typeof window === 'undefined') return false;
-  return new URLSearchParams(window.location.search).get('kimi_onboarded') === '1';
+  return new URLSearchParams(window.location.search).get('xycode_onboarded') === '1';
 }
 const injectedOnboarded = readInjectedOnboarded();
 if (injectedOnboarded && !loadOnboarded()) saveOnboarded(true);

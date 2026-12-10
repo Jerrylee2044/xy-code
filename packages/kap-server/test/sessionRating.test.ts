@@ -165,7 +165,7 @@ describe('session rating preview', () => {
   const logLines: string[] = [];
 
   beforeAll(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-rating-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-rating-'));
     server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,
       host: '127.0.0.1',
@@ -251,7 +251,7 @@ describe('session rating preview outside development', () => {
   let client: RatingClient;
 
   beforeAll(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-rating-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-rating-'));
     server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,
       host: '127.0.0.1',
@@ -290,8 +290,8 @@ describe('session rating lifecycle', () => {
     'default_model = "xy-code/k3"',
     '',
     '[providers."managed:xy-code"]',
-    'type = "kimi"',
-    'base_url = "https://api.kimi.com/coding/v1"',
+    'type = "xycode"',
+    'base_url = "https://api.xycode.com/coding/v1"',
     'api_key = "test-key"',
     '',
     '[models."xy-code/k3"]',
@@ -341,7 +341,7 @@ describe('session rating lifecycle', () => {
   }
 
   beforeAll(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-rating-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-rating-'));
     cloud = await startXYCodeServices();
     cloud.clientConfig('survey_popup', OPEN_RIGHT_AWAY_SURVEY_POPUP);
     await writeFile(join(home, 'config.toml'), MANAGED_MODEL_CONFIG, 'utf8');

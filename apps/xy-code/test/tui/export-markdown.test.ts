@@ -300,7 +300,7 @@ describe('buildExportMarkdown', () => {
           { type: 'text', text: 'what is this? ' },
           {
             type: 'image_url',
-            imageUrl: { url: 'kimi-file://f_1?path=%2FUsers%2Falice%2Fmedia%2Ff_1.png' },
+            imageUrl: { url: 'xycode-file://f_1?path=%2FUsers%2Falice%2Fmedia%2Ff_1.png' },
           },
         ],
         toolCalls: [],
@@ -318,7 +318,7 @@ describe('buildExportMarkdown', () => {
     expect(md).toContain('what is this?');
     expect(md).toContain('[image]');
     expect(md).not.toContain('/Users/alice');
-    expect(md).not.toContain('kimi-file');
+    expect(md).not.toContain('xycode-file');
     expect(md).not.toContain('<image path=');
   });
 

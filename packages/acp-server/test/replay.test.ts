@@ -302,7 +302,7 @@ describe('projectHistoryToSessionUpdates replays what the user saw', () => {
           { type: 'function', id: 'r2', name: 'Read', arguments: '{"path":"/elsewhere/b.txt"}' },
           { type: 'function', id: 'b1', name: 'Bash', arguments: '{"command":"cat notes/a.txt"}' },
           { type: 'function', id: 'r3', name: 'Read', arguments: '{"path":"~/notes/c.txt"}' },
-          { type: 'function', id: 'r4', name: 'Read', arguments: '{"path":"kimi-file://abc"}' },
+          { type: 'function', id: 'r4', name: 'Read', arguments: '{"path":"xycode-file://abc"}' },
         ],
       },
     ];

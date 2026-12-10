@@ -134,7 +134,7 @@ it('opens Agent & Sessions on initialTab="agent", scrolls to and highlights runn
 
   expect(tabs[1]?.getAttribute('aria-selected')).toBe('true');
   expect(useRunningSendMode().runningSendMode.value).toBe('queue');
-  expect(localStorage.getItem('kimi-web.running-send-mode')).toBe('queue');
+  expect(localStorage.getItem('xycode-web.running-send-mode')).toBe('queue');
 
   const generalTab = [...document.querySelectorAll<HTMLButtonElement>('.settings-tab-list [role="tab"]')].find(
     (tab) => tab.textContent?.includes('General'),

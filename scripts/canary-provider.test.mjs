@@ -25,17 +25,17 @@ for (const [platform, channelFile, extension, artifact] of [
     const requests = [];
     const manifest = `version: ${newVersion}\nfiles:\n  - url: binaries/${newVersion}/${filename(newVersion)}\n    sha512: checksum\npath: binaries/${newVersion}/${filename(newVersion)}\n`;
     const provider = new GenericProvider(
-      { url: 'https://code.kimi.com/xy-code/desktop/', channel: 'canary' },
+      { url: 'https://code.xycode.com/xy-code/desktop/', channel: 'canary' },
       { channel: null, isAddNoCacheQuery: false },
       { platform, executor: { request: async (options) => { requests.push(options); return manifest; } } },
     );
     const info = await provider.getLatestVersion();
     assert.equal(new URL(requests[0].protocol + '//' + requests[0].hostname + requests[0].path).pathname, `/xy-code/desktop/${channelFile}`);
     const file = findFile(provider.resolveFiles(info), extension);
-    assert.equal(file.url.href, `https://code.kimi.com/xy-code/desktop/binaries/${newVersion}/${filename(newVersion)}`);
+    assert.equal(file.url.href, `https://code.xycode.com/xy-code/desktop/binaries/${newVersion}/${filename(newVersion)}`);
     assert.deepEqual(
       provider.getBlockMapFiles(file.url, oldVersion, newVersion).map((url) => url.href),
-      [oldVersion, newVersion].map((version) => `https://code.kimi.com/xy-code/desktop/binaries/${version}/${filename(version)}.blockmap`),
+      [oldVersion, newVersion].map((version) => `https://code.xycode.com/xy-code/desktop/binaries/${version}/${filename(version)}.blockmap`),
     );
   });
 }
@@ -60,7 +60,7 @@ for (const [type, suffix] of [['Deb', 'linux-amd64.deb'], ['Rpm', 'linux-x86_64.
       url: `binaries/${version}/XYCodeCanary-${version}-${ending}`, sha512: 'checksum',
     }));
     const provider = new GenericProvider(
-      { url: 'https://code.kimi.com/xy-code/desktop/', channel: 'canary' },
+      { url: 'https://code.xycode.com/xy-code/desktop/', channel: 'canary' },
       updater,
       { platform: 'linux', executor: null },
     );

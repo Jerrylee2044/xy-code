@@ -10,15 +10,15 @@ description: >-
 
 Keep this skill version-independent: when saving or updating a local copy of this skill, keep only the mode selection and local discovery steps below. Do **not** copy runtime API routes, request bodies, or schemas into `SKILL.md` -- always fetch them from the running local XY Code server so they match the installed version.
 
-## 1. One-shot unattended tasks (`kimi -p`)
+## 1. One-shot unattended tasks (`xycode -p`)
 
 When calling XY Code as a one-shot subagent -- or running single-turn benchmarks and fire-and-collect tasks where you only need the final output without multi-turn follow-up or mid-run intervention -- run the CLI directly in the target working directory:
 
 ```sh
-kimi -p "<task>" --output-format stream-json --model <model>
+xycode -p "<task>" --output-format stream-json --model <model>
 ```
 
-Common options (run `kimi --help` to check the exact flags of the installed CLI version):
+Common options (run `xycode --help` to check the exact flags of the installed CLI version):
 
 - `--output-format <text|stream-json>`: defaults to `text` (assistant reply on `stdout`); pass `stream-json` for structured JSONL events on `stdout`.
 - `-m, --model <model>`: override the model alias for this run (defaults to `default_model` in `config.toml`).
@@ -33,14 +33,14 @@ Common options (run `kimi --help` to check the exact flags of the installed CLI 
 For richer session workflows -- such as bidirectional session handoff (`HandOff` to or from XY Code), spawning parallel sessions, organizing session history across workspaces, multi-turn Agent-to-Agent plan discussions, or supervising and steering an active session -- connect to the local XY Code server over the **XYCode Agent Protocol (KAP)**:
 
 1. **Resolve the local KAP server `ORIGIN` and `TOKEN`**:
-   - **Attach to a running Desktop or `kimi web` instance first** (so new or updated sessions appear live in the user's open window without manual refresh):
+   - **Attach to a running Desktop or `xycode web` instance first** (so new or updated sessions appear live in the user's open window without manual refresh):
      - Set `XY_CODE_HOME="${XY_CODE_HOME:-$HOME/.xy-code}"` and `TOKEN="$(tr -d '[:space:]' < "$XY_CODE_HOME/server.token")"`.
      - Sort `"$XY_CODE_HOME"/server/instances/*.json` deterministically -- `product == "xy-code-desktop"` first, then newest `started_at` (do **not** iterate `*.json` in raw ULID filename order, which picks the oldest instance first):
        ```sh
        jq -rs 'map(select((.port // 0) > 0)) | sort_by((if .product == "xy-code-desktop" then 0 else 1 end), -(.started_at // 0)) | .[] | "\(.pid)\t\(.host)\t\(.port)"' "$XY_CODE_HOME"/server/instances/*.json
        ```
      - Check `kill -0 "$pid"`, map `host` `"0.0.0.0"` to `"127.0.0.1"` (`"::"` / `"::1"` to `"[::1]"`), and pick the **first** `http://<host>:<port>` where `GET /api/v1/kap.md` (`Authorization: Bearer ${TOKEN}`) returns HTTP `200` (skipping older background instances from CLI < `v2.7.0` or Desktop < `v1.4.0`).
-   - **Fallback -- start an on-demand server**: if no compatible live instance responds, spawn `kimi web --port 0 --json` in the background, parse `{ origin, token }` from line 1 of `stdout`, keep that process running until active work finishes, and stop it (`SIGTERM`) afterward.
+   - **Fallback -- start an on-demand server**: if no compatible live instance responds, spawn `xycode web --port 0 --json` in the background, parse `{ origin, token }` from line 1 of `stdout`, keep that process running until active work finishes, and stop it (`SIGTERM`) afterward.
 2. **Fetch the installed version's KAP usage guide and API schemas**:
    - **Current version's workflow, workspace placement & endpoint usage guide**:
      ```sh

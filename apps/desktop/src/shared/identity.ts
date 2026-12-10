@@ -8,7 +8,7 @@ export const DESKTOP_CLIENT_KIND = 'desktop' satisfies ClientKind;
 
 export const DESKTOP_UI_MODE = 'desktop';
 
-export const DESKTOP_WINDOWS_APP_ID = 'com.kimi.code.desktop';
+export const DESKTOP_WINDOWS_APP_ID = 'com.xycode.code.desktop';
 
 export const DESKTOP_WINDOWS_DEV_APP_ID = `${DESKTOP_WINDOWS_APP_ID}.dev`;
 

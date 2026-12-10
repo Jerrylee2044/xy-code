@@ -1,21 +1,21 @@
 import { contextBridge, ipcRenderer } from 'electron';
 
 const CHANNELS = {
-  loaded: 'kimi:shot-loaded',
-  setContext: 'kimi:shot-set-context',
-  windowCandidates: 'kimi:shot-window-candidates',
-  failed: 'kimi:shot-failed',
-  action: 'kimi:shot-action',
-  copyColor: 'kimi:shot-copy-color',
-  cancel: 'kimi:shot-cancel',
-  bandStart: 'kimi:shot-band-start',
-  bandEnd: 'kimi:shot-band-end',
-  previewEnabled: 'kimi:shot-preview-enabled',
-  ready: 'kimi:shot-ready',
-  editText: 'kimi:shot-edit-text',
-  clearSelection: 'kimi:shot-clear-selection',
-  pointerEnter: 'kimi:shot-pointer-enter',
-  pointerLeave: 'kimi:shot-pointer-leave',
+  loaded: 'xycode:shot-loaded',
+  setContext: 'xycode:shot-set-context',
+  windowCandidates: 'xycode:shot-window-candidates',
+  failed: 'xycode:shot-failed',
+  action: 'xycode:shot-action',
+  copyColor: 'xycode:shot-copy-color',
+  cancel: 'xycode:shot-cancel',
+  bandStart: 'xycode:shot-band-start',
+  bandEnd: 'xycode:shot-band-end',
+  previewEnabled: 'xycode:shot-preview-enabled',
+  ready: 'xycode:shot-ready',
+  editText: 'xycode:shot-edit-text',
+  clearSelection: 'xycode:shot-clear-selection',
+  pointerEnter: 'xycode:shot-pointer-enter',
+  pointerLeave: 'xycode:shot-pointer-leave',
 } as const;
 
 function finite(value: unknown): value is number {

@@ -67,7 +67,7 @@ it('reports the mobile settings panel when opened from the mobile sheet', async 
   const root = await mount('transcript', 'mobile_settings');
   radio(root, 1).click();
   await flush();
-  expect(track).toHaveBeenCalledExactlyOnceWith('settings_changed', { key: 'font-transcript', value: 'kimi', source_panel: 'mobile_settings' });
+  expect(track).toHaveBeenCalledExactlyOnceWith('settings_changed', { key: 'font-transcript', value: 'xycode', source_panel: 'mobile_settings' });
 });
 
 it('does not track re-selecting the current mode', async () => {

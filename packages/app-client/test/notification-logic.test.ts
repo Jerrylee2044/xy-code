@@ -221,8 +221,8 @@ describe('notification tags', () => {
     maybeNotifyCompletion('s1', { ...base, promptId: 'p1' });
     maybeNotifyCompletion('s1', { ...base, promptId: 'p2' });
     expect(FakeNotification.fired.map((f) => f.tag)).toEqual([
-      'kimi-complete-s1-p1',
-      'kimi-complete-s1-p2',
+      'xycode-complete-s1-p1',
+      'xycode-complete-s1-p2',
     ]);
   });
 
@@ -237,8 +237,8 @@ describe('notification tags', () => {
     maybeNotifyQuestion({ ...base, questionPreview: 'q', questionId: 'q1' });
     maybeNotifyApproval({ ...base, toolName: 'bash', approvalId: 'a1' });
     expect(FakeNotification.fired.map((f) => f.tag)).toEqual([
-      'kimi-question-q1',
-      'kimi-approval-a1',
+      'xycode-question-q1',
+      'xycode-approval-a1',
     ]);
   });
 

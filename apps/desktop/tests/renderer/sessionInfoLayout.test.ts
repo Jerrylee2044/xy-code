@@ -84,7 +84,7 @@ describe('session info layout rules', () => {
 
     layout.toggle();
     expect(layout.enabled.value).toBe(false);
-    expect(localStorage.getItem('kimi-web.session-info-panel')).toBe('false');
+    expect(localStorage.getItem('xycode-web.session-info-panel')).toBe('false');
     expect(layout.visible.value).toBe(false);
     activeSessionId.value = undefined;
     expect(layout.visible.value).toBe(false);
@@ -93,7 +93,7 @@ describe('session info layout rules', () => {
   });
 
   it('keeps a hidden sidebar preference after temporarily opening the floating panel', async () => {
-    localStorage.setItem('kimi-web.session-info-panel', 'false');
+    localStorage.setItem('xycode-web.session-info-panel', 'false');
     const host = document.createElement('div');
     Object.defineProperty(host, 'clientWidth', { value: 1200, writable: true });
     const scope = effectScope();
@@ -110,14 +110,14 @@ describe('session info layout rules', () => {
     layout.toggle();
     expect(layout.visible.value).toBe(true);
     expect(layout.enabled.value).toBe(false);
-    expect(localStorage.getItem('kimi-web.session-info-panel')).toBe('false');
+    expect(localStorage.getItem('xycode-web.session-info-panel')).toBe('false');
     layout.toggle();
     expect(layout.visible.value).toBe(false);
     FakeResizeObserver.current!.trigger(960);
     expect(layout.mode.value).toBe('sidebar');
     expect(layout.visible.value).toBe(false);
     expect(layout.enabled.value).toBe(false);
-    expect(localStorage.getItem('kimi-web.session-info-panel')).toBe('false');
+    expect(localStorage.getItem('xycode-web.session-info-panel')).toBe('false');
     scope.stop();
   });
 
@@ -191,7 +191,7 @@ describe('session info layout rules', () => {
   });
 
   it('restores an explicitly hidden preference and allows enabling it for the right panel', () => {
-    localStorage.setItem('kimi-web.session-info-panel', 'false');
+    localStorage.setItem('xycode-web.session-info-panel', 'false');
     const scope = effectScope();
     const layout = scope.run(() => useSessionInfoLayout({
       host: ref(null),
@@ -204,7 +204,7 @@ describe('session info layout rules', () => {
     layout.toggle();
     expect(layout.enabled.value).toBe(true);
     expect(layout.visible.value).toBe(true);
-    expect(localStorage.getItem('kimi-web.session-info-panel')).toBe('true');
+    expect(localStorage.getItem('xycode-web.session-info-panel')).toBe('true');
     scope.stop();
   });
 });

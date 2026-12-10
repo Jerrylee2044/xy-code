@@ -1,10 +1,10 @@
 
-const QUERY_KEY = 'kimi_desktop';
+const QUERY_KEY = 'xycode_desktop';
 const PLATFORM_KEY = 'platform';
-const NATIVE_TITLEBAR_KEY = 'kimi_native_titlebar';
-const STORAGE_KEY = 'kimi-desktop';
-const PLATFORM_STORAGE_KEY = 'kimi-desktop-platform';
-const NATIVE_TITLEBAR_STORAGE_KEY = 'kimi-native-titlebar';
+const NATIVE_TITLEBAR_KEY = 'xycode_native_titlebar';
+const STORAGE_KEY = 'xycode-desktop';
+const PLATFORM_STORAGE_KEY = 'xycode-desktop-platform';
+const NATIVE_TITLEBAR_STORAGE_KEY = 'xycode-native-titlebar';
 
 interface DesktopEnv {
   isDesktop: boolean;

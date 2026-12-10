@@ -61,8 +61,8 @@ export function useTranscriptScrollBinding(options: TranscriptScrollBindingOptio
   function bindChatPane(el: Element | ComponentPublicInstance | null): void {
     const node = toHtmlEl(el);
     if (node === scroll.scroller.value) return;
-    scroll.scroller.value?.removeEventListener('kimi-table-layout', syncWideTableToc);
-    node?.addEventListener('kimi-table-layout', syncWideTableToc);
+    scroll.scroller.value?.removeEventListener('xycode-table-layout', syncWideTableToc);
+    node?.addEventListener('xycode-table-layout', syncWideTableToc);
     scroll.bindScroller(node);
   }
 

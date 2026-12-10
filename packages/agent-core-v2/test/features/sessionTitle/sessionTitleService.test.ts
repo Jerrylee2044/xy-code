@@ -163,7 +163,7 @@ describe('SessionTitleService', () => {
     tokenCalls = [];
     services = createXYCodeServices();
     vi.stubGlobal('fetch', services.fetch);
-    providers = { 'managed:xy-code': { type: 'kimi', baseUrl: services.baseUrl, oauth: MANAGED_OAUTH } };
+    providers = { 'managed:xy-code': { type: 'xycode', baseUrl: services.baseUrl, oauth: MANAGED_OAUTH } };
     metadata = new FakeSessionMetadata();
     events = new FakeEventService();
     telemetry = [];

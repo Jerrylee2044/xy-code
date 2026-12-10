@@ -185,7 +185,7 @@ describe('refactored tool cards render and interact', () => {
   });
 
   it('GenericTool translates computer-use fields when expanded', async () => {
-    mountTool(GenericTool, tool('gn1', 'mcp__kimi-cu__get_window_state', '{"include_text":true}', 'ok'), 'zh');
+    mountTool(GenericTool, tool('gn1', 'mcp__xycode-cu__get_window_state', '{"include_text":true}', 'ok'), 'zh');
     await settle();
     head().click();
     await settle();
@@ -290,7 +290,7 @@ describe('refactored tool cards render and interact', () => {
 
 describe('task list panels', () => {
   const tasks: TaskItem[] = [
-    { id: 'a1', kind: 'subagent', state: 'run', name: 'Explore', durationMs: 1500, agentId: 'agent-1', model: 'kimi-for-coding', thinkingEffort: 'high' },
+    { id: 'a1', kind: 'subagent', state: 'run', name: 'Explore', durationMs: 1500, agentId: 'agent-1', model: 'xycode-for-coding', thinkingEffort: 'high' },
     { id: 'a2', kind: 'subagent', state: 'run', name: 'Tests', durationMs: 3000, agentId: 'agent-2' },
     { id: 'a3', kind: 'subagent', state: 'cancelled', name: 'Deploy', durationMs: 100 },
   ];

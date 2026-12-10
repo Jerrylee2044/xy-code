@@ -234,7 +234,7 @@ describe('sessions across hosts', () => {
     );
     expect(outcome.ok).toBe(true);
     expect(seenHeaders).toHaveLength(2);
-    expect(seenHeaders.every((h) => h['x-kimi-caller-client-kind'] === 'desktop')).toBe(true);
+    expect(seenHeaders.every((h) => h['x-xycode-caller-client-kind'] === 'desktop')).toBe(true);
   });
 
   it('forwards the text query to the local listing and every host', async () => {
@@ -411,7 +411,7 @@ describe('projects across hosts', () => {
   });
 
   it('adds each host\'s app-created projects and names the hosts that cannot answer', async () => {
-    const home = await mkdtemp(join(tmpdir(), 'kimi-host-projects-'));
+    const home = await mkdtemp(join(tmpdir(), 'xycode-host-projects-'));
     const project = {
       id: 'wm_00000000-0000-4000-8000-000000000001',
       root: '/srv/app',
@@ -476,7 +476,7 @@ function sessionHost(projects: FakeProject[], sessions: Array<Record<string, unk
 
 describe('v1 sessions across hosts', () => {
   it('lists flat and grouped sessions across hosts and finds a session by id on the host that owns it', async () => {
-    const home = await mkdtemp(join(tmpdir(), 'kimi-host-sessions-'));
+    const home = await mkdtemp(join(tmpdir(), 'xycode-host-sessions-'));
     const remote: Array<Record<string, unknown>> = [];
     const requests: string[] = [];
     const dev = { id: 'dev', entry: { host: 'dev' }, bridge: { session: sessionHost([{ id: 'wm_dev', kind: 'managed' }], remote, requests) } as never };

@@ -42,7 +42,7 @@ vi.mock('electron', () => ({
   net: { fetch: vi.fn(() => new Promise(() => {})) },
 }));
 vi.mock('@xy-code/kap-server', () => ({
-  serverTokenPath: () => '/tmp/kimi-test/server.token',
+  serverTokenPath: () => '/tmp/xycode-test/server.token',
   loadOrCreateServerToken: async () => 'test-token',
 }));
 vi.mock('node:fs', async (importOriginal) => ({
@@ -54,7 +54,7 @@ vi.mock('node:fs/promises', async (importOriginal) => ({
   stat: mocks.stat,
 }));
 vi.mock('@xy-code/xy-code-sdk', () => ({
-  resolveXYCodeHome: () => '/tmp/kimi-test',
+  resolveXYCodeHome: () => '/tmp/xycode-test',
 }));
 vi.mock('../../../src/main/server/embedded-server', () => ({
   startDesktopServer: mocks.startDesktopServer,
@@ -455,7 +455,7 @@ describe('connect', () => {
 
     await connect(fakeWindow() as unknown as MainWindow);
 
-    expect(mocks.readFileSync).toHaveBeenCalledWith('/tmp/kimi-test/server.token', 'utf-8');
+    expect(mocks.readFileSync).toHaveBeenCalledWith('/tmp/xycode-test/server.token', 'utf-8');
     expect(mocks.startShellEnvProbe.mock.invocationCallOrder[0]!).toBeLessThan(
       mocks.readFileSync.mock.invocationCallOrder[0]!,
     );

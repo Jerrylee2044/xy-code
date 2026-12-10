@@ -201,7 +201,7 @@ describe('browser receipt details', () => {
 describe('browser receipt strip', () => {
   const tool = (id: string, operation: string, result: Record<string, unknown>): ToolCall => ({
     id, name: 'mcp__desktop_browser__run', status: 'ok',
-    arg: JSON.stringify({ protocol: 'kimi.browser/1.0.0', operation, tabId: 't', snapshotId: 's', ref: 'e1', text: 'hello' }),
+    arg: JSON.stringify({ protocol: 'xycode.browser/1.0.0', operation, tabId: 't', snapshotId: 's', ref: 'e1', text: 'hello' }),
     output: [JSON.stringify({ ok: true, operation, ...result })],
   });
 

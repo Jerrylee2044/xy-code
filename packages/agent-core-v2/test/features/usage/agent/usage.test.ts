@@ -334,7 +334,7 @@ describe('AgentCacheProbeService', () => {
       _serviceBrand: undefined,
       get: (alias: string) => {
         if (alias !== 'model-a') throw new Error(`unknown model "${alias}"`);
-        return { id: alias, protocol: 'anthropic', providerType: 'kimi' } as unknown as Model;
+        return { id: alias, protocol: 'anthropic', providerType: 'xycode' } as unknown as Model;
       },
     } as unknown as IProviderCatalogService);
     ix.stub(
@@ -354,7 +354,7 @@ describe('AgentCacheProbeService', () => {
     expect(track2).toHaveBeenCalledWith('prompt_cache_probe', {
       source: 'fork',
       turn_id: 1,
-      provider_type: 'kimi',
+      provider_type: 'xycode',
       protocol: 'anthropic',
       input_tokens: 8,
       input_cache_read: 3,
@@ -373,7 +373,7 @@ describe('AgentCacheProbeService', () => {
     expect(track2).toHaveBeenCalledWith('prompt_cache_probe', {
       source: 'fork',
       turn_id: 1,
-      provider_type: 'kimi',
+      provider_type: 'xycode',
       protocol: 'anthropic',
       input_tokens: undefined,
       input_cache_read: undefined,
@@ -447,7 +447,7 @@ describe('AgentCacheProbeService after the agent is loaded from its records', ()
 
   const models = {
     _serviceBrand: undefined,
-    get: (alias: string) => ({ id: alias, protocol: 'anthropic', providerType: 'kimi' }) as unknown as Model,
+    get: (alias: string) => ({ id: alias, protocol: 'anthropic', providerType: 'xycode' }) as unknown as Model,
   } as unknown as IProviderCatalogService;
 
   async function loadWithEarlierUsage(
@@ -485,7 +485,7 @@ describe('AgentCacheProbeService after the agent is loaded from its records', ()
       source: 'resume',
       gap_ms: 90_000,
       turn_id: 2,
-      provider_type: 'kimi',
+      provider_type: 'xycode',
       protocol: 'anthropic',
       input_tokens: 80,
       input_cache_read: 30,

@@ -91,13 +91,13 @@ export const BACKDOOR_PATTERNS = [
   pattern('--allow-remote-shutdown', NO_DEBUG_SWITCH, /(?<![\w-])--allow-remote-shutdown(?![\w-])/g),
   pattern('XY_CODE_DISABLE_HOST_CHECK', NO_DEBUG_SWITCH, /\bXY_CODE_DISABLE_HOST_CHECK\b/g),
   pattern('XY_CODE_CORS_ORIGINS', NO_DEBUG_SWITCH, /\bXY_CODE_CORS_ORIGINS\b/g),
-  pattern('kimi_onboarded', NO_URL_FLAG, /\bkimi_onboarded\b/g),
-  pattern('kimi_desktop', NO_URL_FLAG, /\bkimi_desktop\b/g),
-  pattern('kimi_origin', NO_URL_FLAG, /\bkimi_origin\b/g),
-  pattern('kimi_embedded', NO_URL_FLAG, /\bkimi_embedded\b/g),
-  pattern('kimi_native_titlebar', NO_URL_FLAG, /\bkimi_native_titlebar\b/g),
-  pattern('__kimiApi', NO_PAGE_GLOBAL),
-  pattern('xyCodeDesktop', NO_PAGE_GLOBAL, /\bkimiDesktop\b/g),
+  pattern('xycode_onboarded', NO_URL_FLAG, /\bxycode_onboarded\b/g),
+  pattern('xycode_desktop', NO_URL_FLAG, /\bxycode_desktop\b/g),
+  pattern('xycode_origin', NO_URL_FLAG, /\bxycode_origin\b/g),
+  pattern('xycode_embedded', NO_URL_FLAG, /\bxycode_embedded\b/g),
+  pattern('xycode_native_titlebar', NO_URL_FLAG, /\bxycode_native_titlebar\b/g),
+  pattern('__xycodeApi', NO_PAGE_GLOBAL),
+  pattern('xyCodeDesktop', NO_PAGE_GLOBAL, /\bxyCodeDesktop\b/g),
   pattern('localStorage', NO_PAGE_GLOBAL, /\blocalStorage\b/g),
   pattern('sessionStorage', NO_PAGE_GLOBAL, /\bsessionStorage\b/g),
 ];
@@ -151,7 +151,7 @@ const RULES = {
     why: 'This weakens the shared UI assertions. A scenario that can see the surface name, the test info or the process environment can branch per surface, so the same scenario no longer checks the same behaviour everywhere.',
     fix: `Use only the product, model and workspace fixtures. ${EXCEPTION_NOTE}`,
   },
-  'kimi-names': {
+  'xycode-names': {
     title: 'tests/e2e uses a XY_CODE_* or XY_CODE_* name that is not documented for users',
     why: `Drivers must not cover for the product. Setup may only use what a user can use, and ${DOCS_FILE} decides which variables are public; a test-only product switch can change the behaviour under test.`,
     fix: `Use a documented variable, or register the switch under testSwitches in ${TABLE_FILE} with the files that use it and a reason showing that it only changes environment-level side effects. CODEOWNERS review that table.`,
@@ -325,7 +325,7 @@ export function xyCodeNameFindings(file, text, documented) {
     findings.push({
       file,
       line: lineAt(text, found.index),
-      rule: 'kimi-names',
+      rule: 'xycode-names',
       pattern: name,
       match: name,
       instead: `use a variable documented in ${DOCS_FILE}, or register ${name} under testSwitches with a reason`,
@@ -382,7 +382,7 @@ function applyTestSwitches(found, entries, checked) {
         problems.push(tableFinding(`${label} in ${String(file)}`, `${String(file)} is not a checked file under tests/e2e; fix the path or remove it from files`));
         continue;
       }
-      const suppressed = (finding) => finding.file === file && finding.rule === 'kimi-names' && finding.pattern === entry.name;
+      const suppressed = (finding) => finding.file === file && finding.rule === 'xycode-names' && finding.pattern === entry.name;
       if (!remaining.some(suppressed)) {
         problems.push(tableFinding(`${label} in ${file}`, 'that file no longer uses the name, or the name is now documented, so remove it from the table'));
       }

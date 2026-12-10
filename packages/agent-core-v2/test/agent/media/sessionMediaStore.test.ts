@@ -245,7 +245,7 @@ describe('SessionMediaStoreService', () => {
     const path = /Original attachment saved at: ("[^\n]+")/.exec(text)?.[1];
     expect(path).toBeDefined();
     expect((await readFile(JSON.parse(path!) as string)).equals(bytes)).toBe(true);
-    expect(text).toContain('Attachment reference: "kimi-file://');
+    expect(text).toContain('Attachment reference: "xycode-file://');
   });
 
   it('provides a session-relative path for an original preserved during image compression', async () => {
@@ -261,7 +261,7 @@ describe('SessionMediaStoreService', () => {
     expect(relative).toBeDefined();
     expect((await readFile(join(sessionDir, JSON.parse(relative!) as string))).equals(bytes)).toBe(true);
     const image = content.find((part) => part.type === 'image_url');
-    expect(image?.imageUrl.url).toMatch(/^kimi-file:\/\//);
+    expect(image?.imageUrl.url).toMatch(/^xycode-file:\/\//);
     const final = await store.get(image!.imageUrl.url);
     expect(sniffImageDimensions(final!.bytes)).toMatchObject({ width: 2000, height: 1000 });
   });
@@ -403,7 +403,7 @@ describe('SessionMediaStoreService', () => {
       filename: 'clip.mp4',
     });
 
-    expect(reference).toMatch(/^kimi-file:\/\/f_/);
+    expect(reference).toMatch(/^xycode-file:\/\/f_/);
     const stored = await store.get(reference);
     expect(stored?.mimeType).toBe('video/mp4');
     expect(stored?.filename).toBe('clip.mp4');

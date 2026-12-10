@@ -6,7 +6,7 @@ const isTestObject = (node) => node.type === 'Identifier' && node.name === 'test
   || node.type === 'MemberExpression' && isTestObject(node.object);
 
 export default {
-  meta: { name: 'kimi-e2e' },
+  meta: { name: 'xycode-e2e' },
   rules: {
     'user-visible-only': {
       meta: {

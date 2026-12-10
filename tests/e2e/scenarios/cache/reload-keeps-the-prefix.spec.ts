@@ -5,7 +5,7 @@ import { expect, scenario } from '../../support/scenario';
 scenario(
   'keeps the system prompt, the tool list and the prompt cache prefix when the user reloads the session without changing the configuration',
   {
-    except: { acp: 'ACP has no request to reload a session, and kimi acp does not offer /reload to the editor.' },
+    except: { acp: 'ACP has no request to reload a session, and xycode acp does not offer /reload to the editor.' },
     workspace: { 'notes.txt': 'alpha\n' },
   },
   async ({ product, model, workspace }) => {

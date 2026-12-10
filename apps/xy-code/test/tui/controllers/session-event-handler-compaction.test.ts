@@ -10,7 +10,7 @@ function makeHost() {
         sessionId: 's1',
         streamingPhase: 'waiting',
         isCompacting: true,
-        model: 'kimi-model',
+        model: 'xycode-model',
         permissionMode: 'auto',
       },
       queuedMessages: [],

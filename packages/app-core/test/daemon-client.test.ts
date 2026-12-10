@@ -436,7 +436,7 @@ describe('DaemonXYCodeWebApi host management', () => {
     vi.mocked(fetch).mockImplementation(async () => envelope({ ok: true, id: 'dev box', host: 'dev@example.test', status: 'ready' }));
     const api = createApi();
 
-    await api.putHost('dev box', { host: 'dev@example.test', remoteBin: '/opt/kimi', enabled: false });
+    await api.putHost('dev box', { host: 'dev@example.test', remoteBin: '/opt/xycode', enabled: false });
     await api.deleteHost('dev box');
     await expect(api.connectHost('dev box')).resolves.toMatchObject({ id: 'dev box', status: 'ready' });
 
@@ -446,7 +446,7 @@ describe('DaemonXYCodeWebApi host management', () => {
       ['http://daemon.test/api/v1/hosts/dev%20box', 'DELETE'],
       ['http://daemon.test/api/v1/hosts:connect', 'POST'],
     ]);
-    expect(JSON.parse(calls[0]![1]?.body as string)).toEqual({ host: 'dev@example.test', remote_bin: '/opt/kimi', enabled: false });
+    expect(JSON.parse(calls[0]![1]?.body as string)).toEqual({ host: 'dev@example.test', remote_bin: '/opt/xycode', enabled: false });
     expect(JSON.parse(calls[2]![1]?.body as string)).toEqual({ id: 'dev box' });
   });
 

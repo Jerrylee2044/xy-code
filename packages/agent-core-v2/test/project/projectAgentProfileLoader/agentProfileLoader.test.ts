@@ -162,7 +162,7 @@ async function withFixture(run: (fixture: Fixture) => Promise<void>): Promise<vo
       return realpath(p);
     };
     const [homeDir, osHomeDir, workDir, extraDir] = await Promise.all([
-      make('kimi-home'),
+      make('xycode-home'),
       make('os-home'),
       make('work'),
       make('extra-agents'),

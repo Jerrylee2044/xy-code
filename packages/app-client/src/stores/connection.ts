@@ -23,7 +23,7 @@ export interface SessionWorkBaselineRun {
   pendingEventSourceBySession: Map<string, 'work' | 'interaction'>;
 }
 
-export const useConnectionStore = defineStore('kimi.connection', () => {
+export const useConnectionStore = defineStore('xycode.connection', () => {
   const connected = ref(false);
   const connection = ref<ConnectionState>('disconnected');
   const connectionGeneration = ref(0);

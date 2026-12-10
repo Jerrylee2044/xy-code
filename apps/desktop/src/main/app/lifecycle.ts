@@ -41,7 +41,7 @@ async function closeServerBeforeQuit(): Promise<void> {
     closeServerHandle().then(
       () => true,
       (error: unknown) => {
-        log.error('[kimi-desktop] shutdown step failed', error);
+        log.error('[xycode-desktop] shutdown step failed', error);
         return true;
       },
     ),
@@ -51,7 +51,7 @@ async function closeServerBeforeQuit(): Promise<void> {
   ]);
   clearTimeout(timer);
   if (closed) return;
-  log.warn(`[kimi-desktop] embedded server still closing after ${SERVER_CLOSE_WAIT_MS} ms; killing its child processes`);
+  log.warn(`[xycode-desktop] embedded server still closing after ${SERVER_CLOSE_WAIT_MS} ms; killing its child processes`);
   killServerChildProcessesSync();
 }
 
@@ -193,7 +193,7 @@ export function main(): void {
           }
         },
         (error: unknown) => {
-          log.warn(`[kimi-desktop] quit confirmation skipped: busy session check failed (${error instanceof Error ? error.message : String(error)})`);
+          log.warn(`[xycode-desktop] quit confirmation skipped: busy session check failed (${error instanceof Error ? error.message : String(error)})`);
           if (quitConfirmState !== 'checking') return;
           quitConfirmState = 'confirmed';
           markQuitting();
@@ -203,7 +203,7 @@ export function main(): void {
       return;
     }
     quitConfirmState = 'confirmed';
-    log.info('[kimi-desktop] quitting');
+    log.info('[xycode-desktop] quitting');
     markQuitStarted();
     for (const cleanup of [
       destroyBrowserView,
@@ -222,10 +222,10 @@ export function main(): void {
     ]) {
       try {
         void Promise.resolve(cleanup()).catch((error: unknown) => {
-          log.error('[kimi-desktop] shutdown step failed', error);
+          log.error('[xycode-desktop] shutdown step failed', error);
         });
       } catch (error) {
-        log.error('[kimi-desktop] shutdown step failed', error);
+        log.error('[xycode-desktop] shutdown step failed', error);
       }
     }
     const pendingShutdown: Promise<unknown>[] = [];
@@ -245,7 +245,7 @@ export function main(): void {
       if (exits !== null) {
         terminalExitWaitArmed = false;
         pendingShutdown.push(exits.then((drained) => {
-          if (!drained) log.warn(`[kimi-desktop] quitting with terminals still running after ${TERMINAL_EXIT_WAIT_MS} ms`);
+          if (!drained) log.warn(`[xycode-desktop] quitting with terminals still running after ${TERMINAL_EXIT_WAIT_MS} ms`);
         }));
       }
     }

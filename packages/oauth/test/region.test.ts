@@ -30,17 +30,17 @@ describe('XY_CODE_REGION_PROFILES', () => {
   it('keeps the mainland-cn profile aligned with the shared defaults', () => {
     expect(XY_CODE_REGION_PROFILES['mainland-cn'].oauthHost).toBe(DEFAULT_XY_CODE_OAUTH_HOST);
     expect(XY_CODE_REGION_PROFILES['mainland-cn'].baseUrl).toBe(DEFAULT_XY_CODE_BASE_URL);
-    expect(XY_CODE_REGION_PROFILES['mainland-cn'].relayOrigin).toBe('https://code-rc.kimi.com');
+    expect(XY_CODE_REGION_PROFILES['mainland-cn'].relayOrigin).toBe('https://code-rc.xycode.com');
   });
 
   it('xyCodeRegionProfile returns the requested profile', () => {
-    expect(xyCodeRegionProfile('global').oauthHost).toBe('https://auth.kimi.ai');
-    expect(xyCodeRegionProfile('global').relayOrigin).toBe('https://code-rc.kimi.ai');
+    expect(xyCodeRegionProfile('global').oauthHost).toBe('https://auth.xycode.ai');
+    expect(xyCodeRegionProfile('global').relayOrigin).toBe('https://code-rc.xycode.ai');
     expect(xyCodeRegionProfile('global').telemetryEndpoint).toBe(
-      'https://telemetry-logs.kimi.ai/v1/event',
+      'https://telemetry-logs.xycode.ai/v1/event',
     );
     expect(xyCodeRegionProfile('mainland-cn').telemetryEndpoint).toBe(
-      'https://telemetry-logs.kimi.com/v1/event',
+      'https://telemetry-logs.xycode.com/v1/event',
     );
     expect(xyCodeRegionProfile('mainland-cn')).toBe(XY_CODE_REGION_PROFILES['mainland-cn']);
   });
@@ -87,16 +87,16 @@ describe('resolveXYCodeRegion', () => {
   });
 
   it('resolves a known env oauth host, XY_CODE_OAUTH_HOST first', () => {
-    expect(resolveXYCodeRegion({ env: { XY_CODE_OAUTH_HOST: 'https://auth.kimi.ai' } })).toBe(
+    expect(resolveXYCodeRegion({ env: { XY_CODE_OAUTH_HOST: 'https://auth.xycode.ai' } })).toBe(
       'global',
     );
-    expect(resolveXYCodeRegion({ env: { XY_CODE_OAUTH_HOST: 'https://auth.kimi.ai' } })).toBe(
+    expect(resolveXYCodeRegion({ env: { XY_CODE_OAUTH_HOST: 'https://auth.xycode.ai' } })).toBe(
       'global',
     );
     expect(
       resolveXYCodeRegion({
         env: {
-          XY_CODE_OAUTH_HOST: 'https://auth.kimi.com',
+          XY_CODE_OAUTH_HOST: 'https://auth.xycode.com',
         },
       }),
     ).toBe('mainland-cn');
@@ -106,17 +106,17 @@ describe('resolveXYCodeRegion', () => {
     expect(
       resolveXYCodeRegion({
         env: { XY_CODE_OAUTH_HOST: 'https://auth.internal.example.com' },
-        configuredOAuthHost: 'https://auth.kimi.ai',
+        configuredOAuthHost: 'https://auth.xycode.ai',
         homeDir: await markerDir('global\n'),
       }),
     ).toBe('mainland-cn');
   });
 
   it('resolves the persisted login host, tolerating trailing slashes', () => {
-    expect(resolveXYCodeRegion({ env: {}, configuredOAuthHost: 'https://auth.kimi.ai/' })).toBe(
+    expect(resolveXYCodeRegion({ env: {}, configuredOAuthHost: 'https://auth.xycode.ai/' })).toBe(
       'global',
     );
-    expect(resolveXYCodeRegion({ env: {}, configuredOAuthHost: 'https://auth.kimi.com' })).toBe('mainland-cn');
+    expect(resolveXYCodeRegion({ env: {}, configuredOAuthHost: 'https://auth.xycode.com' })).toBe('mainland-cn');
   });
 
   it('ignores an unrecognized persisted host and continues down the chain', async () => {
@@ -138,7 +138,7 @@ describe('resolveXYCodeRegion', () => {
     const loggedOut: XYCodeRegionAuthSnapshot = { status: 'logged-out' };
     const loggedInGlobal: XYCodeRegionAuthSnapshot = {
       status: 'logged-in',
-      ref: { key: 'global', oauthHost: 'https://auth.kimi.ai' },
+      ref: { key: 'global', oauthHost: 'https://auth.xycode.ai' },
     };
     const noSignals = () => ({});
     const nySignals = () => ({ timeZone: 'America/New_York', locale: 'en-US' });
@@ -181,7 +181,7 @@ describe('resolveXYCodeRegion', () => {
     expect(
       decideXYCodeRegion({
         auth: loggedInGlobal,
-        env: { XY_CODE_OAUTH_HOST: 'https://auth.kimi.com' },
+        env: { XY_CODE_OAUTH_HOST: 'https://auth.xycode.com' },
         signals: noSignals,
       }),
     ).toEqual({
@@ -299,7 +299,7 @@ describe('resolveXYCodeRegion', () => {
     expect(collections).toBe(4);
 
     const envPinned = createXYCodeRegionResolver({
-      env: { XY_CODE_OAUTH_HOST: 'https://auth.kimi.ai' },
+      env: { XY_CODE_OAUTH_HOST: 'https://auth.xycode.ai' },
       homeDir: dir,
       readAuth: () => auth,
     });
@@ -321,15 +321,15 @@ describe('resolveXYCodeRegion', () => {
     const dir = await markerDir('global');
     expect(
       resolveXYCodeRegion({
-        env: { XY_CODE_OAUTH_HOST: 'https://auth.kimi.com' },
-        configuredOAuthHost: 'https://auth.kimi.ai',
+        env: { XY_CODE_OAUTH_HOST: 'https://auth.xycode.com' },
+        configuredOAuthHost: 'https://auth.xycode.ai',
         homeDir: dir,
       }),
     ).toBe('mainland-cn');
     expect(
       resolveXYCodeRegion({
         env: {},
-        configuredOAuthHost: 'https://auth.kimi.ai',
+        configuredOAuthHost: 'https://auth.xycode.ai',
         homeDir: dir,
       }),
     ).toBe('global');
@@ -359,7 +359,7 @@ describe('resolveXYCodeRegion', () => {
     expect(resolveXYCodeRemoteControlAuth({ env: {}, configuredOAuthKey: key, homeDir: dir })).toEqual({
       region: 'global',
       oauthKey: key,
-      relayOrigin: 'https://code-rc.kimi.com',
+      relayOrigin: 'https://code-rc.xycode.com',
     });
   });
 
@@ -367,29 +367,29 @@ describe('resolveXYCodeRegion', () => {
     expect(
       resolveXYCodeRegion({
         env: {},
-        configuredOAuthHost: 'https://auth.kimi.ai',
+        configuredOAuthHost: 'https://auth.xycode.ai',
         configuredOAuthKey: XY_CODE_OAUTH_KEY,
       }),
     ).toBe('global');
     expect(
       resolveXYCodeRemoteControlAuth({
         env: {},
-        configuredOAuthHost: 'https://auth.kimi.ai',
+        configuredOAuthHost: 'https://auth.xycode.ai',
         configuredOAuthKey: 'oauth/xy-code-env-0123456789abcdef',
       }).relayOrigin,
-    ).toBe('https://code-rc.kimi.ai');
+    ).toBe('https://code-rc.xycode.ai');
   });
 });
 
 describe('xyCodeRegionLoginHosts', () => {
   it('returns both profile hosts, mainland-cn included (explicit beats stale config)', () => {
     expect(xyCodeRegionLoginHosts('mainland-cn', {})).toEqual({
-      oauthHost: 'https://auth.kimi.com',
-      baseUrl: 'https://api.kimi.com/coding/v1',
+      oauthHost: 'https://auth.xycode.com',
+      baseUrl: 'https://api.xycode.com/coding/v1',
     });
     expect(xyCodeRegionLoginHosts('global', {})).toEqual({
-      oauthHost: 'https://auth.kimi.ai',
-      baseUrl: 'https://api.kimi.ai/coding/v1',
+      oauthHost: 'https://auth.xycode.ai',
+      baseUrl: 'https://api.xycode.ai/coding/v1',
     });
   });
 

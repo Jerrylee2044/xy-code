@@ -140,7 +140,7 @@ export interface ScenarioContext<S extends Surface> {
   readonly outsideFile: (path: string) => string;
   readonly product: ProductOn<S>;
   readonly model: FakeModel;
-  readonly kimi: XYCodeServices;
+  readonly xycode: XYCodeServices;
   readonly workspace: Workspace;
   readonly mcp: (name: string) => McpServerHandle;
   readonly clock: (time: string) => Promise<void>;
@@ -154,7 +154,7 @@ interface RunningContext {
   readonly outsideFile: (path: string) => string;
   readonly product: Actions;
   readonly model: FakeModel;
-  readonly kimi: XYCodeServices;
+  readonly xycode: XYCodeServices;
   readonly workspace: Workspace;
   readonly mcp: (name: string) => McpServerHandle;
   readonly clock: (time: string) => Promise<void>;
@@ -187,7 +187,7 @@ type CaseKind = 'scenario' | 'self-test';
 const REBUILDS: ReadonlySet<Verb> = new Set<Verb>(['restart', 'restartDuringTurn', 'reopenOnAnotherPort', 'reload', 'reloadPage', 'startServer', 'openSession', 'searchSession', 'fork']);
 
 const TRUST_PROMPTS: Readonly<Record<NonNullable<SurfaceLaunch['workspaceTrust']>, { readonly on: readonly Surface[]; readonly elsewhere: string }>> = {
-  trust: { on: ['tui', 'desktop', 'web'], elsewhere: 'kimi acp never asks whether to trust the folder an editor opens.' },
+  trust: { on: ['tui', 'desktop', 'web'], elsewhere: 'xycode acp never asks whether to trust the folder an editor opens.' },
   exit: { on: ['tui'], elsewhere: 'only the terminal UI quits when the user declines; Desktop and Web keep the window open and block sending instead.' },
 };
 
@@ -529,7 +529,7 @@ class ScenarioSession {
   private readonly declared = new Map<string, string | undefined>();
   private home: TestHome | undefined;
   private model: FakeModel | undefined;
-  private kimi: XYCodeServices | undefined;
+  private xycode: XYCodeServices | undefined;
   private site: BrowserSite | undefined;
   private xyCodeOnly = false;
   private readonly mcpServers = new Map<string, FakeMcpHttpServer>();
@@ -579,10 +579,10 @@ class ScenarioSession {
     this.gitWorkspace = options.git !== undefined;
     const model = await startFakeModel({ requirePromptCacheKey: true });
     this.model = model;
-    const kimi = options.xyCodeAccount === undefined ? undefined : await startXYCodeServices({ accessToken: SIGNED_IN_TOKEN, model });
-    this.kimi = kimi;
+    const xycode = options.xyCodeAccount === undefined ? undefined : await startXYCodeServices({ accessToken: SIGNED_IN_TOKEN, model });
+    this.xycode = xycode;
     this.xyCodeOnly = options.xyCodeAccount === 'only';
-    const defaults = mergeXYCodeConfig(this.xyCodeOnly ? {} : fakeModelConfig(model, options.provider), kimi === undefined ? {} : NO_AUTO_TITLES);
+    const defaults = mergeXYCodeConfig(this.xyCodeOnly ? {} : fakeModelConfig(model, options.provider), xycode === undefined ? {} : NO_AUTO_TITLES);
     let config = mergeXYCodeConfig(defaults, options.config ?? {});
     await writeXYCodeConfig(home.dataDir, config);
     await this.startMcpServers(home, options.mcp);
@@ -605,9 +605,9 @@ class ScenarioSession {
       },
       product: this.userActions(),
       model,
-      get kimi(): XYCodeServices {
-        if (kimi === undefined) throw new Error('kimi is the fake XYCode account the product signs in to; give the scenario the xyCodeAccount option to start it.');
-        return kimi;
+      get xycode(): XYCodeServices {
+        if (xycode === undefined) throw new Error('xycode is the fake XYCode account the product signs in to; give the scenario the xyCodeAccount option to start it.');
+        return xycode;
       },
       workspace: this.workspace(home.workspace),
       mcp: (name) => this.mcpServer(name),
@@ -684,7 +684,7 @@ class ScenarioSession {
     } finally {
       await this.driver?.kill();
       await model?.close();
-      await this.kimi?.close();
+      await this.xycode?.close();
       for (const server of this.mcpServers.values()) await server.close();
       await this.site?.close();
       if (clean) await home.remove();
@@ -705,7 +705,7 @@ class ScenarioSession {
       const before = this.requestCount();
       try {
         (PRECHECKS[verb] as ((...values: readonly unknown[]) => void) | undefined)?.(...args);
-        if ((verb === 'signIn' || verb === 'signOut') && this.kimi === undefined) {
+        if ((verb === 'signIn' || verb === 'signOut') && this.xycode === undefined) {
           throw new Error(`${verb}() signs in to or out of the fake XYCode account; give the scenario the xyCodeAccount option.`);
         }
         await this.dispatch(verb, args);
@@ -785,12 +785,12 @@ class ScenarioSession {
   }
 
   private launchOptions(): Pick<SurfaceLaunch, 'variant' | 'editorMcpServers' | 'xyCodeAccount'> {
-    const kimi = this.kimi;
+    const xycode = this.xycode;
     return {
       ...(this.variant === undefined ? {} : { variant: this.variant }),
-      ...(kimi === undefined
+      ...(xycode === undefined
         ? {}
-        : { xyCodeAccount: { baseUrl: kimi.baseUrl, oauthHost: kimi.origin, modelName: kimi.modelName, modelDisplayName: kimi.modelDisplayName, nickname: kimi.nickname, only: this.xyCodeOnly, signIns: () => kimi.signIns() } }),
+        : { xyCodeAccount: { baseUrl: xycode.baseUrl, oauthHost: xycode.origin, modelName: xycode.modelName, modelDisplayName: xycode.modelDisplayName, nickname: xycode.nickname, only: this.xyCodeOnly, signIns: () => xycode.signIns() } }),
       ...(this.editorMcpServers.length === 0 ? {} : { editorMcpServers: this.editorMcpServers }),
     };
   }
@@ -955,7 +955,7 @@ class ScenarioSession {
       problems.push(`The fake model reported problems:\n${problemOf(error)}`);
     }
     try {
-      this.kimi?.verify();
+      this.xycode?.verify();
     } catch (error) {
       problems.push(`The fake XYCode services reported problems:\n${problemOf(error)}`);
     }

@@ -126,7 +126,7 @@ function resetHint(resetAt: string | undefined): string {
           aria-valuemax="100"
         >
           <Tooltip :text="t('settings.planUsage.segmentUsage', { name: 'XYCode', pct: usagePercent(breakdown.xyCodeRatio) })">
-            <i class="seg-kimi" :class="{ 'seg-tip': breakdown.codeRatio <= 0 }" :style="{ width: `${usagePercent(breakdown.xyCodeRatio)}%` }" />
+            <i class="seg-xycode" :class="{ 'seg-tip': breakdown.codeRatio <= 0 }" :style="{ width: `${usagePercent(breakdown.xyCodeRatio)}%` }" />
           </Tooltip>
           <Tooltip :text="t('settings.planUsage.segmentUsage', { name: 'Code', pct: usagePercent(breakdown.codeRatio) })">
             <i class="seg-code" :style="{ width: `${usagePercent(breakdown.codeRatio)}%` }" />
@@ -222,10 +222,10 @@ function resetHint(resetAt: string | undefined): string {
 .pu-meter.pu-meter-stacked i {
   border-radius: 0;
 }
-.pu-meter.pu-meter-stacked i.seg-kimi {
+.pu-meter.pu-meter-stacked i.seg-xycode {
   background: var(--color-text);
 }
-.pu-meter.pu-meter-stacked i.seg-kimi.seg-tip {
+.pu-meter.pu-meter-stacked i.seg-xycode.seg-tip {
   border-radius: 0 var(--radius-full) var(--radius-full) 0;
 }
 .pu-meter.pu-meter-stacked i.seg-code {

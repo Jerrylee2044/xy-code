@@ -80,7 +80,7 @@ describe('managed policy service', () => {
   let managedDir: string;
 
   beforeEach(() => {
-    workDir = mkdtempSync(join(tmpdir(), 'kimi-managed-'));
+    workDir = mkdtempSync(join(tmpdir(), 'xycode-managed-'));
     managedDir = join(workDir, 'managed');
   });
 
@@ -114,7 +114,7 @@ describe('managed policy service', () => {
 
   it('resolves fixed OS managed roots without consulting environment variables', () => {
     expect(resolveManagedRoot('darwin')).toBe('/Library/Application Support/XYCode/Code');
-    expect(resolveManagedRoot('linux')).toBe('/etc/kimi/code');
+    expect(resolveManagedRoot('linux')).toBe('/etc/xycode/code');
     expect(resolveManagedRoot('win32')).toBe('C:/Program Files/XYCode/Code');
   });
 
@@ -559,7 +559,7 @@ describe('managed policy service', () => {
     writeManaged(managedDir, 'AGENTS.md', 'Org root rules.');
     writeManaged(
       managedDir,
-      'plugins/zeta/.kimi-plugin/plugin.json',
+      'plugins/zeta/.xycode-plugin/plugin.json',
       JSON.stringify({
         name: 'Zeta',
         skills: ['./skills'],

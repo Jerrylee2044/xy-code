@@ -89,11 +89,11 @@ async function createHost(
     [ILogService, stubLogService()],
     [
       IBootstrapService,
-      stubBootstrap('/tmp/kimi-home', {}, { requestHeaders: { 'User-Agent': 'kimi-test/1.0' } }),
+      stubBootstrap('/tmp/xycode-home', {}, { requestHeaders: { 'User-Agent': 'xycode-test/1.0' } }),
     ],
     [
       IAgentIdentity,
-      stubAgentIdentity({ hostRequestHeaders: { 'User-Agent': 'kimi-test/1.0' } }),
+      stubAgentIdentity({ hostRequestHeaders: { 'User-Agent': 'xycode-test/1.0' } }),
     ],
   ]);
   const providers = host.app.accessor.get(IProviderCatalogService);
@@ -406,7 +406,7 @@ describe('refreshProviderModels write behavior', () => {
       {
         providers: {
           [XY_CODE_PROVIDER_NAME]: {
-            type: 'kimi',
+            type: 'xycode',
             baseUrl: 'https://api.example.test/v1',
             oauth: { storage: 'file', key: 'oauth/xy-code' },
           },
@@ -428,7 +428,7 @@ describe('refreshProviderModels write behavior', () => {
           json: async () => ({
             data: [
               {
-                id: 'kimi-k2',
+                id: 'xycode-k2',
                 limit: { context: 131072 },
                 reasoning: { type: 'both' },
                 display_name: 'XYCode K2',
@@ -489,7 +489,7 @@ describe('refreshProviderModels write behavior', () => {
       expect(fetchMock).toHaveBeenCalledWith(
         'https://registry.example.test/api.json',
         expect.objectContaining({
-          headers: expect.objectContaining({ 'User-Agent': 'kimi-test/1.0' }),
+          headers: expect.objectContaining({ 'User-Agent': 'xycode-test/1.0' }),
         }),
       );
     } finally {
@@ -506,12 +506,12 @@ describe('refreshProviderModels write behavior', () => {
           JSON.stringify({
             data: [
               {
-                id: 'kimi-k2',
+                id: 'xycode-k2',
                 limit: { context: 262144 },
                 reasoning: { type: 'both' },
                 display_name: 'Fresh K2',
               },
-              { id: 'kimi-k2.5', limit: { context: 131072 } },
+              { id: 'xycode-k2.5', limit: { context: 131072 } },
             ],
           }),
           { status: 200, headers: { 'Content-Type': 'application/json' } },
@@ -521,24 +521,24 @@ describe('refreshProviderModels write behavior', () => {
 
     const { host, config, discovery, events, providers, models } = await createHost({
       providers: {
-        'my-kimi': { type: 'kimi', baseUrl, apiKey: 'sk-distributed-key' },
+        'my-xycode': { type: 'xycode', baseUrl, apiKey: 'sk-distributed-key' },
       },
       models: {
-        'my-kimi/kimi-k2': {
-          provider: 'my-kimi',
-          model: 'kimi-k2',
+        'my-xycode/xycode-k2': {
+          provider: 'my-xycode',
+          model: 'xycode-k2',
           maxContextSize: 262144,
           displayName: 'Old K2',
         },
       },
-      defaultModel: 'my-kimi/kimi-k2',
+      defaultModel: 'my-xycode/xycode-k2',
     });
     try {
       const result = await discovery.refreshProviderModels({ scope: 'all' });
 
       expect(result.failed).toEqual([]);
       expect(result.changed).toEqual([
-        { provider_id: 'my-kimi', provider_name: 'my-kimi', added: 1, removed: 0 },
+        { provider_id: 'my-xycode', provider_name: 'my-xycode', added: 1, removed: 0 },
       ]);
       expect(events.published).toEqual([
         expect.objectContaining({ type: 'event.model_catalog.changed' }),
@@ -549,15 +549,15 @@ describe('refreshProviderModels write behavior', () => {
           headers: expect.objectContaining({ Authorization: 'Bearer sk-distributed-key' }),
         }),
       );
-      expect(providers.listProviderConfigs()['my-kimi']).toEqual({
-        type: 'kimi',
+      expect(providers.listProviderConfigs()['my-xycode']).toEqual({
+        type: 'xycode',
         baseUrl,
         apiKey: 'sk-distributed-key',
       });
       const modelRecords = models.listModelRecords();
-      expect(modelRecords['my-kimi/kimi-k2']?.displayName).toBe('Fresh K2');
-      expect(modelRecords['my-kimi/kimi-k2.5']).toBeDefined();
-      expect(config.get<string>('defaultModel')).toBe('my-kimi/kimi-k2');
+      expect(modelRecords['my-xycode/xycode-k2']?.displayName).toBe('Fresh K2');
+      expect(modelRecords['my-xycode/xycode-k2.5']).toBeDefined();
+      expect(config.get<string>('defaultModel')).toBe('my-xycode/xycode-k2');
     } finally {
       host.dispose();
     }
@@ -570,7 +570,7 @@ describe('refreshProviderModels write behavior', () => {
       async () =>
         new Response(
           JSON.stringify({
-            data: [{ id: 'kimi-k3', limit: { context: 1048576 }, reasoning: { type: 'both' } }],
+            data: [{ id: 'xycode-k3', limit: { context: 1048576 }, reasoning: { type: 'both' } }],
           }),
           { status: 200, headers: { 'Content-Type': 'application/json' } },
         ),
@@ -579,17 +579,17 @@ describe('refreshProviderModels write behavior', () => {
 
     const { host, config, discovery, models } = await createHost({
       providers: {
-        'my-kimi': { type: 'kimi', baseUrl, apiKey: 'sk-distributed-key' },
+        'my-xycode': { type: 'xycode', baseUrl, apiKey: 'sk-distributed-key' },
       },
       models: {
-        'my-kimi/kimi-k2': {
-          provider: 'my-kimi',
-          model: 'kimi-k2',
+        'my-xycode/xycode-k2': {
+          provider: 'my-xycode',
+          model: 'xycode-k2',
           maxContextSize: 262144,
           displayName: 'Old K2',
         },
       },
-      defaultModel: 'my-kimi/kimi-k2',
+      defaultModel: 'my-xycode/xycode-k2',
       thinking: { enabled: true },
     });
     try {
@@ -597,13 +597,13 @@ describe('refreshProviderModels write behavior', () => {
 
       expect(result.failed).toEqual([]);
       expect(result.changed).toEqual([
-        { provider_id: 'my-kimi', provider_name: 'my-kimi', added: 1, removed: 1 },
+        { provider_id: 'my-xycode', provider_name: 'my-xycode', added: 1, removed: 1 },
       ]);
       expect(config.get('defaultModel')).toBeUndefined();
       expect(config.get('thinking')).toBeUndefined();
       const modelRecords = models.listModelRecords();
-      expect(modelRecords['my-kimi/kimi-k3']).toBeDefined();
-      expect(modelRecords['my-kimi/kimi-k2']).toBeUndefined();
+      expect(modelRecords['my-xycode/xycode-k3']).toBeDefined();
+      expect(modelRecords['my-xycode/xycode-k2']).toBeUndefined();
     } finally {
       host.dispose();
     }
@@ -616,7 +616,7 @@ describe('refreshProviderModels write behavior', () => {
       async () =>
         new Response(
           JSON.stringify({
-            data: [{ id: 'kimi-k3', limit: { context: 1048576 }, reasoning: { type: 'both' } }],
+            data: [{ id: 'xycode-k3', limit: { context: 1048576 }, reasoning: { type: 'both' } }],
           }),
           { status: 200, headers: { 'Content-Type': 'application/json' } },
         ),
@@ -625,25 +625,25 @@ describe('refreshProviderModels write behavior', () => {
 
     const { host, config, discovery } = await createHost({
       providers: {
-        'my-kimi': { type: 'kimi', baseUrl, apiKey: 'sk-distributed-key' },
+        'my-xycode': { type: 'xycode', baseUrl, apiKey: 'sk-distributed-key' },
       },
       models: {
-        'my-kimi/kimi-k2': { provider: 'my-kimi', model: 'kimi-k2', maxContextSize: 262144 },
+        'my-xycode/xycode-k2': { provider: 'my-xycode', model: 'xycode-k2', maxContextSize: 262144 },
       },
       secondaryModel: {
-        defaultModel: 'my-kimi/kimi-k2',
-        models: { 'my-kimi/kimi-k2': 'fast and cheap' },
+        defaultModel: 'my-xycode/xycode-k2',
+        models: { 'my-xycode/xycode-k2': 'fast and cheap' },
       },
     });
     try {
       const result = await discovery.refreshProviderModels({ scope: 'all' });
 
       expect(result.changed).toEqual([
-        { provider_id: 'my-kimi', provider_name: 'my-kimi', added: 1, removed: 1 },
+        { provider_id: 'my-xycode', provider_name: 'my-xycode', added: 1, removed: 1 },
       ]);
       expect(config.get('secondaryModel')).toEqual({
-        defaultModel: 'my-kimi/kimi-k2',
-        models: { 'my-kimi/kimi-k2': 'fast and cheap' },
+        defaultModel: 'my-xycode/xycode-k2',
+        models: { 'my-xycode/xycode-k2': 'fast and cheap' },
       });
     } finally {
       host.dispose();
@@ -657,7 +657,7 @@ describe('refreshProviderModels write behavior', () => {
       async () =>
         new Response(
           JSON.stringify({
-            data: [{ id: 'kimi-k3', limit: { context: 1048576 }, reasoning: { type: 'both' } }],
+            data: [{ id: 'xycode-k3', limit: { context: 1048576 }, reasoning: { type: 'both' } }],
           }),
           { status: 200, headers: { 'Content-Type': 'application/json' } },
         ),
@@ -667,26 +667,26 @@ describe('refreshProviderModels write behavior', () => {
     const { host, config, discovery } = await createHost({
       providers: {
         ...staticProviders,
-        'my-kimi': { type: 'kimi', baseUrl, apiKey: 'sk-distributed-key' },
+        'my-xycode': { type: 'xycode', baseUrl, apiKey: 'sk-distributed-key' },
       },
       models: {
         ...staticModels,
-        'my-kimi/kimi-k2': { provider: 'my-kimi', model: 'kimi-k2', maxContextSize: 262144 },
+        'my-xycode/xycode-k2': { provider: 'my-xycode', model: 'xycode-k2', maxContextSize: 262144 },
       },
       secondaryModel: {
         defaultModel: 's1',
-        models: { s1: 'static fallback', 'my-kimi/kimi-k2': 'managed' },
+        models: { s1: 'static fallback', 'my-xycode/xycode-k2': 'managed' },
       },
     });
     try {
       const result = await discovery.refreshProviderModels({ scope: 'all' });
 
       expect(result.changed).toEqual([
-        { provider_id: 'my-kimi', provider_name: 'my-kimi', added: 1, removed: 1 },
+        { provider_id: 'my-xycode', provider_name: 'my-xycode', added: 1, removed: 1 },
       ]);
       expect(config.get('secondaryModel')).toEqual({
         defaultModel: 's1',
-        models: { s1: 'static fallback', 'my-kimi/kimi-k2': 'managed' },
+        models: { s1: 'static fallback', 'my-xycode/xycode-k2': 'managed' },
       });
     } finally {
       host.dispose();
@@ -773,7 +773,7 @@ describe('refreshProviderModels api_key_env credentials', () => {
       }
       return new Response(
         JSON.stringify({
-          data: [{ id: 'kimi-k2', context_length: 262144, supports_reasoning: true }],
+          data: [{ id: 'xycode-k2', context_length: 262144, supports_reasoning: true }],
         }),
         { status: 200, headers: { 'Content-Type': 'application/json' } },
       );
@@ -782,7 +782,7 @@ describe('refreshProviderModels api_key_env credentials', () => {
     const { host, discovery, models } = await createHost({
       providers: {
         'moonshot-cn': {
-          type: 'kimi',
+          type: 'xycode',
           apiKeyEnv: 'XY_CODE_TEST_OPEN_PLATFORM_KEY',
           oauth: { storage: 'file', key: 'oauth/moonshot' },
         },
@@ -813,14 +813,14 @@ describe('refreshProviderModels api_key_env credentials', () => {
     const fetchMock = vi.fn(
       async () =>
         new Response(
-          JSON.stringify({ data: [{ id: 'kimi-k2', context_length: 262144 }] }),
+          JSON.stringify({ data: [{ id: 'xycode-k2', context_length: 262144 }] }),
           { status: 200, headers: { 'Content-Type': 'application/json' } },
         ),
     );
     vi.stubGlobal('fetch', fetchMock);
     const { host, discovery, providers } = await createHost({
       providers: {
-        'moonshot-cn': { type: 'kimi', apiKeyEnv: 'XY_CODE_TEST_OPEN_PLATFORM_KEY' },
+        'moonshot-cn': { type: 'xycode', apiKeyEnv: 'XY_CODE_TEST_OPEN_PLATFORM_KEY' },
       },
       models: {},
     });
@@ -834,7 +834,7 @@ describe('refreshProviderModels api_key_env credentials', () => {
         }),
       );
       expect(providers.listProviderConfigs()['moonshot-cn']).toEqual({
-        type: 'kimi',
+        type: 'xycode',
         baseUrl: 'https://api.moonshot.cn/v1',
         apiKeyEnv: 'XY_CODE_TEST_OPEN_PLATFORM_KEY',
       });
@@ -847,16 +847,16 @@ describe('refreshProviderModels api_key_env credentials', () => {
 describe('refreshProviderModels defaultModel self-heal', () => {
   const managedProviders = {
     [XY_CODE_PROVIDER_NAME]: {
-      type: 'kimi',
+      type: 'xycode',
       baseUrl: 'https://api.example.test/v1',
       oauth: { storage: 'file', key: 'oauth/xy-code' },
     },
   };
 
   const managedModels = {
-    'xy-code/kimi-k2': {
+    'xy-code/xycode-k2': {
       provider: XY_CODE_PROVIDER_NAME,
-      model: 'kimi-k2',
+      model: 'xycode-k2',
       maxContextSize: 131072,
       capabilities: ['thinking', 'tool_use'],
       displayName: 'XYCode K2',
@@ -872,7 +872,7 @@ describe('refreshProviderModels defaultModel self-heal', () => {
             JSON.stringify({
               data: [
                 {
-                  id: 'kimi-k2',
+                  id: 'xycode-k2',
                   limit: { context: 131072 },
                   reasoning: { type: 'both' },
                   display_name: 'XYCode K2',
@@ -904,9 +904,9 @@ describe('refreshProviderModels defaultModel self-heal', () => {
         { provider_id: XY_CODE_PROVIDER_NAME, provider_name: 'XY Code', added: 0, removed: 0 },
       ]);
       expect(replaceSections).toHaveBeenCalledTimes(1);
-      expect(config.get<string>('defaultModel')).toBe('xy-code/kimi-k2');
+      expect(config.get<string>('defaultModel')).toBe('xy-code/xycode-k2');
       expect(config.get('thinking')).toEqual({ enabled: true });
-      expect(models.listModelRecords()['xy-code/kimi-k2']).toBeDefined();
+      expect(models.listModelRecords()['xy-code/xycode-k2']).toBeDefined();
       expect(events.published).toEqual([
         expect.objectContaining({ type: 'event.model_catalog.changed' }),
       ]);
@@ -917,16 +917,16 @@ describe('refreshProviderModels defaultModel self-heal', () => {
 
   it('keeps a default model the user selected while the catalog fetch was in flight', async () => {
     const twoModels = {
-      'xy-code/kimi-k2': {
+      'xy-code/xycode-k2': {
         provider: XY_CODE_PROVIDER_NAME,
-        model: 'kimi-k2',
+        model: 'xycode-k2',
         maxContextSize: 131072,
         capabilities: ['thinking', 'tool_use'],
         displayName: 'XYCode K2',
       },
-      'xy-code/kimi-k3': {
+      'xy-code/xycode-k3': {
         provider: XY_CODE_PROVIDER_NAME,
-        model: 'kimi-k3',
+        model: 'xycode-k3',
         maxContextSize: 131072,
         capabilities: ['thinking', 'tool_use'],
         displayName: 'XYCode K3',
@@ -944,18 +944,18 @@ describe('refreshProviderModels defaultModel self-heal', () => {
         'fetch',
         vi.fn(
           async () => {
-            await config.set('defaultModel', 'xy-code/kimi-k3');
+            await config.set('defaultModel', 'xy-code/xycode-k3');
             return new Response(
               JSON.stringify({
                 data: [
                   {
-                    id: 'kimi-k2',
+                    id: 'xycode-k2',
                     limit: { context: 131072 },
                     reasoning: { type: 'both' },
                     display_name: 'XYCode K2',
                   },
                   {
-                    id: 'kimi-k3',
+                    id: 'xycode-k3',
                     limit: { context: 131072 },
                     reasoning: { type: 'both' },
                     display_name: 'XYCode K3',
@@ -977,7 +977,7 @@ describe('refreshProviderModels defaultModel self-heal', () => {
       });
       expect(replaceSections).not.toHaveBeenCalled();
       expect(events.published).toEqual([]);
-      expect(config.get<string>('defaultModel')).toBe('xy-code/kimi-k3');
+      expect(config.get<string>('defaultModel')).toBe('xy-code/xycode-k3');
     } finally {
       host.dispose();
     }
@@ -989,7 +989,7 @@ describe('refreshProviderModels defaultModel self-heal', () => {
       {
         providers: managedProviders,
         models: managedModels,
-        defaultModel: 'xy-code/kimi-k2',
+        defaultModel: 'xy-code/xycode-k2',
         thinking: { enabled: true },
       },
       stubOAuthService(stubTokenProvider(['access-token'])),
@@ -1005,7 +1005,7 @@ describe('refreshProviderModels defaultModel self-heal', () => {
       });
       expect(replaceSections).not.toHaveBeenCalled();
       expect(events.published).toEqual([]);
-      expect(config.get<string>('defaultModel')).toBe('xy-code/kimi-k2');
+      expect(config.get<string>('defaultModel')).toBe('xy-code/xycode-k2');
     } finally {
       host.dispose();
     }

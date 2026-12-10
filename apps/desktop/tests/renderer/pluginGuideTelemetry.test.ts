@@ -7,32 +7,32 @@ describe('plugin capability guide telemetry schema', () => {
     const samples = [
       {
         event: 'webbridge_guide_show',
-        properties: { plugin_id: 'kimi-webbridge', entry: 'install' },
+        properties: { plugin_id: 'xycode-webbridge', entry: 'install' },
       },
       {
         event: 'webbridge_guide_click',
-        properties: { plugin_id: 'kimi-webbridge', action: 'chrome', connected: false },
+        properties: { plugin_id: 'xycode-webbridge', action: 'chrome', connected: false },
       },
       {
         event: 'webbridge_guide_click',
-        properties: { plugin_id: 'kimi-webbridge', action: 'done', connected: true },
+        properties: { plugin_id: 'xycode-webbridge', action: 'done', connected: true },
       },
       {
         event: 'webbridge_connect_result',
-        properties: { plugin_id: 'kimi-webbridge', connected: true, duration_ms: 4_200 },
+        properties: { plugin_id: 'xycode-webbridge', connected: true, duration_ms: 4_200 },
       },
       {
         event: 'webbridge_connect_result',
-        properties: { plugin_id: 'kimi-webbridge', connected: false },
+        properties: { plugin_id: 'xycode-webbridge', connected: false },
       },
       {
         event: 'cu_permission_click',
-        properties: { plugin_id: 'kimi-cu', entry: 'detail' },
+        properties: { plugin_id: 'xycode-cu', entry: 'detail' },
       },
       {
         event: 'cu_permission_result',
         properties: {
-          plugin_id: 'kimi-cu',
+          plugin_id: 'xycode-cu',
           accessibility_granted: true,
           screen_granted: false,
           result: 'partial',
@@ -53,16 +53,16 @@ describe('plugin capability guide telemetry schema', () => {
       },
       {
         event: 'webbridge_guide_click',
-        properties: { plugin_id: 'kimi-webbridge', action: 'firefox', connected: false },
+        properties: { plugin_id: 'xycode-webbridge', action: 'firefox', connected: false },
       },
       {
         event: 'webbridge_guide_click',
-        properties: { plugin_id: 'kimi-webbridge', action: 'done' },
+        properties: { plugin_id: 'xycode-webbridge', action: 'done' },
       },
       {
         event: 'cu_permission_result',
         properties: {
-          plugin_id: 'kimi-cu',
+          plugin_id: 'xycode-cu',
           accessibility_granted: false,
           screen_granted: false,
           result: 'denied',

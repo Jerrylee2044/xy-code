@@ -348,7 +348,7 @@ describe('task notification → main agent (real Agent instance)', () => {
     const model = useTestkitModel();
 
     beforeEach(async () => {
-      sessionDir = await mkdtemp(join(tmpdir(), 'kimi-bg-resume-repro-'));
+      sessionDir = await mkdtemp(join(tmpdir(), 'xycode-bg-resume-repro-'));
       const backgroundPersistence = createAgentTaskPersistence(sessionDir);
       await backgroundPersistence.appendTaskOutput('bash-prev0000', 'previous bash output');
       previousTasks = [

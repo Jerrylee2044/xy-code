@@ -78,7 +78,7 @@ const shotOf = (target: ReturnType<typeof page>) => target.sendCommand.mock.call
 const shots = (target: ReturnType<typeof page>) => target.sendCommand.mock.calls.filter(call => call[0] === 'Page.captureScreenshot').length;
 
 beforeEach(async () => {
-  env.root = await mkdtemp(join(tmpdir(), 'kimi-receipts-'));
+  env.root = await mkdtemp(join(tmpdir(), 'xycode-receipts-'));
   env.writes = null;
   env.failWrites = false;
   env.warn.mockClear();

@@ -257,7 +257,7 @@ function ensureEntry(): BrowserOverlayEntry {
   browserOverlayView.webContents.once('destroyed', () => destroyEntry(entry, 'replaced'));
   browserOverlayView.webContents.on('render-process-gone', () => destroyEntry(entry, 'replaced'));
   void browserOverlayView.webContents.loadURL(initialUrl).catch((error) => {
-    log.error(`[kimi-desktop] browser overlay failed to load: ${String(error)}`);
+    log.error(`[xycode-desktop] browser overlay failed to load: ${String(error)}`);
     destroyEntry(entry, 'replaced');
   });
   return entry;

@@ -17,7 +17,7 @@ interface AgentEntry {
   todos?: readonly AppTodoItem[];
 }
 
-export const useAgentStatesStore = defineStore('kimi.agentStates', () => {
+export const useAgentStatesStore = defineStore('xycode.agentStates', () => {
   const bySession = ref<Record<string, Record<string, AgentEntry>>>({});
 
   function entryFor(sessionId: string, agentId: string): AgentEntry {

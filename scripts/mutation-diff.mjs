@@ -335,7 +335,7 @@ async function main() {
   let failure;
   let cleanUp = () => {};
   if (packages.size > 0) {
-    const holder = mkdtempSync(join(tmpdir(), 'kimi-mutation-'));
+    const holder = mkdtempSync(join(tmpdir(), 'xycode-mutation-'));
     const checkout = join(holder, 'checkout');
     const marker = basename(holder);
     cleanUp = () => {

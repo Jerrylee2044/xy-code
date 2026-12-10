@@ -74,7 +74,7 @@ export function mediaKindOfPart(part: ContentPart): 'image' | 'video' | 'audio' 
   return undefined;
 }
 
-const XY_CODE_FILE_SCHEME = 'kimi-file://';
+const XY_CODE_FILE_SCHEME = 'xycode-file://';
 
 export interface DaemonFileRef {
   readonly fileId: string;

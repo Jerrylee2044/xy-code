@@ -154,10 +154,10 @@ describe('registerSessionCommand', () => {
   it('parses session list options and runs the handler', async () => {
     const sessions = [summary({ id: 'ses_1', title: 'first' })];
     const { deps, captured } = stubDeps(sessions);
-    const program = new Command('kimi');
+    const program = new Command('xycode');
     registerSessionCommand(program, deps);
 
-    await program.parseAsync(['node', 'kimi', 'session', 'list', '--all', '--json']);
+    await program.parseAsync(['node', 'xycode', 'session', 'list', '--all', '--json']);
 
     expect(captured.options).toEqual({ workDir: undefined, includeArchived: undefined });
     expect(JSON.parse(captured.out)).toEqual(JSON.parse(JSON.stringify(sessions)));
@@ -166,12 +166,12 @@ describe('registerSessionCommand', () => {
 
   it('rejects a non-numeric --limit', async () => {
     const { deps } = stubDeps([]);
-    const program = new Command('kimi');
+    const program = new Command('xycode');
     program.exitOverride();
     registerSessionCommand(program, deps);
 
     await expect(
-      program.parseAsync(['node', 'kimi', 'session', 'list', '--limit', 'abc']),
+      program.parseAsync(['node', 'xycode', 'session', 'list', '--limit', 'abc']),
     ).rejects.toThrow(/positive integer/);
   });
 });

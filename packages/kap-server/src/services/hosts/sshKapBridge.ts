@@ -43,7 +43,7 @@ export class HostConnectError extends Error {
 }
 
 const BOOTSTRAP_MARKER = '__XY_CODE_ENSURE_DAEMON__';
-const DEFAULT_REMOTE_BIN = '~/.xy-code/bin/kimi';
+const DEFAULT_REMOTE_BIN = '~/.xy-code/bin/xycode';
 const BARE_BIN = /^[A-Za-z0-9._+-]+$/;
 const VERSION_LINE = /^v?\d+\.\d+\.\d+\S*$/;
 const SSH_OPTIONS = [
@@ -129,7 +129,7 @@ function readMarker(stdout: string): BootstrapMarker | undefined {
 function outdatedError(version: string | undefined): HostConnectError {
   return new HostConnectError(
     'executor_outdated',
-    `kimi ${version ?? '(unknown version)'} on this host is too old for this app; run \`kimi upgrade\` on the host`,
+    `xycode ${version ?? '(unknown version)'} on this host is too old for this app; run \`xycode upgrade\` on the host`,
     version,
   );
 }

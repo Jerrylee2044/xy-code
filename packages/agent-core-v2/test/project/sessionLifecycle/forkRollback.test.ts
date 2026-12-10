@@ -26,8 +26,8 @@ describe('session fork rollback', () => {
   let app: Scope | undefined;
 
   beforeEach(async () => {
-    homeDir = await mkdtemp(join(tmpdir(), 'kimi-fork-rollback-home-'));
-    workDir = await mkdtemp(join(tmpdir(), 'kimi-fork-rollback-work-'));
+    homeDir = await mkdtemp(join(tmpdir(), 'xycode-fork-rollback-home-'));
+    workDir = await mkdtemp(join(tmpdir(), 'xycode-fork-rollback-work-'));
   });
 
   afterEach(async () => {

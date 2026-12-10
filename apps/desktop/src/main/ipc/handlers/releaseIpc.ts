@@ -106,7 +106,7 @@ export function registerReleaseIpc(): void {
           ...(error.field !== undefined ? { field: error.field } : {}),
         };
       }
-      log.error('[kimi-desktop] failed to save runtime environment', error);
+      log.error('[xycode-desktop] failed to save runtime environment', error);
       return { status: 'error', error: error instanceof Error ? error.message : String(error) };
     }
   });

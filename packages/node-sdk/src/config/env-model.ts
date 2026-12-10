@@ -10,13 +10,13 @@ import {
   type ThinkingConfig,
 } from './schema';
 
-export const ENV_MODEL_PROVIDER_KEY = '__kimi_env__';
-export const ENV_MODEL_ALIAS_KEY = '__kimi_env_model__';
+export const ENV_MODEL_PROVIDER_KEY = '__xycode_env__';
+export const ENV_MODEL_ALIAS_KEY = '__xycode_env_model__';
 
-const ALLOWED_TYPES: readonly ProviderType[] = ['kimi', 'anthropic', 'openai'];
+const ALLOWED_TYPES: readonly ProviderType[] = ['xycode', 'anthropic', 'openai'];
 
 const DEFAULT_BASE_URL: Partial<Record<ProviderType, string>> = {
-  kimi: 'https://api.moonshot.ai/v1',
+  xycode: 'https://api.moonshot.ai/v1',
   openai: 'https://api.openai.com/v1',
 };
 
@@ -43,7 +43,7 @@ function parsePositiveInt(raw: string, varName: string): number {
 }
 
 function parseProviderType(raw: string | undefined): ProviderType {
-  if (raw === undefined) return 'kimi';
+  if (raw === undefined) return 'xycode';
   const normalized = raw.toLowerCase() as ProviderType;
   if (!ALLOWED_TYPES.includes(normalized)) {
     fail(

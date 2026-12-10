@@ -75,7 +75,7 @@ const EMPTY_SNAPSHOT: ManagedSnapshot = {
 export function resolveManagedRoot(platform: NodeJS.Platform): string {
   if (platform === 'darwin') return '/Library/Application Support/XYCode/Code';
   if (platform === 'win32') return normalize(join('C:\\Program Files', 'XYCode', 'Code'));
-  return '/etc/kimi/code';
+  return '/etc/xycode/code';
 }
 
 class DefaultManagedPolicyOptions implements IManagedPolicyOptions {

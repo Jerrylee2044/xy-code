@@ -68,7 +68,7 @@ const HEIGHT = 30;
 function fakeInitialAppState(): AppState {
   return {
     model: 'test-model',
-    workDir: '/tmp/kimi-test',
+    workDir: '/tmp/xycode-test',
     additionalDirs: [],
     sessionId: 'sess-1',
     permissionMode: 'manual',
@@ -246,7 +246,7 @@ function mountFullscreenXYCodeTui(): { driver: ActivityDockDriver; vt: VirtualTe
       tuiMode: 'fullscreen',
     },
     version: '0.0.0-test',
-    workDir: '/tmp/kimi-test',
+    workDir: '/tmp/xycode-test',
   };
   const driver = new XYCodeTUI(
     { onConfigSectionChanged: () => () => {}, onConfigDiagnosticsChanged: () => () => {} } as never,
@@ -1858,7 +1858,7 @@ describe('runtime TUI mode switching', () => {
         tuiMode: initialMode,
       },
       version: '0.0.0-test',
-      workDir: '/tmp/kimi-test',
+      workDir: '/tmp/xycode-test',
     };
     const tui = new XYCodeTUI(
       { onConfigSectionChanged: () => () => {}, onConfigDiagnosticsChanged: () => () => {}, track: () => {} } as never,

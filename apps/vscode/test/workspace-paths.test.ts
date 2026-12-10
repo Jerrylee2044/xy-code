@@ -143,7 +143,7 @@ let sessionRuntimes: SessionRuntime[];
 let extraRoots: string[];
 
 beforeEach(async () => {
-  root = await mkdtemp(join(tmpdir(), "kimi-vscode-workspace-paths-"));
+  root = await mkdtemp(join(tmpdir(), "xycode-vscode-workspace-paths-"));
   vscodeHost.workspaceFolders.splice(0, vscodeHost.workspaceFolders.length, { uri: vscodeHost.Uri.file(root) });
   vscodeHost.stat.mockImplementation((uri: { fsPath: string }) => stat(uri.fsPath));
   vscodeHost.readFile.mockImplementation((uri: { fsPath: string }) => readFile(uri.fsPath));
@@ -230,7 +230,7 @@ describe("Webview workspace paths (selected-directory containment)", () => {
 
   it("omits an outside symlink when an SDK Write event requests baseline capture", async () => {
     const workDir = join(root, "project");
-    const outsideRoot = await mkdtemp(join(tmpdir(), "kimi-vscode-baseline-outside-"));
+    const outsideRoot = await mkdtemp(join(tmpdir(), "xycode-vscode-baseline-outside-"));
     extraRoots.push(outsideRoot);
     const outside = join(outsideRoot, "outside.txt");
     const linkedFile = join(workDir, "linked.txt");
@@ -311,7 +311,7 @@ describe("Webview workspace paths (selected-directory containment)", () => {
   });
 
   it("builds an absolute editor mention when the file is outside the workspace root", async () => {
-    const otherRoot = await mkdtemp(join(tmpdir(), "kimi-vscode-mention-outside-"));
+    const otherRoot = await mkdtemp(join(tmpdir(), "xycode-vscode-mention-outside-"));
     extraRoots.push(otherRoot);
     const outside = join(otherRoot, "App.java");
     await writeFile(outside, "class App {}");
@@ -327,7 +327,7 @@ describe("Webview workspace paths (selected-directory containment)", () => {
   });
 
   it("quotes an absolute editor mention whose path contains spaces", async () => {
-    const otherRoot = await mkdtemp(join(tmpdir(), "kimi vscode mention space-"));
+    const otherRoot = await mkdtemp(join(tmpdir(), "xycode vscode mention space-"));
     extraRoots.push(otherRoot);
     const outside = join(otherRoot, "App.java");
     await writeFile(outside, "class App {}");
@@ -373,7 +373,7 @@ describe("Webview workspace paths (selected-directory containment)", () => {
   });
 
   it("rejects a selected working directory whose symlink target leaves the workspace", async () => {
-    const outside = await mkdtemp(join(tmpdir(), "kimi-vscode-outside-"));
+    const outside = await mkdtemp(join(tmpdir(), "xycode-vscode-outside-"));
     extraRoots.push(outside);
     const linkedWorkDir = join(root, "linked-project");
     await symlink(outside, linkedWorkDir);

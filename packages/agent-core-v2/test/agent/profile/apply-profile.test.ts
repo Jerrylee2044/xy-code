@@ -93,8 +93,8 @@ describe('AgentLoopService.applyProfile', () => {
   let workDir: string;
 
   beforeEach(async () => {
-    homeDir = await mkdtemp(nativeJoin(tmpdir(), 'kimi-apply-home-'));
-    workDir = await mkdtemp(nativeJoin(tmpdir(), 'kimi-apply-work-'));
+    homeDir = await mkdtemp(nativeJoin(tmpdir(), 'xycode-apply-home-'));
+    workDir = await mkdtemp(nativeJoin(tmpdir(), 'xycode-apply-work-'));
   });
 
   afterEach(async () => {
@@ -211,9 +211,9 @@ describe('AgentLoopService.applyProfile', () => {
   });
 
   it('maps prompt context roots through the bound environment workspace view', async () => {
-    const mappedDir = await mkdtemp(nativeJoin(tmpdir(), 'kimi-apply-mapped-'));
-    const localExtra = await mkdtemp(nativeJoin(tmpdir(), 'kimi-apply-extra-local-'));
-    const mappedExtra = await mkdtemp(nativeJoin(tmpdir(), 'kimi-apply-extra-mapped-'));
+    const mappedDir = await mkdtemp(nativeJoin(tmpdir(), 'xycode-apply-mapped-'));
+    const localExtra = await mkdtemp(nativeJoin(tmpdir(), 'xycode-apply-extra-local-'));
+    const mappedExtra = await mkdtemp(nativeJoin(tmpdir(), 'xycode-apply-extra-mapped-'));
     try {
       await writeFile(join(workDir, 'local-only.txt'), 'x', 'utf-8');
       await writeFile(join(mappedDir, 'mapped-only.txt'), 'x', 'utf-8');
@@ -248,7 +248,7 @@ describe('AgentLoopService.applyProfile', () => {
   });
 
   it('renders the binding-derived workspace workDir instead of the host session cwd', async () => {
-    const bindingDir = await mkdtemp(nativeJoin(tmpdir(), 'kimi-apply-binding-'));
+    const bindingDir = await mkdtemp(nativeJoin(tmpdir(), 'xycode-apply-binding-'));
     try {
       await writeFile(join(bindingDir, 'binding-only.txt'), 'x', 'utf-8');
       await writeFile(join(workDir, 'host-only.txt'), 'x', 'utf-8');

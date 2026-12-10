@@ -7,7 +7,7 @@ const instructions = 'Use the project name Copper Finch in summaries.\n';
 scenario(
   'loads workspace instructions after the user trusts a new folder',
   {
-    except: { acp: 'kimi acp never asks whether to trust the folder an editor opens.' },
+    except: { acp: 'xycode acp never asks whether to trust the folder an editor opens.' },
     workspace: { 'AGENTS.md': instructions },
     workspaceTrust: 'trust',
   },

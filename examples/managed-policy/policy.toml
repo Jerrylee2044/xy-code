@@ -2,7 +2,7 @@
 # Unknown sections or keys are ignored with a startup warning; invalid values on known keys fail startup.
 
 [models]
-allowed_providers = ["kimi", "managed:*"]
+allowed_providers = ["xycode", "managed:*"]
 allowed_models = ["xy-code/*"]
 denied_models = ["*/legacy-*"]
 

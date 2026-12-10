@@ -105,7 +105,7 @@ function stubReminder(
   } as unknown as IAgentReminderService;
 }
 
-const BOOTSTRAP_HOME = '/kimi-home';
+const BOOTSTRAP_HOME = '/xycode-home';
 
 function stubBootstrap(): IBootstrapService {
   return {

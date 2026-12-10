@@ -619,7 +619,7 @@ describe('close-session-view click routing', () => {
     mocks.getMainWindow.mockImplementationOnce(() => mainWin as unknown as null);
     clickWithWindow(closeItem(), mainWin);
     expect(mainWin.close).not.toHaveBeenCalled();
-    expect(mocks.sendToRenderer).toHaveBeenCalledWith('kimi:menu-action', 'close-session-view');
+    expect(mocks.sendToRenderer).toHaveBeenCalledWith('xycode:menu-action', 'close-session-view');
   });
 });
 

@@ -271,8 +271,8 @@
 - [#812](https://github.com/Jerrylee2044/xy-code/pull/812) [`c0eeca2`](https://github.com/Jerrylee2044/xy-code/commit/c0eeca24692edd736eecd3c2541d7566bac9f80f) - Added the ability to add extra workspace directories:
 
   - Use the `/add-dir <path>` command to add extra working directories to the current session, or remember them for the project.
-  - Use `kimi --add-dir <path>` to add them on startup.
-  - Project-level local config is now managed in `.kimi-code/local.toml`; we recommend adding it to your `.gitignore`.
+  - Use `xycode --add-dir <path>` to add them on startup.
+  - Project-level local config is now managed in `.xycode-code/local.toml`; we recommend adding it to your `.gitignore`.
 
 ### Patch Changes
 
@@ -372,7 +372,7 @@
 
 ### Minor Changes
 
-- [#221](https://github.com/Jerrylee2044/xy-code/pull/221) [`bab2da7`](https://github.com/Jerrylee2044/xy-code/commit/bab2da7b1c785d6deba25decb1411f8f5a70de8c) - Install plugins directly from GitHub repository URLs, and surface each install's origin and trust level (kimi-official, curated, third-party) in the plugin manager.
+- [#221](https://github.com/Jerrylee2044/xy-code/pull/221) [`bab2da7`](https://github.com/Jerrylee2044/xy-code/commit/bab2da7b1c785d6deba25decb1411f8f5a70de8c) - Install plugins directly from GitHub repository URLs, and surface each install's origin and trust level (xycode-official, curated, third-party) in the plugin manager.
 
 - [#118](https://github.com/Jerrylee2044/xy-code/pull/118) [`8913440`](https://github.com/Jerrylee2044/xy-code/commit/891344054111a05171963cfa524ef749c2855321) - Support querying sessions by sessionId or workDir in listSessions, and show a helpful cd command when resuming a session from a different working directory.
 
@@ -390,7 +390,7 @@
 
 ### Patch Changes
 
-- [#105](https://github.com/Jerrylee2044/xy-code/pull/105) [`d599183`](https://github.com/Jerrylee2044/xy-code/commit/d599183c8eccea813d7aa5ddd974e72139cbb63c) - Enhance `kimi export` to include more diagnostic information in the manifest.
+- [#105](https://github.com/Jerrylee2044/xy-code/pull/105) [`d599183`](https://github.com/Jerrylee2044/xy-code/commit/d599183c8eccea813d7aa5ddd974e72139cbb63c) - Enhance `xycode export` to include more diagnostic information in the manifest.
 
 ## 0.2.1
 

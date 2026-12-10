@@ -69,20 +69,20 @@ describe('Remote Control URLs', () => {
     const url = buildRemoteControlUrl(
       'device/one',
       undefined,
-      'https://code-rc.kimi.com',
+      'https://code-rc.xycode.com',
       'xy_code_cli',
     );
     expect(url).toBe(
-      'https://code-rc.kimi.com/devices/device%2Fone/?rc=1&from=xy_code_cli',
+      'https://code-rc.xycode.com/devices/device%2Fone/?rc=1&from=xy_code_cli',
     );
     expect(url).not.toContain('token');
   });
 
   it('builds an encoded session deep link before the query', () => {
     expect(
-      buildRemoteControlUrl('device-1', 'session/a b', 'https://code-rc.kimi.com', 'xy_code_cli'),
+      buildRemoteControlUrl('device-1', 'session/a b', 'https://code-rc.xycode.com', 'xy_code_cli'),
     ).toBe(
-      'https://code-rc.kimi.com/devices/device-1/sessions/session%2Fa%20b?rc=1&from=xy_code_cli',
+      'https://code-rc.xycode.com/devices/device-1/sessions/session%2Fa%20b?rc=1&from=xy_code_cli',
     );
   });
 
@@ -91,19 +91,19 @@ describe('Remote Control URLs', () => {
       buildRemoteControlUrl(
         'device-1',
         undefined,
-        'https://code-rc.kimi.com',
+        'https://code-rc.xycode.com',
         'xy_code_desktop',
       ),
-    ).toBe('https://code-rc.kimi.com/devices/device-1/?rc=1&from=xy_code_desktop');
+    ).toBe('https://code-rc.xycode.com/devices/device-1/?rc=1&from=xy_code_desktop');
   });
 
   it('falls back to the default relay origin when the env is unset or blank', () => {
-    expect(resolveRemoteControlRelayOrigin({})).toBe('https://code-rc.kimi.com');
+    expect(resolveRemoteControlRelayOrigin({})).toBe('https://code-rc.xycode.com');
     expect(
       resolveRemoteControlRelayOrigin({ XY_CODE_REMOTE_CONTROL_RELAY_URL: '  ' }),
-    ).toBe('https://code-rc.kimi.com');
-    expect(resolveRemoteControlRelayOrigin({}, 'https://code-rc.kimi.ai')).toBe(
-      'https://code-rc.kimi.ai',
+    ).toBe('https://code-rc.xycode.com');
+    expect(resolveRemoteControlRelayOrigin({}, 'https://code-rc.xycode.ai')).toBe(
+      'https://code-rc.xycode.ai',
     );
   });
 
@@ -136,7 +136,7 @@ describe('Remote Control HTTP forwarding', () => {
       '4',
       'Authorization',
       'Bearer local-token',
-      'x-kimi-access-channel',
+      'x-xycode-access-channel',
       'rc',
     ]);
   });
@@ -159,7 +159,7 @@ describe('Remote Control HTTP forwarding', () => {
     ).toString();
     expect(html).toContain(`src="${prefix}/boot.js"`);
     expect(html).toContain(`href="${prefix}/x"`);
-    expect(html).toContain("sessionStorage.setItem('kimi-desktop-server-origin',location.origin+p)");
+    expect(html).toContain("sessionStorage.setItem('xycode-desktop-server-origin',location.origin+p)");
     expect(html).toContain('history.pushState=w(history.pushState)');
 
     const js = rewriteRemoteControlResponse(
@@ -184,7 +184,7 @@ describe('Remote Control HTTP forwarding', () => {
 
 describe('Remote Control tunnel', () => {
   it('surfaces register_nak details', async () => {
-    const homeDir = mkdtempSync(join(tmpdir(), 'kimi-rc-nak-'));
+    const homeDir = mkdtempSync(join(tmpdir(), 'xycode-rc-nak-'));
     cleanups.push(() => rmSync(homeDir, { recursive: true, force: true }));
     await new FileTokenStorage(join(homeDir, 'credentials')).save(
       resolveXYCodeTokenStorageName({ providerName: XY_CODE_PROVIDER_NAME }),
@@ -227,11 +227,11 @@ describe('Remote Control tunnel', () => {
   });
 
   it('uses HTTP_PROXY for relay WebSockets and only Authorization when the refresh token is not a valid subprotocol token', async () => {
-    const homeDir = mkdtempSync(join(tmpdir(), 'kimi-rc-auth-'));
+    const homeDir = mkdtempSync(join(tmpdir(), 'xycode-rc-auth-'));
     cleanups.push(() => rmSync(homeDir, { recursive: true, force: true }));
     const oauthRef = resolveXYCodeOAuthRef({
-      oauthHost: 'https://auth.kimi.ai',
-      baseUrl: 'https://api.kimi.ai/coding/v1',
+      oauthHost: 'https://auth.xycode.ai',
+      baseUrl: 'https://api.xycode.ai/coding/v1',
     });
     await new FileTokenStorage(join(homeDir, 'credentials')).save(
       resolveXYCodeTokenStorageName({ oauthKey: oauthRef.key }),
@@ -846,7 +846,7 @@ describe('Remote Control tunnel', () => {
     expect(scenario.state.localWsRequest?.headers.cookie).toBeUndefined();
     expect(scenario.state.localWsRequest?.headers.origin).toBeUndefined();
     expect(scenario.state.localWsRequest?.headers['x-keep']).toBe('yes');
-    expect(scenario.state.localWsRequest?.headers['x-kimi-access-channel']).toBe('rc');
+    expect(scenario.state.localWsRequest?.headers['x-xycode-access-channel']).toBe('rc');
     await waitFor(() =>
       scenario.managementMessages.some(
         (value) =>
@@ -1158,7 +1158,7 @@ describe('Remote Control single-instance lock', () => {
         nonce: 'stale',
         local_origin: 'http://127.0.0.1:1',
         device_id: 'dead-device',
-        url: 'https://code-rc.kimi.com/devices/dead-device/',
+        url: 'https://code-rc.xycode.com/devices/dead-device/',
         started_at: 0,
       }),
     );
@@ -1198,7 +1198,7 @@ describe('Remote Control single-instance lock', () => {
         nonce: 'reused-pid',
         local_origin: 'http://127.0.0.1:1',
         device_id: 'old-device',
-        url: 'https://code-rc.kimi.com/devices/old-device/',
+        url: 'https://code-rc.xycode.com/devices/old-device/',
         started_at: lockedAt,
         liveness: 'xy-code-live-0-00000000000000000000000000000000',
       }),
@@ -1314,7 +1314,7 @@ describe('Remote Control single-instance lock', () => {
         nonce: 'successor',
         local_origin: 'http://127.0.0.1:58628',
         device_id: 'device-2',
-        url: 'https://code-rc.kimi.com/devices/device-2/',
+        url: 'https://code-rc.xycode.com/devices/device-2/',
         started_at: Date.now(),
       }),
     );
@@ -1328,8 +1328,8 @@ describe('Remote Control single-instance lock', () => {
   });
 
   it('releases held locks synchronously when the process exit hook fires and preserves a successor lock', async () => {
-    const homeA = mkdtempSync(join(tmpdir(), 'kimi-rc-exit-a-'));
-    const homeB = mkdtempSync(join(tmpdir(), 'kimi-rc-exit-b-'));
+    const homeA = mkdtempSync(join(tmpdir(), 'xycode-rc-exit-a-'));
+    const homeB = mkdtempSync(join(tmpdir(), 'xycode-rc-exit-b-'));
     cleanups.push(() => {
       rmSync(homeA, { recursive: true, force: true });
       rmSync(homeB, { recursive: true, force: true });
@@ -1340,12 +1340,12 @@ describe('Remote Control single-instance lock', () => {
       await acquireRemoteControlLock(homeA, {
         localOrigin: 'http://127.0.0.1:58627',
         deviceId: 'device-a',
-        url: 'https://code-rc.kimi.com/devices/device-a/',
+        url: 'https://code-rc.xycode.com/devices/device-a/',
       });
       await acquireRemoteControlLock(homeB, {
         localOrigin: 'http://127.0.0.1:58628',
         deviceId: 'device-b',
-        url: 'https://code-rc.kimi.com/devices/device-b/',
+        url: 'https://code-rc.xycode.com/devices/device-b/',
       });
       expect(existsSync(remoteControlLockPath(homeA))).toBe(true);
       expect(existsSync(remoteControlLockPath(homeB))).toBe(true);
@@ -1357,7 +1357,7 @@ describe('Remote Control single-instance lock', () => {
           nonce: 'successor',
           local_origin: 'http://127.0.0.1:58629',
           device_id: 'device-b-next',
-          url: 'https://code-rc.kimi.com/devices/device-b-next/',
+          url: 'https://code-rc.xycode.com/devices/device-b-next/',
           started_at: Date.now(),
         }),
       );
@@ -1380,7 +1380,7 @@ describe('Remote Control single-instance lock', () => {
   });
 
   it('unregisters the exit listener once all held locks are released', async () => {
-    const homeDir = mkdtempSync(join(tmpdir(), 'kimi-rc-exit-release-'));
+    const homeDir = mkdtempSync(join(tmpdir(), 'xycode-rc-exit-release-'));
     cleanups.push(() => {
       rmSync(homeDir, { recursive: true, force: true });
     });
@@ -1390,7 +1390,7 @@ describe('Remote Control single-instance lock', () => {
       const lock = await acquireRemoteControlLock(homeDir, {
         localOrigin: 'http://127.0.0.1:58627',
         deviceId: 'device-a',
-        url: 'https://code-rc.kimi.com/devices/device-a/',
+        url: 'https://code-rc.xycode.com/devices/device-a/',
       });
       expect(onSpy.mock.calls.filter(([event]) => event === 'exit')).toHaveLength(1);
       await lock.release();
@@ -1613,13 +1613,13 @@ describe('Remote Control device client', () => {
   });
 
   it('uses the configured OAuth slot when exchanging a session', async () => {
-    const homeDir = mkdtempSync(join(tmpdir(), 'kimi-rc-device-slot-'));
+    const homeDir = mkdtempSync(join(tmpdir(), 'xycode-rc-device-slot-'));
     cleanups.push(() => {
       rmSync(homeDir, { recursive: true, force: true });
     });
     const oauthRef = resolveXYCodeOAuthRef({
-      oauthHost: 'https://auth.kimi.ai',
-      baseUrl: 'https://api.kimi.ai/coding/v1',
+      oauthHost: 'https://auth.xycode.ai',
+      baseUrl: 'https://api.xycode.ai/coding/v1',
     });
     await new FileTokenStorage(join(homeDir, 'credentials')).save(
       resolveXYCodeTokenStorageName({ oauthKey: oauthRef.key }),
@@ -2417,7 +2417,7 @@ async function startTunnelScenario(
 }
 
 async function createRemoteControlHome(refreshToken: string): Promise<string> {
-  const homeDir = mkdtempSync(join(tmpdir(), 'kimi-rc-auth-'));
+  const homeDir = mkdtempSync(join(tmpdir(), 'xycode-rc-auth-'));
   cleanups.push(() => rmSync(homeDir, { recursive: true, force: true }));
   await new FileTokenStorage(join(homeDir, 'credentials')).save(
     resolveXYCodeTokenStorageName({ providerName: XY_CODE_PROVIDER_NAME }),

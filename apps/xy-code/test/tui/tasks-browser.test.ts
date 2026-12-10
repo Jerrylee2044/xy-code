@@ -84,7 +84,7 @@ function makeProps(overrides: Partial<TasksBrowserProps> = {}): TasksBrowserProp
 const CATALOG = {
   'k2-cheap': {
     provider: 'managed:xy-code',
-    model: 'kimi-k2-cheap',
+    model: 'xycode-k2-cheap',
     displayName: 'XYCode K2 Cheap',
   },
 } as never;

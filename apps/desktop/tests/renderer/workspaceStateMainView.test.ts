@@ -76,7 +76,7 @@ function pooledSession(id: string, ws = 'ws1') {
     cwd: `/repo/${ws}`,
     archived: false,
     busy: false,
-    model: 'kimi',
+    model: 'xycode',
     usage: {
       inputTokens: 0,
       outputTokens: 0,

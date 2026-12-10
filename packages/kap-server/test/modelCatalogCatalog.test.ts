@@ -93,16 +93,16 @@ const MANAGED_OPENAI_TOML = [
 ].join('\n');
 
 const DEFAULTED_TOML = [
-  'default_provider = "kimi"',
+  'default_provider = "xycode"',
   'default_model = "k2"',
   '',
-  '[providers.kimi]',
-  'type = "kimi"',
+  '[providers.xycode]',
+  'type = "xycode"',
   'api_key = "sk-test"',
   '',
   '[models.k2]',
-  'provider = "kimi"',
-  'model = "kimi-k2"',
+  'provider = "xycode"',
+  'model = "xycode-k2"',
   'max_context_size = 131072',
   '',
 ].join('\n');
@@ -120,7 +120,7 @@ describe('server-v2 /api/v1 catalog browse + import endpoints', () => {
   let modelsDev: ModelCatalog;
 
   beforeAll(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-catalog-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-catalog-'));
     server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,
       host: '127.0.0.1',
@@ -319,7 +319,7 @@ describe('server-v2 /api/v1 catalog browse + import endpoints', () => {
     });
     expect(status).toBe(201);
     const config = await readConfigToml();
-    expect(config['default_provider']).toBe('kimi');
+    expect(config['default_provider']).toBe('xycode');
     expect(config['default_model']).toBe('k2');
   });
 
@@ -590,7 +590,7 @@ describe('server-v2 /api/v1 catalog browse + import endpoints', () => {
     });
     expect(status).toBe(201);
     const config = await readConfigToml();
-    expect(config['default_provider']).toBe('kimi');
+    expect(config['default_provider']).toBe('xycode');
     expect(config['default_model']).toBe('k2');
     expect(config['thinking']).toEqual({ enabled: true, future_option: 'keep-me' });
   });

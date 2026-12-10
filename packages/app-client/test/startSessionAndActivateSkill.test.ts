@@ -54,7 +54,7 @@ function createdSession(id: string): AppSession {
     busy: false,
     archived: false,
     cwd: '/workspace',
-    model: 'kimi-k3',
+    model: 'xycode-k3',
     usage: {
       inputTokens: 0,
       outputTokens: 0,
@@ -192,7 +192,7 @@ function createWorkspaceState() {
   const modelProvider = {
     skillsBySession: ref({}),
     loadSkillsForSession: vi.fn(),
-    draftModel: ref<string | null>('kimi-k3'),
+    draftModel: ref<string | null>('xycode-k3'),
     resolveThinkingForPrompt: vi.fn(
       (sessionId: string | null | undefined) =>
         sessionId == null ? undefined : rawState.thinkingBySession[sessionId],
@@ -257,7 +257,7 @@ describe('startSessionAndActivateSkill', () => {
     resetStores();
     setXYCodeClientDeps({ t: (key) => key });
     modelsStore().setModels([
-      { id: 'kimi-k3', provider: 'managed:xy-code', model: 'kimi-k3', maxContextSize: 0 },
+      { id: 'xycode-k3', provider: 'managed:xy-code', model: 'xycode-k3', maxContextSize: 0 },
     ]);
     modelsStore().setDraftModel(null);
     modelsStore().setDefaultModel(null);
@@ -325,7 +325,7 @@ describe('startSessionAndActivateSkill', () => {
 
   it.each([
     ['the draft page', '/'],
-    ['the desktop entry page', '/index.html?kimi_desktop=1'],
+    ['the desktop entry page', '/index.html?xycode_desktop=1'],
   ])('replaces the history entry of %s with the session its draft turns into', async (_name, url) => {
     window.history.pushState(null, '', url);
     const entries = window.history.length;
@@ -485,7 +485,7 @@ describe('startSessionAndActivateSkill', () => {
 
   it('preserves the draft thinking level when the first prompt normalizes the session model id', async () => {
     const { rawState, api, modelProvider, persistSessionProfile, ws } = createWorkspaceState();
-    modelsStore().setDefaultModel('kimi-k3');
+    modelsStore().setDefaultModel('xycode-k3');
     const session = { ...createdSession('session-1'), model: 'legacy-k3' };
     api.createSession.mockResolvedValue(session);
     api.getSession.mockResolvedValue(session);
@@ -496,10 +496,10 @@ describe('startSessionAndActivateSkill', () => {
     );
 
     expect(started).toEqual({ sessionId: 'session-1', promptRejected: false });
-    expect(modelProvider.normalizeDraftSessionModel).toHaveBeenCalledWith('session-1', 'kimi-k3');
+    expect(modelProvider.normalizeDraftSessionModel).toHaveBeenCalledWith('session-1', 'xycode-k3');
     expect(modelProvider.setSessionModel).not.toHaveBeenCalled();
     expect(persistSessionProfile).toHaveBeenCalledWith(
-      { model: 'kimi-k3', thinking: DRAFT_PICK_LEVEL },
+      { model: 'xycode-k3', thinking: DRAFT_PICK_LEVEL },
       'session-1',
       true,
     );
@@ -509,7 +509,7 @@ describe('startSessionAndActivateSkill', () => {
   it('keeps the config-derived draft thinking level when the created session reports no model yet', async () => {
     const { rawState, api, modelProvider, persistSessionProfile, ws } = createWorkspaceState();
     modeStore().draftThinkingExplicit = false;
-    modelsStore().setDefaultModel('kimi-k3');
+    modelsStore().setDefaultModel('xycode-k3');
     api.createSession.mockResolvedValue({ ...createdSession('session-1'), model: '' });
 
     const started = await ws.startSessionAndSendPrompt(
@@ -518,8 +518,8 @@ describe('startSessionAndActivateSkill', () => {
     );
 
     expect(started).toEqual({ sessionId: 'session-1', promptRejected: false });
-    expect(api.createSession.mock.calls[0]?.[0]).toMatchObject({ model: 'kimi-k3' });
-    expect(rawState.sessions.find((s) => s.id === 'session-1')?.model).toBe('kimi-k3');
+    expect(api.createSession.mock.calls[0]?.[0]).toMatchObject({ model: 'xycode-k3' });
+    expect(rawState.sessions.find((s) => s.id === 'session-1')?.model).toBe('xycode-k3');
     expect(modelProvider.setSessionModel).not.toHaveBeenCalled();
     expect(persistSessionProfile.mock.calls.map(([patch]) => patch.thinking)).toEqual(
       persistSessionProfile.mock.calls.map(() => undefined),

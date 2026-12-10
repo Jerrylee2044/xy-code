@@ -46,7 +46,7 @@ export type CustomRegistryProviderType =
   | 'openai'
   | 'openai_responses'
   | 'google-genai'
-  | 'kimi';
+  | 'xycode';
 
 export interface CustomRegistryModelUpgrade {
   readonly model: string;
@@ -88,7 +88,7 @@ const ALLOWED_PROVIDER_TYPES: ReadonlySet<CustomRegistryProviderType> = new Set(
   'openai',
   'openai_responses',
   'google-genai',
-  'kimi',
+  'xycode',
 ]);
 
 const RESERVED_PROVIDER_IDS: ReadonlySet<string> = new Set([

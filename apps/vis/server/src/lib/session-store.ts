@@ -65,7 +65,7 @@ export async function readSessionDetail(home: string, sessionId: string): Promis
     const agents = await discoverAgentsFromDisk(sessionDir);
     return { sessionId, sessionDir, workDir, state: null, agents, imported: false, importMeta: null };
   }
-  if (state.custom?.['imported_from_kimi_cli'] === true) return null;
+  if (state.custom?.['imported_from_xycode_cli'] === true) return null;
   const agents = await inventoryAgents(sessionDir, state);
   return {
     sessionId,
@@ -154,7 +154,7 @@ async function tryReadSummary(
   if (state === null) {
     return brokenStateSummary(sessionDir, sessionId, workDir, imported, importMeta);
   }
-  if (!imported && state.custom?.['imported_from_kimi_cli'] === true) return null;
+  if (!imported && state.custom?.['imported_from_xycode_cli'] === true) return null;
 
   const mainWirePath = join(sessionDir, 'agents', 'main', 'wire.jsonl');
   const mainExists = await pathExists(mainWirePath);

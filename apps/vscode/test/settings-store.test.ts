@@ -145,7 +145,7 @@ describe("Webview model settings persistence", () => {
 describe("Webview model metadata", () => {
   it("keeps same-named models in separate provider groups", () => {
     const groups = groupModelsByProvider([
-      { id: "kimi/shared", name: "Shared", provider: "managed:xy-code", capabilities: [] },
+      { id: "xycode/shared", name: "Shared", provider: "managed:xy-code", capabilities: [] },
       { id: "proxy/shared", name: "Shared", provider: "company-proxy", capabilities: [] },
     ]);
 
@@ -155,7 +155,7 @@ describe("Webview model metadata", () => {
       models: group.models.map((model) => model.id),
     }))).toEqual([
       { provider: "company-proxy", label: "company-proxy", models: ["proxy/shared"] },
-      { provider: "managed:xy-code", label: "XY Code", models: ["kimi/shared"] },
+      { provider: "managed:xy-code", label: "XY Code", models: ["xycode/shared"] },
     ]);
   });
 
@@ -200,8 +200,8 @@ describe("Webview model metadata", () => {
 
   it("requires XYCode login when the default model uses the managed provider", () => {
     expect(requiresManagedProviderLogin([
-      { id: "kimi/model", name: "XYCode", provider: "managed:xy-code", capabilities: [] },
-    ], "kimi/model", false)).toBe(true);
+      { id: "xycode/model", name: "XYCode", provider: "managed:xy-code", capabilities: [] },
+    ], "xycode/model", false)).toBe(true);
   });
 });
 
@@ -240,7 +240,7 @@ describe("Webview model catalog refresh", () => {
     });
     const nextModels = [
       {
-        id: "kimi-for-coding",
+        id: "xycode-for-coding",
         name: "XYCode For Coding",
         provider: "managed:xy-code",
         capabilities: ["thinking"],
@@ -251,12 +251,12 @@ describe("Webview model catalog refresh", () => {
 
     useSettingsStore
       .getState()
-      .setModels(nextModels, "kimi-for-coding", true, "high");
+      .setModels(nextModels, "xycode-for-coding", true, "high");
 
     expect(useSettingsStore.getState()).toMatchObject({
       models: nextModels,
-      currentModel: "kimi-for-coding",
-      defaultModel: "kimi-for-coding",
+      currentModel: "xycode-for-coding",
+      defaultModel: "xycode-for-coding",
       defaultThinking: true,
       defaultThinkingEffort: "high",
       thinkingEffort: "high",

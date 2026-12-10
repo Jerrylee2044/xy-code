@@ -29,16 +29,16 @@ describe('parseLaunchArgs', () => {
   });
 
   it('parses --workspace with a quoted root (Jump List args quote paths with spaces)', () => {
-    expect(parseLaunchArgs(['app', '--workspace="D:\\My Projects\\kimi"'])).toEqual({
+    expect(parseLaunchArgs(['app', '--workspace="D:\\My Projects\\xycode"'])).toEqual({
       newChat: false,
-      workspace: 'D:\\My Projects\\kimi',
+      workspace: 'D:\\My Projects\\xycode',
     });
   });
 
   it('also accepts an unquoted root (hand-typed)', () => {
-    expect(parseLaunchArgs(['app', '--workspace=/work/kimi'])).toEqual({
+    expect(parseLaunchArgs(['app', '--workspace=/work/xycode'])).toEqual({
       newChat: false,
-      workspace: '/work/kimi',
+      workspace: '/work/xycode',
     });
   });
 
@@ -48,9 +48,9 @@ describe('parseLaunchArgs', () => {
   });
 
   it('parses both flags together', () => {
-    expect(parseLaunchArgs(['app', '--new-chat', '--workspace=/work/kimi'])).toEqual({
+    expect(parseLaunchArgs(['app', '--new-chat', '--workspace=/work/xycode'])).toEqual({
       newChat: true,
-      workspace: '/work/kimi',
+      workspace: '/work/xycode',
     });
   });
 });
@@ -59,20 +59,20 @@ describe('asJumpListWorkspaces', () => {
   it('accepts a well-formed list', () => {
     expect(
       asJumpListWorkspaces([
-        { name: 'kimi', root: '/work/kimi' },
+        { name: 'xycode', root: '/work/xycode' },
         { name: 'app', root: '/work/app' },
       ]),
     ).toEqual([
-      { name: 'kimi', root: '/work/kimi' },
+      { name: 'xycode', root: '/work/xycode' },
       { name: 'app', root: '/work/app' },
     ]);
   });
 
   it('drops the whole payload on any malformed entry (tray-attention policy)', () => {
     expect(asJumpListWorkspaces('nope')).toBeNull();
-    expect(asJumpListWorkspaces([{ name: 'kimi' }])).toBeNull();
-    expect(asJumpListWorkspaces([{ name: 'kimi', root: '' }])).toBeNull();
-    expect(asJumpListWorkspaces([{ name: 1, root: '/work/kimi' }])).toBeNull();
+    expect(asJumpListWorkspaces([{ name: 'xycode' }])).toBeNull();
+    expect(asJumpListWorkspaces([{ name: 'xycode', root: '' }])).toBeNull();
+    expect(asJumpListWorkspaces([{ name: 1, root: '/work/xycode' }])).toBeNull();
     expect(asJumpListWorkspaces([null])).toBeNull();
   });
 
@@ -82,8 +82,8 @@ describe('asJumpListWorkspaces', () => {
   });
 
   it('strips unknown extra fields', () => {
-    expect(asJumpListWorkspaces([{ name: 'kimi', root: '/work/kimi', branch: 'main' }])).toEqual([
-      { name: 'kimi', root: '/work/kimi' },
+    expect(asJumpListWorkspaces([{ name: 'xycode', root: '/work/xycode', branch: 'main' }])).toEqual([
+      { name: 'xycode', root: '/work/xycode' },
     ]);
   });
 });
@@ -95,8 +95,8 @@ describe('quoteWindowsCommandLineArg', () => {
   });
 
   it('quotes spaces without changing ordinary path separators', () => {
-    expect(quoteWindowsCommandLineArg('D:\\My Projects\\kimi')).toBe(
-      '"D:\\My Projects\\kimi"',
+    expect(quoteWindowsCommandLineArg('D:\\My Projects\\xycode')).toBe(
+      '"D:\\My Projects\\xycode"',
     );
   });
 });
@@ -117,7 +117,7 @@ describe('buildJumpListCategories', () => {
 
   it('lists workspaces in a custom category ahead of the tasks, quoting roots', () => {
     const categories = buildJumpListCategories(
-      [{ name: 'kimi', root: 'D:\\My Projects\\kimi' }],
+      [{ name: 'xycode', root: 'D:\\My Projects\\xycode' }],
       'zh',
       exec,
     );
@@ -127,9 +127,9 @@ describe('buildJumpListCategories', () => {
       {
         type: 'task',
         program: exec,
-        args: '--workspace="D:\\My Projects\\kimi"',
-        title: 'kimi',
-        description: 'D:\\My Projects\\kimi',
+        args: '--workspace="D:\\My Projects\\xycode"',
+        title: 'xycode',
+        description: 'D:\\My Projects\\xycode',
         iconPath: exec,
         iconIndex: 0,
       },
@@ -184,14 +184,14 @@ describe('updateJumpList', () => {
   it('updates the Windows Jump List outside e2e runs', () => {
     Object.defineProperty(process, 'platform', { value: 'win32', configurable: true });
     vi.stubEnv('XY_CODE_DESKTOP_E2E', '');
-    updateJumpList([{ name: 'kimi', root: 'D:\\kimi' }]);
+    updateJumpList([{ name: 'xycode', root: 'D:\\xycode' }]);
     expect(electronApp.setJumpList).toHaveBeenCalledTimes(1);
   });
 
   it.each(['quiet', '1'])('leaves the Windows Jump List alone in e2e mode %s', (mode) => {
     Object.defineProperty(process, 'platform', { value: 'win32', configurable: true });
     vi.stubEnv('XY_CODE_DESKTOP_E2E', mode);
-    updateJumpList([{ name: 'kimi', root: 'D:\\kimi' }]);
+    updateJumpList([{ name: 'xycode', root: 'D:\\xycode' }]);
     expect(electronApp.setJumpList).not.toHaveBeenCalled();
   });
 });

@@ -27,7 +27,7 @@ import { WebSocket, type RawData } from 'ws';
 
 import { acquireRemoteControlLock } from './lock';
 
-export const REMOTE_CONTROL_RELAY_ORIGIN = 'https://code-rc.kimi.com';
+export const REMOTE_CONTROL_RELAY_ORIGIN = 'https://code-rc.xycode.com';
 
 export const REMOTE_CONTROL_RELAY_URL_ENV = 'XY_CODE_REMOTE_CONTROL_RELAY_URL';
 
@@ -77,7 +77,7 @@ const DEFAULT_RECONNECT_DELAY_MS = 1000;
 const MAX_RECONNECT_DELAY_MS = 30_000;
 const RELAY_PING_INTERVAL_MS = 30_000;
 const RELAY_SILENCE_TIMEOUT_MS = 300_000;
-export const REMOTE_CONTROL_ACCESS_HEADER = 'x-kimi-access-channel';
+export const REMOTE_CONTROL_ACCESS_HEADER = 'x-xycode-access-channel';
 export const REMOTE_CONTROL_ACCESS_CHANNEL = 'rc';
 const BLOCKED_REQUEST_HEADERS = new Set([
   REMOTE_CONTROL_ACCESS_HEADER,
@@ -287,7 +287,7 @@ export function rewriteRemoteControlResponse(
   const normalizedPrefix = publicPrefix.replace(/\/+$/, '');
   if (contentType.toLowerCase().includes('text/html')) {
     const prefixLiteral = JSON.stringify(normalizedPrefix);
-    const injected = `<script>(function(){var p=${prefixLiteral};try{sessionStorage.setItem('kimi-desktop-server-origin',location.origin+p)}catch(e){}var w=function(f){return function(s,t,u){if(typeof u==='string'&&u.charAt(0)==='/'&&u.indexOf(p)!==0)u=p+u;return f.apply(this,[s,t,u])}};history.pushState=w(history.pushState);history.replaceState=w(history.replaceState)})();</script>`;
+    const injected = `<script>(function(){var p=${prefixLiteral};try{sessionStorage.setItem('xycode-desktop-server-origin',location.origin+p)}catch(e){}var w=function(f){return function(s,t,u){if(typeof u==='string'&&u.charAt(0)==='/'&&u.indexOf(p)!==0)u=p+u;return f.apply(this,[s,t,u])}};history.pushState=w(history.pushState);history.replaceState=w(history.replaceState)})();</script>`;
     let text = body.toString('utf8');
     const headMatch = /<head(?:\s[^>]*)?>/i.exec(text);
     text =
@@ -377,7 +377,7 @@ export async function startRemoteControl(
   const loadRefreshToken = async (): Promise<string> => {
     const current = await storage.load(storageName);
     if (current?.refreshToken === undefined || current.refreshToken.length === 0) {
-      throw new MissingCredentialsError('Remote Control requires a XYCode login. Run `kimi login` first.');
+      throw new MissingCredentialsError('Remote Control requires a XYCode login. Run `xycode login` first.');
     }
     return current.refreshToken;
   };
@@ -395,7 +395,7 @@ export async function startRemoteControl(
   const tokenAfterLock = await storage.load(storageName);
   if (tokenAfterLock?.refreshToken !== initialRefreshToken) {
     await lock.release();
-    throw new Error('Remote Control requires a XYCode login. Run `kimi login` first.');
+    throw new Error('Remote Control requires a XYCode login. Run `xycode login` first.');
   }
   const client = new RemoteControlClient({
     ...options,
@@ -1044,7 +1044,7 @@ function createRelayProxyAgent(
     return proxy === undefined ? undefined : new HttpsProxyAgent(proxy);
   } catch (error) {
     stderr.write(
-      `kimi: ignoring invalid proxy configuration (${errorMessage(error)}); connecting directly\n`,
+      `xycode: ignoring invalid proxy configuration (${errorMessage(error)}); connecting directly\n`,
     );
     return undefined;
   }

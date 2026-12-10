@@ -10,14 +10,14 @@ const OXLINT = path.join(ROOT, 'node_modules/oxlint/bin/oxlint');
 const PLUGIN = path.join(ROOT, 'scripts/no-crypto-random-uuid-lint-plugin.mjs');
 
 function lint(source, extension = 'ts') {
-  const directory = mkdtempSync(path.join(tmpdir(), 'kimi-uuid-lint-'));
+  const directory = mkdtempSync(path.join(tmpdir(), 'xycode-uuid-lint-'));
   try {
     const file = path.join(directory, `fixture.${extension}`);
     const config = path.join(directory, 'config.json');
     writeFileSync(file, source);
     writeFileSync(config, JSON.stringify({
       jsPlugins: [PLUGIN],
-      rules: { 'kimi/no-crypto-random-uuid': 'error' },
+      rules: { 'xycode/no-crypto-random-uuid': 'error' },
     }));
     let output;
     try {
@@ -26,7 +26,7 @@ function lint(source, extension = 'ts') {
       if (error.status !== 1) throw error;
       output = error.stdout;
     }
-    return JSON.parse(output).diagnostics.filter((diagnostic) => diagnostic.code === 'kimi(no-crypto-random-uuid)');
+    return JSON.parse(output).diagnostics.filter((diagnostic) => diagnostic.code === 'xycode(no-crypto-random-uuid)');
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }

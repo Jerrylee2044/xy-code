@@ -118,7 +118,7 @@ function readyRow(overrides: Partial<GitStatusEntry> = {}): SessionFolderInfoRow
 function worktree(overrides: Partial<SessionWorktreeDisplay> = {}): SessionWorktreeDisplay {
   return {
     path: '/repo/a',
-    branch: 'kimi/1104-b8b6',
+    branch: 'xycode/1104-b8b6',
     base: { ref: 'main', remote: false },
     missing: false,
     ...overrides,
@@ -134,7 +134,7 @@ function worktreeSession(
     cwd: '/repo/a',
     worktree: sessionWorktree(status, {
       path: '/repo/a',
-      branch: 'kimi/1104-b8b6',
+      branch: 'xycode/1104-b8b6',
       base: { ref: 'origin/main', remote: true },
       ...overrides,
     }),
@@ -436,7 +436,7 @@ describe('SessionInfoFolder', () => {
     await mountFolder({ row, worktree: display });
 
     expect(host!.querySelector('.sif-missing')?.textContent).toBe('工作树目录不存在');
-    expect(host!.querySelector('.sif-branch')?.textContent).toBe('kimi/1104-b8b6');
+    expect(host!.querySelector('.sif-branch')?.textContent).toBe('xycode/1104-b8b6');
     expect(host!.querySelector('.sif-created')).toBeNull();
     expect(host!.querySelector('.sif-diff-button')).toBeNull();
     expect(host!.querySelector('.sif-pr')).toBeNull();

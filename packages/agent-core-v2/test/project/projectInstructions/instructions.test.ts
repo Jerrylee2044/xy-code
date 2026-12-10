@@ -55,9 +55,9 @@ describe('WorkspaceInstructionsService', () => {
   let disposables: DisposableStore;
 
   beforeEach(() => {
-    workDir = mkdtempSync(join(tmpdir(), 'kimi-instructions-work-'));
-    osHomeDir = mkdtempSync(join(tmpdir(), 'kimi-instructions-os-'));
-    brandHomeDir = mkdtempSync(join(tmpdir(), 'kimi-instructions-brand-'));
+    workDir = mkdtempSync(join(tmpdir(), 'xycode-instructions-work-'));
+    osHomeDir = mkdtempSync(join(tmpdir(), 'xycode-instructions-os-'));
+    brandHomeDir = mkdtempSync(join(tmpdir(), 'xycode-instructions-brand-'));
     disposables = new DisposableStore();
     vi.mocked(loadAgentsMdForRoots).mockClear();
     watchFires.clear();
@@ -239,7 +239,7 @@ describe('WorkspaceInstructionsService', () => {
   });
 
   it('reloads instructions and moves watchers when the primary changes', async () => {
-    const otherDir = mkdtempSync(join(tmpdir(), 'kimi-instructions-other-'));
+    const otherDir = mkdtempSync(join(tmpdir(), 'xycode-instructions-other-'));
     try {
       await writeFile(join(workDir, 'AGENTS.md'), 'old primary', 'utf8');
       await writeFile(join(otherDir, 'AGENTS.md'), 'new primary', 'utf8');
@@ -260,7 +260,7 @@ describe('WorkspaceInstructionsService', () => {
   });
 
   it('queues another reload when primary changes during an in-flight load', async () => {
-    const otherDir = mkdtempSync(join(tmpdir(), 'kimi-instructions-other-'));
+    const otherDir = mkdtempSync(join(tmpdir(), 'xycode-instructions-other-'));
     const actualLoad = vi.mocked(loadAgentsMdForRoots).getMockImplementation()!;
     let release: () => void = () => undefined;
     const gate = new Promise<void>((resolve) => { release = resolve; });

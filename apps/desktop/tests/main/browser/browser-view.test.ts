@@ -832,7 +832,7 @@ describe('browser-view lifecycle', () => {
     const rebuilt = mocks.FakeWebContentsView.instances.at(-1)!;
     expect((rebuilt.options['webPreferences'] as { autoplayPolicy: string }).autoplayPolicy).toBe('document-user-activation-required');
     await vi.waitFor(() => expect(rebuilt.webContents.navigationHistory.restore).toHaveBeenCalled());
-    expect(host.webContents.send).not.toHaveBeenCalledWith('kimi:browser-close-requested', expect.anything());
+    expect(host.webContents.send).not.toHaveBeenCalledWith('xycode:browser-close-requested', expect.anything());
     rebuilt.webContents.url = 'https://other.test/redirected';
     rebuilt.webContents.emit('did-stop-loading');
     await expect(loaded).resolves.toMatchObject({ url: 'https://other.test/redirected' });
@@ -992,7 +992,7 @@ describe('browser-view lifecycle', () => {
   it('asks the window to close the tab when the page closes itself', async () => {
     await navigateBrowser(browserId, 'https://example.com/self-close');
     closeFromPage(mocks.FakeWebContentsView.instances.at(-1)!);
-    expect(host.webContents.send).toHaveBeenCalledWith('kimi:browser-close-requested', { browserId });
+    expect(host.webContents.send).toHaveBeenCalledWith('xycode:browser-close-requested', { browserId });
   });
 
   it('keeps the tab and reopens its history when a page with earlier history closes itself', async () => {
@@ -1006,7 +1006,7 @@ describe('browser-view lifecycle', () => {
     await vi.waitFor(() => expect(mocks.FakeWebContentsView.instances).toHaveLength(2));
     const rebuilt = mocks.FakeWebContentsView.instances.at(-1)!;
     await vi.waitFor(() => expect(rebuilt.webContents.navigationHistory.restore).toHaveBeenCalledWith({ entries, index: 1 }));
-    expect(host.webContents.send).not.toHaveBeenCalledWith('kimi:browser-close-requested', expect.anything());
+    expect(host.webContents.send).not.toHaveBeenCalledWith('xycode:browser-close-requested', expect.anything());
   });
 
   it('reopens earlier history on an immediate second self-close', async () => {
@@ -1026,7 +1026,7 @@ describe('browser-view lifecycle', () => {
     await vi.waitFor(() => expect(mocks.FakeWebContentsView.instances).toHaveLength(3));
     const third = mocks.FakeWebContentsView.instances.at(-1)!;
     await vi.waitFor(() => expect(third.webContents.navigationHistory.restore).toHaveBeenCalledWith({ entries, index: 1 }));
-    expect(host.webContents.send).not.toHaveBeenCalledWith('kimi:browser-close-requested', expect.anything());
+    expect(host.webContents.send).not.toHaveBeenCalledWith('xycode:browser-close-requested', expect.anything());
   });
 
   it('asks to close a page whose remaining history is forward-only', async () => {
@@ -1036,7 +1036,7 @@ describe('browser-view lifecycle', () => {
     view.webContents.navigationHistory.getAllEntries.mockReturnValue(entries);
     view.webContents.navigationHistory.getActiveIndex.mockReturnValue(0);
     closeFromPage(view);
-    expect(host.webContents.send).toHaveBeenCalledWith('kimi:browser-close-requested', { browserId });
+    expect(host.webContents.send).toHaveBeenCalledWith('xycode:browser-close-requested', { browserId });
     await new Promise(resolve => setImmediate(resolve));
     expect(mocks.FakeWebContentsView.instances).toHaveLength(1);
   });
@@ -1048,7 +1048,7 @@ describe('browser-view lifecycle', () => {
     closeBrowser(browserId);
     await navigateBrowser(browserId, 'https://example.com/kept');
     destroyBrowserView();
-    expect(host.webContents.send).not.toHaveBeenCalledWith('kimi:browser-close-requested', expect.anything());
+    expect(host.webContents.send).not.toHaveBeenCalledWith('xycode:browser-close-requested', expect.anything());
   });
 
   it('rebuilds a closed page on reload', async () => {
@@ -3029,7 +3029,7 @@ describe('browser-view lifecycle', () => {
     expect(mocks.FakeWebContentsView.instances).toHaveLength(0);
 
     await navigateBrowser(browserId, 'example.com');
-    expect(mocks.fromPartition).toHaveBeenCalledWith('persist:kimi-browser');
+    expect(mocks.fromPartition).toHaveBeenCalledWith('persist:xycode-browser');
     const view = mocks.FakeWebContentsView.instances[0]!;
     expect(view.options).toEqual({
       webPreferences: {
@@ -3337,8 +3337,8 @@ describe('browser-view lifecycle', () => {
       popup.webContents.windowOpenHandler?.({ url: 'https://example.com/background', disposition: 'background-tab' });
       answerLinkClickQuery(popup.webContents, true);
       popup.webContents.windowOpenHandler?.({ url: 'https://example.com/foreground', disposition: 'foreground-tab' });
-      await vi.waitFor(() => expect(host.webContents.send).toHaveBeenCalledWith('kimi:browser-open-link-requested', { browserId, url: 'https://example.com/foreground' }));
-      expect(host.webContents.send).toHaveBeenCalledWith('kimi:browser-open-link-requested', { browserId, url: 'https://example.com/background', background: true });
+      await vi.waitFor(() => expect(host.webContents.send).toHaveBeenCalledWith('xycode:browser-open-link-requested', { browserId, url: 'https://example.com/foreground' }));
+      expect(host.webContents.send).toHaveBeenCalledWith('xycode:browser-open-link-requested', { browserId, url: 'https://example.com/background', background: true });
       expect(mocks.FakeBrowserWindow.popups).toHaveLength(popupCount);
       answerLinkClickQuery(popup.webContents, false);
       popup.webContents.windowOpenHandler?.({ url: 'https://example.com/plain', disposition: 'foreground-tab' });
@@ -3377,7 +3377,7 @@ describe('browser-view lifecycle', () => {
       popup.webContents.emit('destroyed');
       await new Promise(resolve => setTimeout(resolve, 0));
       expect(mocks.FakeBrowserWindow.popups).toHaveLength(popupCount);
-      expect(host.webContents.send).not.toHaveBeenCalledWith('kimi:browser-open-link-requested', expect.anything());
+      expect(host.webContents.send).not.toHaveBeenCalledWith('xycode:browser-open-link-requested', expect.anything());
     } finally { menu.mockRestore(); }
   });
 
@@ -3431,7 +3431,7 @@ describe('browser-view lifecycle', () => {
     expect(view.webContents.windowOpenHandler?.({ url: 'https://example.com/next', disposition: 'background-tab' })).toEqual({ action: 'deny' });
     await Promise.resolve();
     expect(view.webContents.loadURL).not.toHaveBeenCalled();
-    expect(host.webContents.send).toHaveBeenCalledWith('kimi:browser-open-link-requested', { browserId, url: 'https://example.com/next', background: true });
+    expect(host.webContents.send).toHaveBeenCalledWith('xycode:browser-open-link-requested', { browserId, url: 'https://example.com/next', background: true });
   });
 
   it('opens a foreground tab when the page recorded a click on that link', async () => {
@@ -3440,7 +3440,7 @@ describe('browser-view lifecycle', () => {
     view.webContents.loadURL.mockClear();
     answerLinkClickQuery(view.webContents, true);
     view.webContents.windowOpenHandler?.({ url: 'https://example.com/next', disposition: 'foreground-tab' });
-    await vi.waitFor(() => expect(host.webContents.send).toHaveBeenCalledWith('kimi:browser-open-link-requested', { browserId, url: 'https://example.com/next' }));
+    await vi.waitFor(() => expect(host.webContents.send).toHaveBeenCalledWith('xycode:browser-open-link-requested', { browserId, url: 'https://example.com/next' }));
     expect(view.webContents.executeJavaScriptInIsolatedWorld).toHaveBeenCalledWith(BROWSER_ANNOTATION_WORLD, [{ code: browserLinkClickedScript('https://example.com/next') }]);
     expect(view.webContents.loadURL).not.toHaveBeenCalled();
   });
@@ -3454,7 +3454,7 @@ describe('browser-view lifecycle', () => {
     answerLinkClickQuery(view.webContents, answer);
     view.webContents.windowOpenHandler?.({ url: 'https://example.com/next', disposition: 'foreground-tab' });
     await vi.waitFor(() => expect(view.webContents.loadURL).toHaveBeenLastCalledWith('https://example.com/next'));
-    expect(host.webContents.send).not.toHaveBeenCalledWith('kimi:browser-open-link-requested', expect.anything());
+    expect(host.webContents.send).not.toHaveBeenCalledWith('xycode:browser-open-link-requested', expect.anything());
   });
 
   it('navigates a tab in place when it is destroyed before the page answers', async () => {
@@ -3478,7 +3478,7 @@ describe('browser-view lifecycle', () => {
       await vi.advanceTimersByTimeAsync(1);
     } finally { vi.useRealTimers(); }
     await vi.waitFor(() => expect(view.webContents.loadURL).toHaveBeenLastCalledWith('https://example.com/next'));
-    expect(host.webContents.send).not.toHaveBeenCalledWith('kimi:browser-open-link-requested', expect.anything());
+    expect(host.webContents.send).not.toHaveBeenCalledWith('xycode:browser-open-link-requested', expect.anything());
   });
 
   it('does not recreate a tab that closed before the page answered', async () => {
@@ -3512,7 +3512,7 @@ describe('browser-view lifecycle', () => {
     view.webContents.windowOpenHandler?.({ url: 'https://example.com/next', disposition });
     await setBrowserInputActive(view.webContents as never, false);
     await vi.waitFor(() => expect(view.webContents.loadURL).toHaveBeenLastCalledWith('https://example.com/next'));
-    expect(host.webContents.send).not.toHaveBeenCalledWith('kimi:browser-open-link-requested', expect.anything());
+    expect(host.webContents.send).not.toHaveBeenCalledWith('xycode:browser-open-link-requested', expect.anything());
   });
 
   it.each(['mailto:someone@example.com', 'tel:+8613800138000', 'obsidian://open?vault=notes', 'file:///etc/passwd'])(
@@ -3895,7 +3895,7 @@ describe('browser-view lifecycle', () => {
     await navigateBrowser('browser-b', 'https://example.com/b');
     const second = mocks.FakeWebContentsView.instances[1]!;
 
-    expect(mocks.fromPartition).toHaveBeenCalledWith('persist:kimi-browser');
+    expect(mocks.fromPartition).toHaveBeenCalledWith('persist:xycode-browser');
     expect(first.options).toMatchObject({ webPreferences: { session: browserSession } });
     expect(second.options).toMatchObject({ webPreferences: { session: browserSession } });
     expect(getBrowserState('browser-a').url).toBe('https://example.com/a');
@@ -4775,7 +4775,7 @@ describe('browser-view local HTML files', () => {
     view.webContents.loadURL.mockClear();
     const sibling = 'file:///Users/me/site/notes.txt';
     expect(view.webContents.windowOpenHandler?.({ url: sibling, disposition })).toEqual({ action: 'deny' });
-    await vi.waitFor(() => expect(host.webContents.send).toHaveBeenCalledWith('kimi:browser-open-link-requested', { browserId, url: sibling, ...(disposition === 'background-tab' ? { background: true } : {}) }));
+    await vi.waitFor(() => expect(host.webContents.send).toHaveBeenCalledWith('xycode:browser-open-link-requested', { browserId, url: sibling, ...(disposition === 'background-tab' ? { background: true } : {}) }));
     expect(view.webContents.loadURL).not.toHaveBeenCalled();
     expect(takeLocalLinkGrant('file:///Users/me/site/other.txt')).toBe(false);
     expect(takeLocalLinkGrant(sibling)).toBe(true);
@@ -4809,7 +4809,7 @@ describe('browser-view local HTML files', () => {
     const view = mocks.FakeWebContentsView.instances.at(-1)!;
     view.webContents.windowOpenHandler?.({ url: page, disposition: 'background-tab' });
     await Promise.resolve();
-    expect(host.webContents.send).not.toHaveBeenCalledWith('kimi:browser-open-link-requested', expect.anything());
+    expect(host.webContents.send).not.toHaveBeenCalledWith('xycode:browser-open-link-requested', expect.anything());
     expect(takeLocalLinkGrant(page)).toBe(false);
   });
 

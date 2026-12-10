@@ -187,7 +187,7 @@ describe('Composer running send mode and first-time steer tip', () => {
     const tip = host.querySelector('.composer-tip');
     expect(tip).not.toBeNull();
     expect(tip?.textContent).toContain('运行中发送现默认立即插入当前回合');
-    expect(storage.get('kimi-web.running-send-steer-tip-seen')).toBe('1');
+    expect(storage.get('xycode-web.running-send-steer-tip-seen')).toBe('1');
 
     const settingsBtn = tip!.querySelector<HTMLButtonElement>('.composer-tip-link')!;
     expect(settingsBtn.textContent).toBe('设置');
@@ -235,7 +235,7 @@ describe('Composer running send mode and first-time steer tip', () => {
   });
 
   it('queues on Enter and steers on Mod+Enter when set to queue mode', async () => {
-    storage.set('kimi-web.running-send-mode', 'queue');
+    storage.set('xycode-web.running-send-mode', 'queue');
     const { setDraft, submits, steers } = await mountFreshComposer('en');
     clientState.activity!.value = 'running';
     clientState.working!.value = true;

@@ -38,7 +38,7 @@ interface Display {
   shown: boolean;
 }
 
-export const useSessionRatingStore = defineStore('kimi.sessionRating', () => {
+export const useSessionRatingStore = defineStore('xycode.sessionRating', () => {
   const enabled = ref(false);
   const displays = ref<Record<string, Display>>({});
   const evaluations = new Map<string, Evaluation>();

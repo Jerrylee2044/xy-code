@@ -6,7 +6,7 @@ import { clientPinia } from './pinia';
 
 const NO_TASKS: readonly SessionTask[] = Object.freeze([]);
 
-export const useTasksStore = defineStore('kimi.tasks', () => {
+export const useTasksStore = defineStore('xycode.tasks', () => {
   const tasksBySession = ref<Record<string, Record<string, readonly SessionTask[]>>>({});
   const pendingTaskCancellations = ref<Record<string, true>>({});
   const pendingTaskDetachments = ref<Record<string, true>>({});

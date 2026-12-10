@@ -81,19 +81,19 @@ describe('launcher operand validation', () => {
 
 describe('ssh remote command quoting', () => {
   it('quotes shell metacharacters in remoteBin against remote re-parsing', () => {
-    const resolved = resolveLauncher({ type: 'ssh', host: 'dev-box', remoteBin: '/opt/$(whoami)/kimi' });
-    expect(resolved.args.at(-1)).toBe(`'/opt/$(whoami)/kimi' 'exec-server' '--listen' 'stdio'`);
+    const resolved = resolveLauncher({ type: 'ssh', host: 'dev-box', remoteBin: '/opt/$(whoami)/xycode' });
+    expect(resolved.args.at(-1)).toBe(`'/opt/$(whoami)/xycode' 'exec-server' '--listen' 'stdio'`);
   });
 
   it('invokes a bare executor name without POSIX-only quoting', () => {
-    expect(resolveLauncher({ type: 'ssh', host: 'dev-box', remoteBin: 'kimi' }).args.at(-1)).toBe(
-      'kimi exec-server --listen stdio',
+    expect(resolveLauncher({ type: 'ssh', host: 'dev-box', remoteBin: 'xycode' }).args.at(-1)).toBe(
+      'xycode exec-server --listen stdio',
     );
-    expect(resolveLauncher({ type: 'ssh', host: 'dev-box', remoteBin: 'kimi.exe' }).args.at(-1)).toBe(
-      'kimi.exe exec-server --listen stdio',
+    expect(resolveLauncher({ type: 'ssh', host: 'dev-box', remoteBin: 'xycode.exe' }).args.at(-1)).toBe(
+      'xycode.exe exec-server --listen stdio',
     );
-    expect(resolveLauncher({ type: 'ssh', host: 'dev-box', remoteBin: 'kimi-dev' }).args.at(-1)).toBe(
-      'kimi-dev exec-server --listen stdio',
+    expect(resolveLauncher({ type: 'ssh', host: 'dev-box', remoteBin: 'xycode-dev' }).args.at(-1)).toBe(
+      'xycode-dev exec-server --listen stdio',
     );
   });
 
@@ -104,14 +104,14 @@ describe('ssh remote command quoting', () => {
   });
 
   it('keeps tilde prefixes expandable while quoting the remainder', () => {
-    expect(resolveLauncher({ type: 'ssh', host: 'dev-box', remoteBin: '~/bin/kimi' }).args.at(-1)).toBe(
-      `"$HOME"'/bin/kimi' 'exec-server' '--listen' 'stdio'`,
+    expect(resolveLauncher({ type: 'ssh', host: 'dev-box', remoteBin: '~/bin/xycode' }).args.at(-1)).toBe(
+      `"$HOME"'/bin/xycode' 'exec-server' '--listen' 'stdio'`,
     );
-    expect(resolveLauncher({ type: 'ssh', host: 'dev-box', remoteBin: '~/bin dir/kimi' }).args.at(-1)).toBe(
-      `"$HOME"'/bin dir/kimi' 'exec-server' '--listen' 'stdio'`,
+    expect(resolveLauncher({ type: 'ssh', host: 'dev-box', remoteBin: '~/bin dir/xycode' }).args.at(-1)).toBe(
+      `"$HOME"'/bin dir/xycode' 'exec-server' '--listen' 'stdio'`,
     );
-    expect(resolveLauncher({ type: 'ssh', host: 'dev-box', remoteBin: '~deploy/bin/kimi' }).args.at(-1)).toBe(
-      `~deploy/'bin/kimi' 'exec-server' '--listen' 'stdio'`,
+    expect(resolveLauncher({ type: 'ssh', host: 'dev-box', remoteBin: '~deploy/bin/xycode' }).args.at(-1)).toBe(
+      `~deploy/'bin/xycode' 'exec-server' '--listen' 'stdio'`,
     );
     expect(resolveLauncher({ type: 'ssh', host: 'dev-box', remoteBin: '~' }).args.at(-1)).toBe(
       `"$HOME" 'exec-server' '--listen' 'stdio'`,
@@ -119,8 +119,8 @@ describe('ssh remote command quoting', () => {
   });
 
   it('escapes single quotes inside remoteBin', () => {
-    const resolved = resolveLauncher({ type: 'ssh', host: 'dev-box', remoteBin: `/opt/it's/kimi` });
-    expect(resolved.args.at(-1)).toBe(`'/opt/it'\\''s/kimi' 'exec-server' '--listen' 'stdio'`);
+    const resolved = resolveLauncher({ type: 'ssh', host: 'dev-box', remoteBin: `/opt/it's/xycode` });
+    expect(resolved.args.at(-1)).toBe(`'/opt/it'\\''s/xycode' 'exec-server' '--listen' 'stdio'`);
   });
 });
 
@@ -137,16 +137,16 @@ describe('ssh remote command tilde expansion through a local shell', () => {
 
   it('expands a ~user remoteBin via tilde expansion', () => {
     const { username, homedir } = userInfo();
-    const command = resolveLauncher({ type: 'ssh', host: 'dev-box', remoteBin: `~${username}/bin/kimi` }).args.at(-1)!;
-    expect(expandBinWord(command, { ...process.env, HOME: homedir })).toBe(`${bashPathOf(homedir)}/bin/kimi`);
+    const command = resolveLauncher({ type: 'ssh', host: 'dev-box', remoteBin: `~${username}/bin/xycode` }).args.at(-1)!;
+    expect(expandBinWord(command, { ...process.env, HOME: homedir })).toBe(`${bashPathOf(homedir)}/bin/xycode`);
   });
 });
 
 describe('complete SSH executor commands', () => {
   it.each(['exit 1', 'exit 23'])('preserves executor failure without a second launch: %s', async (exit) => {
-    const dir = await mkdtemp(join(tmpdir(), 'kimi-executor-exit-'));
+    const dir = await mkdtemp(join(tmpdir(), 'xycode-executor-exit-'));
     try {
-      const bin = join(dir, 'kimi');
+      const bin = join(dir, 'xycode');
       const calls = join(dir, 'calls');
       await writeFile(bin, `#!/bin/sh\nprintf 'called\\n' >> "$CALLS"\n${exit}\n`);
       await chmod(bin, 0o700);
@@ -168,7 +168,7 @@ describe('complete SSH executor commands', () => {
     'a b',
   ]) {
     it.skipIf(process.platform === 'win32' && name.includes('"'))(`executes the literal path containing ${name}`, async () => {
-      const dir = await mkdtemp(join(tmpdir(), 'kimi-executor-literal-'));
+      const dir = await mkdtemp(join(tmpdir(), 'xycode-executor-literal-'));
       try {
         const bin = join(dir, name);
         await writeFile(bin, '#!/bin/sh\nprintf "%s\\n" "$@"\n');
@@ -186,8 +186,8 @@ describe('complete SSH executor commands', () => {
 
   it.each([
     [undefined, "($env:USERPROFILE + '/.xy-code/bin/xycode.exe')"],
-    ['~/bin dir/kimi.exe', "($env:USERPROFILE + '/bin dir/kimi.exe')"],
-    [String.raw`C:\Program Files\it's $env:PATH $(whoami) & XYCode\kimi.exe`, String.raw`'C:\Program Files\it''s $env:PATH $(whoami) & XYCode\kimi.exe'`],
+    ['~/bin dir/xycode.exe', "($env:USERPROFILE + '/bin dir/xycode.exe')"],
+    [String.raw`C:\Program Files\it's $env:PATH $(whoami) & XYCode\xycode.exe`, String.raw`'C:\Program Files\it''s $env:PATH $(whoami) & XYCode\xycode.exe'`],
   ])('encodes the entire Windows script with a literal executable: %s', (remoteBin, executable) => {
     const command = resolveLauncher({ type: 'ssh', host: 'example.test', remoteBin }, false, 'windows').args.at(-1)!;
     expect(command).toMatch(/^powershell -NoLogo -NoProfile -NonInteractive -EncodedCommand [A-Za-z0-9+/=]+$/);
@@ -232,9 +232,9 @@ describe('command launcher executor invocation', () => {
       type: 'command',
       program: process.execPath,
       args: ['exec', '-i', 'dev-pod', '--'],
-      remoteBin: '/root/.xy-code/bin/kimi',
+      remoteBin: '/root/.xy-code/bin/xycode',
     });
-    expect(resolved.args).toEqual(['exec', '-i', 'dev-pod', '--', '/root/.xy-code/bin/kimi', 'exec-server']);
+    expect(resolved.args).toEqual(['exec', '-i', 'dev-pod', '--', '/root/.xy-code/bin/xycode', 'exec-server']);
   });
 
   it('appends to an empty argv', () => {
@@ -245,8 +245,8 @@ describe('command launcher executor invocation', () => {
   });
 
   it.each([
-    [['ssh', 'i-1', '--', '/opt/kimi', 'exec-server']],
-    [['ssh', 'i-1', '--', '/opt/kimi', 'exec-server', '--listen', 'stdio']],
+    [['ssh', 'i-1', '--', '/opt/xycode', 'exec-server']],
+    [['ssh', 'i-1', '--', '/opt/xycode', 'exec-server', '--listen', 'stdio']],
     [['compute', 'ssh', 'dev-vm', '--command', '~/.xy-code/bin/xycode exec-server']],
     [['compute', 'ssh', 'dev-vm', '--command=~/.xy-code/bin/xycode exec-server']],
   ])('leaves argv that already invokes exec-server untouched: %j', (args) => {

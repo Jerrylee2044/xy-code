@@ -60,9 +60,9 @@ const PROJECTS_ON_THE_WEB = {
   desktop: 'Desktop adds a project through the native folder picker; E2E leaves native dialogs to the main process unit tests.',
 };
 const NO_RELOAD_OVER_ACP =
-  'ACP has no request to reload a session, and kimi acp does not publish /reload among its commands, so an editor that sends it gets "Unknown ACP command".';
+  'ACP has no request to reload a session, and xycode acp does not publish /reload among its commands, so an editor that sends it gets "Unknown ACP command".';
 const ONLY_THE_TERMINAL_UI_INITS = {
-  acp: 'kimi acp does not publish /init among its commands, so an editor that sends it gets "Unknown ACP command".',
+  acp: 'xycode acp does not publish /init among its commands, so an editor that sends it gets "Unknown ACP command".',
   desktop: 'The Desktop slash menu has no /init, and KAP has no request that generates AGENTS.md.',
   web: 'The Web slash menu has no /init, and KAP has no request that generates AGENTS.md.',
 };
@@ -75,7 +75,7 @@ const ONLY_THE_TERMINAL_UI_PASTES_FROM_THE_CLIPBOARD = {
 };
 const NO_FILE_PICKER_IN_THE_TERMINAL = 'The terminal UI has no file picker: it attaches only an image pasted from the clipboard, which pasteImage() covers.';
 const NO_PLUGINS_OVER_ACP =
-  'kimi acp publishes no /plugins command and ACP has no request that installs, turns off or removes a plugin; an editor gets the plugins the user manages in the terminal UI or the app.';
+  'xycode acp publishes no /plugins command and ACP has no request that installs, turns off or removes a plugin; an editor gets the plugins the user manages in the terminal UI or the app.';
 const ONLY_THE_APP_SHOWS_TURN_CHANGES =
   'Only Desktop and Web put a card of the files a turn changed under its reply; the terminal UI and an ACP editor show each edit on its own tool call and no summary of the turn.';
 const ONLY_THE_APP_SHOWS_GIT_CHANGES =
@@ -84,7 +84,7 @@ const NO_ATTACHMENT_LIST = {
   tui: 'The terminal UI has no file picker and no list of attachments: a pasted image is a placeholder in the input text, and only the placeholders the text still holds go with the message.',
   acp: 'An editor builds the prompt itself and sends its attachments in the same session/prompt; the agent never sees an attachment the user adds and takes away before sending.',
 };
-const NO_GOAL_OVER_ACP = 'kimi acp does not publish /goal among its commands, and ACP has no request that starts, pauses, resumes or cancels a goal.';
+const NO_GOAL_OVER_ACP = 'xycode acp does not publish /goal among its commands, and ACP has no request that starts, pauses, resumes or cancels a goal.';
 const NO_SESSION_LIST = 'The terminal UI and an ACP editor show one conversation and have no session list to pin it in.';
 const ONLY_THE_WEB_UI_HAS_AN_ADDRESS = {
   tui: 'The terminal UI runs in the terminal; there is no address a user opens it at.',

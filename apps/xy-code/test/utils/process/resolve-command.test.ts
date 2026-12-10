@@ -28,7 +28,7 @@ function mockPlatform(platform: NodeJS.Platform): void {
 }
 
 it('resolves a PATH executable from the filesystem root', () => {
-  const bin = makeTempDir('kimi-resolve-bin-');
+  const bin = makeTempDir('xycode-resolve-bin-');
   const name = process.platform === 'win32' ? 'mytool.EXE' : 'mytool';
   const tool = join(bin, name);
   writeFileSync(tool, '');
@@ -41,8 +41,8 @@ it('resolves a PATH executable from the filesystem root', () => {
 
 describe('resolveCommandPath (posix)', () => {
   it.skipIf(process.platform === 'win32')('resolves an executable from PATH to an absolute path', () => {
-    const bin = makeTempDir('kimi-resolve-bin-');
-    const cwd = makeTempDir('kimi-resolve-cwd-');
+    const bin = makeTempDir('xycode-resolve-bin-');
+    const cwd = makeTempDir('xycode-resolve-cwd-');
     const tool = join(bin, 'mytool');
     writeFileSync(tool, '#!/bin/sh\nexit 0\n');
     chmodSync(tool, 0o755);
@@ -52,8 +52,8 @@ describe('resolveCommandPath (posix)', () => {
   });
 
   it.skipIf(process.platform === 'win32')('ignores PATH files without the executable bit', () => {
-    const bin = makeTempDir('kimi-resolve-bin-');
-    const cwd = makeTempDir('kimi-resolve-cwd-');
+    const bin = makeTempDir('xycode-resolve-bin-');
+    const cwd = makeTempDir('xycode-resolve-cwd-');
     writeFileSync(join(bin, 'mytool'), '#!/bin/sh\nexit 0\n');
     chmodSync(join(bin, 'mytool'), 0o644);
     vi.stubEnv('PATH', bin);
@@ -62,7 +62,7 @@ describe('resolveCommandPath (posix)', () => {
   });
 
   it.skipIf(process.platform === 'win32')('refuses a hit inside the current working directory', () => {
-    const cwd = makeTempDir('kimi-resolve-cwd-');
+    const cwd = makeTempDir('xycode-resolve-cwd-');
     const tool = join(cwd, 'mytool');
     writeFileSync(tool, '#!/bin/sh\nexit 0\n');
     chmodSync(tool, 0o755);
@@ -72,7 +72,7 @@ describe('resolveCommandPath (posix)', () => {
   });
 
   it.skipIf(process.platform === 'win32')('refuses a hit from a relative PATH entry landing in the cwd', () => {
-    const cwd = makeTempDir('kimi-resolve-cwd-');
+    const cwd = makeTempDir('xycode-resolve-cwd-');
     const tool = join(cwd, 'mytool');
     writeFileSync(tool, '#!/bin/sh\nexit 0\n');
     chmodSync(tool, 0o755);
@@ -82,7 +82,7 @@ describe('resolveCommandPath (posix)', () => {
   });
 
   it.skipIf(process.platform === 'win32')('refuses a hit in a subdirectory of the cwd', () => {
-    const cwd = makeTempDir('kimi-resolve-cwd-');
+    const cwd = makeTempDir('xycode-resolve-cwd-');
     const nested = join(cwd, 'bin');
     mkdirSync(nested);
     const tool = join(nested, 'mytool');
@@ -94,12 +94,12 @@ describe('resolveCommandPath (posix)', () => {
   });
 
   it.skipIf(process.platform === 'win32')('refuses a hit reached through a symlink to the cwd', () => {
-    const cwd = realpathSync(makeTempDir('kimi-resolve-cwd-'));
+    const cwd = realpathSync(makeTempDir('xycode-resolve-cwd-'));
     mkdirSync(join(cwd, 'bin'));
     const tool = join(cwd, 'bin', 'mytool');
     writeFileSync(tool, '#!/bin/sh\nexit 0\n');
     chmodSync(tool, 0o755);
-    const link = join(makeTempDir('kimi-resolve-link-'), 'workspace');
+    const link = join(makeTempDir('xycode-resolve-link-'), 'workspace');
     symlinkSync(cwd, link);
     vi.stubEnv('PATH', join(link, 'bin'));
 
@@ -108,8 +108,8 @@ describe('resolveCommandPath (posix)', () => {
   });
 
   it.skipIf(process.platform === 'win32')('continues to a safe PATH hit after a workspace executable', () => {
-    const cwd = makeTempDir('kimi-resolve-cwd-');
-    const bin = makeTempDir('kimi-resolve-bin-');
+    const cwd = makeTempDir('xycode-resolve-cwd-');
+    const bin = makeTempDir('xycode-resolve-bin-');
     for (const dir of [cwd, bin]) {
       writeFileSync(join(dir, 'mytool'), '#!/bin/sh\nexit 0\n');
       chmodSync(join(dir, 'mytool'), 0o755);
@@ -119,8 +119,8 @@ describe('resolveCommandPath (posix)', () => {
   });
 
   it('returns undefined when the command is not on PATH', () => {
-    const bin = makeTempDir('kimi-resolve-bin-');
-    const cwd = makeTempDir('kimi-resolve-cwd-');
+    const bin = makeTempDir('xycode-resolve-bin-');
+    const cwd = makeTempDir('xycode-resolve-cwd-');
     vi.stubEnv('PATH', bin);
 
     expect(resolveCommandPath('definitely-not-a-real-command', cwd)).toBeUndefined();
@@ -130,8 +130,8 @@ describe('resolveCommandPath (posix)', () => {
 describe('resolveCommandPath (win32)', () => {
   it('resolves a bare name through PATHEXT', () => {
     mockPlatform('win32');
-    const bin = makeTempDir('kimi-resolve-bin-');
-    const cwd = makeTempDir('kimi-resolve-cwd-');
+    const bin = makeTempDir('xycode-resolve-bin-');
+    const cwd = makeTempDir('xycode-resolve-cwd-');
     const shim = join(bin, 'npm.CMD');
     writeFileSync(shim, '@echo off\r\n');
     vi.stubEnv('PATH', bin);
@@ -142,8 +142,8 @@ describe('resolveCommandPath (win32)', () => {
 
   it('tries an explicitly suffixed name as-is', () => {
     mockPlatform('win32');
-    const bin = makeTempDir('kimi-resolve-bin-');
-    const cwd = makeTempDir('kimi-resolve-cwd-');
+    const bin = makeTempDir('xycode-resolve-bin-');
+    const cwd = makeTempDir('xycode-resolve-cwd-');
     const shim = join(bin, 'npm.cmd');
     writeFileSync(shim, '@echo off\r\n');
     vi.stubEnv('PATH', bin);
@@ -154,8 +154,8 @@ describe('resolveCommandPath (win32)', () => {
 
   it('falls back to the default PATHEXT when the variable is unset', () => {
     mockPlatform('win32');
-    const bin = makeTempDir('kimi-resolve-bin-');
-    const cwd = makeTempDir('kimi-resolve-cwd-');
+    const bin = makeTempDir('xycode-resolve-bin-');
+    const cwd = makeTempDir('xycode-resolve-cwd-');
     const shim = join(bin, 'bun.EXE');
     writeFileSync(shim, 'MZ');
     vi.stubEnv('PATH', bin);
@@ -166,7 +166,7 @@ describe('resolveCommandPath (win32)', () => {
 
   it('refuses a hit inside the current working directory', () => {
     mockPlatform('win32');
-    const cwd = makeTempDir('kimi-resolve-cwd-');
+    const cwd = makeTempDir('xycode-resolve-cwd-');
     writeFileSync(join(cwd, 'npm.cmd'), '@echo off\r\n');
     vi.stubEnv('PATH', cwd);
     vi.stubEnv('PATHEXT', '.COM;.EXE;.BAT;.CMD');
@@ -178,13 +178,13 @@ describe('resolveCommandPath (win32)', () => {
 describe('resolveTrustedExecutable', () => {
   it('accepts an executable outside cwd and rejects one inside cwd', () => {
     mockPlatform('win32');
-    const trustedDir = makeTempDir('kimi-trusted-bin-');
-    const cwd = makeTempDir('kimi-untrusted-cwd-');
-    const trustedExe = join(trustedDir, 'kimi.exe');
-    const untrustedExe = join(cwd, 'kimi.exe');
+    const trustedDir = makeTempDir('xycode-trusted-bin-');
+    const cwd = makeTempDir('xycode-untrusted-cwd-');
+    const trustedExe = join(trustedDir, 'xycode.exe');
+    const untrustedExe = join(cwd, 'xycode.exe');
     const nestedDir = join(cwd, 'bin');
     mkdirSync(nestedDir);
-    const nestedExe = join(nestedDir, 'kimi.exe');
+    const nestedExe = join(nestedDir, 'xycode.exe');
     writeFileSync(trustedExe, 'MZ');
     writeFileSync(untrustedExe, 'MZ');
     writeFileSync(nestedExe, 'MZ');

@@ -300,7 +300,7 @@ describe('SessionEventWiring status snapshot fold', () => {
         status: 'running',
         content: [
           { type: 'text', text: 'look at these' },
-          { type: 'image_url', imageUrl: { url: 'kimi-file://file_123', name: 'photo.png' } },
+          { type: 'image_url', imageUrl: { url: 'xycode-file://file_123', name: 'photo.png' } },
           { type: 'image_url', imageUrl: { url: 'data:image/png;base64,aGVsbG8=' } },
         ],
         origin: { kind: 'user' },

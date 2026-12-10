@@ -6,7 +6,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { anthropicProtocol } from '#/llm/builtin/protocol/anthropic/index';
 import { googleGenAIProtocol } from '#/llm/builtin/protocol/google-genai/index';
 import { openAIProtocol } from '#/llm/builtin/protocol/openai/index';
-import { xyCodeOpenAIProtocol } from '#/llm/builtin/provider/kimi/protocol';
+import { xyCodeOpenAIProtocol } from '#/llm/builtin/provider/xycode/protocol';
 import {
   createAssistantMessage,
   createSystemMessage,

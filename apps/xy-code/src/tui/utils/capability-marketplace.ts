@@ -5,8 +5,8 @@ import type { PluginMarketplaceEntry } from '#/utils/plugin-marketplace';
 type CapabilityId = CapabilityStatus['id'];
 
 const CAPABILITY_PLUGIN_IDS: Readonly<Record<CapabilityId, readonly string[]>> = {
-  'kimi-webbridge': ['kimi-browser-extension', 'kimi-webbridge'],
-  'kimi-cu': ['kimi-cu', 'kimi-cu-win'],
+  'xycode-webbridge': ['xycode-browser-extension', 'xycode-webbridge'],
+  'xycode-cu': ['xycode-cu', 'xycode-cu-win'],
 };
 
 const CAPABILITY_PLUGIN_ID_SET = new Set(Object.values(CAPABILITY_PLUGIN_IDS).flat());
@@ -17,11 +17,11 @@ export function capabilityIdForMarketplaceEntry(
 ): CapabilityId | undefined {
   if (!catalogIsDefault) return undefined;
   switch (entryId) {
-    case 'kimi-browser-extension':
-      return 'kimi-webbridge';
-    case 'kimi-cu':
-    case 'kimi-cu-win':
-      return 'kimi-cu';
+    case 'xycode-browser-extension':
+      return 'xycode-webbridge';
+    case 'xycode-cu':
+    case 'xycode-cu-win':
+      return 'xycode-cu';
     default:
       return undefined;
   }
@@ -31,7 +31,7 @@ export function marketplaceEntryIdForInstalledPlugin(
   pluginId: string,
   catalogIsDefault: boolean,
 ): string {
-  return catalogIsDefault && pluginId === 'kimi-webbridge' ? 'kimi-browser-extension' : pluginId;
+  return catalogIsDefault && pluginId === 'xycode-webbridge' ? 'xycode-browser-extension' : pluginId;
 }
 
 export function dedupeCapabilityMarketplaceEntries(
@@ -40,7 +40,7 @@ export function dedupeCapabilityMarketplaceEntries(
   catalogIsDefault: boolean,
 ): readonly PluginMarketplaceEntry[] {
   return entries.filter((entry) => {
-    if (entry.id === 'kimi-webbridge') return false;
+    if (entry.id === 'xycode-webbridge') return false;
     if (!catalogIsDefault) return true;
     const capabilityId = capabilityIdForMarketplaceEntry(entry.id, true);
     if (capabilityId === undefined) return true;

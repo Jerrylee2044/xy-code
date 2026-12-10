@@ -50,7 +50,7 @@ configureTrace(
         ignoreWindowError: isBenignWindowError,
         onRendererError: reportRendererError,
       }
-    : { logPrefix: '[kimi-web]', logFilePrefix: 'kimi-web-log' },
+    : { logPrefix: '[xycode-web]', logFilePrefix: 'xycode-web-log' },
 );
 installClientErrorCapture();
 useFontPrefs();

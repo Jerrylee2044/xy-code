@@ -155,7 +155,7 @@ describe('ProgramResumeController', () => {
   });
 
   it('updates the reported command when sessionId or workDir changes and supports custom commandName', () => {
-    const harness = makeHarness({ token: TEST_TOKEN, commandName: '/usr/local/bin/kimi' });
+    const harness = makeHarness({ token: TEST_TOKEN, commandName: '/usr/local/bin/xycode' });
     harness.state.appState.sessionId = 'ses-1';
     harness.state.transcriptEntries.push({});
     harness.controller.refresh();
@@ -173,21 +173,21 @@ describe('ProgramResumeController', () => {
         kind: 'resume',
         pid: TEST_PID,
         time: 1_795_543_200,
-        argv: ['/usr/local/bin/kimi', '-r', 'ses-1'],
+        argv: ['/usr/local/bin/xycode', '-r', 'ses-1'],
         cwd: '/workspace/project',
       },
       {
         kind: 'resume',
         pid: TEST_PID,
         time: t2,
-        argv: ['/usr/local/bin/kimi', '-r', 'ses-1'],
+        argv: ['/usr/local/bin/xycode', '-r', 'ses-1'],
         cwd: '/workspace/other',
       },
       {
         kind: 'resume',
         pid: TEST_PID,
         time: t3,
-        argv: ['/usr/local/bin/kimi', '-r', 'ses-2'],
+        argv: ['/usr/local/bin/xycode', '-r', 'ses-2'],
         cwd: '/workspace/other',
       },
     ]);
@@ -552,8 +552,8 @@ describe('ProgramResumeController', () => {
 
   it('resolves a trusted launcher outside cwd on Windows instead of bare xycode', () => {
     mockPlatform('win32');
-    const untrustedCwd = makeTempDir('kimi-osc-untrusted-');
-    const trustedBin = makeTempDir('kimi-osc-bin-');
+    const untrustedCwd = makeTempDir('xycode-osc-untrusted-');
+    const trustedBin = makeTempDir('xycode-osc-bin-');
     writeFileSync(join(untrustedCwd, 'xycode.EXE'), 'MZ-untrusted');
     writeFileSync(join(untrustedCwd, 'xycode.CMD'), '@echo untrusted\r\n');
     const trustedShim = join(trustedBin, 'xycode.CMD');
@@ -577,7 +577,7 @@ describe('ProgramResumeController', () => {
       },
     ]);
 
-    const soloCwd = makeTempDir('kimi-osc-solo-');
+    const soloCwd = makeTempDir('xycode-osc-solo-');
     writeFileSync(join(soloCwd, 'xycode.CMD'), '@echo solo-untrusted\r\n');
     vi.stubEnv('PATH', soloCwd);
     const clearTime = harness.advanceTime(10);
@@ -602,13 +602,13 @@ describe('ProgramResumeController', () => {
 
   it('falls back to native execPath outside cwd on Windows and suppresses workspace-local binaries', () => {
     mockPlatform('win32');
-    const untrustedCwd = makeTempDir('kimi-osc-native-cwd-');
-    const nativeDir = makeTempDir('kimi-osc-native-bin-');
-    const workspaceExe = join(untrustedCwd, 'kimi.EXE');
-    const nativeExe = join(nativeDir, 'kimi.EXE');
+    const untrustedCwd = makeTempDir('xycode-osc-native-cwd-');
+    const nativeDir = makeTempDir('xycode-osc-native-bin-');
+    const workspaceExe = join(untrustedCwd, 'xycode.EXE');
+    const nativeExe = join(nativeDir, 'xycode.EXE');
     const nestedDir = join(untrustedCwd, 'tools');
     mkdirSync(nestedDir);
-    const nestedExe = join(nestedDir, 'kimi.EXE');
+    const nestedExe = join(nestedDir, 'xycode.EXE');
     writeFileSync(workspaceExe, 'MZ-workspace');
     writeFileSync(nativeExe, 'MZ-native');
     writeFileSync(nestedExe, 'MZ-nested');

@@ -43,15 +43,15 @@ function smokeSqlite(manifest: NativeAssetManifest): void {
     throw new Error('SQLite must use built-in node:sqlite without external native bindings.');
   }
 
-  const dir = mkdtempSync(join(tmpdir(), 'kimi-sqlite-native-smoke-'));
+  const dir = mkdtempSync(join(tmpdir(), 'xycode-sqlite-native-smoke-'));
   try {
     const db = new DatabaseSync(join(dir, 'smoke.sqlite'));
     try {
       db.exec('CREATE TABLE native_smoke (id TEXT PRIMARY KEY, value INTEGER NOT NULL)');
-      db.prepare('INSERT INTO native_smoke (id, value) VALUES (?, ?)').run('kimi', 42);
+      db.prepare('INSERT INTO native_smoke (id, value) VALUES (?, ?)').run('xycode', 42);
       const row = db
         .prepare('SELECT value, sqlite_version() AS version FROM native_smoke WHERE id = ?')
-        .get('kimi') as { value: number; version: string } | undefined;
+        .get('xycode') as { value: number; version: string } | undefined;
       if (row?.value !== 42) throw new Error(`SQLite readback mismatch: ${JSON.stringify(row)}`);
       process.stdout.write(`SQLite native smoke passed: ${row.version} (node:sqlite)\n`);
     } finally {

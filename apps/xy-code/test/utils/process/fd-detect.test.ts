@@ -64,10 +64,10 @@ describe('getFdAssetName', () => {
     expect(asset).toBe('fd-v10.4.2-aarch64-unknown-linux-ohos.tar.gz');
     expect(getFdAssetName('openharmony', 'x64')).toBeNull();
     expect(fdArchiveUrl(asset!, () => 'mainland-cn')).toBe(
-      'https://code.kimi.com/xy-code/fd/fd-v10.4.2-aarch64-unknown-linux-ohos.tar.gz',
+      'https://code.xycode.com/xy-code/fd/fd-v10.4.2-aarch64-unknown-linux-ohos.tar.gz',
     );
     expect(fdArchiveUrl(asset!, () => 'global')).toBe(
-      'https://code.kimi.ai/xy-code/fd/fd-v10.4.2-aarch64-unknown-linux-ohos.tar.gz',
+      'https://code.xycode.ai/xy-code/fd/fd-v10.4.2-aarch64-unknown-linux-ohos.tar.gz',
     );
   });
 
@@ -79,7 +79,7 @@ describe('getFdAssetName', () => {
 
 describe('detectFdPath', () => {
   it('returns the absolute resolved path for a system fd binary', () => {
-    tempHome = mkdtempSync(join(tmpdir(), 'kimi-fd-home-'));
+    tempHome = mkdtempSync(join(tmpdir(), 'xycode-fd-home-'));
     vi.stubEnv('XY_CODE_HOME', tempHome);
     mocks.resolveCommandPath.mockImplementation((name: string) =>
       name === 'fd' ? '/usr/local/bin/fd' : undefined,
@@ -93,7 +93,7 @@ describe('detectFdPath', () => {
   });
 
   it('prefers the managed fd binary under XY_CODE_HOME', () => {
-    tempHome = mkdtempSync(join(tmpdir(), 'kimi-fd-home-'));
+    tempHome = mkdtempSync(join(tmpdir(), 'xycode-fd-home-'));
     vi.stubEnv('XY_CODE_HOME', tempHome);
     mkdirSync(getBinDir(), { recursive: true });
 
@@ -112,7 +112,7 @@ describe('detectFdPath', () => {
 
 describe('ensureFdPath', () => {
   it('delegates bootstrap to the shared locator with CLI region, cache preference and trusted PATH resolution', async () => {
-    tempHome = mkdtempSync(join(tmpdir(), 'kimi-fd-home-'));
+    tempHome = mkdtempSync(join(tmpdir(), 'xycode-fd-home-'));
     vi.stubEnv('XY_CODE_HOME', tempHome);
     mocks.locateFdPath.mockResolvedValue({
       path: join(getBinDir(), 'fd'),
@@ -133,7 +133,7 @@ describe('ensureFdPath', () => {
   });
 
   it('probes binaries asynchronously with a timeout instead of blocking the event loop', async () => {
-    tempHome = mkdtempSync(join(tmpdir(), 'kimi-fd-home-'));
+    tempHome = mkdtempSync(join(tmpdir(), 'xycode-fd-home-'));
     vi.stubEnv('XY_CODE_HOME', tempHome);
     mocks.locateFdPath.mockImplementation(
       async (probe: { exec(args: readonly string[]): Promise<{ exitCode: number }> }) => {
@@ -168,7 +168,7 @@ describe('ensureFdPath', () => {
   });
 
   it('returns null when the shared locator fails', async () => {
-    tempHome = mkdtempSync(join(tmpdir(), 'kimi-fd-home-'));
+    tempHome = mkdtempSync(join(tmpdir(), 'xycode-fd-home-'));
     vi.stubEnv('XY_CODE_HOME', tempHome);
     mocks.locateFdPath.mockRejectedValue(new Error('offline'));
 

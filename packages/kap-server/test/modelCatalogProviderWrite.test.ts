@@ -22,8 +22,8 @@ const DEFAULTED_TOML = [
   'default_provider = "openai"',
   'default_model = "gpt4o"',
   '',
-  '[providers.kimi]',
-  'type = "kimi"',
+  '[providers.xycode]',
+  'type = "xycode"',
   'api_key = "sk-test"',
   '',
   '[providers.openai]',
@@ -31,8 +31,8 @@ const DEFAULTED_TOML = [
   'api_key = "sk-openai"',
   '',
   '[models.k2]',
-  'provider = "kimi"',
-  'model = "kimi-k2"',
+  'provider = "xycode"',
+  'model = "xycode-k2"',
   'max_context_size = 131072',
   '',
   '[models.gpt4o]',
@@ -50,8 +50,8 @@ const KEEP_DEFAULT_TOML = DEFAULTED_TOML.replace('default_provider = "openai"\n'
 const DANGLING_DEFAULT_TOML = [
   'default_model = "gone"',
   '',
-  '[providers.kimi]',
-  'type = "kimi"',
+  '[providers.xycode]',
+  'type = "xycode"',
   'api_key = "sk-test"',
   '',
 ].join('\n');
@@ -71,14 +71,14 @@ const POOL_DANGLING_DEFAULT_TOML = POOL_TOML.replace('default_model = "k2"', 'de
 
 const MANAGED_TOML = [
   '[providers."managed:xy-code"]',
-  'type = "kimi"',
+  'type = "xycode"',
   'api_key = ""',
   'base_url = "https://api.example.test/v1"',
   'oauth = { storage = "file", key = "oauth/xy-code" }',
   '',
-  '[models."managed:xy-code/kimi-k2"]',
+  '[models."managed:xy-code/xycode-k2"]',
   'provider = "managed:xy-code"',
-  'model = "kimi-k2"',
+  'model = "xycode-k2"',
   'max_context_size = 131072',
   '',
 ].join('\n');
@@ -117,7 +117,7 @@ describe('server-v2 /api/v1 provider write endpoints', () => {
   let base: string;
 
   beforeAll(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-provider-write-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-provider-write-'));
     server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,
       host: '127.0.0.1',
@@ -337,7 +337,7 @@ describe('server-v2 /api/v1 provider write endpoints', () => {
     expect(body.data).toBeNull();
 
     const providers = await getJson<{ items: Array<{ id: string }> }>('/api/v1/providers');
-    expect(providers.body.data.items.map((p) => p.id)).toEqual(['kimi', 'openai']);
+    expect(providers.body.data.items.map((p) => p.id)).toEqual(['xycode', 'openai']);
   });
 
   it('accepts a Unicode provider id (Chinese + space)', async () => {
@@ -419,14 +419,14 @@ describe('server-v2 /api/v1 provider write endpoints', () => {
     expect(text).toBe('');
 
     const onDisk = await readConfigToml();
-    expect(onDisk['providers']).toEqual({ kimi: { type: 'kimi', api_key: 'sk-test' } });
+    expect(onDisk['providers']).toEqual({ xycode: { type: 'xycode', api_key: 'sk-test' } });
     expect(onDisk['models']).toEqual({
-      k2: { provider: 'kimi', model: 'kimi-k2', max_context_size: 131072 },
+      k2: { provider: 'xycode', model: 'xycode-k2', max_context_size: 131072 },
     });
     expect(onDisk['default_model']).toBe('k2');
 
     const providers = await getJson<{ items: Array<{ id: string }> }>('/api/v1/providers');
-    expect(providers.body.data.items.map((p) => p.id)).toEqual(['kimi']);
+    expect(providers.body.data.items.map((p) => p.id)).toEqual(['xycode']);
     const models = await getJson<{ items: Array<{ model: string }> }>('/api/v1/models');
     expect(models.body.data.items.map((m) => m.model)).toEqual(['k2']);
   });
@@ -440,9 +440,9 @@ describe('server-v2 /api/v1 provider write endpoints', () => {
     const onDisk = await readConfigToml();
     expect(onDisk['default_provider']).toBe('openai');
     expect(onDisk['default_model']).toBe('gpt4o');
-    expect(onDisk['providers']).toEqual({ kimi: { type: 'kimi', api_key: 'sk-test' } });
+    expect(onDisk['providers']).toEqual({ xycode: { type: 'xycode', api_key: 'sk-test' } });
     expect(onDisk['models']).toEqual({
-      k2: { provider: 'kimi', model: 'kimi-k2', max_context_size: 131072 },
+      k2: { provider: 'xycode', model: 'xycode-k2', max_context_size: 131072 },
     });
   });
 
@@ -528,7 +528,7 @@ describe('server-v2 /api/v1 provider write endpoints', () => {
 
     const onDisk = await readConfigToml();
     expect(onDisk['providers']).toEqual({
-      kimi: { type: 'kimi', api_key: 'sk-test' },
+      xycode: { type: 'xycode', api_key: 'sk-test' },
       openai: {
         type: 'openai',
         api_key: 'sk-openai',
@@ -537,7 +537,7 @@ describe('server-v2 /api/v1 provider write endpoints', () => {
       },
     });
     expect(onDisk['models']).toEqual({
-      k2: { provider: 'kimi', model: 'kimi-k2', max_context_size: 131072 },
+      k2: { provider: 'xycode', model: 'xycode-k2', max_context_size: 131072 },
       'openai/gpt-4.1': {
         provider: 'openai',
         model: 'gpt-4.1',
@@ -572,7 +572,7 @@ describe('server-v2 /api/v1 provider write endpoints', () => {
 
     const onDisk = await readConfigToml();
     expect(onDisk['providers']).toEqual({
-      kimi: { type: 'kimi', api_key: 'sk-test' },
+      xycode: { type: 'xycode', api_key: 'sk-test' },
       openai: {
         type: 'openai',
         api_key: 'sk-new-openai',
@@ -593,7 +593,7 @@ describe('server-v2 /api/v1 provider write endpoints', () => {
 
     const onDisk = await readConfigToml();
     expect(onDisk['providers']).toEqual({
-      kimi: { type: 'kimi', api_key: 'sk-test' },
+      xycode: { type: 'xycode', api_key: 'sk-test' },
       openai: {
         type: 'openai',
         base_url: 'https://api.openai.example/v1',
@@ -612,7 +612,7 @@ describe('server-v2 /api/v1 provider write endpoints', () => {
 
     const onDisk = await readConfigToml();
     expect(onDisk['providers']).toEqual({
-      kimi: { type: 'kimi', api_key: 'sk-test' },
+      xycode: { type: 'xycode', api_key: 'sk-test' },
       openai: {
         type: 'openai',
         api_key_env: 'XY_CODE_TEST_REPLACE_ROUTE_KEY',
@@ -762,7 +762,7 @@ describe('server-v2 /api/v1 provider write endpoints', () => {
     expect(onDisk['default_model']).toBe('gpt4o');
     expect(onDisk['default_provider']).toBe('openai');
     expect(onDisk['providers']).toEqual({
-      kimi: { type: 'kimi', api_key: 'sk-test' },
+      xycode: { type: 'xycode', api_key: 'sk-test' },
       openai: {
         type: 'openai_responses',
         api_key: 'sk-openai',
@@ -790,7 +790,7 @@ describe('server-v2 /api/v1 provider write endpoints', () => {
 
     const onDisk2 = await readConfigToml();
     expect(onDisk2['providers']).toEqual({
-      kimi: { type: 'kimi', api_key: 'sk-test' },
+      xycode: { type: 'xycode', api_key: 'sk-test' },
       'my-openai': {
         type: 'openai',
         api_key: 'sk-openai',
@@ -799,7 +799,7 @@ describe('server-v2 /api/v1 provider write endpoints', () => {
       },
     });
     expect(onDisk2['models']).toEqual({
-      k2: { provider: 'kimi', model: 'kimi-k2', max_context_size: 131072 },
+      k2: { provider: 'xycode', model: 'xycode-k2', max_context_size: 131072 },
       'my-openai/gpt-4o': { provider: 'my-openai', model: 'gpt-4o', max_context_size: 128000 },
       'my-openai/gpt-4.1': { provider: 'my-openai', model: 'gpt-4.1', max_context_size: 1047576 },
     });
@@ -1030,14 +1030,14 @@ describe('server-v2 /api/v1 provider write endpoints', () => {
     await boot(KEEP_DEFAULT_TOML);
     const { status, body } = await putJson<unknown>('/api/v1/providers/openai', {
       ...REPLACE_BODY,
-      new_id: 'kimi',
+      new_id: 'xycode',
     });
     expect(status).toBe(200);
     expect(body.code).toBe(40921);
 
     const onDisk = await readConfigToml();
     expect(onDisk['providers']).toEqual({
-      kimi: { type: 'kimi', api_key: 'sk-test' },
+      xycode: { type: 'xycode', api_key: 'sk-test' },
       openai: { type: 'openai', api_key: 'sk-openai' },
     });
   });
@@ -1078,7 +1078,7 @@ describe('server-v2 /api/v1 provider write endpoints', () => {
     const providers = await getJson<{ items: Array<{ id: string }> }>('/api/v1/providers');
     expect(providers.body.data.items.map((p) => p.id)).toEqual(['managed:xy-code']);
     const models = await getJson<{ items: Array<{ model: string }> }>('/api/v1/models');
-    expect(models.body.data.items.map((m) => m.model)).toEqual(['managed:xy-code/kimi-k2']);
+    expect(models.body.data.items.map((m) => m.model)).toEqual(['managed:xy-code/xycode-k2']);
   });
 
   it('maps an unknown provider id to 40412 on replace', async () => {

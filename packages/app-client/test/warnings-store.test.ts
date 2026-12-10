@@ -31,7 +31,7 @@ afterEach(() => {
 describe('warningsStore config warnings', () => {
   it('dedupes repeated pushes across dismissal and re-notifies after the diagnostic clears', () => {
     const store = warningsStore();
-    const item = { domain: 'managed', message: 'Skipping untrusted managed file /etc/kimi/code/policy.toml' };
+    const item = { domain: 'managed', message: 'Skipping untrusted managed file /etc/xycode/code/policy.toml' };
 
     store.pushConfigWarnings([item]);
     expect(store.warnings).toEqual([
@@ -76,7 +76,7 @@ describe('warningsStore config warnings', () => {
     const getConfig = vi.fn<XYCodeWebApi['getConfig']>().mockResolvedValue({
       providers: {},
       defaultModel: 'org-final-model',
-      warnings: [{ message: 'Ignoring unknown keys in managed policy file /etc/kimi/code/policy.toml: models.allowd_models' }],
+      warnings: [{ message: 'Ignoring unknown keys in managed policy file /etc/xycode/code/policy.toml: models.allowd_models' }],
     });
     initClientApi(createFakeXYCodeWebApi({ getConfig } as never));
     setConfigHooks({
@@ -90,7 +90,7 @@ describe('warningsStore config warnings', () => {
       {
         severity: 'warning',
         title: 'warnings.configWarningTitle',
-        message: 'Ignoring unknown keys in managed policy file /etc/kimi/code/policy.toml: models.allowd_models',
+        message: 'Ignoring unknown keys in managed policy file /etc/xycode/code/policy.toml: models.allowd_models',
         persistent: true,
         position: 'top-right',
       },

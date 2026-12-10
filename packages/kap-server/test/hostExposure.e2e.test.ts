@@ -13,7 +13,7 @@ const createdDirs: string[] = [];
 const running: RunningServer[] = [];
 
 async function tmpHome(): Promise<string> {
-  const dir = await mkdtemp(join(tmpdir(), 'kimi-v2-host-exposure-'));
+  const dir = await mkdtemp(join(tmpdir(), 'xycode-v2-host-exposure-'));
   createdDirs.push(dir);
   return dir;
 }

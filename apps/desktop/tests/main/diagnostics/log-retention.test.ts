@@ -23,7 +23,7 @@ beforeEach(() => {
 });
 
 async function freshRoot(): Promise<string> {
-  return mkdtemp(join(tmpdir(), 'kimi-retention-'));
+  return mkdtemp(join(tmpdir(), 'xycode-retention-'));
 }
 
 async function fileAt(path: string, ageDays: number, bytes = 16): Promise<string> {
@@ -131,7 +131,7 @@ describe('pruneDiagnosticFiles', () => {
   });
 
   it('tolerates a missing logs directory', async () => {
-    expect(await pruneDiagnosticFiles(NOW, [join(tmpdir(), 'kimi-retention-missing', String(Math.random()))])).toBe(0);
+    expect(await pruneDiagnosticFiles(NOW, [join(tmpdir(), 'xycode-retention-missing', String(Math.random()))])).toBe(0);
   });
 
   it('applies the crash dump caps across every diagnostic root', async () => {

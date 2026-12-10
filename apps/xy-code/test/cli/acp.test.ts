@@ -22,7 +22,7 @@ class ExitCalled extends Error {
   }
 }
 
-describe('kimi acp', () => {
+describe('xycode acp', () => {
   let exitSpy: ReturnType<typeof vi.spyOn>;
   let stderrSpy: ReturnType<typeof vi.spyOn>;
 
@@ -41,7 +41,7 @@ describe('kimi acp', () => {
   });
 
   it('registers an `acp` subcommand on the program', () => {
-    const program = new Command('kimi');
+    const program = new Command('xycode');
     registerAcpCommand(program);
 
     const acp = program.commands.find((c) => c.name() === 'acp');
@@ -50,10 +50,10 @@ describe('kimi acp', () => {
   });
 
   it('invokes runAcpServer with the host options and exits 0 on success', async () => {
-    const program = new Command('kimi').exitOverride();
+    const program = new Command('xycode').exitOverride();
     registerAcpCommand(program);
 
-    await program.parseAsync(['node', 'kimi', 'acp']);
+    await program.parseAsync(['node', 'xycode', 'acp']);
 
     expect(runAcpServer).toHaveBeenCalledTimes(1);
     const optsArg = vi.mocked(runAcpServer).mock.calls[0]?.[0];
@@ -69,10 +69,10 @@ describe('kimi acp', () => {
   });
 
   it('leaves the process to exit on its own after the server closes instead of exiting at once', async () => {
-    const program = new Command('kimi').exitOverride();
+    const program = new Command('xycode').exitOverride();
     registerAcpCommand(program);
 
-    await program.parseAsync(['node', 'kimi', 'acp']);
+    await program.parseAsync(['node', 'xycode', 'acp']);
 
     expect(exitSpy).not.toHaveBeenCalled();
     expect(finalizeHeadlessRun).toHaveBeenCalledWith(process, [process.stdout, process.stderr], expect.any(Function));
@@ -82,27 +82,27 @@ describe('kimi acp', () => {
   });
 
   it('forwards XY_CODE_HOME to terminalAuthEnv and homeDir when set', async () => {
-    vi.stubEnv('XY_CODE_HOME', '/tmp/kimi-debug');
-    const program = new Command('kimi').exitOverride();
+    vi.stubEnv('XY_CODE_HOME', '/tmp/xycode-debug');
+    const program = new Command('xycode').exitOverride();
     registerAcpCommand(program);
 
-    await program.parseAsync(['node', 'kimi', 'acp']);
+    await program.parseAsync(['node', 'xycode', 'acp']);
 
     const optsArg = vi.mocked(runAcpServer).mock.calls[0]?.[0];
     expect(optsArg).toEqual(
       expect.objectContaining({
-        homeDir: '/tmp/kimi-debug',
-        terminalAuthEnv: { XY_CODE_HOME: '/tmp/kimi-debug' },
+        homeDir: '/tmp/xycode-debug',
+        terminalAuthEnv: { XY_CODE_HOME: '/tmp/xycode-debug' },
       }),
     );
   });
 
   it('omits terminalAuthEnv when XY_CODE_HOME is unset', async () => {
     vi.stubEnv('XY_CODE_HOME', undefined);
-    const program = new Command('kimi').exitOverride();
+    const program = new Command('xycode').exitOverride();
     registerAcpCommand(program);
 
-    await program.parseAsync(['node', 'kimi', 'acp']);
+    await program.parseAsync(['node', 'xycode', 'acp']);
 
     const optsArg = vi.mocked(runAcpServer).mock.calls[0]?.[0] as {
       terminalAuthEnv?: unknown;
@@ -111,10 +111,10 @@ describe('kimi acp', () => {
   });
 
   it('forwards process.argv[1] as terminalAuthLegacyCommand', async () => {
-    const program = new Command('kimi').exitOverride();
+    const program = new Command('xycode').exitOverride();
     registerAcpCommand(program);
 
-    await program.parseAsync(['node', 'kimi', 'acp']);
+    await program.parseAsync(['node', 'xycode', 'acp']);
 
     const optsArg = vi.mocked(runAcpServer).mock.calls[0]?.[0] as {
       terminalAuthLegacyCommand?: string;
@@ -125,12 +125,12 @@ describe('kimi acp', () => {
   });
 
   it('rejects a root-level --environment instead of silently ignoring it', async () => {
-    const program = new Command('kimi').exitOverride().enablePositionalOptions();
+    const program = new Command('xycode').exitOverride().enablePositionalOptions();
     program.addOption(new Option('--environment <id>').hideHelp());
     registerAcpCommand(program);
 
     await expect(
-      program.parseAsync(['node', 'kimi', '--environment', 'dev-box', 'acp']),
+      program.parseAsync(['node', 'xycode', '--environment', 'dev-box', 'acp']),
     ).rejects.toThrow(ExitCalled);
 
     expect(runAcpServer).not.toHaveBeenCalled();
@@ -220,9 +220,9 @@ describe('kimi acp', () => {
       ['SIGHUP', 129],
     ] as const)('closes the server on %s, exits %i, and drops its handlers', async (signal, code) => {
       const started = serveUntil('abort');
-      const program = new Command('kimi').exitOverride();
+      const program = new Command('xycode').exitOverride();
       registerAcpCommand(program);
-      const parsing = program.parseAsync(['node', 'kimi', 'acp']);
+      const parsing = program.parseAsync(['node', 'xycode', 'acp']);
       const abortSignal = await started;
 
       ownHandler(signal)(signal);
@@ -237,9 +237,9 @@ describe('kimi acp', () => {
 
     it('exits at once on a second signal while the server is still closing', async () => {
       const started = serveUntil('never');
-      const program = new Command('kimi').exitOverride();
+      const program = new Command('xycode').exitOverride();
       registerAcpCommand(program);
-      void program.parseAsync(['node', 'kimi', 'acp']).catch(() => {});
+      void program.parseAsync(['node', 'xycode', 'acp']).catch(() => {});
       await started;
 
       ownHandler('SIGTERM')('SIGTERM');
@@ -252,9 +252,9 @@ describe('kimi acp', () => {
 
     it('exits once the server has had the headless cleanup budget to close', async () => {
       const started = serveUntil('never');
-      const program = new Command('kimi').exitOverride();
+      const program = new Command('xycode').exitOverride();
       registerAcpCommand(program);
-      void program.parseAsync(['node', 'kimi', 'acp']).catch(() => {});
+      void program.parseAsync(['node', 'xycode', 'acp']).catch(() => {});
       await started;
 
       ownHandler('SIGTERM')('SIGTERM');

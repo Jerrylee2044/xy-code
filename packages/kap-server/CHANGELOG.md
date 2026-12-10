@@ -4,7 +4,7 @@
 
 ### Minor Changes
 
-- [#5495](https://github.com/Jerrylee2044/xy-code/pull/5495) [`b30c31d`](https://github.com/Jerrylee2044/xy-code/commit/b30c31d5efa5f63975eb54bd64f8ed0c86a36905) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Add `POST /api/v1/capabilities/{capability_id}:request-permissions` to reopen the macOS Computer Use permission prompt and return refreshed permission status without running capability installation. Explicit requests wait up to 240 seconds for the user, coalesce concurrent calls for the same capability, and treat wait timeouts as unfinished permission state rather than execution errors.
+- [#5495](https://github.com/Jerrylee2044/xy-code/pull/5495) [`b30c31d`](https://github.com/Jerrylee2044/xy-code/commit/b30c31d5efa5f63975eb54bd64f8ed0c86a36905) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Add `POST /api/v1/capabilities/{capability_id}:request-permissions` to reopen the macOS Computer Use permission prompt and return refreshed permission status without running capability installation. Explicit requests wait up to 240 seconds for the user, coalesce concurrent calls for the same capability, and treat wait timeouts as unfinished permission state rather than execution errors.
 
 - [#5333](https://github.com/Jerrylee2044/xy-code/pull/5333) [`a731006`](https://github.com/Jerrylee2044/xy-code/commit/a731006e0204ffb2aafd5eb5b4f24996fbaaa3d8) Thanks [@wbxl2000](https://github.com/wbxl2000)! - Introduce surface-scoped `experimental` / `beta` / `ga` flag stages and profile-isolated `[experimental.cli]` / `[experimental.desktop]` config buckets (with legacy flat `[experimental]` TOML normalization), register `context_inspector`, `session_mentions`, and `sidebar_multi_tab` alongside canonical `notify_user` for desktop and web surfaces, add non-destructive `beta` master resolution, expose `experimental_beta` (including `profile`) and `experimental_features` on `GET /api/v1/meta`, and add one-time startup migration for existing `XY_CODE_CODE_EXPERIMENTAL_FLAG=1` `tower` setups; `wait_for` now defaults to disabled unless enabled via `[experimental.cli] wait_for = true` or `XY_CODE_CODE_EXPERIMENTAL_WAIT_FOR=1`.
 
@@ -24,11 +24,11 @@
 
 - [#5657](https://github.com/Jerrylee2044/xy-code/pull/5657) [`262d0ce`](https://github.com/Jerrylee2044/xy-code/commit/262d0ce45f485fe0ecdb3c1a92f4e5bdbbf3e864) Thanks [@RealKai42](https://github.com/RealKai42)! - Send the current config warnings to each WebSocket client when it connects, instead of broadcasting them only once when the config first finishes loading.
 
-- [#5725](https://github.com/Jerrylee2044/xy-code/pull/5725) [`318b207`](https://github.com/Jerrylee2044/xy-code/commit/318b2075ec9d86d7848ec4a85271656a139d2381) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Accept the user_menu source when creating global feedback.
+- [#5725](https://github.com/Jerrylee2044/xy-code/pull/5725) [`318b207`](https://github.com/Jerrylee2044/xy-code/commit/318b2075ec9d86d7848ec4a85271656a139d2381) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Accept the user_menu source when creating global feedback.
 
-- [#5741](https://github.com/Jerrylee2044/xy-code/pull/5741) [`7ed0981`](https://github.com/Jerrylee2044/xy-code/commit/7ed09816db7ae7c7887badbed9206d68592c1650) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Bound feedback storage part uploads to five minutes, raise upload URL and completion timeouts to 30s and 60s with bounded completion retries, support per-request proxy dispatchers, retry transient session export file locks while skipping locked non-core files, and report proxy, retry, and skipped-file counters in upload telemetry.
+- [#5741](https://github.com/Jerrylee2044/xy-code/pull/5741) [`7ed0981`](https://github.com/Jerrylee2044/xy-code/commit/7ed09816db7ae7c7887badbed9206d68592c1650) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Bound feedback storage part uploads to five minutes, raise upload URL and completion timeouts to 30s and 60s with bounded completion retries, support per-request proxy dispatchers, retry transient session export file locks while skipping locked non-core files, and report proxy, retry, and skipped-file counters in upload telemetry.
 
-- [#5665](https://github.com/Jerrylee2044/xy-code/pull/5665) [`5292a6e`](https://github.com/Jerrylee2044/xy-code/commit/5292a6e21f16afdf07269fdcceeb468beed27ccf) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Record feedback attachment export, upload URL creation, part upload, and completion outcomes in telemetry, keeping upstream HTTP status codes on upload errors.
+- [#5665](https://github.com/Jerrylee2044/xy-code/pull/5665) [`5292a6e`](https://github.com/Jerrylee2044/xy-code/commit/5292a6e21f16afdf07269fdcceeb468beed27ccf) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Record feedback attachment export, upload URL creation, part upload, and completion outcomes in telemetry, keeping upstream HTTP status codes on upload errors.
 
 - [#5449](https://github.com/Jerrylee2044/xy-code/pull/5449) [`f89a339`](https://github.com/Jerrylee2044/xy-code/commit/f89a339b6d033fb5625b5ab5d7429dc89368a96c) Thanks [@wbxl2000](https://github.com/wbxl2000)! - Add `profile_revision` and `missing_model` to agent state so clients can order settings across `/profile` responses and `agent` frames, and deprecate the setting fields on prompt submissions.
 
@@ -36,7 +36,7 @@
 
 - [#5621](https://github.com/Jerrylee2044/xy-code/pull/5621) [`4e2b7e8`](https://github.com/Jerrylee2044/xy-code/commit/4e2b7e850202063e458df52b6682308514e33264) Thanks [@chengluyu](https://github.com/chengluyu)! - `/openapi.json` now lists each schema shared by several operations once under `components.schemas` and references it with `$ref`; request and response fields are unchanged.
 
-- [#5724](https://github.com/Jerrylee2044/xy-code/pull/5724) [`46cb5b2`](https://github.com/Jerrylee2044/xy-code/commit/46cb5b2cafc694074d903753f9a2bb2f77efc523) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Absorb broken SSH host pipe errors and late RPC write failures after stream disposal instead of letting them escape as uncaught exceptions.
+- [#5724](https://github.com/Jerrylee2044/xy-code/pull/5724) [`46cb5b2`](https://github.com/Jerrylee2044/xy-code/commit/46cb5b2cafc694074d903753f9a2bb2f77efc523) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Absorb broken SSH host pipe errors and late RPC write failures after stream disposal instead of letting them escape as uncaught exceptions.
 
 - [#5332](https://github.com/Jerrylee2044/xy-code/pull/5332) [`3aa2588`](https://github.com/Jerrylee2044/xy-code/commit/3aa25882a5ec5673f3d725224af6ce527e176c85) Thanks [@wbxl2000](https://github.com/wbxl2000)! - Add `requested_count` and `undoable_count` to the `data` of the 40911 error from `:undo`, document that `data` in `/openapi.json`, and mark the existing `requestedCount` and `undoableCount` as deprecated.
 
@@ -69,7 +69,7 @@
   - @xy-code/core@0.3.0
   - @xy-code/xy-code-oauth@0.6.0
   - @xy-code/remote-control@0.0.4
-  - @xy-code/kimi-code-product@0.1.0
+  - @xy-code/xycode-code-product@0.1.0
 
 ## 0.4.0
 
@@ -119,7 +119,7 @@
 
 ### Patch Changes
 
-- [#5212](https://github.com/Jerrylee2044/xy-code/pull/5212) [`2348f53`](https://github.com/Jerrylee2044/xy-code/commit/2348f531923616e250639bf66dcbf67c169ee4ab) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Fix sessions that could not open after their model became unavailable.
+- [#5212](https://github.com/Jerrylee2044/xy-code/pull/5212) [`2348f53`](https://github.com/Jerrylee2044/xy-code/commit/2348f531923616e250639bf66dcbf67c169ee4ab) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Fix sessions that could not open after their model became unavailable.
 
 - [#5300](https://github.com/Jerrylee2044/xy-code/pull/5300) [`fce3af9`](https://github.com/Jerrylee2044/xy-code/commit/fce3af9e694a5a572699546ebe8e28ccf004ed88) Thanks [@Grapedge](https://github.com/Grapedge)! - Add routes for feedback, reply ratings, and opt-in uploads of media, session history, and desktop logs. Servers advertise support in `capabilities.feedback`.
 
@@ -156,7 +156,7 @@
 
 - Updated dependencies [[`e2ad1dc`](https://github.com/Jerrylee2044/xy-code/commit/e2ad1dcf214337ecfb5ca160fa36d5ef73560ab6), [`1853dae`](https://github.com/Jerrylee2044/xy-code/commit/1853dae4ff54b36da878a08c86a7088bde0114a8), [`8019337`](https://github.com/Jerrylee2044/xy-code/commit/80193374ebb47973a97d21d0b4ce4c27128eee82)]:
   - @xy-code/agent-core-v2@0.6.0
-  - @xy-code/kimi-code-product@0.0.3
+  - @xy-code/xycode-code-product@0.0.3
   - @xy-code/remote-control@0.0.3
 
 ## 0.2.5
@@ -166,7 +166,7 @@
 - Updated dependencies [[`9f0693b`](https://github.com/Jerrylee2044/xy-code/commit/9f0693becb63a329cbf764325688448e76f40922)]:
   - @xy-code/xy-code-oauth@0.5.0
   - @xy-code/agent-core-v2@0.5.1
-  - @xy-code/kimi-code-product@0.0.2
+  - @xy-code/xycode-code-product@0.0.2
   - @xy-code/remote-control@0.0.2
 
 ## 0.2.4
@@ -265,7 +265,7 @@
 
 - [#1601](https://github.com/Jerrylee2044/xy-code/pull/1601) [`dc309a7`](https://github.com/Jerrylee2044/xy-code/commit/dc309a7dfb38b6ef885b8ae80be51b49f8486207) Thanks [@kermanx](https://github.com/kermanx)! - Report the live (measured + estimated) context size in the v2 server's v1-compatible status stream instead of the measured-only count, which read 0 until the first model response of a session completed and could dip mid-turn while the context was being rewritten.
 
-- [#1617](https://github.com/Jerrylee2044/xy-code/pull/1617) [`4ec2e7f`](https://github.com/Jerrylee2044/xy-code/commit/4ec2e7fab14ab89cddf77821082c3ff4911f737b) Thanks [@sailist](https://github.com/sailist)! - Run the local server (`kimi server run` / `kimi web`) on the agent-core-v2 engine by default — the `XY_CODE_CODE_EXPERIMENTAL_FLAG` opt-in is no longer needed, and the legacy v1 server package has been removed.
+- [#1617](https://github.com/Jerrylee2044/xy-code/pull/1617) [`4ec2e7f`](https://github.com/Jerrylee2044/xy-code/commit/4ec2e7fab14ab89cddf77821082c3ff4911f737b) Thanks [@sailist](https://github.com/sailist)! - Run the local server (`xycode server run` / `xycode web`) on the agent-core-v2 engine by default — the `XY_CODE_CODE_EXPERIMENTAL_FLAG` opt-in is no longer needed, and the legacy v1 server package has been removed.
 
 - [#1441](https://github.com/Jerrylee2044/xy-code/pull/1441) [`ceb158d`](https://github.com/Jerrylee2044/xy-code/commit/ceb158dc54586f254819edbc83c27e21dca1ecf6) Thanks [@sailist](https://github.com/sailist)! - Reroute the blob store backend from the host filesystem to the pluggable storage layer, so server-only deployments no longer require a local filesystem implementation.
 

@@ -22,9 +22,9 @@ import { afterEach, describe, expect, it } from 'vitest';
 describe('parseSlashInput', () => {
   it('parses command names and trimmed args', () => {
     expect(parseSlashInput('/help')).toEqual({ name: 'help', args: '' });
-    expect(parseSlashInput('/model   kimi-k2  ')).toEqual({
+    expect(parseSlashInput('/model   xycode-k2  ')).toEqual({
       name: 'model',
-      args: 'kimi-k2',
+      args: 'xycode-k2',
     });
   });
 
@@ -124,7 +124,7 @@ describe('built-in slash command registry', () => {
   });
 
   it('completes add-dir directories under absolute paths written with native separators or forward slashes', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'kimi-add-dir-'));
+    const dir = mkdtempSync(join(tmpdir(), 'xycode-add-dir-'));
     try {
       mkdirSync(join(dir, 'alpha'));
       writeFileSync(join(dir, 'notes.md'), '');

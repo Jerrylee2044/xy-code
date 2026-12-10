@@ -82,7 +82,7 @@ beforeEach(() => {
   ix.stub(IFileSystemStorageService, new InMemoryStorageService());
   ix.set(IAppendLogStore, new SyncDescriptor(AppendLogStore));
   ix.stub(IAgentReminderService, injectorStub);
-  ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-home', bootstrapEnv));
+  ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-home', bootstrapEnv));
   ix.set(IAgentStateService, new AgentStateService());
   ix.set(IAgentPermissionModeService, new SyncDescriptor(AgentPermissionModeService));
   log = ix.get(IAppendLogStore);
@@ -279,7 +279,7 @@ describe('AgentPermissionModeService (wire-backed)', () => {
     ix2.stub(IAgentReminderService, injectorStub);
     ix2.stub(
       IBootstrapService,
-      stubBootstrap('/tmp/kimi-home', { [PERMISSION_MODE_REMINDER_ENV]: '0' }),
+      stubBootstrap('/tmp/xycode-home', { [PERMISSION_MODE_REMINDER_ENV]: '0' }),
     );
     ix2.set(IAgentStateService, new AgentStateService());
     ix2.set(IAgentPermissionModeService, new SyncDescriptor(AgentPermissionModeService));
@@ -304,7 +304,7 @@ describe('AgentPermissionModeService (wire-backed)', () => {
     ix2.stub(IAgentReminderService, injectorStub);
     ix2.stub(
       IBootstrapService,
-      stubBootstrap('/tmp/kimi-home', { [PERMISSION_MODE_REMINDER_ENV]: '1' }),
+      stubBootstrap('/tmp/xycode-home', { [PERMISSION_MODE_REMINDER_ENV]: '1' }),
     );
     ix2.set(IAgentStateService, new AgentStateService());
     ix2.set(IAgentPermissionModeService, new SyncDescriptor(AgentPermissionModeService));

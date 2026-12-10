@@ -24,7 +24,7 @@ import { stubBootstrap } from '../../../app/bootstrap/stubs';
 import { stubAgentIdentity } from '../../../app/agentIdentity/stubs';
 import { IProviderCatalogService } from '#/features/providerCatalog/catalog/providerCatalogService';
 
-const HOST_HEADERS = { 'User-Agent': 'kimi-test/1.0' };
+const HOST_HEADERS = { 'User-Agent': 'xycode-test/1.0' };
 
 const codes = ModelsDevImportErrors.codes;
 
@@ -214,7 +214,7 @@ describe('IModelsDevImportService', () => {
     const { config, imports } = createHost({
       providers: {},
       models: {},
-      defaultProvider: 'kimi',
+      defaultProvider: 'xycode',
       defaultModel: 'k2',
     });
 
@@ -237,7 +237,7 @@ describe('IModelsDevImportService', () => {
       model: 'gpt-4.1',
       maxContextSize: 1047576,
     });
-    expect(config.get('defaultProvider')).toBe('kimi');
+    expect(config.get('defaultProvider')).toBe('xycode');
     expect(config.get('defaultModel')).toBe('k2');
   });
 
@@ -247,7 +247,7 @@ describe('IModelsDevImportService', () => {
       providers: { openai: { type: 'openai', apiKey: 'sk-old' } },
       models: {
         'openai/gpt-4o': { provider: 'openai', model: 'gpt-4o', maxContextSize: 128000 },
-        k2: { provider: 'kimi', model: 'kimi-k2', maxContextSize: 131072 },
+        k2: { provider: 'xycode', model: 'xycode-k2', maxContextSize: 131072 },
       },
       secondaryModel: {
         defaultModel: 'k2',
@@ -448,7 +448,7 @@ describe('IModelsDevImportService', () => {
           type: 'openai',
           source: { kind: 'apiJson', url: REGISTRY_URL, apiKey: 'tok-1' },
         },
-        kimi: { type: 'kimi', apiKey: 'sk-kimi' },
+        xycode: { type: 'xycode', apiKey: 'sk-xycode' },
       },
       models: {
         'acme-old/gpt-y': { provider: 'acme-old', model: 'gpt-y', maxContextSize: 128000 },
@@ -470,7 +470,7 @@ describe('IModelsDevImportService', () => {
 
     const providers = config.inspect<ProvidersSection>(PROVIDERS_SECTION).userValue ?? {};
     expect(providers['acme-old']).toBeUndefined();
-    expect(providers['kimi']).toMatchObject({ type: 'kimi' });
+    expect(providers['xycode']).toMatchObject({ type: 'xycode' });
     expect(providers['acme-gpt']).toMatchObject({
       type: 'openai',
       baseUrl: 'https://acme.example/v1',

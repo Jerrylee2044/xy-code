@@ -14,7 +14,7 @@ function worktree(overrides: Partial<XYCodeWorktree> = {}): XYCodeWorktree {
     path: '/home/me/.xy-code/worktrees/wd_repo/feat-secret',
     name: 'feat-secret',
     head: 'abcdef1234567890',
-    branch: 'kimi/feat-secret',
+    branch: 'xycode/feat-secret',
     missing: false,
     managed: true,
     ...overrides,
@@ -35,7 +35,7 @@ function check(overrides: Partial<WorktreeRemovalCheck> = {}): WorktreeRemovalCh
   return {
     path: '/home/me/.xy-code/worktrees/wd_repo/feat-secret',
     missing: false,
-    branch: 'kimi/feat-secret',
+    branch: 'xycode/feat-secret',
     uncommittedFiles: 2,
     uniqueCommits: 7,
     openSessionIds: [],

@@ -65,7 +65,7 @@ describe('resolveModelAuthMaterial', () => {
     expect(
       authMaterial({
         model: { model: 'm' },
-        provider: { type: 'kimi', apiKeyEnv: 'ACME_API_KEY', env: { XY_CODE_API_KEY: 'sub-table-key' } },
+        provider: { type: 'xycode', apiKeyEnv: 'ACME_API_KEY', env: { XY_CODE_API_KEY: 'sub-table-key' } },
       }),
     ).toEqual({ apiKeyEnv: 'ACME_API_KEY' });
   });
@@ -89,9 +89,9 @@ describe('resolveModelAuthMaterial', () => {
     expect(
       authMaterial({
         model: { model: 'm' },
-        provider: { type: 'kimi', env: { XY_CODE_API_KEY: 'kimi-env-key' } },
+        provider: { type: 'xycode', env: { XY_CODE_API_KEY: 'xycode-env-key' } },
       }),
-    ).toEqual({ apiKey: 'kimi-env-key' });
+    ).toEqual({ apiKey: 'xycode-env-key' });
     expect(
       authMaterial({
         model: { model: 'm' },
@@ -121,7 +121,7 @@ describe('resolveModelAuthMaterial', () => {
     ).toEqual({ apiKey: 'vertex-env-key' });
     expect(
       authMaterial({
-        model: { model: 'global.moonshotai.kimi-k3' },
+        model: { model: 'global.moonshotai.xycode-k3' },
         provider: {
           type: 'bedrock',
           env: {
@@ -133,7 +133,7 @@ describe('resolveModelAuthMaterial', () => {
     ).toEqual({ apiKey: 'bedrock-static-key' });
     expect(
       authMaterial({
-        model: { model: 'global.moonshotai.kimi-k3' },
+        model: { model: 'global.moonshotai.xycode-k3' },
         provider: {
           type: 'bedrock',
           env: { AWS_REGION: 'us-west-2', AWS_PROFILE: 'bedrock-test' },
@@ -177,7 +177,7 @@ describe('effectiveModelConfig', () => {
     expect(inferred.defaultEffort).toBe('high');
     expect(inferred.capabilities).toContain('thinking');
 
-    const xyCodeRouted = effectiveModelConfig({ model: 'kimi-k2', protocol: 'anthropic' }, 'kimi');
+    const xyCodeRouted = effectiveModelConfig({ model: 'xycode-k2', protocol: 'anthropic' }, 'xycode');
     expect(xyCodeRouted.supportEfforts).toBeUndefined();
     expect(xyCodeRouted.capabilities).toBeUndefined();
 
@@ -205,10 +205,10 @@ describe('deriveProviderId', () => {
     expect(resolveModelProtocol({ model: 'global.openai.gpt-6-astra' }, provider)).toBe(
       'openai_responses',
     );
-    expect(resolveModelProtocol({ model: 'global.moonshotai.kimi-k3' }, provider)).toBe('openai');
+    expect(resolveModelProtocol({ model: 'global.moonshotai.xycode-k3' }, provider)).toBe('openai');
     expect(
       resolveModelProtocol(
-        { model: 'global.moonshotai.kimi-k3', protocol: 'openai_responses' },
+        { model: 'global.moonshotai.xycode-k3', protocol: 'openai_responses' },
         provider,
       ),
     ).toBe('openai_responses');
@@ -219,7 +219,7 @@ describe('deriveProviderId', () => {
     vi.stubEnv('AWS_DEFAULT_REGION', undefined);
     expect(() =>
       resolveEndpointBaseUrl(
-        { model: 'global.moonshotai.kimi-k3' },
+        { model: 'global.moonshotai.xycode-k3' },
         { type: 'bedrock', env: {} },
         'aws-prod',
       ),
@@ -239,7 +239,7 @@ describe('deriveProviderId', () => {
 describe('resolveModelForReady', () => {
   const providers: Readonly<Record<string, ProviderConfig>> = {
     'prov-a': { type: 'openai', apiKey: 'sk-a' },
-    '__kimi_env__': { type: 'kimi', baseUrl: 'https://api.example.test/coding/v1' },
+    '__xycode_env__': { type: 'xycode', baseUrl: 'https://api.example.test/coding/v1' },
   };
 
   it('reports no-default and dangling-alias before resolving a model', () => {
@@ -341,13 +341,13 @@ describe('resolveModelForReady', () => {
 
   it('resolves the env-overlay injected model against the env provider', () => {
     const models = {
-      '__kimi_env_model__': {
-        provider: '__kimi_env__',
-        model: 'kimi-for-coding',
+      '__xycode_env_model__': {
+        provider: '__xycode_env__',
+        model: 'xycode-for-coding',
         maxContextSize: 262144,
       },
     };
-    expect(resolveModelForReady('__kimi_env_model__', models, providers)).toEqual({
+    expect(resolveModelForReady('__xycode_env_model__', models, providers)).toEqual({
       resolved: true,
     });
   });

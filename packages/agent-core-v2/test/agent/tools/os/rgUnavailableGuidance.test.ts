@@ -22,7 +22,7 @@ vi.mock('#/os/backends/node-local/tools/rgLocator', async (importOriginal) => {
 const ensureRgPathMock = vi.mocked(ensureRgPath);
 
 const LOCAL_SHARE_BIN_RG = join(
-  '/kimi-home-test',
+  '/xycode-home-test',
   'bin',
   process.platform === 'win32' ? 'rg.exe' : 'rg',
 );
@@ -122,7 +122,7 @@ function outputOf(result: ExecutableToolResult): string {
 describe('rg-unavailable guidance', () => {
   beforeEach(() => {
     ensureRgPathMock.mockReset();
-    vi.stubEnv('XY_CODE_HOME', '/kimi-home-test');
+    vi.stubEnv('XY_CODE_HOME', '/xycode-home-test');
   });
 
   for (const { name, execute } of TOOLS) {

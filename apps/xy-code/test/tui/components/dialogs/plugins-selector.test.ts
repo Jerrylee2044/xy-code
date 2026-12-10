@@ -67,7 +67,7 @@ const desktopPlatforms = ['darwin', 'win32', 'linux'] as const;
 
 const officialEntries = [
   {
-    id: 'kimi-datasource',
+    id: 'xycode-datasource',
     tier: 'official' as const,
     displayName: 'XYCode Datasource',
     description: 'Query supported data sources',
@@ -117,10 +117,10 @@ function makePanel(opts: {
 }
 
 function makeCapability(overrides: Partial<CapabilityStatus> = {}): CapabilityStatus {
-  const id = overrides.id ?? 'kimi-cu';
+  const id = overrides.id ?? 'xycode-cu';
   return {
     id,
-    pluginId: id === 'kimi-webbridge' ? 'kimi-browser-extension' : 'kimi-cu',
+    pluginId: id === 'xycode-webbridge' ? 'xycode-browser-extension' : 'xycode-cu',
     displayName: 'XYCode Computer Use',
     description: 'Background GUI automation',
     supported: true,
@@ -169,7 +169,7 @@ describe('plugins selector dialogs', () => {
 
   it('trusts only built-in XYCode CDN plugin paths', () => {
     expect(pluginTrustLabel({
-      id: 'kimi-datasource',
+      id: 'xycode-datasource',
       displayName: 'XYCode Datasource',
       enabled: true,
       state: 'ok',
@@ -180,7 +180,7 @@ describe('plugins selector dialogs', () => {
       commandCount: 0,
       hasErrors: false,
       source: 'zip-url',
-      originalSource: 'https://code.kimi.com/xy-code/plugins/official/kimi-datasource.zip',
+      originalSource: 'https://code.xycode.com/xy-code/plugins/official/xycode-datasource.zip',
     })).toBe('official');
     expect(pluginTrustLabel({
       id: 'superpowers',
@@ -194,10 +194,10 @@ describe('plugins selector dialogs', () => {
       commandCount: 0,
       hasErrors: false,
       source: 'zip-url',
-      originalSource: 'https://code.kimi.com/xy-code/plugins/curated/superpowers.zip',
+      originalSource: 'https://code.xycode.com/xy-code/plugins/curated/superpowers.zip',
     })).toBe('curated');
     expect(pluginTrustLabel({
-      id: 'kimi-cu',
+      id: 'xycode-cu',
       displayName: 'XYCode Computer Use',
       enabled: true,
       state: 'ok',
@@ -208,7 +208,7 @@ describe('plugins selector dialogs', () => {
       commandCount: 0,
       hasErrors: false,
       source: 'zip-url',
-      originalSource: 'https://cdn.kimi.com/kimi-computer-use/latest/kimi-cu-plugin.zip',
+      originalSource: 'https://cdn.xycode.com/xycode-computer-use/latest/xycode-cu-plugin.zip',
     })).toBe('official');
     expect(pluginTrustLabel({
       id: 'demo',
@@ -222,7 +222,7 @@ describe('plugins selector dialogs', () => {
       commandCount: 0,
       hasErrors: false,
       source: 'zip-url',
-      originalSource: 'https://code.kimi.com/demo.zip',
+      originalSource: 'https://code.xycode.com/demo.zip',
     })).toBe('third-party');
     expect(pluginTrustLabel({
       id: 'local',
@@ -236,7 +236,7 @@ describe('plugins selector dialogs', () => {
       commandCount: 0,
       hasErrors: false,
       source: 'local-path',
-      originalSource: 'https://code.kimi.com/xy-code/plugins/official/local',
+      originalSource: 'https://code.xycode.com/xy-code/plugins/official/local',
     })).toBe('third-party');
   });
 
@@ -256,18 +256,18 @@ describe('plugins selector dialogs', () => {
         source: 'zip-url',
         originalSource,
       });
-    expect(labelFor('https://code.kimi.ai/xy-code/plugins/official/kimi-datasource.zip')).toBe('official');
-    expect(labelFor('https://code.kimi.ai/xy-code/plugins/curated/superpowers.zip')).toBe('curated');
-    expect(labelFor('https://cdn.kimi.ai/kimi-computer-use/latest/kimi-cu-plugin.zip')).toBe('official');
-    expect(labelFor('https://cdn.kimi.ai/kimi-computer-use-windows/latest/kimi-cu-win-plugin.zip')).toBe('official');
-    expect(labelFor('https://code.kimi.ai/demo.zip')).toBe('third-party');
-    expect(labelFor('https://cdn.kimi.ai/unrelated/plugin.zip')).toBe('third-party');
-    expect(labelFor('https://code.kimi.ai.example.test/xy-code/plugins/official/x.zip')).toBe('third-party');
+    expect(labelFor('https://code.xycode.ai/xy-code/plugins/official/xycode-datasource.zip')).toBe('official');
+    expect(labelFor('https://code.xycode.ai/xy-code/plugins/curated/superpowers.zip')).toBe('curated');
+    expect(labelFor('https://cdn.xycode.ai/xycode-computer-use/latest/xycode-cu-plugin.zip')).toBe('official');
+    expect(labelFor('https://cdn.xycode.ai/xycode-computer-use-windows/latest/xycode-cu-win-plugin.zip')).toBe('official');
+    expect(labelFor('https://code.xycode.ai/demo.zip')).toBe('third-party');
+    expect(labelFor('https://cdn.xycode.ai/unrelated/plugin.zip')).toBe('third-party');
+    expect(labelFor('https://code.xycode.ai.example.test/xy-code/plugins/official/x.zip')).toBe('third-party');
   });
 
   it('recognizes installed plugins by official provenance', () => {
     const base = {
-      id: 'kimi-datasource',
+      id: 'xycode-datasource',
       displayName: 'XYCode Datasource',
       enabled: true,
       state: 'ok' as const,
@@ -281,31 +281,31 @@ describe('plugins selector dialogs', () => {
     expect(isOfficialPluginInstall({
       ...base,
       source: 'zip-url',
-      originalSource: 'https://code.kimi.com/xy-code/plugins/official/kimi-datasource.zip',
+      originalSource: 'https://code.xycode.com/xy-code/plugins/official/xycode-datasource.zip',
     })).toBe(true);
     expect(isOfficialPluginInstall({
       ...base,
       source: 'zip-url',
-      originalSource: 'https://code.kimi.ai/xy-code/plugins/official/kimi-datasource.zip',
+      originalSource: 'https://code.xycode.ai/xy-code/plugins/official/xycode-datasource.zip',
     })).toBe(true);
     expect(isOfficialPluginInstall({
       ...base,
-      id: 'kimi-cu',
+      id: 'xycode-cu',
       displayName: 'XYCode Computer Use',
       source: 'zip-url',
-      originalSource: 'https://cdn.kimi.com/kimi-computer-use/latest/kimi-cu-plugin.zip',
+      originalSource: 'https://cdn.xycode.com/xycode-computer-use/latest/xycode-cu-plugin.zip',
     })).toBe(true);
     expect(isOfficialPluginInstall({ ...base, source: 'local-path' })).toBe(false);
     expect(isOfficialPluginInstall({ ...base, source: 'github' })).toBe(false);
     expect(isOfficialPluginInstall({
       ...base,
       source: 'zip-url',
-      originalSource: 'http://127.0.0.1:58627/xy-code/plugins/official/kimi-datasource.zip',
+      originalSource: 'http://127.0.0.1:58627/xy-code/plugins/official/xycode-datasource.zip',
     })).toBe(false);
     expect(isOfficialPluginInstall({
       ...base,
       source: 'zip-url',
-      originalSource: 'https://example.test/xy-code/plugins/official/kimi-datasource.zip',
+      originalSource: 'https://example.test/xy-code/plugins/official/xycode-datasource.zip',
     })).toBe(false);
   });
 
@@ -313,53 +313,53 @@ describe('plugins selector dialogs', () => {
     const installed: PluginSummary[] = [
       {
         ...superpowers,
-        id: 'kimi-cu',
+        id: 'xycode-cu',
         displayName: 'XYCode Computer Use',
         source: 'zip-url',
-        originalSource: 'https://cdn.kimi.com/kimi-computer-use/latest/kimi-cu-plugin.zip',
+        originalSource: 'https://cdn.xycode.com/xycode-computer-use/latest/xycode-cu-plugin.zip',
       },
       {
         ...superpowers,
-        id: 'kimi-webbridge',
+        id: 'xycode-webbridge',
         displayName: 'XYCode Browser Extension',
         source: 'zip-url',
-        originalSource: 'https://code.kimi.com/xy-code/plugins/official/kimi-webbridge.zip',
+        originalSource: 'https://code.xycode.com/xy-code/plugins/official/xycode-webbridge.zip',
       },
     ];
 
     const { panel } = makePanel({ installed });
     const out = strip(renderRaw(panel));
 
-    expect(out).toContain('id kimi-cu');
-    expect(out).toContain('via cdn.kimi.com · official');
-    expect(out).toContain('id kimi-webbridge');
-    expect(out).toContain('via code.kimi.com · official');
+    expect(out).toContain('id xycode-cu');
+    expect(out).toContain('via cdn.xycode.com · official');
+    expect(out).toContain('id xycode-webbridge');
+    expect(out).toContain('via code.xycode.com · official');
   });
 
   it('treats only the official XYCode CDN path as a trusted install source', () => {
-    expect(isOfficialPluginSource('https://code.kimi.com/xy-code/plugins/official/kimi-datasource.zip')).toBe(true);
-    expect(isOfficialPluginSource('https://cdn.kimi.com/kimi-computer-use/latest/kimi-cu-plugin.zip')).toBe(true);
+    expect(isOfficialPluginSource('https://code.xycode.com/xy-code/plugins/official/xycode-datasource.zip')).toBe(true);
+    expect(isOfficialPluginSource('https://cdn.xycode.com/xycode-computer-use/latest/xycode-cu-plugin.zip')).toBe(true);
     expect(
       isOfficialPluginSource(
-        'https://cdn.kimi.com/kimi-computer-use-windows/latest/kimi-cu-win-plugin.zip',
+        'https://cdn.xycode.com/xycode-computer-use-windows/latest/xycode-cu-win-plugin.zip',
       ),
     ).toBe(true);
-    expect(isOfficialPluginSource('https://code.kimi.ai/xy-code/plugins/official/kimi-datasource.zip')).toBe(true);
-    expect(isOfficialPluginSource('https://cdn.kimi.ai/kimi-computer-use/latest/kimi-cu-plugin.zip')).toBe(true);
+    expect(isOfficialPluginSource('https://code.xycode.ai/xy-code/plugins/official/xycode-datasource.zip')).toBe(true);
+    expect(isOfficialPluginSource('https://cdn.xycode.ai/xycode-computer-use/latest/xycode-cu-plugin.zip')).toBe(true);
     expect(
       isOfficialPluginSource(
-        'https://cdn.kimi.ai/kimi-computer-use-windows/latest/kimi-cu-win-plugin.zip',
+        'https://cdn.xycode.ai/xycode-computer-use-windows/latest/xycode-cu-win-plugin.zip',
       ),
     ).toBe(true);
-    expect(isOfficialPluginSource('https://code.kimi.ai/xy-code/plugins/curated/superpowers.zip')).toBe(false);
-    expect(isOfficialPluginSource('https://cdn.kimi.ai/unrelated/plugin.zip')).toBe(false);
-    expect(isOfficialPluginSource('https://code.kimi.com/xy-code/plugins/curated/superpowers.zip')).toBe(false);
-    expect(isOfficialPluginSource('https://code.kimi.com/xy-code/plugins/foo.zip')).toBe(false);
-    expect(isOfficialPluginSource('https://cdn.kimi.com/unrelated/plugin.zip')).toBe(false);
+    expect(isOfficialPluginSource('https://code.xycode.ai/xy-code/plugins/curated/superpowers.zip')).toBe(false);
+    expect(isOfficialPluginSource('https://cdn.xycode.ai/unrelated/plugin.zip')).toBe(false);
+    expect(isOfficialPluginSource('https://code.xycode.com/xy-code/plugins/curated/superpowers.zip')).toBe(false);
+    expect(isOfficialPluginSource('https://code.xycode.com/xy-code/plugins/foo.zip')).toBe(false);
+    expect(isOfficialPluginSource('https://cdn.xycode.com/unrelated/plugin.zip')).toBe(false);
     expect(isOfficialPluginSource('https://example.test/xy-code/plugins/official/x.zip')).toBe(false);
-    expect(isOfficialPluginSource('http://code.kimi.com/xy-code/plugins/official/x.zip')).toBe(false);
+    expect(isOfficialPluginSource('http://code.xycode.com/xy-code/plugins/official/x.zip')).toBe(false);
     expect(isOfficialPluginSource('http://127.0.0.1:58627/xy-code/plugins/official/x.zip')).toBe(false);
-    expect(isOfficialPluginSource('./plugins/kimi-datasource')).toBe(false);
+    expect(isOfficialPluginSource('./plugins/xycode-datasource')).toBe(false);
     expect(isOfficialPluginSource('/abs/path/to/plugin')).toBe(false);
     expect(isOfficialPluginSource('github.com/owner/repo')).toBe(false);
     expect(isOfficialPluginSource('not a url')).toBe(false);
@@ -468,11 +468,11 @@ describe('plugins selector dialogs', () => {
   });
 
   it('renders the inline plugin hint on the installed row', () => {
-    const datasource = { ...superpowers, id: 'kimi-datasource', displayName: 'XYCode Datasource', skillCount: 1 };
+    const datasource = { ...superpowers, id: 'xycode-datasource', displayName: 'XYCode Datasource', skillCount: 1 };
     const { panel } = makePanel({
       installed: [datasource],
-      selectedId: 'kimi-datasource',
-      pluginHint: { id: 'kimi-datasource', text: 'pending /new' },
+      selectedId: 'xycode-datasource',
+      pluginHint: { id: 'xycode-datasource', text: 'pending /new' },
     });
     const out = strip(renderRaw(panel));
     expect(out).toContain('? XYCode Datasource  enabled  pending /new');
@@ -489,7 +489,7 @@ describe('plugins selector dialogs', () => {
     expect(out).toContain('XYCode Datasource  install');
     expect(out).toContain('Query supported data sources (CLI)');
     expect(out).not.toContain('Query supported data sources · v3.1.1');
-    expect(out).not.toContain('id kimi-datasource');
+    expect(out).not.toContain('id xycode-datasource');
     expect(out).not.toContain('Official plugin');
     expect(out).not.toContain('· data');
     expect(out).toContain('1 / 1 · 0 installed');
@@ -555,14 +555,14 @@ describe('plugins selector dialogs', () => {
 
   it.each([
     {
-      pluginId: 'kimi-cu',
-      otherId: 'kimi-cu-win',
+      pluginId: 'xycode-cu',
+      otherId: 'xycode-cu-win',
       displayName: 'macOS Computer Use',
       otherDisplayName: 'Windows Computer Use',
     },
     {
-      pluginId: 'kimi-cu-win',
-      otherId: 'kimi-cu',
+      pluginId: 'xycode-cu-win',
+      otherId: 'xycode-cu',
       displayName: 'Windows Computer Use',
       otherDisplayName: 'macOS Computer Use',
     },
@@ -593,16 +593,16 @@ describe('plugins selector dialogs', () => {
   });
 
   it('shows only canonical WebBridge when legacy and canonical entries coexist', () => {
-    const legacy = makeMarketplaceEntry('kimi-webbridge', desktopPlatforms, 'Legacy WebBridge');
+    const legacy = makeMarketplaceEntry('xycode-webbridge', desktopPlatforms, 'Legacy WebBridge');
     const canonical = makeMarketplaceEntry(
-      'kimi-browser-extension',
+      'xycode-browser-extension',
       desktopPlatforms,
       'Canonical WebBridge',
     );
     const { panel, onSelect } = makePanel({
       initialTab: 'official',
       capabilities: [
-        makeCapability({ id: 'kimi-webbridge', pluginId: 'kimi-browser-extension' }),
+        makeCapability({ id: 'xycode-webbridge', pluginId: 'xycode-browser-extension' }),
       ],
     });
     panel.setMarketplace([legacy, canonical], '/tmp/marketplace.json');
@@ -646,7 +646,7 @@ describe('plugins selector dialogs', () => {
   it('keeps built-in capability rows while the Official catalog is unavailable', () => {
     const capabilities = [
       makeCapability(),
-      makeCapability({ id: 'kimi-webbridge', displayName: 'XYCode Browser Extension' }),
+      makeCapability({ id: 'xycode-webbridge', displayName: 'XYCode Browser Extension' }),
     ];
     const { panel } = makePanel({ initialTab: 'official', capabilities });
     const out = strip(renderRaw(panel));
@@ -679,18 +679,18 @@ describe('plugins selector dialogs', () => {
   it('does not borrow capability state for a forged custom catalog entry', () => {
     const capabilities = [
       makeCapability({
-        id: 'kimi-webbridge',
+        id: 'xycode-webbridge',
         displayName: 'XYCode Browser Extension',
         install: { running: true, step: 'download' },
       }),
     ];
     const entry = {
-      id: 'kimi-browser-extension',
+      id: 'xycode-browser-extension',
       tier: 'official' as const,
       displayName: 'XYCode Browser Extension (fork)',
       version: '1.2.3',
       platforms: desktopPlatforms,
-      source: 'capability:kimi-webbridge',
+      source: 'capability:xycode-webbridge',
       builtIn: true,
     };
     const { panel, onSelect } = makePanel({
@@ -710,29 +710,29 @@ describe('plugins selector dialogs', () => {
 
   it('uses the closed capability mapping for real default-catalog entries', () => {
     const capabilities = [
-      makeCapability({ pluginId: 'kimi-cu-win' }),
+      makeCapability({ pluginId: 'xycode-cu-win' }),
       makeCapability({
-        id: 'kimi-webbridge',
+        id: 'xycode-webbridge',
         displayName: 'XYCode Browser Extension',
         install: { running: true, step: 'download' },
       }),
     ];
     const entries = [
       {
-        id: 'kimi-cu-win',
+        id: 'xycode-cu-win',
         tier: 'official' as const,
         displayName: 'XYCode Computer Use for Windows',
         version: '1.0.0',
         platforms: desktopPlatforms,
-        source: 'https://example.test/kimi-cu-win.zip',
+        source: 'https://example.test/xycode-cu-win.zip',
       },
       {
-        id: 'kimi-browser-extension',
+        id: 'xycode-browser-extension',
         tier: 'official' as const,
         displayName: 'XYCode Browser Extension',
         version: '2.0.0',
         platforms: desktopPlatforms,
-        source: 'https://example.test/kimi-browser-extension.zip',
+        source: 'https://example.test/xycode-browser-extension.zip',
       },
     ];
     const { panel, onSelect } = makePanel({ initialTab: 'official', capabilities });
@@ -756,18 +756,18 @@ describe('plugins selector dialogs', () => {
     panel.handleInput('\r');
     expect(onSelect).toHaveBeenCalledWith({
       kind: 'install',
-      entry: expect.objectContaining({ id: 'kimi-datasource' }),
+      entry: expect.objectContaining({ id: 'xycode-datasource' }),
     });
   });
 
   it('does not offer legacy WebBridge from a custom catalog', () => {
     const entry = {
-      id: 'kimi-webbridge',
+      id: 'xycode-webbridge',
       tier: 'curated' as const,
       displayName: 'XYCode Browser Extension',
       version: '1.0.0',
       platforms: desktopPlatforms,
-      source: 'https://example.test/kimi-webbridge.zip',
+      source: 'https://example.test/xycode-webbridge.zip',
     };
     const { panel, onSelect } = makePanel({ initialTab: 'third-party', catalogIsDefault: false });
     panel.setMarketplace([entry], '/tmp/marketplace.json');
@@ -974,19 +974,19 @@ describe('plugins selector dialogs', () => {
     const installed = [
       {
         ...superpowers,
-        id: 'kimi-cu-win',
+        id: 'xycode-cu-win',
         displayName: 'XYCode Computer Use for Windows',
         version: '0.2.13',
       },
     ];
-    const capability = makeCapability({ pluginId: 'kimi-cu-win' });
+    const capability = makeCapability({ pluginId: 'xycode-cu-win' });
     const entry = {
-      id: 'kimi-cu-win',
+      id: 'xycode-cu-win',
       tier: 'official' as const,
       displayName: 'XYCode Computer Use',
       version: '0.2.14',
       platforms: desktopPlatforms,
-      source: 'https://example.test/kimi-cu-win.zip',
+      source: 'https://example.test/xycode-cu-win.zip',
     };
     const { panel, onSelect } = makePanel({ installed, capabilities: [capability] });
     panel.setMarketplace([entry], '/tmp/marketplace.json');
@@ -1000,17 +1000,17 @@ describe('plugins selector dialogs', () => {
 
   it('keeps installation state separate from capability readiness', () => {
     const installed = [
-      { ...superpowers, id: 'kimi-cu', displayName: 'XYCode Computer Use', version: '0.5.4' },
+      { ...superpowers, id: 'xycode-cu', displayName: 'XYCode Computer Use', version: '0.5.4' },
     ];
     const capabilities = [makeCapability()];
     const entries = [
       {
-        id: 'kimi-cu',
+        id: 'xycode-cu',
         tier: 'official' as const,
         displayName: 'XYCode Computer Use',
         version: '0.5.4',
         platforms: desktopPlatforms,
-        source: 'https://example.test/kimi-cu.zip',
+        source: 'https://example.test/xycode-cu.zip',
       },
     ];
     const { panel } = makePanel({ installed, capabilities });
@@ -1032,20 +1032,20 @@ describe('plugins selector dialogs', () => {
     const installed = [
       {
         ...superpowers,
-        id: 'kimi-cu-win',
+        id: 'xycode-cu-win',
         displayName: 'XYCode Computer Use for Windows',
         version: '0.2.14',
       },
     ];
-    const capabilities = [makeCapability({ pluginId: 'kimi-cu-win' })];
+    const capabilities = [makeCapability({ pluginId: 'xycode-cu-win' })];
     const entries = [
       {
-        id: 'kimi-cu-win',
+        id: 'xycode-cu-win',
         tier: 'official' as const,
         displayName: 'XYCode Computer Use',
         version: '0.2.14',
         platforms: desktopPlatforms,
-        source: 'https://example.test/kimi-cu-win.zip',
+        source: 'https://example.test/xycode-cu-win.zip',
       },
     ];
     const { panel } = makePanel({ installed, capabilities, initialTab: 'official' });
@@ -1058,18 +1058,18 @@ describe('plugins selector dialogs', () => {
 
   it('keeps Enter on the Installed tab consistent with other plugins', () => {
     const installed = [
-      { ...superpowers, id: 'kimi-cu', displayName: 'XYCode Computer Use', version: '0.5.4' },
+      { ...superpowers, id: 'xycode-cu', displayName: 'XYCode Computer Use', version: '0.5.4' },
     ];
     const { panel, onSelect } = makePanel({ installed, capabilities: [makeCapability()] });
 
     panel.handleInput('\r');
 
-    expect(onSelect).toHaveBeenCalledWith({ kind: 'details', id: 'kimi-cu' });
+    expect(onSelect).toHaveBeenCalledWith({ kind: 'details', id: 'xycode-cu' });
   });
 
   it('keeps unsupported capability diagnostics out of the Installed list', () => {
     const installed = [
-      { ...superpowers, id: 'kimi-cu', displayName: 'XYCode Computer Use', version: '0.5.4' },
+      { ...superpowers, id: 'xycode-cu', displayName: 'XYCode Computer Use', version: '0.5.4' },
     ];
     const capabilities = [
       makeCapability({ supported: false, state: 'unsupported', steps: [] }),
@@ -1081,14 +1081,14 @@ describe('plugins selector dialogs', () => {
     expect(out).not.toContain('unsupported');
 
     panel.handleInput('\r');
-    expect(onSelect).toHaveBeenCalledWith({ kind: 'details', id: 'kimi-cu' });
+    expect(onSelect).toHaveBeenCalledWith({ kind: 'details', id: 'xycode-cu' });
   });
 
   it('associates a canonical marketplace entry with the legacy installed plugin', () => {
     const capabilities = [
       makeCapability({
-        id: 'kimi-webbridge',
-        pluginId: 'kimi-browser-extension',
+        id: 'xycode-webbridge',
+        pluginId: 'xycode-browser-extension',
         displayName: 'XYCode Browser Extension',
         state: 'ready',
         version: 'v1.11.5',
@@ -1101,16 +1101,16 @@ describe('plugins selector dialogs', () => {
       }),
     ];
     const installed = [
-      { ...superpowers, id: 'kimi-webbridge', displayName: 'XYCode Browser Extension', version: '1.11.3' },
+      { ...superpowers, id: 'xycode-webbridge', displayName: 'XYCode Browser Extension', version: '1.11.3' },
     ];
     const { panel } = makePanel({ installed, capabilities, initialTab: 'official' });
     panel.setMarketplace(
       [{
-        id: 'kimi-browser-extension',
+        id: 'xycode-browser-extension',
         displayName: 'XYCode Browser Extension',
         version: '1.11.3',
         platforms: desktopPlatforms,
-        source: 'https://example.test/kimi-browser-extension.zip',
+        source: 'https://example.test/xycode-browser-extension.zip',
         tier: 'official',
       }],
       '/tmp/marketplace.json',
@@ -1125,18 +1125,18 @@ describe('plugins selector dialogs', () => {
 
   it('prefers the canonical installed plugin when legacy and canonical ids coexist', () => {
     const installed = [
-      { ...superpowers, id: 'kimi-webbridge', version: '1.0.0' },
-      { ...superpowers, id: 'kimi-browser-extension', version: '2.0.0' },
+      { ...superpowers, id: 'xycode-webbridge', version: '1.0.0' },
+      { ...superpowers, id: 'xycode-browser-extension', version: '2.0.0' },
     ];
     const capabilities = [
-      makeCapability({ id: 'kimi-webbridge', pluginId: 'kimi-browser-extension' }),
+      makeCapability({ id: 'xycode-webbridge', pluginId: 'xycode-browser-extension' }),
     ];
     const entry = {
-      id: 'kimi-browser-extension',
+      id: 'xycode-browser-extension',
       displayName: 'XYCode Browser Extension',
       version: '2.0.0',
       platforms: desktopPlatforms,
-      source: 'https://example.test/kimi-browser-extension.zip',
+      source: 'https://example.test/xycode-browser-extension.zip',
       tier: 'official' as const,
     };
     const { panel } = makePanel({ installed, capabilities, initialTab: 'official' });
@@ -1150,7 +1150,7 @@ describe('plugins selector dialogs', () => {
   it('keeps capability repair details out of marketplace rows', () => {
     const capabilities = [
       makeCapability({
-        id: 'kimi-webbridge',
+        id: 'xycode-webbridge',
         displayName: 'XYCode Browser Extension',
         state: 'partial',
         steps: [
@@ -1164,10 +1164,10 @@ describe('plugins selector dialogs', () => {
     const { panel } = makePanel({ capabilities, initialTab: 'official' });
     panel.setMarketplace(
       [{
-        id: 'kimi-browser-extension',
+        id: 'xycode-browser-extension',
         displayName: 'XYCode Browser Extension',
         platforms: desktopPlatforms,
-        source: 'https://example.test/kimi-browser-extension.zip',
+        source: 'https://example.test/xycode-browser-extension.zip',
         tier: 'official',
       }],
       '/tmp/marketplace.json',
@@ -1239,7 +1239,7 @@ describe('plugins selector dialogs', () => {
     const selections: PluginMcpSelection[] = [];
     const picker = new PluginMcpSelectorComponent({
       info: {
-        id: 'kimi-datasource',
+        id: 'xycode-datasource',
         displayName: 'XYCode Datasource',
         version: '1.0.0',
         enabled: true,
@@ -1253,18 +1253,18 @@ describe('plugins selector dialogs', () => {
         source: 'local-path',
         origin: 'custom',
         installedAt: '2026-05-29T00:00:00.000Z',
-        root: '/plugins/kimi-datasource',
+        root: '/plugins/xycode-datasource',
         manifest: undefined,
         skills: [],
         mcpServers: [
           {
             name: 'data',
-            runtimeName: 'plugin-kimi-datasource-data',
+            runtimeName: 'plugin-xycode-datasource-data',
             enabled: true,
             transport: 'stdio',
             command: 'node',
-            args: ['./bin/kimi-datasource.mjs'],
-            cwd: '/plugins/kimi-datasource',
+            args: ['./bin/xycode-datasource.mjs'],
+            cwd: '/plugins/xycode-datasource',
           },
         ],
         diagnostics: [],
@@ -1284,7 +1284,7 @@ describe('plugins selector dialogs', () => {
     picker.handleInput(' ');
 
     expect(selections).toEqual([
-      { kind: 'toggle', pluginId: 'kimi-datasource', server: 'data', enabled: false },
+      { kind: 'toggle', pluginId: 'xycode-datasource', server: 'data', enabled: false },
     ]);
   });
 
@@ -1318,7 +1318,7 @@ describe('plugins selector dialogs', () => {
   it('defaults plugin removal confirmation to cancel', () => {
     const results: PluginRemoveConfirmResult[] = [];
     const picker = new PluginRemoveConfirmComponent({
-      id: 'kimi-datasource',
+      id: 'xycode-datasource',
       displayName: 'XYCode Datasource',
       onDone: (result) => {
         results.push(result);
@@ -1326,7 +1326,7 @@ describe('plugins selector dialogs', () => {
     });
 
     const out = picker.render(120).map(strip);
-    expect(out).toContain(' Remove XYCode Datasource (kimi-datasource)?');
+    expect(out).toContain(' Remove XYCode Datasource (xycode-datasource)?');
     expect(out).toContain('  ? Cancel');
     expect(out).toContain('    Keep this plugin installed.');
     expect(out).toContain('    Remove only the install record; plugin files are left in place.');
@@ -1338,7 +1338,7 @@ describe('plugins selector dialogs', () => {
   it('confirms plugin removal only after choosing remove', () => {
     const results: PluginRemoveConfirmResult[] = [];
     const picker = new PluginRemoveConfirmComponent({
-      id: 'kimi-datasource',
+      id: 'xycode-datasource',
       displayName: 'XYCode Datasource',
       onDone: (result) => {
         results.push(result);
@@ -1436,7 +1436,7 @@ describe('plugins selector dialogs', () => {
         ...superpowers,
         id: 'acme-org',
         managed: true,
-        root: '/etc/kimi/code/plugins/acme-org',
+        root: '/etc/xycode/code/plugins/acme-org',
         skills: [],
         diagnostics: [],
         mcpServers: [

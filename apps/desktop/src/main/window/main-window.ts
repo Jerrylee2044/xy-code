@@ -457,7 +457,7 @@ export function showStartupScreen(win: MainWindow): void {
   const applyStage = (): void => {
     if (win.isDestroyed() || win.webContents.getURL() !== url) return;
     void win.webContents
-      .executeJavaScript(`window.__kimiStartupStage?.(${JSON.stringify(startupStageText(stage))})`)
+      .executeJavaScript(`window.__xycodeStartupStage?.(${JSON.stringify(startupStageText(stage))})`)
       .catch(() => undefined);
   };
   const unsubscribe = onStartupStep((entry) => {
@@ -500,7 +500,7 @@ export function createWindow(): void {
     ...titleBarWindowOptions(process.platform, nativeTheme.shouldUseDarkColors, linuxNativeTitleBar),
   }, {
     preload: join(__dirname, 'preload.cjs'),
-    additionalArguments: ['--kimi-native-overlay-host', ...(deepLinkSchemeAvailable() ? ['--kimi-session-links'] : [])],
+    additionalArguments: ['--xycode-native-overlay-host', ...(deepLinkSchemeAvailable() ? ['--xycode-session-links'] : [])],
     contextIsolation: true,
     nodeIntegration: false,
     sandbox: true,
@@ -736,7 +736,7 @@ export function createWindow(): void {
         if (win.isDestroyed()) return;
         const url = redactUrlForLog(win.webContents.getURL());
         log.info(
-          `[kimi-desktop diag] zoom factor=${factor} level=${level} devicePixelRatio=${dpr} url=${url}`,
+          `[xycode-desktop diag] zoom factor=${factor} level=${level} devicePixelRatio=${dpr} url=${url}`,
         );
       })
       .catch(() => {});

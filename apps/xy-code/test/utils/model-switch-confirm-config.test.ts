@@ -15,8 +15,8 @@ import {
 const CLOUD_CONFIG = {
   enable: true,
   rules: [
-    { session_type: 'old', from: 'kimi-k2.5', to: 'kimi-k2-turbo-preview' },
-    { session_type: 'old', from: 'kimi-k2-turbo-preview', to: 'kimi-k2.5' },
+    { session_type: 'old', from: 'xycode-k2.5', to: 'xycode-k2-turbo-preview' },
+    { session_type: 'old', from: 'xycode-k2-turbo-preview', to: 'xycode-k2.5' },
   ],
 };
 

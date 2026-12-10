@@ -111,14 +111,14 @@ describe('context routes on restored sessions and dynamic tools', () => {
   let base: string;
 
   beforeAll(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-context-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-context-'));
     await writeFile(
       join(home, 'config.toml'),
       [
         'default_model = "xy-code/k3"',
         '',
         '[providers.xy-code]',
-        'type = "kimi"',
+        'type = "xycode"',
         'api_key = "test-key"',
         '',
         '[models."xy-code/k3"]',

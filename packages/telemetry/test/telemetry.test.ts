@@ -56,7 +56,7 @@ afterEach(() => {
 });
 
 async function tempHome(): Promise<string> {
-  const dir = await mkdtemp(join(tmpdir(), 'kimi-telemetry-'));
+  const dir = await mkdtemp(join(tmpdir(), 'xycode-telemetry-'));
   tempDirs.push(dir);
   return dir;
 }
@@ -91,7 +91,7 @@ function makeSink(
       appName: 'xy-code-cli',
       version: '1.2.3',
       uiMode: 'shell',
-      model: 'kimi-k2',
+      model: 'xycode-k2',
       env: {},
       terminal: 'test-terminal',
       locale: 'en_US',
@@ -548,7 +548,7 @@ describe('EventSink', () => {
       version: '1.2.3',
       runtime: 'node',
       ui_mode: 'shell',
-      model: 'kimi-k2',
+      model: 'xycode-k2',
       terminal: 'test-terminal',
       region: 'global',
       region_source: 'local-signals',
@@ -597,7 +597,7 @@ describe('EventSink', () => {
     sink.accept(event('e2'));
     sink.flushSync();
 
-    expect(transport.saved[0]?.[0]?.context).toMatchObject({ model: 'kimi-k2' });
+    expect(transport.saved[0]?.[0]?.context).toMatchObject({ model: 'xycode-k2' });
     expect(transport.saved[0]?.[1]?.context).toMatchObject({ model: 'reconciled-model' });
   });
 });

@@ -27,7 +27,7 @@ function tool(operation: string, args: Record<string, unknown> = {}, result?: un
   return {
     id: operation,
     name: 'mcp__desktop_browser__run',
-    arg: JSON.stringify({ protocol: 'kimi.browser/1.0.0', operation, tabId: 'tab-1', ...args }),
+    arg: JSON.stringify({ protocol: 'xycode.browser/1.0.0', operation, tabId: 'tab-1', ...args }),
     status: 'ok',
     output: result === undefined ? undefined : [JSON.stringify(result)],
   };
@@ -151,14 +151,14 @@ describe('browser approval presentation', () => {
   });
 
   it('shows a prospective action and the complete destination URL', () => {
-    const input = { protocol: 'kimi.browser/1.0.0', operation: 'tab.navigate', url: 'https://example.com/settings?tab=privacy' };
+    const input = { protocol: 'xycode.browser/1.0.0', operation: 'tab.navigate', url: 'https://example.com/settings?tab=privacy' };
     expect(browserApprovalPresentation(input, translate(zh))).toMatchObject({ label: '打开页面', detail: input.url });
     expect(browserApprovalPresentation(input, translate(en))).toMatchObject({ label: 'Open page', detail: input.url });
   });
 
   it('shows the search text for tab.search and create_tab with a query', () => {
     for (const operation of ['tab.search', 'browser.create_tab']) {
-      const input = { protocol: 'kimi.browser/1.0.0', operation, query: 'biomap company' };
+      const input = { protocol: 'xycode.browser/1.0.0', operation, query: 'biomap company' };
       expect(browserApprovalPresentation(input, translate(en))).toMatchObject({ label: 'Search the web', detail: 'biomap company' });
       expect(browserApprovalPresentation(input, translate(zh))).toMatchObject({ label: '搜索网页', detail: 'biomap company' });
     }
@@ -168,7 +168,7 @@ describe('browser approval presentation', () => {
 
   it('shows the exact query that will be sent before approval', () => {
     const query = `  first line\n  secret   ${'x'.repeat(200)} tail  `;
-    const input = { protocol: 'kimi.browser/1.0.0', operation: 'tab.search', tabId: 'tab-1', query };
+    const input = { protocol: 'xycode.browser/1.0.0', operation: 'tab.search', tabId: 'tab-1', query };
     expect(browserApprovalPresentation(input, translate(en)).detail).toBe(query.trim());
     expect(browserApprovalPresentation({ ...input, operation: 'browser.create_tab' }, translate(zh)).detail).toBe(query.trim());
     const running = { ...tool('tab.search', { query }), status: 'running' as const };
@@ -176,9 +176,9 @@ describe('browser approval presentation', () => {
   });
 
   it('distinguishes right clicks and unchecked state before approval', () => {
-    expect(browserApprovalPresentation({ protocol: 'kimi.browser/1.0.0', operation: 'page.visual.click', button: 'right', x: 20, y: 30 }, translate(en)))
+    expect(browserApprovalPresentation({ protocol: 'xycode.browser/1.0.0', operation: 'page.visual.click', button: 'right', x: 20, y: 30 }, translate(en)))
       .toMatchObject({ label: 'Right-click page element', detail: '(20, 30)' });
-    expect(browserApprovalPresentation({ protocol: 'kimi.browser/1.0.0', operation: 'page.element.set_checked', checked: false }, translate(zh)))
+    expect(browserApprovalPresentation({ protocol: 'xycode.browser/1.0.0', operation: 'page.element.set_checked', checked: false }, translate(zh)))
       .toMatchObject({ label: '取消勾选选项' });
   });
 
@@ -192,7 +192,7 @@ it.each([zh, en])('does not present a guarded-click miss as a successful click',
   const missed = tool('page.visual.click_if_interactive', { x: 30, y: 40 }, { ok: true, click: { outcome: 'no_target', nearby: [{ ref: 'e1', name: 'Save' }] } });
   const presentation = browserToolPresentation(missed, {}, translate(locale));
   expect(presentation.label).toBe(locale.browser.noClickTarget);
-  expect(browserApprovalPresentation({ protocol: 'kimi.browser/1.0.0', operation: 'page.visual.click_if_interactive', x: 30, y: 40 }, translate(locale)).label).toBe(locale.browser.actions.guardedClick.approval);
+  expect(browserApprovalPresentation({ protocol: 'xycode.browser/1.0.0', operation: 'page.visual.click_if_interactive', x: 30, y: 40 }, translate(locale)).label).toBe(locale.browser.actions.guardedClick.approval);
 });
 
 it('carries nearby candidate names into the subsequent refined click', () => {
@@ -229,7 +229,7 @@ describe('browser tool parsing cache', () => {
     expect(browserToolData(running).result).toBeUndefined();
     running.output = [JSON.stringify({ ok: true, operation: 'tab.reload', tab: { tabId: 'tab-1', title: 'Reloaded' } })];
     expect(browserToolData(running).result).toMatchObject({ tab: { title: 'Reloaded' } });
-    const changed = { ...running, arg: JSON.stringify({ protocol: 'kimi.browser/1.0.0', operation: 'tab.go_back', tabId: 'tab-1' }) };
+    const changed = { ...running, arg: JSON.stringify({ protocol: 'xycode.browser/1.0.0', operation: 'tab.go_back', tabId: 'tab-1' }) };
     expect(browserToolData(changed).args?.operation).toBe('tab.go_back');
   });
 });

@@ -30,7 +30,7 @@ export function setPermissionsHooks(next: PermissionsHooks | null): void {
   permissionsHooks = next;
 }
 
-export const usePermissionsStore = defineStore('kimi.permissions', () => {
+export const usePermissionsStore = defineStore('xycode.permissions', () => {
   const explicit = ref<Record<string, PermissionMode>>({});
   const explicitSeq = ref<Record<string, number>>({});
   let explicitWriteSeq = 0;

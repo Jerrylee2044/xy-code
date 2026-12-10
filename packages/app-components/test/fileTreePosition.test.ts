@@ -21,7 +21,7 @@ import {
 } from '../src/chat/fileContextMenu';
 import { useFileTreePosition } from '../src/composables/useFileTreePosition';
 
-const POSITION_KEY = 'kimi-web.file-tree-position';
+const POSITION_KEY = 'xycode-web.file-tree-position';
 
 let app: App | null = null;
 let host: HTMLDivElement;

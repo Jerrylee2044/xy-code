@@ -10,7 +10,7 @@ if [ "${#dmgs[@]}" -ne 1 ] || [ "${#zips[@]}" -ne 1 ]; then
   exit 1
 fi
 
-verify_dir="$(mktemp -d "${TMPDIR:-/tmp}/kimi-installer-check.XXXXXX")"
+verify_dir="$(mktemp -d "${TMPDIR:-/tmp}/xycode-installer-check.XXXXXX")"
 mount_dir="$verify_dir/dmg"
 mounted=false
 cleanup() {

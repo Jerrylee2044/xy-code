@@ -47,7 +47,7 @@ beforeEach(() => {
 describe('attachWindowDiagnostics', () => {
   it('logs main-frame navigations with redacted URLs and the renderer pid on finish', () => {
     const { contents } = setup();
-    contents.emit('did-start-navigation', { url: 'app://renderer/index.html?kimi_origin=x#token=y', isMainFrame: true, isSameDocument: false });
+    contents.emit('did-start-navigation', { url: 'app://renderer/index.html?xycode_origin=x#token=y', isMainFrame: true, isSameDocument: false });
     contents.emit('did-start-navigation', { url: 'app://renderer/sessions/1', isMainFrame: true, isSameDocument: true });
     contents.emit('did-start-navigation', { url: 'https://frame.example.test', isMainFrame: false, isSameDocument: false });
     contents.emit('did-finish-load');

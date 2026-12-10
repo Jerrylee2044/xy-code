@@ -1,7 +1,7 @@
 import type { XYCodeConfig } from '#/fixtures/config';
 import type { FakeModel } from '#/model/fake-model';
 
-export type FakeProviderType = 'kimi' | 'openai' | 'openai_responses' | 'anthropic' | 'google-genai';
+export type FakeProviderType = 'xycode' | 'openai' | 'openai_responses' | 'anthropic' | 'google-genai';
 
 export interface FakeProviderOptions {
   readonly type?: FakeProviderType;
@@ -18,7 +18,7 @@ export interface FakeProviderOptions {
 export type FakeModelEndpoint = Pick<FakeModel, 'origin' | 'baseUrl'>;
 
 export const FAKE_PROVIDER_DEFAULTS = {
-  type: 'kimi',
+  type: 'xycode',
   alias: 'testkit',
   modelName: 'testkit-model',
   maxContextSize: 262_144,

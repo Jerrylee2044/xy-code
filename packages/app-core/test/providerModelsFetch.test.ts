@@ -106,7 +106,7 @@ describe('buildModelsRequestHeaders', () => {
     expect(buildModelsRequestHeaders('openai', 'sk-test')).toEqual({
       authorization: 'Bearer sk-test',
     });
-    expect(buildModelsRequestHeaders('kimi', 'sk-test')).toEqual({
+    expect(buildModelsRequestHeaders('xycode', 'sk-test')).toEqual({
       authorization: 'Bearer sk-test',
     });
   });

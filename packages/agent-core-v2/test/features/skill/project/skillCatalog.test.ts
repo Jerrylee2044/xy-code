@@ -1753,7 +1753,7 @@ describe('WorkspaceSkillCatalogService', () => {
       plugin: { id: 'org-plugin' },
     };
     const managedRoot: SkillRoot = {
-      path: '/etc/kimi/code/plugins/org/skills',
+      path: '/etc/xycode/code/plugins/org/skills',
       source: 'extra',
       plugin: { id: 'org-plugin' },
     };

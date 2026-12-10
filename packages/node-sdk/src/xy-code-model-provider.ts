@@ -46,7 +46,7 @@ export class XYCodeForCodingProvider implements ModelProvider {
   private readonly oauthRef: ManagedXYCodeOAuthRef;
 
   constructor(options: XYCodeForCodingProviderOptions) {
-    this.model = options.model ?? 'kimi-for-coding';
+    this.model = options.model ?? 'xycode-for-coding';
     this.baseUrl = options.baseUrl ?? xyCodeBaseUrl();
     this.promptCacheKey = options.promptCacheKey;
     this.defaultHeaders = options.defaultHeaders;
@@ -80,7 +80,7 @@ export class XYCodeForCodingProvider implements ModelProvider {
     }
 
     const provider: KosongProviderConfig = {
-      type: 'kimi',
+      type: 'xycode',
       model: this.model,
       baseUrl: this.baseUrl,
       generationKwargs: this.promptCacheKey
@@ -97,10 +97,10 @@ export class XYCodeForCodingProvider implements ModelProvider {
     };
 
     return {
-      providerName: 'kimi-for-coding',
+      providerName: 'xycode-for-coding',
       provider,
       modelCapabilities: UNKNOWN_CAPABILITY,
-      type: 'kimi',
+      type: 'xycode',
       protocol: undefined,
     };
   }

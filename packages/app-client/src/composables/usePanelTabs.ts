@@ -80,7 +80,7 @@ export interface PanelTabsClient {
 }
 
 const MAIN_AGENT_ID = 'main';
-const PREVIEW_WIDTH_KEY = 'kimi-web.file-preview-width';
+const PREVIEW_WIDTH_KEY = 'xycode-web.file-preview-width';
 export const PREVIEW_MIN = 320;
 const MAX_PARKED_BROWSER_TABS = 16;
 export function panelDraftContextKey(workspaceId: string): string { return `__draft__:${workspaceId}`; }

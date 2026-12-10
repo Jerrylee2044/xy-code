@@ -58,7 +58,7 @@ function worktreeRecord(overrides: Record<string, unknown> = {}): Record<string,
     cwd: WORKTREE,
     worktree: {
       path: WORKTREE,
-      branch: 'kimi/1104-b8b6',
+      branch: 'xycode/1104-b8b6',
       base: { ref: 'main', remote: false },
       setup: { status: 'ready' },
       ...overrides,
@@ -73,7 +73,7 @@ function ready(path: string, value: Record<string, unknown> = {}): Record<string
     state: {
       status: 'ready',
       value: {
-        branch: 'kimi/1104-b8b6',
+        branch: 'xycode/1104-b8b6',
         detached: false,
         ahead: 0,
         behind: 0,
@@ -132,7 +132,7 @@ describe('SessionHoverCard', () => {
     expect(main.startsWith(`cursor-worktree-entry-test ${MAIN}`)).toBe(true);
     expect(main).toContain('~/.xy-code/worktrees/cursor-worktree-entry-test');
     expect(main).toContain(zh('worktreeSession.createdFrom', { ref: 'main' }));
-    expect(main).toContain(`kimi/1104-b8b6 ${zh('worktreeSession.notPushed')}`);
+    expect(main).toContain(`xycode/1104-b8b6 ${zh('worktreeSession.notPushed')}`);
     expect(directory(card, WORKTREE).querySelector('[data-worktree-icon="git-fork"]')).not.toBeNull();
     expect(directory(card, WORKTREE).querySelector('.shc-branch-line [data-icon="worktree-branch"]')).not.toBeNull();
   });
@@ -171,7 +171,7 @@ describe('SessionHoverCard', () => {
     stores.sessions = [worktreeRecord()];
     stores.roots = [WORKTREE, '/Users/other/extra', '/srv/plain'];
     stores.rows = [
-      ready(WORKTREE, { upstream: 'origin/kimi/1104-b8b6' }),
+      ready(WORKTREE, { upstream: 'origin/xycode/1104-b8b6' }),
       ready('/Users/other/extra', { branch: 'codex/conflict-safety', upstream: 'origin/codex/conflict-safety' }),
       { path: '/srv/plain', primary: false, state: { status: 'non-git' } },
     ];
@@ -192,7 +192,7 @@ describe('SessionHoverCard', () => {
     const text = textOf(card);
     expect(text).toContain(zh('worktreeSession.worktreeMissing'));
     expect(text).not.toContain(zh('worktreeSession.createdFrom', { ref: 'main' }));
-    expect(text).toContain('kimi/1104-b8b6');
+    expect(text).toContain('xycode/1104-b8b6');
     expect(within(card).getByText('~/.xy-code/worktrees/cursor-worktree-entry-test').classList.contains('missing')).toBe(true);
     expect(within(card).queryByRole('button')).toBeNull();
   });
@@ -212,7 +212,7 @@ describe('SessionHoverCard', () => {
     const open = vi.spyOn(window, 'open').mockReturnValue(null);
     const card = await mountCard(row(), openInApp);
 
-    expect(textOf(card)).toContain('kimi/1104-b8b6');
+    expect(textOf(card)).toContain('xycode/1104-b8b6');
     expect(textOf(card)).not.toContain(zh('worktreeSession.notPushed'));
     const pullRequest = within(card).getByRole('button', { name: zh('header.openPr') });
     expect(textOf(pullRequest)).toBe('PR #1312 Merged');

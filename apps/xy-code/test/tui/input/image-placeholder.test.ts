@@ -33,7 +33,7 @@ function storeWith(
 }
 
 function setupTempCache(): { cleanup: () => void } {
-  const home = mkdtempSync(join(tmpdir(), 'kimi-home-'));
+  const home = mkdtempSync(join(tmpdir(), 'xycode-home-'));
   vi.stubEnv(XY_CODE_HOME_ENV, home);
   return {
     cleanup: () => {
@@ -43,7 +43,7 @@ function setupTempCache(): { cleanup: () => void } {
 }
 
 function makeTempDir(): string {
-  return mkdtempSync(join(tmpdir(), 'kimi-src-'));
+  return mkdtempSync(join(tmpdir(), 'xycode-src-'));
 }
 
 type VideoUrlPart = { type: 'video_url'; videoUrl: { url: string } };
@@ -65,9 +65,9 @@ describe('omitExpiredVideoFileRefs', () => {
     store.completeVideo(live, { fileId: 'file-live', fileExpiresAt: Date.now() + 3600_000 });
     const parts: PromptPart[] = [
       { type: 'text', text: 'describe these videos' },
-      { type: 'video_url', videoUrl: { url: 'kimi-file://file-expired' } },
-      { type: 'video_url', videoUrl: { url: 'kimi-file://file-live' } },
-      { type: 'video_url', videoUrl: { url: 'kimi-file://file-uncached' } },
+      { type: 'video_url', videoUrl: { url: 'xycode-file://file-expired' } },
+      { type: 'video_url', videoUrl: { url: 'xycode-file://file-live' } },
+      { type: 'video_url', videoUrl: { url: 'xycode-file://file-uncached' } },
       { type: 'image_url', imageUrl: { url: 'data:image/png;base64,AQ==' } },
     ];
     expect(omitExpiredVideoFileRefs(parts, [expired, live])).toEqual([
@@ -151,7 +151,7 @@ describe('extractMediaAttachments', () => {
       { type: 'text', text: 'first ' },
       { type: 'image_url', imageUrl: { url: 'data:image/png;base64,AQ==' } },
       { type: 'text', text: ' then ' },
-      { type: 'video_url', videoUrl: { url: 'kimi-file://file-v1' } },
+      { type: 'video_url', videoUrl: { url: 'xycode-file://file-v1' } },
       { type: 'text', text: ' end' },
     ]);
   });
@@ -174,7 +174,7 @@ describe('extractMediaAttachments', () => {
     });
   });
 
-  it('emits a bare kimi-file video_url part for an uploaded video', () => {
+  it('emits a bare xycode-file video_url part for an uploaded video', () => {
     const { cleanup } = setupTempCache();
     try {
       const store = new ImageAttachmentStore();
@@ -246,7 +246,7 @@ describe('extractMediaAttachments', () => {
     expect(r.parts[0]?.type).toBe('image_url');
   });
 
-  it('expands an uploaded (fileId) image into a bare kimi-file reference', () => {
+  it('expands an uploaded (fileId) image into a bare xycode-file reference', () => {
     const { cleanup } = setupTempCache();
     try {
       const store = new ImageAttachmentStore();
@@ -256,10 +256,10 @@ describe('extractMediaAttachments', () => {
       expect(r.imageAttachmentIds).toEqual([1]);
       expect(r.parts).toEqual([
         { type: 'text', text: 'describe ' },
-        { type: 'image_url', imageUrl: { url: 'kimi-file://file-1' } },
+        { type: 'image_url', imageUrl: { url: 'xycode-file://file-1' } },
         { type: 'text', text: ' please' },
       ]);
-      expect(parseDaemonFileUrl('kimi-file://file-1')).toEqual({ fileId: 'file-1' });
+      expect(parseDaemonFileUrl('xycode-file://file-1')).toEqual({ fileId: 'file-1' });
       expect(existsSync(getCacheDir())).toBe(false);
     } finally {
       cleanup();
@@ -279,7 +279,7 @@ describe('extractMediaAttachments', () => {
     );
 
     const parts = refreshExpiringImageFileRefs(
-      [{ type: 'image_url', imageUrl: { url: 'kimi-file://file-1' } }],
+      [{ type: 'image_url', imageUrl: { url: 'xycode-file://file-1' } }],
       [att.id],
       store,
       1_000_000,
@@ -362,7 +362,7 @@ describe('extractMediaAttachments', () => {
       const r = extractMediaAttachments(`${uploaded.placeholder} and ${plain.placeholder}`, store);
       expect(r.imageAttachmentIds).toEqual([1, 2]);
       expect(r.parts).toEqual([
-        { type: 'image_url', imageUrl: { url: 'kimi-file://file-1' } },
+        { type: 'image_url', imageUrl: { url: 'xycode-file://file-1' } },
         { type: 'text', text: ' and ' },
         { type: 'image_url', imageUrl: { url: 'data:image/png;base64,Ag==' } },
       ]);
@@ -476,7 +476,7 @@ describe('resolveOriginalCaptions', () => {
     }
   });
 
-  it('authors the caption before the bare kimi-file reference', () => {
+  it('authors the caption before the bare xycode-file reference', () => {
     const dir = makeTempDir();
     try {
       const { store, att } = storeWithOriginal(
@@ -495,7 +495,7 @@ describe('resolveOriginalCaptions', () => {
       expect(caption.text).not.toContain('ReadMediaFile');
       expect(resolved[1]).toEqual({
         type: 'image_url',
-        imageUrl: { url: 'kimi-file://file-2' },
+        imageUrl: { url: 'xycode-file://file-2' },
       });
     } finally {
       rmSync(dir, { recursive: true, force: true });
@@ -845,7 +845,7 @@ describe('pendingMediaIngestions', () => {
     await waited;
 
     const r = extractMediaAttachments(`watch ${att.placeholder}`, store);
-    expect(videoUrlFromParts(r.parts)).toBe('kimi-file://file-v1');
+    expect(videoUrlFromParts(r.parts)).toBe('xycode-file://file-v1');
   });
 
   it('bounds the wait by the timeout so a slow ingestion extracts to the inline form', async () => {
@@ -876,11 +876,11 @@ describe('session-owned pasted originals', () => {
       bytes, width: 200, height: 200, byteLength: bytes.length, mime: 'image/png',
     });
     const extraction = extractMediaAttachments(attachment.placeholder, store);
-    const attachFile = vi.fn(async () => 'kimi-file://f_original');
+    const attachFile = vi.fn(async () => 'xycode-file://f_original');
     const session = { id: 's1', summary: { sessionDir: dir }, attachFile } as unknown as Session;
     try {
       const parts = await resolveSessionOriginalCaptions(extraction.parts, extraction.imageAttachmentIds, store, session);
-      expect(parts[0]).toMatchObject({ type: 'text', text: expect.stringContaining('kimi-file://f_original') });
+      expect(parts[0]).toMatchObject({ type: 'text', text: expect.stringContaining('xycode-file://f_original') });
       expect((parts[0] as { text: string }).text).not.toContain(dir);
       await resolveSessionOriginalCaptions(parts, extraction.imageAttachmentIds, store, session);
       expect(attachFile).toHaveBeenCalledTimes(1);
@@ -892,7 +892,7 @@ describe('session-owned pasted originals', () => {
       store.clear();
       const rebuilt = await makeSessionExtractionResendable({ ...snapshot, parts }, { id: 's3', summary: { sessionDir: dir }, attachFile } as unknown as Session);
       expect(rebuilt.parts).toHaveLength(2);
-      expect(rebuilt.parts[0]).toMatchObject({ type: 'text', text: expect.stringContaining('kimi-file://f_original') });
+      expect(rebuilt.parts[0]).toMatchObject({ type: 'text', text: expect.stringContaining('xycode-file://f_original') });
     } finally { rmSync(dir, { recursive: true, force: true }); }
   });
 
@@ -903,12 +903,12 @@ describe('session-owned pasted originals', () => {
       bytes: new Uint8Array([9]), width: 200, height: 200, byteLength: 1, mime: 'image/png',
     });
     const extraction = extractMediaAttachments(attachment.placeholder, store);
-    const attachFile = vi.fn().mockRejectedValueOnce(new Error('disk full')).mockResolvedValue('kimi-file://f_retry');
+    const attachFile = vi.fn().mockRejectedValueOnce(new Error('disk full')).mockResolvedValue('xycode-file://f_retry');
     const session = { id: 's1', summary: { sessionDir: dir }, attachFile } as unknown as Session;
     try {
       await expect(resolveSessionOriginalCaptions(extraction.parts, extraction.imageAttachmentIds, store, session)).rejects.toThrow('disk full');
       const retried = await resolveSessionOriginalCaptions(extraction.parts, extraction.imageAttachmentIds, store, session);
-      expect(retried[0]).toMatchObject({ type: 'text', text: expect.stringContaining('kimi-file://f_retry') });
+      expect(retried[0]).toMatchObject({ type: 'text', text: expect.stringContaining('xycode-file://f_retry') });
       expect((retried[0] as { text: string }).text).not.toContain(dir);
     } finally { rmSync(dir, { recursive: true, force: true }); }
   });

@@ -5,7 +5,7 @@ export const BROWSER_ANNOTATION_WORLD = 1002;
 
 export function browserAnnotationContextTrackingScript(): string {
   return String.raw`(() => {
-    const state = globalThis.__kimiBrowserAnnotations ??= { targets: new Map(), cancel: null };
+    const state = globalThis.__xycodeBrowserAnnotations ??= { targets: new Map(), cancel: null };
     if (state.contextTracking) return;
     state.contextTracking = true;
     document.addEventListener('contextmenu', event => {
@@ -18,7 +18,7 @@ export function browserAnnotationContextTrackingScript(): string {
 
 export function browserAnnotationContextTargetScript(id: string): string {
   return String.raw`(() => {
-    const state = globalThis.__kimiBrowserAnnotations;
+    const state = globalThis.__xycodeBrowserAnnotations;
     const element = state?.contextElement;
     if (!element?.isConnected || element === document.body || element === document.documentElement || element.tagName === 'IFRAME') return false;
     state.contextTarget = { id: ${JSON.stringify(id)}, element };
@@ -31,7 +31,7 @@ export function browserAnnotationPickerScript(id: string, options: BrowserAnnota
   return String.raw`(() => {
     const id = ${JSON.stringify(id)};
     const options = ${JSON.stringify(options)};
-    const state = globalThis.__kimiBrowserAnnotations ??= { targets: new Map(), cancel: null };
+    const state = globalThis.__xycodeBrowserAnnotations ??= { targets: new Map(), cancel: null };
     state.cancel?.();
     const glass = document.createElement('div');
     const highlight = document.createElement('div');
@@ -254,7 +254,7 @@ export function browserAnnotationPickerScript(id: string, options: BrowserAnnota
 
 export function browserAnnotationScreenshotScript(id: string, hidden: boolean, frame?: { bounds: BrowserCaptureRect; ordinal: number; options: BrowserAnnotationPickOptions }): string {
   return String.raw`(() => {
-    const state = globalThis.__kimiBrowserAnnotations;
+    const state = globalThis.__xycodeBrowserAnnotations;
     if (!state) return;
     const masks = state.screenshotMasks ??= new Set();
     if (${JSON.stringify(hidden)}) masks.add(${JSON.stringify(id)});
@@ -286,7 +286,7 @@ export function browserAnnotationScreenshotScript(id: string, hidden: boolean, f
 
 export function browserAnnotationCommandScript(action: 'cancel' | 'remove' | 'unmark' | 'locate' | 'mark', id: string, ordinal = 1, color = '', font = 'system-ui, sans-serif'): string {
   return String.raw`(() => {
-    const state = globalThis.__kimiBrowserAnnotations;
+    const state = globalThis.__xycodeBrowserAnnotations;
     if (!state) return false;
     if (${JSON.stringify(action)} === 'cancel') { state.cancel?.(); return true; }
     state.updateMarkers = () => {
@@ -335,7 +335,7 @@ export function browserAnnotationCommandScript(action: 'cancel' | 'remove' | 'un
         window.addEventListener('resize', state.scheduleMarkers);
         document.addEventListener('transitionend', state.scheduleMarkers, true);
         document.addEventListener('animationend', state.scheduleMarkers, true);
-        const owned = node => node instanceof Element && (node.hasAttribute('data-kimi-browser-annotation') || node.closest('[data-kimi-browser-annotation]'));
+        const owned = node => node instanceof Element && (node.hasAttribute('data-xycode-browser-annotation') || node.closest('[data-xycode-browser-annotation]'));
         state.markerMutations ??= new MutationObserver(records => {
           if (records.some(record => !owned(record.target) && (record.type !== 'childList' || [...record.addedNodes, ...record.removedNodes].some(node => !owned(node))))) state.scheduleMarkers();
         });

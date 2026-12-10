@@ -30,7 +30,7 @@ let home = '';
 
 beforeEach(async () => {
   vi.clearAllMocks();
-  home = await mkdtemp(join(tmpdir(), 'kimi-incident-home-'));
+  home = await mkdtemp(join(tmpdir(), 'xycode-incident-home-'));
   vi.stubEnv('XY_CODE_HOME', home);
   vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
   vi.spyOn(process.stderr, 'write').mockImplementation(() => true);

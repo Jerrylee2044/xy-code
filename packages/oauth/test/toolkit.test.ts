@@ -66,7 +66,7 @@ function managedModelsResponse(): Response {
     JSON.stringify({
       data: [
         {
-          id: 'kimi-for-coding',
+          id: 'xycode-for-coding',
           limit: { context: 262144 },
           reasoning: { type: 'both' },
         },
@@ -119,7 +119,7 @@ describe('XYCodeOAuthToolkit', () => {
     const storage = new MemoryTokenStorage();
     storage.tokens.set('xy-code', token('access-1'));
     const toolkit = new XYCodeOAuthToolkit({
-      homeDir: join('/tmp', 'kimi-oauth-toolkit-test'),
+      homeDir: join('/tmp', 'xycode-oauth-toolkit-test'),
       storage,
       now: () => 100,
     });
@@ -131,7 +131,7 @@ describe('XYCodeOAuthToolkit', () => {
     const storage = new MemoryTokenStorage();
     storage.tokens.set('xy-code', token('access-1'));
     const toolkit = new XYCodeOAuthToolkit({
-      homeDir: join('/tmp', 'kimi-oauth-toolkit-test'),
+      homeDir: join('/tmp', 'xycode-oauth-toolkit-test'),
       identity: TEST_IDENTITY,
       storage,
       now: () => 100,
@@ -147,7 +147,7 @@ describe('XYCodeOAuthToolkit', () => {
     const storage = new MemoryTokenStorage();
     storage.tokens.set('custom-xy-code', token('custom-access'));
     const toolkit = new XYCodeOAuthToolkit({
-      homeDir: join('/tmp', 'kimi-oauth-toolkit-test'),
+      homeDir: join('/tmp', 'xycode-oauth-toolkit-test'),
       identity: TEST_IDENTITY,
       storage,
       now: () => 100,
@@ -188,13 +188,13 @@ describe('XYCodeOAuthToolkit', () => {
     });
     vi.stubGlobal('fetch', fetchImpl);
     const toolkit = new XYCodeOAuthToolkit({
-      homeDir: join('/tmp', 'kimi-oauth-toolkit-test'),
+      homeDir: join('/tmp', 'xycode-oauth-toolkit-test'),
       identity: TEST_IDENTITY,
       storage,
       now: () => 1_000,
       flowConfig: {
         name: 'xy-code',
-        oauthHost: 'https://auth.kimi.com',
+        oauthHost: 'https://auth.xycode.com',
         clientId: 'test-client-id',
       },
     });
@@ -228,13 +228,13 @@ describe('XYCodeOAuthToolkit', () => {
     });
     vi.stubGlobal('fetch', fetchImpl);
     const toolkit = new XYCodeOAuthToolkit({
-      homeDir: join('/tmp', 'kimi-oauth-toolkit-test'),
+      homeDir: join('/tmp', 'xycode-oauth-toolkit-test'),
       identity: TEST_IDENTITY,
       storage,
       now: () => 1_000,
       flowConfig: {
         name: 'xy-code',
-        oauthHost: 'https://auth.kimi.com',
+        oauthHost: 'https://auth.xycode.com',
         clientId: 'test-client-id',
       },
     });
@@ -269,7 +269,7 @@ describe('XYCodeOAuthToolkit', () => {
       expiresAt: 1,
     });
     const toolkit = new XYCodeOAuthToolkit({
-      homeDir: join('/tmp', 'kimi-oauth-toolkit-test'),
+      homeDir: join('/tmp', 'xycode-oauth-toolkit-test'),
       identity: TEST_IDENTITY,
       storage,
       now: () => 10_000,
@@ -282,7 +282,7 @@ describe('XYCodeOAuthToolkit', () => {
     const storage = new MemoryTokenStorage();
     storage.tokens.set('custom-xy-code', token('custom-cached-access'));
     const toolkit = new XYCodeOAuthToolkit({
-      homeDir: join('/tmp', 'kimi-oauth-toolkit-test'),
+      homeDir: join('/tmp', 'xycode-oauth-toolkit-test'),
       identity: TEST_IDENTITY,
       storage,
       now: () => 100,
@@ -295,7 +295,7 @@ describe('XYCodeOAuthToolkit', () => {
 
   it('returns undefined when no cached access token exists', async () => {
     const toolkit = new XYCodeOAuthToolkit({
-      homeDir: join('/tmp', 'kimi-oauth-toolkit-test'),
+      homeDir: join('/tmp', 'xycode-oauth-toolkit-test'),
       identity: TEST_IDENTITY,
       storage: new MemoryTokenStorage(),
       now: () => 100,
@@ -316,7 +316,7 @@ describe('XYCodeOAuthToolkit', () => {
     const fetchImpl = vi.fn(async () => managedModelsResponse()) as unknown as typeof fetch;
     const config: { providers: Record<string, unknown> } = { providers: {} };
     const toolkit = new XYCodeOAuthToolkit({
-      homeDir: join('/tmp', 'kimi-oauth-toolkit-test'),
+      homeDir: join('/tmp', 'xycode-oauth-toolkit-test'),
       identity: TEST_IDENTITY,
       storage,
       now: () => 100,
@@ -326,7 +326,7 @@ describe('XYCodeOAuthToolkit', () => {
         write,
         apply: (target, input) => {
           target.providers[XY_CODE_PROVIDER_NAME] = {
-            type: 'kimi',
+            type: 'xycode',
             apiKey: '',
           };
           return {
@@ -342,7 +342,7 @@ describe('XYCodeOAuthToolkit', () => {
       providerName: XY_CODE_PROVIDER_NAME,
       ok: true,
       provision: {
-        defaultModel: 'xy-code/kimi-for-coding',
+        defaultModel: 'xy-code/xycode-for-coding',
       },
     });
     expect(write).toHaveBeenCalledWith(config);
@@ -390,7 +390,7 @@ describe('XYCodeOAuthToolkit', () => {
       });
       vi.stubGlobal('fetch', oauthFetch);
       const toolkit = new XYCodeOAuthToolkit({
-        homeDir: join('/tmp', 'kimi-oauth-toolkit-test'),
+        homeDir: join('/tmp', 'xycode-oauth-toolkit-test'),
         identity: TEST_IDENTITY,
         storage,
         now: () => 100,
@@ -405,7 +405,7 @@ describe('XYCodeOAuthToolkit', () => {
           write,
           apply: (target, input) => {
             target.providers[XY_CODE_PROVIDER_NAME] = {
-              type: 'kimi',
+              type: 'xycode',
               apiKey: '',
             };
             return {
@@ -420,7 +420,7 @@ describe('XYCodeOAuthToolkit', () => {
         providerName: XY_CODE_PROVIDER_NAME,
         ok: true,
         provision: {
-          defaultModel: 'xy-code/kimi-for-coding',
+          defaultModel: 'xy-code/xycode-for-coding',
         },
       });
       expect(fetchMock).toHaveBeenCalledTimes(2);
@@ -482,7 +482,7 @@ describe('XYCodeOAuthToolkit', () => {
     });
     vi.stubGlobal('fetch', oauthFetch);
     const toolkit = new XYCodeOAuthToolkit({
-      homeDir: join('/tmp', 'kimi-oauth-toolkit-test'),
+      homeDir: join('/tmp', 'xycode-oauth-toolkit-test'),
       identity: TEST_IDENTITY,
       storage,
       now: () => 100,
@@ -565,7 +565,7 @@ describe('XYCodeOAuthToolkit', () => {
     }) as unknown as typeof fetch;
     vi.stubGlobal('fetch', fetchImpl);
     const toolkit = new XYCodeOAuthToolkit({
-      homeDir: join('/tmp', 'kimi-oauth-toolkit-test'),
+      homeDir: join('/tmp', 'xycode-oauth-toolkit-test'),
       identity: TEST_IDENTITY,
       storage,
       now: () => 100,
@@ -611,7 +611,7 @@ describe('XYCodeOAuthToolkit', () => {
     ) as unknown as typeof fetch;
     vi.stubGlobal('fetch', fetchImpl);
     const toolkit = new XYCodeOAuthToolkit({
-      homeDir: join('/tmp', 'kimi-oauth-toolkit-test'),
+      homeDir: join('/tmp', 'xycode-oauth-toolkit-test'),
       identity: TEST_IDENTITY,
       storage,
       now: () => 100,
@@ -652,7 +652,7 @@ describe('XYCodeOAuthToolkit', () => {
     ) as unknown as typeof fetch;
     vi.stubGlobal('fetch', fetchImpl);
     const toolkit = new XYCodeOAuthToolkit({
-      homeDir: join('/tmp', 'kimi-oauth-toolkit-test'),
+      homeDir: join('/tmp', 'xycode-oauth-toolkit-test'),
       identity: TEST_IDENTITY,
       storage,
       now: () => 100,
@@ -691,7 +691,7 @@ describe('XYCodeOAuthToolkit', () => {
     ) as unknown as typeof fetch;
     vi.stubGlobal('fetch', fetchImpl);
     const toolkit = new XYCodeOAuthToolkit({
-      homeDir: join('/tmp', 'kimi-oauth-toolkit-test'),
+      homeDir: join('/tmp', 'xycode-oauth-toolkit-test'),
       identity: TEST_IDENTITY,
       storage,
       now: () => 100,
@@ -722,7 +722,7 @@ describe('XYCodeOAuthToolkit', () => {
     ) as unknown as typeof fetch;
     vi.stubGlobal('fetch', fetchImpl);
     const toolkit = new XYCodeOAuthToolkit({
-      homeDir: join('/tmp', 'kimi-oauth-toolkit-test'),
+      homeDir: join('/tmp', 'xycode-oauth-toolkit-test'),
       identity: TEST_IDENTITY,
       storage,
       now: () => 100,
@@ -738,18 +738,18 @@ describe('XYCodeOAuthToolkit', () => {
   it('removes managed config on logout when an adapter supports cleanup', async () => {
     const storage = new MemoryTokenStorage();
     storage.tokens.set('xy-code', token('access-1'));
-    const config = { providers: { [XY_CODE_PROVIDER_NAME]: { type: 'kimi' } } };
+    const config = { providers: { [XY_CODE_PROVIDER_NAME]: { type: 'xycode' } } };
     const write = vi.fn();
     const remove = vi.fn();
     const toolkit = new XYCodeOAuthToolkit({
-      homeDir: join('/tmp', 'kimi-oauth-toolkit-test'),
+      homeDir: join('/tmp', 'xycode-oauth-toolkit-test'),
       identity: TEST_IDENTITY,
       storage,
       now: () => 100,
       configAdapter: {
         read: () => config,
         write,
-        apply: () => ({ defaultModel: 'xy-code/kimi-for-coding', defaultThinking: true }),
+        apply: () => ({ defaultModel: 'xy-code/xycode-for-coding', defaultThinking: true }),
         remove,
       },
     });
@@ -811,7 +811,7 @@ describe('XYCodeOAuthToolkit', () => {
         }
         return new Response(
           JSON.stringify({
-            data: [{ id: 'kimi-for-coding', limit: { context: 200000 } }],
+            data: [{ id: 'xycode-for-coding', limit: { context: 200000 } }],
           }),
           { status: 200, headers: { 'content-type': 'application/json' } },
         );
@@ -822,7 +822,7 @@ describe('XYCodeOAuthToolkit', () => {
 
     const config = { providers: {} };
     const toolkit = new XYCodeOAuthToolkit({
-      homeDir: join('/tmp', 'kimi-oauth-toolkit-test'),
+      homeDir: join('/tmp', 'xycode-oauth-toolkit-test'),
       identity: TEST_IDENTITY,
       storage,
       fetchImpl,
@@ -831,7 +831,7 @@ describe('XYCodeOAuthToolkit', () => {
       configAdapter: {
         read: () => config,
         write: () => {},
-        apply: () => ({ defaultModel: 'xy-code/kimi-for-coding', defaultThinking: true }),
+        apply: () => ({ defaultModel: 'xy-code/xycode-for-coding', defaultThinking: true }),
       },
     });
 
@@ -855,7 +855,7 @@ describe('XYCodeOAuthToolkit', () => {
         if (url.endsWith('/models')) {
           return new Response(
             JSON.stringify({
-              data: [{ id: 'kimi-for-coding', limit: { context: 200000 } }],
+              data: [{ id: 'xycode-for-coding', limit: { context: 200000 } }],
             }),
             { status: 200, headers: { 'content-type': 'application/json' } },
           );
@@ -901,7 +901,7 @@ describe('XYCodeOAuthToolkit', () => {
 
     const config: { providers: Record<string, unknown> } = { providers: {} };
     const toolkit = new XYCodeOAuthToolkit({
-      homeDir: join('/tmp', 'kimi-oauth-toolkit-test'),
+      homeDir: join('/tmp', 'xycode-oauth-toolkit-test'),
       identity: TEST_IDENTITY,
       storage,
       fetchImpl,
@@ -910,8 +910,8 @@ describe('XYCodeOAuthToolkit', () => {
         read: () => config,
         write: () => {},
         apply: (target) => {
-          target.providers[XY_CODE_PROVIDER_NAME] = { type: 'kimi', apiKey: '' };
-          return { defaultModel: 'xy-code/kimi-for-coding', defaultThinking: true };
+          target.providers[XY_CODE_PROVIDER_NAME] = { type: 'xycode', apiKey: '' };
+          return { defaultModel: 'xy-code/xycode-for-coding', defaultThinking: true };
         },
         remove: (target) => {
           delete target.providers[XY_CODE_PROVIDER_NAME];
@@ -975,7 +975,7 @@ describe('XYCodeOAuthToolkit', () => {
     const write = vi.fn();
     const config: { providers: Record<string, unknown> } = { providers: {} };
     const toolkit = new XYCodeOAuthToolkit({
-      homeDir: join('/tmp', 'kimi-oauth-toolkit-test'),
+      homeDir: join('/tmp', 'xycode-oauth-toolkit-test'),
       identity: TEST_IDENTITY,
       storage,
       fetchImpl,
@@ -984,7 +984,7 @@ describe('XYCodeOAuthToolkit', () => {
         read: () => config,
         write,
         apply: (target) => {
-          target.providers[XY_CODE_PROVIDER_NAME] = { type: 'kimi', apiKey: '' };
+          target.providers[XY_CODE_PROVIDER_NAME] = { type: 'xycode', apiKey: '' };
           return { defaultModel: 'xy-code/workspace-a-only', defaultThinking: true };
         },
       },
@@ -1065,7 +1065,7 @@ describe('XYCodeOAuthToolkit', () => {
     ) as unknown as typeof fetch;
 
     const toolkit = new XYCodeOAuthToolkit({
-      homeDir: join('/tmp', 'kimi-oauth-toolkit-test'),
+      homeDir: join('/tmp', 'xycode-oauth-toolkit-test'),
       identity: TEST_IDENTITY,
       storage,
       fetchImpl,
@@ -1137,7 +1137,7 @@ describe('XYCodeOAuthToolkit', () => {
     vi.stubGlobal('fetch', fetchImpl);
 
     const toolkit = new XYCodeOAuthToolkit({
-      homeDir: join('/tmp', 'kimi-oauth-toolkit-test'),
+      homeDir: join('/tmp', 'xycode-oauth-toolkit-test'),
       identity: TEST_IDENTITY,
       storage,
       fetchImpl,
@@ -1195,7 +1195,7 @@ describe('XYCodeOAuthToolkit', () => {
       vi.stubGlobal('fetch', fetchImpl);
 
       const toolkit = new XYCodeOAuthToolkit({
-        homeDir: join('/tmp', 'kimi-oauth-toolkit-test'),
+        homeDir: join('/tmp', 'xycode-oauth-toolkit-test'),
         identity: TEST_IDENTITY,
         storage,
         fetchImpl,
@@ -1254,7 +1254,7 @@ describe('XYCodeOAuthToolkit', () => {
     vi.stubGlobal('fetch', fetchImpl);
 
     const toolkit = new XYCodeOAuthToolkit({
-      homeDir: join('/tmp', 'kimi-oauth-toolkit-test'),
+      homeDir: join('/tmp', 'xycode-oauth-toolkit-test'),
       identity: TEST_IDENTITY,
       storage,
       fetchImpl,
@@ -1316,7 +1316,7 @@ describe('XYCodeOAuthToolkit', () => {
     vi.stubGlobal('fetch', fetchImpl);
 
     const toolkit = new XYCodeOAuthToolkit({
-      homeDir: join('/tmp', 'kimi-oauth-toolkit-test'),
+      homeDir: join('/tmp', 'xycode-oauth-toolkit-test'),
       identity: TEST_IDENTITY,
       storage,
       fetchImpl,
@@ -1370,7 +1370,7 @@ describe('XYCodeOAuthToolkit', () => {
     vi.stubGlobal('fetch', fetchImpl);
 
     const toolkit = new XYCodeOAuthToolkit({
-      homeDir: join('/tmp', 'kimi-oauth-toolkit-test'),
+      homeDir: join('/tmp', 'xycode-oauth-toolkit-test'),
       identity: TEST_IDENTITY,
       storage,
       fetchImpl,
@@ -1432,7 +1432,7 @@ describe('XYCodeOAuthToolkit', () => {
       vi.stubGlobal('fetch', fetchImpl);
 
       const toolkit = new XYCodeOAuthToolkit({
-        homeDir: join('/tmp', 'kimi-oauth-toolkit-test'),
+        homeDir: join('/tmp', 'xycode-oauth-toolkit-test'),
         identity: TEST_IDENTITY,
         storage,
         fetchImpl,
@@ -1501,7 +1501,7 @@ describe('XYCodeOAuthToolkit', () => {
     vi.stubGlobal('fetch', fetchImpl);
 
     const toolkit = new XYCodeOAuthToolkit({
-      homeDir: join('/tmp', 'kimi-oauth-toolkit-test'),
+      homeDir: join('/tmp', 'xycode-oauth-toolkit-test'),
       identity: TEST_IDENTITY,
       storage,
       fetchImpl,
@@ -1518,7 +1518,7 @@ describe('XYCodeOAuthToolkit', () => {
     expect(switchErr.oauthError).toBe('REASON_BUSINESS_MEMBER_REMOVED');
     expect(switchErr.revokedScope).toBe('target');
     expect(switchErr.committed).toBe(false);
-    expect(grantTypes).toEqual(['urn:kimi:params:oauth:grant-type:workspace_switch']);
+    expect(grantTypes).toEqual(['urn:xycode:params:oauth:grant-type:workspace_switch']);
     expect(workspaceAuthHeaders).toEqual(['Bearer expired-business-a-access']);
     expect(saveSpy).not.toHaveBeenCalled();
     await expect(storage.load('xy-code')).resolves.toEqual(expiredToken);
@@ -1552,7 +1552,7 @@ describe('XYCodeOAuthToolkit', () => {
     vi.stubGlobal('fetch', fetchImpl);
 
     const toolkit = new XYCodeOAuthToolkit({
-      homeDir: join('/tmp', 'kimi-oauth-toolkit-test'),
+      homeDir: join('/tmp', 'xycode-oauth-toolkit-test'),
       identity: TEST_IDENTITY,
       storage,
       fetchImpl,
@@ -1608,7 +1608,7 @@ describe('XYCodeOAuthToolkit', () => {
       vi.stubGlobal('fetch', fetchImpl);
 
       const toolkit = new XYCodeOAuthToolkit({
-        homeDir: join('/tmp', 'kimi-oauth-toolkit-test'),
+        homeDir: join('/tmp', 'xycode-oauth-toolkit-test'),
         identity: TEST_IDENTITY,
         storage,
         fetchImpl,

@@ -14,7 +14,7 @@ export interface StoredPanelSnapshot {
 }
 
 export type PanelStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem' | 'key' | 'length'>;
-const PREFIX = 'kimi-web.panel-tabs.v1:';
+const PREFIX = 'xycode-web.panel-tabs.v1:';
 const GLOBAL_STORAGE_LIMIT = 1024 * 1024;
 const SNAPSHOT_COUNT_LIMIT = 100;
 const destroyedListeners = new Set<(key: string) => void>();

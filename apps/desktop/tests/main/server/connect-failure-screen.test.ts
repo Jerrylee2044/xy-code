@@ -5,8 +5,8 @@ import type { MainWindow } from '../../../src/main/window/main-window';
 const mocks = vi.hoisted(() => ({ error: vi.fn() }));
 
 vi.mock('electron', () => ({ app: { isPackaged: false } }));
-vi.mock('@xy-code/xy-code-sdk', () => ({ resolveXYCodeHome: vi.fn(() => '/tmp/kimi') }));
-vi.mock('@xy-code/kap-server', () => ({ serverTokenPath: vi.fn(() => '/tmp/kimi/server-token') }));
+vi.mock('@xy-code/xy-code-sdk', () => ({ resolveXYCodeHome: vi.fn(() => '/tmp/xycode') }));
+vi.mock('@xy-code/kap-server', () => ({ serverTokenPath: vi.fn(() => '/tmp/xycode/server-token') }));
 vi.mock('../../../src/main/server/embedded-server', () => ({ startDesktopServer: vi.fn() }));
 vi.mock('../../../src/main/server/server-auth', () => ({
   desktopServerSecret: vi.fn(() => 'secret'),
@@ -39,7 +39,7 @@ vi.mock('../../../src/main/app/screens', () => ({
   waitingHtml: vi.fn(() => 'waiting'),
 }));
 vi.mock('../../../src/main/diagnostics/log', () => ({
-  diagnosticRoots: vi.fn(() => ({ mainLogPath: '/tmp/kimi/desktop.log', serverLogPath: '/tmp/kimi/server.log' })),
+  diagnosticRoots: vi.fn(() => ({ mainLogPath: '/tmp/xycode/desktop.log', serverLogPath: '/tmp/xycode/server.log' })),
   log: { info: vi.fn(), warn: vi.fn(), error: mocks.error },
   logStartup: vi.fn(),
   redactUrlForLog: vi.fn((url: string) => url),
@@ -76,7 +76,7 @@ describe('connect failure screen', () => {
       await vi.waitFor(() => expect(loadURL).toHaveBeenCalledTimes(2));
       await new Promise<void>((resolve) => setImmediate(resolve));
       expect(unhandled).not.toHaveBeenCalled();
-      expect(mocks.error).toHaveBeenCalledWith('[kimi-desktop] startup failure screen load failed', failureScreenFailure);
+      expect(mocks.error).toHaveBeenCalledWith('[xycode-desktop] startup failure screen load failed', failureScreenFailure);
     } finally {
       process.removeListener('unhandledRejection', onUnhandled);
     }

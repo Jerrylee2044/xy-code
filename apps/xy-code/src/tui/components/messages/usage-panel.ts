@@ -140,9 +140,9 @@ function buildManagedUsageSection(
     out.push(`  ${muted(label)}  ${barColoured}  ${value(pct.padEnd(pctWidth, ' '))}${resetStr}`);
     const breakdown = row.breakdown;
     if (breakdown !== undefined) {
-      const kimi = Math.round(safeUsageRatio(breakdown.xyCodeRatio) * 100);
+      const xycode = Math.round(safeUsageRatio(breakdown.xyCodeRatio) * 100);
       const code = Math.round(safeUsageRatio(breakdown.codeRatio) * 100);
-      out.push(`  ${' '.repeat(labelWidth)}  ${muted(`kimi ${String(kimi)}% · code ${String(code)}%`)}`);
+      out.push(`  ${' '.repeat(labelWidth)}  ${muted(`xycode ${String(xycode)}% · code ${String(code)}%`)}`);
     }
   }
   return out;

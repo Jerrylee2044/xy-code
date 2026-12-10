@@ -554,7 +554,7 @@ describe('ToolManager SkillTool workspace refresh', () => {
   let tools: IAgentToolRegistryService;
 
   beforeEach(async () => {
-    tmp = await mkdtemp(join(tmpdir(), 'kimi-core-skill-tool-refresh-'));
+    tmp = await mkdtemp(join(tmpdir(), 'xycode-core-skill-tool-refresh-'));
     const workDir = join(tmp, 'work');
     const skillDir = join(workDir, '.xy-code', 'skills', 'review');
     await mkdir(skillDir, { recursive: true });

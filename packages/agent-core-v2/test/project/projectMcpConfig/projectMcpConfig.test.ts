@@ -78,8 +78,8 @@ describe('WorkspaceMcpConfigService', () => {
   let invalidate: Mock<(source: object | undefined, serverName: string, serverUrl: string | URL) => Promise<void>>;
 
   beforeEach(() => {
-    cwd = mkdtempSync(join(tmpdir(), 'kimi-workspace-mcp-config-cwd-'));
-    homeDir = mkdtempSync(join(tmpdir(), 'kimi-workspace-mcp-config-home-'));
+    cwd = mkdtempSync(join(tmpdir(), 'xycode-workspace-mcp-config-cwd-'));
+    homeDir = mkdtempSync(join(tmpdir(), 'xycode-workspace-mcp-config-home-'));
     disposables = new DisposableStore();
     watchFires.clear();
     pluginServers = {};
@@ -566,7 +566,7 @@ describe('WorkspaceMcpConfigService', () => {
       });
 
       trusted = true;
-      cwd = mkdtempSync(join(tmpdir(), 'kimi-workspace-mcp-config-cwd-b-'));
+      cwd = mkdtempSync(join(tmpdir(), 'xycode-workspace-mcp-config-cwd-b-'));
       await writeProjectConfig({ alpha: config });
       const serviceB = createService(undefined, undefined, undefined, oauth);
       await serviceB.ready;
@@ -609,7 +609,7 @@ describe('WorkspaceMcpConfigService', () => {
       releaseTrust();
       await serviceA.ready;
 
-      cwd = mkdtempSync(join(tmpdir(), 'kimi-workspace-mcp-config-cwd-b-'));
+      cwd = mkdtempSync(join(tmpdir(), 'xycode-workspace-mcp-config-cwd-b-'));
       await writeProjectConfig({ alpha: config });
       const serviceB = createService(undefined, undefined, undefined, oauth);
       await serviceB.ready;
@@ -808,7 +808,7 @@ describe('WorkspaceMcpConfigService', () => {
     await service.ready;
     expect(service.servers()).toEqual({ first: stdioConfig('first') });
     Object.defineProperty(primaryDirs, 'primary', { get: () => cwd });
-    const next = mkdtempSync(join(tmpdir(), 'kimi-workspace-mcp-config-next-'));
+    const next = mkdtempSync(join(tmpdir(), 'xycode-workspace-mcp-config-next-'));
     try {
       cwd = next;
       await writeProjectConfig({ second: stdioConfig('second') });
@@ -855,7 +855,7 @@ describe('WorkspaceMcpConfigService', () => {
       },
     );
     const service = createService();
-    const next = mkdtempSync(join(tmpdir(), 'kimi-workspace-mcp-config-next-'));
+    const next = mkdtempSync(join(tmpdir(), 'xycode-workspace-mcp-config-next-'));
     try {
       await initialStarted;
       Object.defineProperty(primaryDirs, 'primary', { get: () => cwd });

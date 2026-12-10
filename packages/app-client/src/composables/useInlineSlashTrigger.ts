@@ -1,7 +1,7 @@
 import { ref } from 'vue';
 import { safeGetString, safeSetString } from '@xy-code/app-core/lib';
 
-const KEY_INLINE_SLASH_TRIGGER = 'kimi-web.inline-slash-trigger';
+const KEY_INLINE_SLASH_TRIGGER = 'xycode-web.inline-slash-trigger';
 
 function parseInlineSlashTrigger(raw: string | null): boolean {
   return raw !== '0';

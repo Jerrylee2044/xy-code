@@ -24,7 +24,7 @@ describe('agent download location', () => {
 
   it('falls back to the XY Code home when Downloads access is denied', () => {
     expect(resolveAgentDownloadLocation({ access: 'denied', downloads: '/Users/me/Downloads', env: {} })).toEqual({ path: join(homedir(), '.xy-code', 'browser', 'downloads'), custom: false, fallback: true, access: 'denied' });
-    expect(resolveAgentDownloadLocation({ access: 'denied', downloads: '/Users/me/Downloads', env: { XY_CODE_HOME: '/opt/kimi' } }).path).toBe(join('/opt/kimi', 'browser', 'downloads'));
+    expect(resolveAgentDownloadLocation({ access: 'denied', downloads: '/Users/me/Downloads', env: { XY_CODE_HOME: '/opt/xycode' } }).path).toBe(join('/opt/xycode', 'browser', 'downloads'));
     expect(agentDownloadFallbackDirectory({ XY_CODE_HOME: '' })).toBe(join(homedir(), '.xy-code', 'browser', 'downloads'));
   });
 

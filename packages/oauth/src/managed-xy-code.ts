@@ -13,7 +13,7 @@ export const XY_CODE_PROVIDER_NAME = 'managed:xy-code';
 export const XY_CODE_OAUTH_KEY = 'oauth/xy-code';
 const XY_CODE_SCOPED_OAUTH_KEY_PREFIX = 'oauth/xy-code-env-';
 
-export type ManagedXYCodeProtocol = 'kimi' | 'anthropic' | 'openai_responses';
+export type ManagedXYCodeProtocol = 'xycode' | 'anthropic' | 'openai_responses';
 
 export function parseModelProtocol(value: unknown): ManagedXYCodeProtocol | undefined {
   if (value === 'anthropic') return 'anthropic';
@@ -593,7 +593,7 @@ export function applyManagedXYCodeConfig(
   const existingProvider = config.providers[XY_CODE_PROVIDER_NAME];
   const displayName = isRecord(existingProvider) ? existingProvider['displayName'] : undefined;
   config.providers[XY_CODE_PROVIDER_NAME] = {
-    type: 'kimi',
+    type: 'xycode',
     baseUrl,
     apiKey: '',
     oauth,

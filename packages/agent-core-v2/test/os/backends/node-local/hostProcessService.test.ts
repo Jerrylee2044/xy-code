@@ -142,7 +142,7 @@ describe('HostProcessService', () => {
 
   it.skipIf(process.platform !== 'win32')('executes a batch script resolved from PATH', async () => {
     const svc = ix.get(IHostProcessService);
-    const dir = await mkdtemp(nativeJoin(tmpdir(), 'kimi-spawn-cmd-'));
+    const dir = await mkdtemp(nativeJoin(tmpdir(), 'xycode-spawn-cmd-'));
     try {
       await writeFile(nativeJoin(dir, 'echo-args.cmd'), '@echo %*\r\n');
       const proc = await svc.spawn('echo-args', ['hello', 'a b'], { env: { PATH: dir } });
@@ -273,7 +273,7 @@ describe('HostProcessService on Windows', () => {
   });
 
   it('delegates spawning to cross-spawn with env and cwd forwarded', async () => {
-    const dir = await mkdtemp(nativeJoin(tmpdir(), 'kimi-spawn-cmd-'));
+    const dir = await mkdtemp(nativeJoin(tmpdir(), 'xycode-spawn-cmd-'));
     try {
       const { HostProcessService: WindowsHostProcessService } = await import(
         '#/os/backends/node-local/hostProcessService'

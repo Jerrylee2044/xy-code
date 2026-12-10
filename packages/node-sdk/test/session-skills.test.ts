@@ -40,8 +40,8 @@ afterEach(async () => {
 describe('Session skills', () => {
   it('submits multiple skills with a prompt as one grouped turn', async () => {
     scrubConfigEnv();
-    const homeDir = await makeTempDir(tempDirs, 'kimi-sdk-skills-home-');
-    const workDir = await makeTempDir(tempDirs, 'kimi-sdk-skills-work-');
+    const homeDir = await makeTempDir(tempDirs, 'xycode-sdk-skills-home-');
+    const workDir = await makeTempDir(tempDirs, 'xycode-sdk-skills-work-');
     await writeSkill(workDir, 'review', [
       '---',
       'name: review',
@@ -87,9 +87,9 @@ describe('Session skills', () => {
   });
 
   it('lists and activates same-name variants through an explicit path', async () => {
-    const homeDir = await makeTempDir(tempDirs, 'kimi-sdk-skills-home-');
-    const workDir = await makeTempDir(tempDirs, 'kimi-sdk-skills-work-');
-    const additionalDir = await makeTempDir(tempDirs, 'kimi-sdk-skills-additional-');
+    const homeDir = await makeTempDir(tempDirs, 'xycode-sdk-skills-home-');
+    const workDir = await makeTempDir(tempDirs, 'xycode-sdk-skills-work-');
+    const additionalDir = await makeTempDir(tempDirs, 'xycode-sdk-skills-additional-');
     await writeSkill(workDir, 'review', [
       '---',
       'name: review',
@@ -117,7 +117,7 @@ describe('Session skills', () => {
       const variants = (await session.listSkills()).filter((skill) => skill.name === 'review');
       expect(variants).toHaveLength(2);
       const secondary = variants.find((skill) => skill.path.includes(slashPathOf(additionalDir)))!;
-      expect(secondary.workspaceDir).toContain('kimi-sdk-skills-additional-');
+      expect(secondary.workspaceDir).toContain('xycode-sdk-skills-additional-');
       const activated = waitForSDKEvent(session, (event) => event.type === 'skill.activated');
 
       await session.activateSkill('review', undefined, { path: secondary.path });
@@ -144,9 +144,9 @@ describe('Session skills', () => {
   });
 
   it('does not merge skills from session-only additional dirs', async () => {
-    const homeDir = await makeTempDir(tempDirs, 'kimi-sdk-skills-home-');
-    const workDir = await makeTempDir(tempDirs, 'kimi-sdk-skills-work-');
-    const additionalDir = await makeTempDir(tempDirs, 'kimi-sdk-skills-additional-');
+    const homeDir = await makeTempDir(tempDirs, 'xycode-sdk-skills-home-');
+    const workDir = await makeTempDir(tempDirs, 'xycode-sdk-skills-work-');
+    const additionalDir = await makeTempDir(tempDirs, 'xycode-sdk-skills-additional-');
     await writeSkill(additionalDir, 'session-only', [
       '---',
       'name: session-only',
@@ -179,8 +179,8 @@ describe('Session skills', () => {
   });
 
   it('lists session skills without exposing content', async () => {
-    const homeDir = await makeTempDir(tempDirs, 'kimi-sdk-skills-home-');
-    const workDir = await makeTempDir(tempDirs, 'kimi-sdk-skills-work-');
+    const homeDir = await makeTempDir(tempDirs, 'xycode-sdk-skills-home-');
+    const workDir = await makeTempDir(tempDirs, 'xycode-sdk-skills-work-');
     await writeSkill(workDir, 'review', [
       '---',
       'name: review',
@@ -212,8 +212,8 @@ describe('Session skills', () => {
   });
 
   it('activates a skill through core and emits the public skill event', async () => {
-    const homeDir = await makeTempDir(tempDirs, 'kimi-sdk-skills-home-');
-    const workDir = await makeTempDir(tempDirs, 'kimi-sdk-skills-work-');
+    const homeDir = await makeTempDir(tempDirs, 'xycode-sdk-skills-home-');
+    const workDir = await makeTempDir(tempDirs, 'xycode-sdk-skills-work-');
     await writeSkill(workDir, 'review', [
       '---',
       'name: review',
@@ -276,9 +276,9 @@ describe('Session skills', () => {
   });
 
   it('resolves user brand skills from XY_CODE_HOME, not the OS home', async () => {
-    const homeDir = await makeTempDir(tempDirs, 'kimi-sdk-skills-home-');
-    const processHome = await makeTempDir(tempDirs, 'kimi-sdk-skills-process-home-');
-    const workDir = await makeTempDir(tempDirs, 'kimi-sdk-skills-work-');
+    const homeDir = await makeTempDir(tempDirs, 'xycode-sdk-skills-home-');
+    const processHome = await makeTempDir(tempDirs, 'xycode-sdk-skills-process-home-');
+    const workDir = await makeTempDir(tempDirs, 'xycode-sdk-skills-work-');
     vi.stubEnv('HOME', processHome);
     vi.stubEnv('XY_CODE_HOME', homeDir);
     await writeLegacyUserSkill(processHome, 'sdk-real-home-only', 'SDK real home skill');
@@ -412,8 +412,8 @@ describe('Session skills', () => {
 
 describe('XYCodeHarness workspace skills', () => {
   it('returns project skills when no session exists', async () => {
-    const homeDir = await makeTempDir(tempDirs, 'kimi-sdk-workspace-skills-home-');
-    const workDir = await makeTempDir(tempDirs, 'kimi-sdk-workspace-skills-work-');
+    const homeDir = await makeTempDir(tempDirs, 'xycode-sdk-workspace-skills-home-');
+    const workDir = await makeTempDir(tempDirs, 'xycode-sdk-workspace-skills-work-');
     await writeSkill(workDir, 'workspace-review', [
       '---',
       'name: workspace-review',
@@ -439,7 +439,7 @@ describe('XYCodeHarness workspace skills', () => {
   });
 
   it('preserves the core error when workDir is empty', async () => {
-    const homeDir = await makeTempDir(tempDirs, 'kimi-sdk-workspace-skills-home-');
+    const homeDir = await makeTempDir(tempDirs, 'xycode-sdk-workspace-skills-home-');
     const harness = createXYCodeHarness({ homeDir, identity: TEST_IDENTITY });
 
     try {
@@ -454,7 +454,7 @@ describe('XYCodeHarness workspace skills', () => {
   });
 
   it('preserves the core error when workDir is not a string', async () => {
-    const homeDir = await makeTempDir(tempDirs, 'kimi-sdk-workspace-skills-home-');
+    const homeDir = await makeTempDir(tempDirs, 'xycode-sdk-workspace-skills-home-');
     const harness = createXYCodeHarness({ homeDir, identity: TEST_IDENTITY });
 
     try {

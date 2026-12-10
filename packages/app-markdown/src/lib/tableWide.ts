@@ -7,8 +7,8 @@ export const TABLE_WIDE_CLASS = 'md-table-wide';
 export const TABLE_TOGGLE_CLASS = 'md-table-toggle';
 export const TABLE_COPY_CLASS = 'md-table-copy';
 export const TABLE_ACTIONS_CLASS = 'md-table-actions';
-export const TABLE_LAYOUT_EVENT = 'kimi-table-layout';
-export const TABLE_TOGGLE_EVENT = 'kimi-table-toggle';
+export const TABLE_LAYOUT_EVENT = 'xycode-table-layout';
+export const TABLE_TOGGLE_EVENT = 'xycode-table-toggle';
 
 export interface TableWideToggleLabels {
   widen: string;

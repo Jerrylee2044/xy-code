@@ -19,7 +19,7 @@ vi.mock('#/utils/cache-hint-config', () => ({
 
 const CONFIG: CacheHintConfig = {
   version: 1,
-  config: { 'kimi-k2': { min_tokens_to_hint: 100000, cache_duration: 600 } },
+  config: { 'xycode-k2': { min_tokens_to_hint: 100000, cache_duration: 600 } },
 };
 
 function makeHost(
@@ -34,7 +34,7 @@ function makeHost(
     editorReplacementMounted: false,
     appState: {
       model: 'k2',
-      availableModels: { k2: { model: 'kimi-k2', provider: 'managed:xy-code' } },
+      availableModels: { k2: { model: 'xycode-k2', provider: 'managed:xy-code' } },
       availableProviders: { 'managed:xy-code': { oauth: { key: 'xy-code' } } },
       sessionId: 's1',
       streamingPhase: 'idle',
@@ -90,7 +90,7 @@ function uploadedExtraction(fileId: string, byte: number): ExtractionResult {
       { type: 'text', text: `<image path="${path}"></image>` },
       {
         type: 'image_url',
-        imageUrl: { url: `kimi-file://${fileId}?path=${encodeURIComponent(path)}` },
+        imageUrl: { url: `xycode-file://${fileId}?path=${encodeURIComponent(path)}` },
       },
     ],
     hasMedia: true,
@@ -516,7 +516,7 @@ describe('CacheHintController scenario 2 (idle submit)', () => {
     peekMock.mockReturnValue(CONFIG);
     const attachFile = fails
       ? vi.fn().mockRejectedValue(new Error('disk full'))
-      : vi.fn().mockResolvedValue('kimi-file://f_original');
+      : vi.fn().mockResolvedValue('xycode-file://f_original');
     const { host, state } = makeHost();
     vi.mocked(host.createNewSession).mockImplementation(async () => {
       state.appState.sessionId = 's2';
@@ -545,7 +545,7 @@ describe('CacheHintController scenario 2 (idle submit)', () => {
       expect(host.restoreInputText).toHaveBeenCalledWith('describe image', undefined);
     } else {
       expect(vi.mocked(host.sendNormalUserInput).mock.calls[0]?.[1]?.parts).toContainEqual({
-        type: 'text', text: expect.stringContaining('kimi-file://f_original'),
+        type: 'text', text: expect.stringContaining('xycode-file://f_original'),
       });
     }
   });

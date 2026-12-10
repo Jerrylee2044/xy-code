@@ -51,7 +51,7 @@ const XY_CODE_IMAGE_POLICY: ProviderImagePolicy = {
 };
 
 export function providerImagePolicy(provider?: string): ProviderImagePolicy {
-  return provider === 'kimi' ? XY_CODE_IMAGE_POLICY : BASELINE_IMAGE_POLICY;
+  return provider === 'xycode' ? XY_CODE_IMAGE_POLICY : BASELINE_IMAGE_POLICY;
 }
 
 export function mediaUrlOf(part: MediaPart): string {

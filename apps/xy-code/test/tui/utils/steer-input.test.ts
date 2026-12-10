@@ -9,7 +9,7 @@ import { combineSteerInput } from '#/tui/utils/steer-input';
 describe('combineSteerInput', () => {
   const refPart = {
     type: 'image_url',
-    imageUrl: { url: 'kimi-file://f_1?path=%2Fcache%2Ff_1.png' },
+    imageUrl: { url: 'xycode-file://f_1?path=%2Fcache%2Ff_1.png' },
   } as const;
 
   it('keeps a bare daemon-ref part intact while merging the surrounding text', () => {
@@ -52,7 +52,7 @@ describe('combineSteerInput', () => {
   ])('drops the separator $name', ({ first, head }) => {
     const refPart2 = {
       type: 'image_url',
-      imageUrl: { url: 'kimi-file://f_2?path=%2Fcache%2Ff_2.png' },
+      imageUrl: { url: 'xycode-file://f_2?path=%2Fcache%2Ff_2.png' },
     } as const;
     const result = combineSteerInput([first, { text: '', parts: [refPart2] }]);
     expect(result).toEqual([...head, refPart, refPart2]);

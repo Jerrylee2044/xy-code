@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { xyCodeOpenAIProtocol } from '#/llm/builtin/provider/kimi/protocol';
+import { xyCodeOpenAIProtocol } from '#/llm/builtin/provider/xycode/protocol';
 import { openAIProtocol } from '#/llm/builtin/protocol/openai/index';
 import { createAssistantMessage } from '#/llm/message';
 import type { LlmModelSpec, LlmRequestModel, ModelThinkingMetadata } from '#/llm/request';

@@ -73,8 +73,8 @@ let workDir: string;
 
 beforeEach(async () => {
   disposables = new DisposableStore();
-  homeDir = await mkdtemp(join(tmpdir(), 'kimi-reminder-home-'));
-  workDir = await mkdtemp(join(tmpdir(), 'kimi-reminder-work-'));
+  homeDir = await mkdtemp(join(tmpdir(), 'xycode-reminder-home-'));
+  workDir = await mkdtemp(join(tmpdir(), 'xycode-reminder-work-'));
   await mkdir(join(workDir, '.git'));
 });
 
@@ -422,7 +422,7 @@ describe('agentsMdReminder path-carrying tools', () => {
     const h = createHarness();
     const subDir = join(workDir, 'packages', 'kap-server');
     const dotXYCode = normalize(join(subDir, '.xy-code', 'AGENTS.md'));
-    await writeAgentsMd(join(subDir, '.xy-code'), 'dot kimi instructions');
+    await writeAgentsMd(join(subDir, '.xy-code'), 'dot xycode instructions');
     const plain = await writeAgentsMd(subDir);
 
     const result = await fire(h, didCtx('Read', { path: join(subDir, 'index.ts') }));
@@ -1055,7 +1055,7 @@ describe('agentsMdReminder probing boundaries', () => {
 
   it('probes only the immediate directory outside any project', async () => {
     const h = createHarness();
-    const outside = await mkdtemp(join(tmpdir(), 'kimi-reminder-outside-'));
+    const outside = await mkdtemp(join(tmpdir(), 'xycode-reminder-outside-'));
     const outerAgentsMd = await writeAgentsMd(outside, 'outer instructions');
     const leaf = join(outside, 'leaf');
     const leafAgentsMd = await writeAgentsMd(leaf, 'leaf instructions');
@@ -1074,7 +1074,7 @@ describe('agentsMdReminder probing boundaries', () => {
 
   it('discovers a symlinked directory through the link at its lexical address', async () => {
     const h = createHarness();
-    const target = await mkdtemp(join(tmpdir(), 'kimi-reminder-target-'));
+    const target = await mkdtemp(join(tmpdir(), 'xycode-reminder-target-'));
     const targetAgentsMd = await writeAgentsMd(target, 'target instructions');
     await symlink(target, join(workDir, 'link'));
 

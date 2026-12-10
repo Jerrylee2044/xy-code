@@ -9,7 +9,7 @@ export type ScreenLocale = 'en' | 'zh';
 export type ScreenAction = 'retry-connection' | 'export-diagnostics' | 'open-logs-folder' | 'restart-app';
 export type StartupStage = 'preparing' | 'server' | 'loading';
 
-export const SCREEN_ACTION_PREFIX = 'kimi-screen-action:';
+export const SCREEN_ACTION_PREFIX = 'xycode-screen-action:';
 const SCREEN_ACTIONS: readonly ScreenAction[] = ['retry-connection', 'export-diagnostics', 'open-logs-folder', 'restart-app'];
 const FAILURE_ACTIONS: readonly ScreenAction[] = SCREEN_ACTIONS;
 const SLOW_STARTUP_ACTIONS: readonly ScreenAction[] = ['export-diagnostics', 'open-logs-folder', 'restart-app'];
@@ -190,7 +190,7 @@ function screenStyle(): string {
     .spinner {
       width: 24px; height: 24px; border-radius: 50%;
       border: 2px solid ${palette.line}; border-top-color: ${palette.muted};
-      animation: kimi-screen-spin 0.9s linear infinite;
+      animation: xycode-screen-spin 0.9s linear infinite;
     }
     .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
     .action {
@@ -201,7 +201,7 @@ function screenStyle(): string {
     .action:hover { background: ${palette.fillHover}; }
     .slow { display: none; flex-direction: column; align-items: center; gap: 12px; margin-top: 8px; }
     body.is-slow .slow { display: flex; }
-    @keyframes kimi-screen-spin { to { transform: rotate(360deg); } }
+    @keyframes xycode-screen-spin { to { transform: rotate(360deg); } }
     @media (prefers-reduced-motion: reduce) {
       .spinner { animation: none; }
     }
@@ -224,7 +224,7 @@ export function startupHtml(options: { icon: string | null; stage: StartupStage;
       ${actionLinks(locale, SLOW_STARTUP_ACTIONS)}
     </div>
     <script>
-      window.__kimiStartupStage = (text) => { document.getElementById('stage').textContent = text; };
+      window.__xycodeStartupStage = (text) => { document.getElementById('stage').textContent = text; };
       setTimeout(() => document.body.classList.add('is-slow'), ${Math.max(0, Math.round(options.slowAfterMs))});
     </script>`;
 }

@@ -44,7 +44,7 @@ afterEach(async () => {
 });
 
 async function createReplayRig(): Promise<ReplayRig> {
-  const rootDir = await mkdtemp(join(tmpdir(), "kimi-vscode-replay-"));
+  const rootDir = await mkdtemp(join(tmpdir(), "xycode-vscode-replay-"));
   const homeDir = join(rootDir, "home");
   const workDir = join(rootDir, "workspace");
   await Promise.all([mkdir(homeDir), mkdir(workDir)]);
@@ -57,7 +57,7 @@ async function createReplayRig(): Promise<ReplayRig> {
   await harness.setConfig({
     providers: {
       local: {
-        type: "kimi",
+        type: "xycode",
         baseUrl: provider.baseUrl,
         apiKey: "sk-test",
       },

@@ -11,10 +11,10 @@ export interface MarketplacePlugin {
   readonly skill: { readonly name: string; readonly description: string; readonly body: string };
 }
 
-export function publishPlugin(kimi: PluginArchives, plugin: MarketplacePlugin): Readonly<Record<string, unknown>> {
+export function publishPlugin(xycode: PluginArchives, plugin: MarketplacePlugin): Readonly<Record<string, unknown>> {
   const version = '1.0.0';
   const { skill } = plugin;
-  const archive = kimi.pluginArchive(
+  const archive = xycode.pluginArchive(
     `${plugin.id}-${version}.zip`,
     zipArchive({
       'xy-code.plugin.json': JSON.stringify({ name: plugin.id, version, skills: ['./skills'], interface: { displayName: plugin.displayName } }),

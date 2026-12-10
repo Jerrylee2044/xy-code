@@ -19,7 +19,7 @@ Alternative channel:
 
 ## What to Include
 
-- Affected version (output of `kimi --version`)
+- Affected version (output of `xycode --version`)
 - Reproduction steps
 - Impact assessment
 - Any suggested mitigation

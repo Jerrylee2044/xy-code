@@ -202,7 +202,7 @@ describe('StdioMcpClient', () => {
   }, 15000);
 
   it('uses defaultCwd when config.cwd is omitted', async () => {
-    const cwd = mkdtempSync(join(tmpdir(), 'kimi-mcp-default-cwd-'));
+    const cwd = mkdtempSync(join(tmpdir(), 'xycode-mcp-default-cwd-'));
     const client = createClient(
       {
         transport: 'stdio',
@@ -222,7 +222,7 @@ describe('StdioMcpClient', () => {
   }, 15000);
 
   it('prefers explicit config.cwd over defaultCwd', async () => {
-    const defaultCwd = mkdtempSync(join(tmpdir(), 'kimi-mcp-default-cwd-'));
+    const defaultCwd = mkdtempSync(join(tmpdir(), 'xycode-mcp-default-cwd-'));
     const configuredCwd = join(defaultCwd, 'configured');
     mkdirSync(configuredCwd);
     const client = createClient(
@@ -246,7 +246,7 @@ describe('StdioMcpClient', () => {
   }, 15000);
 
   it('resolves relative config.cwd from defaultCwd', async () => {
-    const defaultCwd = mkdtempSync(join(tmpdir(), 'kimi-mcp-relative-cwd-'));
+    const defaultCwd = mkdtempSync(join(tmpdir(), 'xycode-mcp-relative-cwd-'));
     const configuredCwd = join(defaultCwd, 'tools', 'mcp');
     mkdirSync(configuredCwd, { recursive: true });
     const client = createClient(
@@ -269,8 +269,8 @@ describe('StdioMcpClient', () => {
   }, 15000);
 
   it('allows explicit config.cwd outside defaultCwd', async () => {
-    const defaultCwd = mkdtempSync(join(tmpdir(), 'kimi-mcp-default-cwd-'));
-    const outsideCwd = mkdtempSync(join(tmpdir(), 'kimi-mcp-outside-cwd-'));
+    const defaultCwd = mkdtempSync(join(tmpdir(), 'xycode-mcp-default-cwd-'));
+    const outsideCwd = mkdtempSync(join(tmpdir(), 'xycode-mcp-outside-cwd-'));
     const client = createClient(
       {
         transport: 'stdio',
@@ -292,7 +292,7 @@ describe('StdioMcpClient', () => {
   }, 15000);
 
   it('roots a remote server at the target environment cwd instead of defaultCwd', async () => {
-    const base = mkdtempSync(join(tmpdir(), 'kimi-mcp-remote-cwd-'));
+    const base = mkdtempSync(join(tmpdir(), 'xycode-mcp-remote-cwd-'));
     const remoteCwd = join(base, 'target');
     const remoteHome = join(base, 'remote-home');
     const explicitCwd = join(base, 'explicit');
@@ -399,7 +399,7 @@ describe('StdioMcpClient', () => {
   }, 15000);
 
   it('captures recent stderr into a snapshot the manager can attach to errors', async () => {
-    const banner = `kimi-test-stderr-${Date.now()}`;
+    const banner = `xycode-test-stderr-${Date.now()}`;
     const client = createClient({
       transport: 'stdio',
       ...stderrThenExitServer(banner),
@@ -427,8 +427,8 @@ describe('StdioMcpClient', () => {
   }, 15000);
 
   it('notifies a session-evidence listener with hard evidence when the child exits after connect', async () => {
-    const banner = `kimi-test-crash-${Date.now()}`;
-    const signalDir = mkdtempSync(join(tmpdir(), 'kimi-mcp-exit-signal-'));
+    const banner = `xycode-test-crash-${Date.now()}`;
+    const signalDir = mkdtempSync(join(tmpdir(), 'xycode-mcp-exit-signal-'));
     const exitSignal = join(signalDir, 'exit');
     const client = createClient({
       transport: 'stdio',
@@ -460,7 +460,7 @@ describe('StdioMcpClient', () => {
   }, 15000);
 
   it.skipIf(process.platform === 'win32')('terminates a server that closes its stdout but keeps running', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'kimi-mcp-closed-stdout-'));
+    const dir = mkdtempSync(join(tmpdir(), 'xycode-mcp-closed-stdout-'));
     const startLog = join(dir, 'starts.jsonl');
     const closeSignal = join(dir, 'close');
     const client = createClient({
@@ -487,7 +487,7 @@ describe('StdioMcpClient', () => {
   }, 20000);
 
   it.skipIf(process.platform === 'win32')('terminates the processes a server leaves in its group when it exits', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'kimi-mcp-left-child-'));
+    const dir = mkdtempSync(join(tmpdir(), 'xycode-mcp-left-child-'));
     const exitSignal = join(dir, 'exit');
     const childLog = join(dir, 'children.jsonl');
     const client = createClient({
@@ -514,7 +514,7 @@ describe('StdioMcpClient', () => {
   }, 20000);
 
   it('buffers an early close and replays it on listener registration', async () => {
-    const banner = `kimi-test-early-${Date.now()}`;
+    const banner = `xycode-test-early-${Date.now()}`;
     const client = createClient({
       transport: 'stdio',
       ...crashAfterConnectServer({ code: 0, stderr: banner }),
@@ -855,7 +855,7 @@ describe('mergeStdioEnv', () => {
   });
 
   it('does not depend on a filesystem cwd fixture for env merging', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'kimi-mcp-env-'));
+    const dir = mkdtempSync(join(tmpdir(), 'xycode-mcp-env-'));
     await rm(dir, { recursive: true, force: true });
     expect(mergeStdioEnv(undefined, { PATH: dir })['PATH']).toBe(dir);
   });

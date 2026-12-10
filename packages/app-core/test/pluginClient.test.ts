@@ -20,7 +20,7 @@ function envelope(data: unknown, status = 200): Response {
 }
 
 const wirePlugin = {
-  id: 'kimi-cu',
+  id: 'xycode-cu',
   display_name: 'XYCode Computer Use',
   version: '0.4.18',
   enabled: true,
@@ -37,10 +37,10 @@ const wirePlugin = {
 };
 
 const wireEntry = {
-  id: 'kimi-cu',
+  id: 'xycode-cu',
   tier: 'official',
   display_name: 'XYCode Computer Use',
-  source: 'https://cdn.kimi.com/kimi-computer-use/latest/kimi-cu-plugin.zip',
+  source: 'https://cdn.xycode.com/xycode-computer-use/latest/xycode-cu-plugin.zip',
   installed: { version: '0.4.18', enabled: true },
 };
 
@@ -56,7 +56,7 @@ describe('DaemonXYCodeWebApi plugins', () => {
     expect(init.method).toBe('GET');
     expect(result).toHaveLength(1);
     expect(result[0]).toMatchObject({
-      id: 'kimi-cu',
+      id: 'xycode-cu',
       displayName: 'XYCode Computer Use',
       skillCount: 1,
       mcpServerCount: 1,
@@ -74,7 +74,7 @@ describe('DaemonXYCodeWebApi plugins', () => {
     const [url] = fetchMock.mock.calls[0] as [string];
     expect(url).toBe('http://test.local/api/v1/plugins/marketplace');
     expect(result[0]).toMatchObject({
-      id: 'kimi-cu',
+      id: 'xycode-cu',
       tier: 'official',
       displayName: 'XYCode Computer Use',
     });
@@ -99,7 +99,7 @@ describe('DaemonXYCodeWebApi plugins', () => {
     expect(url).toBe('http://test.local/api/v1/plugins');
     expect(init.method).toBe('POST');
     expect(JSON.parse(init.body as string)).toEqual({ source: 'https://cdn.example.test/p.zip' });
-    expect(result.id).toBe('kimi-cu');
+    expect(result.id).toBe('xycode-cu');
   });
 
   it('installPlugin POSTs snake_case marketplace identity, expected version and digest with an archive timeout', async () => {
@@ -125,28 +125,28 @@ describe('DaemonXYCodeWebApi plugins', () => {
 
   it('getPluginInfo GETs the installed plugin details', async () => {
     const wireCapabilities = {
-      skills: [{ name: 'kimi-cu', description: 'GUI automation' }],
+      skills: [{ name: 'xycode-cu', description: 'GUI automation' }],
       mcp_servers: [
-        { name: 'kimi-cu', runtime_name: 'plugin-kimi-cu:kimi-cu', enabled: true, transport: 'stdio' },
+        { name: 'xycode-cu', runtime_name: 'plugin-xycode-cu:xycode-cu', enabled: true, transport: 'stdio' },
       ],
     };
     const fetchMock = vi.fn().mockResolvedValue(envelope(wireCapabilities));
     vi.stubGlobal('fetch', fetchMock);
 
-    const result = await makeApi().getPluginInfo('kimi-cu');
+    const result = await makeApi().getPluginInfo('xycode-cu');
 
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
-    expect(url).toBe('http://test.local/api/v1/plugins/kimi-cu');
+    expect(url).toBe('http://test.local/api/v1/plugins/xycode-cu');
     expect(init.method).toBe('GET');
     expect(result).toEqual({
-      skills: [{ name: 'kimi-cu', displayName: undefined, description: 'GUI automation' }],
+      skills: [{ name: 'xycode-cu', displayName: undefined, description: 'GUI automation' }],
       mcpServers: [
         {
-          name: 'kimi-cu',
+          name: 'xycode-cu',
           displayName: undefined,
           description: undefined,
           iconUrl: undefined,
-          runtimeName: 'plugin-kimi-cu:kimi-cu',
+          runtimeName: 'plugin-xycode-cu:xycode-cu',
           enabled: true,
           transport: 'stdio',
           command: undefined,
@@ -191,13 +191,13 @@ describe('DaemonXYCodeWebApi plugins', () => {
     const fetchMock = vi.fn().mockImplementation(() => Promise.resolve(envelope({ ok: true })));
     vi.stubGlobal('fetch', fetchMock);
 
-    await makeApi().setPluginEnabled('kimi-cu', false);
-    await makeApi().setPluginEnabled('kimi-cu', true);
+    await makeApi().setPluginEnabled('xycode-cu', false);
+    await makeApi().setPluginEnabled('xycode-cu', true);
 
     const urls = fetchMock.mock.calls.map((c) => (c as [string])[0]);
     expect(urls).toEqual([
-      'http://test.local/api/v1/plugins/kimi-cu:disable',
-      'http://test.local/api/v1/plugins/kimi-cu:enable',
+      'http://test.local/api/v1/plugins/xycode-cu:disable',
+      'http://test.local/api/v1/plugins/xycode-cu:enable',
     ]);
   });
 
@@ -205,10 +205,10 @@ describe('DaemonXYCodeWebApi plugins', () => {
     const fetchMock = vi.fn().mockResolvedValue(envelope({ ok: true }));
     vi.stubGlobal('fetch', fetchMock);
 
-    await makeApi().removePlugin('kimi-cu');
+    await makeApi().removePlugin('xycode-cu');
 
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
-    expect(url).toBe('http://test.local/api/v1/plugins/kimi-cu:remove');
+    expect(url).toBe('http://test.local/api/v1/plugins/xycode-cu:remove');
     expect(init.method).toBe('POST');
   });
 });

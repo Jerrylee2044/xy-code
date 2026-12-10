@@ -5,7 +5,7 @@ import { expect, scenario } from '../../support/scenario';
 scenario(
   'signs a new install in to a XYCode account, chats with the model the account offers, and stays signed in after a restart',
   { xyCodeAccount: 'only' },
-  async ({ product, model, kimi }) => {
+  async ({ product, model, xycode }) => {
     model.script(say('Hello from your XYCode plan.'), say('Still signed in.'));
 
     await product.signIn();
@@ -20,9 +20,9 @@ scenario(
 
     const requests = model.requests('main');
     expect(requests).toHaveLength(2);
-    expect(requests.map((request) => request.view.model)).toEqual([kimi.modelName, kimi.modelName]);
+    expect(requests.map((request) => request.view.model)).toEqual([xycode.modelName, xycode.modelName]);
     expect(requests[1]?.texts('user').join('\n')).toContain('Hi there');
-    expect(kimi.signIns()).toHaveLength(1);
-    expect([...new Set(kimi.requests('model').map((request) => request.accessToken))]).toEqual([kimi.accessToken]);
+    expect(xycode.signIns()).toHaveLength(1);
+    expect([...new Set(xycode.requests('model').map((request) => request.accessToken))]).toEqual([xycode.accessToken]);
   },
 );

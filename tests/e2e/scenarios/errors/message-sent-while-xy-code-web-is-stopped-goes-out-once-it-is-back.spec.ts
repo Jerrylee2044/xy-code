@@ -11,11 +11,11 @@ function sentByUser(texts: readonly string[] | undefined): string[] {
 }
 
 scenario(
-  'refuses a message while kimi web is stopped and keeps it in the input; once kimi web runs again the open page reconnects by itself and the message goes out once',
+  'refuses a message while xycode web is stopped and keeps it in the input; once xycode web runs again the open page reconnects by itself and the message goes out once',
   {
     onlyOn: ['web'],
     reason:
-      'Only kimi web runs its server as a process of its own that the user can stop and start again while the page stays open; Desktop runs its server inside the app, and the terminal UI and ACP end the conversation with their process.',
+      'Only xycode web runs its server as a process of its own that the user can stop and start again while the page stays open; Desktop runs its server inside the app, and the terminal UI and ACP end the conversation with their process.',
   },
   async ({ product, model }) => {
     model.script(say('The deploy script looks fine.'), say('The rollback script looks fine too.'), say('The deploy script runs first.'));

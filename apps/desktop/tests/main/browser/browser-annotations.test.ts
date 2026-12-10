@@ -98,7 +98,7 @@ describe('browser annotation captures', () => {
     const marker = { style: { visibility: '' }, remove() {} };
     const target = { marker, element: { isConnected: true, getBoundingClientRect: () => ({ x: 10, y: 20, width: 100, height: 30 }) } };
     const context = {
-      __kimiBrowserAnnotations: { targets: new Map([['capture', target]]) }, scrollX: 0, scrollY: 0,
+      __xycodeBrowserAnnotations: { targets: new Map([['capture', target]]) }, scrollX: 0, scrollY: 0,
       requestAnimationFrame: vi.fn(() => 1), cancelAnimationFrame: vi.fn(),
       document: { createElement: () => ({ style: {}, dataset: {}, append() {}, remove() {} }), documentElement: { append() {} } },
     };
@@ -121,7 +121,7 @@ describe('browser annotation captures', () => {
     const element = { isConnected: true, getBoundingClientRect: () => bounds };
     const target = { element, marker: null as typeof marker | null };
     const context = {
-      __kimiBrowserAnnotations: { targets: new Map([['capture', target]]) }, scrollX: 0, scrollY: 0,
+      __xycodeBrowserAnnotations: { targets: new Map([['capture', target]]) }, scrollX: 0, scrollY: 0,
       requestAnimationFrame: (callback: () => void) => { frame = callback; return 1; },
       cancelAnimationFrame: () => { frame = undefined; },
       document: { createElement: () => marker, documentElement: { append() {} } },
@@ -155,7 +155,7 @@ describe('browser annotation captures', () => {
     const region = { element: null, target: { bounds: { x: 10, y: 20, width: 30, height: 40 } }, scrollX: 0, scrollY: 300, marker: null };
     const element = { element: { isConnected: true, getBoundingClientRect: () => ({ x: 5, y: 5, width: 10, height: 10 }) }, marker: null };
     const context = {
-      __kimiBrowserAnnotations: { targets: new Map<string, unknown>([['region', region], ['element', element]]) }, scrollX: 0, scrollY: 500,
+      __xycodeBrowserAnnotations: { targets: new Map<string, unknown>([['region', region], ['element', element]]) }, scrollX: 0, scrollY: 500,
       requestAnimationFrame: (callback: () => void) => { frame = callback; return 1; }, cancelAnimationFrame: () => { frame = undefined; },
       document: { createElement: () => { const marker = { style: {}, dataset: {}, append() {}, remove() {} }; markers.push(marker); return marker; }, documentElement: { append() {} } },
     };
@@ -176,7 +176,7 @@ describe('browser annotation captures', () => {
     const contents = new Contents();
     page(contents);
     const marker = { style: { visibility: '' } };
-    const context = { __kimiBrowserAnnotations: { targets: new Map([['old', { marker }]]) }, innerWidth: 800, innerHeight: 600, document: { createElement: () => ({ style: {}, setAttribute() {}, append() {}, remove() {} }), documentElement: { append() {} } } };
+    const context = { __xycodeBrowserAnnotations: { targets: new Map([['old', { marker }]]) }, innerWidth: 800, innerHeight: 600, document: { createElement: () => ({ style: {}, setAttribute() {}, append() {}, remove() {} }), documentElement: { append() {} } } };
     const execute = contents.executeJavaScriptInIsolatedWorld.getMockImplementation()!;
     contents.executeJavaScriptInIsolatedWorld.mockImplementation(async (world, scripts) => {
       if (scripts[0]!.code.includes('const masks =')) new Script(scripts[0]!.code).runInNewContext(markerEnvironment(context));
@@ -239,7 +239,7 @@ describe('browser annotation captures', () => {
       clearTimeout(id: number) { ancestryTimers.delete(id); },
       CSS: { escape: (value: string) => value }, location: { href: 'https://example.test' }, HTMLInputElement: class {}, HTMLTextAreaElement: class {},
       Element: ElementStub, innerWidth: 800, innerHeight: 600, scrollX: 0, scrollY: 0, devicePixelRatio: 1,
-      __kimiBrowserAnnotations: { targets: new Map(), cancel: null as null | (() => void), contextElement: null as ElementStub | null, contextTarget: null as { id: string; element: ElementStub } | null },
+      __xycodeBrowserAnnotations: { targets: new Map(), cancel: null as null | (() => void), contextElement: null as ElementStub | null, contextTarget: null as { id: string; element: ElementStub } | null },
     };
     const result = new Script(browserAnnotationPickerScript('capture', pickStyle)).runInNewContext(context) as Promise<unknown>;
     const glass = root.children[0]!;
@@ -295,7 +295,7 @@ describe('browser annotation captures', () => {
     glass.listeners.get('pointermove')!({ clientX: 70, clientY: 65 });
     expect(highlight.style).toMatchObject({ transitionProperty: 'none', width: '50px', height: '40px' });
     expect(badge.textContent).toBe('Region');
-    context.__kimiBrowserAnnotations.cancel?.();
+    context.__xycodeBrowserAnnotations.cancel?.();
     expect(await result).toBeNull();
     expect(documentListeners.has('scroll')).toBe(false);
     expect(windowListeners.has('resize')).toBe(false);
@@ -308,7 +308,7 @@ describe('browser annotation captures', () => {
     underPointer = next;
     const captured = await new Script(browserAnnotationPickerScript('context-capture', { ...pickStyle, contextTargetId: 'context-token' })).runInNewContext(markerEnvironment(context));
     expect(captured).toMatchObject({ target: { tagName: 'button', text: 'Frozen target', locator: { selector: '#right-clicked' } } });
-    expect(context.__kimiBrowserAnnotations.targets.get('context-capture').element).toBe(button);
+    expect(context.__xycodeBrowserAnnotations.targets.get('context-capture').element).toBe(button);
     expect(await new Script(browserAnnotationPickerScript('reused', { ...pickStyle, contextTargetId: 'context-token' })).runInNewContext(markerEnvironment(context))).toBeNull();
     documentListeners.get('contextmenu')!({ isTrusted: true, composedPath: () => [button] });
     new Script(browserAnnotationContextTargetScript('stale-token')).runInNewContext(markerEnvironment(context));

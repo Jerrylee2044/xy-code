@@ -62,7 +62,7 @@ function deferred<T>(): {
 describe('findExistingRg', () => {
   let fakeShare: string;
   beforeEach(() => {
-    fakeShare = join(tmpdir(), `kimi-rg-${String(Date.now())}-${String(Math.random()).slice(2)}`);
+    fakeShare = join(tmpdir(), `xycode-rg-${String(Date.now())}-${String(Math.random()).slice(2)}`);
     mkdirSync(join(fakeShare, 'bin'), { recursive: true });
     vi.stubEnv('PATH', '');
   });
@@ -197,7 +197,7 @@ describe('ensureRgPath remote environment branch', () => {
       { environmentId: 'local', generation: 'local-g1' },
       { capabilities: ['fs', 'process'] },
     );
-    const fakeShare = join(tmpdir(), `kimi-rg-local-${String(Date.now())}-${String(Math.random()).slice(2)}`);
+    const fakeShare = join(tmpdir(), `xycode-rg-local-${String(Date.now())}-${String(Math.random()).slice(2)}`);
     mkdirSync(join(fakeShare, 'bin'), { recursive: true });
     vi.stubEnv('PATH', '');
     try {
@@ -362,7 +362,7 @@ describe('rgUnavailableMessage', () => {
 describe('verifyArchiveChecksum', () => {
   let fakeDir: string;
   beforeEach(() => {
-    fakeDir = join(tmpdir(), `kimi-rg-sha-${String(Date.now())}-${String(Math.random()).slice(2)}`);
+    fakeDir = join(tmpdir(), `xycode-rg-sha-${String(Date.now())}-${String(Math.random()).slice(2)}`);
     mkdirSync(fakeDir, { recursive: true });
   });
   afterEach(() => {
@@ -398,7 +398,7 @@ describe('ensureRgPath download branch', () => {
   beforeEach(() => {
     fakeShare = join(
       tmpdir(),
-      `kimi-rg-dl-${String(Date.now())}-${String(Math.random()).slice(2)}`,
+      `xycode-rg-dl-${String(Date.now())}-${String(Math.random()).slice(2)}`,
     );
     mkdirSync(join(fakeShare, 'bin'), { recursive: true });
     savedFetch = globalThis.fetch;
@@ -555,7 +555,7 @@ describe('ensureRgPath download branch', () => {
   });
 
   it('downloads from the global CDN when the env pins the global region', async () => {
-    vi.stubEnv('XY_CODE_OAUTH_HOST', 'https://auth.kimi.ai');
+    vi.stubEnv('XY_CODE_OAUTH_HOST', 'https://auth.xycode.ai');
     const body = bodyFromBuffer(Buffer.from('not a real archive', 'utf8'));
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
@@ -570,7 +570,7 @@ describe('ensureRgPath download branch', () => {
     ).rejects.toThrow();
 
     const [url] = fetchMock.mock.calls[0] as [string];
-    expect(url).toMatch(/^https:\/\/code\.kimi\.ai\/xy-code\/rg\/ripgrep-/);
+    expect(url).toMatch(/^https:\/\/code\.xycode\.ai\/xy-code\/rg\/ripgrep-/);
   });
 
   it('downloads from the cn CDN by default (no env override, no install marker)', async () => {
@@ -591,7 +591,7 @@ describe('ensureRgPath download branch', () => {
     ).rejects.toThrow();
 
     const [url] = fetchMock.mock.calls[0] as [string];
-    expect(url).toMatch(/^https:\/\/code\.kimi\.com\/xy-code\/rg\/ripgrep-/);
+    expect(url).toMatch(/^https:\/\/code\.xycode\.com\/xy-code\/rg\/ripgrep-/);
   });
 
   it('rejects archives that do not match the pinned SHA-256 before extraction', async () => {
@@ -651,7 +651,7 @@ describe('ensureRgPath Windows download branch', () => {
   beforeEach(() => {
     fakeShare = join(
       tmpdir(),
-      `kimi-rg-win-${String(Date.now())}-${String(Math.random()).slice(2)}`,
+      `xycode-rg-win-${String(Date.now())}-${String(Math.random()).slice(2)}`,
     );
     mkdirSync(join(fakeShare, 'bin'), { recursive: true });
     savedFetch = globalThis.fetch;
@@ -798,7 +798,7 @@ describe('ensureRgPath OpenHarmony branch', () => {
   beforeEach(() => {
     fakeShare = join(
       tmpdir(),
-      `kimi-rg-ohos-${String(Date.now())}-${String(Math.random()).slice(2)}`,
+      `xycode-rg-ohos-${String(Date.now())}-${String(Math.random()).slice(2)}`,
     );
     mkdirSync(join(fakeShare, 'bin'), { recursive: true });
     savedFetch = globalThis.fetch;
@@ -822,8 +822,8 @@ describe('ensureRgPath OpenHarmony branch', () => {
   });
 
   it.each([
-    { region: 'mainland-cn' as const, cdnBase: 'https://code.kimi.com/xy-code' },
-    { region: 'global' as const, cdnBase: 'https://code.kimi.ai/xy-code' },
+    { region: 'mainland-cn' as const, cdnBase: 'https://code.xycode.com/xy-code' },
+    { region: 'global' as const, cdnBase: 'https://code.xycode.ai/xy-code' },
   ])('requests the pinned ohos-ripgrep archive from the $region CDN and enforces its SHA-256', async ({ region, cdnBase }) => {
     const tarBuf = await buildOhosRgTarGz(
       join(fakeShare, 'fixture'),
@@ -973,7 +973,7 @@ describe('ensureRgPath OpenHarmony branch', () => {
 
     const [url] = fetchMock.mock.calls[0] as [string];
     expect(url).toMatch(
-      /^https:\/\/code\.kimi\.(?:com|ai)\/xy-code\/rg\/ripgrep-15\.1\.0-aarch64-unknown-linux-ohos\.tar\.gz$/,
+      /^https:\/\/code\.xycode\.(?:com|ai)\/xy-code\/rg\/ripgrep-15\.1\.0-aarch64-unknown-linux-ohos\.tar\.gz$/,
     );
     expect(probe.exec).toHaveBeenCalledWith(['/home/remote/.xy-code/bin/rg', '--version']);
     expect(writeBytes).not.toHaveBeenCalled();

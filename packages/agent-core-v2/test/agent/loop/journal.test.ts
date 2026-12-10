@@ -353,7 +353,7 @@ describe('loop journal restore', () => {
       role: 'user',
       content: [
         { type: 'text', text: 'image', contentType: 'text/markdown', meta: { kind: 'skill' } },
-        { type: 'image_url', imageUrl: { url: 'kimi-file://image', id: 'image', name: 'image.png' } },
+        { type: 'image_url', imageUrl: { url: 'xycode-file://image', id: 'image', name: 'image.png' } },
       ],
       attributes: { source: 'input', toolCallId: 'call-1' },
     };
@@ -383,7 +383,7 @@ describe('loop journal restore', () => {
         role: 'user',
         content: [
           { type: 'text', text: 'media', contentType: 'text/markdown' },
-          { type: 'image_url', imageUrl: { url: 'kimi-file://image', id: 'image' } },
+          { type: 'image_url', imageUrl: { url: 'xycode-file://image', id: 'image' } },
         ],
         attributes: { source: 'input', promptId: 'media' },
       };

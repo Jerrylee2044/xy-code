@@ -3,17 +3,17 @@ import { computed } from 'vue';
 import { MANAGED_XY_CODE_PROVIDER_ID } from '@xy-code/app-core/api';
 import { matchProviderPreset, matchProviderPresetByBaseUrl } from '@xy-code/app-core/lib';
 import { useXYCodeWebClient } from '@xy-code/app-client/client';
-import xyCodeSvg from '@lobehub/icons-static-svg/icons/kimi.svg?raw';
+import xyCodeSvg from '@lobehub/icons-static-svg/icons/xycode.svg?raw';
 import zaiSvg from '@lobehub/icons-static-svg/icons/zai.svg?raw';
 import zhipuSvg from '@lobehub/icons-static-svg/icons/zhipu.svg?raw';
 import deepseekSvg from '@lobehub/icons-static-svg/icons/deepseek.svg?raw';
 import minimaxSvg from '@lobehub/icons-static-svg/icons/minimax.svg?raw';
 import qwenSvg from '@lobehub/icons-static-svg/icons/qwen.svg?raw';
 
-type Brand = 'kimi' | 'zai' | 'zhipu' | 'deepseek' | 'minimax' | 'qwen';
+type Brand = 'xycode' | 'zai' | 'zhipu' | 'deepseek' | 'minimax' | 'qwen';
 
 const BRAND_SVGS: Record<Brand, string> = {
-  kimi: xyCodeSvg,
+  xycode: xyCodeSvg,
   zai: zaiSvg,
   zhipu: zhipuSvg,
   deepseek: deepseekSvg,
@@ -34,7 +34,7 @@ const client = useXYCodeWebClient();
 const provider = computed(() => client.providers.value.find((p) => p.id === props.id));
 
 const brand = computed<Brand | null>(() => {
-  if (props.id === MANAGED_XY_CODE_PROVIDER_ID) return 'kimi';
+  if (props.id === MANAGED_XY_CODE_PROVIDER_ID) return 'xycode';
   return (
     matchProviderPreset(props.id, client.presetCatalogProviders.value)?.preset.icon ??
     matchProviderPresetByBaseUrl(provider.value?.baseUrl, client.presetCatalogProviders.value)
@@ -75,7 +75,7 @@ const letter = computed(() => props.id.trim().charAt(0).toUpperCase() || '?');
 .pbi-md { width: 36px; height: 36px; border-radius: 10px; font-size: 20px; }
 .pbi-lg { width: 44px; height: 44px; border-radius: 12px; font-size: 26px; }
 
-.pbi-kimi { background: #0b0b0e; }
+.pbi-xycode { background: #0b0b0e; }
 .pbi-zai { background: #111111; }
 .pbi-zhipu { background: #3859ff; }
 .pbi-deepseek { background: #4d6bfe; }

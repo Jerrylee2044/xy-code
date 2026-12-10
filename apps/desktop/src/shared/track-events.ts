@@ -43,7 +43,7 @@ const shortcutBindingChangedPropertiesSchema = z.discriminatedUnion('op', [
   }),
 ]);
 
-const fontModeSchema = z.enum(['same', 'system', 'kimi', 'custom']);
+const fontModeSchema = z.enum(['same', 'system', 'xycode', 'custom']);
 
 const settingsChangedPropertiesSchema = z.discriminatedUnion('key', [
   z.object({ key: z.literal('language'), value: z.enum(['en', 'zh']), ...settingsSourcePanel }),
@@ -499,14 +499,14 @@ export const rendererTrackEventSchema = z.discriminatedUnion('event', [
   z.object({
     event: z.literal('webbridge_guide_show'),
     properties: z.object({
-      plugin_id: z.literal('kimi-webbridge'),
+      plugin_id: z.literal('xycode-webbridge'),
       entry: z.enum(['install', 'detail']),
     }),
   }),
   z.object({
     event: z.literal('webbridge_guide_click'),
     properties: z.object({
-      plugin_id: z.literal('kimi-webbridge'),
+      plugin_id: z.literal('xycode-webbridge'),
       action: z.enum(['chrome', 'edge', 'later', 'done']),
       connected: z.boolean(),
     }),
@@ -514,7 +514,7 @@ export const rendererTrackEventSchema = z.discriminatedUnion('event', [
   z.object({
     event: z.literal('webbridge_connect_result'),
     properties: z.object({
-      plugin_id: z.literal('kimi-webbridge'),
+      plugin_id: z.literal('xycode-webbridge'),
       connected: z.boolean(),
       duration_ms: optionalDurationSchema,
     }),
@@ -522,14 +522,14 @@ export const rendererTrackEventSchema = z.discriminatedUnion('event', [
   z.object({
     event: z.literal('cu_permission_click'),
     properties: z.object({
-      plugin_id: z.literal('kimi-cu'),
+      plugin_id: z.literal('xycode-cu'),
       entry: z.enum(['install', 'detail']),
     }),
   }),
   z.object({
     event: z.literal('cu_permission_result'),
     properties: z.object({
-      plugin_id: z.literal('kimi-cu'),
+      plugin_id: z.literal('xycode-cu'),
       accessibility_granted: z.boolean(),
       screen_granted: z.boolean(),
       result: z.enum(['granted', 'partial', 'cancelled']),

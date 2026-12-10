@@ -162,7 +162,7 @@ export function refreshExpiringImageFileRefs(
   const next = parts.map((part) => {
     if (part.type !== 'image_url') return part;
     const attachmentId = imageAttachmentIds[imageIndex++];
-    if (attachmentId === undefined || !part.imageUrl.url.startsWith('kimi-file://')) return part;
+    if (attachmentId === undefined || !part.imageUrl.url.startsWith('xycode-file://')) return part;
     const attachment = store.get(attachmentId);
     if (attachment?.kind !== 'image') return part;
 
@@ -230,7 +230,7 @@ export function makeExtractionResendable(
         parts.push(caption);
       }
     }
-    if (snapshot === undefined || !part.imageUrl.url.startsWith('kimi-file://')) {
+    if (snapshot === undefined || !part.imageUrl.url.startsWith('xycode-file://')) {
       parts.push(part);
       continue;
     }
@@ -373,7 +373,7 @@ function imagePartMatchesAttachment(
   attachment: ImageAttachment,
 ): boolean {
   const url = part.imageUrl.url;
-  if (url.startsWith('kimi-file://')) {
+  if (url.startsWith('xycode-file://')) {
     return attachment.fileId !== undefined && url === buildDaemonFileUrl(attachment.fileId);
   }
   return url === imagePartForAttachment(attachment).imageUrl.url;

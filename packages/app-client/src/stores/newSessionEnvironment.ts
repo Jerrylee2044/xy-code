@@ -71,7 +71,7 @@ const detachedHost: NewSessionEnvironmentHost = {
   activeWorkspaceId: () => null,
 };
 
-export const useNewSessionEnvironmentStore = defineStore('kimi.newSessionEnvironment', () => {
+export const useNewSessionEnvironmentStore = defineStore('xycode.newSessionEnvironment', () => {
   const host = shallowRef<NewSessionEnvironmentHost>(detachedHost);
   const preferred = ref<NewSessionEnvironment>('local');
   const branchesByWorkspace = ref<Record<string, WorkspaceBranchesState>>({});

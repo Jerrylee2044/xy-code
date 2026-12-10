@@ -102,7 +102,7 @@ describe('WebFetchService', () => {
         servicesConfig = { moonshotFetch: { baseUrl: 'https://fetch.example.com/fetch', apiKey: 'fetch-key' } };
       } else if (source === 'managed oauth') {
         providers[OAUTH_PROVIDER] = {
-          type: 'kimi',
+          type: 'xycode',
           baseUrl: 'https://api.example.com/v1',
           oauth: { storage: 'file', key: 'oauth/xy-code' },
         };
@@ -121,8 +121,8 @@ describe('WebFetchService', () => {
     },
   );
 
-  it('yields the local fetcher when the managed provider is not an OAuth kimi provider', () => {
-    providers = { [OAUTH_PROVIDER]: { type: 'kimi', apiKey: 'sk-test' } };
+  it('yields the local fetcher when the managed provider is not an OAuth xycode provider', () => {
+    providers = { [OAUTH_PROVIDER]: { type: 'xycode', apiKey: 'sk-test' } };
     expect(fetcher()).toBeInstanceOf(LocalFetchURLProvider);
     expect(resolveTokenProvider).not.toHaveBeenCalled();
   });
@@ -130,7 +130,7 @@ describe('WebFetchService', () => {
   it('yields the local fetcher when the oauth service yields no token provider', () => {
     providers = {
       [OAUTH_PROVIDER]: {
-        type: 'kimi',
+        type: 'xycode',
         baseUrl: 'https://api.example.com',
         oauth: { storage: 'file', key: 'oauth/xy-code' },
       },
@@ -142,7 +142,7 @@ describe('WebFetchService', () => {
   it('builds a Moonshot fetcher from the managed provider oauth ref', () => {
     providers = {
       [OAUTH_PROVIDER]: {
-        type: 'kimi',
+        type: 'xycode',
         baseUrl: 'https://api.example.com/v1',
         oauth: { storage: 'file', key: 'oauth/xy-code' },
       },
@@ -157,7 +157,7 @@ describe('WebFetchService', () => {
   it('fetches against /fetch with the OAuth access token, host identity headers, and custom headers', async () => {
     providers = {
       [OAUTH_PROVIDER]: {
-        type: 'kimi',
+        type: 'xycode',
         baseUrl: 'https://api.example.com/v1/',
         oauth: { storage: 'file', key: 'oauth/xy-code' },
         customHeaders: { 'X-Custom': 'yes' },
@@ -228,7 +228,7 @@ describe('WebFetchService', () => {
   it('keeps the host token on the managed oauth endpoint under a custom identity', async () => {
     identitySlug = 'acme';
     providers[OAUTH_PROVIDER] = {
-      type: 'kimi',
+      type: 'xycode',
       baseUrl: 'https://api.example.com/v1',
       oauth: { storage: 'file', key: 'oauth/xy-code' },
     };
@@ -248,7 +248,7 @@ describe('WebFetchService', () => {
     };
     providers = {
       [OAUTH_PROVIDER]: {
-        type: 'kimi',
+        type: 'xycode',
         baseUrl: 'https://managed.example.com/v1',
         oauth: { storage: 'file', key: 'oauth/xy-code' },
       },

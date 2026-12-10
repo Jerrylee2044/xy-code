@@ -22,17 +22,17 @@ export interface OpenPlatformDefinition {
 export const OPEN_PLATFORMS: readonly OpenPlatformDefinition[] = [
   {
     id: 'moonshot-cn',
-    name: 'XYCode Platform (API key · platform.kimi.com)',
+    name: 'XYCode Platform (API key · platform.xycode.com)',
     baseUrl: 'https://api.moonshot.cn/v1',
-    consoleUrl: 'https://platform.kimi.com',
-    allowedPrefixes: ['kimi-k'],
+    consoleUrl: 'https://platform.xycode.com',
+    allowedPrefixes: ['xycode-k'],
   },
   {
     id: 'moonshot-ai',
-    name: 'XYCode Platform (API key · platform.kimi.ai)',
+    name: 'XYCode Platform (API key · platform.xycode.ai)',
     baseUrl: 'https://api.moonshot.ai/v1',
-    consoleUrl: 'https://platform.kimi.ai',
-    allowedPrefixes: ['kimi-k'],
+    consoleUrl: 'https://platform.xycode.ai',
+    allowedPrefixes: ['xycode-k'],
   },
 ];
 
@@ -173,7 +173,7 @@ export function applyOpenPlatformConfig(
   } = (existing ?? {}) as Record<string, unknown>;
   config.providers[providerKey] = {
     ...preserved,
-    type: 'kimi',
+    type: 'xycode',
     baseUrl: options.platform.baseUrl,
     ...options.credential,
   };

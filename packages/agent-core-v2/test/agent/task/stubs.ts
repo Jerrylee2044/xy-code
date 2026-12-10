@@ -200,7 +200,7 @@ export function createTaskChannel(
 ): TaskChannel {
   const persistence = options.outputPersistenceAvailable === false
     ? undefined
-    : options.persistence ?? createAgentTaskPersistence(`/tmp/kimi-bash-task-${Date.now()}-${Math.random().toString(36).slice(2)}`);
+    : options.persistence ?? createAgentTaskPersistence(`/tmp/xycode-bash-task-${Date.now()}-${Math.random().toString(36).slice(2)}`);
   const store: ToolOutputStore = persistence ?? memoryOutputStore();
   const handlers = new Map<string, ToolExecutionHandler>();
   const hooks: AgentToolHook[] = [];

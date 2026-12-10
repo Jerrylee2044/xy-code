@@ -54,9 +54,9 @@ export async function runHeadlessMigrate(
   };
 
   const source = resolveLegacySourceHome(resolved.env, resolved.userHome, resolved.cwd);
-  log(`source: ${source.sourceHome} (${source.origin === 'share-dir' ? 'XY_CODE_SHARE_DIR' : 'default ~/.kimi'})`);
+  log(`source: ${source.sourceHome} (${source.origin === 'share-dir' ? 'XY_CODE_SHARE_DIR' : 'default ~/.xycode'})`);
   if (source.skillsSourceHome !== undefined) {
-    log(`skills source: ${source.skillsSourceHome} (kimi-cli skills are not relocated by XY_CODE_SHARE_DIR)`);
+    log(`skills source: ${source.skillsSourceHome} (xycode-cli skills are not relocated by XY_CODE_SHARE_DIR)`);
   }
   log(`target: ${resolved.targetHome}`);
 
@@ -75,7 +75,7 @@ export async function runHeadlessMigrate(
   log(`scope: ${input.configOnly ? 'config-only (config, mcp, user-history, skills)' : 'full (config, mcp, user-history, skills, sessions)'}`);
 
   log('detecting legacy data…');
-  const plansSourceHome = join(resolved.userHome, '.kimi', 'plans');
+  const plansSourceHome = join(resolved.userHome, '.xycode', 'plans');
   const plan = await detectPendingMigration({
     sourceHome: source.sourceHome,
     skillsSourceHome: source.skillsSourceHome,
@@ -133,7 +133,7 @@ function logPlan(plan: MigrationPlan, log: (msg: string) => void): void {
     log(`MCP servers requiring re-authentication: ${plan.detectedMcpOauthServers.join(', ')}`);
   }
   if (plan.detectedPlugins.length > 0) {
-    log(`kimi-cli plugins (not migrated): ${plan.detectedPlugins.join(', ')}`);
+    log(`xycode-cli plugins (not migrated): ${plan.detectedPlugins.join(', ')}`);
   }
 }
 
@@ -154,17 +154,17 @@ function logReport(
       (c.sourceUnreadable ? ' SOURCE-UNREADABLE' : ''),
   );
   if (c.wroteSiblingDueToConflict) {
-    log(`config: live config.toml unparseable — migrated copy at config.migrated-from-kimi-cli.toml (${c.siblingContents.providers.length} providers, ${c.siblingContents.models.length} models, ${c.siblingContents.hooks} hooks)`);
+    log(`config: live config.toml unparseable — migrated copy at config.migrated-from-xycode-cli.toml (${c.siblingContents.providers.length} providers, ${c.siblingContents.models.length} models, ${c.siblingContents.hooks} hooks)`);
   }
   if (c.wroteTuiSibling) {
-    log('config: tui.toml conflicted — migrated copy at tui.migrated-from-kimi-cli.toml');
+    log('config: tui.toml conflicted — migrated copy at tui.migrated-from-xycode-cli.toml');
   }
   const m = sum.mcp;
   log(
     `mcp: merged=[${m.mergedServers.join(', ')}]` +
       (m.keptNewForConflicts.length > 0 ? ` kept-existing=[${m.keptNewForConflicts.join(', ')}]` : '') +
       (m.droppedServers.length > 0 ? ` dropped=[${m.droppedServers.join(', ')}]` : '') +
-      (m.wroteSiblingDueToConflict ? ' wrote mcp.migrated-from-kimi-cli.json' : '') +
+      (m.wroteSiblingDueToConflict ? ' wrote mcp.migrated-from-xycode-cli.json' : '') +
       (m.sourceUnreadable ? ' SOURCE-UNREADABLE' : ''),
   );
   log(`user-history: copied=${sum.userHistory.copied} skipped-existing=${sum.userHistory.skippedExisting}`);

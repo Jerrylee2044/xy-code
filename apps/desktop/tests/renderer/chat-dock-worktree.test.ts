@@ -148,7 +148,7 @@ describe('desktop ChatDock worktree cards', () => {
   });
 
   it('replaces the composer with the invalid card and recreates inside it', async () => {
-    worktree.value = { path: '/w', branch: 'kimi/1', missing: true, setup: worktreeSetup() };
+    worktree.value = { path: '/w', branch: 'xycode/1', missing: true, setup: worktreeSetup() };
     await mountDock();
 
     expect(host.querySelector('[data-worktree-invalid="missing"]')).not.toBeNull();
@@ -158,21 +158,21 @@ describe('desktop ChatDock worktree cards', () => {
     expect(actions.recreateSessionWorktree).toHaveBeenCalledWith('s1');
 
     await show({
-      branch: 'kimi/1',
+      branch: 'xycode/1',
       missing: true,
-      setup: worktreeSetup({ purpose: 'recreate', status: 'running', steps: [{ kind: 'create', state: 'running', command: 'git worktree add /w kimi/1' }] }),
+      setup: worktreeSetup({ purpose: 'recreate', status: 'running', steps: [{ kind: 'create', state: 'running', command: 'git worktree add /w xycode/1' }] }),
     });
-    expect(host.querySelector('[data-worktree-invalid="recreating"] .wcc-command')?.textContent).toBe('git worktree add /w kimi/1');
+    expect(host.querySelector('[data-worktree-invalid="recreating"] .wcc-command')?.textContent).toBe('git worktree add /w xycode/1');
     expect(composer().style.display).toBe('none');
     await press('stop');
     expect(actions.cancelSessionWorktree).toHaveBeenCalledWith('s1');
 
-    await show({ branch: 'kimi/1', missing: true, setup: worktreeSetup({ purpose: 'recreate', status: 'stopped', stoppedStep: 'create' }) });
+    await show({ branch: 'xycode/1', missing: true, setup: worktreeSetup({ purpose: 'recreate', status: 'stopped', stoppedStep: 'create' }) });
     expect(host.querySelector('[data-worktree-invalid="stopped"]')).not.toBeNull();
     await press('retry');
     expect(actions.retrySessionWorktree).toHaveBeenLastCalledWith('s1');
 
-    await show({ path: '/w', branch: 'kimi/1', setup: worktreeSetup({ purpose: 'recreate' }) });
+    await show({ path: '/w', branch: 'xycode/1', setup: worktreeSetup({ purpose: 'recreate' }) });
     expect(host.querySelector('[data-worktree-invalid]')).toBeNull();
     expect(composer().style.display).toBe('');
   });

@@ -39,12 +39,12 @@ describe('parseServerRegionEnvelope', () => {
 describe('serverRegionProfile', () => {
   it('maps regions to their CDN / site roots', () => {
     expect(serverRegionProfile('mainland-cn')).toEqual({
-      cdnBase: 'https://code.kimi.com/xy-code',
-      siteBase: 'https://www.kimi.com',
+      cdnBase: 'https://code.xycode.com/xy-code',
+      siteBase: 'https://www.xycode.com',
     });
     expect(serverRegionProfile('global')).toEqual({
-      cdnBase: 'https://code.kimi.ai/xy-code',
-      siteBase: 'https://www.kimi.ai',
+      cdnBase: 'https://code.xycode.ai/xy-code',
+      siteBase: 'https://www.xycode.ai',
     });
   });
 });
@@ -186,11 +186,11 @@ describe('setServerRegionSource with credentialed origins', () => {
 
   it('keeps a reverse-proxy path prefix on the sanitized origin', async () => {
     netFetchMock.mockResolvedValueOnce(envelope({ region: 'global' }));
-    regionModule.setServerRegionSource('https://user:pass@127.0.0.1:12345/kimi');
+    regionModule.setServerRegionSource('https://user:pass@127.0.0.1:12345/xycode');
     await vi.waitFor(() => expect(regionModule.getServerRegion()).toBe('global'));
 
     const [url, init] = netFetchMock.mock.calls[0] as [string, { headers: Record<string, string> }];
-    expect(url).toBe('https://127.0.0.1:12345/kimi/api/v1/oauth/region');
+    expect(url).toBe('https://127.0.0.1:12345/xycode/api/v1/oauth/region');
     expect(init.headers['Authorization']).toBe(`Basic ${Buffer.from('user:pass').toString('base64')}`);
   });
 
@@ -340,9 +340,9 @@ describe('serverRequestTarget', () => {
   });
 
   it('keeps the server base path so prefixed servers still match', () => {
-    regionModule.setServerRegionSource('https://user:pass@example.test/kimi', 'token_t');
+    regionModule.setServerRegionSource('https://user:pass@example.test/xycode', 'token_t');
     expect(regionModule.serverRequestTarget()).toEqual({
-      baseUrl: 'https://example.test/kimi',
+      baseUrl: 'https://example.test/xycode',
       authorization: 'Bearer token_t',
     });
   });

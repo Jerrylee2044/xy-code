@@ -9,7 +9,7 @@ import {
 } from '@xy-code/app-core/lib';
 import { clientPinia } from './pinia';
 
-export const usePinnedOrderStore = defineStore('kimi.pinnedOrder', () => {
+export const usePinnedOrderStore = defineStore('xycode.pinnedOrder', () => {
   const pinnedOrder = ref<string[]>(loadPinnedOrder());
   followUiPreferences([UI_PREFERENCE_KEYS.sidebarPinnedOrder], () => {
     pinnedOrder.value = loadPinnedOrder();

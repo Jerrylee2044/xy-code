@@ -77,7 +77,7 @@ export const LEGACY_DOUBLES = [
     count: (text) => occurrences(text, /chat\.completion\.chunk/g),
   },
   {
-    id: 'kimi-service-stub',
+    id: 'xycode-service-stub',
     instead: `script session titles, feedback and client or resource configs with the testkit fake XYCode services (@xy-code/testkit/services): createXYCodeServices() answers through its fetch, startXYCodeServices() over HTTP, and verify() checks every request. Only the clients' own protocol tests listed in XY_CODE_CLIENT_PROTOCOL_TESTS write the wire format by hand`,
     applies: (file) => !isListed(XY_CODE_CLIENT_PROTOCOL_TESTS, file),
     count: (text) => occurrences(text, XY_CODE_SERVICE_PROTOCOL),

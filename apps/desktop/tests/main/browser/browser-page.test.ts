@@ -20,7 +20,7 @@ const mocks = vi.hoisted(() => {
       executeJavaScriptInIsolatedWorld: vi.fn(async (_worldId: number, scripts: Array<{ code: string }>) => {
         const code = scripts[0]?.code ?? '';
         if (code.includes('scrollX: Number.isFinite')) return { ...mocks.page.position };
-        if (code.includes('__kimiBrowserElementState =')) {
+        if (code.includes('__xycodeBrowserElementState =')) {
           const snapshotId = /const snapshotId = "([^"]+)"/.exec(code)?.[1] ?? '';
           return {
             snapshotId,
@@ -679,7 +679,7 @@ describe('browser page automation', () => {
     }
     const target = new FakeInput();
     const document = { activeElement: null as unknown, elementFromPoint: (x: number, y: number) => covered(x, y) ? occluder : target, getElementById: () => null };
-    const world = createContext({ document, innerWidth: 1920, innerHeight: 1080, HTMLInputElement: FakeInput, HTMLTextAreaElement: class {}, Event, __kimiBrowserElementState: { snapshotId: 'snapshot', elements: new Map([['target', target]]) } });
+    const world = createContext({ document, innerWidth: 1920, innerHeight: 1080, HTMLInputElement: FakeInput, HTMLTextAreaElement: class {}, Event, __xycodeBrowserElementState: { snapshotId: 'snapshot', elements: new Map([['target', target]]) } });
     const run = mocks.page.webContents.executeJavaScriptInIsolatedWorld;
     const original = run.getMockImplementation()!;
     run.mockImplementation(async (worldId, scripts) => {
@@ -1165,7 +1165,7 @@ describe('visual probe element references', () => {
         querySelectorAll: () => [plain, button],
         elementFromPoint: (x: number, y: number) => at(button, x, y) ? button : at(plain, x, y) ? plain : null,
       },
-      __kimiBrowserElementState: { snapshotId: 'elements-earlier', elements: new Map([['e1', earlier]]) } as unknown,
+      __xycodeBrowserElementState: { snapshotId: 'elements-earlier', elements: new Map([['e1', earlier]]) } as unknown,
     };
     return { button, context: createContext(globals), globals };
   }
@@ -1185,7 +1185,7 @@ describe('visual probe element references', () => {
     expect(result.outcome).toBe('no_target');
     expect(result.target).toBeUndefined();
     expect(result.nearby.map(candidate => candidate.ref)).toEqual(['e1']);
-    expect((globals.__kimiBrowserElementState as { snapshotId: string }).snapshotId).toBe('elements-earlier');
+    expect((globals.__xycodeBrowserElementState as { snapshotId: string }).snapshotId).toBe('elements-earlier');
     expect(resolves(context, 'elements-earlier', 'e1')).toEqual({ ok: true });
     expect(resolves(context, 'elements-probe', 'e1')).toEqual({ ok: true });
   });
@@ -1195,7 +1195,7 @@ describe('visual probe element references', () => {
     expect(probe(context, { x: 70, y: 50 })).toMatchObject({ target: { ref: 'e1' } });
     button.isConnected = reachable;
     expect(probe(context, { x: 70, y: 50 }, 'e1')).toBe(reachable);
-    expect((globals.__kimiBrowserElementState as { snapshotId: string }).snapshotId).toBe(reachable ? 'elements-probe' : 'elements-earlier');
+    expect((globals.__xycodeBrowserElementState as { snapshotId: string }).snapshotId).toBe(reachable ? 'elements-probe' : 'elements-earlier');
     expect(resolves(context, 'elements-earlier', 'e1')).toMatchObject(reachable ? { ok: false, code: 'STALE_ELEMENT' } : { ok: true });
     expect(resolves(context, 'elements-probe', 'e1')).toMatchObject({ ok: reachable });
   });
@@ -1221,7 +1221,7 @@ describe('element action preconditions', () => {
       document.elementFromPoint = () => host;
       target.focus = () => { document.activeElement = host; };
     }
-    return { target, previous, document, innerWidth: 800, innerHeight: 600, HTMLInputElement: Input, HTMLTextAreaElement: class {}, __kimiBrowserElementState: { snapshotId: 'snapshot', elements: new Map([['target', target]]) } };
+    return { target, previous, document, innerWidth: 800, innerHeight: 600, HTMLInputElement: Input, HTMLTextAreaElement: class {}, __xycodeBrowserElementState: { snapshotId: 'snapshot', elements: new Map([['target', target]]) } };
   }
 
   it.each([
@@ -1276,7 +1276,7 @@ it.each(['index', 'label', 'disabled', 'group-disabled', 'fieldset-disabled', 'l
   }
   const target = new Select();
   const request = { protocol: BROWSER_AUTOMATION_PROTOCOL, operation: 'page.element.select_option' as const, tabId: 'tab', snapshotId: 'snapshot', ref: 'target', ...(mode === 'label' ? { label: 'Second' } : { index: 1 }) };
-  const result = new Script(elementCommandCode(request)).runInNewContext({ document: { elementFromPoint: () => target }, innerWidth: 800, innerHeight: 600, HTMLSelectElement: Select, Event, __kimiBrowserElementState: { snapshotId: 'snapshot', elements: new Map([['target', target]]) } });
+  const result = new Script(elementCommandCode(request)).runInNewContext({ document: { elementFromPoint: () => target }, innerWidth: 800, innerHeight: 600, HTMLSelectElement: Select, Event, __xycodeBrowserElementState: { snapshotId: 'snapshot', elements: new Map([['target', target]]) } });
   expect(result.ok).toBe(mode === 'index' || mode === 'label' || mode === 'legend-enabled');
   expect(target.selectedIndex).toBe(mode === 'index' || mode === 'label' || mode === 'legend-enabled' ? 1 : 0);
   expect(target.events).toEqual(result.ok ? ['input'] : []);
@@ -1287,7 +1287,7 @@ it.each([['value', { value: 'b' }], ['label', { label: 'Second' }], ['index', { 
   const options = [{ index: 0, value: 'a', label: 'First', text: 'First' }, { index: 1, value: 'b', label: 'Second', text: 'Second' }];
   const target = { isConnected: true, options, selectedIndex: 1, resets: false, dispatchEvent(event: Event) { if (event.type === 'change' && this.resets) this.selectedIndex = 0; } };
   const request = { protocol: BROWSER_AUTOMATION_PROTOCOL, operation: 'page.element.select_option' as const, tabId: 'tab', snapshotId: 'snapshot', ref: 'target', ...pick };
-  const run = () => new Script(elementCommandCode(request, 'change')).runInNewContext({ Event, __kimiBrowserElementState: { snapshotId: 'snapshot', elements: new Map([['target', target]]) } });
+  const run = () => new Script(elementCommandCode(request, 'change')).runInNewContext({ Event, __xycodeBrowserElementState: { snapshotId: 'snapshot', elements: new Map([['target', target]]) } });
   expect(run()).toEqual({ ok: true });
   target.resets = true;
   expect(run()).toMatchObject({ ok: false, code: 'ELEMENT_NOT_INTERACTABLE' });
@@ -1308,7 +1308,7 @@ it('leaves a select untouched when its prepare or change script only starts afte
   }
   const target = new Select();
   const request = { protocol: BROWSER_AUTOMATION_PROTOCOL, operation: 'page.element.select_option' as const, tabId: 'tab', snapshotId: 'snapshot', ref: 'target', value: 'b' };
-  const world = { document: { elementFromPoint: () => target }, innerWidth: 800, innerHeight: 600, HTMLSelectElement: Select, Event, __kimiBrowserElementState: { snapshotId: 'snapshot', elements: new Map([['target', target]]) } };
+  const world = { document: { elementFromPoint: () => target }, innerWidth: 800, innerHeight: 600, HTMLSelectElement: Select, Event, __xycodeBrowserElementState: { snapshotId: 'snapshot', elements: new Map([['target', target]]) } };
   const past = Date.now() - 1;
   expect(new Script(elementCommandCode(request, 'prepare', undefined, past)).runInNewContext(world)).toMatchObject({ ok: false, code: 'ACTION_UNDETERMINED' });
   expect(new Script(elementCommandCode(request, 'change', undefined, past)).runInNewContext(world)).toMatchObject({ ok: false, code: 'ACTION_UNDETERMINED' });
@@ -1322,7 +1322,7 @@ it('leaves a select untouched when its prepare or change script only starts afte
 describe('element presentation for activity feedback', () => {
   function world(element: Record<string, unknown>, viewport?: { offsetLeft: number; offsetTop: number; scale: number }) {
     const target = { isConnected: true, tagName: 'BUTTON', getAttribute: () => null, getBoundingClientRect: () => ({ x: 30, y: 50, width: 120, height: 40 }), ...element };
-    return { visualViewport: viewport, __kimiBrowserElementState: { snapshotId: 'snapshot', elements: new Map([['e1', target]]) } };
+    return { visualViewport: viewport, __xycodeBrowserElementState: { snapshotId: 'snapshot', elements: new Map([['e1', target]]) } };
   }
   const run = (context: object, ref = 'e1', snapshotId = 'snapshot') => new Script(elementPresentationCode({ snapshotId, ref })).runInNewContext(context) as { label: string; rect: unknown } | null;
 
@@ -1493,7 +1493,7 @@ describe('receipt frame measurement', () => {
       document, innerWidth: options.width ?? 1000, innerHeight: options.height ?? 800,
       ...(options.visual ? { visualViewport: options.visual } : {}),
       getComputedStyle: (element: { style: Record<string, string> }) => ({ visibility: 'visible', paddingLeft: '0px', paddingTop: '0px', paddingRight: '0px', paddingBottom: '0px', ...element.style }),
-      __kimiBrowserElementState: { snapshotId: 'snapshot', elements: new Map(options.target ? [['e1', options.target]] : []) },
+      __xycodeBrowserElementState: { snapshotId: 'snapshot', elements: new Map(options.target ? [['e1', options.target]] : []) },
     };
   }
   const measure = (context: object, request: Parameters<typeof receiptFrameCode>[0]) => JSON.parse(JSON.stringify(new Script(receiptFrameCode(request)).runInNewContext(context) ?? null));

@@ -100,7 +100,7 @@ describe('showFailureDialog', () => {
       showFailureDialog(zh, en);
       await new Promise<void>((resolve) => setImmediate(resolve));
       expect(unhandled).not.toHaveBeenCalled();
-      expect(mocks.warn).toHaveBeenCalledWith(`[kimi-desktop] failure dialog failed: ${String(failure)}`);
+      expect(mocks.warn).toHaveBeenCalledWith(`[xycode-desktop] failure dialog failed: ${String(failure)}`);
     } finally {
       process.removeListener('unhandledRejection', onUnhandled);
     }
@@ -136,7 +136,7 @@ describe('showFailureFeedback', () => {
       throw failure;
     });
     showFailureFeedback('external-link', zh, en);
-    expect(mocks.warn).toHaveBeenCalledWith(`[kimi-desktop] failure toast failed: ${String(failure)}`);
+    expect(mocks.warn).toHaveBeenCalledWith(`[xycode-desktop] failure toast failed: ${String(failure)}`);
     expect(mocks.showMessageBox).toHaveBeenCalledOnce();
   });
 });

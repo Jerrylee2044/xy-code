@@ -35,18 +35,18 @@ describe('xyCodeModelEnvOverlay.apply', () => {
 
   it('synthesizes the env model, selects it, and defaults the provider through the registry', () => {
     const effective: Record<string, unknown> = {};
-    const changed = apply(effective, { XY_CODE_MODEL_NAME: 'kimi-k2-custom' });
+    const changed = apply(effective, { XY_CODE_MODEL_NAME: 'xycode-k2-custom' });
     expect(changed).toEqual(
       expect.arrayContaining(['models', 'providers', 'defaultModel']),
     );
     expect((effective['models'] as Record<string, unknown>)[ENV_MODEL_ALIAS_KEY]).toEqual({
       provider: ENV_MODEL_PROVIDER_KEY,
-      model: 'kimi-k2-custom',
+      model: 'xycode-k2-custom',
       maxContextSize: 262144,
       capabilities: ['image_in', 'thinking'],
     });
     expect((effective['providers'] as Record<string, unknown>)[ENV_MODEL_PROVIDER_KEY]).toEqual({
-      type: 'kimi',
+      type: 'xycode',
       baseUrl: 'https://api.moonshot.ai/v1',
     });
     expect(effective['defaultModel']).toBe(ENV_MODEL_ALIAS_KEY);
@@ -55,12 +55,12 @@ describe('xyCodeModelEnvOverlay.apply', () => {
   it('honors the vendor endpoint env chain for the default baseUrl', () => {
     const effective: Record<string, unknown> = {};
     apply(effective, {
-      XY_CODE_MODEL_NAME: 'kimi-k2-custom',
-      XY_CODE_BASE_URL: 'https://kimi-proxy.example.test/v1',
+      XY_CODE_MODEL_NAME: 'xycode-k2-custom',
+      XY_CODE_BASE_URL: 'https://xycode-proxy.example.test/v1',
     });
     expect((effective['providers'] as Record<string, unknown>)[ENV_MODEL_PROVIDER_KEY]).toEqual({
-      type: 'kimi',
-      baseUrl: 'https://kimi-proxy.example.test/v1',
+      type: 'xycode',
+      baseUrl: 'https://xycode-proxy.example.test/v1',
     });
   });
 
@@ -120,6 +120,6 @@ describe('xyCodeModelEnvOverlay.strip', () => {
     );
     expect(strip('defaultModel', 'other-model', {})).toBe('other-model');
     expect(strip('modelOverrides', { temperature: 1 }, {})).toBeUndefined();
-    expect(strip('providers', { p: { type: 'kimi' } }, {})).toEqual({ p: { type: 'kimi' } });
+    expect(strip('providers', { p: { type: 'xycode' } }, {})).toEqual({ p: { type: 'xycode' } });
   });
 });

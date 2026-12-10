@@ -10,8 +10,8 @@ export const MANAGED_BADGE = 'managed';
 
 export type PluginTrustLabel = 'official' | 'curated' | 'third-party' | 'managed';
 
-const CODE_CDN_HOSTS = new Set(['code.kimi.com', 'code.kimi.ai']);
-const CONTENT_CDN_HOSTS = new Set(['cdn.kimi.com', 'cdn.kimi.ai']);
+const CODE_CDN_HOSTS = new Set(['code.xycode.com', 'code.xycode.ai']);
+const CONTENT_CDN_HOSTS = new Set(['cdn.xycode.com', 'cdn.xycode.ai']);
 
 export function formatPluginSourceLabel(plugin: PluginSourceSummary): string {
   if (plugin.managed === true) return 'organization-managed';
@@ -72,8 +72,8 @@ function isOfficialPluginUrl(url: URL): boolean {
     (CODE_CDN_HOSTS.has(url.hostname) &&
       url.pathname.startsWith('/xy-code/plugins/official/')) ||
     (CONTENT_CDN_HOSTS.has(url.hostname) &&
-      (url.pathname.startsWith('/kimi-computer-use/') ||
-        url.pathname.startsWith('/kimi-computer-use-windows/')))
+      (url.pathname.startsWith('/xycode-computer-use/') ||
+        url.pathname.startsWith('/xycode-computer-use-windows/')))
   );
 }
 

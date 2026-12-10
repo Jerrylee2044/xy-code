@@ -31,7 +31,7 @@ function session(id: string): AppSession {
     busy: false,
     archived: false,
     cwd: '/workspace',
-    model: 'kimi',
+    model: 'xycode',
     usage: {
       inputTokens: 0,
       outputTokens: 0,
@@ -127,7 +127,7 @@ describe('session selection source', () => {
       ...session('wt-session'),
       worktree: {
         path: '/home/me/.xy-code/worktrees/wd/wt-session',
-        branch: 'kimi/wt-session',
+        branch: 'xycode/wt-session',
         setup: {
           status: 'ready',
           purpose: 'create',
@@ -150,7 +150,7 @@ describe('session selection source', () => {
       worktree_origin: 'product',
     });
     expect(JSON.stringify(trackMock.mock.calls)).not.toContain('/home/me');
-    expect(JSON.stringify(trackMock.mock.calls)).not.toContain('kimi/wt-session');
+    expect(JSON.stringify(trackMock.mock.calls)).not.toContain('xycode/wt-session');
   });
 
   describe.each(['before', 'after'] as const)('baseline settles %s a failed navigation', (order) => {

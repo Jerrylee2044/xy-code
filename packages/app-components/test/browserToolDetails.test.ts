@@ -32,7 +32,7 @@ function tool(operation: string, args: Record<string, unknown>, output: string |
   return {
     id: operation,
     name: 'mcp__desktop_browser__run',
-    arg: JSON.stringify({ protocol: 'kimi.browser/1.0.0', operation, ...args }),
+    arg: JSON.stringify({ protocol: 'xycode.browser/1.0.0', operation, ...args }),
     status: 'ok',
     output: output?.split('\n'),
     ...extra,
@@ -119,7 +119,7 @@ describe('browser tool details', () => {
 
   it('renders a TOON visual snapshot followed by its image part and attachment notice as a readable card', async () => {
     const toon = ['ok: true', 'operation: page.visual.snapshot', 'tab:', '  tabId: panel-tab-16', '  title: Nagasaki travel guide', '  url: "https://www.example.com/nagasaki"', 'visual:', '  snapshotId: visual-16', '  mimeType: image/png', '  width: 800', '  height: 600'].join('\n');
-    const notice = 'Attachment reference: "kimi-file://f_mcp_abc"\nSession-relative attachment: "media/f_mcp_abc.png"\nMIME: "image/png"; size: 4 bytes';
+    const notice = 'Attachment reference: "xycode-file://f_mcp_abc"\nSession-relative attachment: "media/f_mcp_abc.png"\nMIME: "image/png"; size: 4 bytes';
     const raw = [{ type: 'text', text: toon }, { type: 'image_url', imageUrl: { url: 'data:image/png;base64,AAAA' } }, { type: 'text', text: notice }];
     const target = { ...tool('page.visual.snapshot', { tabId: 'panel-tab-16' }, undefined), output: normalizeToolOutput(raw), resultText: toolResultText(raw) };
     const root = mount(target, {}, 'en');
@@ -128,7 +128,7 @@ describe('browser tool details', () => {
     expect(root.textContent).toContain('example.com');
     await toggle(root, 'Raw data');
     expect(root.textContent).toContain('[image]');
-    expect(root.textContent).toContain('kimi-file://f_mcp_abc');
+    expect(root.textContent).toContain('xycode-file://f_mcp_abc');
   });
 
   it('renders every element row without truncating the list', () => {

@@ -32,8 +32,8 @@ function validBundle(): Record<string, string> {
       xyCodeVersion: '0.20.2',
       workspaceDir: '/home/u/proj',
       title: 'imported demo',
-      desktopLogPath: 'logs/kimi-desktop.log',
-      webLogPath: 'logs/kimi-web.jsonl',
+      desktopLogPath: 'logs/xycode-desktop.log',
+      webLogPath: 'logs/xycode-web.jsonl',
       desktopVersion: '1.2.3',
       shellEnv: { shell: '/bin/zsh', term: 'xterm-256color', ignored: 42 },
     }),
@@ -56,8 +56,8 @@ describe('import-store', () => {
     expect(meta.originalName).toBe('demo.zip');
     expect(meta.manifest?.sessionId).toBe('session_orig');
     expect(meta.manifest?.workspaceDir).toBe('/home/u/proj');
-    expect(meta.manifest?.desktopLogPath).toBe('logs/kimi-desktop.log');
-    expect(meta.manifest?.webLogPath).toBe('logs/kimi-web.jsonl');
+    expect(meta.manifest?.desktopLogPath).toBe('logs/xycode-desktop.log');
+    expect(meta.manifest?.webLogPath).toBe('logs/xycode-web.jsonl');
     expect(meta.manifest?.desktopVersion).toBe('1.2.3');
     expect(meta.manifest?.shellEnv).toEqual({ shell: '/bin/zsh', term: 'xterm-256color' });
 

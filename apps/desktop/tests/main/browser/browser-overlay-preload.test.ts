@@ -50,11 +50,11 @@ describe('browser overlay preload', () => {
     bridge.dismiss({ requestId: 0, reason: 'escape' });
     bridge.dismiss('escape');
     expect(mocks.send.mock.calls).toEqual([
-      ['kimi:browser-overlay-ready'],
-      ['kimi:browser-overlay-rendered', { requestId: 1, width: 220, height: 160 }],
-      ['kimi:browser-overlay-hidden', { requestId: 1 }],
-      ['kimi:browser-overlay-activate', { requestId: 1, itemId: 'browser' }],
-      ['kimi:browser-overlay-dismiss', { requestId: 1, reason: 'escape' }],
+      ['xycode:browser-overlay-ready'],
+      ['xycode:browser-overlay-rendered', { requestId: 1, width: 220, height: 160 }],
+      ['xycode:browser-overlay-hidden', { requestId: 1 }],
+      ['xycode:browser-overlay-activate', { requestId: 1, itemId: 'browser' }],
+      ['xycode:browser-overlay-dismiss', { requestId: 1, reason: 'escape' }],
     ]);
   });
 
@@ -64,7 +64,7 @@ describe('browser overlay preload', () => {
     const cb = vi.fn();
     bridge.onConfig(cb);
     const config = { kind: 'dialog', requestId: 1, dialogId: 'permission', title: 'Permission', confirmLabel: 'Once', cancelLabel: 'Block', closeLabel: 'Close', variant: 'primary', auxiliary: { label: 'Always' }, preserveFocus: true, dismissible: false, boundary: { x: 600, y: 100, width: 400, height: 600 } };
-    mocks.listeners.get('kimi:browser-overlay-config')!({}, config);
+    mocks.listeners.get('xycode:browser-overlay-config')!({}, config);
     expect(cb).toHaveBeenCalledWith(config);
   });
 
@@ -73,7 +73,7 @@ describe('browser overlay preload', () => {
     const bridge = mocks.expose.mock.calls[0]![1];
     for (const action of ['confirm', 'cancel', 'auxiliary']) bridge.submitForm({ requestId: 2, action, value: 'Comment' });
     for (const invalid of [null, undefined, {}, { requestId: 0, action: 'confirm', value: '' }, { requestId: 2, action: 'execute', value: '' }, { requestId: 2, action: 'confirm', value: 3 }, { requestId: 2, action: 'confirm', value: 'x'.repeat(10_001) }]) bridge.submitForm(invalid);
-    expect(mocks.send.mock.calls).toEqual(['confirm', 'cancel', 'auxiliary'].map((action) => ['kimi:browser-overlay-form-action', { requestId: 2, action, value: 'Comment' }]));
+    expect(mocks.send.mock.calls).toEqual(['confirm', 'cancel', 'auxiliary'].map((action) => ['xycode:browser-overlay-form-action', { requestId: 2, action, value: 'Comment' }]));
   });
 
   it('passes structurally valid menu configs and drops malformed pushes', async () => {
@@ -81,7 +81,7 @@ describe('browser overlay preload', () => {
     const bridge = mocks.expose.mock.calls[0]![1];
     const cb = vi.fn();
     const off = bridge.onConfig(cb);
-    const listener = mocks.listeners.get('kimi:browser-overlay-config')!;
+    const listener = mocks.listeners.get('xycode:browser-overlay-config')!;
     const config = {
       kind: 'menu',
       requestId: 1,
@@ -113,7 +113,7 @@ describe('browser overlay preload', () => {
     expect(cb).toHaveBeenCalledWith(config);
     off();
     expect(mocks.removeListener).toHaveBeenCalledWith(
-      'kimi:browser-overlay-config',
+      'xycode:browser-overlay-config',
       listener,
     );
   });
@@ -123,7 +123,7 @@ describe('browser overlay preload', () => {
     const bridge = mocks.expose.mock.calls[0]![1];
     const cb = vi.fn();
     bridge.onConfig(cb);
-    const listener = mocks.listeners.get('kimi:browser-overlay-config')!;
+    const listener = mocks.listeners.get('xycode:browser-overlay-config')!;
     const config = {
       kind: 'menu', requestId: 1, menuId: 'layout',
       anchor: { x: 0, y: 0, width: 28, height: 28 },
@@ -152,8 +152,8 @@ describe('browser overlay preload', () => {
     bridge.rendered(null);
     bridge.submitForm({ requestId: 3, action: 'confirm', value: '', checked: false, extra: true });
     expect(mocks.send.mock.calls).toEqual([
-      ['kimi:browser-overlay-rendered', { requestId: 3, width: 221, height: 161 }],
-      ['kimi:browser-overlay-form-action', { requestId: 3, action: 'confirm', value: '', checked: false }],
+      ['xycode:browser-overlay-rendered', { requestId: 3, width: 221, height: 161 }],
+      ['xycode:browser-overlay-form-action', { requestId: 3, action: 'confirm', value: '', checked: false }],
     ]);
   });
 
@@ -162,7 +162,7 @@ describe('browser overlay preload', () => {
     const bridge = mocks.expose.mock.calls[0]![1];
     const cb = vi.fn();
     bridge.onConfig(cb);
-    const listener = mocks.listeners.get('kimi:browser-overlay-config')!;
+    const listener = mocks.listeners.get('xycode:browser-overlay-config')!;
     const dialog = {
       kind: 'dialog',
       requestId: 2,
@@ -192,8 +192,8 @@ describe('browser overlay preload', () => {
     const hide = vi.fn();
     const offShown = bridge.onShown(shown);
     const offHide = bridge.onHide(hide);
-    const shownListener = mocks.listeners.get('kimi:browser-overlay-shown')!;
-    const hideListener = mocks.listeners.get('kimi:browser-overlay-hide')!;
+    const shownListener = mocks.listeners.get('xycode:browser-overlay-shown')!;
+    const hideListener = mocks.listeners.get('xycode:browser-overlay-hide')!;
 
     shownListener({}, { requestId: 1, placement: 'bottom-end' });
     shownListener({}, { requestId: 2 });
@@ -206,11 +206,11 @@ describe('browser overlay preload', () => {
     offShown();
     offHide();
     expect(mocks.removeListener).toHaveBeenCalledWith(
-      'kimi:browser-overlay-shown',
+      'xycode:browser-overlay-shown',
       shownListener,
     );
     expect(mocks.removeListener).toHaveBeenCalledWith(
-      'kimi:browser-overlay-hide',
+      'xycode:browser-overlay-hide',
       hideListener,
     );
   });

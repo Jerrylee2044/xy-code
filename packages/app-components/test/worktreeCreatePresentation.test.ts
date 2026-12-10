@@ -268,7 +268,7 @@ describe('worktree decision card', () => {
 });
 
 describe('invalid worktree card', () => {
-  const missing = { path: '/w', branch: 'kimi/1111-3321', missing: true };
+  const missing = { path: '/w', branch: 'xycode/1111-3321', missing: true };
 
   it('offers recreate as the primary choice while the branch exists', () => {
     const view = createInvalidCardView(worktree({ status: 'ready' }, missing), t);
@@ -276,7 +276,7 @@ describe('invalid worktree card', () => {
     expect(view?.phase).toBe('missing');
     expect(decision(view)).toEqual({
       title: 'worktreeCreate.invalid.missingTitle',
-      body: 'worktreeCreate.invalid.missingBody(branch=kimi/1111-3321)',
+      body: 'worktreeCreate.invalid.missingBody(branch=xycode/1111-3321)',
       actions: ['useLocal', 'recreate'],
       primary: ['recreate'],
     });
@@ -288,7 +288,7 @@ describe('invalid worktree card', () => {
     expect(view?.phase).toBe('branchGone');
     expect(decision(view)).toEqual({
       title: 'worktreeCreate.invalid.missingTitle',
-      body: 'worktreeCreate.invalid.branchGoneBody(branch=kimi/1111-3321)',
+      body: 'worktreeCreate.invalid.branchGoneBody(branch=xycode/1111-3321)',
       actions: ['useLocal'],
       primary: ['useLocal'],
     });
@@ -297,7 +297,7 @@ describe('invalid worktree card', () => {
   it('follows the recreate run from cleanup to creation with only a Stop action', () => {
     const run = (steps: AppWorktreeSetupStep[]) =>
       createInvalidCardView(
-        worktree({ purpose: 'recreate', status: 'running', steps }, { branch: 'kimi/1111-3321', missing: true }),
+        worktree({ purpose: 'recreate', status: 'running', steps }, { branch: 'xycode/1111-3321', missing: true }),
         t,
       );
 
@@ -305,11 +305,11 @@ describe('invalid worktree card', () => {
     expect(cleaning).toMatchObject({ phase: 'recreating', title: 'worktreeCreate.invalid.cleaningTitle', command: 'git worktree prune' });
     expect(decision(cleaning)).toMatchObject({ actions: ['stop'], primary: [] });
 
-    const creating = run([step('prune', 'done'), step('create', 'running', { command: 'git worktree add /w kimi/1111-3321' })]);
+    const creating = run([step('prune', 'done'), step('create', 'running', { command: 'git worktree add /w xycode/1111-3321' })]);
     expect(creating).toMatchObject({
       phase: 'recreating',
-      title: 'worktreeCreate.invalid.recreatingTitle(branch=kimi/1111-3321)',
-      command: 'git worktree add /w kimi/1111-3321',
+      title: 'worktreeCreate.invalid.recreatingTitle(branch=xycode/1111-3321)',
+      command: 'git worktree add /w xycode/1111-3321',
     });
   });
 

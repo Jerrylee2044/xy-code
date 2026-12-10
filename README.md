@@ -16,13 +16,13 @@ Install with the official script. No Node.js required.
 - **macOS or Linux**:
 
 ```sh
-curl -fsSL https://code.kimi.com/xy-code/install.sh | bash
+curl -fsSL https://code.xycode.com/xy-code/install.sh | bash
 ```
 
 - **Windows (PowerShell)**:
 
 ```powershell
-irm https://code.kimi.com/xy-code/install.ps1 | iex
+irm https://code.xycode.com/xy-code/install.ps1 | iex
 ```
 
 > On Windows, install [Git for Windows](https://gitforwindows.org/) before first launch because XY Code CLI uses the bundled Git Bash as its shell environment. If Git Bash is installed in a custom location, set `XY_CODE_SHELL_PATH` to the absolute path of `bash.exe`.
@@ -81,7 +81,7 @@ For Zed, add this to `~/.config/zed/settings.json`:
 }
 ```
 
-Then open a new conversation in Zed's Agent panel. See [Using in IDEs](https://jerrylee2044.github.io/xy-code/en/customization/ides) for JetBrains setup and troubleshooting, and the [`xycode acp` reference](https://jerrylee2044.github.io/xy-code/en/reference/kimi-acp) for the full capability matrix.
+Then open a new conversation in Zed's Agent panel. See [Using in IDEs](https://jerrylee2044.github.io/xy-code/en/customization/ides) for JetBrains setup and troubleshooting, and the [`xycode acp` reference](https://jerrylee2044.github.io/xy-code/en/reference/xycode-acp) for the full capability matrix.
 
 ## Docs
 
@@ -90,7 +90,7 @@ Then open a new conversation in Zed's Agent panel. See [Using in IDEs](https://j
 - [Sessions](https://jerrylee2044.github.io/xy-code/en/guides/sessions)
 - [Using in IDEs (ACP)](https://jerrylee2044.github.io/xy-code/en/customization/ides)
 - [Configuration](https://jerrylee2044.github.io/xy-code/en/configuration/config-files)
-- [Command reference](https://jerrylee2044.github.io/xy-code/en/reference/kimi-command)
+- [Command reference](https://jerrylee2044.github.io/xy-code/en/reference/xycode-command)
 
 ## Develop
 

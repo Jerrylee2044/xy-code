@@ -69,7 +69,7 @@ function withFallbackSessionTitle(s: AppSession): AppSession {
 const ARCHIVE_TOMBSTONE_CAP = 500;
 const TITLE_GEN_MAX_ATTEMPTS = 3;
 
-export const useSessionListStore = defineStore('kimi.sessionList', () => {
+export const useSessionListStore = defineStore('xycode.sessionList', () => {
   const sessionsFullyLoaded = ref(false);
   const flatSessionsNextPageToken = ref<string | null>(null);
   const flatSessionsHasMore = ref(true);

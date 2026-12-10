@@ -8,14 +8,14 @@
 
 | 人群 | 说明 | 契约位置 |
 |---|---|---|
-| TUI 交互用户 | `kimi` 默认入口 | `apps/xy-code/src/tui/` |
-| print 模式用户 | `kimi -p`，含解析 `--output-format stream-json` 输出的脚本。脚本解析者算二等人群，但输出格式变化必须写进 changeset（#3146） | `apps/xy-code/src/cli/options.ts` |
+| TUI 交互用户 | `xycode` 默认入口 | `apps/xy-code/src/tui/` |
+| print 模式用户 | `xycode -p`，含解析 `--output-format stream-json` 输出的脚本。脚本解析者算二等人群，但输出格式变化必须写进 changeset（#3146） | `apps/xy-code/src/cli/options.ts` |
 | desktop 与 web 用户 | 桌面端与 Web 端共用 `apps/desktop/src/renderer`。改动 kap-server 的 `/api/v1` REST 或 `/api/v1/ws` 时，核对本仓 `packages/app-core/src/api/daemon` 的调用及受影响的界面 | `packages/kap-server/src/routes/`、`packages/kap-server/src/transport/ws/`、`packages/kap-server/docs/kap.md` |
-| 通过 KAP 操控的外部 AI Agent 与轻量机器人/自定义界面 | 通过纯 HTTP（`kimi web --json` 或 `server.token` + `:wait` / `/interactions` / `/turns` / `/prompts` / `/steer`）或 `/api/v1/ws` 驱动会话；仅核心会话与对话流接口保持向后兼容并通过 `meta.capabilities` 探测增量能力，宿主管理接口不在此列 | `packages/kap-server/AGENTS.md`、`packages/kap-server/docs/kap.md`、`skills/use-xy-code/SKILL.md`、`docs/{en,zh}/guides/other-agents.md` |
+| 通过 KAP 操控的外部 AI Agent 与轻量机器人/自定义界面 | 通过纯 HTTP（`xycode web --json` 或 `server.token` + `:wait` / `/interactions` / `/turns` / `/prompts` / `/steer`）或 `/api/v1/ws` 驱动会话；仅核心会话与对话流接口保持向后兼容并通过 `meta.capabilities` 探测增量能力，宿主管理接口不在此列 | `packages/kap-server/AGENTS.md`、`packages/kap-server/docs/kap.md`、`skills/use-xy-code/SKILL.md`、`docs/{en,zh}/guides/other-agents.md` |
 | VS Code 扩展用户 | 走 SDK 事件适配层，webview 有自己的渲染契约（#3250：v2 不再发 `display` 字段导致卡片空白） | `apps/vscode/` |
-| ACP 客户端用户 | Zed 等，`kimi acp`。stdio MCP 是 ACP 的默认传输，客户端会无条件发（#3167）；能力矩阵是公开承诺（#3081） | `packages/acp-server/`、`docs/en/reference/kimi-acp.md` |
+| ACP 客户端用户 | Zed 等，`xycode acp`。stdio MCP 是 ACP 的默认传输，客户端会无条件发（#3167）；能力矩阵是公开承诺（#3081） | `packages/acp-server/`、`docs/en/reference/xycode-acp.md` |
 | SDK 调用方 | `@xy-code/xy-code-sdk` 的导出面；其中 `XYCodeForCodingProvider` 使用 node-sdk 本地 provider 契约，错误类来自 agent-core-v2 | `packages/node-sdk/src/index.ts`、`packages/node-sdk/package.json` 的 `exports`、`packages/node-sdk/src/model-provider.ts` |
-| 远程控制用户 | `kimi web --remote-control`，凭据槽位与 relay 按登录区域选择（#3969） | `packages/remote-control/` |
+| 远程控制用户 | `xycode web --remote-control`，凭据槽位与 relay 按登录区域选择（#3969） | `packages/remote-control/` |
 
 ### provider 方言
 
@@ -66,7 +66,7 @@
 | 人群 | 说明 | 契约位置 |
 |---|---|---|
 | 旧版本写的会话 | wire 日志、turn 编号、压缩后的 transcript（#3561、#3866、#3922）；新版本能否读、回滚后能否读 | `packages/agent-core-v2/docs/wire-manifest.d.ts`、`packages/agent-core-v2/docs/state-manifest.d.ts` |
-| `kimi migrate` 迁来的会话 | 从 `~/.kimi/` 迁到 `~/.xy-code/` | `packages/migration-legacy/` |
+| `xycode migrate` 迁来的会话 | 从 `~/.xycode/` 迁到 `~/.xy-code/` | `packages/migration-legacy/` |
 | 会话索引 | 内置 `node:sqlite` 单后端（`database/session-index-v<schemaVersion>.sqlite`，当前 `session-index-v4.sqlite`），可重建派生缓存；不可用时降级直读权威 session 文件，旧 `cache/session-index-v1.sqlite` 与 `cache/query-store/` 不读写 | `packages/agent-core-v2/src/persistence/backends/sqlite/sqliteQueryStore.ts`、`packages/agent-core-v2/src/app/sessionIndex/` |
 | 后台任务与 cron 持久化 | 非正常退出后的恢复（#3924） | |
 | 目录布局 | 任何读写 `~/.xy-code/` 的代码 | `docs/en/configuration/data-locations.md` |
@@ -77,7 +77,7 @@
 |---|---|
 | 解析 `stream-json` 的脚本 | 事件形态与顺序 |
 | hook 脚本 | 事件名、载荷字段、返回值语义 |
-| `kimi export` 的消费者 | 导出格式 |
+| `xycode export` 的消费者 | 导出格式 |
 | 关闭遥测的用户 | `XY_CODE_DISABLE_TELEMETRY` 在所有入口生效 |
 
 ### 模型行为人群
@@ -103,8 +103,8 @@ prompt 文本改动影响全体用户，且没有测试能证明"无影响"。�
 | `packages/node-sdk/src/index.ts`、`packages/node-sdk/package.json` | SDK 导出面 | 删除或改签名即破坏性变更 |
 | `packages/klient/src/` | SDK 与 ACP 下面的客户端门面契约 | 只改 klient 的 PR 碰不到 node-sdk 导出面，按 SDK 调用方与 ACP 客户端两个人群核行为变化 |
 | `.github/workflows/release.yml`、`_native-build.yml`、`manual-native-bundle.yml`、`vscode-publish.yml`，`apps/xy-code/scripts/native/`、`apps/xy-code/scripts/check-web-assets.mjs` | 发布产物 | 按安装方式与平台核：npm 包内容、各平台 native 二进制、VS Code 市场包、内置 web 产物是否仍齐全 |
-| `packages/acp-server/` | ACP 客户端 | 对照 `docs/en/reference/kimi-acp.md` 的能力矩阵逐项核对 |
-| `apps/xy-code/src/cli/` | 命令行参数、子命令、`--output-format` | 对照 `docs/en/reference/kimi-command.md` |
+| `packages/acp-server/` | ACP 客户端 | 对照 `docs/en/reference/xycode-acp.md` 的能力矩阵逐项核对 |
+| `apps/xy-code/src/cli/` | 命令行参数、子命令、`--output-format` | 对照 `docs/en/reference/xycode-command.md` |
 | `packages/agent-core-v2/src/features/externalHooks/` | hook 事件与载荷 | 对照 `docs/en/customization/hooks.md` 的事件参考 |
 | `packages/agent-core-v2/src/human/llm/requester/bases/` | provider 方言分支 | 枚举每种上游载荷形态改动前后各走哪条分支，尤其是多个字段并存的网关 |
 | `packages/agent-core-v2/src/app/git/`、`apps/xy-code/src/utils/git/` | 后台 git 的调用方式、config 覆盖、超时 | 对照"git 仓库形态"人群逐行核：前置探针失败是否让整个后台 git 静默不可用；覆盖的 config 键是否有 `required`、`gpgSign`、`hooksPath` 这类会把"禁用"变成"失败"的键；Windows 用例是否全部 skip |

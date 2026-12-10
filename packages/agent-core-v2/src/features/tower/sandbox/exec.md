@@ -31,7 +31,7 @@ Run a JavaScript orchestration script in the Tower sandbox (main agent, Tower mo
   - `title`: printable ASCII English, includes a unique identifier word; becomes the branch/worktree slug.
   - `scope`: non-empty list of picomatch globs the mission may touch; disjoint scopes run in parallel, overlapping build/artifact scopes auto-add a merge dependency.
   - `tasks`: verifiable checklist items the worker ticks off via `tower.mission` `task_done`.
-  - `context`: the user's own key sentences verbatim (include `kimi-file://` attachment refs).
+  - `context`: the user's own key sentences verbatim (include `xycode-file://` attachment refs).
   - `deps`: mission IDs that must merge before this one merges (does not block spawning).
   - `kind`: `"build"` (default, needs independent review), `"survey"` (read-only, zero-diff, no review), `"artifact"` (needs tower-recorded whole-tip acceptance instead of independent review).
 - `tower.spawn(input: { name: string, kind: "worker" | "reviewer", model?: string, mission_id?: string, review_target?: string, instructions?: string })`

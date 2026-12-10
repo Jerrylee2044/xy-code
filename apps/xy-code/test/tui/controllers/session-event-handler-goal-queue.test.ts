@@ -51,7 +51,7 @@ function makeHost(options: { createGoalRejects?: boolean } = {}) {
       appState: {
         sessionId: 's1',
         streamingPhase: 'waiting',
-        model: 'kimi-model',
+        model: 'xycode-model',
         permissionMode: 'auto',
       },
       queuedMessages: [],

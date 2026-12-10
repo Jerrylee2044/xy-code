@@ -6,17 +6,17 @@ selfTest('signOut', {
   positive: {
     'signs the user out, so the next sign-in gets a new token': {
       xyCodeAccount: 'only',
-      run: async ({ product, model, kimi }) => {
+      run: async ({ product, model, xycode }) => {
         model.script(say('Signed in.'));
         await product.signIn();
         await product.send('Hello.');
         await product.waitIdle();
         await product.expectReply('Signed in.');
-        const token = kimi.accessToken;
+        const token = xycode.accessToken;
         await product.signOut();
         await product.signIn();
-        expect(kimi.accessToken).not.toBe(token);
-        expect(kimi.requests('model').map((request) => request.accessToken)).toEqual([token]);
+        expect(xycode.accessToken).not.toBe(token);
+        expect(xycode.requests('model').map((request) => request.accessToken)).toEqual([token]);
       },
     },
   },

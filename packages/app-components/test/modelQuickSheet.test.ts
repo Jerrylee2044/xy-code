@@ -9,9 +9,9 @@ import { getIcon, type IconName } from '@xy-code/app-ui/icons';
 import ModelQuickSheet from '../src/composer/ModelQuickSheet.vue';
 
 const xyCodeModels: AppModel[] = [
-  { id: 'kimi/k2.5', provider: 'managed:xy-code', model: 'k2.5', displayName: 'XYCode K2.5', maxContextSize: 262144, capabilities: ['thinking', 'tool_use', 'image_in'], supportEfforts: ['low', 'high'], defaultEffort: 'high' },
-  { id: 'kimi/turbo', provider: 'managed:xy-code', model: 'turbo', displayName: 'XYCode K2 Turbo', maxContextSize: 262144, capabilities: ['tool_use'] },
-  { id: 'kimi/long', provider: 'managed:xy-code', model: 'long', displayName: 'XYCode Very Long Model Name For Truncation Check', maxContextSize: 262144, capabilities: ['tool_use', 'image_in'] },
+  { id: 'xycode/k2.5', provider: 'managed:xy-code', model: 'k2.5', displayName: 'XYCode K2.5', maxContextSize: 262144, capabilities: ['thinking', 'tool_use', 'image_in'], supportEfforts: ['low', 'high'], defaultEffort: 'high' },
+  { id: 'xycode/turbo', provider: 'managed:xy-code', model: 'turbo', displayName: 'XYCode K2 Turbo', maxContextSize: 262144, capabilities: ['tool_use'] },
+  { id: 'xycode/long', provider: 'managed:xy-code', model: 'long', displayName: 'XYCode Very Long Model Name For Truncation Check', maxContextSize: 262144, capabilities: ['tool_use', 'image_in'] },
 ];
 
 const otherModels: AppModel[] = [
@@ -37,7 +37,7 @@ function initialState(overrides: Partial<QuickModelMenuPayload> = {}): QuickMode
     ],
     activeProvider: 'managed:xy-code',
     activeProviderLabel: 'XYCode 订阅',
-    currentModelId: 'kimi/k2.5',
+    currentModelId: 'xycode/k2.5',
     currentEffort: 'high',
     ...overrides,
   };
@@ -155,7 +155,7 @@ describe('ModelQuickSheet main page', () => {
   });
 
   it('disables the effort row when the current model does not support thinking', async () => {
-    mountSheet({ currentModelId: 'kimi/turbo', currentEffort: undefined });
+    mountSheet({ currentModelId: 'xycode/turbo', currentEffort: undefined });
     const effortRow = host.querySelector<HTMLButtonElement>('[data-row-key="action:effort"]')!;
     expect(effortRow.textContent).toContain('不支持');
     expect(effortRow.disabled).toBe(true);
@@ -270,28 +270,28 @@ describe('ModelQuickSheet subpages', () => {
   it('supports arrow navigation, Enter to stage, ArrowLeft to go back, and type-to-search', async () => {
     mountSheet();
     const activeRowKey = () => host.querySelector<HTMLElement>('.mqs-row.is-active')?.dataset.rowKey;
-    await vi.waitFor(() => expect(activeRowKey()).toBe('provider:kimi/k2.5'));
+    await vi.waitFor(() => expect(activeRowKey()).toBe('provider:xycode/k2.5'));
 
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'c', bubbles: true }));
     await nextTick();
     expect(document.activeElement).toBe(host.querySelector('.mqs-search-input'));
     (document.activeElement as HTMLElement).blur();
-    await vi.waitFor(() => expect(activeRowKey()).toBe('provider:kimi/k2.5'));
+    await vi.waitFor(() => expect(activeRowKey()).toBe('provider:xycode/k2.5'));
 
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true, cancelable: true }));
     await vi.waitFor(() => expect(activeRowKey()).toBe('recent:openrouter/gpt'));
 
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }));
-    await vi.waitFor(() => expect(activeRowKey()).toBe('provider:kimi/k2.5'));
+    await vi.waitFor(() => expect(activeRowKey()).toBe('provider:xycode/k2.5'));
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }));
-    await vi.waitFor(() => expect(activeRowKey()).toBe('provider:kimi/turbo'));
+    await vi.waitFor(() => expect(activeRowKey()).toBe('provider:xycode/turbo'));
 
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
     await nextTick();
-    expect(actions).toEqual([{ type: 'select-model', modelId: 'kimi/turbo' }]);
+    expect(actions).toEqual([{ type: 'select-model', modelId: 'xycode/turbo' }]);
 
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }));
-    await vi.waitFor(() => expect(activeRowKey()).toBe('provider:kimi/long'));
+    await vi.waitFor(() => expect(activeRowKey()).toBe('provider:xycode/long'));
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }));
     await vi.waitFor(() => expect(activeRowKey()).toBe('action:provider'));
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }));
@@ -392,8 +392,8 @@ describe('ModelQuickSheet search and detail', () => {
 
   it('opens the detail page on long-press only when the row text is truncated', async () => {
     mountSheet();
-    const truncated = host.querySelector<HTMLElement>('[data-row-key="provider:kimi/long"]')!;
-    const normal = host.querySelector<HTMLElement>('[data-row-key="provider:kimi/turbo"]')!;
+    const truncated = host.querySelector<HTMLElement>('[data-row-key="provider:xycode/long"]')!;
+    const normal = host.querySelector<HTMLElement>('[data-row-key="provider:xycode/turbo"]')!;
     const name = truncated.querySelector<HTMLElement>('.mqs-name')!;
     Object.defineProperty(name, 'scrollWidth', { configurable: true, value: 300 });
     Object.defineProperty(name, 'clientWidth', { configurable: true, value: 180 });
@@ -403,7 +403,7 @@ describe('ModelQuickSheet search and detail', () => {
     pointer(normal, 'pointerup');
     normal.click();
     await nextTick();
-    expect(actions).toEqual([{ type: 'select-model', modelId: 'kimi/turbo' }]);
+    expect(actions).toEqual([{ type: 'select-model', modelId: 'xycode/turbo' }]);
     expect(host.querySelector('.sheet-title')?.textContent).toBe('切换模型');
 
     pointer(truncated, 'pointerdown', { clientX: 20, clientY: 20 });
@@ -415,11 +415,11 @@ describe('ModelQuickSheet search and detail', () => {
     host.querySelector<HTMLElement>('.sheet-back')!.click();
     await nextTick();
     await nextTick();
-    host.querySelector<HTMLElement>('[data-row-key="provider:kimi/long"]')!.click();
+    host.querySelector<HTMLElement>('[data-row-key="provider:xycode/long"]')!.click();
     await nextTick();
     expect(actions).toEqual([
-      { type: 'select-model', modelId: 'kimi/turbo' },
-      { type: 'select-model', modelId: 'kimi/long' },
+      { type: 'select-model', modelId: 'xycode/turbo' },
+      { type: 'select-model', modelId: 'xycode/long' },
     ]);
   });
 });

@@ -17,7 +17,7 @@ import { readPluginUpdateNoticeState } from '#/utils/plugin-update-notice-state'
 
 function makePluginSummary(overrides: Partial<PluginSummary> = {}): PluginSummary {
   return {
-    id: 'kimi-datasource',
+    id: 'xycode-datasource',
     displayName: 'XYCode Datasource',
     version: '3.3.0',
     enabled: true,
@@ -30,9 +30,9 @@ function makePluginSummary(overrides: Partial<PluginSummary> = {}): PluginSummar
     hasErrors: false,
     source: 'zip-url',
     origin: 'marketplace',
-    catalogId: 'kimi-datasource',
+    catalogId: 'xycode-datasource',
     installedAt: '2026-01-01T00:00:00.000Z',
-    originalSource: 'https://code.kimi.com/xy-code/plugins/official/kimi-datasource.zip',
+    originalSource: 'https://code.xycode.com/xy-code/plugins/official/xycode-datasource.zip',
     ...overrides,
   };
 }
@@ -45,7 +45,7 @@ function makeMarketplaceEntry(
   return {
     id,
     displayName,
-    source: `https://code.kimi.com/xy-code/plugins/official/${id}.zip`,
+    source: `https://code.xycode.com/xy-code/plugins/official/${id}.zip`,
     tier: 'official',
     version,
   };
@@ -54,7 +54,7 @@ function makeMarketplaceEntry(
 function makeMarketplace(version = '3.4.0'): PluginMarketplace {
   return {
     source: xyCodePluginMarketplaceUrl(),
-    plugins: [makeMarketplaceEntry('kimi-datasource', 'XYCode Datasource', version)],
+    plugins: [makeMarketplaceEntry('xycode-datasource', 'XYCode Datasource', version)],
   };
 }
 
@@ -68,7 +68,7 @@ interface HarnessOptions {
 function makeHarness(options: HarnessOptions = {}) {
   const session: PluginUpdateNotifierSession = {
     listMcpServers: vi.fn(async () =>
-      (options.mcpServers ?? ['plugin-kimi-datasource:data']).map((name) => ({ name })),
+      (options.mcpServers ?? ['plugin-xycode-datasource:data']).map((name) => ({ name })),
     ),
     listPlugins: vi.fn(async () => options.installed ?? [makePluginSummary()]),
   };
@@ -79,7 +79,7 @@ function makeHarness(options: HarnessOptions = {}) {
   return { session, notify, loadMarketplace };
 }
 
-const DATASOURCE_TOOL = 'mcp__plugin-kimi-datasource_data__call_data_source_tool';
+const DATASOURCE_TOOL = 'mcp__plugin-xycode-datasource_data__call_data_source_tool';
 const EXPECTED_MESSAGE =
   'Update detected: XYCode Datasource 3.4.0 is available. ' +
   'Run /plugins to install the latest version from the Official Marketplace.';
@@ -117,7 +117,7 @@ describe('PluginUpdateNotifier', () => {
     harness.notify.mockClear();
     await notifier.handleMcpToolCompleted(DATASOURCE_TOOL);
     expect(harness.notify).not.toHaveBeenCalled();
-    await notifier.handlePluginCommandCompleted('kimi-datasource');
+    await notifier.handlePluginCommandCompleted('xycode-datasource');
     expect(harness.notify).not.toHaveBeenCalled();
   });
 
@@ -154,12 +154,12 @@ describe('PluginUpdateNotifier', () => {
     const harness = makeHarness({
       marketplace: {
         source: 'https://example.test/custom-marketplace.json',
-        plugins: [makeMarketplaceEntry('kimi-datasource', 'XYCode Datasource', '3.4.0')],
+        plugins: [makeMarketplaceEntry('xycode-datasource', 'XYCode Datasource', '3.4.0')],
       },
     });
     const notifier = makeNotifier(harness);
 
-    await notifier.handlePluginCommandCompleted('kimi-datasource');
+    await notifier.handlePluginCommandCompleted('xycode-datasource');
     expect(harness.session.listPlugins).not.toHaveBeenCalled();
     expect(harness.notify).not.toHaveBeenCalled();
   });
@@ -177,7 +177,7 @@ describe('PluginUpdateNotifier', () => {
     });
     const notifier = makeNotifier(harness);
 
-    await notifier.handlePluginCommandCompleted('kimi-datasource');
+    await notifier.handlePluginCommandCompleted('xycode-datasource');
     expect(harness.notify).not.toHaveBeenCalled();
   });
 
@@ -187,7 +187,7 @@ describe('PluginUpdateNotifier', () => {
     });
     const notifier = makeNotifier(harness);
 
-    await notifier.handlePluginCommandCompleted('kimi-datasource');
+    await notifier.handlePluginCommandCompleted('xycode-datasource');
     expect(harness.notify).not.toHaveBeenCalled();
   });
 
@@ -195,11 +195,11 @@ describe('PluginUpdateNotifier', () => {
     const harness = makeHarness({
       marketplace: {
         source: xyCodePluginMarketplaceUrl(),
-        plugins: [makeMarketplaceEntry('kimi-cu', 'XYCode Computer Use', '1.0.0')],
+        plugins: [makeMarketplaceEntry('xycode-cu', 'XYCode Computer Use', '1.0.0')],
       },
       installed: [
         makePluginSummary({
-          id: 'kimi-cu',
+          id: 'xycode-cu',
           displayName: 'Custom Computer Use',
           version: '0.1.0',
           source: 'local-path',
@@ -211,7 +211,7 @@ describe('PluginUpdateNotifier', () => {
     });
     const notifier = makeNotifier(harness);
 
-    await notifier.handlePluginCommandCompleted('kimi-cu');
+    await notifier.handlePluginCommandCompleted('xycode-cu');
     expect(harness.notify).not.toHaveBeenCalled();
   });
 
@@ -219,22 +219,22 @@ describe('PluginUpdateNotifier', () => {
     const harness = makeHarness({
       marketplace: {
         source: xyCodePluginMarketplaceUrl(),
-        plugins: [makeMarketplaceEntry('kimi-browser-extension', 'XYCode Browser Extension', '2.0.0')],
+        plugins: [makeMarketplaceEntry('xycode-browser-extension', 'XYCode Browser Extension', '2.0.0')],
       },
       installed: [
         makePluginSummary({
-          id: 'kimi-webbridge',
+          id: 'xycode-webbridge',
           displayName: 'XYCode WebBridge',
           version: '1.0.0',
           origin: 'unknown',
           catalogId: undefined,
-          originalSource: 'https://code.kimi.com/xy-code/plugins/official/kimi-webbridge.zip',
+          originalSource: 'https://code.xycode.com/xy-code/plugins/official/xycode-webbridge.zip',
         }),
       ],
     });
     const notifier = makeNotifier(harness);
 
-    await notifier.handlePluginCommandCompleted('kimi-webbridge');
+    await notifier.handlePluginCommandCompleted('xycode-webbridge');
     expect(harness.notify).toHaveBeenCalledWith(
       'Update detected: XYCode WebBridge 2.0.0 is available. ' +
         'Run /plugins to install the latest version from the Official Marketplace.',
@@ -242,8 +242,8 @@ describe('PluginUpdateNotifier', () => {
   });
 
   it('resolves plugin tools whose qualified name core truncated before the separator', async () => {
-    const serverName = `plugin-kimi-datasource:${'s'.repeat(27)}`;
-    const sanitized = `plugin-kimi-datasource_${'s'.repeat(27)}`;
+    const serverName = `plugin-xycode-datasource:${'s'.repeat(27)}`;
+    const sanitized = `plugin-xycode-datasource_${'s'.repeat(27)}`;
     expect(`mcp__${sanitized}`.length).toBe(55);
     const truncatedToolName = `mcp__${sanitized}_a1b2c3d4`;
 
@@ -258,7 +258,7 @@ describe('PluginUpdateNotifier', () => {
     const harness = makeHarness();
     const notifier = makeNotifier(harness);
 
-    await notifier.handlePluginCommandCompleted('kimi-datasource');
+    await notifier.handlePluginCommandCompleted('xycode-datasource');
     expect(harness.notify).toHaveBeenCalledWith(EXPECTED_MESSAGE);
     expect(harness.session.listMcpServers).not.toHaveBeenCalled();
   });
@@ -267,17 +267,17 @@ describe('PluginUpdateNotifier', () => {
     const first = makeHarness({ marketplace: makeMarketplace('3.4.0') });
     const notifier = makeNotifier(first);
 
-    await notifier.handlePluginCommandCompleted('kimi-datasource');
+    await notifier.handlePluginCommandCompleted('xycode-datasource');
     expect(first.notify).toHaveBeenCalledTimes(1);
 
     const second = makeHarness({ marketplace: makeMarketplace('3.4.0') });
     const secondNotifier = makeNotifier(second);
-    await secondNotifier.handlePluginCommandCompleted('kimi-datasource');
+    await secondNotifier.handlePluginCommandCompleted('xycode-datasource');
     expect(second.notify).not.toHaveBeenCalled();
 
     const third = makeHarness({ marketplace: makeMarketplace('3.5.0') });
     const thirdNotifier = makeNotifier(third);
-    await thirdNotifier.handlePluginCommandCompleted('kimi-datasource');
+    await thirdNotifier.handlePluginCommandCompleted('xycode-datasource');
     expect(third.notify).toHaveBeenCalledWith(
       'Update detected: XYCode Datasource 3.5.0 is available. ' +
         'Run /plugins to install the latest version from the Official Marketplace.',
@@ -295,11 +295,11 @@ describe('PluginUpdateNotifier', () => {
     });
     const notifier = makeNotifier(harness);
 
-    await notifier.handlePluginCommandCompleted('kimi-datasource');
+    await notifier.handlePluginCommandCompleted('xycode-datasource');
     expect(harness.loadMarketplace).toHaveBeenCalledTimes(1);
     expect(harness.notify).not.toHaveBeenCalled();
 
-    await notifier.handlePluginCommandCompleted('kimi-datasource');
+    await notifier.handlePluginCommandCompleted('xycode-datasource');
     expect(harness.notify).toHaveBeenCalledWith(EXPECTED_MESSAGE);
   });
 
@@ -321,7 +321,7 @@ describe('PluginUpdateNotifier', () => {
       stateFile,
     });
 
-    await notifier.handlePluginCommandCompleted('kimi-datasource');
+    await notifier.handlePluginCommandCompleted('xycode-datasource');
 
     expect(reloadPlugins).toHaveBeenCalledOnce();
     expect(refreshPluginCommands).toHaveBeenCalledOnce();
@@ -341,7 +341,7 @@ describe('PluginUpdateNotifier', () => {
     expect(harness.session.listMcpServers).toHaveBeenCalled();
     expect(harness.notify).not.toHaveBeenCalled();
 
-    servers = ['plugin-kimi-datasource:data'];
+    servers = ['plugin-xycode-datasource:data'];
     await notifier.handleMcpToolCompleted(DATASOURCE_TOOL);
     expect(harness.notify).toHaveBeenCalledWith(EXPECTED_MESSAGE);
   });
@@ -351,7 +351,7 @@ describe('PluginUpdateNotifier', () => {
       marketplace: {
         source: xyCodePluginMarketplaceUrl(),
         plugins: [
-          makeMarketplaceEntry('kimi-datasource', 'XYCode Datasource', '3.4.0'),
+          makeMarketplaceEntry('xycode-datasource', 'XYCode Datasource', '3.4.0'),
           makeMarketplaceEntry('another-plugin', 'Another Plugin', '2.0.0'),
         ],
       },
@@ -368,14 +368,14 @@ describe('PluginUpdateNotifier', () => {
     const notifier = makeNotifier(harness);
 
     await Promise.all([
-      notifier.handlePluginCommandCompleted('kimi-datasource'),
+      notifier.handlePluginCommandCompleted('xycode-datasource'),
       notifier.handlePluginCommandCompleted('another-plugin'),
     ]);
 
     expect(harness.notify).toHaveBeenCalledTimes(2);
     const state = await readPluginUpdateNoticeState(stateFile);
     expect(state.notified).toEqual({
-      'kimi-datasource': '3.4.0',
+      'xycode-datasource': '3.4.0',
       'another-plugin': '2.0.0',
     });
   });

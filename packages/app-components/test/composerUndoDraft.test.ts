@@ -244,7 +244,7 @@ describe('undo draft across session switches', () => {
     });
     expect(probe.restoreState(scope)).toBe(false);
     expect(probe.getText()).toBe('');
-    expect(localStorage.getItem(`kimi-web.draft-snapshot.${scope}`)).toContain('撤回后必须保留的大段输入');
+    expect(localStorage.getItem(`xycode-web.draft-snapshot.${scope}`)).toContain('撤回后必须保留的大段输入');
     probe.destroy();
     probeHost.remove();
   });

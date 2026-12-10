@@ -27,7 +27,7 @@ describe('server telemetry', () => {
   let core: Scope | undefined;
 
   beforeEach(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-telemetry-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-telemetry-'));
   });
 
   afterEach(async () => {

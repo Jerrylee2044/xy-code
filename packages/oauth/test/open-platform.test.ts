@@ -17,7 +17,7 @@ function makeModelsResponse(): Response {
     JSON.stringify({
       data: [
         {
-          id: 'kimi-k2-0712-preview',
+          id: 'xycode-k2-0712-preview',
           context_length: 256000,
           supports_reasoning: true,
           supports_image_in: true,
@@ -25,7 +25,7 @@ function makeModelsResponse(): Response {
           display_name: 'XYCode K2 0712 Preview',
         },
         {
-          id: 'kimi-k2-lite',
+          id: 'xycode-k2-lite',
           context_length: 128000,
           supports_reasoning: false,
           supports_image_in: false,
@@ -33,7 +33,7 @@ function makeModelsResponse(): Response {
           supports_tool_use: false,
         },
         {
-          id: 'non-kimi-model',
+          id: 'non-xycode-model',
           context_length: 1000,
           supports_reasoning: false,
         },
@@ -46,16 +46,16 @@ function makeModelsResponse(): Response {
 describe('OPEN_PLATFORMS', () => {
   it('contains moonshot.cn and moonshot.ai', () => {
     expect(getOpenPlatformById('moonshot-cn')).toMatchObject({
-      name: 'XYCode Platform (API key · platform.kimi.com)',
+      name: 'XYCode Platform (API key · platform.xycode.com)',
       baseUrl: 'https://api.moonshot.cn/v1',
-      consoleUrl: 'https://platform.kimi.com',
-      allowedPrefixes: ['kimi-k'],
+      consoleUrl: 'https://platform.xycode.com',
+      allowedPrefixes: ['xycode-k'],
     });
     expect(getOpenPlatformById('moonshot-ai')).toMatchObject({
-      name: 'XYCode Platform (API key · platform.kimi.ai)',
+      name: 'XYCode Platform (API key · platform.xycode.ai)',
       baseUrl: 'https://api.moonshot.ai/v1',
-      consoleUrl: 'https://platform.kimi.ai',
-      allowedPrefixes: ['kimi-k'],
+      consoleUrl: 'https://platform.xycode.ai',
+      allowedPrefixes: ['xycode-k'],
     });
     expect(getOpenPlatformById('unknown')).toBeUndefined();
   });
@@ -76,7 +76,7 @@ describe('fetchOpenPlatformModels', () => {
 
     expect(models).toHaveLength(3);
     expect(models[0]).toMatchObject({
-      id: 'kimi-k2-0712-preview',
+      id: 'xycode-k2-0712-preview',
       contextLength: 256000,
       supportsReasoning: true,
       supportsImageIn: true,
@@ -84,7 +84,7 @@ describe('fetchOpenPlatformModels', () => {
       displayName: 'XYCode K2 0712 Preview',
     });
     expect(models[1]?.supportsToolUse).toBe(false);
-    expect(models[2]?.id).toBe('non-kimi-model');
+    expect(models[2]?.id).toBe('non-xycode-model');
 
     expect(fetchMock).toHaveBeenCalledWith(
       'https://api.moonshot.cn/v1/models',
@@ -129,13 +129,13 @@ describe('filterModelsByPrefix', () => {
   it('filters by allowedPrefixes when present', () => {
     const platform = getOpenPlatformById('moonshot-cn')!;
     const models = [
-      { id: 'kimi-k2-0712-preview', contextLength: 256000, supportsReasoning: true, supportsImageIn: true, supportsVideoIn: true },
+      { id: 'xycode-k2-0712-preview', contextLength: 256000, supportsReasoning: true, supportsImageIn: true, supportsVideoIn: true },
       { id: 'gpt-4', contextLength: 1000, supportsReasoning: false, supportsImageIn: false, supportsVideoIn: false },
     ];
 
     const filtered = filterModelsByPrefix(models as unknown as import('../src/managed-xy-code').ManagedXYCodeModelInfo[], platform);
     expect(filtered).toHaveLength(1);
-    expect(filtered[0]?.id).toBe('kimi-k2-0712-preview');
+    expect(filtered[0]?.id).toBe('xycode-k2-0712-preview');
   });
 
   it('returns all models when allowedPrefixes is absent', () => {
@@ -162,13 +162,13 @@ describe('fetchOpenPlatformModels supports_thinking_type', () => {
           JSON.stringify({
             data: [
               {
-                id: 'kimi-k2-deep',
+                id: 'xycode-k2-deep',
                 context_length: 256000,
                 supports_reasoning: true,
                 supports_thinking_type: 'only',
               },
               {
-                id: 'kimi-k2-lite',
+                id: 'xycode-k2-lite',
                 context_length: 128000,
                 supports_reasoning: false,
               },
@@ -258,8 +258,8 @@ describe('applyOpenPlatformConfig', () => {
     };
     const platform = getOpenPlatformById('moonshot-cn')!;
     const models = [
-      { id: 'kimi-k2-0712-preview', contextLength: 256000, supportsReasoning: true, supportsImageIn: true, supportsVideoIn: true, displayName: 'XYCode K2' },
-      { id: 'kimi-k2-lite', contextLength: 128000, supportsReasoning: false, supportsImageIn: false, supportsVideoIn: false },
+      { id: 'xycode-k2-0712-preview', contextLength: 256000, supportsReasoning: true, supportsImageIn: true, supportsVideoIn: true, displayName: 'XYCode K2' },
+      { id: 'xycode-k2-lite', contextLength: 128000, supportsReasoning: false, supportsImageIn: false, supportsVideoIn: false },
     ];
 
     const result = applyOpenPlatformConfig(config, {
@@ -271,23 +271,23 @@ describe('applyOpenPlatformConfig', () => {
     });
 
     expect(result).toEqual({
-      defaultModel: 'moonshot-cn/kimi-k2-0712-preview',
+      defaultModel: 'moonshot-cn/xycode-k2-0712-preview',
       defaultThinking: true,
     });
 
     expect(config.providers['moonshot-cn']).toMatchObject({
-      type: 'kimi',
+      type: 'xycode',
       baseUrl: 'https://api.moonshot.cn/v1',
       apiKey: 'sk-test',
     });
-    expect(config.models?.['moonshot-cn/kimi-k2-0712-preview']).toMatchObject({
+    expect(config.models?.['moonshot-cn/xycode-k2-0712-preview']).toMatchObject({
       provider: 'moonshot-cn',
-      model: 'kimi-k2-0712-preview',
+      model: 'xycode-k2-0712-preview',
       maxContextSize: 256000,
       capabilities: ['thinking', 'image_in', 'video_in', 'tool_use'],
       displayName: 'XYCode K2',
     });
-    expect(config.defaultModel).toBe('moonshot-cn/kimi-k2-0712-preview');
+    expect(config.defaultModel).toBe('moonshot-cn/xycode-k2-0712-preview');
     expect(config.thinking?.enabled).toBe(true);
     expect(config.services).toBeUndefined();
   });
@@ -295,7 +295,7 @@ describe('applyOpenPlatformConfig', () => {
   it('clears stale models for the same provider', () => {
     const config: ManagedXYCodeConfigShape = {
       providers: {
-        'moonshot-cn': { type: 'kimi', baseUrl: 'https://api.moonshot.cn/v1', apiKey: 'sk-old' },
+        'moonshot-cn': { type: 'xycode', baseUrl: 'https://api.moonshot.cn/v1', apiKey: 'sk-old' },
       },
       models: {
         'moonshot-cn/stale': { provider: 'moonshot-cn', model: 'stale', maxContextSize: 1000 },
@@ -304,7 +304,7 @@ describe('applyOpenPlatformConfig', () => {
     };
     const platform = getOpenPlatformById('moonshot-cn')!;
     const models = [
-      { id: 'kimi-k2-0712-preview', contextLength: 256000, supportsReasoning: true, supportsImageIn: true, supportsVideoIn: true },
+      { id: 'xycode-k2-0712-preview', contextLength: 256000, supportsReasoning: true, supportsImageIn: true, supportsVideoIn: true },
     ];
 
     applyOpenPlatformConfig(config, {
@@ -322,12 +322,12 @@ describe('applyOpenPlatformConfig', () => {
   it('preserves hand-edited fields that upstream does not declare', () => {
     const config: ManagedXYCodeConfigShape = {
       providers: {
-        'moonshot-cn': { type: 'kimi', baseUrl: 'https://api.moonshot.cn/v1', apiKey: 'sk-old' },
+        'moonshot-cn': { type: 'xycode', baseUrl: 'https://api.moonshot.cn/v1', apiKey: 'sk-old' },
       },
       models: {
-        'moonshot-cn/kimi-k2-0712-preview': {
+        'moonshot-cn/xycode-k2-0712-preview': {
           provider: 'moonshot-cn',
-          model: 'kimi-k2-0712-preview',
+          model: 'xycode-k2-0712-preview',
           maxContextSize: 256000,
           maxOutputSize: 8192,
           supportEfforts: ['low', 'high'],
@@ -337,7 +337,7 @@ describe('applyOpenPlatformConfig', () => {
     const platform = getOpenPlatformById('moonshot-cn')!;
     const models = [
       {
-        id: 'kimi-k2-0712-preview',
+        id: 'xycode-k2-0712-preview',
         contextLength: 256000,
         supportsReasoning: true,
         supportsImageIn: true,
@@ -353,7 +353,7 @@ describe('applyOpenPlatformConfig', () => {
       credential: { apiKey: 'sk-new' },
     });
 
-    const alias = config.models?.['moonshot-cn/kimi-k2-0712-preview'];
+    const alias = config.models?.['moonshot-cn/xycode-k2-0712-preview'];
     expect(alias?.['maxOutputSize']).toBe(8192);
     expect(alias?.['supportEfforts']).toBeUndefined();
   });
@@ -361,12 +361,12 @@ describe('applyOpenPlatformConfig', () => {
   it('preserves open-platform overrides during refresh', () => {
     const config: ManagedXYCodeConfigShape = {
       providers: {
-        'moonshot-cn': { type: 'kimi', baseUrl: 'https://api.moonshot.cn/v1', apiKey: 'sk-old' },
+        'moonshot-cn': { type: 'xycode', baseUrl: 'https://api.moonshot.cn/v1', apiKey: 'sk-old' },
       },
       models: {
-        'moonshot-cn/kimi-k2-0712-preview': {
+        'moonshot-cn/xycode-k2-0712-preview': {
           provider: 'moonshot-cn',
-          model: 'kimi-k2-0712-preview',
+          model: 'xycode-k2-0712-preview',
           maxContextSize: 256000,
           overrides: { supportEfforts: ['low'] },
         } as Record<string, unknown>,
@@ -375,7 +375,7 @@ describe('applyOpenPlatformConfig', () => {
     const platform = getOpenPlatformById('moonshot-cn')!;
     const models = [
       {
-        id: 'kimi-k2-0712-preview',
+        id: 'xycode-k2-0712-preview',
         contextLength: 256000,
         supportsReasoning: true,
         supportsImageIn: false,
@@ -392,7 +392,7 @@ describe('applyOpenPlatformConfig', () => {
       credential: { apiKey: 'sk-new' },
     });
 
-    const alias = config.models?.['moonshot-cn/kimi-k2-0712-preview'];
+    const alias = config.models?.['moonshot-cn/xycode-k2-0712-preview'];
     expect(alias?.['supportEfforts']).toEqual(['low', 'high']);
     expect(alias?.['overrides']).toEqual({ supportEfforts: ['low'] });
   });
@@ -402,7 +402,7 @@ describe('applyOpenPlatformConfig', () => {
     const platform = getOpenPlatformById('moonshot-cn')!;
     const models = [
       {
-        id: 'kimi-k2-0712-preview',
+        id: 'xycode-k2-0712-preview',
         contextLength: 256000,
         supportsReasoning: true,
         supportsImageIn: false,
@@ -427,7 +427,7 @@ describe('applyOpenPlatformConfig', () => {
     const platform = getOpenPlatformById('moonshot-cn')!;
     const models = [
       {
-        id: 'kimi-k2-0712-preview',
+        id: 'xycode-k2-0712-preview',
         contextLength: 256000,
         supportsReasoning: true,
         supportsImageIn: false,
@@ -465,7 +465,7 @@ describe('applyOpenPlatformConfig', () => {
     const platform = getOpenPlatformById('moonshot-cn')!;
     const models = [
       {
-        id: 'kimi-k2',
+        id: 'xycode-k2',
         contextLength: 131072,
         supportsReasoning: false,
         supportsImageIn: false,
@@ -488,7 +488,7 @@ describe('applyOpenPlatformConfig', () => {
     const config: ManagedXYCodeConfigShape = {
       providers: {
         'moonshot-cn': {
-          type: 'kimi',
+          type: 'xycode',
           baseUrl: 'https://api.moonshot.cn/v1',
           apiKey: 'sk-resolved-secret',
           customHeaders: { 'X-Team': 'infra' },
@@ -498,7 +498,7 @@ describe('applyOpenPlatformConfig', () => {
     const platform = getOpenPlatformById('moonshot-cn')!;
     const models = [
       {
-        id: 'kimi-k2',
+        id: 'xycode-k2',
         contextLength: 131072,
         supportsReasoning: false,
         supportsImageIn: false,
@@ -515,7 +515,7 @@ describe('applyOpenPlatformConfig', () => {
     });
 
     expect(config.providers['moonshot-cn']).toEqual({
-      type: 'kimi',
+      type: 'xycode',
       baseUrl: 'https://api.moonshot.cn/v1',
       apiKeyEnv: 'XY_CODE_TEST_OPEN_PLATFORM_KEY',
       customHeaders: { 'X-Team': 'infra' },

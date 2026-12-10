@@ -9,10 +9,10 @@ export default {
     headers: { 'x-trace-id': 'trace-responses' },
     sse: {
       events: [
-        { type: 'response.output_text.delta', delta: 'kimi responses' },
+        { type: 'response.output_text.delta', delta: 'xycode responses' },
         {
           type: 'response.completed',
-          response: { id: 'resp-kimi', status: 'completed' },
+          response: { id: 'resp-xycode', status: 'completed' },
         },
       ],
     },
@@ -25,10 +25,10 @@ export default {
       requestId: 'trace-responses',
       message: {
         role: 'assistant',
-        content: [{ type: 'text', text: 'kimi responses' }],
+        content: [{ type: 'text', text: 'xycode responses' }],
         toolCalls: [],
       },
-      messageId: 'resp-kimi',
+      messageId: 'resp-xycode',
     },
   },
 } satisfies XYCodeResponsesTransportFixture;

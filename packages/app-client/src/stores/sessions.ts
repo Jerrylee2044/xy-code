@@ -11,7 +11,7 @@ import {
 } from '@xy-code/app-core/lib';
 import { clientPinia } from './pinia';
 
-export const useSessionsStore = defineStore('kimi.sessions', () => {
+export const useSessionsStore = defineStore('xycode.sessions', () => {
   const sessions = ref<AppSession[]>([]);
   const activeSessionId = ref<string | undefined>(undefined);
   const pinnedSessionIds = ref<string[]>(loadPinnedSessions());

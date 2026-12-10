@@ -42,8 +42,8 @@ function resolveServerOrigin(): string {
   return normalizeServerOrigin(import.meta.env.VITE_XY_CODE_SERVER_HTTP_URL);
 }
 
-const INJECTED_ORIGIN_KEY = 'kimi-desktop-server-origin';
-const EMBEDDED_SERVER_KEY = 'kimi-desktop-embedded-server';
+const INJECTED_ORIGIN_KEY = 'xycode-desktop-server-origin';
+const EMBEDDED_SERVER_KEY = 'xycode-desktop-embedded-server';
 
 export const EMBEDDED_UI_PREFERENCES_KEY = 'desktop-embedded';
 
@@ -54,9 +54,9 @@ export function uiPreferencesServerKey(): string {
 function connectedToEmbeddedServer(): boolean {
   if (typeof window === 'undefined') return false;
   const params = new URLSearchParams(window.location.search);
-  const embedded = params.get('kimi_embedded') === '1';
+  const embedded = params.get('xycode_embedded') === '1';
   try {
-    if (!params.has('kimi_origin')) return window.sessionStorage.getItem(EMBEDDED_SERVER_KEY) === '1';
+    if (!params.has('xycode_origin')) return window.sessionStorage.getItem(EMBEDDED_SERVER_KEY) === '1';
     if (embedded) window.sessionStorage.setItem(EMBEDDED_SERVER_KEY, '1');
     else window.sessionStorage.removeItem(EMBEDDED_SERVER_KEY);
     return embedded;
@@ -67,7 +67,7 @@ function connectedToEmbeddedServer(): boolean {
 
 function injectedServerOrigin(): string | undefined {
   if (typeof window === 'undefined') return undefined;
-  const fromQuery = new URLSearchParams(window.location.search).get('kimi_origin');
+  const fromQuery = new URLSearchParams(window.location.search).get('xycode_origin');
   try {
     if (fromQuery) {
       window.sessionStorage.setItem(INJECTED_ORIGIN_KEY, fromQuery);

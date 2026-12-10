@@ -14,7 +14,7 @@ import { darkColors, lightColors } from '#/tui/theme';
 let home: string;
 
 beforeEach(() => {
-  home = join(tmpdir(), `kimi-themes-${Date.now()}-${Math.random().toString(36).slice(2)}`);
+  home = join(tmpdir(), `xycode-themes-${Date.now()}-${Math.random().toString(36).slice(2)}`);
   mkdirSync(join(home, 'themes'), { recursive: true });
   vi.stubEnv('XY_CODE_HOME', home);
 });

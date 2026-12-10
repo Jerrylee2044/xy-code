@@ -44,9 +44,9 @@ export { anthropicProtocol } from '@xy-code/core/llm/builtin/protocol/anthropic/
 export * from '@xy-code/core/llm/builtin/protocol/tool-call-id';
 export * from '@xy-code/core/llm/builtin/protocol/tool-result-text';
 export * from './provider-catalog/catalog';
-export * from '@xy-code/core/llm/builtin/provider/kimi/index';
-export * from '@xy-code/core/llm/builtin/provider/kimi/errors';
-export * from '@xy-code/core/llm/builtin/provider/kimi/schema';
+export * from '@xy-code/core/llm/builtin/provider/xycode/index';
+export * from '@xy-code/core/llm/builtin/provider/xycode/errors';
+export * from '@xy-code/core/llm/builtin/provider/xycode/schema';
 export * from './credentials';
 export {
   renderToolResultForModel,

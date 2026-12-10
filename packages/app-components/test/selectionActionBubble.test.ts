@@ -182,7 +182,7 @@ describe('selection bubble multi-click selection', () => {
 });
 
 describe('selection bubble comment keeps the selection visible', () => {
-  const HIGHLIGHT_NAME = 'kimi-selection-comment-keep';
+  const HIGHLIGHT_NAME = 'xycode-selection-comment-keep';
 
   function stubHighlightApi(): { set: ReturnType<typeof vi.fn>; del: ReturnType<typeof vi.fn> } {
     const set = vi.fn();

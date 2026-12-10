@@ -81,7 +81,7 @@ function resumedAgent(
     type: options.type ?? "main",
     config: {
       cwd: "/workspace",
-      modelAlias: options.modelAlias ?? "kimi-test",
+      modelAlias: options.modelAlias ?? "xycode-test",
       modelCapabilities: {
         image_in: true,
         video_in: true,
@@ -128,7 +128,7 @@ describe("replay adapter (renders the public SDK resume state for the Webview)",
 
     expect(replayAgent(agent)[0]).toMatchObject({
       type: "StatusUpdate",
-      payload: { model: "kimi-test" },
+      payload: { model: "xycode-test" },
     });
   });
 

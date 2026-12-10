@@ -52,7 +52,7 @@ export class WritableHostFiles {
     } else if (revision !== 'missing') throw changed();
 
     const bytes = Buffer.from(content, 'utf8');
-    const tmp = join(dirname(path), `.kimi-edit-${randomUUID()}`);
+    const tmp = join(dirname(path), `.xycode-edit-${randomUUID()}`);
     const output = await open(tmp, 'wx', 0o600);
     try {
       try {

@@ -34,7 +34,7 @@ async function serveWebAsset(
   reply: FastifyReply,
   assetsDir: string,
 ): Promise<unknown> {
-  const requestUrl = new URL(req.url, 'http://kimi-web.local');
+  const requestUrl = new URL(req.url, 'http://xycode-web.local');
   if (isReservedPath(requestUrl.pathname)) {
     return reply.callNotFound();
   }

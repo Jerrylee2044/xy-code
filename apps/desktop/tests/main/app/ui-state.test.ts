@@ -13,7 +13,7 @@ describe('ui-state persistence', () => {
   let file: string;
 
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), 'kimi-ui-state-'));
+    dir = mkdtempSync(join(tmpdir(), 'xycode-ui-state-'));
     file = join(dir, 'ui-state.json');
   });
 

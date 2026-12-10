@@ -12,7 +12,7 @@ vi.mock('markstream-vue', async (importOriginal) => {
 });
 vi.mock('./lib/markdownWorkers', () => ({ ensureMarkdownWorkers: vi.fn() }));
 
-it('registers the kimi-markdown custom components once, not once per mounted instance', async () => {
+it('registers the xycode-markdown custom components once, not once per mounted instance', async () => {
   const app = createSSRApp({
     render: () => ['first block', 'second block', 'third block'].map(text => h(Markdown, { text })),
   });
@@ -21,7 +21,7 @@ it('registers the kimi-markdown custom components once, not once per mounted ins
   const html = await renderToString(app);
   expect(html).toContain('third block');
   expect(vi.mocked(setCustomComponents)).toHaveBeenCalledTimes(1);
-  expect(vi.mocked(setCustomComponents)).toHaveBeenCalledWith('kimi-markdown', expect.objectContaining({ image: expect.anything() }));
+  expect(vi.mocked(setCustomComponents)).toHaveBeenCalledWith('xycode-markdown', expect.objectContaining({ image: expect.anything() }));
 });
 
 it('renders raw HTML image tags as native elements', async () => {

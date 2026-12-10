@@ -259,7 +259,7 @@ void test('only CLI-only installs opt out of the Electron rebuild', () => {
 void test('workflow release titles use product names and full versions', () => {
   const workflow = (name) => readFileSync(fileURLToPath(new URL(`../.github/workflows/${name}`, import.meta.url)), 'utf8');
   const stable = workflow('release.yml');
-  assert.match(stable, /RELEASE_VERSION: \$\{\{ steps\.kimi-release\.outputs\.version \}\}/);
+  assert.match(stable, /RELEASE_VERSION: \$\{\{ steps\.xycode-release\.outputs\.version \}\}/);
   assert.match(stable, /gh release edit "\$RELEASE_TAG" --title "XY Code CLI \$\{RELEASE_VERSION\}"/);
   const canary = workflow('canary-release.yml');
   assert.equal(canary.split('--title "XY Code CLI ${CANARY_VERSION}"').length - 1, 2);

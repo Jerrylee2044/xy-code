@@ -229,7 +229,7 @@ jobs:
     if: needs.candidate.outputs.publish == 'true'
     outputs:
       packages_published: ${{ steps.changesets.outputs.published }}
-      kimi_native_release: ${{ steps.kimi-release.outputs.should_publish }}
+      xycode_native_release: ${{ steps.xycode-release.outputs.should_publish }}
     permissions:
       contents: write
       pull-requests: write
@@ -286,18 +286,18 @@ jobs:
 
       - name: Resolve XY Code native release
         if: steps.changesets.outputs.published == 'true'
-        id: kimi-release
+        id: xycode-release
         run: node apps/xy-code/scripts/native/resolve-release.mjs
         env:
           CHANGESETS_PUBLISHED_PACKAGES: ${{ steps.changesets.outputs.publishedPackages }}
 
       - name: Set XY Code release title
-        if: steps.kimi-release.outputs.should_publish == 'true'
+        if: steps.xycode-release.outputs.should_publish == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ steps.kimi-release.outputs.tag }}
+          RELEASE_TAG: ${{ steps.xycode-release.outputs.tag }}
           PLANNED_TAG: ${{ needs.candidate.outputs.cli-tag }}
-          RELEASE_VERSION: ${{ steps.kimi-release.outputs.version }}
+          RELEASE_VERSION: ${{ steps.xycode-release.outputs.version }}
         run: |
           if [[ "$RELEASE_TAG" != "$PLANNED_TAG" ]]; then
             echo 'Published CLI tag does not match the planned native build' >&2
@@ -374,7 +374,7 @@ jobs:
       - candidate
       - release
       - compress-native
-    if: needs.candidate.outputs.cli-tag != '' && (needs.release.outputs.kimi_native_release == 'true' || github.run_attempt > 1 || github.event_name == 'workflow_dispatch')
+    if: needs.candidate.outputs.cli-tag != '' && (needs.release.outputs.xycode_native_release == 'true' || github.run_attempt > 1 || github.event_name == 'workflow_dispatch')
     env:
       RELEASE_TAG: ${{ needs.candidate.outputs.cli-tag }}
     runs-on: ubuntu-latest
@@ -399,14 +399,14 @@ jobs:
 
       - name: Verify previously published CLI before retrying the upload
         id: retry
-        if: needs.release.outputs.kimi_native_release != 'true'
+        if: needs.release.outputs.xycode_native_release != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_SHA: ${{ needs.candidate.outputs.sha }}
         run: node scripts/release.mjs check-cli-retry
 
       - name: Upload assets to GitHub Release
-        if: needs.release.outputs.kimi_native_release == 'true' || steps.retry.outputs.complete == 'false'
+        if: needs.release.outputs.xycode_native_release == 'true' || steps.retry.outputs.complete == 'false'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

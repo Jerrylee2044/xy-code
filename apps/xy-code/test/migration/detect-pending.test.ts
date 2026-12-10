@@ -29,7 +29,7 @@ describe('detectPendingMigration', () => {
 
   it('returns null when the skip marker exists in target', async () => {
     await writeFile(join(src, 'config.toml'), '', 'utf-8');
-    await writeFile(join(tgt, '.skip-migration-from-kimi-cli'), '', 'utf-8');
+    await writeFile(join(tgt, '.skip-migration-from-xycode-cli'), '', 'utf-8');
     const plan = await detectPendingMigration({ sourceHome: src, targetHome: tgt });
     expect(plan).toBeNull();
   });

@@ -92,7 +92,7 @@ describe('extractDeepLink', () => {
 
   it('returns undefined for a plain relaunch argv', () => {
     expect(extractDeepLink(['XY Code.exe'])).toBeUndefined();
-    expect(extractDeepLink(['electron', '.', '--workspace=/work/kimi'])).toBeUndefined();
+    expect(extractDeepLink(['electron', '.', '--workspace=/work/xycode'])).toBeUndefined();
   });
 });
 
@@ -247,7 +247,7 @@ describe('handleDeepLink', () => {
   it('redacts query and fragment before logging an unknown URL', () => {
     handleDeepLink('xy-code://unknown/path?code=secret#token=abc', vi.fn());
     expect(mocks.log.warn).toHaveBeenCalledWith(
-      '[kimi-desktop] ignoring unknown deep link: xy-code://unknown/path',
+      '[xycode-desktop] ignoring unknown deep link: xy-code://unknown/path',
     );
   });
 });
@@ -421,7 +421,7 @@ describe('canary PR preview deep links', () => {
     const originalArgv = process.argv;
     process.argv = [
       'XY Code Canary.exe',
-      '--workspace=/work/kimi',
+      '--workspace=/work/xycode',
       '--no-pr-preview',
       'xy-code-canary://pr-preview/6054',
     ];
@@ -429,7 +429,7 @@ describe('canary PR preview deep links', () => {
       scheduleDesktopRelaunch();
       await vi.waitFor(() => expect(mocks.app.exit).toHaveBeenCalledExactlyOnceWith(0));
       expect(mocks.app.relaunch).toHaveBeenCalledExactlyOnceWith({
-        args: ['--workspace=/work/kimi'],
+        args: ['--workspace=/work/xycode'],
       });
     } finally {
       process.argv = originalArgv;

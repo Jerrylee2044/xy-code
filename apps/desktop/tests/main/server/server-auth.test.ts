@@ -169,7 +169,7 @@ describe('createDesktopAuthTokenService', () => {
   let tokenPath: string;
 
   beforeEach(() => {
-    homeDir = mkdtempSync(join(tmpdir(), 'kimi-server-auth-'));
+    homeDir = mkdtempSync(join(tmpdir(), 'xycode-server-auth-'));
     tokenPath = join(homeDir, 'server.token');
   });
 

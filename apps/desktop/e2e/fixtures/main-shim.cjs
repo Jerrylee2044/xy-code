@@ -8,10 +8,10 @@ const calls = [];
 const focusRequests = [];
 const scriptedAnswers = [];
 const answeredCalls = [];
-globalThis.__kimiE2eNativeCalls = calls;
-globalThis.__kimiE2eFocusRequests = focusRequests;
-globalThis.__kimiE2eScriptedAnswers = scriptedAnswers;
-globalThis.__kimiE2eAnsweredCalls = answeredCalls;
+globalThis.__xycodeE2eNativeCalls = calls;
+globalThis.__xycodeE2eFocusRequests = focusRequests;
+globalThis.__xycodeE2eScriptedAnswers = scriptedAnswers;
+globalThis.__xycodeE2eAnsweredCalls = answeredCalls;
 
 if (quiet && process.platform === 'darwin') app.setActivationPolicy('prohibited');
 
@@ -29,12 +29,12 @@ function block(target, name, answer) {
     if (index !== -1) {
       const [scripted] = scriptedAnswers.splice(index, 1);
       answeredCalls.push({ api: name, detail: describe(args) });
-      process.stderr.write(`[kimi-e2e] answered native ${name} from the test script: ${describe(args)}\n`);
+      process.stderr.write(`[xycode-e2e] answered native ${name} from the test script: ${describe(args)}\n`);
       return name.endsWith('Sync') ? scripted.answer : Promise.resolve(scripted.answer);
     }
     const call = { api: name, detail: describe(args) };
     calls.push(call);
-    process.stderr.write(`[kimi-e2e] blocked native ${name}: ${call.detail}\n`);
+    process.stderr.write(`[xycode-e2e] blocked native ${name}: ${call.detail}\n`);
     return answer(args);
   };
 }
@@ -59,11 +59,11 @@ function nativePrint(detail) {
   if (index !== -1) {
     scriptedAnswers.splice(index, 1);
     answeredCalls.push({ api: 'print', detail });
-    process.stderr.write(`[kimi-e2e] answered native print from the test script: ${detail}\n`);
+    process.stderr.write(`[xycode-e2e] answered native print from the test script: ${detail}\n`);
     return;
   }
   calls.push({ api: 'print', detail });
-  process.stderr.write(`[kimi-e2e] blocked native print: ${detail}\n`);
+  process.stderr.write(`[xycode-e2e] blocked native print: ${detail}\n`);
 }
 
 app.once('web-contents-created', (_event, contents) => {

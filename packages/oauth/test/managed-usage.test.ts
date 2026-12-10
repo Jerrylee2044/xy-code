@@ -20,27 +20,27 @@ describe('xyCodeBaseUrl', () => {
 
 describe('isManagedXYCodeBaseUrl', () => {
   it('matches both official managed endpoints, with or without a trailing slash', () => {
-    expect(isManagedXYCodeBaseUrl('https://api.kimi.com/coding/v1')).toBe(true);
-    expect(isManagedXYCodeBaseUrl('https://api.kimi.com/coding/v1/')).toBe(true);
-    expect(isManagedXYCodeBaseUrl('https://api.kimi.ai/coding/v1')).toBe(true);
-    expect(isManagedXYCodeBaseUrl('https://api.kimi.ai/coding/v1/')).toBe(true);
+    expect(isManagedXYCodeBaseUrl('https://api.xycode.com/coding/v1')).toBe(true);
+    expect(isManagedXYCodeBaseUrl('https://api.xycode.com/coding/v1/')).toBe(true);
+    expect(isManagedXYCodeBaseUrl('https://api.xycode.ai/coding/v1')).toBe(true);
+    expect(isManagedXYCodeBaseUrl('https://api.xycode.ai/coding/v1/')).toBe(true);
   });
 
   it('matches against the XY_CODE_BASE_URL override as the sole benchmark', () => {
     vi.stubEnv('XY_CODE_BASE_URL', 'https://gw.example.com/coding/v1/');
     expect(isManagedXYCodeBaseUrl('https://gw.example.com/coding/v1')).toBe(true);
-    expect(isManagedXYCodeBaseUrl('https://api.kimi.com/coding/v1')).toBe(false);
-    expect(isManagedXYCodeBaseUrl('https://api.kimi.ai/coding/v1')).toBe(false);
+    expect(isManagedXYCodeBaseUrl('https://api.xycode.com/coding/v1')).toBe(false);
+    expect(isManagedXYCodeBaseUrl('https://api.xycode.ai/coding/v1')).toBe(false);
   });
 
   it('is case-insensitive on the origin but strict on the path', () => {
     expect(isManagedXYCodeBaseUrl('https://API.KIMI.COM/coding/v1')).toBe(true);
-    expect(isManagedXYCodeBaseUrl('https://api.kimi.com/CODING/v1')).toBe(false);
+    expect(isManagedXYCodeBaseUrl('https://api.xycode.com/CODING/v1')).toBe(false);
   });
 
   it('rejects other paths on the managed host and other hosts entirely', () => {
-    expect(isManagedXYCodeBaseUrl('https://api.kimi.com/coding/v2')).toBe(false);
-    expect(isManagedXYCodeBaseUrl('https://api.kimi.com/v1')).toBe(false);
+    expect(isManagedXYCodeBaseUrl('https://api.xycode.com/coding/v2')).toBe(false);
+    expect(isManagedXYCodeBaseUrl('https://api.xycode.com/v1')).toBe(false);
     expect(isManagedXYCodeBaseUrl('https://gateway.example.com/coding/v1')).toBe(false);
     expect(isManagedXYCodeBaseUrl('https://api.moonshot.cn/v1')).toBe(false);
   });

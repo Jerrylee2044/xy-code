@@ -15,7 +15,7 @@ const test = base.extend<HomeFixtures & ModelFixtures>({ ...homeFixtures(), ...m
 
 function startPrint(testHome: TestHome, args: readonly string[]): TestProcess {
   const cli = TestProcess.start({
-    label: 'kimi -p output',
+    label: 'xycode -p output',
     command: xyCodeCliCommand(),
     args,
     cwd: testHome.workspace,
@@ -42,7 +42,7 @@ function records(cli: TestProcess): Record<string, unknown>[] {
   return stdout.slice(0, -1).split('\n').map((line) => JSON.parse(line) as Record<string, unknown>);
 }
 
-test('kimi -p frames text replies and keeps thinking, tools and the resume hint off stdout', { timeout: 90_000 }, async ({ model, testHome }) => {
+test('xycode -p frames text replies and keeps thinking, tools and the resume hint off stdout', { timeout: 90_000 }, async ({ model, testHome }) => {
   model.script(
     think('private reasoning', batch(say(['First line\n', 'second line']), bash('echo tool-output', { id: 'text-tool' }))),
     say('Final answer'),
@@ -62,7 +62,7 @@ test('kimi -p frames text replies and keeps thinking, tools and the resume hint 
   expect(model.requests('main')[1]!.texts('tool').join('\n')).toContain('tool-output');
 });
 
-test('kimi -p emits ordered JSON records for retries, assistant tool calls, results and the resume hint', { timeout: 90_000 }, async ({ model, testHome }) => {
+test('xycode -p emits ordered JSON records for retries, assistant tool calls, results and the resume hint', { timeout: 90_000 }, async ({ model, testHome }) => {
   model.script(
     httpError(503, { message: 'temporarily unavailable' }),
     think('private reasoning', batch(say('Running command'), bash('echo tool-output', { id: 'json-tool', argumentChunks: 3 }))),
@@ -99,7 +99,7 @@ test('kimi -p emits ordered JSON records for retries, assistant tool calls, resu
   expect(model.requests('main')[2]!.texts('tool').join('\n')).toContain('tool-output');
 });
 
-test('kimi -p exits with an error and no resume hint when the provider rejects authentication', { timeout: 90_000 }, async ({ model, testHome }) => {
+test('xycode -p exits with an error and no resume hint when the provider rejects authentication', { timeout: 90_000 }, async ({ model, testHome }) => {
   model.script(httpError(401, { message: 'invalid test credentials' }));
   await model.listen();
   await writeXYCodeConfig(testHome.dataDir, fakeModelConfig(model));
@@ -118,7 +118,7 @@ test.for([
   { input: 'an unsupported output format', args: ['-p', 'hello', '--output-format', 'json'], error: "Allowed choices are text, stream-json" },
   { input: 'a conflicting permission option', args: ['-p', 'hello', '--yolo'], error: 'Cannot combine --prompt with --yolo.' },
   { input: 'an empty prompt', args: ['-p', ''], error: 'Prompt cannot be empty.' },
-])('kimi -p rejects $input before requesting the model', { timeout: 90_000 }, async ({ args, error }, { model, testHome }) => {
+])('xycode -p rejects $input before requesting the model', { timeout: 90_000 }, async ({ args, error }, { model, testHome }) => {
   await model.listen();
   await writeXYCodeConfig(testHome.dataDir, fakeModelConfig(model));
 

@@ -40,7 +40,7 @@ function validForm(overrides: Partial<ProviderFormState> = {}): ProviderFormStat
 describe('PROVIDER_TYPES', () => {
   it('matches the daemon wire protocols', () => {
     expect(PROVIDER_TYPES).toEqual([
-      'kimi',
+      'xycode',
       'openai',
       'openai_responses',
       'anthropic',
@@ -242,10 +242,10 @@ describe('buildUpdateProviderInput', () => {
 });
 
 describe('isManagedOAuthProvider', () => {
-  it('flags only the fixed managed id + kimi type pair', () => {
-    expect(isManagedOAuthProvider({ id: 'managed:xy-code', type: 'kimi' })).toBe(true);
+  it('flags only the fixed managed id + xycode type pair', () => {
+    expect(isManagedOAuthProvider({ id: 'managed:xy-code', type: 'xycode' })).toBe(true);
     expect(isManagedOAuthProvider({ id: 'managed:xy-code', type: 'openai' })).toBe(false);
-    expect(isManagedOAuthProvider({ id: 'my-kimi', type: 'kimi' })).toBe(false);
+    expect(isManagedOAuthProvider({ id: 'my-xycode', type: 'xycode' })).toBe(false);
     expect(isManagedOAuthProvider({ id: 'my-openai', type: 'openai' })).toBe(false);
   });
 });
@@ -260,9 +260,9 @@ describe('providerModelRows', () => {
 
   it('builds rows from config model records with bare model ids (never the alias)', () => {
     const rows = providerModelRows(provider, {
-      'mock/kimi-highspeed': {
+      'mock/xycode-highspeed': {
         provider: 'mock-anthropic',
-        model: 'mock kimi',
+        model: 'mock xycode',
         maxContextSize: 262144,
         displayName: 'Mock Anthropic (local)',
         capabilities: ['thinking', 'always_thinking', 'tool_use'],
@@ -273,7 +273,7 @@ describe('providerModelRows', () => {
     });
     expect(rows).toEqual([
       {
-        model: 'mock kimi',
+        model: 'mock xycode',
         maxContextSize: '262144',
         displayName: 'Mock Anthropic (local)',
         capabilities: ['thinking', 'always_thinking', 'tool_use'],
@@ -285,9 +285,9 @@ describe('providerModelRows', () => {
 
   it('keeps a model protocol and output limit through a save that only renames the provider', () => {
     const rows = providerModelRows(provider, {
-      'mock/kimi-highspeed': {
+      'mock/xycode-highspeed': {
         provider: 'mock-anthropic',
-        model: 'mock kimi',
+        model: 'mock xycode',
         maxContextSize: 262144,
         protocol: 'openai_responses',
         maxOutputSize: 32000,
@@ -303,7 +303,7 @@ describe('providerModelRows', () => {
       { id: provider.id, displayName: 'Renamed', type: 'anthropic', apiKey: '', baseUrl: 'https://api.example.test/v1', models: rows },
       provider,
     );
-    expect(input.models[0]).toMatchObject({ model: 'mock kimi', protocol: 'openai_responses', maxOutputSize: 32000 });
+    expect(input.models[0]).toMatchObject({ model: 'mock xycode', protocol: 'openai_responses', maxOutputSize: 32000 });
     expect(input.models[1]).not.toHaveProperty('protocol');
   });
 

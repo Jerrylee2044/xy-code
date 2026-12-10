@@ -87,7 +87,7 @@ describe('server-v2 /api/v1 environment routes', () => {
     let base: string;
 
     beforeAll(async () => {
-      home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-environment-on-'));
+      home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-environment-on-'));
       await writeFile(join(home, 'config.toml'), configToml(), 'utf-8');
       vi.stubEnv('XY_CODE_WATCH', '1');
       server = await startServer({
@@ -208,7 +208,7 @@ describe('server-v2 /api/v1 environment routes', () => {
   });
 });
 
-const gateDir = mkdtempSync(join(tmpdir(), 'kimi-environment-gate-'));
+const gateDir = mkdtempSync(join(tmpdir(), 'xycode-environment-gate-'));
 const environmentLaunched = join(gateDir, 'launched');
 const environmentReleased = join(gateDir, 'released');
 const holdEnvironmentUntilReleased = `data:text/javascript,${encodeURIComponent(`

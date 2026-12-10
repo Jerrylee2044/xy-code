@@ -9,7 +9,7 @@ export function browse(operation: string, params?: BrowserParams): ReplyStep;
 export function browse(operation: string, params: (request: ModelRequest) => BrowserParams): StepFactory;
 export function browse(operation: string, params: BrowserParams | ((request: ModelRequest) => BrowserParams) = {}): ReplyStep | StepFactory {
   if (typeof params === 'function') return (request) => browse(operation, params(request));
-  return call('mcp__desktop_browser__run', { protocol: 'kimi.browser/1.0.0', operation, ...params });
+  return call('mcp__desktop_browser__run', { protocol: 'xycode.browser/1.0.0', operation, ...params });
 }
 
 export function lastBrowserText(request: ModelRequest): string {

@@ -51,8 +51,8 @@ describe('server-v2 /api/v1 fs folder picker', () => {
   let base: string;
 
   beforeAll(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-fs-'));
-    instancesDir = await mkdtemp(join(tmpdir(), 'kimi-server-v2-fs-instances-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-fs-'));
+    instancesDir = await mkdtemp(join(tmpdir(), 'xycode-server-v2-fs-instances-'));
     server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,
       host: '127.0.0.1',
@@ -196,8 +196,8 @@ describe('server-v2 /api/v1 fs:mkdir', () => {
   let base: string;
 
   beforeAll(async () => {
-    dir = await mkdtemp(join(tmpdir(), 'kimi-server-v2-fsmkdir-'));
-    instancesDir = await mkdtemp(join(tmpdir(), 'kimi-server-v2-fsmkdir-instances-'));
+    dir = await mkdtemp(join(tmpdir(), 'xycode-server-v2-fsmkdir-'));
+    instancesDir = await mkdtemp(join(tmpdir(), 'xycode-server-v2-fsmkdir-instances-'));
     server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,
       host: '127.0.0.1',
@@ -298,8 +298,8 @@ describe('server-v2 /api/v1 fs:content', () => {
   let base: string;
 
   beforeAll(async () => {
-    dir = await mkdtemp(join(tmpdir(), 'kimi-server-v2-fscontent-'));
-    instancesDir = await mkdtemp(join(tmpdir(), 'kimi-server-v2-fscontent-instances-'));
+    dir = await mkdtemp(join(tmpdir(), 'xycode-server-v2-fscontent-'));
+    instancesDir = await mkdtemp(join(tmpdir(), 'xycode-server-v2-fscontent-instances-'));
     server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,
       host: '127.0.0.1',
@@ -529,7 +529,7 @@ describe('server-v2 /api/v1 fs:content and fs:mkdir with environment_id', () => 
   const remoteRoots = new Map<string, string>();
 
   beforeAll(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-fsrt-home-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-fsrt-home-'));
     server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,
       host: '127.0.0.1',
@@ -542,8 +542,8 @@ describe('server-v2 /api/v1 fs:content and fs:mkdir with environment_id', () => 
   });
 
   beforeEach(async () => {
-    localRoot = await realpath(await mkdtemp(join(tmpdir(), 'kimi-server-v2-fsrt-local-')));
-    remoteRoot = await realpath(await mkdtemp(join(tmpdir(), 'kimi-server-v2-fsrt-remote-')));
+    localRoot = await realpath(await mkdtemp(join(tmpdir(), 'xycode-server-v2-fsrt-local-')));
+    remoteRoot = await realpath(await mkdtemp(join(tmpdir(), 'xycode-server-v2-fsrt-remote-')));
     remoteRoots.set(localRoot, remoteRoot);
     provider = await server!.core.accessor.get(IEnvironmentService).addProvider({
       id: 'remote-test-provider',

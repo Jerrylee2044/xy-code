@@ -36,7 +36,7 @@ export function usePluginCapabilityGuides(rows: ComputedRef<readonly PluginViewM
   let lastCuFocusRefreshAt = 0;
 
   const webBridgeRow = computed(() =>
-    rows.value.find((row) => row.capability?.id === 'kimi-webbridge'),
+    rows.value.find((row) => row.capability?.id === 'xycode-webbridge'),
   );
   const webBridgeDisconnected = computed(() =>
     webBridgeRow.value !== undefined && isWebBridgeExtensionDisconnected(webBridgeRow.value),
@@ -71,7 +71,7 @@ export function usePluginCapabilityGuides(rows: ComputedRef<readonly PluginViewM
     const now = Date.now();
     if (webBridgeDisconnected.value && now - lastWebBridgeFocusRefreshAt >= WEBBRIDGE_FOCUS_THROTTLE_MS) {
       lastWebBridgeFocusRefreshAt = now;
-      void refreshCapability('kimi-webbridge');
+      void refreshCapability('xycode-webbridge');
     }
     if (cuWatchActive && now - lastCuFocusRefreshAt >= CU_FOCUS_THROTTLE_MS) {
       lastCuFocusRefreshAt = now;
@@ -111,7 +111,7 @@ export function usePluginCapabilityGuides(rows: ComputedRef<readonly PluginViewM
         ? 'partial'
         : 'cancelled';
     track('cu_permission_result', {
-      plugin_id: 'kimi-cu',
+      plugin_id: 'xycode-cu',
       accessibility_granted: snapshot.accessibility,
       screen_granted: snapshot.screenRecording,
       result,
@@ -121,7 +121,7 @@ export function usePluginCapabilityGuides(rows: ComputedRef<readonly PluginViewM
 
   async function pollCuPermissions(): Promise<void> {
     if (!cuWatchActive) return;
-    await refreshCapability('kimi-cu');
+    await refreshCapability('xycode-cu');
     if (!cuWatchActive) return;
     const row = cuRow.value;
     if (row === undefined || readXYCodeCuPermissions(row).granted || Date.now() >= cuDeadlineAt) {
@@ -135,7 +135,7 @@ export function usePluginCapabilityGuides(rows: ComputedRef<readonly PluginViewM
     cuWatchActive = true;
     cuDeadlineAt = Date.now() + CU_PERMISSION_TIMEOUT_MS;
     cuPermissionWaiting.value = true;
-    track('cu_permission_click', { plugin_id: 'kimi-cu', entry });
+    track('cu_permission_click', { plugin_id: 'xycode-cu', entry });
     clearCuPoll();
     cuPollTimer = setInterval(() => {
       void pollCuPermissions();
@@ -155,7 +155,7 @@ export function usePluginCapabilityGuides(rows: ComputedRef<readonly PluginViewM
     const row = cuRow.value;
     if (row === undefined || !isXYCodeCuMacCapability(row) || cuWatchActive) return;
     startCuPermissionWatch('detail');
-    const result = await requestCapabilityPermissions('kimi-cu');
+    const result = await requestCapabilityPermissions('xycode-cu');
     if (!cuWatchActive) return;
     if (result.failed) {
       stopCuPermissionWatch();
@@ -178,14 +178,14 @@ export function usePluginCapabilityGuides(rows: ComputedRef<readonly PluginViewM
     if (!webBridgeDisconnected.value || webBridgeGuideOpen.value) return;
     if (guideFirstShownAt === null) guideFirstShownAt = Date.now();
     webBridgeGuideOpen.value = true;
-    track('webbridge_guide_show', { plugin_id: 'kimi-webbridge', entry });
-    void refreshCapability('kimi-webbridge');
+    track('webbridge_guide_show', { plugin_id: 'xycode-webbridge', entry });
+    void refreshCapability('xycode-webbridge');
   }
 
   function closeWebBridgeGuideLater(): void {
     if (!webBridgeGuideOpen.value) return;
     track('webbridge_guide_click', {
-      plugin_id: 'kimi-webbridge',
+      plugin_id: 'xycode-webbridge',
       action: 'later',
       connected: webBridgeConnected.value === true,
     });
@@ -196,11 +196,11 @@ export function usePluginCapabilityGuides(rows: ComputedRef<readonly PluginViewM
     if (!webBridgeGuideOpen.value || webBridgeChecking.value) return;
     webBridgeChecking.value = true;
     try {
-      const status = await refreshCapability('kimi-webbridge');
+      const status = await refreshCapability('xycode-webbridge');
       const connected = status !== undefined
         ? status.steps.some((step) => step.id === 'extension' && step.state === 'ok')
         : webBridgeConnected.value === true;
-      track('webbridge_guide_click', { plugin_id: 'kimi-webbridge', action: 'done', connected });
+      track('webbridge_guide_click', { plugin_id: 'xycode-webbridge', action: 'done', connected });
       webBridgeGuideOpen.value = false;
     } finally {
       webBridgeChecking.value = false;
@@ -209,7 +209,7 @@ export function usePluginCapabilityGuides(rows: ComputedRef<readonly PluginViewM
 
   function selectWebBridgeBrowser(browser: WebBridgeBrowser): void {
     track('webbridge_guide_click', {
-      plugin_id: 'kimi-webbridge',
+      plugin_id: 'xycode-webbridge',
       action: browser,
       connected: webBridgeConnected.value === true,
     });
@@ -236,13 +236,13 @@ export function usePluginCapabilityGuides(rows: ComputedRef<readonly PluginViewM
     if (next) {
       const duration = guideFirstShownAt === null ? undefined : Math.max(0, Date.now() - guideFirstShownAt);
       track('webbridge_connect_result', {
-        plugin_id: 'kimi-webbridge',
+        plugin_id: 'xycode-webbridge',
         connected: true,
         ...(duration === undefined ? {} : { duration_ms: Math.round(duration) }),
       });
       guideFirstShownAt = null;
     } else {
-      track('webbridge_connect_result', { plugin_id: 'kimi-webbridge', connected: false });
+      track('webbridge_connect_result', { plugin_id: 'xycode-webbridge', connected: false });
     }
   });
 
@@ -254,7 +254,7 @@ export function usePluginCapabilityGuides(rows: ComputedRef<readonly PluginViewM
     if (open && disconnected) {
       if (guidePollTimer === undefined) {
         guidePollTimer = setInterval(() => {
-          void refreshCapability('kimi-webbridge');
+          void refreshCapability('xycode-webbridge');
         }, GUIDE_POLL_INTERVAL_MS);
       }
     } else {

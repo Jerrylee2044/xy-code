@@ -61,7 +61,7 @@ async function webAssetsReady(): Promise<boolean> {
 async function waitForWebAssets(win: MainWindow): Promise<WebAssetsWaitOutcome> {
   if (await webAssetsReady()) return 'appeared';
   const startedAt = Date.now();
-  log.warn('[kimi-desktop] web assets missing — waiting for the update installation to finish');
+  log.warn('[xycode-desktop] web assets missing — waiting for the update installation to finish');
   logStartup('web-assets-wait');
   if (!win.isDestroyed()) {
     await win.loadURL(dataUrl(waitingHtml())).catch(() => {});
@@ -76,7 +76,7 @@ async function waitForWebAssets(win: MainWindow): Promise<WebAssetsWaitOutcome> 
     });
     if (serverCloseRequested || win.isDestroyed()) return finish('aborted');
     if (await webAssetsReady()) {
-      log.info('[kimi-desktop] web assets in place — continuing startup');
+      log.info('[xycode-desktop] web assets in place — continuing startup');
       return finish('appeared');
     }
   }
@@ -158,7 +158,7 @@ async function loadRenderer(win: MainWindow, targetUrl: string): Promise<void> {
     await win.loadURL(targetUrl);
   } catch (error) {
     if (!rendererFinished || !isSameNavigationUrl(win.webContents.getURL(), targetUrl) || !isStartupPageAbort(error)) throw error;
-    log.info('[kimi-desktop] renderer loaded after superseding the startup page');
+    log.info('[xycode-desktop] renderer loaded after superseding the startup page');
   } finally {
     win.webContents.removeListener('did-finish-load', onDidFinishLoad);
   }
@@ -177,7 +177,7 @@ async function connectOnce(win: MainWindow): Promise<void> {
     const target = resolveConnectTarget(process.env['XY_CODE_SERVER_URL'], readServerToken);
     if (target.external) {
       ({ origin, token } = target);
-      log.info(`[kimi-desktop] connected to external server ${redactUrlForLog(origin)}`);
+      log.info(`[xycode-desktop] connected to external server ${redactUrlForLog(origin)}`);
     } else {
       let activeHandle = serverHandle;
       if (activeHandle === null) {
@@ -194,11 +194,11 @@ async function connectOnce(win: MainWindow): Promise<void> {
               retry_count: consecutiveConnectFailures,
               error_class: 'WebAssetsWaitTimeout',
             });
-            log.error('[kimi-desktop] timed out waiting for web assets');
+            log.error('[xycode-desktop] timed out waiting for web assets');
             if (!win.isDestroyed()) {
               trackDesktopEvent('startup_failure_screen_shown', {});
               await win.loadURL(dataUrl(updateTimeoutHtml(diagnosticRoots()))).catch((error: unknown) => {
-                log.error('[kimi-desktop] startup failure screen load failed', error);
+                log.error('[xycode-desktop] startup failure screen load failed', error);
               });
             }
             return;
@@ -209,7 +209,7 @@ async function connectOnce(win: MainWindow): Promise<void> {
           const assetsReady = await webAssetsReady();
           if (devBase !== undefined && !assetsReady) {
             log.warn(
-              '[kimi-desktop] dev mode: desktop-dist web assets not found; Remote Control links will 404. Run `pnpm --filter xy-code-app run build:renderer` once to build them.',
+              '[xycode-desktop] dev mode: desktop-dist web assets not found; Remote Control links will 404. Run `pnpm --filter xy-code-app run build:renderer` once to build them.',
             );
           }
           const serverStartedAt = Date.now();
@@ -233,10 +233,10 @@ async function connectOnce(win: MainWindow): Promise<void> {
           if (serverInitialization === initialization) serverInitialization = null;
         }
         failureStage = 'load_url';
-        log.info(`[kimi-desktop] connected to ${activeHandle.origin}`);
+        log.info(`[xycode-desktop] connected to ${activeHandle.origin}`);
         void continueSessionsAfterRestart(activeHandle.origin, desktopServerSecret());
       } else {
-        log.info(`[kimi-desktop] reusing embedded server ${activeHandle.origin}`);
+        log.info(`[xycode-desktop] reusing embedded server ${activeHandle.origin}`);
       }
       ({ origin } = activeHandle);
       setEmbeddedServerOrigin(origin);
@@ -287,12 +287,12 @@ async function connectOnce(win: MainWindow): Promise<void> {
       retry_count: consecutiveConnectFailures,
       error_class: error instanceof Error ? error.name : 'unknown',
     });
-    log.error(`[kimi-desktop] connect failed (stage=${failureStage}): ${message}`);
+    log.error(`[xycode-desktop] connect failed (stage=${failureStage}): ${message}`);
     logStartup('connect-failed', `stage=${failureStage}`);
     if (!win.isDestroyed()) {
       trackDesktopEvent('startup_failure_screen_shown', {});
       await win.loadURL(dataUrl(errorHtml(message, diagnosticRoots()))).catch((error: unknown) => {
-        log.error('[kimi-desktop] startup failure screen load failed', error);
+        log.error('[xycode-desktop] startup failure screen load failed', error);
       });
     }
   }

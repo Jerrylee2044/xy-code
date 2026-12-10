@@ -216,7 +216,7 @@ export function resolveXYCodeHome(
   const legacy = env['XY_CODE_CODE_HOME'];
   if (legacy !== undefined) return legacy;
   const current = join(osHomeDir, '.xy-code');
-  const previous = join(osHomeDir, '.kimi-code');
+  const previous = join(osHomeDir, '.xycode-code');
   return !existsSync(current) && existsSync(previous) ? previous : current;
 }
 

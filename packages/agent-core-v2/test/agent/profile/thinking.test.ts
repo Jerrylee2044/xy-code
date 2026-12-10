@@ -60,10 +60,10 @@ const nonThinkingModel = spec({ capabilities: ['tool_use'] });
 const alwaysThinkingAnthropicEffortModel = {
   ...alwaysThinkingEffortModel,
   protocol: 'anthropic',
-  providerType: 'kimi',
+  providerType: 'xycode',
 };
-const xyCodeEffortModel = { ...effortModel, protocol: 'openai', providerType: 'kimi' };
-const xyCodeBooleanModel = { ...booleanModel, protocol: 'openai', providerType: 'kimi' };
+const xyCodeEffortModel = { ...effortModel, protocol: 'openai', providerType: 'xycode' };
+const xyCodeBooleanModel = { ...booleanModel, protocol: 'openai', providerType: 'xycode' };
 const openaiEffortModel = { ...effortModel, providerType: 'openai' };
 
 describe('defaultThinkingEffortForModel', () => {

@@ -362,7 +362,7 @@ export function applyRuntimeEnvironmentOverrides(
 
 export function logRuntimeEnvironmentBootIssue(logger: { error: (message: string) => void }): void {
   if (bootLoadError !== undefined) {
-    logger.error(`[kimi-desktop] failed to load runtime environment config: ${bootLoadError}`);
+    logger.error(`[xycode-desktop] failed to load runtime environment config: ${bootLoadError}`);
   }
 }
 

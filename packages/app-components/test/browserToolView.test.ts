@@ -40,7 +40,7 @@ function tool(
   return {
     id: `${operation}-${Math.random()}`,
     name: 'mcp__desktop_browser__run',
-    arg: JSON.stringify({ protocol: 'kimi.browser/1.0.0', operation, ...args }),
+    arg: JSON.stringify({ protocol: 'xycode.browser/1.0.0', operation, ...args }),
     status: 'ok',
     ...toolOutput(result === undefined || typeof result === 'string' || Array.isArray(result) ? result : JSON.stringify(result)),
     ...extra,
@@ -391,7 +391,7 @@ describe('browser tool view', () => {
 
   it('reads a result whose JSON is glued to a following attachment notice', () => {
     const json = JSON.stringify({ ok: true, operation: 'page.visual.snapshot', tab: TAB, visual: { snapshotId: 'v1', mimeType: 'image/png', width: 10, height: 20, deviceScaleFactor: 1, viewport: { width: 10, height: 20 } } });
-    const target = tool('page.visual.snapshot', { tabId: 'panel-tab-3' }, `${json}Original attachment saved at: "/s/media/f_mcp_abc.png"\nAttachment reference: "kimi-file://f_mcp_abc"`);
+    const target = tool('page.visual.snapshot', { tabId: 'panel-tab-3' }, `${json}Original attachment saved at: "/s/media/f_mcp_abc.png"\nAttachment reference: "xycode-file://f_mcp_abc"`);
     expect(section(viewOf(target), 'shot')).toMatchObject({ width: 10, height: 20 });
   });
 
@@ -407,7 +407,7 @@ describe('browser tool view', () => {
       ['page.visual.crop', { tabId: 'panel-tab-3', snapshotId: 'visual-1', region: { x: 1, y: 2, width: 30, height: 40 } }, { crop: { sourceSnapshotId: 'visual-1', capturedAt: 5, region: { x: 1, y: 2, width: 30, height: 40 }, mimeType: 'image/png', width: 30, height: 40 } }, { media: SHOT_MEDIA }],
       ['tab.navigate', { tabId: 'panel-tab-3', url: 'https://www.example.com/' }, { ok: false, error: { code: 'BROWSER_USER_TAKEOVER', message: 'The user took control.' } }, { status: 'error' }],
     ];
-    const notice = 'Original attachment saved at: "/s/media/f_mcp_abc.png"\nAttachment reference: "kimi-file://f_mcp_abc"\nSession-relative attachment: "media/f_mcp_abc.png"\nMIME: "image/png"; size: 4 bytes';
+    const notice = 'Original attachment saved at: "/s/media/f_mcp_abc.png"\nAttachment reference: "xycode-file://f_mcp_abc"\nSession-relative attachment: "media/f_mcp_abc.png"\nMIME: "image/png"; size: 4 bytes';
     for (const [operation, args, body, extra] of cases) {
       const result = { ok: true, operation, ...body };
       const expected = viewOf(tool(operation, args, result, extra));

@@ -35,7 +35,7 @@ const isCrypto = (node, sourceCode) => {
 };
 
 export default {
-  meta: { name: 'kimi' },
+  meta: { name: 'xycode' },
   rules: {
     'no-crypto-random-uuid': {
       meta: {

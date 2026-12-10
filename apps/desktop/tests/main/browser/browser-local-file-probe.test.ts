@@ -20,7 +20,7 @@ const canShowWindows = process.platform !== 'linux' || Boolean(process.env['DISP
 const READS_FILES: FileReads = { sibling: { fetch: 'read', xhr: 'read' }, outside: { fetch: 'read', xhr: 'read' } };
 
 async function runProbe(): Promise<{ browser: ProbeReport; unprivileged: ProbeReport; other: { fetch: Record<'sibling' | 'outside', Verdict> } }> {
-  const output = await mkdtemp(join(tmpdir(), 'kimi-file-guard-'));
+  const output = await mkdtemp(join(tmpdir(), 'xycode-file-guard-'));
   try {
     await build({
       config: false,

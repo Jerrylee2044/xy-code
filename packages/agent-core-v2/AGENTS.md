@@ -10,7 +10,7 @@
 
 ## 远程执行（`src/remote`）
 
-- `src/remote` 是远程执行栈：本地 `ExecBridge`（ssh、docker 和 `command` 启动器）和轻量的 `kimi exec-server` 执行器之间，用一套自成一体、按行分帧的 NDJSON RPC 通信（codex exec-server 方言）；另有一个 provider，把声明的目标注册为 `Environment`。
+- `src/remote` 是远程执行栈：本地 `ExecBridge`（ssh、docker 和 `command` 启动器）和轻量的 `xycode exec-server` 执行器之间，用一套自成一体、按行分帧的 NDJSON RPC 通信（codex exec-server 方言）；另有一个 provider，把声明的目标注册为 `Environment`。
 - fs 和 process 的 RPC 存根是 `src/os/backends/remote` 下的一个 OS 后端，与 `node-local` 并列。
 - 这套栈导出为 `@xy-code/agent-core-v2/remote` 和 `@xy-code/agent-core-v2/remote/server`。
 - 执行器保持轻量：`src/remote/server` 只能导入 node 内置模块、相对路径模块、`#/remote/protocol`、`#/os/interface`、`#/_base/execEnv`，以及它所适配的 node-local `hostFsService` 和 `hostProcessService`。

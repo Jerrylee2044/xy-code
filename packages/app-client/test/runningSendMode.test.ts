@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-const KEY_MODE = 'kimi-web.running-send-mode';
-const KEY_TIP = 'kimi-web.running-send-steer-tip-seen';
+const KEY_MODE = 'xycode-web.running-send-mode';
+const KEY_TIP = 'xycode-web.running-send-steer-tip-seen';
 
 function stubStorage(initial: Record<string, string> = {}) {
   const map = new Map(Object.entries(initial));

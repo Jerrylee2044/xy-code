@@ -72,7 +72,7 @@ describe('McpRegistryService', () => {
   let registry: IMcpRegistryService;
 
   beforeEach(() => {
-    home = mkdtempSync(join(tmpdir(), 'kimi-mcp-registry-home-'));
+    home = mkdtempSync(join(tmpdir(), 'xycode-mcp-registry-home-'));
     vi.stubEnv('XY_CODE_HOME', home);
     disposables = new DisposableStore();
     tempDirs = [home];
@@ -139,7 +139,7 @@ describe('McpRegistryService', () => {
   });
 
   async function makeProject(): Promise<{ project: string; sub: string }> {
-    const project = mkdtempSync(join(tmpdir(), 'kimi-mcp-registry-proj-'));
+    const project = mkdtempSync(join(tmpdir(), 'xycode-mcp-registry-proj-'));
     tempDirs.push(project);
     await mkdir(join(project, '.git'), { recursive: true });
     const sub = join(project, 'pkg');
@@ -317,7 +317,7 @@ describe('McpRegistryService', () => {
 
     describe('in a git repository', () => {
       async function makeRepository(): Promise<Record<'main' | 'sub' | 'worktree' | 'worktreeSub', string>> {
-        const base = realpathSync(mkdtempSync(join(tmpdir(), 'kimi-mcp-registry-repo-')));
+        const base = realpathSync(mkdtempSync(join(tmpdir(), 'xycode-mcp-registry-repo-')));
         tempDirs.push(base);
         const main = mainCheckout(join(base, 'app'));
         const worktree = linkedWorktree(join(main, '.git'), join(base, 'app-fix'));
@@ -382,7 +382,7 @@ describe('McpRegistryService', () => {
     });
 
     it('resolves a relative non-git cwd before checking workspace trust', async () => {
-      const project = mkdtempSync(join(tmpdir(), 'kimi-mcp-registry-non-git-'));
+      const project = mkdtempSync(join(tmpdir(), 'xycode-mcp-registry-non-git-'));
       tempDirs.push(project);
       await writeJson(join(project, '.mcp.json'), {
         mcpServers: { relativeOnly: { command: 'relative-only' } },

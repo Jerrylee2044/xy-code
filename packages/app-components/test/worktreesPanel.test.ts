@@ -26,7 +26,7 @@ function worktree(name: string, overrides: Partial<AppWorktree> = {}): AppWorktr
 const fixture = (): AppWorktree[] => [
   worktree('demo', {
     workspaceId: 'ws-demo',
-    workspaceName: 'kimi-worktree-demo',
+    workspaceName: 'xycode-worktree-demo',
     repoRoot: '/code/demo',
     sessions: [sessionRef('s-demo', 'Reply hello')],
   }),
@@ -206,8 +206,8 @@ describe('Worktrees settings page', () => {
     mount({ total: 2.3 * GB });
 
     expect(view().getByRole('heading', { name: msg('worktreeManage.title') })).toBeTruthy();
-    expect(textOf(projectToggle('kimi-worktree-demo'))).toBe(
-      `kimi-worktree-demo ${msg('worktreeManage.projectSummary', { n: 1 })} · 60 MB`,
+    expect(textOf(projectToggle('xycode-worktree-demo'))).toBe(
+      `xycode-worktree-demo ${msg('worktreeManage.projectSummary', { n: 1 })} · 60 MB`,
     );
     expect(textOf(projectToggle('xy-code-app'))).toBe(`xy-code-app ${msg('worktreeManage.projectSummary', { n: 4 })} · 2.3 GB`);
     const card = projectToggle('xy-code-app').closest('section')!;
@@ -224,17 +224,17 @@ describe('Worktrees settings page', () => {
   });
 
   it.each<[string, { title: string; label?: string; notes: string[]; open: boolean; deletable: boolean }]>([
-    ['demo', { title: 'Reply hello', notes: ['kimi/demo', '60 MB'], open: true, deletable: true }],
+    ['demo', { title: 'Reply hello', notes: ['xycode/demo', '60 MB'], open: true, deletable: true }],
     [
       'login',
-      { title: 'Fix login redirect', notes: ['kimi/login', '1.1 GB', msg('worktreeManage.sessionsInUse', { n: 4 })], open: true, deletable: true },
+      { title: 'Fix login redirect', notes: ['xycode/login', '1.1 GB', msg('worktreeManage.sessionsInUse', { n: 4 })], open: true, deletable: true },
     ],
-    ['retry', { title: 'Retry requests', label: 'worktreeManage.labelArchived', notes: ['kimi/retry'], open: false, deletable: true }],
+    ['retry', { title: 'Retry requests', label: 'worktreeManage.labelArchived', notes: ['xycode/retry'], open: false, deletable: true }],
     [
       'task-3',
       { title: 'task-3', notes: ['tower/task-3-api-client', '260 MB', msg('worktreeManage.noSession')], open: false, deletable: true },
     ],
-    ['hello', { title: 'Hello', label: 'worktreeManage.labelDeleted', notes: ['kimi/hello', '60 MB'], open: false, deletable: true }],
+    ['hello', { title: 'Hello', label: 'worktreeManage.labelDeleted', notes: ['xycode/hello', '60 MB'], open: false, deletable: true }],
     ['badge', { title: 'Sidebar badge', notes: [msg('worktreeManage.deleting')], open: false, deletable: false }],
     ['queued', { title: 'queued', notes: [msg('worktreeManage.deleting')], open: false, deletable: false }],
   ])('describes the %s worktree row and offers only the actions it allows', (name, expected) => {
@@ -400,7 +400,7 @@ describe('batch mode', () => {
     expect(deleteSelectedButton()!.disabled).toBe(true);
     expect(view().queryByRole('button', { name: msg('worktreeManage.batchDelete') })).toBeNull();
     const rowBoxes = ['Reply hello', 'Sidebar badge', 'Fix login redirect', 'Retry requests', 'task-3'].map(rowCheckbox);
-    const projectBoxes = ['kimi-worktree-demo', 'xy-code-app'].map(projectCheckbox);
+    const projectBoxes = ['xycode-worktree-demo', 'xy-code-app'].map(projectCheckbox);
     expect(view().getAllByRole('checkbox')).toEqual([projectBoxes[0], rowBoxes[0], projectBoxes[1], ...rowBoxes.slice(1)]);
     expect(view().queryAllByRole('button', { name: msg('worktreeManage.delete') })).toEqual([]);
     expect(view().queryAllByRole('button', { name: msg('worktreeManage.openSession') })).toEqual([]);

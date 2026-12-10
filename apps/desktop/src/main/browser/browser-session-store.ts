@@ -46,7 +46,7 @@ export class BrowserSessionStore implements BrowserPagePersistence {
       renameSync(file, `${file}.invalid-${randomUUID()}`);
       this.layouts = [];
       this.pages = Object.create(null);
-      log.warn('[kimi-desktop] invalid browser session state was preserved separately');
+      log.warn('[xycode-desktop] invalid browser session state was preserved separately');
     }
   }
 
@@ -131,7 +131,7 @@ export class BrowserSessionStore implements BrowserPagePersistence {
     if (this.writeTimer !== undefined) return;
     this.writeTimer = setTimeout(() => {
       this.writeTimer = undefined;
-      try { this.flush(); } catch (error) { log.error('[kimi-desktop] failed to persist browser sessions', error); }
+      try { this.flush(); } catch (error) { log.error('[xycode-desktop] failed to persist browser sessions', error); }
     }, 250);
     this.writeTimer.unref?.();
   }

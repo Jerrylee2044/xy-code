@@ -20,7 +20,7 @@ import {
 
 const USER_ORIGIN: PromptOrigin = { kind: 'user' };
 const SYSTEM_ORIGIN: PromptOrigin = { kind: 'system_trigger', name: 'background-task' };
-const MANAGED_BASE_URL = 'https://api.kimi.com/coding/v1';
+const MANAGED_BASE_URL = 'https://api.xycode.com/coding/v1';
 const GATEWAY_BASE_URL = 'https://gateway.example.com/coding/v1';
 const DIGIT_RESPONSES: Record<string, RatingResponse | undefined> = {
   '1': 'bad',

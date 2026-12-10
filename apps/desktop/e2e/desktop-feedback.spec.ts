@@ -151,7 +151,7 @@ testWithProvider('submits global and reply feedback with opt-in attachments', as
   await page.reload();
   await openAccountFeedback(page);
   const dialog = page.getByRole('dialog', { name: 'Send feedback' });
-  const guideUrl = 'https://www.kimi.com/code/docs/en/xy-code/feedback.html';
+  const guideUrl = 'https://www.xycode.com/code/docs/en/xy-code/feedback.html';
   await expect(dialog.getByRole('link', { name: 'Learn more', exact: true })).toHaveAttribute('href', guideUrl);
   await expectSelectedFeedbackPillOnHover(dialog.getByRole('button', { name: 'Bug', exact: true }));
   const notice = dialog.locator('.global-feedback-note');

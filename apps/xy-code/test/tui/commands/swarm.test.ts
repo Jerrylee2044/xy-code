@@ -36,7 +36,7 @@ function makeHost(
   const host = {
     state: {
       appState: {
-        model: overrides.model ?? 'kimi-model',
+        model: overrides.model ?? 'xycode-model',
         permissionMode: overrides.permissionMode ?? 'auto',
         swarmMode: overrides.swarmMode ?? false,
         towerMode: overrides.towerMode ?? false,

@@ -10,7 +10,7 @@ const harnessB = createXYCodeHarness({ identity, homeDir });
 
 async function run(label: string, h: XYCodeHarness): Promise<void> {
   try {
-    const s = await h.createSession({ workDir, id: sessionId, model: 'xy-code/kimi-for-coding' });
+    const s = await h.createSession({ workDir, id: sessionId, model: 'xy-code/xycode-for-coding' });
     console.log(JSON.stringify({ label, ok: true, id: s.id, dir: s.summary?.sessionDir }));
   } catch (error: any) {
     console.log(JSON.stringify({ label, ok: false, msg: String(error.message ?? error), code: error.code ?? error.cause?.code }));

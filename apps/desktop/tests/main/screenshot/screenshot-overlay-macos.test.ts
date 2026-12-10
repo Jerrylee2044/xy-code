@@ -39,7 +39,7 @@ async function compileAddon(source: string, output: string, nodeInclude: string,
 
 describe('macOS screenshot overlay IME window level', () => {
   it.runIf(process.platform === 'darwin')('exposes the containing NSWindow level on NSTextInputClient views without overriding existing implementations', async () => {
-    const tempDir = await mkdtemp(join(tmpdir(), 'kimi-shot-ime-'));
+    const tempDir = await mkdtemp(join(tmpdir(), 'xycode-shot-ime-'));
     try {
       const target = `${process.arch === 'arm64' ? 'arm64' : 'x86_64'}-apple-macosx12.0`;
       const nodeInclude = join(dirname(await realpath(process.execPath)), '..', 'include', 'node');

@@ -8,7 +8,7 @@ interface BrowserElementRefs {
 }
 
 export function collectBrowserText(scope: BrowserTextScope): Pick<BrowserTextSnapshot, 'blocks' | 'scanTruncated'> {
-  const state = (globalThis as unknown as { __kimiBrowserElementState?: BrowserElementRefs }).__kimiBrowserElementState;
+  const state = (globalThis as unknown as { __xycodeBrowserElementState?: BrowserElementRefs }).__xycodeBrowserElementState;
   const root = scope.kind === 'element'
     ? [state, state?.probe].find((entry) => entry?.snapshotId === scope.snapshotId)?.elements.get(scope.ref)
     : document.body;

@@ -18,7 +18,7 @@ XY Code requires VS Code 1.100.0 or later.
 1. Install from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=moonshot-ai.xy-code)
 2. Open a folder in VS Code
 3. Click the XYCode icon in the Activity Bar
-4. Sign in with a [kimi.com/code](https://www.kimi.com/code) subscription, or use a provider already configured in the shared `config.toml`
+4. Sign in with a [xycode.com/code](https://www.xycode.com/code) subscription, or use a provider already configured in the shared `config.toml`
 
 The extension runs the XY Code Node SDK in the VS Code Extension Host. When
 the extension and the XY Code terminal app resolve to the same
@@ -36,7 +36,7 @@ See [the changelog](CHANGELOG.md) for the full compatibility notes.
 
 ## Docs
 
-Official doc for XY Code can be found at [www.kimi.com/code/docs](https://www.kimi.com/code/docs/en/xy-code-for-vscode/guides/getting-started.html)
+Official doc for XY Code can be found at [www.xycode.com/code/docs](https://www.xycode.com/code/docs/en/xy-code-for-vscode/guides/getting-started.html)
 
 ## License
 

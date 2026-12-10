@@ -179,7 +179,7 @@ steer 合并（app-client `steerPromptNow`，Ctrl+S 把队列文本与当前草�
 
 ### 6.5 剪贴板自定义 flavor
 
-composer 内复制（选区覆盖 attachment pill 时）除 text/plain、text/html 外，额外写自定义 MIME `application/x-kimi-composer`。MIME 上只放进程内 vault 的引用信封 `{"v":2,"ref":"<16 位 base36 nonce>"}`：完整 flavor 含本地路径与 fileId，不能落在 OS 剪贴板上被任意剪贴板管理器读取——复制时 `stashComposerFlavor` 把 flavor 存进模块级 vault（LRU 上限 50）并返回引用信封；粘贴时 `resolveComposerClipboardMime` 把 ref 查回 flavor（**不消费**——系统剪贴板留着 nonce，一次复制可粘任意多次，与旧完整 flavor 语义一致；跨进程/已淘汰/重启后的 ref 查空 → 回退纯文本路径）。非 v2 信封的内容原样放行——v1 完整 flavor 仍可粘贴（入站校验不变，元数据只是不再写出）。vault 里的 flavor JSON 信封（`ComposerClipboardPayload`）：
+composer 内复制（选区覆盖 attachment pill 时）除 text/plain、text/html 外，额外写自定义 MIME `application/x-xycode-composer`。MIME 上只放进程内 vault 的引用信封 `{"v":2,"ref":"<16 位 base36 nonce>"}`：完整 flavor 含本地路径与 fileId，不能落在 OS 剪贴板上被任意剪贴板管理器读取——复制时 `stashComposerFlavor` 把 flavor 存进模块级 vault（LRU 上限 50）并返回引用信封；粘贴时 `resolveComposerClipboardMime` 把 ref 查回 flavor（**不消费**——系统剪贴板留着 nonce，一次复制可粘任意多次，与旧完整 flavor 语义一致；跨进程/已淘汰/重启后的 ref 查空 → 回退纯文本路径）。非 v2 信封的内容原样放行——v1 完整 flavor 仍可粘贴（入站校验不变，元数据只是不再写出）。vault 里的 flavor JSON 信封（`ComposerClipboardPayload`）：
 
 ```json
 {

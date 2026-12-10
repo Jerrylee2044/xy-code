@@ -9,9 +9,9 @@ const COLOR_SCHEME_VALUES: readonly string[] = ['light', 'dark', 'system'];
 const FONT_SCALE_VALUES: readonly string[] = ['small', 'medium', 'large', 'xlarge'];
 const FONT_SCALE_DEFAULT: FontScale = 'medium';
 
-const KEY_COLOR_SCHEME = 'kimi-web.color-scheme';
-const KEY_FONT_SCALE = 'kimi-web.font-scale';
-const LEGACY_KEY_UI_FONT_SIZE = 'kimi-web.ui-font-size';
+const KEY_COLOR_SCHEME = 'xycode-web.color-scheme';
+const KEY_FONT_SCALE = 'xycode-web.font-scale';
+const LEGACY_KEY_UI_FONT_SIZE = 'xycode-web.ui-font-size';
 
 function storageGet(key: string): string | null {
   try {

@@ -14,7 +14,7 @@ import type { WorkspaceTarget } from './managed-workspaces';
 import type { DeviceAuthorization, DeviceHeaders, OAuthFlowConfig, OAuthRequestHeaders, TokenInfo } from './types';
 import { isRecord } from './utils';
 
-export const WORKSPACE_SWITCH_GRANT_TYPE = 'urn:kimi:params:oauth:grant-type:workspace_switch';
+export const WORKSPACE_SWITCH_GRANT_TYPE = 'urn:xycode:params:oauth:grant-type:workspace_switch';
 
 const RETRYABLE_STATUSES = new Set([429, 500, 502, 503, 504]);
 

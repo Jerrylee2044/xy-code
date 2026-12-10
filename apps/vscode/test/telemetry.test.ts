@@ -6,7 +6,7 @@ const host = vi.hoisted(() => {
     telemetryListener: undefined as ((enabled: boolean) => void) | undefined,
     deviceIdFirstLaunch: false,
     configTelemetry: undefined as boolean | undefined,
-    configModel: "kimi-k2",
+    configModel: "xycode-k2",
     accessToken: "token-1" as string | null,
     staticallyEnabled: true,
   };
@@ -33,12 +33,12 @@ const host = vi.hoisted(() => {
         telemetry: host.state.configTelemetry,
         defaultModel: host.state.configModel,
         providers: {
-          "managed:xy-code": { oauth: { key: "oauth/xy-code-global", oauthHost: "https://auth.kimi.ai" } },
+          "managed:xy-code": { oauth: { key: "oauth/xy-code-global", oauthHost: "https://auth.xycode.ai" } },
         },
       },
     })),
-    resolveConfigPath: vi.fn(() => "/kimi-home/config.toml"),
-    resolveXYCodeHome: vi.fn(() => "/kimi-home"),
+    resolveConfigPath: vi.fn(() => "/xycode-home/config.toml"),
+    resolveXYCodeHome: vi.fn(() => "/xycode-home"),
     getCachedAccessToken: vi.fn(async () => host.state.accessToken),
   };
 });
@@ -106,7 +106,7 @@ describe("extension telemetry composition root", () => {
     host.state.telemetryListener = undefined;
     host.state.deviceIdFirstLaunch = false;
     host.state.configTelemetry = undefined;
-    host.state.configModel = "kimi-k2";
+    host.state.configModel = "xycode-k2";
     host.state.accessToken = "token-1";
     host.state.staticallyEnabled = true;
     vi.clearAllMocks();
@@ -118,14 +118,14 @@ describe("extension telemetry composition root", () => {
 
     const options = initializeOptions();
     expect(options).toMatchObject({
-      homeDir: "/kimi-home",
+      homeDir: "/xycode-home",
       deviceId: "device-1",
       enabled: true,
       initiallyEnabled: true,
       appName: "xy-code-vscode",
       version: "1.2.3",
       uiMode: "vscode",
-      model: "kimi-k2",
+      model: "xycode-k2",
       region: "global",
       regionSource: "login",
     });
@@ -155,7 +155,7 @@ describe("extension telemetry composition root", () => {
     expect(endpoint()).toBe("https://telemetry-logs.example.net/v1/event");
     expect(host.createXYCodeRegionResolver).toHaveBeenCalledWith(
       expect.objectContaining({
-        homeDir: "/kimi-home",
+        homeDir: "/xycode-home",
         allowLocalInference: true,
         readAuth: expect.any(Function),
       }),

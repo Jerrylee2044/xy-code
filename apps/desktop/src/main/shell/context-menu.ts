@@ -119,7 +119,7 @@ export interface BrowserContextInfo {
 
 function writeClipboardText(text: string): void {
   void clipboard.writeText(text).catch((error: unknown) => {
-    log.warn(`[kimi-desktop] clipboard write failed: ${error instanceof Error ? error.message : String(error)}`);
+    log.warn(`[xycode-desktop] clipboard write failed: ${error instanceof Error ? error.message : String(error)}`);
   });
 }
 

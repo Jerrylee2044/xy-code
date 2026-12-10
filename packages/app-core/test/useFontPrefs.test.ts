@@ -12,28 +12,28 @@ import {
 } from '../src/composables/useFontPrefs';
 
 describe('modes', () => {
-  it('defaults to kimi for ui and code and to same for transcript and terminal', () => {
-    expect(fontModes('ui')).toEqual(['kimi', 'system', 'custom']);
-    expect(fontModes('transcript')).toEqual(['same', 'kimi', 'system', 'custom']);
-    expect(sanitizeFontPrefs(undefined, 'ui')).toEqual({ mode: 'kimi', families: [], size: null });
-    expect(sanitizeFontPrefs(undefined, 'code')).toEqual({ mode: 'kimi', families: [], size: null });
+  it('defaults to xycode for ui and code and to same for transcript and terminal', () => {
+    expect(fontModes('ui')).toEqual(['xycode', 'system', 'custom']);
+    expect(fontModes('transcript')).toEqual(['same', 'xycode', 'system', 'custom']);
+    expect(sanitizeFontPrefs(undefined, 'ui')).toEqual({ mode: 'xycode', families: [], size: null });
+    expect(sanitizeFontPrefs(undefined, 'code')).toEqual({ mode: 'xycode', families: [], size: null });
     expect(sanitizeFontPrefs(undefined, 'transcript')).toEqual({ mode: 'same', families: [], size: null });
     expect(sanitizeFontPrefs(undefined, 'terminal')).toEqual({ mode: 'same', families: [], size: null });
   });
 
   it('keeps an explicit mode and never lets ui or code follow', () => {
-    expect(sanitizeFontPrefs({ mode: 'kimi', families: ['Inter'] }, 'ui')).toMatchObject({ mode: 'kimi', families: ['Inter'] });
+    expect(sanitizeFontPrefs({ mode: 'xycode', families: ['Inter'] }, 'ui')).toMatchObject({ mode: 'xycode', families: ['Inter'] });
     expect(sanitizeFontPrefs({ mode: 'custom' }, 'transcript').mode).toBe('custom');
-    expect(sanitizeFontPrefs({ mode: 'same' }, 'code').mode).toBe('kimi');
+    expect(sanitizeFontPrefs({ mode: 'same' }, 'code').mode).toBe('xycode');
     expect(sanitizeFontPrefs({ mode: 'system' }, 'ui').mode).toBe('system');
-    expect(sanitizeFontPrefs({ mode: 'bogus', follow: false }, 'terminal').mode).toBe('kimi');
+    expect(sanitizeFontPrefs({ mode: 'bogus', follow: false }, 'terminal').mode).toBe('xycode');
   });
 
   it('assigns a mode to rows stored before modes existed', () => {
-    expect(sanitizeFontPrefs({ families: [] }, 'ui').mode).toBe('kimi');
+    expect(sanitizeFontPrefs({ families: [] }, 'ui').mode).toBe('xycode');
     expect(sanitizeFontPrefs({ families: ['Inter'], follow: false }, 'ui').mode).toBe('custom');
     expect(sanitizeFontPrefs({ families: [], follow: true }, 'transcript').mode).toBe('same');
-    expect(sanitizeFontPrefs({ families: [], follow: false }, 'transcript').mode).toBe('kimi');
+    expect(sanitizeFontPrefs({ families: [], follow: false }, 'transcript').mode).toBe('xycode');
     expect(sanitizeFontPrefs({ families: ['Menlo'], follow: false }, 'terminal').mode).toBe('custom');
   });
 
@@ -41,7 +41,7 @@ describe('modes', () => {
     const map = {
       ui: { mode: 'custom' as const, families: ['Inter'], size: null },
       transcript: { mode: 'same' as const, families: ['LXGW WenKai'], size: null },
-      code: { mode: 'kimi' as const, families: ['Menlo'], size: null },
+      code: { mode: 'xycode' as const, families: ['Menlo'], size: null },
       terminal: { mode: 'same' as const, families: [], size: 15 },
     };
     expect(effectiveFontPrefs(map, 'transcript')).toMatchObject({ mode: 'same', families: ['Inter'] });
@@ -65,15 +65,15 @@ describe('modes', () => {
 
 describe('sanitizeFontPrefs', () => {
   it('defaults a missing/garbage value', () => {
-    expect(sanitizeFontPrefs(null)).toEqual({ mode: 'kimi', families: [], size: null });
-    expect(sanitizeFontPrefs('nope')).toEqual({ mode: 'kimi', families: [], size: null });
-    expect(sanitizeFontPrefs(42)).toEqual({ mode: 'kimi', families: [], size: null });
+    expect(sanitizeFontPrefs(null)).toEqual({ mode: 'xycode', families: [], size: null });
+    expect(sanitizeFontPrefs('nope')).toEqual({ mode: 'xycode', families: [], size: null });
+    expect(sanitizeFontPrefs(42)).toEqual({ mode: 'xycode', families: [], size: null });
   });
 
   it('drops unknown fields and bad values', () => {
     expect(
       sanitizeFontPrefs({ families: 'nope', size: 'big', regular: null, bold: {}, features: '???', extra: 1 }),
-    ).toEqual({ mode: 'kimi', families: [], size: null });
+    ).toEqual({ mode: 'xycode', families: [], size: null });
   });
 
   it('sanitizes the families list: string-breakout chars, empties, duplicates, cap', () => {
@@ -98,7 +98,7 @@ describe('sanitizeFontPrefs', () => {
       'system-ui',
     ]);
     expect(sanitizeFontPrefs({ families: ['ui-monospace', 'Monospace', 'Menlo'] }).families).toEqual(['ui-monospace']);
-    expect(sanitizeFontPrefs({ families: ['serif'] }, 'ui')).toMatchObject({ mode: 'kimi', families: [] });
+    expect(sanitizeFontPrefs({ families: ['serif'] }, 'ui')).toMatchObject({ mode: 'xycode', families: [] });
     expect(isGenericFontFamily('Fantasy')).toBe(true);
     expect(isGenericFontFamily('system-ui')).toBe(false);
   });
@@ -122,7 +122,7 @@ describe('sanitizeFontPrefs', () => {
 
 describe('fontCssVars', () => {
   it('emits removals for an all-default target', () => {
-    const pairs = fontCssVars('code', { mode: 'kimi', families: [], size: null });
+    const pairs = fontCssVars('code', { mode: 'xycode', families: [], size: null });
     expect(pairs).toEqual([
       ['--user-font-mono', ''],
       ['--user-code-size', ''],
@@ -164,8 +164,8 @@ describe('fontCssVars', () => {
   });
 
   it('only honors size for the terminal target', () => {
-    expect(fontCssVars('ui', { mode: 'kimi', families: [], size: 15 })).toContainEqual(['--base-font', '']);
-    expect(fontCssVars('code', { mode: 'kimi', families: [], size: 15 })).toContainEqual(['--user-code-size', '']);
+    expect(fontCssVars('ui', { mode: 'xycode', families: [], size: 15 })).toContainEqual(['--base-font', '']);
+    expect(fontCssVars('code', { mode: 'xycode', families: [], size: 15 })).toContainEqual(['--user-code-size', '']);
     expect(fontCssVars('terminal', { mode: 'same', families: [], size: 15 })).toContainEqual(['--user-terminal-size', '15px']);
   });
 
@@ -174,11 +174,11 @@ describe('fontCssVars', () => {
     expect(sanitizeFontPrefs({ size: 16 }, 'terminal').size).toBe(16);
   });
 
-  it('emits the XY Code fonts for a kimi row through the effective prefs', () => {
+  it('emits the XY Code fonts for a xycode row through the effective prefs', () => {
     const map = {
-      ui: { mode: 'kimi' as const, families: [], size: null },
+      ui: { mode: 'xycode' as const, families: [], size: null },
       transcript: { mode: 'same' as const, families: [], size: null },
-      code: { mode: 'kimi' as const, families: [], size: null },
+      code: { mode: 'xycode' as const, families: [], size: null },
       terminal: { mode: 'same' as const, families: [], size: 14 },
     };
     expect(fontCssVars('terminal', effectiveFontPrefs(map, 'terminal'))).toEqual([

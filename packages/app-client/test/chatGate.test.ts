@@ -9,23 +9,23 @@ import {
 import { modelsStore } from '../src/stores/models';
 
 const models = [
-  { id: 'managed:xy-code/kimi-k2', model: 'kimi-k2' },
+  { id: 'managed:xy-code/xycode-k2', model: 'xycode-k2' },
   { id: 'openai/gpt-4o', model: 'gpt-4o' },
 ];
 
 describe('resolveChatModel', () => {
   it('resolves the session model first when it is valid in the models table', () => {
-    expect(resolveChatModel('openai/gpt-4o', 'managed:xy-code/kimi-k2', 'managed:xy-code/kimi-k2', models)).toBe('openai/gpt-4o');
+    expect(resolveChatModel('openai/gpt-4o', 'managed:xy-code/xycode-k2', 'managed:xy-code/xycode-k2', models)).toBe('openai/gpt-4o');
   });
 
   it('matches a bare model name as well as the full id', () => {
-    expect(resolveChatModel('kimi-k2', null, null, models)).toBe('kimi-k2');
+    expect(resolveChatModel('xycode-k2', null, null, models)).toBe('xycode-k2');
   });
 
   it('falls through session → draft → default in order', () => {
-    expect(resolveChatModel('', 'openai/gpt-4o', 'managed:xy-code/kimi-k2', models)).toBe('openai/gpt-4o');
-    expect(resolveChatModel(null, null, 'managed:xy-code/kimi-k2', models)).toBe('managed:xy-code/kimi-k2');
-    expect(resolveChatModel(undefined, undefined, 'managed:xy-code/kimi-k2', models)).toBe('managed:xy-code/kimi-k2');
+    expect(resolveChatModel('', 'openai/gpt-4o', 'managed:xy-code/xycode-k2', models)).toBe('openai/gpt-4o');
+    expect(resolveChatModel(null, null, 'managed:xy-code/xycode-k2', models)).toBe('managed:xy-code/xycode-k2');
+    expect(resolveChatModel(undefined, undefined, 'managed:xy-code/xycode-k2', models)).toBe('managed:xy-code/xycode-k2');
   });
 
   it('returns null when the chain has no candidate', () => {
@@ -40,12 +40,12 @@ describe('resolveChatModel', () => {
   });
 
   it('returns null while the models cache is still empty (cold load window)', () => {
-    expect(resolveChatModel(null, null, 'managed:xy-code/kimi-k2', [])).toBeNull();
+    expect(resolveChatModel(null, null, 'managed:xy-code/xycode-k2', [])).toBeNull();
   });
 
   it('an empty-string draft falls through to the default (`||` semantics, not `??`)', () => {
-    expect(resolveChatModel(null, '', 'managed:xy-code/kimi-k2', models)).toBe('managed:xy-code/kimi-k2');
-    expect(resolveChatModel('', '', 'managed:xy-code/kimi-k2', models)).toBe('managed:xy-code/kimi-k2');
+    expect(resolveChatModel(null, '', 'managed:xy-code/xycode-k2', models)).toBe('managed:xy-code/xycode-k2');
+    expect(resolveChatModel('', '', 'managed:xy-code/xycode-k2', models)).toBe('managed:xy-code/xycode-k2');
   });
 });
 
@@ -58,7 +58,7 @@ describe('modelsStore.resolveSendModel — the shared send-facing resolver', () 
 
   it('the session model wins while valid; a dangling session model never falls to another draft', () => {
     modelsStore().setDraftModel('openai/gpt-4o');
-    expect(modelsStore().resolveSendModel('managed:xy-code/kimi-k2')).toBe('managed:xy-code/kimi-k2');
+    expect(modelsStore().resolveSendModel('managed:xy-code/xycode-k2')).toBe('managed:xy-code/xycode-k2');
     expect(modelsStore().resolveSendModel('deleted/model')).toBeNull();
     expect(modelsStore().resolveSendModel('')).toBeNull();
     expect(modelsStore().resolveSendModel('', { includeDraft: true })).toBe('openai/gpt-4o');
@@ -74,7 +74,7 @@ describe('modelsStore.resolveSendModel — the shared send-facing resolver', () 
   it('a dangling draft/default never leaks through (validity is catalog-checked)', () => {
     modelsStore().setDraftModel('deleted/draft');
     modelsStore().setDefaultModel('deleted/default');
-    expect(modelsStore().resolveSendModel('managed:xy-code/kimi-k2')).toBe('managed:xy-code/kimi-k2');
+    expect(modelsStore().resolveSendModel('managed:xy-code/xycode-k2')).toBe('managed:xy-code/xycode-k2');
     expect(modelsStore().resolveSendModel(null)).toBeNull();
   });
 
@@ -82,7 +82,7 @@ describe('modelsStore.resolveSendModel — the shared send-facing resolver', () 
     modelsStore().setModels([]);
     modelsStore().setDraftModel('openai/gpt-4o');
     modelsStore().setDefaultModel('openai/gpt-4o');
-    expect(modelsStore().resolveSendModel('managed:xy-code/kimi-k2')).toBeNull();
+    expect(modelsStore().resolveSendModel('managed:xy-code/xycode-k2')).toBeNull();
   });
 
   it('a bare model name (alias) resolves like the canonical id', () => {
@@ -115,16 +115,16 @@ describe('computeGateVerdict — the §2.3 matrix', () => {
   it('upgrade when a free account resolves a managed subscription model', () => {
     expect(
       computeGateVerdict(
-        input({ chatModel: 'managed:xy-code/kimi-k2', chatModelManaged: true, signedIn: true, isFree: true }),
+        input({ chatModel: 'managed:xy-code/xycode-k2', chatModelManaged: true, signedIn: true, isFree: true }),
       ),
     ).toBe('upgrade');
   });
 
   it('ok on a managed model when membership is paid or not yet known', () => {
     expect(
-      computeGateVerdict(input({ chatModel: 'managed:xy-code/kimi-k2', chatModelManaged: true, signedIn: true })),
+      computeGateVerdict(input({ chatModel: 'managed:xy-code/xycode-k2', chatModelManaged: true, signedIn: true })),
     ).toBe('ok');
-    expect(computeGateVerdict(input({ chatModel: 'managed:xy-code/kimi-k2', chatModelManaged: true }))).toBe('ok');
+    expect(computeGateVerdict(input({ chatModel: 'managed:xy-code/xycode-k2', chatModelManaged: true }))).toBe('ok');
   });
 
   it('pick-model when models exist but none resolves, signed out', () => {

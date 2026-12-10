@@ -16,7 +16,7 @@ export const SHARED_SERVER_TOKEN = 'test-token';
 
 export default async function globalSetup(project: TestProject): Promise<() => Promise<void>> {
   delete process.env[PERSISTENCE_MINIDB_READMODEL_ENV];
-  const home = await mkdtemp(join(tmpdir(), 'kimi-kap-server-shared-home-'));
+  const home = await mkdtemp(join(tmpdir(), 'xycode-kap-server-shared-home-'));
   const server = await startServer({
     hostIdentity: TEST_HOST_IDENTITY,
     host: '127.0.0.1',

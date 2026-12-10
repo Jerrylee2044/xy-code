@@ -1205,7 +1205,7 @@ describe('SessionSwarmService metadata compatibility', () => {
 
     expect(spawnAgent).toHaveBeenCalledWith({
       callerAgentId: 'main',
-      plan: { profileName: 'coder', model: 'kimi-test', thinking: 'medium' },
+      plan: { profileName: 'coder', model: 'xycode-test', thinking: 'medium' },
       labels: { parentAgentId: 'main', swarmItem: 'src/a.ts' },
       prompt: 'Review the file',
     });
@@ -1523,7 +1523,7 @@ describe('SessionSwarmService metadata compatibility', () => {
         status: 'completed',
         parentToolCallId: 'call_swarm',
         swarmIndex: 1,
-        model: 'kimi-test',
+        model: 'xycode-test',
         thinkingEffort: 'medium',
         resultSummary: 'recovered summary',
         stateReason: undefined,
@@ -1976,7 +1976,7 @@ describe('SessionSwarmService metadata compatibility', () => {
         'agent-new',
         agentHandle('agent-new', lifecycle, eventBus, {
           profileName: 'coder',
-          modelAlias: 'kimi-test',
+          modelAlias: 'xycode-test',
         }),
       );
       spawnAgent.mockReturnValueOnce(spawnDeferred);
@@ -2007,7 +2007,7 @@ describe('SessionSwarmService metadata compatibility', () => {
       spawnDeferred.resolve({
         agentId: 'agent-new',
         profileName: 'coder',
-        model: 'kimi-test',
+        model: 'xycode-test',
         promptText: 'Review the file',
       });
       await vi.advanceTimersByTimeAsync(0);
@@ -2275,7 +2275,7 @@ function spawnSessionTask(swarmItem?: string): SessionSwarmSpawnTask {
     swarmIndex: 1,
     swarmItem,
     runInBackground: false,
-    plan: { profileName: 'coder', model: 'kimi-test', thinking: 'medium' },
+    plan: { profileName: 'coder', model: 'xycode-test', thinking: 'medium' },
   };
 }
 
@@ -2311,7 +2311,7 @@ function lifecycleStub(
       const id = opts.agentId ?? 'agent-new';
       const handle = agentHandle(id, lifecycle as IAgentLifecycleService, eventBus, {
         profileName: opts.binding?.profile ?? 'coder',
-        modelAlias: opts.binding?.model ?? 'kimi-test',
+        modelAlias: opts.binding?.model ?? 'xycode-test',
         thinkingLevel: opts.binding?.thinking ?? 'medium',
       });
       handles.set(id, handle);
@@ -2347,7 +2347,7 @@ function subagentStub(
     })),
     planSpawn: vi.fn(async (input: SubagentSpawnPlanInput) => ({
       profileName: input.profileName ?? 'coder',
-      model: input.model ?? 'kimi-test',
+      model: input.model ?? 'xycode-test',
     })),
     spawn: vi.fn(async (opts: SpawnSubagentOptions) => {
       const handle = agentHandle('agent-new', lifecycle, eventBus, {
@@ -2374,7 +2374,7 @@ function agentHandle(
   services: ReadonlyMap<unknown, unknown> = new Map(),
 ): IAgentScopeHandle {
   const profile = profileService({
-    modelAlias: 'kimi-test',
+    modelAlias: 'xycode-test',
     modelCapabilities: {} as never,
     profileName: 'agent',
     thinkingLevel: 'medium',

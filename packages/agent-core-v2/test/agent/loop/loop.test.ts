@@ -276,7 +276,7 @@ describe('Agent loop', () => {
     };
     localModel.route('comparison', () => true).script(...Array.from({ length: 15 }, () => selectReply));
     const firstProvider: ProviderConfig & { readonly type: string } = {
-      type: 'kimi',
+      type: 'xycode',
       apiKey: 'test-key',
       baseUrl: 'https://first.example.test/v1',
       customHeaders: { 'X-Custom': 'first' },
@@ -291,10 +291,10 @@ describe('Agent loop', () => {
       { autoConfigure: false, model: localModel },
       configServices(() => ({
         defaultModel: 'first-model',
-        providers: { kimi: firstProvider, other: secondProvider },
+        providers: { xycode: firstProvider, other: secondProvider },
         models: {
           'first-model': {
-            provider: 'kimi',
+            provider: 'xycode',
             model: 'first-wire-model',
             maxContextSize: 128_000,
             maxOutputSize: 4_096,
@@ -374,7 +374,7 @@ describe('Agent loop', () => {
       await local.rpc.prompt({
         input: [
           { type: 'text', text: 'first turn' },
-          { type: 'image_url', imageUrl: { url: 'kimi-file://f_pixel', name: 'pixel.png' } },
+          { type: 'image_url', imageUrl: { url: 'xycode-file://f_pixel', name: 'pixel.png' } },
         ],
       });
       await local.untilTurnEnd();
@@ -435,8 +435,8 @@ describe('Agent loop', () => {
         },
       ]);
       expect(requests.map((request) => request.protocol.recoveryKey)).toEqual([
-        JSON.stringify(['openai', 'kimi', 'openai', false, false]),
-        JSON.stringify(['openai', 'kimi', 'openai', false, false]),
+        JSON.stringify(['openai', 'xycode', 'openai', false, false]),
+        JSON.stringify(['openai', 'xycode', 'openai', false, false]),
         JSON.stringify(['openai', 'openai', 'openai', false, false]),
       ]);
       const firstMetadata = localModel.request(0).headers['x-msh-client-metadata'];
@@ -978,7 +978,7 @@ describe('Agent loop', () => {
 
       const frozenBase = coreLoop.baseRequester;
       local.skipResumeCheck('the test removes the provider of the current model, so neither agent can send a request after it');
-      await local.get(IConfigService).replace('providers', { kimi: firstProvider });
+      await local.get(IConfigService).replace('providers', { xycode: firstProvider });
       local.get(IProviderCatalogService).resync();
       expect(coreLoop.baseRequester).not.toBe(frozenBase);
       expect(coreLoop.baseRequester).toHaveProperty('with');
@@ -2830,7 +2830,7 @@ describe('Agent loop', () => {
     expect(prompts).toEqual(['scan the repo']);
   });
 
-  it('carries kimi-file prompt attachments on turn.started, falling back to the URL file id', async () => {
+  it('carries xycode-file prompt attachments on turn.started, falling back to the URL file id', async () => {
     const payloads: Array<TurnStartedPayload['promptAttachments']> = [];
     const subscription = onProjected(ctx, 'turn.started', (event) => {
       payloads.push(event.promptAttachments);
@@ -2842,16 +2842,16 @@ describe('Agent loop', () => {
       content: [
         {
           type: 'image_url',
-          imageUrl: { url: 'kimi-file://file_1', id: 'file_1', name: 'photo.png' },
+          imageUrl: { url: 'xycode-file://file_1', id: 'file_1', name: 'photo.png' },
         },
         {
           type: 'video_url',
-          videoUrl: { url: 'kimi-file://file_2', id: 'file_2', name: 'clip.mp4' },
+          videoUrl: { url: 'xycode-file://file_2', id: 'file_2', name: 'clip.mp4' },
         },
-        { type: 'image_url', imageUrl: { url: 'kimi-file://file_3' } },
+        { type: 'image_url', imageUrl: { url: 'xycode-file://file_3' } },
         {
           type: 'image_url',
-          imageUrl: { url: 'kimi-file://file_4', id: 'other' },
+          imageUrl: { url: 'xycode-file://file_4', id: 'other' },
         },
         { type: 'image_url', imageUrl: { url: 'https://example.com/no-id.png' } },
         {
@@ -2884,7 +2884,7 @@ describe('Agent loop', () => {
     const turn = submitPromptTurn(loop, {
       role: 'user',
       content: [
-        { type: 'image_url', imageUrl: { url: 'kimi-file://file_1', id: 'file_1' } },
+        { type: 'image_url', imageUrl: { url: 'xycode-file://file_1', id: 'file_1' } },
         { type: 'text', text: 'summarize' },
       ],
       attributes: { origin: {
@@ -2986,7 +2986,7 @@ describe('turn telemetry', () => {
           agent_id: 'main',
           mode: 'agent',
           model: 'mock-model',
-          provider_type: 'kimi',
+          provider_type: 'xycode',
           protocol: 'openai',
           thinking_effort: 'off',
           enabled_plugins: '',
@@ -2999,7 +2999,7 @@ describe('turn telemetry', () => {
           reason: 'completed',
           duration_ms: expect.any(Number),
           mode: 'agent',
-          provider_type: 'kimi',
+          provider_type: 'xycode',
           protocol: 'openai',
           thinking_effort: 'off',
         }),
@@ -3171,7 +3171,7 @@ describe('turn telemetry', () => {
           at_step: 1,
           mode: 'agent',
           interrupt_reason: 'filtered',
-          provider_type: 'kimi',
+          provider_type: 'xycode',
           protocol: 'openai',
           request_id: 'trace-turn-2',
         }),

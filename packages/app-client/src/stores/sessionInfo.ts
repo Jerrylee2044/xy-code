@@ -33,7 +33,7 @@ function folderSignature(folders: readonly WorkspaceFolder[]): string {
   return JSON.stringify(folders.map((folder) => [folder.path, folder.primary]));
 }
 
-export const useSessionInfoStore = defineStore('kimi.sessionInfo', () => {
+export const useSessionInfoStore = defineStore('xycode.sessionInfo', () => {
   const observedBySession = ref<Record<string, readonly WorkspaceFolder[]>>({});
   const foldersBySession = ref<Record<string, readonly WorkspaceFolder[]>>({});
   const stateBySession = ref<Record<string, Record<string, SessionFolderGitState>>>({});

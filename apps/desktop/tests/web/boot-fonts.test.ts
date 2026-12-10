@@ -7,7 +7,7 @@ const bootJs = readFileSync(fileURLToPath(new URL('../../src/renderer/public/boo
 
 function runBoot(fonts: unknown): Map<string, string> {
   const props = new Map<string, string>();
-  const store: Record<string, string> = { 'kimi-web.fonts': JSON.stringify(fonts) };
+  const store: Record<string, string> = { 'xycode-web.fonts': JSON.stringify(fonts) };
   runInNewContext(bootJs, {
     localStorage: { getItem: (key: string) => store[key] ?? null },
     document: {
@@ -25,7 +25,7 @@ describe('boot.js font prefs', () => {
     const props = runBoot({
       ui: { mode: 'custom', families: ['Inter', '-apple-system', 'sans-serif', 'Ignored'], regular: 300, features: '"ss01" 1' },
       transcript: { mode: 'same' },
-      code: { mode: 'kimi', families: ['Menlo'] },
+      code: { mode: 'xycode', families: ['Menlo'] },
       terminal: { mode: 'same', size: 15 },
     });
     expect(Object.fromEntries(props)).toEqual({

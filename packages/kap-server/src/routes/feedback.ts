@@ -79,10 +79,10 @@ export function registerFeedbackRoutes(
   }, async (req, reply) => {
     await withFeedback(req, reply, async () => {
       const gateway = await openFeedbackGateway(core, options.feedbackProxy);
-      const kind = req.body.client ?? (req.headers['x-kimi-client-ui-mode'] === 'web' ? 'web' : 'desktop');
+      const kind = req.body.client ?? (req.headers['x-xycode-client-ui-mode'] === 'web' ? 'web' : 'desktop');
       const client = {
         kind,
-        version: clientVersion(req.headers['x-kimi-client-version']) ?? options.hostIdentity.version,
+        version: clientVersion(req.headers['x-xycode-client-version']) ?? options.hostIdentity.version,
         os: browserOs(req.headers['sec-ch-ua-platform'], req.headers['user-agent'])
           ?? (kind === 'web' ? 'unknown' : `${platform()} ${release()} ${arch()}`),
       };
@@ -340,7 +340,7 @@ async function withAttachment<T>(
 ): Promise<T> {
   let scratch: string | undefined;
   try {
-    scratch = await mkdtemp(join(tmpdir(), 'kimi-feedback-'));
+    scratch = await mkdtemp(join(tmpdir(), 'xycode-feedback-'));
     signal.throwIfAborted();
     return await operation(scratch, signal);
   } finally {

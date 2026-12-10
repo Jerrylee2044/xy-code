@@ -20,7 +20,7 @@ export interface ModelSwitchConfirmRequest {
 
 export type ModelSwitchCompactionOutcome = 'completed' | 'cancelled' | 'timeout' | 'request-failed';
 
-export const useModelSwitchConfirmStore = defineStore('kimi.modelSwitchConfirm', () => {
+export const useModelSwitchConfirmStore = defineStore('xycode.modelSwitchConfirm', () => {
   const {
     value: config,
     refresh,

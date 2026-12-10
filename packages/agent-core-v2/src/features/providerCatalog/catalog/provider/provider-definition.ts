@@ -21,7 +21,7 @@ import {
 } from '@xy-code/core/llm/builtin/provider/index';
 import { bedrockAnthropicRequester } from '@xy-code/core/llm/builtin/provider/bedrock/anthropic';
 import { bedrockModelCapability } from '@xy-code/core/llm/builtin/provider/bedrock/routing';
-import { xyCodeRequesters } from '@xy-code/core/llm/builtin/provider/kimi/index';
+import { xyCodeRequesters } from '@xy-code/core/llm/builtin/provider/xycode/index';
 import type { ModelCapability } from '@xy-code/core/llm/request';
 import type { LlmRequester } from '@xy-code/core/llm/requester';
 
@@ -167,7 +167,7 @@ registerProviderDefinition({
 });
 
 registerProviderDefinition({
-  id: 'kimi',
+  id: 'xycode',
   baseProtocol: 'openai',
   requester: xyCodeRequesters.openai,
   thinkingDriven: true,
@@ -179,7 +179,7 @@ registerProviderDefinition({
 });
 
 registerProviderDefinition({
-  id: 'kimi',
+  id: 'xycode',
   baseProtocol: 'anthropic',
   requester: xyCodeRequesters.anthropic,
   thinkingDriven: true,
@@ -190,7 +190,7 @@ registerProviderDefinition({
 });
 
 registerProviderDefinition({
-  id: 'kimi',
+  id: 'xycode',
   baseProtocol: 'openai_responses',
   requester: xyCodeRequesters.openai_responses,
   thinkingDriven: true,

@@ -1,4 +1,4 @@
-# kimi-code-app
+# xycode-code-app
 
 ## 1.6.1
 
@@ -14,21 +14,21 @@
 
 ### Minor Changes
 
-- [#5723](https://github.com/Jerrylee2044/xy-code/pull/5723) [`5421e73`](https://github.com/Jerrylee2044/xy-code/commit/5421e73f1ff7f8431662428d1eec58a5d41e55cd) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Type / after a space or newline inside a draft to insert a skill pill at the cursor without clearing the surrounding text; typing 、 inside a draft stays plain punctuation. Turn off "Use / for skills in drafts" in Composer settings to open slash commands only at the start of the input.
+- [#5723](https://github.com/Jerrylee2044/xy-code/pull/5723) [`5421e73`](https://github.com/Jerrylee2044/xy-code/commit/5421e73f1ff7f8431662428d1eec58a5d41e55cd) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Type / after a space or newline inside a draft to insert a skill pill at the cursor without clearing the surrounding text; typing 、 inside a draft stays plain punctuation. Turn off "Use / for skills in drafts" in Composer settings to open slash commands only at the start of the input.
 
 - [#5579](https://github.com/Jerrylee2044/xy-code/pull/5579) [`6c6021b`](https://github.com/Jerrylee2044/xy-code/commit/6c6021b89e556277b9456ab92f8c52e85143178a) Thanks [@Grapedge](https://github.com/Grapedge)! - Add personal and business workspace switching in the account menu.
 
 - [#5333](https://github.com/Jerrylee2044/xy-code/pull/5333) [`a731006`](https://github.com/Jerrylee2044/xy-code/commit/a731006e0204ffb2aafd5eb5b4f24996fbaaa3d8) Thanks [@wbxl2000](https://github.com/wbxl2000)! - Split Settings > Lab into `Beta` (`Context usage` and `Prompt prediction`, with an `Enable all Beta features` switch) and `Experimental` (`Progress updates`, `Session mentions`, `Tabbed session list`, and `Tower multi-agent mode`), store Desktop Lab toggles under `[experimental.desktop]` in `config.toml` (isolated from CLI `[experimental.cli]` and login-shell `XY_CODE_CODE_EXPERIMENTAL_*` exports) with automatic migration from legacy `localStorage`, and scope `XY_CODE_CODE_EXPERIMENTAL_FLAG=1` to `Beta` features; the `WaitFor` tool is also no longer enabled by default (set `[experimental.desktop] wait_for = true` or `XY_CODE_CODE_EXPERIMENTAL_WAIT_FOR=1` to enable it).
 
-- [#5748](https://github.com/Jerrylee2044/xy-code/pull/5748) [`7e16ccd`](https://github.com/Jerrylee2044/xy-code/commit/7e16ccddabeaf5c4a8fdab589fe0b96ee4357284) Thanks [@sailist](https://github.com/sailist)! - Add organization-managed policy support for enforcing configuration, system-prompt instructions, hooks, MCP servers, read-only managed plugins, and model, permission, tool, and plugin restrictions. Administrators can place `config.toml`, `config.d/*.toml`, `policy.toml`, `AGENTS.md`, `rules/*.md`, `mcp.json`, or `plugins/<dir>/` in `/Library/Application Support/XYCode/Code` (macOS), `/etc/kimi/code` (Linux), or `%ProgramData%\XYCode\Code` (Windows) to apply them to every session, including resumed sessions.
+- [#5748](https://github.com/Jerrylee2044/xy-code/pull/5748) [`7e16ccd`](https://github.com/Jerrylee2044/xy-code/commit/7e16ccddabeaf5c4a8fdab589fe0b96ee4357284) Thanks [@sailist](https://github.com/sailist)! - Add organization-managed policy support for enforcing configuration, system-prompt instructions, hooks, MCP servers, read-only managed plugins, and model, permission, tool, and plugin restrictions. Administrators can place `config.toml`, `config.d/*.toml`, `policy.toml`, `AGENTS.md`, `rules/*.md`, `mcp.json`, or `plugins/<dir>/` in `/Library/Application Support/XYCode/Code` (macOS), `/etc/xycode/code` (Linux), or `%ProgramData%\XYCode\Code` (Windows) to apply them to every session, including resumed sessions.
 
-- [#5388](https://github.com/Jerrylee2044/xy-code/pull/5388) [`2d745f1`](https://github.com/Jerrylee2044/xy-code/commit/2d745f1d1dbaeedee647037b6f42a1fdc97f2afd) Thanks [@wbxl2000](https://github.com/wbxl2000)! - Open a session in the desktop app from a `kimi-code://sessions/<session ID>` link, and copy a session's link from the session menu in the header or the sidebar.
+- [#5388](https://github.com/Jerrylee2044/xy-code/pull/5388) [`2d745f1`](https://github.com/Jerrylee2044/xy-code/commit/2d745f1d1dbaeedee647037b6f42a1fdc97f2afd) Thanks [@wbxl2000](https://github.com/wbxl2000)! - Open a session in the desktop app from a `xycode-code://sessions/<session ID>` link, and copy a session's link from the session menu in the header or the sidebar.
 
 - [#5091](https://github.com/Jerrylee2044/xy-code/pull/5091) [`48de2e1`](https://github.com/Jerrylee2044/xy-code/commit/48de2e11765a2190488f2d757c4b9fa20f5ce1c7) Thanks [@chengluyu](https://github.com/chengluyu)! - Add per-session git worktrees. Choose Worktree in the Environment selector when starting a session on a git project to run it on its own branch in a separate directory, and manage worktrees in Settings > Worktrees.
 
 - [#5521](https://github.com/Jerrylee2044/xy-code/pull/5521) [`ccbe111`](https://github.com/Jerrylee2044/xy-code/commit/ccbe111d7203de72eef4128ab478f13f92cec1f1) Thanks [@sailist](https://github.com/sailist)! - Start new sessions with swarm mode on when the `XY_CODE_CODE_SWARM=1` environment variable is set. Turning swarm mode on no longer injects a workflow reminder into the conversation.
 
-- [#5663](https://github.com/Jerrylee2044/xy-code/pull/5663) [`5eb183d`](https://github.com/Jerrylee2044/xy-code/commit/5eb183d973d818688bf47b6cde5c84648e4b5c80) Thanks [@wbxl2000](https://github.com/wbxl2000)! - Keep pins, sidebar order and layout, and onboarding in the data directory instead of in each window, so Desktop, `kimi web` and Remote Control show the same sidebar. Project names that were only renamed in one window move to the server, so every window shows them.
+- [#5663](https://github.com/Jerrylee2044/xy-code/pull/5663) [`5eb183d`](https://github.com/Jerrylee2044/xy-code/commit/5eb183d973d818688bf47b6cde5c84648e4b5c80) Thanks [@wbxl2000](https://github.com/wbxl2000)! - Keep pins, sidebar order and layout, and onboarding in the data directory instead of in each window, so Desktop, `xycode web` and Remote Control show the same sidebar. Project names that were only renamed in one window move to the server, so every window shows them.
 
 ### Patch Changes
 
@@ -36,7 +36,7 @@
 
 - [#5595](https://github.com/Jerrylee2044/xy-code/pull/5595) [`42dc696`](https://github.com/Jerrylee2044/xy-code/commit/42dc696f084a984c800d08bf1fe889f9d3a7d082) Thanks [@sailist](https://github.com/sailist)! - Fix reopening a session sometimes failing with "updated by another client" when an MCP server fails to connect during startup.
 
-- [#5429](https://github.com/Jerrylee2044/xy-code/pull/5429) [`0d50327`](https://github.com/Jerrylee2044/xy-code/commit/0d50327f71cf5413c1726a6eb4d5f4a9507ef484) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Match the timestamp font size and color next to assistant reply feedback buttons with user message timestamps.
+- [#5429](https://github.com/Jerrylee2044/xy-code/pull/5429) [`0d50327`](https://github.com/Jerrylee2044/xy-code/commit/0d50327f71cf5413c1726a6eb4d5f4a9507ef484) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Match the timestamp font size and color next to assistant reply feedback buttons with user message timestamps.
 
 - [#5585](https://github.com/Jerrylee2044/xy-code/pull/5585) [`a4bc573`](https://github.com/Jerrylee2044/xy-code/commit/a4bc57319e1ed0840ab5a3217d718b23443fbce8) Thanks [@RealKai42](https://github.com/RealKai42)! - Reopening a session no longer breaks the prompt cache when a permission rule denied a shell command earlier in the session.
 
@@ -46,9 +46,9 @@
 
 - [#5795](https://github.com/Jerrylee2044/xy-code/pull/5795) [`f70b86a`](https://github.com/Jerrylee2044/xy-code/commit/f70b86aceff659c05672955ced775327dec28e4c) Thanks [@liruifengv](https://github.com/liruifengv)! - Reduce stuttering when opening long conversations.
 
-- [#5457](https://github.com/Jerrylee2044/xy-code/pull/5457) [`7331cdc`](https://github.com/Jerrylee2044/xy-code/commit/7331cdc6aa96da6ca4e57f1bec18fcbed9dbfd17) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Preserve blank lines and omit line numbers when copying from code and diff views, and select the terminal buffer when choosing Select All from the menu in a focused terminal.
+- [#5457](https://github.com/Jerrylee2044/xy-code/pull/5457) [`7331cdc`](https://github.com/Jerrylee2044/xy-code/commit/7331cdc6aa96da6ca4e57f1bec18fcbed9dbfd17) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Preserve blank lines and omit line numbers when copying from code and diff views, and select the terminal buffer when choosing Select All from the menu in a focused terminal.
 
-- [#5511](https://github.com/Jerrylee2044/xy-code/pull/5511) [`cc879bd`](https://github.com/Jerrylee2044/xy-code/commit/cc879bda2eda4b1d78024a8673c27f21c2e12f4c) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Preserve trailing newlines and original LF or CRLF line endings when copying code blocks, and scope select-all to content in diff lists and Bash sub-agent panels.
+- [#5511](https://github.com/Jerrylee2044/xy-code/pull/5511) [`cc879bd`](https://github.com/Jerrylee2044/xy-code/commit/cc879bda2eda4b1d78024a8673c27f21c2e12f4c) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Preserve trailing newlines and original LF or CRLF line endings when copying code blocks, and scope select-all to content in diff lists and Bash sub-agent panels.
 
 - [#5639](https://github.com/Jerrylee2044/xy-code/pull/5639) [`c5d039d`](https://github.com/Jerrylee2044/xy-code/commit/c5d039d2ae29430712ecf6e7438e0e6b4f1f93fa) Thanks [@wbxl2000](https://github.com/wbxl2000)! - Wrap the context compaction card in narrow conversation columns so its token delta badge and chevron do not overflow the border.
 
@@ -56,11 +56,11 @@
 
 - [#5639](https://github.com/Jerrylee2044/xy-code/pull/5639) [`c5d039d`](https://github.com/Jerrylee2044/xy-code/commit/c5d039d2ae29430712ecf6e7438e0e6b4f1f93fa) Thanks [@wbxl2000](https://github.com/wbxl2000)! - Exclude discarded thinking tokens from the context token count reported after compaction.
 
-- [#5707](https://github.com/Jerrylee2044/xy-code/pull/5707) [`73b1082`](https://github.com/Jerrylee2044/xy-code/commit/73b108292fc6e7f492881f71955322babb25955b) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Align the running steer tip width with the message input and make its spacing consistent with the work pills above and the input below.
+- [#5707](https://github.com/Jerrylee2044/xy-code/pull/5707) [`73b1082`](https://github.com/Jerrylee2044/xy-code/commit/73b108292fc6e7f492881f71955322babb25955b) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Align the running steer tip width with the message input and make its spacing consistent with the work pills above and the input below.
 
 - [#5443](https://github.com/Jerrylee2044/xy-code/pull/5443) [`7157001`](https://github.com/Jerrylee2044/xy-code/commit/715700143f299dc1de5211865a4c9ca48448b3e4) Thanks [@RealKai42](https://github.com/RealKai42)! - Show when the composer is waiting for project trust and preserve drafts and attachments.
 
-- [#5464](https://github.com/Jerrylee2044/xy-code/pull/5464) [`7900abe`](https://github.com/Jerrylee2044/xy-code/commit/7900abe6eebc40ff00973b8ef40e2f17f41a83b1) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Show a centered loading overlay in the composer while checking project trust.
+- [#5464](https://github.com/Jerrylee2044/xy-code/pull/5464) [`7900abe`](https://github.com/Jerrylee2044/xy-code/commit/7900abe6eebc40ff00973b8ef40e2f17f41a83b1) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Show a centered loading overlay in the composer while checking project trust.
 
 - [#5785](https://github.com/Jerrylee2044/xy-code/pull/5785) [`83fa756`](https://github.com/Jerrylee2044/xy-code/commit/83fa7566e55579a8b2978390fcbbe86aa62bbcac) Thanks [@sailist](https://github.com/sailist)! - Preserve comments and table order in config.toml when logging in, logging out, or updating settings.
 
@@ -70,9 +70,9 @@
 
 - [#5436](https://github.com/Jerrylee2044/xy-code/pull/5436) [`b0235b3`](https://github.com/Jerrylee2044/xy-code/commit/b0235b31411f83177192f6e9242782d563072a99) Thanks [@RealKai42](https://github.com/RealKai42)! - Fix dropped requests to open projects or sessions and start new chats during desktop startup or reload.
 
-- [#5685](https://github.com/Jerrylee2044/xy-code/pull/5685) [`fd1e8df`](https://github.com/Jerrylee2044/xy-code/commit/fd1e8dfd154edacfd4e927ad1e48d0d5fa17ff28) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Fix local network connections from Bash, the terminal, and the built-in browser failing on macOS without a permission prompt.
+- [#5685](https://github.com/Jerrylee2044/xy-code/pull/5685) [`fd1e8df`](https://github.com/Jerrylee2044/xy-code/commit/fd1e8dfd154edacfd4e927ad1e48d0d5fa17ff28) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Fix local network connections from Bash, the terminal, and the built-in browser failing on macOS without a permission prompt.
 
-- [#5724](https://github.com/Jerrylee2044/xy-code/pull/5724) [`46cb5b2`](https://github.com/Jerrylee2044/xy-code/commit/46cb5b2cafc694074d903753f9a2bb2f77efc523) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Fix an internal error dialog when an SSH host disconnects during in-flight requests.
+- [#5724](https://github.com/Jerrylee2044/xy-code/pull/5724) [`46cb5b2`](https://github.com/Jerrylee2044/xy-code/commit/46cb5b2cafc694074d903753f9a2bb2f77efc523) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Fix an internal error dialog when an SSH host disconnects during in-flight requests.
 
 - [#5551](https://github.com/Jerrylee2044/xy-code/pull/5551) [`05e6d05`](https://github.com/Jerrylee2044/xy-code/commit/05e6d05afd2a555a3ed058a201c2c5503f15760a) Thanks [@liruifengv](https://github.com/liruifengv)! - Open release notes after a manual update check finds a new version, while keeping download confirmation in the dialog.
 
@@ -80,31 +80,31 @@
 
 - [#5454](https://github.com/Jerrylee2044/xy-code/pull/5454) [`5b4fa96`](https://github.com/Jerrylee2044/xy-code/commit/5b4fa96cb8a2ac3bd9398e4d5ffba93b7e631d47) Thanks [@RealKai42](https://github.com/RealKai42)! - Fix automatic compaction being discarded and turns ending as cancelled when `loop_control.compaction_trigger_ratio` is set below 0.85.
 
-- [#5764](https://github.com/Jerrylee2044/xy-code/pull/5764) [`47329e3`](https://github.com/Jerrylee2044/xy-code/commit/47329e3491f403dcbd2282b03d736f77f0ea17ff) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Restore an expanded right panel with Esc or an in-panel restore button without rejecting pending plan approvals.
+- [#5764](https://github.com/Jerrylee2044/xy-code/pull/5764) [`47329e3`](https://github.com/Jerrylee2044/xy-code/commit/47329e3491f403dcbd2282b03d736f77f0ea17ff) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Restore an expanded right panel with Esc or an in-panel restore button without rejecting pending plan approvals.
 
 - [#5452](https://github.com/Jerrylee2044/xy-code/pull/5452) [`90c3ca6`](https://github.com/Jerrylee2044/xy-code/commit/90c3ca6b01d2cd837b1f461eca4e6ecf4f316fe3) Thanks [@RealKai42](https://github.com/RealKai42)! - Rank files excluded by `.gitignore` below equally matching file suggestions outside a git repository when fd is installed.
 
-- [#5725](https://github.com/Jerrylee2044/xy-code/pull/5725) [`318b207`](https://github.com/Jerrylee2044/xy-code/commit/318b2075ec9d86d7848ec4a85271656a139d2381) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Record global feedback dialog and reply rating funnel outcomes in telemetry.
+- [#5725](https://github.com/Jerrylee2044/xy-code/pull/5725) [`318b207`](https://github.com/Jerrylee2044/xy-code/commit/318b2075ec9d86d7848ec4a85271656a139d2381) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Record global feedback dialog and reply rating funnel outcomes in telemetry.
 
-- [#5741](https://github.com/Jerrylee2044/xy-code/pull/5741) [`7ed0981`](https://github.com/Jerrylee2044/xy-code/commit/7ed09816db7ae7c7887badbed9206d68592c1650) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Make feedback session uploads more reliable on Windows by using the system proxy when no proxy environment variable is set, tolerating transient file locks during export, and retrying timed-out uploads.
+- [#5741](https://github.com/Jerrylee2044/xy-code/pull/5741) [`7ed0981`](https://github.com/Jerrylee2044/xy-code/commit/7ed09816db7ae7c7887badbed9206d68592c1650) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Make feedback session uploads more reliable on Windows by using the system proxy when no proxy environment variable is set, tolerating transient file locks during export, and retrying timed-out uploads.
 
-- [#5665](https://github.com/Jerrylee2044/xy-code/pull/5665) [`5292a6e`](https://github.com/Jerrylee2044/xy-code/commit/5292a6e21f16afdf07269fdcceeb468beed27ccf) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Record feedback submission and attachment upload outcomes in telemetry.
+- [#5665](https://github.com/Jerrylee2044/xy-code/pull/5665) [`5292a6e`](https://github.com/Jerrylee2044/xy-code/commit/5292a6e21f16afdf07269fdcceeb468beed27ccf) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Record feedback submission and attachment upload outcomes in telemetry.
 
 - [#5651](https://github.com/Jerrylee2044/xy-code/pull/5651) [`ca5a5c2`](https://github.com/Jerrylee2044/xy-code/commit/ca5a5c217fa8d971ce7039f565303fffcaacb055) Thanks [@sailist](https://github.com/sailist)! - Add a 30-second timeout to FetchURL requests.
 
 - [#5651](https://github.com/Jerrylee2044/xy-code/pull/5651) [`ca5a5c2`](https://github.com/Jerrylee2044/xy-code/commit/ca5a5c217fa8d971ce7039f565303fffcaacb055) Thanks [@sailist](https://github.com/sailist)! - Prevent FetchURL from crashing when concurrent HTTPS requests encounter unreachable IPv6 addresses.
 
-- [#5780](https://github.com/Jerrylee2044/xy-code/pull/5780) [`3f6e78b`](https://github.com/Jerrylee2044/xy-code/commit/3f6e78b83a2b067036743510f83ee508f7adf638) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Fix stretched image previews for cropped images and keep gallery navigation arrows clear of wide images.
+- [#5780](https://github.com/Jerrylee2044/xy-code/pull/5780) [`3f6e78b`](https://github.com/Jerrylee2044/xy-code/commit/3f6e78b83a2b067036743510f83ee508f7adf638) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Fix stretched image previews for cropped images and keep gallery navigation arrows clear of wide images.
 
 - [#5599](https://github.com/Jerrylee2044/xy-code/pull/5599) [`a271189`](https://github.com/Jerrylee2044/xy-code/commit/a27118918d9d170bf7b003d5a5dc058a0518d5e8) Thanks [@sailist](https://github.com/sailist)! - Prevent undone prompts from reappearing and keep follow-up turns correctly assigned when forking older sessions.
 
 - [#5372](https://github.com/Jerrylee2044/xy-code/pull/5372) [`14958e0`](https://github.com/Jerrylee2044/xy-code/commit/14958e050fd38d691b28fe199ca13087962224d4) Thanks [@wbxl2000](https://github.com/wbxl2000)! - Replace unintended browser focus outlines and message or scroll container focus rings with theme-consistent keyboard focus styles.
 
-- [#5331](https://github.com/Jerrylee2044/xy-code/pull/5331) [`9788fe0`](https://github.com/Jerrylee2044/xy-code/commit/9788fe0471e5ec12f410c426ab7b52655f64cad4) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Open file links that start with ~/ in previews and native applications.
+- [#5331](https://github.com/Jerrylee2044/xy-code/pull/5331) [`9788fe0`](https://github.com/Jerrylee2044/xy-code/commit/9788fe0471e5ec12f410c426ab7b52655f64cad4) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Open file links that start with ~/ in previews and native applications.
 
 - [#5761](https://github.com/Jerrylee2044/xy-code/pull/5761) [`13b273f`](https://github.com/Jerrylee2044/xy-code/commit/13b273f487c2bbab214c77e1274a6846d7c7c8d0) Thanks [@sailist](https://github.com/sailist)! - Fix XYCode requests failing with schema validation errors when MCP tools use mixed-type enums, nullable type arrays, unions with a parent type, tuples, or recursive references.
 
-- [#5752](https://github.com/Jerrylee2044/xy-code/pull/5752) [`bfd1ab0`](https://github.com/Jerrylee2044/xy-code/commit/bfd1ab0f1697262c9a16a8da9447ae18e57398e1) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Warn that Lab Beta and Experimental features may be unstable, require confirmation before enabling all Beta features, and allow turning off a single Beta feature while keeping the others enabled.
+- [#5752](https://github.com/Jerrylee2044/xy-code/pull/5752) [`bfd1ab0`](https://github.com/Jerrylee2044/xy-code/commit/bfd1ab0f1697262c9a16a8da9447ae18e57398e1) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Warn that Lab Beta and Experimental features may be unstable, require confirmation before enabling all Beta features, and allow turning off a single Beta feature while keeping the others enabled.
 
 - [#5708](https://github.com/Jerrylee2044/xy-code/pull/5708) [`c90910b`](https://github.com/Jerrylee2044/xy-code/commit/c90910b77b2a7cfd82d3ed398f82361e4155020f) Thanks [@wbxl2000](https://github.com/wbxl2000)! - Add a **Wait for background tasks** toggle under **Settings > Lab > Experimental** so you can enable the `WaitFor` tool in the desktop app and web UI.
 
@@ -114,7 +114,7 @@
 
 - [#5762](https://github.com/Jerrylee2044/xy-code/pull/5762) [`8b154cb`](https://github.com/Jerrylee2044/xy-code/commit/8b154cb6b06f007eb41cf072f0e6c853db3d6858) Thanks [@sailist](https://github.com/sailist)! - Show organization-managed plugins as read-only in plugin settings and prevent duplicate configuration warning toasts.
 
-- [#5427](https://github.com/Jerrylee2044/xy-code/pull/5427) [`9640d22`](https://github.com/Jerrylee2044/xy-code/commit/9640d22e881a38cde7b0b23fcbf07c36de49b28b) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Make inline code in Markdown headings match the heading font size.
+- [#5427](https://github.com/Jerrylee2044/xy-code/pull/5427) [`9640d22`](https://github.com/Jerrylee2044/xy-code/commit/9640d22e881a38cde7b0b23fcbf07c36de49b28b) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Make inline code in Markdown headings match the heading font size.
 
 - [#5555](https://github.com/Jerrylee2044/xy-code/pull/5555) [`25b3431`](https://github.com/Jerrylee2044/xy-code/commit/25b343109e15acaadcbc3df2457f6071ad2a3264) Thanks [@sailist](https://github.com/sailist)! - Allow project MCP config files to disable a same-named user server with `{ "enabled": false }` without repeating its connection settings, avoid starting lower-priority MCP servers that are shadowed by a higher-priority source, and share MCP connections across sessions in the same project until the last session releases them.
 
@@ -128,13 +128,13 @@
 
 - [#5745](https://github.com/Jerrylee2044/xy-code/pull/5745) [`e3184e1`](https://github.com/Jerrylee2044/xy-code/commit/e3184e1590746e0f4ef853f6ad25947783625e69) Thanks [@7Sageer](https://github.com/7Sageer)! - Fix sessions with background tasks failing to load their history while open in another client.
 
-- [#5457](https://github.com/Jerrylee2044/xy-code/pull/5457) [`7331cdc`](https://github.com/Jerrylee2044/xy-code/commit/7331cdc6aa96da6ca4e57f1bec18fcbed9dbfd17) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Select only the active content when pressing Cmd+A or Ctrl+A in right-panel file previews, diffs, and side chats, and exclude message timestamps when selecting chat messages.
+- [#5457](https://github.com/Jerrylee2044/xy-code/pull/5457) [`7331cdc`](https://github.com/Jerrylee2044/xy-code/commit/7331cdc6aa96da6ca4e57f1bec18fcbed9dbfd17) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Select only the active content when pressing Cmd+A or Ctrl+A in right-panel file previews, diffs, and side chats, and exclude message timestamps when selecting chat messages.
 
 - [#5659](https://github.com/Jerrylee2044/xy-code/pull/5659) [`d0a3bbe`](https://github.com/Jerrylee2044/xy-code/commit/d0a3bbe172a048a38228a6f15fb0434481f17cb6) Thanks [@RealKai42](https://github.com/RealKai42)! - Reopening or reloading a session no longer breaks the prompt cache after a batch of tool calls in which a permission rule denied one call.
 
-- [#5495](https://github.com/Jerrylee2044/xy-code/pull/5495) [`b30c31d`](https://github.com/Jerrylee2044/xy-code/commit/b30c31d5efa5f63975eb54bd64f8ed0c86a36905) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Add browser extension connection guidance and macOS permission setup guidance in plugin settings.
+- [#5495](https://github.com/Jerrylee2044/xy-code/pull/5495) [`b30c31d`](https://github.com/Jerrylee2044/xy-code/commit/b30c31d5efa5f63975eb54bd64f8ed0c86a36905) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Add browser extension connection guidance and macOS permission setup guidance in plugin settings.
 
-- [#5426](https://github.com/Jerrylee2044/xy-code/pull/5426) [`32b0ddc`](https://github.com/Jerrylee2044/xy-code/commit/32b0ddcab27ca98506baf87bcb8451e6ba44c25e) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Hide the enable switch and more-actions menu in plugin settings while an install or update is in progress.
+- [#5426](https://github.com/Jerrylee2044/xy-code/pull/5426) [`32b0ddc`](https://github.com/Jerrylee2044/xy-code/commit/32b0ddcab27ca98506baf87bcb8451e6ba44c25e) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Hide the enable switch and more-actions menu in plugin settings while an install or update is in progress.
 
 - [#5778](https://github.com/Jerrylee2044/xy-code/pull/5778) [`d9284c0`](https://github.com/Jerrylee2044/xy-code/commit/d9284c04e219b06c94dd627815940672811c23c7) Thanks [@pvzheroes125](https://github.com/pvzheroes125)! - Wait for plugin subagent profile reloads before plugin operations return.
 
@@ -156,7 +156,7 @@
 
 - [#5644](https://github.com/Jerrylee2044/xy-code/pull/5644) [`cc10b4b`](https://github.com/Jerrylee2044/xy-code/commit/cc10b4bb707c1d9e059f85eb21f3f206d2fa5125) Thanks [@wbxl2000](https://github.com/wbxl2000)! - Remove the default model, default permission and default plan mode settings; new sessions use the model and permission last picked in the composer, and `default_plan_mode` in config.toml still applies.
 
-- [#5803](https://github.com/Jerrylee2044/xy-code/pull/5803) [`7e7dbfd`](https://github.com/Jerrylee2044/xy-code/commit/7e7dbfd69164b509fb2c990a06304b91e99c55cd) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Remove the faint inner edge shadow overlay from scrollable code blocks.
+- [#5803](https://github.com/Jerrylee2044/xy-code/pull/5803) [`7e7dbfd`](https://github.com/Jerrylee2044/xy-code/commit/7e7dbfd69164b509fb2c990a06304b91e99c55cd) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Remove the faint inner edge shadow overlay from scrollable code blocks.
 
 - [#5204](https://github.com/Jerrylee2044/xy-code/pull/5204) [`e6b16c4`](https://github.com/Jerrylee2044/xy-code/commit/e6b16c44d53d8573c8c624d4e67d0bf02f74d75d) Thanks [@Grapedge](https://github.com/Grapedge)! - CLI sessions from the same git repository, including worktrees, now appear under one project and open in their own directory. Projects created by the CLI can no longer change their primary directory.
 
@@ -178,11 +178,11 @@
 
 - [#5478](https://github.com/Jerrylee2044/xy-code/pull/5478) [`e74f142`](https://github.com/Jerrylee2044/xy-code/commit/e74f14284ea59978506fa0bc7f704bc23c79c618) Thanks [@RealKai42](https://github.com/RealKai42)! - Show a failed context compaction and its reason in the conversation in the desktop app and web UI, instead of only noting that it did not finish.
 
-- [#5737](https://github.com/Jerrylee2044/xy-code/pull/5737) [`764e394`](https://github.com/Jerrylee2044/xy-code/commit/764e394b3e539f0ef60caeb69234441f5fa733c5) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Show a localized project label for project skills in the slash and @ mention menus, with the folder name added when multiple projects are open.
+- [#5737](https://github.com/Jerrylee2044/xy-code/pull/5737) [`764e394`](https://github.com/Jerrylee2044/xy-code/commit/764e394b3e539f0ef60caeb69234441f5fa733c5) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Show a localized project label for project skills in the slash and @ mention menus, with the folder name added when multiple projects are open.
 
 - [#5618](https://github.com/Jerrylee2044/xy-code/pull/5618) [`26c2240`](https://github.com/Jerrylee2044/xy-code/commit/26c22409910da4366029937ae24255d3ddbcd48c) Thanks [@liruifengv](https://github.com/liruifengv)! - Fix blank sidebar titles for sessions started by invoking a skill, and generate session titles after the first turn for skill-started sessions.
 
-- [#5396](https://github.com/Jerrylee2044/xy-code/pull/5396) [`9101127`](https://github.com/Jerrylee2044/xy-code/commit/9101127e7d813528bff127495d85b4c48b3e49a8) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Hide the redundant `skill:` prefix from skill names in the slash command menu.
+- [#5396](https://github.com/Jerrylee2044/xy-code/pull/5396) [`9101127`](https://github.com/Jerrylee2044/xy-code/commit/9101127e7d813528bff127495d85b4c48b3e49a8) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Hide the redundant `skill:` prefix from skill names in the slash command menu.
 
 - [#5720](https://github.com/Jerrylee2044/xy-code/pull/5720) [`02aedb3`](https://github.com/Jerrylee2044/xy-code/commit/02aedb3d4ebf42ec5aa46e71ea3fe744b903fe86) Thanks [@7Sageer](https://github.com/7Sageer)! - Automatically reconnect SSH hosts after hostname lookup failures, system wake, or screen unlock.
 
@@ -190,11 +190,11 @@
 
 - [#5638](https://github.com/Jerrylee2044/xy-code/pull/5638) [`1f2f714`](https://github.com/Jerrylee2044/xy-code/commit/1f2f71446afd323119650e99b5466aaa29bc0ebb) Thanks [@sailist](https://github.com/sailist)! - Keep the request tool list unchanged when MCP servers connect after startup or add tools mid-session, preserving prompt cache prefixes. On models without dynamic tool loading, these tools are only announced in a reminder; increase `[mcp] startup_wait_ms` or start a new session to call them directly.
 
-- [#5870](https://github.com/Jerrylee2044/xy-code/pull/5870) [`7b9763a`](https://github.com/Jerrylee2044/xy-code/commit/7b9763ad7b08188341af00e651e068ed706694f4) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Start live thinking timers from when the thinking content appears on screen.
+- [#5870](https://github.com/Jerrylee2044/xy-code/pull/5870) [`7b9763a`](https://github.com/Jerrylee2044/xy-code/commit/7b9763ad7b08188341af00e651e068ed706694f4) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Start live thinking timers from when the thinking content appears on screen.
 
-- [#5340](https://github.com/Jerrylee2044/xy-code/pull/5340) [`b30a7f4`](https://github.com/Jerrylee2044/xy-code/commit/b30a7f48f522993ea3caae0419c5fe2426153cca) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Route Desktop web tasks between the built-in browser, XYCode Web Extension (formerly known as XYCode WebBridge), and Computer Use by task needs and availability, instead of using XYCode Web Extension only when explicitly requested.
+- [#5340](https://github.com/Jerrylee2044/xy-code/pull/5340) [`b30a7f4`](https://github.com/Jerrylee2044/xy-code/commit/b30a7f48f522993ea3caae0419c5fe2426153cca) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Route Desktop web tasks between the built-in browser, XYCode Web Extension (formerly known as XYCode WebBridge), and Computer Use by task needs and availability, instead of using XYCode Web Extension only when explicitly requested.
 
-- [#5222](https://github.com/Jerrylee2044/xy-code/pull/5222) [`743fe5c`](https://github.com/Jerrylee2044/xy-code/commit/743fe5ceb2c431ed4c8674b3ac7a50baf83c3d6d) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Truncate long URLs in FetchURL tool rows.
+- [#5222](https://github.com/Jerrylee2044/xy-code/pull/5222) [`743fe5c`](https://github.com/Jerrylee2044/xy-code/commit/743fe5ceb2c431ed4c8674b3ac7a50baf83c3d6d) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Truncate long URLs in FetchURL tool rows.
 
 - [#5749](https://github.com/Jerrylee2044/xy-code/pull/5749) [`dae55c9`](https://github.com/Jerrylee2044/xy-code/commit/dae55c916d9ea10fea5853b1aa2522b2a8a141a3) Thanks [@sailist](https://github.com/sailist)! - Stop spurious tool update reminders when MCP tools only change loading mode, and deliver updated tool descriptions without disabling the tool.
 
@@ -212,7 +212,7 @@
 
 - [#5544](https://github.com/Jerrylee2044/xy-code/pull/5544) [`71b385b`](https://github.com/Jerrylee2044/xy-code/commit/71b385b4473233b0d636b10e6cf50d21497f6821) Thanks [@RealKai42](https://github.com/RealKai42)! - Fix undoing a message right after its reply sometimes failing with "Wire journal changed while the undo switch triple was appended".
 
-- [#5406](https://github.com/Jerrylee2044/xy-code/pull/5406) [`23d230f`](https://github.com/Jerrylee2044/xy-code/commit/23d230fe155c48f1dc96dd9440db21c1038549f4) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Unify inline file, mention, attachment, and quote pills and text links with shared colors, consistent icons, compact spacing, and underline hover feedback.
+- [#5406](https://github.com/Jerrylee2044/xy-code/pull/5406) [`23d230f`](https://github.com/Jerrylee2044/xy-code/commit/23d230fe155c48f1dc96dd9440db21c1038549f4) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Unify inline file, mention, attachment, and quote pills and text links with shared colors, consistent icons, compact spacing, and underline hover feedback.
 
 - [#5387](https://github.com/Jerrylee2044/xy-code/pull/5387) [`1f5ed30`](https://github.com/Jerrylee2044/xy-code/commit/1f5ed305582cac356ccc514235c730f64c292aaf) Thanks [@liruifengv](https://github.com/liruifengv)! - Fix Windows Bash home directories containing non-ASCII characters and temporary directories in concurrent desktop sessions.
 
@@ -226,9 +226,9 @@
 
 ### Patch Changes
 
-- [`2ad500f`](https://github.com/Jerrylee2044/xy-code/commit/2ad500f948cf56b9fc2759e64c3f7145653e7f83) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Canceling Gemini and Vertex AI requests now closes the connection immediately.
+- [`2ad500f`](https://github.com/Jerrylee2044/xy-code/commit/2ad500f948cf56b9fc2759e64c3f7145653e7f83) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Canceling Gemini and Vertex AI requests now closes the connection immediately.
 
-- [`2ad500f`](https://github.com/Jerrylee2044/xy-code/commit/2ad500f948cf56b9fc2759e64c3f7145653e7f83) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Preserve token usage when canceling a Gemini or Vertex AI request.
+- [`2ad500f`](https://github.com/Jerrylee2044/xy-code/commit/2ad500f948cf56b9fc2759e64c3f7145653e7f83) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Preserve token usage when canceling a Gemini or Vertex AI request.
 
 - [#5516](https://github.com/Jerrylee2044/xy-code/pull/5516) [`0a9c794`](https://github.com/Jerrylee2044/xy-code/commit/0a9c794c0dadf383b9f19955280be8d6c7e26421) Thanks [@sailist](https://github.com/sailist)! - Fix unloaded_tool session errors when tools change or a session resumes.
 
@@ -324,7 +324,7 @@
 
 - [#5300](https://github.com/Jerrylee2044/xy-code/pull/5300) [`fce3af9`](https://github.com/Jerrylee2044/xy-code/commit/fce3af9e694a5a572699546ebe8e28ccf004ed88) Thanks [@Grapedge](https://github.com/Grapedge)! - Rate individual replies or send feedback from the account menu or with `/feedback`.
 
-- [#5212](https://github.com/Jerrylee2044/xy-code/pull/5212) [`2348f53`](https://github.com/Jerrylee2044/xy-code/commit/2348f531923616e250639bf66dcbf67c169ee4ab) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Fix sessions that could not open after their model became unavailable.
+- [#5212](https://github.com/Jerrylee2044/xy-code/pull/5212) [`2348f53`](https://github.com/Jerrylee2044/xy-code/commit/2348f531923616e250639bf66dcbf67c169ee4ab) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Fix sessions that could not open after their model became unavailable.
 
 - [#5197](https://github.com/Jerrylee2044/xy-code/pull/5197) [`0438be4`](https://github.com/Jerrylee2044/xy-code/commit/0438be4cc0f1b9509f18747472041b2210162e98) Thanks [@liruifengv](https://github.com/liruifengv)! - Detect plugin MCP OAuth requirements automatically and show the correct authorization state in plugin details.
 
@@ -338,7 +338,7 @@
 
 ### Patch Changes
 
-- [#5161](https://github.com/Jerrylee2044/xy-code/pull/5161) [`55c7c7b`](https://github.com/Jerrylee2044/xy-code/commit/55c7c7befda7d907ad1cee3650d407415f78652e) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Preserve the first prompt through project creation and sign-in prompts.
+- [#5161](https://github.com/Jerrylee2044/xy-code/pull/5161) [`55c7c7b`](https://github.com/Jerrylee2044/xy-code/commit/55c7c7befda7d907ad1cee3650d407415f78652e) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Preserve the first prompt through project creation and sign-in prompts.
 
 - [#5170](https://github.com/Jerrylee2044/xy-code/pull/5170) [`c2bec3f`](https://github.com/Jerrylee2044/xy-code/commit/c2bec3fb8e42aca9a7f7b3b80eff9dc1230d332c) Thanks [@liruifengv](https://github.com/liruifengv)! - Fix draft thinking effort selections reverting to the model default after sending.
 
@@ -382,7 +382,7 @@
 
 - [#5079](https://github.com/Jerrylee2044/xy-code/pull/5079) [`5db75e0`](https://github.com/Jerrylee2044/xy-code/commit/5db75e0c20dd74fa92225f26c95116fcc4594cb1) Thanks [@liruifengv](https://github.com/liruifengv)! - Fix repeated cryptic "action failed" toasts when opening the model picker with an expired provider credential.
 
-- [#5098](https://github.com/Jerrylee2044/xy-code/pull/5098) [`63b94bc`](https://github.com/Jerrylee2044/xy-code/commit/63b94bc4c0169bf362dac2071990596933f6c959) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Fix table action buttons being clipped when the side chat is open.
+- [#5098](https://github.com/Jerrylee2044/xy-code/pull/5098) [`63b94bc`](https://github.com/Jerrylee2044/xy-code/commit/63b94bc4c0169bf362dac2071990596933f6c959) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Fix table action buttons being clipped when the side chat is open.
 
 - [#5102](https://github.com/Jerrylee2044/xy-code/pull/5102) [`0b73b62`](https://github.com/Jerrylee2044/xy-code/commit/0b73b629dea1a8918813d2e3eb46bb597a5dad32) Thanks [@7Sageer](https://github.com/7Sageer)! - Keep local projects visible when an SSH host stops responding and fix loading older project sessions in the sidebar.
 
@@ -636,7 +636,7 @@
 
 - 修复长对话流式输出时界面卡顿、电脑发热的问题。
 - 修复发送失败时文字、附件和排队中的消息可能丢失的问题。
-- 修复 Windows 上 kimi app 无法打开工作区或唤醒桌面端、新会话卡在加载的问题。
+- 修复 Windows 上 xycode app 无法打开工作区或唤醒桌面端、新会话卡在加载的问题。
 
 ## 1.1.0
 
@@ -646,7 +646,7 @@
 - 新增远程控制（设置 → 远程控制 开启）：通过链接或二维码从其他设备控制本机智能体。
 - 右侧栏新增文件树面板，可浏览工作区文件并点击预览。
 - 新增「进展更新」：在对话中查看 agent 的实时工作进展（默认关闭，可在 设置 → 实验室 开启）。
-- 新增 `kimi app` 命令：在终端中运行即可唤起桌面端，在当前或指定目录开始新会话。
+- 新增 `xycode app` 命令：在终端中运行即可唤起桌面端，在当前或指定目录开始新会话。
 
 ### 优化
 
@@ -958,7 +958,7 @@
 
 ### Patch Changes
 
-- [#660](https://github.com/Jerrylee2044/xy-code-app/pull/660) [`9810d2d`](https://github.com/Jerrylee2044/xy-code-app/commit/9810d2d9782c605393713cc435faa9a82423af32) - 你的账号，你的生态：kimi.com / kimi.ai 一键登录，套餐用量随时可查；插件市场扩展能力，也可接入自己的模型供应商。
+- [#660](https://github.com/Jerrylee2044/xy-code-app/pull/660) [`9810d2d`](https://github.com/Jerrylee2044/xy-code-app/commit/9810d2d9782c605393713cc435faa9a82423af32) - 你的账号，你的生态：xycode.com / xycode.ai 一键登录，套餐用量随时可查；插件市场扩展能力，也可接入自己的模型供应商。
 
 - [#664](https://github.com/Jerrylee2044/xy-code-app/pull/664) [`da6e37a`](https://github.com/Jerrylee2044/xy-code-app/commit/da6e37a84e04fc2f36a682a7ab25a6152ba0d1fa) - 修复内置浏览器新建标签页时地址栏自动聚焦会立即弹出历史记录建议的问题。
 
@@ -1043,7 +1043,7 @@
 
 - [#581](https://github.com/Jerrylee2044/xy-code-app/pull/581) [`a8bf96c`](https://github.com/Jerrylee2044/xy-code-app/commit/a8bf96c8ee7d0be9a9108aef047a8b0c8b41eea5) - 修复键盘聚焦图标按钮时不显示提示的问题。
 
-- [#649](https://github.com/Jerrylee2044/xy-code-app/pull/649) [`b86174c`](https://github.com/Jerrylee2044/xy-code-app/commit/b86174c7384716a015488f100f929bbae79e58f3) - 模型选择器和设置中的 XYCode 订阅供应商显示为“XYCode 订阅”，不再显示内部标识 managed:kimi-code。
+- [#649](https://github.com/Jerrylee2044/xy-code-app/pull/649) [`b86174c`](https://github.com/Jerrylee2044/xy-code-app/commit/b86174c7384716a015488f100f929bbae79e58f3) - 模型选择器和设置中的 XYCode 订阅供应商显示为“XYCode 订阅”，不再显示内部标识 managed:xycode-code。
 
 - [#581](https://github.com/Jerrylee2044/xy-code-app/pull/581) [`a8bf96c`](https://github.com/Jerrylee2044/xy-code-app/commit/a8bf96c8ee7d0be9a9108aef047a8b0c8b41eea5) - 修复菜单顶部无法操作、二次点击按钮重新打开及点击拖拽区域无法关闭的问题。
 
@@ -1542,7 +1542,7 @@
 
 - [#299](https://github.com/Jerrylee2044/xy-code-app/pull/299) [`b68e3a4`](https://github.com/Jerrylee2044/xy-code-app/commit/b68e3a450f8d6d67a3fb7d8a8f53a647970d682f) - 优化队列交互。
 
-- [#215](https://github.com/Jerrylee2044/xy-code-app/pull/215) [`f0a7f5a`](https://github.com/Jerrylee2044/xy-code-app/commit/f0a7f5a0d97ebcd332977f86f43c3b2bb4dbf112) - 登录入口新增 kimi.com / kimi.ai 两种 OAuth 登录选项，软件更新与帮助链接的站点随当前登录切换。
+- [#215](https://github.com/Jerrylee2044/xy-code-app/pull/215) [`f0a7f5a`](https://github.com/Jerrylee2044/xy-code-app/commit/f0a7f5a0d97ebcd332977f86f43c3b2bb4dbf112) - 登录入口新增 xycode.com / xycode.ai 两种 OAuth 登录选项，软件更新与帮助链接的站点随当前登录切换。
 
 - [#288](https://github.com/Jerrylee2044/xy-code-app/pull/288) [`9168642`](https://github.com/Jerrylee2044/xy-code-app/commit/9168642f59978ba13091c51dd11cebb7eed6a0c8) - 修复其他客户端归档会话后，会话列表需要刷新才会移除该会话的问题。
 
@@ -1992,7 +1992,7 @@
 
 - [#90](https://github.com/Jerrylee2044/xy-code-app/pull/90) [`43624a3`](https://github.com/Jerrylee2044/xy-code-app/commit/43624a3ea1dea64ce2b732fe5ae0dba22112799a) Thanks [@chengluyu](https://github.com/chengluyu)! - 界面图标大面积换新为 XYCode 设计系统图标：动作、箭头、文件、状态、置顶、侧栏开关等 40 余处视觉风格统一。
 
-- [#91](https://github.com/Jerrylee2044/xy-code-app/pull/91) [`17ef185`](https://github.com/Jerrylee2044/xy-code-app/commit/17ef185e03c5809e0ab600f15c462fcde3de20c3) Thanks [@OwenXu27](https://github.com/OwenXu27)! - 界面配色切换为 kimi.com 线上配色，状态颜色保持原有配色以保证文字对比度。
+- [#91](https://github.com/Jerrylee2044/xy-code-app/pull/91) [`17ef185`](https://github.com/Jerrylee2044/xy-code-app/commit/17ef185e03c5809e0ab600f15c462fcde3de20c3) Thanks [@OwenXu27](https://github.com/OwenXu27)! - 界面配色切换为 xycode.com 线上配色，状态颜色保持原有配色以保证文字对比度。
 
 - [#91](https://github.com/Jerrylee2044/xy-code-app/pull/91) [`17ef185`](https://github.com/Jerrylee2044/xy-code-app/commit/17ef185e03c5809e0ab600f15c462fcde3de20c3) Thanks [@OwenXu27](https://github.com/OwenXu27)! - macOS 版侧栏换用原生毛玻璃材质，视力敏感的用户可在设置中关闭。
 
@@ -2158,7 +2158,7 @@
 
 - [#62](https://github.com/Jerrylee2044/xy-code-app/pull/62) [`946c196`](https://github.com/Jerrylee2044/xy-code-app/commit/946c1968c9d9c8d4a1eb33ea0d3ee233025819dd) Thanks [@liruifengv](https://github.com/liruifengv)! - 系统菜单新增「文件」菜单:新建会话(⌘N)可直接使用,新建窗口(⇧⌘N)、打开文件夹…(⌘O)先行展示(功能后续接入),「关闭窗口」(⌘W)移至该菜单。
 
-- [#62](https://github.com/Jerrylee2044/xy-code-app/pull/62) [`946c196`](https://github.com/Jerrylee2044/xy-code-app/commit/946c1968c9d9c8d4a1eb33ea0d3ee233025819dd) Thanks [@liruifengv](https://github.com/liruifengv)! - 修复系统菜单中「关于」「退出」等菜单项显示为内部包名 kimi-code-app 的问题,现在正确显示 XYCode Code。
+- [#62](https://github.com/Jerrylee2044/xy-code-app/pull/62) [`946c196`](https://github.com/Jerrylee2044/xy-code-app/commit/946c1968c9d9c8d4a1eb33ea0d3ee233025819dd) Thanks [@liruifengv](https://github.com/liruifengv)! - 修复系统菜单中「关于」「退出」等菜单项显示为内部包名 xycode-code-app 的问题,现在正确显示 XYCode Code。
 
 - [#58](https://github.com/Jerrylee2044/xy-code-app/pull/58) [`a3c0f09`](https://github.com/Jerrylee2044/xy-code-app/commit/a3c0f097dbeca0ad8c075e84357d412949e24621) Thanks [@liruifengv](https://github.com/liruifengv)! - 修复多个输入框在中文输入法下按回车确认候选词会直接提交的问题，涉及会话与工作空间重命名、会话搜索、提问与审批回复、模型选择和添加工作空间。
 

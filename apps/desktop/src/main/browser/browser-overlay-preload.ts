@@ -36,36 +36,36 @@ function onValidated<T>(
 }
 
 const bridge: BrowserOverlayRendererBridge = {
-  ready: () => ipcRenderer.send('kimi:browser-overlay-ready'),
+  ready: () => ipcRenderer.send('xycode:browser-overlay-ready'),
   rendered: (payload) => {
     const request = asBrowserOverlayRendered(payload);
-    if (request !== null) ipcRenderer.send('kimi:browser-overlay-rendered', request);
+    if (request !== null) ipcRenderer.send('xycode:browser-overlay-rendered', request);
   },
   hidden: (payload) => {
     const request = asBrowserOverlayVisibilityRequest(payload);
-    if (request !== null) ipcRenderer.send('kimi:browser-overlay-hidden', request);
+    if (request !== null) ipcRenderer.send('xycode:browser-overlay-hidden', request);
   },
   submitForm: (payload) => {
     const request = asBrowserOverlayFormAction(payload);
-    if (request !== null) ipcRenderer.send('kimi:browser-overlay-form-action', request);
+    if (request !== null) ipcRenderer.send('xycode:browser-overlay-form-action', request);
   },
   activate: (payload) => {
     const request = asBrowserOverlayActivateRequest(payload);
-    if (request !== null) ipcRenderer.send('kimi:browser-overlay-activate', request);
+    if (request !== null) ipcRenderer.send('xycode:browser-overlay-activate', request);
   },
   dismiss: (payload) => {
     const request = asBrowserOverlayDismissRequest(payload);
-    if (request !== null) ipcRenderer.send('kimi:browser-overlay-dismiss', request);
+    if (request !== null) ipcRenderer.send('xycode:browser-overlay-dismiss', request);
   },
   onConfig: (cb) => {
     const listener = (_event: unknown, payload: unknown): void => {
       if (isBrowserOverlayConfig(payload)) cb(payload);
     };
-    ipcRenderer.on('kimi:browser-overlay-config', listener);
-    return () => ipcRenderer.removeListener('kimi:browser-overlay-config', listener);
+    ipcRenderer.on('xycode:browser-overlay-config', listener);
+    return () => ipcRenderer.removeListener('xycode:browser-overlay-config', listener);
   },
-  onShown: (cb) => onValidated('kimi:browser-overlay-shown', isBrowserOverlayShown, cb),
-  onHide: (cb) => onValidated('kimi:browser-overlay-hide', (value): value is BrowserOverlayVisibilityRequest => asBrowserOverlayVisibilityRequest(value) !== null, cb),
+  onShown: (cb) => onValidated('xycode:browser-overlay-shown', isBrowserOverlayShown, cb),
+  onHide: (cb) => onValidated('xycode:browser-overlay-hide', (value): value is BrowserOverlayVisibilityRequest => asBrowserOverlayVisibilityRequest(value) !== null, cb),
 };
 
 contextBridge.exposeInMainWorld('xyCodeBrowserOverlay', bridge);

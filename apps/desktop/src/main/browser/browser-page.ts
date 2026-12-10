@@ -22,7 +22,7 @@ import { browserReceiptWanted, captureBrowserReceipt } from './browser-receipts'
 const AUTOMATION_WORLD_ID = 1001;
 const VISUAL_CAPTURE_TIMEOUT_MS = 10_000;
 const MAX_ELEMENT_SNAPSHOT_ITEMS = 2_000;
-const ELEMENT_STATE_ENTRIES = '[globalThis.__kimiBrowserElementState, globalThis.__kimiBrowserElementState?.probe]';
+const ELEMENT_STATE_ENTRIES = '[globalThis.__xycodeBrowserElementState, globalThis.__xycodeBrowserElementState?.probe]';
 
 type VisualClickRequest = Extract<BrowserRunRequest, { operation: 'page.visual.click' }>;
 type VisualHoverRequest = Extract<BrowserRunRequest, { operation: 'page.visual.hover' }>;
@@ -363,10 +363,10 @@ export function visualTargetProbeCode(snapshotId: string, point: { x: number; y:
     };
     const hit = deepHit(request.point.x, request.point.y);
     if (request.guardRef) {
-      const state = globalThis.__kimiBrowserElementState;
+      const state = globalThis.__xycodeBrowserElementState;
       const target = ${ELEMENT_STATE_ENTRIES}.find(entry => entry?.snapshotId === request.snapshotId)?.elements.get(request.guardRef);
       const interactive = Boolean(target?.isConnected && visible(target) && !disabled(target) && evidence(target) !== 'none' && belongs(hit, target));
-      if (interactive && state?.probe?.snapshotId === request.snapshotId) globalThis.__kimiBrowserElementState = state.probe;
+      if (interactive && state?.probe?.snapshotId === request.snapshotId) globalThis.__xycodeBrowserElementState = state.probe;
       return interactive;
     }
     const owner = node => {
@@ -427,8 +427,8 @@ export function visualTargetProbeCode(snapshotId: string, point: { x: number; y:
     const elements = new Map();
     selected.forEach((item, index) => { if (item.data.clickable) { item.data.ref = 'e' + (index + 1); elements.set(item.data.ref, item.node); } });
     const probe = { snapshotId: request.snapshotId, elements };
-    const previous = globalThis.__kimiBrowserElementState;
-    globalThis.__kimiBrowserElementState = previous ? { snapshotId: previous.snapshotId, elements: previous.elements, probe } : probe;
+    const previous = globalThis.__xycodeBrowserElementState;
+    globalThis.__xycodeBrowserElementState = previous ? { snapshotId: previous.snapshotId, elements: previous.elements, probe } : probe;
     const targetInfo = selected.find(item => item.node === target)?.data;
     const nearby = targetInfo ? [] : selected.map(item => item.data);
     return { outcome: 'no_target', ...(targetInfo ? { target: targetInfo } : {}), nearby,
@@ -649,7 +649,7 @@ function elementSnapshotCode(snapshotId: string, options: { scope: 'viewport' | 
       for (const key of Object.keys(item)) if (item[key] === undefined) delete item[key];
       elements.push(item);
     }
-    globalThis.__kimiBrowserElementState = { snapshotId, elements: map };
+    globalThis.__xycodeBrowserElementState = { snapshotId, elements: map };
     return { snapshotId, elements, scope: options.scope, scanTruncated, truncated: scanTruncated };
   })()`;
 }
@@ -992,5 +992,5 @@ export async function runBrowserElementAction(browserId: string, request: Elemen
 }
 
 export async function currentBrowserElementSnapshot(browserId: string): Promise<string | undefined> {
-  return isolated(requirePage(browserId).webContents, 'globalThis.__kimiBrowserElementState?.snapshotId');
+  return isolated(requirePage(browserId).webContents, 'globalThis.__xycodeBrowserElementState?.snapshotId');
 }

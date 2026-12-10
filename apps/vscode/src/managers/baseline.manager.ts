@@ -663,7 +663,7 @@ function isWindowsAbsolute(value: string): boolean {
 }
 
 function legacyBaselineRoot(session: BaselineSession): string | undefined {
-  const source = session.metadata?.['kimi_cli_source_path'];
+  const source = session.metadata?.['xycode_cli_source_path'];
   if (typeof source !== 'string' || source.length === 0) return undefined;
 
   const sourceIsWindows = isWindowsAbsolute(source);

@@ -8,7 +8,7 @@ scenario(
   'keeps the system prompt, the tool list and the prompt cache prefix after the user generates AGENTS.md with /init and goes on',
   {
     onlyOn: ['tui'],
-    reason: 'Only the terminal UI offers /init; the Desktop and Web slash menus and kimi acp have no command that generates AGENTS.md.',
+    reason: 'Only the terminal UI offers /init; the Desktop and Web slash menus and xycode acp have no command that generates AGENTS.md.',
   },
   async ({ product, model, workspace }) => {
     model.script(say('Hello there.'), say('Run make check.'), say('It is called Copper Finch.'));

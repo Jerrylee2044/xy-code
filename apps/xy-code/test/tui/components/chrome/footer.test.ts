@@ -72,7 +72,7 @@ const appState: AppState = {
   additionalDirs: [],
   sessionId: 'ses-1',
   sessionTitle: null,
-  model: 'kimi-k2',
+  model: 'xycode-k2',
   permissionMode: 'manual',
   thinkingEffort: 'off',
   contextUsage: 0,
@@ -217,7 +217,7 @@ describe('FooterComponent', () => {
   it('shows the effort for an effort-capable model', () => {
     const effortModel: ModelAlias = {
       provider: 'managed:xy-code',
-      model: 'kimi-k2',
+      model: 'xycode-k2',
       maxContextSize: 262144,
       supportEfforts: ['low', 'high', 'max'],
       defaultEffort: 'high',
@@ -225,7 +225,7 @@ describe('FooterComponent', () => {
     const state: AppState = {
       ...appState,
       thinkingEffort: 'max',
-      availableModels: { 'kimi-k2': effortModel },
+      availableModels: { 'xycode-k2': effortModel },
     };
     const footer = new FooterComponent(state);
 
@@ -235,14 +235,14 @@ describe('FooterComponent', () => {
   it('does not show the effort for a legacy boolean model', () => {
     const plainModel: ModelAlias = {
       provider: 'managed:xy-code',
-      model: 'kimi-k2',
+      model: 'xycode-k2',
       maxContextSize: 262144,
       capabilities: ['thinking'],
     };
     const state: AppState = {
       ...appState,
       thinkingEffort: 'high',
-      availableModels: { 'kimi-k2': plainModel },
+      availableModels: { 'xycode-k2': plainModel },
     };
     const footer = new FooterComponent(state);
     const rendered = footer.render(120).join('\n');
@@ -264,7 +264,7 @@ describe('FooterComponent overrides', () => {
   it('shows the overridden effort list', () => {
     const effortModelWithOverride: ModelAlias = {
       provider: 'managed:xy-code',
-      model: 'kimi-k2',
+      model: 'xycode-k2',
       maxContextSize: 262144,
       supportEfforts: ['low', 'high', 'max'],
       defaultEffort: 'max',
@@ -273,7 +273,7 @@ describe('FooterComponent overrides', () => {
     const state: AppState = {
       ...appState,
       thinkingEffort: 'high',
-      availableModels: { 'kimi-k2': effortModelWithOverride },
+      availableModels: { 'xycode-k2': effortModelWithOverride },
     };
     const footer = new FooterComponent(state);
 
@@ -285,11 +285,11 @@ describe('FooterComponent displayName override', () => {
   it('renders the overridden display name', () => {
     const state: AppState = {
       ...appState,
-      model: 'kimi-k2',
+      model: 'xycode-k2',
       availableModels: {
-        'kimi-k2': {
+        'xycode-k2': {
           provider: 'managed:xy-code',
-          model: 'kimi-k2',
+          model: 'xycode-k2',
           maxContextSize: 262144,
           displayName: 'Remote Name',
           overrides: { displayName: 'Custom Name' },
@@ -506,7 +506,7 @@ describe('FooterComponent environment slot', () => {
   }
 
   beforeEach(() => {
-    repoDir = mkdtempSync(join(tmpdir(), 'kimi-footer-environment-'));
+    repoDir = mkdtempSync(join(tmpdir(), 'xycode-footer-environment-'));
   });
 
   afterEach(() => {
@@ -521,13 +521,13 @@ describe('FooterComponent environment slot', () => {
     const ssh = footerWith({ environmentId: 'dev-box', type: 'ssh', status: 'ready' });
     const sshRendered = line1(ssh);
     expect(sshRendered).toContain('dev-box');
-    expect(sshRendered.indexOf('dev-box')).toBeLessThan(sshRendered.indexOf('kimi-footer-environment'));
+    expect(sshRendered.indexOf('dev-box')).toBeLessThan(sshRendered.indexOf('xycode-footer-environment'));
     ssh.dispose();
 
-    const command = footerWith({ environmentId: 'kimi-dev', type: 'command', status: 'ready' });
+    const command = footerWith({ environmentId: 'xycode-dev', type: 'command', status: 'ready' });
     const commandRendered = line1(command);
-    expect(commandRendered).toContain('kimi-dev');
-    expect(commandRendered).not.toContain('command:kimi-dev');
+    expect(commandRendered).toContain('xycode-dev');
+    expect(commandRendered).not.toContain('command:xycode-dev');
     expect(commandRendered).not.toContain('command:');
     command.dispose();
   });
@@ -695,7 +695,7 @@ describe('FooterComponent spinning transient hints', () => {
 describe('FooterComponent workspace plan badge', () => {
   const managedModel: ModelAlias = {
     provider: 'managed:xy-code',
-    model: 'kimi-k2',
+    model: 'xycode-k2',
     maxContextSize: 200_000,
     displayName: 'XYCode K2',
   };
@@ -703,8 +703,8 @@ describe('FooterComponent workspace plan badge', () => {
   it('does not display the plan badge in the footer even when the user has a business workspace', () => {
     const enterpriseFooter = new FooterComponent({
       ...appState,
-      model: 'kimi-k2',
-      availableModels: { 'kimi-k2': managedModel },
+      model: 'xycode-k2',
+      availableModels: { 'xycode-k2': managedModel },
       managedWorkspace: {
         hasBusinessWorkspace: true,
         statusWorkspaceLine: 'Alice · Acme',

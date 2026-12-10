@@ -172,7 +172,7 @@ describe('feedback upload telemetry classification', () => {
   });
 
   it('classifies a 2xx storage part response without ETag from the gateway as http without leaking signed URLs', async ({ onTestFinished }) => {
-    const dir = await mkdtemp(join(tmpdir(), 'kimi-feedback-etag-'));
+    const dir = await mkdtemp(join(tmpdir(), 'xycode-feedback-etag-'));
     onTestFinished(() => rm(dir, { recursive: true, force: true }));
     const archivePath = join(dir, 'session.zip');
     await writeFile(archivePath, 'session');

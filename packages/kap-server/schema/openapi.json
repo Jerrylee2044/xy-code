@@ -2597,7 +2597,7 @@
           },
           "wire_type": {
             "enum": [
-              "kimi",
+              "xycode",
               "openai",
               "openai_responses",
               "anthropic",
@@ -5274,7 +5274,7 @@
       },
       "PostProvidersRequestType": {
         "enum": [
-          "kimi",
+          "xycode",
           "openai",
           "openai_responses",
           "anthropic",
@@ -9394,7 +9394,7 @@
     },
     "/api/v1/hosts:test": {
       "post": {
-        "description": "Check SSH connectivity and the remote kimi version without starting a server",
+        "description": "Check SSH connectivity and the remote xycode version without starting a server",
         "requestBody": {
           "content": {
             "application/json": {
@@ -10795,7 +10795,7 @@
                           "minLength": 1,
                           "type": "string"
                         },
-                        "kimi_agent_protocol_version": {
+                        "xycode_agent_protocol_version": {
                           "minLength": 1,
                           "type": "string"
                         },
@@ -10823,7 +10823,7 @@
                         }
                       },
                       "required": [
-                        "kimi_agent_protocol_version",
+                        "xycode_agent_protocol_version",
                         "server_version",
                         "capabilities",
                         "server_id",
@@ -12737,8 +12737,8 @@
                             },
                             "manifest_kind": {
                               "enum": [
-                                "kimi-plugin-root",
-                                "kimi-plugin-dir"
+                                "xycode-plugin-root",
+                                "xycode-plugin-dir"
                               ],
                               "type": "string"
                             },

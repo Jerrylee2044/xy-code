@@ -39,7 +39,7 @@ export interface FilePreviewPanelTree {
   onSelectFile: (path: string) => void;
 }
 
-const TREE_OPEN_KEY = 'kimi-web.file-tree-open';
+const TREE_OPEN_KEY = 'xycode-web.file-tree-open';
 
 defineProps<{
   preview: FilePreviewPanelPreview;

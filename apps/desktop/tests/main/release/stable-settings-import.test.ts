@@ -18,7 +18,7 @@ import {
 let root: string;
 
 beforeEach(() => {
-  root = mkdtempSync(join(tmpdir(), 'kimi-stable-import-'));
+  root = mkdtempSync(join(tmpdir(), 'xycode-stable-import-'));
 });
 
 afterEach(() => {

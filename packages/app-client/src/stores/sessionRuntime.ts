@@ -14,7 +14,7 @@ function createSessionRuntime(): SessionRuntime {
   };
 }
 
-export const useSessionRuntimeStore = defineStore('kimi.sessionRuntime', () => {
+export const useSessionRuntimeStore = defineStore('xycode.sessionRuntime', () => {
   const runtimes = shallowReactive(new Map<string, SessionRuntime>());
 
   const profileWriteChainBySid = new Map<string, Promise<boolean>>();

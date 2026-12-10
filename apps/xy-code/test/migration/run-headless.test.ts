@@ -27,7 +27,7 @@ afterEach(async () => {
 });
 
 function sourceHome(): string {
-  return join(home, '.kimi');
+  return join(home, '.xycode');
 }
 
 async function writeLegacyConfig(): Promise<void> {
@@ -41,7 +41,7 @@ async function writeRealSession(workdir: string, uuid: string): Promise<void> {
   const sessionDir = join(sourceHome(), 'sessions', bucket, uuid);
   await mkdir(sessionDir, { recursive: true });
   await writeFile(
-    join(sourceHome(), 'kimi.json'),
+    join(sourceHome(), 'xycode.json'),
     JSON.stringify({ work_dirs: [{ path: workdir, kaos: 'local', last_session_id: uuid }] }),
     'utf-8',
   );

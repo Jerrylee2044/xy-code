@@ -111,14 +111,14 @@ describe('effectiveModelConfig', () => {
   it('does not infer Anthropic effort metadata for a XYCode provider routed through the Anthropic protocol', () => {
     const model: ModelRecord = {
       provider: 'managed:xy-code',
-      model: 'kimi-for-coding',
+      model: 'xycode-for-coding',
       maxContextSize: 262144,
       capabilities: ['thinking', 'always_thinking'],
       protocol: 'anthropic',
       adaptiveThinking: true,
     };
 
-    expect(effectiveModelConfig(model, 'kimi')).toEqual(model);
+    expect(effectiveModelConfig(model, 'xycode')).toEqual(model);
   });
 
   it('does not infer the fallback profile without provider context', () => {
@@ -188,7 +188,7 @@ describe('models TOML transforms', () => {
   it('camelCases nested model overrides from TOML', () => {
     expect(
       modelsFromToml({
-        kimi: {
+        xycode: {
           provider: 'p',
           model: 'm',
           max_context_size: 1000,
@@ -200,7 +200,7 @@ describe('models TOML transforms', () => {
         },
       }),
     ).toEqual({
-      kimi: {
+      xycode: {
         provider: 'p',
         model: 'm',
         maxContextSize: 1000,
@@ -217,7 +217,7 @@ describe('models TOML transforms', () => {
     expect(
       modelsToToml(
         {
-          kimi: {
+          xycode: {
             provider: 'p',
             model: 'm',
             maxContextSize: 1000,
@@ -230,7 +230,7 @@ describe('models TOML transforms', () => {
         {},
       ),
     ).toEqual({
-      kimi: {
+      xycode: {
         provider: 'p',
         model: 'm',
         max_context_size: 1000,
@@ -246,7 +246,7 @@ describe('models TOML transforms', () => {
     expect(
       modelsToToml(
         {
-          kimi: {
+          xycode: {
             provider: 'p',
             model: 'm',
             maxContextSize: 1000,
@@ -255,7 +255,7 @@ describe('models TOML transforms', () => {
           },
         },
         {
-          kimi: {
+          xycode: {
             provider: 'p',
             model: 'm',
             max_context_size: 128000,
@@ -266,7 +266,7 @@ describe('models TOML transforms', () => {
         },
       ),
     ).toEqual({
-      kimi: {
+      xycode: {
         provider: 'p',
         model: 'm',
         max_context_size: 1000,
@@ -334,7 +334,7 @@ describe('xyCodeModelEnvOverlay', () => {
 
   it('synthesizes an env model alias and default model from the minimal env set', () => {
     const { changed, effective } = applyXYCodeModelEnvOverlay({
-      XY_CODE_MODEL_NAME: 'kimi-for-coding',
+      XY_CODE_MODEL_NAME: 'xycode-for-coding',
     });
 
     expect(changed).toEqual(['models', 'providers', 'defaultModel']);
@@ -342,13 +342,13 @@ describe('xyCodeModelEnvOverlay', () => {
     expect(effective['models']).toEqual({
       [ENV_MODEL_ALIAS_KEY]: {
         provider: ENV_MODEL_PROVIDER_KEY,
-        model: 'kimi-for-coding',
+        model: 'xycode-for-coding',
         maxContextSize: 262144,
         capabilities: ['image_in', 'thinking'],
       },
     });
     expect(effective['providers']).toEqual({
-      [ENV_MODEL_PROVIDER_KEY]: { type: 'kimi', baseUrl: 'https://api.moonshot.ai/v1' },
+      [ENV_MODEL_PROVIDER_KEY]: { type: 'xycode', baseUrl: 'https://api.moonshot.ai/v1' },
     });
   });
 
@@ -389,7 +389,7 @@ describe('xyCodeModelEnvOverlay', () => {
     });
   });
 
-  it('keeps an explicit env provider type instead of the kimi default', () => {
+  it('keeps an explicit env provider type instead of the xycode default', () => {
     const { changed, effective } = applyXYCodeModelEnvOverlay(
       { XY_CODE_MODEL_NAME: 'env-model' },
       { providers: { [ENV_MODEL_PROVIDER_KEY]: { type: 'openai', baseUrl: 'http://x' } } },

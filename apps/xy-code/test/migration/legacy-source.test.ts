@@ -6,26 +6,26 @@ const HOME = resolve('/home/user');
 const CWD = resolve('/work/project');
 
 describe('resolveLegacySourceHome', () => {
-  it('defaults to ~/.kimi when XY_CODE_SHARE_DIR is unset', () => {
+  it('defaults to ~/.xycode when XY_CODE_SHARE_DIR is unset', () => {
     const r = resolveLegacySourceHome({}, HOME, CWD);
-    expect(r).toEqual({ sourceHome: join(HOME, '.kimi'), origin: 'default' });
+    expect(r).toEqual({ sourceHome: join(HOME, '.xycode'), origin: 'default' });
   });
 
-  it('defaults to ~/.kimi when XY_CODE_SHARE_DIR is empty or blank', () => {
+  it('defaults to ~/.xycode when XY_CODE_SHARE_DIR is empty or blank', () => {
     expect(resolveLegacySourceHome({ XY_CODE_SHARE_DIR: '' }, HOME, CWD).origin).toBe('default');
     expect(resolveLegacySourceHome({ XY_CODE_SHARE_DIR: '   ' }, HOME, CWD).origin).toBe('default');
   });
 
   it('uses an absolute XY_CODE_SHARE_DIR verbatim', () => {
-    const sourceHome = resolve('/data/kimi');
+    const sourceHome = resolve('/data/xycode');
     const r = resolveLegacySourceHome({ XY_CODE_SHARE_DIR: sourceHome }, HOME, CWD);
     expect(r.sourceHome).toBe(sourceHome);
     expect(r.origin).toBe('share-dir');
   });
 
   it('resolves a relative XY_CODE_SHARE_DIR against the process CWD (old-CLI rule)', () => {
-    const r = resolveLegacySourceHome({ XY_CODE_SHARE_DIR: 'relative/kimi' }, HOME, CWD);
-    expect(r.sourceHome).toBe(join(CWD, 'relative', 'kimi'));
+    const r = resolveLegacySourceHome({ XY_CODE_SHARE_DIR: 'relative/xycode' }, HOME, CWD);
+    expect(r.sourceHome).toBe(join(CWD, 'relative', 'xycode'));
     expect(r.origin).toBe('share-dir');
   });
 
@@ -34,13 +34,13 @@ describe('resolveLegacySourceHome', () => {
     expect(r.sourceHome).toBe(join(CWD, '~/custom'));
   });
 
-  it('resolves skills from ~/.kimi when the share dir is redirected', () => {
-    const r = resolveLegacySourceHome({ XY_CODE_SHARE_DIR: '/data/kimi' }, HOME, CWD);
-    expect(r.skillsSourceHome).toBe(join(HOME, '.kimi'));
+  it('resolves skills from ~/.xycode when the share dir is redirected', () => {
+    const r = resolveLegacySourceHome({ XY_CODE_SHARE_DIR: '/data/xycode' }, HOME, CWD);
+    expect(r.skillsSourceHome).toBe(join(HOME, '.xycode'));
   });
 
-  it('keeps a single source when XY_CODE_SHARE_DIR points at ~/.kimi itself', () => {
-    const r = resolveLegacySourceHome({ XY_CODE_SHARE_DIR: join(HOME, '.kimi') }, HOME, CWD);
+  it('keeps a single source when XY_CODE_SHARE_DIR points at ~/.xycode itself', () => {
+    const r = resolveLegacySourceHome({ XY_CODE_SHARE_DIR: join(HOME, '.xycode') }, HOME, CWD);
     expect(r.skillsSourceHome).toBeUndefined();
   });
 });

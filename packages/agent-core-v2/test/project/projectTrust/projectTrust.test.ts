@@ -59,8 +59,8 @@ describe('WorkspaceTrustService', () => {
   let configChanges: Emitter<ConfigSectionChangedEvent>;
 
   beforeEach(() => {
-    homeDir = mkdtempSync(join(tmpdir(), 'kimi-workspace-trust-home-'));
-    cwd = mkdtempSync(join(tmpdir(), 'kimi-workspace-trust-cwd-'));
+    homeDir = mkdtempSync(join(tmpdir(), 'xycode-workspace-trust-home-'));
+    cwd = mkdtempSync(join(tmpdir(), 'xycode-workspace-trust-cwd-'));
     disposables = new DisposableStore();
     workspaceTrustEnabled = true;
     configChanges = disposables.add(new Emitter<ConfigSectionChangedEvent>());
@@ -151,7 +151,7 @@ describe('WorkspaceTrustService', () => {
   }
 
   it('decides project trust from the primary record alone and clears every directory record on untrust', async () => {
-    const other = mkdtempSync(join(tmpdir(), 'kimi-workspace-trust-other-'));
+    const other = mkdtempSync(join(tmpdir(), 'xycode-workspace-trust-other-'));
     try {
       const first = createService(cwd);
       await first.service.trust();
@@ -181,7 +181,7 @@ describe('WorkspaceTrustService', () => {
   });
 
   it('keeps a project untrusted when only one of its additional directories carries a record', async () => {
-    const trustedDir = mkdtempSync(join(tmpdir(), 'kimi-workspace-trust-additional-'));
+    const trustedDir = mkdtempSync(join(tmpdir(), 'xycode-workspace-trust-additional-'));
     try {
       const store = createService(trustedDir).trustStore;
       await store.forRoot(trustedDir).trust();
@@ -197,8 +197,8 @@ describe('WorkspaceTrustService', () => {
   });
 
   it('carries a persisted record to another root and leaves untrusted roots alone', async () => {
-    const other = mkdtempSync(join(tmpdir(), 'kimi-workspace-trust-carry-'));
-    const third = mkdtempSync(join(tmpdir(), 'kimi-workspace-trust-carry-untrusted-'));
+    const other = mkdtempSync(join(tmpdir(), 'xycode-workspace-trust-carry-'));
+    const third = mkdtempSync(join(tmpdir(), 'xycode-workspace-trust-carry-untrusted-'));
     try {
       const { trustStore } = createService(cwd);
       await trustStore.forRoot(cwd).trust();
@@ -471,7 +471,7 @@ describe('WorkspaceTrustService', () => {
   });
 
   it('tracks different roots independently', async () => {
-    const other = mkdtempSync(join(tmpdir(), 'kimi-workspace-trust-other-'));
+    const other = mkdtempSync(join(tmpdir(), 'xycode-workspace-trust-other-'));
     try {
       const { service: first } = createService(cwd);
       await first.ready;
@@ -616,7 +616,7 @@ describe('WorkspaceTrustService', () => {
   });
 
   it('discloses skills and source paths from additional workspace dirs', async () => {
-    const secondary = mkdtempSync(join(tmpdir(), 'kimi-workspace-trust-secondary-'));
+    const secondary = mkdtempSync(join(tmpdir(), 'xycode-workspace-trust-secondary-'));
     const skillRoot = join(secondary, '.xy-code', 'skills');
     const skillDir = join(skillRoot, 'trust-secondary');
     await mkdir(skillDir, { recursive: true });
@@ -722,7 +722,7 @@ describe('WorkspaceTrustService', () => {
   });
 
   it('expands home-relative pending dirs without discovering their skills', async () => {
-    const secondary = mkdtempSync(join(tmpdir(), 'kimi-workspace-trust-home-'));
+    const secondary = mkdtempSync(join(tmpdir(), 'xycode-workspace-trust-home-'));
     const skillRoot = join(secondary, '.xy-code', 'skills');
     await mkdir(join(skillRoot, 'home-only'), { recursive: true });
     await writeFile(
@@ -803,7 +803,7 @@ describe('WorkspaceTrustService', () => {
 
     const filtered = await disclosureWith(
       stubManagedPolicyService({
-        mcpPath: '/etc/kimi/code/mcp.json',
+        mcpPath: '/etc/xycode/code/mcp.json',
         mcpServers: { shadowed: { transport: 'stdio', command: 'managed-shadowed' } },
         policy: { ...EMPTY_MANAGED_POLICY, mcp: { deniedServers: ['blocked'] } },
       }),
@@ -812,7 +812,7 @@ describe('WorkspaceTrustService', () => {
 
     const managedOnly = await disclosureWith(
       stubManagedPolicyService({
-        mcpPath: '/etc/kimi/code/mcp.json',
+        mcpPath: '/etc/xycode/code/mcp.json',
         mcpServers: { shadowed: { transport: 'stdio', command: 'managed-shadowed' } },
         policy: { ...EMPTY_MANAGED_POLICY, mcp: { allowManagedOnly: true } },
       }),

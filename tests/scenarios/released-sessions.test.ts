@@ -54,10 +54,10 @@ test('finds the rich released corpora', () => {
   expect(corpora.map((corpus) => corpus.version)).not.toEqual([]);
 });
 
-test.for(corpora)('continues the session $version wrote through kimi -p with the context $version sent', { timeout: 90_000 }, async (corpus, { model, testHome }) => {
+test.for(corpora)('continues the session $version wrote through xycode -p with the context $version sent', { timeout: 90_000 }, async (corpus, { model, testHome }) => {
   await installRich(corpus, testHome, model);
   const cli = TestProcess.start({
-    label: `kimi -p continuing ${corpus.manifest.writer}`,
+    label: `xycode -p continuing ${corpus.manifest.writer}`,
     command: xyCodeCliCommand(),
     args: ['-S', corpus.manifest.sessionId, '-p', RICH_CONTINUE_PROMPT, '--output-format', 'stream-json'],
     cwd: testHome.workspace,

@@ -31,7 +31,7 @@ import { createTestClient, type TestClient } from './_helpers/acpClient';
 const STDIO_MCP_SERVER = fakeMcpServer('mock', { tools: [{ name: 'echo', description: 'Echoes input text', inputSchema: { properties: { text: { type: 'string' } }, required: ['text'] }, reply: { text: { argument: 'text' } } }] });
 
 const OAUTH_PROVIDER_CONFIG = `[providers.test-oauth]
-type = "kimi"
+type = "xycode"
 baseUrl = "http://localhost"
 
 [providers.test-oauth.oauth]

@@ -8,27 +8,27 @@ export interface ProviderPreset {
   preferPresetName?: boolean;
   nameKey: string;
   descKey: string;
-  icon: 'kimi' | 'zai' | 'zhipu' | 'deepseek' | 'minimax' | 'qwen';
+  icon: 'xycode' | 'zai' | 'zhipu' | 'deepseek' | 'minimax' | 'qwen';
   tagKey: string;
 }
 
 export const PROVIDER_PRESETS: ProviderPreset[] = [
   {
-    key: 'kimi-for-coding',
-    catalogId: 'kimi-for-coding',
-    catalogIds: ['xy-code-plan-cn', 'kimi-for-coding'],
+    key: 'xycode-for-coding',
+    catalogId: 'xycode-for-coding',
+    catalogIds: ['xy-code-plan-cn', 'xycode-for-coding'],
     nameKey: 'providers.presets.xyCodeForCoding.name',
     descKey: 'providers.presets.xyCodeForCoding.desc',
-    icon: 'kimi',
+    icon: 'xycode',
     tagKey: 'providers.tags.codingPlan',
   },
   {
-    key: 'kimi-global',
+    key: 'xycode-global',
     catalogId: 'xy-code-plan-global',
-    catalogIds: ['xy-code-plan-global', 'kimi-for-coding-global'],
+    catalogIds: ['xy-code-plan-global', 'xycode-for-coding-global'],
     nameKey: 'providers.presets.xyCodeForCodingGlobal.name',
     descKey: 'providers.presets.xyCodeForCodingGlobal.desc',
-    icon: 'kimi',
+    icon: 'xycode',
     tagKey: 'providers.tags.codingPlan',
   },
   {
@@ -98,15 +98,15 @@ export interface ProviderPresetMatch {
 }
 
 const XY_CODE_CODING_ENDPOINTS: Readonly<Record<string, string>> = {
-  'xy-code-plan-cn': 'https://api.kimi.com/coding/v1',
-  'xy-code-plan-global': 'https://api.kimi.ai/coding/v1',
-  'kimi-for-coding': 'https://api.kimi.com/coding/v1',
-  'kimi-for-coding-global': 'https://api.kimi.ai/coding/v1',
+  'xy-code-plan-cn': 'https://api.xycode.com/coding/v1',
+  'xy-code-plan-global': 'https://api.xycode.ai/coding/v1',
+  'xycode-for-coding': 'https://api.xycode.com/coding/v1',
+  'xycode-for-coding-global': 'https://api.xycode.ai/coding/v1',
 };
 
-export function xyCodeCodingProviderFor(catalogId: string): { type: 'kimi'; baseUrl: string } | null {
+export function xyCodeCodingProviderFor(catalogId: string): { type: 'xycode'; baseUrl: string } | null {
   const baseUrl = XY_CODE_CODING_ENDPOINTS[catalogId];
-  return baseUrl === undefined ? null : { type: 'kimi', baseUrl };
+  return baseUrl === undefined ? null : { type: 'xycode', baseUrl };
 }
 
 export function catalogNameToProviderId(name: string, fallback: string): string {

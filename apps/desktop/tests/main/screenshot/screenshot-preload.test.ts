@@ -31,7 +31,7 @@ describe('screenshot overlay preload', () => {
     const bytes = new Uint8Array([0x89, 0x50, 0x4e, 0x47]);
     invoke.mockResolvedValueOnce({ status: 'ok' });
     await expect(bridge.perform({ captureId: 'capture-1', action: 'add', displayId: '1', pngBytes: bytes, width: 1, height: 1, comment: '' })).resolves.toEqual({ status: 'ok' });
-    expect(invoke).toHaveBeenLastCalledWith('kimi:shot-action', expect.objectContaining({ pngBytes: bytes }));
+    expect(invoke).toHaveBeenLastCalledWith('xycode:shot-action', expect.objectContaining({ pngBytes: bytes }));
 
     await expect(bridge.perform({ action: 'add', displayId: '', pngBytes: bytes, width: 1, height: 1, comment: '' })).resolves.toEqual({ status: 'error', reason: 'invalid-payload' });
     expect(invoke).toHaveBeenCalledTimes(1);
@@ -43,7 +43,7 @@ describe('screenshot overlay preload', () => {
     invoke.mockResolvedValue(true);
     for (const color of ['#17A2B8', 'rgba(23,162,184,0.5)']) {
       await expect(bridge.copyColor('capture-1', color)).resolves.toBe(true);
-      expect(invoke).toHaveBeenLastCalledWith('kimi:shot-copy-color', 'capture-1', color);
+      expect(invoke).toHaveBeenLastCalledWith('xycode:shot-copy-color', 'capture-1', color);
     }
     for (const color of ['#17a2b8', 'rgba(256,162,184,1)', 'rgba(23, 162, 184, 1)', 'javascript:alert(1)']) {
       await expect(bridge.copyColor('capture-1', color)).resolves.toBe(false);
@@ -57,12 +57,12 @@ describe('screenshot overlay preload', () => {
     const [, bridge] = expose.mock.calls[0]!;
     const callback = vi.fn();
     const off = bridge.onClearSelection(callback);
-    expect(on).toHaveBeenCalledWith('kimi:shot-clear-selection', expect.any(Function));
+    expect(on).toHaveBeenCalledWith('xycode:shot-clear-selection', expect.any(Function));
     const listener = on.mock.calls[0]![1];
     listener({}, 'capture-1');
     expect(callback).toHaveBeenCalledWith('capture-1');
     off();
-    expect(removeListener).toHaveBeenCalledWith('kimi:shot-clear-selection', listener);
+    expect(removeListener).toHaveBeenCalledWith('xycode:shot-clear-selection', listener);
   });
 
   it('only exposes the supported text commands with a capture identity', async () => {
@@ -71,21 +71,21 @@ describe('screenshot overlay preload', () => {
     for (const command of ['selectAll', 'cut', 'copy', 'paste', 'undo', 'redo']) bridge.editText('capture-1', command);
     bridge.editText('capture-1', 'executeJavaScript');
     bridge.editText('capture-1', null);
-    expect(send.mock.calls).toEqual(['selectAll', 'cut', 'copy', 'paste', 'undo', 'redo'].map((command) => ['kimi:shot-edit-text', 'capture-1', command]));
+    expect(send.mock.calls).toEqual(['selectAll', 'cut', 'copy', 'paste', 'undo', 'redo'].map((command) => ['xycode:shot-edit-text', 'capture-1', command]));
   });
 
   it('forwards selection release and unregisters preview notifications', async () => {
     await import('../../../src/main/screenshot/screenshot-overlay-preload');
     const [, bridge] = expose.mock.calls[0]!;
     bridge.bandEnd('capture-1');
-    expect(send).toHaveBeenCalledWith('kimi:shot-band-end', 'capture-1');
+    expect(send).toHaveBeenCalledWith('xycode:shot-band-end', 'capture-1');
     const callback = vi.fn();
     const off = bridge.onPreviewEnabled(callback);
     const listener = on.mock.calls[0]![1];
     listener({}, 'capture-1');
     expect(callback).toHaveBeenCalledWith('capture-1');
     off();
-    expect(removeListener).toHaveBeenCalledWith('kimi:shot-preview-enabled', listener);
+    expect(removeListener).toHaveBeenCalledWith('xycode:shot-preview-enabled', listener);
   });
 
   it('keeps the capture identity on cancel, readiness and failure messages', async () => {
@@ -97,11 +97,11 @@ describe('screenshot overlay preload', () => {
     bridge.failed('capture-2', 'frame-decode');
     bridge.pointerEnter('capture-2');
     expect(send.mock.calls).toEqual([
-      ['kimi:shot-loaded'],
-      ['kimi:shot-ready', 'capture-1'],
-      ['kimi:shot-cancel', 'capture-1'],
-      ['kimi:shot-failed', 'capture-2', 'frame-decode'],
-      ['kimi:shot-pointer-enter', 'capture-2'],
+      ['xycode:shot-loaded'],
+      ['xycode:shot-ready', 'capture-1'],
+      ['xycode:shot-cancel', 'capture-1'],
+      ['xycode:shot-failed', 'capture-2', 'frame-decode'],
+      ['xycode:shot-pointer-enter', 'capture-2'],
     ]);
   });
 });
@@ -119,9 +119,9 @@ describe('pinned screenshot preload', () => {
     bridge.move(Number.NaN, 1);
     bridge.move(1, Infinity);
     expect(send.mock.calls).toEqual([
-      ['kimi:shot-pin-resize', 0.1],
-      ['kimi:shot-pin-close'],
-      ['kimi:shot-pin-move', 20, -10],
+      ['xycode:shot-pin-resize', 0.1],
+      ['xycode:shot-pin-close'],
+      ['xycode:shot-pin-move', 20, -10],
     ]);
   });
 });

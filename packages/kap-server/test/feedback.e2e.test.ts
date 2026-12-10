@@ -56,17 +56,17 @@ vi.mock('node:timers/promises', async (importOriginal) => ({
 }));
 
 it('sends feedback to the configured managed deployment with its scoped OAuth credentials', async ({ onTestFinished }) => {
-  const kimi = await startXYCodeServices({ accessToken: token });
-  onTestFinished(() => kimi.close());
+  const xycode = await startXYCodeServices({ accessToken: token });
+  onTestFinished(() => xycode.close());
   const network = installNetworkGuard();
   onTestFinished(() => { network.uninstall(); });
-  const baseUrl = kimi.baseUrl;
+  const baseUrl = xycode.baseUrl;
   const oauthHost = 'https://auth.example.test';
   const ref = resolveXYCodeOAuthRef({ baseUrl, oauthHost });
-  const home = await mkdtemp(join(tmpdir(), 'kimi-feedback-deployment-'));
+  const home = await mkdtemp(join(tmpdir(), 'xycode-feedback-deployment-'));
   onTestFinished(() => rm(home, { recursive: true, force: true }));
   await writeFile(join(home, 'config.toml'), `[providers."managed:xy-code"]
-type = "kimi"
+type = "xycode"
 base_url = "${baseUrl}"
 oauth = { storage = "file", key = "${ref.key}", oauth_host = "${oauthHost}" }
 `);
@@ -84,15 +84,15 @@ oauth = { storage = "file", key = "${ref.key}", oauth_host = "${oauthHost}" }
     payload: { kind: 'global', source: 'sidebar', category: 'bug', content: 'Deployment feedback' },
   });
   expect(result.json()).toMatchObject({ code: 0, data: { feedback_id: 1 } });
-  expect(kimi.requests().map((request) => request.endpoint)).toEqual(['feedback']);
-  kimi.verify();
+  expect(xycode.requests().map((request) => request.endpoint)).toEqual(['feedback']);
+  xycode.verify();
   network.assertNoViolations();
 });
 
 it('wires feedbackProxy and export lock counters through upload telemetry, keeps loopback bypass unproxied, and classifies presign timeouts', async ({ onTestFinished }) => {
-  const kimi = await startXYCodeServices({ accessToken: token });
-  onTestFinished(() => kimi.close());
-  const home = await mkdtemp(join(tmpdir(), 'kimi-feedback-proxy-'));
+  const xycode = await startXYCodeServices({ accessToken: token });
+  onTestFinished(() => xycode.close());
+  const home = await mkdtemp(join(tmpdir(), 'xycode-feedback-proxy-'));
   onTestFinished(() => rm(home, { recursive: true, force: true }));
   const oauth: IOAuthService = {
     _serviceBrand: undefined,
@@ -123,7 +123,7 @@ it('wires feedbackProxy and export lock counters through upload telemetry, keeps
     skipInstanceRegistry: true,
     env: {
       ...process.env,
-      XY_CODE_FEEDBACK_BASE_URL: `${kimi.baseUrl}/`,
+      XY_CODE_FEEDBACK_BASE_URL: `${xycode.baseUrl}/`,
       XY_CODE_MODEL_CATALOG_REFRESH_ON_START: '0',
       XY_CODE_MODEL_CATALOG_REFRESH_INTERVAL_MS: '0',
     },
@@ -192,7 +192,7 @@ it('wires feedbackProxy and export lock counters through upload telemetry, keeps
   const realTimeout = AbortSignal.timeout;
   const timeoutSpy = vi.spyOn(AbortSignal, 'timeout').mockImplementation((ms) => realTimeout(ms === 30_000 ? 10 : ms));
   onTestFinished(() => timeoutSpy.mockRestore());
-  const presignHold = kimi.holdNext('upload-url');
+  const presignHold = xycode.holdNext('upload-url');
   const failed = await server.app.inject({
     method: 'POST', url: `/api/v1/feedback/${feedbackId}/attachments/session`, headers: authHeaders(server),
     payload: { session_id: sessionId },
@@ -206,13 +206,13 @@ it('wires feedbackProxy and export lock counters through upload telemetry, keeps
     proxy_used: false, error_class: 'timeout', error_code: String(ErrorCode.INTERNAL_ERROR),
   });
   expect(JSON.stringify(events)).not.toContain('3128');
-  kimi.verify();
+  xycode.verify();
 });
 
 it('fails closed without direct requests when system proxy resolution rejects', async ({ onTestFinished }) => {
-  const kimi = await startXYCodeServices({ accessToken: token });
-  onTestFinished(() => kimi.close());
-  const home = await mkdtemp(join(tmpdir(), 'kimi-feedback-proxy-fail-closed-'));
+  const xycode = await startXYCodeServices({ accessToken: token });
+  onTestFinished(() => xycode.close());
+  const home = await mkdtemp(join(tmpdir(), 'xycode-feedback-proxy-fail-closed-'));
   onTestFinished(() => rm(home, { recursive: true, force: true }));
   const oauth: IOAuthService = {
     _serviceBrand: undefined,
@@ -244,7 +244,7 @@ it('fails closed without direct requests when system proxy resolution rejects', 
     skipInstanceRegistry: true,
     env: {
       ...process.env,
-      XY_CODE_FEEDBACK_BASE_URL: `${kimi.baseUrl}/`,
+      XY_CODE_FEEDBACK_BASE_URL: `${xycode.baseUrl}/`,
       XY_CODE_MODEL_CATALOG_REFRESH_ON_START: '0',
       XY_CODE_MODEL_CATALOG_REFRESH_INTERVAL_MS: '0',
     },
@@ -278,20 +278,20 @@ it('fails closed without direct requests when system proxy resolution rejects', 
   });
   expect(attached.json()).toMatchObject({ code: ErrorCode.INTERNAL_ERROR });
   expect(fetchSpy).not.toHaveBeenCalled();
-  expect(kimi.requests()).toEqual([]);
+  expect(xycode.requests()).toEqual([]);
   expect(events.at(-1)).toMatchObject({
     emitter: 'server', attachment_kind: 'session', stage: 'presign', outcome: 'failed',
     proxy_used: false, error_class: 'network', error_code: 'ERR_FEEDBACK_PROXY_RESOLUTION',
   });
-  kimi.verify();
+  xycode.verify();
 });
 
 it.each([
   { unreadable: 'deleted archive', code: 'ENOENT', asDirectory: false },
   { unreadable: 'archive replaced by a directory', code: 'EISDIR', asDirectory: true },
 ])('keeps a $unreadable failure during delayed storage proxy resolution inside part retries and fs telemetry', async ({ code, asDirectory }) => {
-  const kimi = await startXYCodeServices({ accessToken: token });
-  const home = await mkdtemp(join(tmpdir(), 'kimi-feedback-unreadable-'));
+  const xycode = await startXYCodeServices({ accessToken: token });
+  const home = await mkdtemp(join(tmpdir(), 'xycode-feedback-unreadable-'));
   const pacScriptPath = join(home, 'proxy.pac');
   await writeFile(pacScriptPath, 'function FindProxyForURL() { return "DIRECT"; }');
   let server: RunningServer | undefined;
@@ -340,7 +340,7 @@ it.each([
       skipInstanceRegistry: true,
       env: {
         ...process.env,
-        XY_CODE_FEEDBACK_BASE_URL: `${kimi.baseUrl}/`,
+        XY_CODE_FEEDBACK_BASE_URL: `${xycode.baseUrl}/`,
         XY_CODE_MODEL_CATALOG_REFRESH_ON_START: '0',
         XY_CODE_MODEL_CATALOG_REFRESH_INTERVAL_MS: '0',
       },
@@ -388,14 +388,14 @@ it.each([
       feedback_id: feedbackId, error_class: 'fs', error_code: code, part_count: 1, part_retries: 3, size_bucket: '<1mb',
     });
     expect(JSON.stringify(events)).not.toContain('session.zip');
-    expect(JSON.stringify(events)).not.toContain('kimi-feedback-');
-    expect(kimi.requests().map((request) => request.endpoint)).toEqual(['feedback', 'upload-url']);
-    kimi.verify();
+    expect(JSON.stringify(events)).not.toContain('xycode-feedback-');
+    expect(xycode.requests().map((request) => request.endpoint)).toEqual(['feedback', 'upload-url']);
+    xycode.verify();
   } finally {
     vi.useRealTimers();
     vi.restoreAllMocks();
     await server?.close();
-    await kimi.close();
+    await xycode.close();
     await rm(home, { recursive: true, force: true });
   }
 });
@@ -408,11 +408,11 @@ describe('desktop feedback', () => {
   let server: RunningServer;
   let home: string;
   let signedIn = true;
-  const kimi = createXYCodeServices({ accessToken: token });
-  const created = () => kimi.feedback().map((feedback) => feedback.body);
-  const updates = () => kimi.requests('feedback-update').map((request) => request.json);
-  const completed = () => kimi.requests('upload-complete').map((request) => request.json);
-  const uploads = () => kimi.feedback().flatMap((feedback) => feedback.uploads);
+  const xycode = createXYCodeServices({ accessToken: token });
+  const created = () => xycode.feedback().map((feedback) => feedback.body);
+  const updates = () => xycode.requests('feedback-update').map((request) => request.json);
+  const completed = () => xycode.requests('upload-complete').map((request) => request.json);
+  const uploads = () => xycode.feedback().flatMap((feedback) => feedback.uploads);
   const uploadRequest = (id: number) => uploads().find((upload) => upload.id === id)?.request;
   const storedPartCount = () => uploads().filter((upload) => upload.bytes !== undefined).length;
   const storedPart = (id: number) => {
@@ -425,14 +425,14 @@ describe('desktop feedback', () => {
   const managed = model.route('managed', req => req.path.startsWith('/managed/'));
 
   beforeAll(async () => {
-    await kimi.listen();
+    await xycode.listen();
     await model.listen();
     const managedBaseUrl = `${model.origin}/managed/v1`;
     vi.stubEnv('XY_CODE_BASE_URL', managedBaseUrl);
-    vi.stubEnv('XY_CODE_FEEDBACK_BASE_URL', `${kimi.baseUrl}/`);
+    vi.stubEnv('XY_CODE_FEEDBACK_BASE_URL', `${xycode.baseUrl}/`);
     vi.stubEnv('XY_CODE_MODEL_CATALOG_REFRESH_ON_START', '0');
     vi.stubEnv('XY_CODE_MODEL_CATALOG_REFRESH_INTERVAL_MS', '0');
-    home = await mkdtemp(join(tmpdir(), 'kimi-feedback-test-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-feedback-test-'));
     await writeFile(join(home, 'config.toml'), `default_model = "stub"
 
 [providers.stub]
@@ -501,19 +501,19 @@ default_model = "alternate"
 
   beforeEach(() => {
     vi.stubEnv('XY_CODE_BASE_URL', `${model.origin}/managed/v1`);
-    vi.stubEnv('XY_CODE_FEEDBACK_BASE_URL', `${kimi.baseUrl}/`);
+    vi.stubEnv('XY_CODE_FEEDBACK_BASE_URL', `${xycode.baseUrl}/`);
   });
 
   afterEach(() => {
     uploadEvents.length = 0;
     model.verify();
-    kimi.verify();
+    xycode.verify();
   });
 
   afterAll(async () => {
     await server?.close();
     await model.close();
-    await kimi.close();
+    await xycode.close();
     if (home !== undefined) await rm(home, { recursive: true, force: true });
   });
 
@@ -553,7 +553,7 @@ default_model = "alternate"
     const { code } = await request('POST', '/feedback', {
       kind: 'global', source: 'command', category: 'other', content: 'Feedback from a browser',
       session_id: 'example-session', upload_session: true, upload_logs: false,
-    }, { 'x-kimi-client-ui-mode': 'web', 'x-kimi-client-version': '2.3.4', 'sec-ch-ua-platform': '"Windows"' });
+    }, { 'x-xycode-client-ui-mode': 'web', 'x-xycode-client-version': '2.3.4', 'sec-ch-ua-platform': '"Windows"' });
     expect(code).toBe(0);
     expect(created().at(-1)).toMatchObject({ session_id: 'example-session', version: '2.3.4', os: 'Windows', info: { client: 'web', upload_session: true, upload_logs: false } });
     expect(uploads().length).toBe(previousUploads);
@@ -630,8 +630,8 @@ default_model = "alternate"
     const { data } = await request<{ feedback_id: number }>('POST', '/feedback', {
       kind: 'global', source: 'sidebar', category: 'other', content: 'Example attachment',
     });
-    kimi.uploadMethod('POST');
-    onTestFinished(() => { kimi.uploadMethod('PUT'); });
+    xycode.uploadMethod('POST');
+    onTestFinished(() => { xycode.uploadMethod('PUT'); });
     const form = new FormData();
     form.append('file', new Blob(['chosen image'], { type: 'image/png' }), 'image.png');
     const result = await request<{ upload_id: number }>('POST', `/feedback/${data.feedback_id}/attachments?kind=media`, form);
@@ -1261,7 +1261,7 @@ default_model = "alternate"
     expect(uploadRequest(attached.data.upload_id)).toMatchObject({ feedback_id: feedback.feedback_id, file_name: 'session.zip' });
     const archive = storedPart(attached.data.upload_id)?.bytes;
     expect(archive?.includes(Buffer.from('remote-only.txt'))).toBe(true);
-    for (const forbidden of ['logs/global/xy-code.log', 'logs/kimi-desktop.log', 'logs/kimi-web.jsonl']) {
+    for (const forbidden of ['logs/global/xy-code.log', 'logs/xycode-desktop.log', 'logs/xycode-web.jsonl']) {
       expect(archive?.includes(Buffer.from(forbidden))).toBe(false);
     }
     expect(completed().at(-1)).toMatchObject({ upload_id: attached.data.upload_id });
@@ -1364,7 +1364,7 @@ default_model = "alternate"
     });
 
     const previousUploads = uploads().length;
-    const previousRequests = kimi.requests().length;
+    const previousRequests = xycode.requests().length;
     const client = new AbortController();
     onTestFinished(() => client.abort());
     const response = fetch(`http://127.0.0.1:${server.port}/api/v1/feedback/${data.feedback_id}/attachments/session`, {
@@ -1391,7 +1391,7 @@ default_model = "alternate"
     }));
     expect(exportSpy).not.toHaveBeenCalled();
     expect(uploads().length).toBe(previousUploads);
-    expect(kimi.requests().length).toBe(previousRequests);
+    expect(xycode.requests().length).toBe(previousRequests);
   });
 
   it('records export and storage failure stages without leaking file paths or response bodies', async ({ onTestFinished }) => {
@@ -1527,7 +1527,7 @@ default_model = "alternate"
     expect(uploadRequest(attached.data.upload_id)).toMatchObject({ feedback_id: result.data.feedback_id, file_name: 'session.zip' });
     const archive = storedPart(attached.data.upload_id)?.bytes;
     expect(archive?.includes(Buffer.from('manifest.json'))).toBe(true);
-    for (const forbidden of ['logs/global/xy-code.log', 'logs/kimi-desktop.log', 'logs/kimi-web.jsonl']) {
+    for (const forbidden of ['logs/global/xy-code.log', 'logs/xycode-desktop.log', 'logs/xycode-web.jsonl']) {
       expect(archive?.includes(Buffer.from(forbidden))).toBe(false);
     }
     expect((await request('PATCH', path, { kind: 'cancel' })).code).toBe(0);

@@ -8,7 +8,7 @@ export default {
   stream: false,
   response: {
     status: 429,
-    headers: { 'x-trace-id': 'trace-quota', 'x-request-id': 'req-kimi-quota' },
+    headers: { 'x-trace-id': 'trace-quota', 'x-request-id': 'req-xycode-quota' },
     json: {
       error: { message: 'quota used', type: 'exceeded_current_quota_error' },
     },
@@ -23,7 +23,7 @@ export default {
         kind: 'quota_exhausted',
         message: 'quota used',
         statusCode: 429,
-        requestId: 'req-kimi-quota',
+        requestId: 'req-xycode-quota',
         retryable: false,
       },
     },

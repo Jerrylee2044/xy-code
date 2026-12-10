@@ -144,28 +144,28 @@ describe('draftStorageKey', () => {
   });
 
   it('uses the session id when present', () => {
-    expect(draftStorageKey('abc')).toBe('kimi-web.draft.abc');
+    expect(draftStorageKey('abc')).toBe('xycode-web.draft.abc');
   });
 
   it('falls back to __new__ when sid is empty/undefined', () => {
-    expect(draftStorageKey(undefined)).toBe('kimi-web.draft.__new__');
-    expect(draftStorageKey('')).toBe('kimi-web.draft.__new__');
+    expect(draftStorageKey(undefined)).toBe('xycode-web.draft.__new__');
+    expect(draftStorageKey('')).toBe('xycode-web.draft.__new__');
   });
 
   it('scopes every no-session draft key family to the shared NEW_SESSION_SCOPE token', () => {
-    expect(draftStorageKey(undefined)).toBe(`kimi-web.draft.${NEW_SESSION_SCOPE}`);
-    expect(attachmentDraftStorageKey(undefined)).toBe(`kimi-web.attachment-draft.${NEW_SESSION_SCOPE}`);
-    expect(draftAttachmentsStorageKey(undefined)).toBe(`kimi-web.draft-atts.${NEW_SESSION_SCOPE}`);
+    expect(draftStorageKey(undefined)).toBe(`xycode-web.draft.${NEW_SESSION_SCOPE}`);
+    expect(attachmentDraftStorageKey(undefined)).toBe(`xycode-web.attachment-draft.${NEW_SESSION_SCOPE}`);
+    expect(draftAttachmentsStorageKey(undefined)).toBe(`xycode-web.draft-atts.${NEW_SESSION_SCOPE}`);
   });
 });
 
 describe('STORAGE_KEYS', () => {
   it('keeps the legacy key strings unchanged', () => {
-    expect(STORAGE_KEYS.theme).toBe('kimi-web.theme');
-    expect(STORAGE_KEYS.activeWorkspace).toBe('kimi-active-workspace');
-    expect(STORAGE_KEYS.notifyEnabled).toBe('kimi-web.notify-enabled');
-    expect(STORAGE_KEYS.notifySound).toBe('kimi-web.notify-sound');
-    expect(STORAGE_KEYS.locale).toBe('kimi-locale');
+    expect(STORAGE_KEYS.theme).toBe('xycode-web.theme');
+    expect(STORAGE_KEYS.activeWorkspace).toBe('xycode-active-workspace');
+    expect(STORAGE_KEYS.notifyEnabled).toBe('xycode-web.notify-enabled');
+    expect(STORAGE_KEYS.notifySound).toBe('xycode-web.notify-sound');
+    expect(STORAGE_KEYS.locale).toBe('xycode-locale');
   });
 });
 

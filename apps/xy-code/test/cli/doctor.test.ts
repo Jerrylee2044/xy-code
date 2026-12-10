@@ -15,7 +15,7 @@ import {
 let dir: string;
 
 beforeEach(async () => {
-  dir = join(tmpdir(), `kimi-doctor-${Date.now()}-${Math.random().toString(36).slice(2)}`);
+  dir = join(tmpdir(), `xycode-doctor-${Date.now()}-${Math.random().toString(36).slice(2)}`);
   await mkdir(dir, { recursive: true });
 });
 
@@ -54,14 +54,14 @@ async function writeValidConfig(path = join(dir, 'config.toml')): Promise<void> 
   await writeFile(
     path,
     `
-[providers.kimi]
-type = "kimi"
+[providers.xycode]
+type = "xycode"
 base_url = "https://api.example.com/v1"
 api_key = "YOUR_API_KEY"
 
-[models.kimi]
-provider = "kimi"
-model = "kimi"
+[models.xycode]
+provider = "xycode"
+model = "xycode"
 max_context_size = 262144
 `,
     'utf-8',
@@ -88,7 +88,7 @@ auto_install = true
   );
 }
 
-describe('kimi doctor', () => {
+describe('xycode doctor', () => {
   it('skips missing default config files without failing', async () => {
     const { deps, stdout, stderr } = makeDeps();
 
@@ -107,16 +107,16 @@ describe('kimi doctor', () => {
     await writeFile(
       configPath,
       `
-default_model = "kimi"
+default_model = "xycode"
 
-[providers.kimi]
-type = "kimi"
+[providers.xycode]
+type = "xycode"
 base_url = "https://api.example.com/v1"
 api_key = "YOUR_API_KEY"
 
-[models.kimi]
-provider = "kimi"
-model = "kimi"
+[models.xycode]
+provider = "xycode"
+model = "xycode"
 protocol = "openai"
 max_context_size = 262144
 `,
@@ -135,9 +135,9 @@ max_context_size = 262144
     await writeFile(
       join(dir, 'config.toml'),
       `
-[models.kimi]
-provider = "kimi"
-model = "kimi"
+[models.xycode]
+provider = "xycode"
+model = "xycode"
 max_context_size = "large"
 `,
       'utf-8',
@@ -149,7 +149,7 @@ max_context_size = "large"
     expect(code).toBe(1);
     const err = stderr.join('');
     expect(err).toContain('Validation issues:');
-    expect(err).toContain('models.kimi.max_context_size:');
+    expect(err).toContain('models.xycode.max_context_size:');
   });
 
   it('checks only config.toml when the config target is selected', async () => {
@@ -194,10 +194,10 @@ max_context_size = "large"
     const configPath = join(dir, 'candidate-config.toml');
     await writeValidConfig(configPath);
     const { deps, stdout, stderr, exitCodes } = makeDeps();
-    const program = new Command('kimi');
+    const program = new Command('xycode');
     registerDoctorCommand(program, deps);
 
-    await program.parseAsync(['node', 'kimi', 'doctor', 'config', './candidate-config.toml']);
+    await program.parseAsync(['node', 'xycode', 'doctor', 'config', './candidate-config.toml']);
 
     expect(exitCodes).toEqual([]);
     expect(stderr.join('')).toBe('');
@@ -231,10 +231,10 @@ max_context_size = "large"
     const tuiConfigPath = join(dir, 'candidate-tui.toml');
     await writeValidTuiConfig(tuiConfigPath);
     const { deps, stdout, stderr, exitCodes } = makeDeps();
-    const program = new Command('kimi');
+    const program = new Command('xycode');
     registerDoctorCommand(program, deps);
 
-    await program.parseAsync(['node', 'kimi', 'doctor', 'tui', './candidate-tui.toml']);
+    await program.parseAsync(['node', 'xycode', 'doctor', 'tui', './candidate-tui.toml']);
 
     expect(exitCodes).toEqual([]);
     expect(stderr.join('')).toBe('');
@@ -248,12 +248,12 @@ max_context_size = "large"
     await writeFile(
       join(dir, 'config.toml'),
       `
-[providers.kimi]
-type = "kimi"
+[providers.xycode]
+type = "xycode"
 
-[models.kimi]
-provider = "kimi"
-model = "kimi"
+[models.xycode]
+provider = "xycode"
+model = "xycode"
 max_context_size = 0
 `,
       'utf-8',
@@ -299,12 +299,12 @@ enabled = "yes"
     await writeFile(
       join(dir, 'config.toml'),
       `
-[providers.kimi]
-type = "kimi"
+[providers.xycode]
+type = "xycode"
 
-[models.kimi]
-provider = "kimi"
-model = "kimi"
+[models.xycode]
+provider = "xycode"
+model = "xycode"
 max_context_size = "large"
 `,
       'utf-8',
@@ -316,25 +316,25 @@ max_context_size = "large"
     expect(code).toBe(1);
     const err = stderr.join('');
     expect(err).toContain('Validation issues:');
-    expect(err).toContain('models.kimi.max_context_size:');
+    expect(err).toContain('models.xycode.max_context_size:');
   });
 });
 
-describe('kimi doctor (default v2 config validation)', () => {
+describe('xycode doctor (default v2 config validation)', () => {
   it('accepts a config valid for the v2 engine, including schema-less keys', async () => {
     await writeFile(
       join(dir, 'config.toml'),
       `
-default_model = "kimi"
+default_model = "xycode"
 
-[providers.kimi]
-type = "kimi"
+[providers.xycode]
+type = "xycode"
 base_url = "https://api.example.com/v1"
 api_key = "YOUR_API_KEY"
 
-[models.kimi]
-provider = "kimi"
-model = "kimi"
+[models.xycode]
+provider = "xycode"
+model = "xycode"
 max_context_size = 262144
 `,
       'utf-8',
@@ -362,9 +362,9 @@ max_context_size = 262144
     await writeFile(
       join(dir, 'config.toml'),
       `
-[models.kimi]
-provider = "kimi"
-model = "kimi"
+[models.xycode]
+provider = "xycode"
+model = "xycode"
 max_context_size = "large"
 `,
       'utf-8',
@@ -376,15 +376,15 @@ max_context_size = "large"
     expect(code).toBe(1);
     const err = stderr.join('');
     expect(err).toContain('Validation issues:');
-    expect(err).toContain('models.kimi.max_context_size:');
+    expect(err).toContain('models.xycode.max_context_size:');
   });
 
   it('warns about unknown top-level keys without failing', async () => {
     await writeFile(
       join(dir, 'config.toml'),
       `
-[providrs.kimi]
-type = "kimi"
+[providrs.xycode]
+type = "xycode"
 `,
       'utf-8',
     );
@@ -400,7 +400,7 @@ type = "kimi"
   });
 
   it('reports TOML syntax errors with line and column', async () => {
-    await writeFile(join(dir, 'config.toml'), '[providers.kimi\ntype = "kimi"\n', 'utf-8');
+    await writeFile(join(dir, 'config.toml'), '[providers.xycode\ntype = "xycode"\n', 'utf-8');
     const { deps, stderr } = makeDeps();
 
     const code = await handleDoctor(deps, { target: 'config' });

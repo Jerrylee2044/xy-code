@@ -8,12 +8,12 @@ export function windowsCuProcessScript(stop: boolean): string {
   return `
 $ErrorActionPreference = 'Stop'
 $candidates = @($env:XY_CODE_CU_WINDOWS_EXE)
-if ($env:XY_CODE_CU_WINDOWS_HOME) { $candidates += (Join-Path $env:XY_CODE_CU_WINDOWS_HOME 'kimi-cu.exe') }
-if ($env:LOCALAPPDATA) { $candidates += (Join-Path $env:LOCALAPPDATA 'XYCodeCU\\kimi-cu.exe') }
-if ($env:ProgramFiles) { $candidates += (Join-Path $env:ProgramFiles 'XYCodeCU\\kimi-cu.exe') }
+if ($env:XY_CODE_CU_WINDOWS_HOME) { $candidates += (Join-Path $env:XY_CODE_CU_WINDOWS_HOME 'xycode-cu.exe') }
+if ($env:LOCALAPPDATA) { $candidates += (Join-Path $env:LOCALAPPDATA 'XYCodeCU\\xycode-cu.exe') }
+if ($env:ProgramFiles) { $candidates += (Join-Path $env:ProgramFiles 'XYCodeCU\\xycode-cu.exe') }
 $paths = @($candidates | Where-Object { -not [string]::IsNullOrWhiteSpace($_) } | ForEach-Object { [IO.Path]::GetFullPath($_) })
 $sessionId = (Get-Process -Id $PID).SessionId
-$matched = @(Get-CimInstance Win32_Process -Filter "Name = 'kimi-cu.exe' AND SessionId = $sessionId" | Where-Object {
+$matched = @(Get-CimInstance Win32_Process -Filter "Name = 'xycode-cu.exe' AND SessionId = $sessionId" | Where-Object {
   $exe = $_.ExecutablePath
   if (-not $exe -or $paths -notcontains $exe) { return $false }
   $escaped = [regex]::Escape($exe)

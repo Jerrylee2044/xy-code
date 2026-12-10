@@ -118,7 +118,7 @@ export function registerDeepLinkScheme(): void {
       ]);
     }
   } catch (error) {
-    log.error('[kimi-desktop] deep link scheme registration failed', error);
+    log.error('[xycode-desktop] deep link scheme registration failed', error);
   }
 }
 
@@ -131,7 +131,7 @@ export function handleDeepLink(
   openPrPreview?: (pr: number) => void,
 ): void {
   if (!isKnownDeepLink(url)) {
-    log.warn(`[kimi-desktop] ignoring unknown deep link: ${redactUrlForLog(url)}`);
+    log.warn(`[xycode-desktop] ignoring unknown deep link: ${redactUrlForLog(url)}`);
     return;
   }
   showMainWindow();

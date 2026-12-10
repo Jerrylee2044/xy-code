@@ -22,7 +22,7 @@ describe('UsagePanelComponent', () => {
       const lines = buildUsageReportLines({
         sessionUsage: {
           byModel: {
-            kimi: {
+            xycode: {
               inputOther: 1000,
               inputCacheRead: 500,
               inputCacheCreation: 500,
@@ -45,7 +45,7 @@ describe('UsagePanelComponent', () => {
       }).map(strip);
 
       expect(lines).toContain('Session usage');
-      expect(lines).toContain('  kimi  input 2k  output 250  total 2.2k');
+      expect(lines).toContain('  xycode  input 2k  output 250  total 2.2k');
       expect(lines).toContain('Context window');
       expect(lines.join('\n')).toContain('25%');
       expect(lines).toContain('Plan usage');
@@ -79,7 +79,7 @@ describe('UsagePanelComponent', () => {
     expect(output).toContain('5h limit');
     expect(output).toContain('Monthly limit');
     expect(output).toContain('40% used');
-    expect(output).toContain('kimi 15% · code 25%');
+    expect(output).toContain('xycode 15% · code 25%');
   });
 
   it('shows "reset" when the reset timestamp is already in the past', () => {
@@ -237,7 +237,7 @@ describe('UsagePanelComponent', () => {
       session: undefined,
       state: {
         appState: {
-          model: 'kimi',
+          model: 'xycode',
           availableModels: {},
           contextUsage: 0,
           contextTokens: 0,
@@ -280,7 +280,7 @@ describe('UsagePanelComponent', () => {
   });
 
   it('keeps the bordered panel within narrow terminal widths', () => {
-    const component = new UsagePanelComponent(() => ['Session usage', '  kimi  input 2.0k'], 'primary');
+    const component = new UsagePanelComponent(() => ['Session usage', '  xycode  input 2.0k'], 'primary');
 
     for (const width of [39, 24, 20, 10, 4, 1]) {
       for (const line of component.render(width)) {
@@ -308,7 +308,7 @@ describe('UsagePanelComponent', () => {
     const appState: Record<string, unknown> = {
       model: 'k2',
       availableModels: {
-        k2: { provider: 'managed:xy-code', model: 'kimi-k2', maxContextSize: 100_000 },
+        k2: { provider: 'managed:xy-code', model: 'xycode-k2', maxContextSize: 100_000 },
       },
       contextUsage: 0,
       contextTokens: 0,
@@ -373,7 +373,7 @@ describe('UsagePanelComponent', () => {
         appState: {
           model: 'k2',
           availableModels: {
-            k2: { provider: 'managed:xy-code', model: 'kimi-k2', maxContextSize: 100_000 },
+            k2: { provider: 'managed:xy-code', model: 'xycode-k2', maxContextSize: 100_000 },
           },
           contextUsage: 0,
           contextTokens: 0,

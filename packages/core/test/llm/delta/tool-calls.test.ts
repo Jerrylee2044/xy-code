@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { openAIProtocol } from '#/llm/builtin/protocol/openai/index';
-import { xyCodeOpenAIProtocol } from '#/llm/builtin/provider/kimi/protocol';
+import { xyCodeOpenAIProtocol } from '#/llm/builtin/provider/xycode/protocol';
 import { createUserMessage, type ToolDescription } from '#/llm/message';
 
 import {
@@ -211,7 +211,7 @@ describe('OpenAI passthrough fields', () => {
       module: testModule({ model: otherModel, profile: { tools }, messages: followUpMessages }),
       endpoint,
     });
-    const xyCodeModel = { ...TEST_MODEL, spec: { ...TEST_MODEL.spec, provider: 'kimi', name: 'kimi-for-coding' } };
+    const xyCodeModel = { ...TEST_MODEL, spec: { ...TEST_MODEL.spec, provider: 'xycode', name: 'xycode-for-coding' } };
     await runGenerate(xyCodeOpenAIProtocol, {
       module: testModule({ model: xyCodeModel, profile: { tools }, messages: followUpMessages }),
       endpoint,

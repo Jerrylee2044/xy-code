@@ -17,7 +17,7 @@ function sha256(bytes: Buffer | string): string {
 
 describe('collectWebAssets', () => {
   it('collects web-dist files into deterministic SEA asset keys', async () => {
-    const appRoot = mkdtempSync(join(tmpdir(), 'kimi-web-assets-build-'));
+    const appRoot = mkdtempSync(join(tmpdir(), 'xycode-web-assets-build-'));
     try {
       mkdirSync(join(appRoot, 'web-dist', 'assets'), { recursive: true });
       writeFileSync(join(appRoot, 'web-dist', 'index.html'), '<div id="app"></div>\n');
@@ -57,7 +57,7 @@ describe('collectWebAssets', () => {
   });
 
   it('fails clearly when web-dist has not been built', async () => {
-    const appRoot = mkdtempSync(join(tmpdir(), 'kimi-web-assets-missing-'));
+    const appRoot = mkdtempSync(join(tmpdir(), 'xycode-web-assets-missing-'));
     try {
       await expect(collectWebAssets({ appRoot, target: 'test-target' })).rejects.toThrow(
         /XY Code web build output was not found/,
@@ -68,7 +68,7 @@ describe('collectWebAssets', () => {
   });
 
   it('keeps manifest JSON parseable and stable', async () => {
-    const appRoot = mkdtempSync(join(tmpdir(), 'kimi-web-assets-json-'));
+    const appRoot = mkdtempSync(join(tmpdir(), 'xycode-web-assets-json-'));
     try {
       mkdirSync(join(appRoot, 'web-dist'), { recursive: true });
       writeFileSync(join(appRoot, 'web-dist', 'index.html'), '<html></html>');

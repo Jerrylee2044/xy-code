@@ -426,7 +426,7 @@ describe('FlagService legacy tower migration', () => {
 
   beforeEach(() => {
     disposables = new DisposableStore();
-    tempDir = mkdtempSync(join(tmpdir(), 'kimi-legacy-tower-migration-'));
+    tempDir = mkdtempSync(join(tmpdir(), 'xycode-legacy-tower-migration-'));
   });
 
   afterEach(() => {
@@ -475,17 +475,17 @@ describe('FlagService legacy tower migration', () => {
     expect(existsSync(join(tempDir, 'config.toml'))).toBe(false);
 
     mkdirSync(join(tempDir, 'sessions'));
-    writeFileSync(join(tempDir, 'config.toml'), 'default_model = "kimi-k2"\n', 'utf8');
+    writeFileSync(join(tempDir, 'config.toml'), 'default_model = "xycode-k2"\n', 'utf8');
 
     const second = bootDiskFlags({ env: { [MASTER_ENV]: '1' }, profile: 'cli' });
     expect(second.startupTowerEnabled).toBe(false);
     await second.flags.ready;
-    expect(readFileSync(join(tempDir, 'config.toml'), 'utf8')).toBe('default_model = "kimi-k2"\n');
+    expect(readFileSync(join(tempDir, 'config.toml'), 'utf8')).toBe('default_model = "xycode-k2"\n');
   });
 
   it('migrates existing installations per profile via ConfigService while preserving comments and subsequent opt-outs', async () => {
     const configPath = join(tempDir, 'config.toml');
-    writeFileSync(configPath, '# user comment\ndefault_model = "kimi-k2"\n', 'utf8');
+    writeFileSync(configPath, '# user comment\ndefault_model = "xycode-k2"\n', 'utf8');
 
     const pendingRun = bootDiskFlags({ env: { [MASTER_ENV]: '0' } });
     await pendingRun.flags.ready;
@@ -518,17 +518,17 @@ describe('FlagService legacy tower migration', () => {
 
   it('respects explicit tower config and TOWER env overrides without rewriting config.toml', async () => {
     const configPath = join(tempDir, 'config.toml');
-    writeFileSync(configPath, 'default_model = "kimi-k2"\n', 'utf8');
+    writeFileSync(configPath, 'default_model = "xycode-k2"\n', 'utf8');
 
     const envOn = bootDiskFlags({ env: { [MASTER_ENV]: '1', [TOWER_FLAG_ENV]: '1' } });
     expect(envOn.startupTowerEnabled).toBe(true);
     await envOn.flags.ready;
-    expect(readFileSync(configPath, 'utf8')).toBe('default_model = "kimi-k2"\n');
+    expect(readFileSync(configPath, 'utf8')).toBe('default_model = "xycode-k2"\n');
 
     const nextRun = bootDiskFlags({ env: { [MASTER_ENV]: '1' } });
     expect(nextRun.startupTowerEnabled).toBe(false);
     await nextRun.flags.ready;
-    expect(readFileSync(configPath, 'utf8')).toBe('default_model = "kimi-k2"\n');
+    expect(readFileSync(configPath, 'utf8')).toBe('default_model = "xycode-k2"\n');
   });
 
   it('keeps tower active in memory without stamping when config.toml is invalid or symlinked, and recovers once fixed', async () => {
@@ -547,17 +547,17 @@ describe('FlagService legacy tower migration', () => {
 
     rmSync(configPath);
     const dotfileTarget = join(tempDir, 'dotfiles-config.toml');
-    writeFileSync(dotfileTarget, 'default_model = "kimi-k2"\n', 'utf8');
+    writeFileSync(dotfileTarget, 'default_model = "xycode-k2"\n', 'utf8');
     symlinkSync(dotfileTarget, configPath);
 
     const symlinked = bootDiskFlags({ env: { [MASTER_ENV]: '1' } });
     expect(symlinked.startupTowerEnabled).toBe(true);
     await symlinked.flags.ready;
     expect(lstatSync(configPath).isSymbolicLink()).toBe(true);
-    expect(readFileSync(dotfileTarget, 'utf8')).toBe('default_model = "kimi-k2"\n');
+    expect(readFileSync(dotfileTarget, 'utf8')).toBe('default_model = "xycode-k2"\n');
 
     rmSync(configPath);
-    writeFileSync(configPath, 'default_model = "kimi-k2"\n', 'utf8');
+    writeFileSync(configPath, 'default_model = "xycode-k2"\n', 'utf8');
     const fixed = bootDiskFlags({ env: { [MASTER_ENV]: '1' } });
     await fixed.flags.ready;
     expect(readFileSync(configPath, 'utf8')).toContain('tower = true');
@@ -565,7 +565,7 @@ describe('FlagService legacy tower migration', () => {
 
   it('aborts background writes cleanly if disposed before ConfigService.ready settles', async () => {
     const configPath = join(tempDir, 'config.toml');
-    writeFileSync(configPath, 'default_model = "kimi-k2"\n', 'utf8');
+    writeFileSync(configPath, 'default_model = "xycode-k2"\n', 'utf8');
 
     const run = bootDiskFlags({ env: { [MASTER_ENV]: '1' } });
     expect(run.startupTowerEnabled).toBe(true);
@@ -573,7 +573,7 @@ describe('FlagService legacy tower migration', () => {
     await run.flags.ready;
 
     expect(existsSync(join(tempDir, EXPERIMENTAL_MIGRATIONS_FILENAME))).toBe(false);
-    expect(readFileSync(configPath, 'utf8')).toBe('default_model = "kimi-k2"\n');
+    expect(readFileSync(configPath, 'utf8')).toBe('default_model = "xycode-k2"\n');
   });
 
   it('aligns ConfigChangedEvent experimental payload type with profile buckets', () => {

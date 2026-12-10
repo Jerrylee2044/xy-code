@@ -218,7 +218,7 @@ export function withReadMediaDetails(
 
 const CAPTION_CLOSING = '</system>';
 const TRAILING_ATTACHMENT_NOTICE_RE =
-  /(?:Original attachment saved at: ("(?:[^"\\\n]|\\.)*")\n)?Attachment reference: "kimi-file:\/\/([^"\n]+)"\nSession-relative attachment: "(?:[^"\\\n]|\\.)*"\nMIME: "((?:[^"\\\n]|\\.)*)"; size: (\d+) bytes[^\n]*$/;
+  /(?:Original attachment saved at: ("(?:[^"\\\n]|\\.)*")\n)?Attachment reference: "xycode-file:\/\/([^"\n]+)"\nSession-relative attachment: "(?:[^"\\\n]|\\.)*"\nMIME: "((?:[^"\\\n]|\\.)*)"; size: (\d+) bytes[^\n]*$/;
 const MCP_FILE_ID_RE = /^f_mcp_[0-9a-f]+$/;
 
 function trailingCaptionStart(trimmed: string): number {

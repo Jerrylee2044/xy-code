@@ -253,7 +253,7 @@ describe('app second-instance routing', () => {
     mocks.app.isPackaged = false;
     main();
 
-    expect(mocks.app.setAppUserModelId).toHaveBeenCalledWith('com.kimi.code.desktop.dev');
+    expect(mocks.app.setAppUserModelId).toHaveBeenCalledWith('com.xycode.code.desktop.dev');
   });
 
   it('does not start the official auto-updater from the custom build', async () => {
@@ -281,13 +281,13 @@ describe('app second-instance routing', () => {
   it('uses the Preview shell identity on Windows', () => {
     mocks.app.getVersion.mockReturnValue('0.0.25-preview.123.1.g12345678');
     main();
-    expect(mocks.app.setAppUserModelId).toHaveBeenCalledWith('com.kimi.code.desktop.preview');
+    expect(mocks.app.setAppUserModelId).toHaveBeenCalledWith('com.xycode.code.desktop.preview');
   });
 
   it('registers immediately and replays launches received before the window is ready', async () => {
     main();
 
-    expect(mocks.app.setAppUserModelId).toHaveBeenCalledWith('com.kimi.code.desktop');
+    expect(mocks.app.setAppUserModelId).toHaveBeenCalledWith('com.xycode.code.desktop');
     const onSecondInstance = mocks.listeners.get('second-instance');
     expect(onSecondInstance).toBeTypeOf('function');
     onSecondInstance?.({}, ['electron.exe', '--new-chat']);
@@ -343,12 +343,12 @@ describe('app second-instance routing', () => {
     expect(mocks.sendToRenderer).not.toHaveBeenCalled();
 
     onOpenUrl?.(event, 'xy-code://auth/success');
-    expect(mocks.sendToRenderer).toHaveBeenCalledWith('kimi:deep-link-auth', undefined);
+    expect(mocks.sendToRenderer).toHaveBeenCalledWith('xycode:deep-link-auth', undefined);
 
     mocks.sendToRenderer.mockClear();
     const onSecondInstance = mocks.listeners.get('second-instance');
     onSecondInstance?.({}, ['electron.exe', 'xy-code://auth/success']);
-    expect(mocks.sendToRenderer).toHaveBeenCalledWith('kimi:deep-link-auth', undefined);
+    expect(mocks.sendToRenderer).toHaveBeenCalledWith('xycode:deep-link-auth', undefined);
   });
 
   it('gates deep-link second instances through the whitelist (Windows/Linux argv)', async () => {

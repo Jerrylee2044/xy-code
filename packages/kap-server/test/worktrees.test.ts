@@ -103,9 +103,9 @@ describe('server-v2 session worktrees', () => {
     expect(worktree.setup.status).toBe('ready');
     expect(worktree.setup.commands_ran).toBe(1);
     expect(worktree.setup.ended_at).toBeDefined();
-    expect(worktree.branch).toMatch(/^kimi\/\d{4}-[0-9a-f]{4}$/);
+    expect(worktree.branch).toMatch(/^xycode\/\d{4}-[0-9a-f]{4}$/);
     const worktreeService = fixture.server.core.accessor.get(IWorktreeService);
-    expect(worktree.path).toBe(join(worktreeService.worktreesDir(root), worktree.branch!.slice('kimi/'.length)));
+    expect(worktree.path).toBe(join(worktreeService.worktreesDir(root), worktree.branch!.slice('xycode/'.length)));
     expect(worktree.base).toEqual({ ref: 'main', remote: false, commit: gitOutput(root, 'rev-parse', 'main') });
     expect(worktree.included_local_changes).toBe(false);
     expect(worktree.missing).toBeUndefined();
@@ -148,7 +148,7 @@ describe('server-v2 session worktrees', () => {
       method: 'POST',
       headers: {
         'content-type': 'application/json',
-        'x-kimi-caller-client-kind': 'desktop',
+        'x-xycode-caller-client-kind': 'desktop',
         [REMOTE_CONTROL_ACCESS_HEADER]: 'rc',
       },
       body: JSON.stringify({ workspace_root: root, worktree: { source_branch: 'main' } }),
@@ -609,7 +609,7 @@ describe('server-v2 session worktrees', () => {
     const created = ((await (
       await authedFetch(fixture.server, base, '/api/v1/sessions', {
         method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-kimi-caller-client-kind': 'vscode' },
+        headers: { 'content-type': 'application/json', 'x-xycode-caller-client-kind': 'vscode' },
         body: JSON.stringify({
           workspace_id: workspaceId,
           worktree: { source_branch: 'main', use_remote: true },
@@ -622,7 +622,7 @@ describe('server-v2 session worktrees', () => {
     const held = (await (
       await authedFetch(fixture.server, base, `/api/v1/sessions/${created.id}/prompts`, {
         method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-kimi-caller-client-kind': 'desktop' },
+        headers: { 'content-type': 'application/json', 'x-xycode-caller-client-kind': 'desktop' },
         body: JSON.stringify({ content: [{ type: 'text', text: 'from desktop' }] }),
       })
     ).json()) as Envelope<{ status: string }>;
@@ -1040,12 +1040,12 @@ describe('server-v2 session worktree recovery', () => {
     const { root, workspaceId } = await project('interrupted');
     const ready = await settledWorktree(workspaceId);
     const leftoverPath = join(fixture.home, 'worktrees', 'interrupted', 'left-over');
-    gitOutput(root, 'worktree', 'add', '-q', '-b', 'kimi/left-over', leftoverPath);
+    gitOutput(root, 'worktree', 'add', '-q', '-b', 'xycode/left-over', leftoverPath);
     const plain = await post<Session>('/sessions', { workspace_id: workspaceId });
     await forceRunning(
       plain.data.id,
       { ...ready.worktree!.setup, steps: [{ kind: 'create', state: 'running' }] },
-      { repo_root: root, pending: { path: leftoverPath, branch: 'kimi/left-over' } },
+      { repo_root: root, pending: { path: leftoverPath, branch: 'xycode/left-over' } },
     );
 
     await recoveryService().recoverInterrupted();
@@ -1057,7 +1057,7 @@ describe('server-v2 session worktree recovery', () => {
       steps: [{ kind: 'create', state: 'stopped' }],
     });
     expect(existsSync(leftoverPath)).toBe(false);
-    expect(gitOutput(root, 'branch', '--list', 'kimi/left-over')).toBe('');
+    expect(gitOutput(root, 'branch', '--list', 'xycode/left-over')).toBe('');
     expect((await get<Session>(`/sessions/${ready.id}`)).data.worktree?.setup.status).toBe('ready');
     expect((await stored(plain.data.id))?.pending).toBeUndefined();
 

@@ -35,7 +35,7 @@ interface ServerAddress {
 
 function startServerProcess(home: TestHome, account: XYCodeAccount | undefined, port: string, workspaceTrust: SurfaceLaunch['workspaceTrust']): Promise<TerminalProcess> {
   return TerminalProcess.start({
-    label: 'kimi web',
+    label: 'xycode web',
     command: xyCodeCliCommand(),
     args: ['web', '--port', port, '--no-open'],
     cwd: home.workspace,
@@ -79,18 +79,18 @@ class WebDriver extends PageDriver {
   }
 
   async stopServer(): Promise<void> {
-    if (this.stopped) throw new Error(`stopServer() found kimi web already stopped; start it again with startServer().\n${this.describe()}`);
+    if (this.stopped) throw new Error(`stopServer() found xycode web already stopped; start it again with startServer().\n${this.describe()}`);
     if (this.server.exited) throw new Error(`The web server exited before the user stopped it.\n${this.describe()}`);
     if (!(await this.idle())) {
-      throw new Error(`stopServer() needs an idle product: a user lets the turn end, or stops it, and answers any approval before stopping kimi web.\n${this.describe()}`);
+      throw new Error(`stopServer() needs an idle product: a user lets the turn end, or stops it, and answers any approval before stopping xycode web.\n${this.describe()}`);
     }
-    this.assertKeepablePort('stopServer() would bring kimi web back with startServer()');
+    this.assertKeepablePort('stopServer() would bring xycode web back with startServer()');
     await this.interruptServer('stopServer()');
     this.stopped = true;
   }
 
   async startServer(): Promise<void> {
-    if (!this.stopped) throw new Error(`startServer() found kimi web still running on port ${this.port}; stop it first with stopServer().\n${this.describe()}`);
+    if (!this.stopped) throw new Error(`startServer() found xycode web still running on port ${this.port}; stop it first with stopServer().\n${this.describe()}`);
     const reconnected = this.watchReconnect();
     this.stoppedServers.push(this.server);
     this.server = await startServerProcess(this.home, this.account, this.port, this.workspaceTrust);
@@ -98,13 +98,13 @@ class WebDriver extends PageDriver {
     const { port } = await addressOf(this.server);
     if (port !== this.port) {
       throw new Error(
-        `startServer() started kimi web on port ${port} instead of ${this.port}, so the open page cannot reach it. Another process probably took the port.\n${this.describe()}`,
+        `startServer() started xycode web on port ${port} instead of ${this.port}, so the open page cannot reach it. Another process probably took the port.\n${this.describe()}`,
       );
     }
     try {
-      await until('the open page to reconnect to kimi web', () => (reconnected() ? true : undefined), { timeoutMs: TIMEOUTS.server });
+      await until('the open page to reconnect to xycode web', () => (reconnected() ? true : undefined), { timeoutMs: TIMEOUTS.server });
     } catch (cause) {
-      throw new Error(`startServer() started kimi web again, but the open page did not reconnect to it by itself; a user would have to reload the page.\n${this.describe()}`, {
+      throw new Error(`startServer() started xycode web again, but the open page did not reconnect to it by itself; a user would have to reload the page.\n${this.describe()}`, {
         cause,
       });
     }
@@ -175,7 +175,7 @@ class WebDriver extends PageDriver {
 
   private serverGone(when: string): string {
     return this.stopped
-      ? `kimi web was still stopped ${when}; start it again with startServer().`
+      ? `xycode web was still stopped ${when}; start it again with startServer().`
       : `The web server exited ${when}.`;
   }
 
@@ -194,10 +194,10 @@ class WebDriver extends PageDriver {
     try {
       exit = await until('the web server to exit', () => this.server.exit(), { timeoutMs: TIMEOUTS.wait });
     } catch (cause) {
-      throw new Error(`${who} did not see kimi web exit after the user pressed Ctrl+C in its terminal.\n${this.describe()}`, { cause });
+      throw new Error(`${who} did not see xycode web exit after the user pressed Ctrl+C in its terminal.\n${this.describe()}`, { cause });
     }
     if (exit.code !== 0) {
-      throw new Error(`kimi web exited with code ${String(exit.code)} and signal ${String(exit.signal)} after the user pressed Ctrl+C in its terminal.\n${this.describe()}`);
+      throw new Error(`xycode web exited with code ${String(exit.code)} and signal ${String(exit.signal)} after the user pressed Ctrl+C in its terminal.\n${this.describe()}`);
     }
   }
 

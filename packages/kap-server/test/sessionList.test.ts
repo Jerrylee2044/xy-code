@@ -247,7 +247,7 @@ describe('server /api/v1/sessions list', () => {
   let base: string;
 
   beforeAll(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v1-sessions-list-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v1-sessions-list-'));
     await bootSeeded();
   });
 
@@ -696,7 +696,7 @@ describe('server /api/v1/sessions list', () => {
   });
 
   it('routes session git by environment even when local and remote cwds collide', async () => {
-    const remoteRepo = await mkdtemp(join(tmpdir(), 'kimi-v1-session-git-remote-'));
+    const remoteRepo = await mkdtemp(join(tmpdir(), 'xycode-v1-session-git-remote-'));
     const remoteSummary: SessionSummary = {
       id: 'remote-git',
       workspaceId: WS_A,
@@ -753,7 +753,7 @@ describe('server /api/v1/sessions list', () => {
   }, 15000);
 
   it('does not cache remote git while its environment is not ready', async () => {
-    const remoteRepo = await mkdtemp(join(tmpdir(), 'kimi-v1-session-git-pending-'));
+    const remoteRepo = await mkdtemp(join(tmpdir(), 'xycode-v1-session-git-pending-'));
     const remoteSummary: SessionSummary = {
       id: 'remote-pending',
       workspaceId: WS_A,
@@ -1111,7 +1111,7 @@ describe('server /api/v1/sessions batch archive/restore', () => {
   let base: string;
 
   beforeAll(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v1-sessions-batch-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v1-sessions-batch-'));
     server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,
       host: '127.0.0.1',

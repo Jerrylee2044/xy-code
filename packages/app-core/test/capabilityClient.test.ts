@@ -21,7 +21,7 @@ function envelope(data: unknown, status = 200): Response {
 }
 
 const wireCapability = {
-  id: 'kimi-cu',
+  id: 'xycode-cu',
   display_name: 'XYCode Computer Use',
   description: 'macOS GUI automation',
   supported: true,
@@ -47,7 +47,7 @@ describe('DaemonXYCodeWebApi capabilities', () => {
     expect(url).toBe('http://test.local/api/v1/capabilities');
     expect(init.method).toBe('GET');
     expect(result).toHaveLength(1);
-    expect(result[0]).toMatchObject({ id: 'kimi-cu', state: 'partial', version: '0.4.18' });
+    expect(result[0]).toMatchObject({ id: 'xycode-cu', state: 'partial', version: '0.4.18' });
   });
 
   it('listCapabilities tolerates a missing capabilities field', async () => {
@@ -59,10 +59,10 @@ describe('DaemonXYCodeWebApi capabilities', () => {
     const fetchMock = vi.fn().mockResolvedValue(envelope(wireCapability));
     vi.stubGlobal('fetch', fetchMock);
 
-    const result = await makeApi().getCapability('kimi-cu');
+    const result = await makeApi().getCapability('xycode-cu');
 
     const [url] = fetchMock.mock.calls[0] as [string];
-    expect(url).toBe('http://test.local/api/v1/capabilities/kimi-cu');
+    expect(url).toBe('http://test.local/api/v1/capabilities/xycode-cu');
     expect(result.steps).toHaveLength(2);
   });
 
@@ -71,10 +71,10 @@ describe('DaemonXYCodeWebApi capabilities', () => {
     const fetchMock = vi.fn().mockResolvedValue(envelope(installing));
     vi.stubGlobal('fetch', fetchMock);
 
-    const result = await makeApi().installCapability('kimi-cu');
+    const result = await makeApi().installCapability('xycode-cu');
 
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
-    expect(url).toBe('http://test.local/api/v1/capabilities/kimi-cu:install');
+    expect(url).toBe('http://test.local/api/v1/capabilities/xycode-cu:install');
     expect(init.method).toBe('POST');
     expect(result.install).toEqual({ running: true, step: 'plugin' });
   });
@@ -82,7 +82,7 @@ describe('DaemonXYCodeWebApi capabilities', () => {
   it('sends explicit consent to stop running processes', async () => {
     const fetchMock = vi.fn().mockResolvedValue(envelope(wireCapability));
     vi.stubGlobal('fetch', fetchMock);
-    await makeApi().installCapability('kimi-cu', { stopRunningProcesses: true });
+    await makeApi().installCapability('xycode-cu', { stopRunningProcesses: true });
     const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     expect(JSON.parse(init.body as string)).toEqual({ stop_running_processes: true });
   });
@@ -102,10 +102,10 @@ describe('DaemonXYCodeWebApi capabilities', () => {
     vi.stubGlobal('fetch', fetchMock);
     const timeout = vi.spyOn(AbortSignal, 'timeout');
 
-    const result = await makeApi().requestCapabilityPermissions('kimi-cu');
+    const result = await makeApi().requestCapabilityPermissions('xycode-cu');
 
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
-    expect(url).toBe('http://test.local/api/v1/capabilities/kimi-cu:request-permissions');
+    expect(url).toBe('http://test.local/api/v1/capabilities/xycode-cu:request-permissions');
     expect(init.method).toBe('POST');
     expect(init.signal).toBeDefined();
     expect(timeout).toHaveBeenCalledOnce();
@@ -121,7 +121,7 @@ describe('DaemonXYCodeWebApi capabilities', () => {
         new Response(
           JSON.stringify({
             code: 40923,
-            msg: 'Capability "kimi-cu" is not supported on linux/x64',
+            msg: 'Capability "xycode-cu" is not supported on linux/x64',
             data: null,
             request_id: 'req_t',
           }),
@@ -131,7 +131,7 @@ describe('DaemonXYCodeWebApi capabilities', () => {
     );
 
     const error = await makeApi()
-      .installCapability('kimi-cu')
+      .installCapability('xycode-cu')
       .catch((e: unknown) => e);
     expect(error).toBeInstanceOf(DaemonApiError);
     expect((error as DaemonApiError).code).toBe(40923);

@@ -53,7 +53,7 @@ function fakeWebAssets(files: Record<string, string>): {
 
 describe('web assets', () => {
   it('extracts embedded web assets into a web-dist cache directory', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'kimi-web-assets-runtime-'));
+    const dir = mkdtempSync(join(tmpdir(), 'xycode-web-assets-runtime-'));
     try {
       const { manifest, source } = fakeWebAssets({
         'index.html': '<div id="app"></div>\n',
@@ -79,7 +79,7 @@ describe('web assets', () => {
   });
 
   it('repairs corrupted extracted files on the next lookup', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'kimi-web-assets-repair-'));
+    const dir = mkdtempSync(join(tmpdir(), 'xycode-web-assets-repair-'));
     try {
       const { manifest, source } = fakeWebAssets({
         'index.html': '<html></html>',

@@ -49,7 +49,7 @@ export function decideNavigation(currentUrl: string, targetUrl: string): LinkAct
 }
 
 export function reportExternalLinkFailure(url: string, error: unknown): void {
-  log.error(`[kimi-desktop] external link open failed: ${redactUrlForLog(url)}`, error);
+  log.error(`[xycode-desktop] external link open failed: ${redactUrlForLog(url)}`, error);
   showFailureFeedback(
     'external-link',
     { title: '无法打开链接', detail: '系统未能调起浏览器，请复制链接后手动打开', ok: '确定', copyLink: '复制链接' },

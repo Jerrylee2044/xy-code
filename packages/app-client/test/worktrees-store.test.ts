@@ -126,7 +126,7 @@ describe('worktree removal queue', () => {
     store.enqueueRemovals([{ path: '/wt/a', deleteBranch: true }, { path: '/wt/b' }]);
 
     expect(store.removals.map((entry) => [entry.path, entry.state])).toEqual([['/wt/a', 'deleting'], ['/wt/b', 'waiting']]);
-    expect(store.removals[0]).toMatchObject({ name: 'a', branch: 'kimi/a', deleteBranch: true });
+    expect(store.removals[0]).toMatchObject({ name: 'a', branch: 'xycode/a', deleteBranch: true });
     expect(api.removeWorktree).toHaveBeenCalledExactlyOnceWith({ path: '/wt/a', deleteBranch: true });
 
     first.resolve({ removed: true, branchDeleted: true });
@@ -228,7 +228,7 @@ describe('worktree removal queue', () => {
 
     expect(store.removalFor('/wt/a')).toMatchObject({
       name: 'a',
-      branch: 'kimi/a',
+      branch: 'xycode/a',
       state: 'failed',
       reason: 'in_use',
       output: 'Directory not empty',

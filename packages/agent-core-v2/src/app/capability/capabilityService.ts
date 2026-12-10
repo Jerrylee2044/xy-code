@@ -80,8 +80,8 @@ export class CapabilityService extends Disposable implements ICapabilityService 
         resolveRegion: () => regions.getRegionAsync(),
       };
       this.entries = new Map<CapabilityId, CapabilityEntry>([
-        ['kimi-cu', createXYCodeCuEntry(ctx)],
-        ['kimi-webbridge', createXYCodeWebbridgeEntry(ctx)],
+        ['xycode-cu', createXYCodeCuEntry(ctx)],
+        ['xycode-webbridge', createXYCodeWebbridgeEntry(ctx)],
       ]);
     }
   }

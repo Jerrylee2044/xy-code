@@ -21,17 +21,17 @@ function setWindowLocationWithSession(search: string, session: Record<string, st
   });
 }
 
-describe('kimi_origin query injection (desktop app:// renderer)', () => {
+describe('xycode_origin query injection (desktop app:// renderer)', () => {
   it('readXYCodeApiConfig prefers the injected origin over env', () => {
     vi.stubEnv('VITE_XY_CODE_SERVER_HTTP_URL', 'http://10.0.0.5:9999');
-    setWindowLocation('?kimi_origin=http%3A%2F%2F127.0.0.1%3A4242');
+    setWindowLocation('?xycode_origin=http%3A%2F%2F127.0.0.1%3A4242');
 
     expect(readXYCodeApiConfig().serverHttpUrl).toBe('http://127.0.0.1:4242');
   });
 
   it('serverEndpointLabel reflects the injected origin', () => {
     vi.stubEnv('VITE_XY_CODE_SERVER_HTTP_URL', '');
-    setWindowLocation('?kimi_origin=http%3A%2F%2F127.0.0.1%3A4242');
+    setWindowLocation('?xycode_origin=http%3A%2F%2F127.0.0.1%3A4242');
 
     const env = import.meta.env as { DEV: boolean };
     const prevDev = env.DEV;
@@ -43,7 +43,7 @@ describe('kimi_origin query injection (desktop app:// renderer)', () => {
     }
   });
 
-  it('falls back to VITE_XY_CODE_SERVER_HTTP_URL when no kimi_origin is present', () => {
+  it('falls back to VITE_XY_CODE_SERVER_HTTP_URL when no xycode_origin is present', () => {
     vi.stubEnv('VITE_XY_CODE_SERVER_HTTP_URL', 'http://10.0.0.5:9999');
     setWindowLocation('');
 
@@ -53,28 +53,28 @@ describe('kimi_origin query injection (desktop app:// renderer)', () => {
 
   it('survives a reload that dropped the query string (sessionStorage cache)', () => {
     const session: Record<string, string> = {};
-    setWindowLocationWithSession('?kimi_origin=http%3A%2F%2F127.0.0.1%3A4242', session);
+    setWindowLocationWithSession('?xycode_origin=http%3A%2F%2F127.0.0.1%3A4242', session);
     expect(readXYCodeApiConfig().serverHttpUrl).toBe('http://127.0.0.1:4242');
-    expect(session['kimi-desktop-server-origin']).toBe('http://127.0.0.1:4242');
+    expect(session['xycode-desktop-server-origin']).toBe('http://127.0.0.1:4242');
     setWindowLocationWithSession('', session);
     expect(readXYCodeApiConfig().serverHttpUrl).toBe('http://127.0.0.1:4242');
   });
 
   it('a fresh launch query overwrites the stored origin', () => {
     const session: Record<string, string> = {
-      'kimi-desktop-server-origin': 'http://127.0.0.1:1111',
+      'xycode-desktop-server-origin': 'http://127.0.0.1:1111',
     };
-    setWindowLocationWithSession('?kimi_origin=http%3A%2F%2F127.0.0.1%3A2222', session);
+    setWindowLocationWithSession('?xycode_origin=http%3A%2F%2F127.0.0.1%3A2222', session);
     expect(readXYCodeApiConfig().serverHttpUrl).toBe('http://127.0.0.1:2222');
-    expect(session['kimi-desktop-server-origin']).toBe('http://127.0.0.1:2222');
+    expect(session['xycode-desktop-server-origin']).toBe('http://127.0.0.1:2222');
   });
 });
 
 describe('UI preferences server key', () => {
   it('stays the same for the embedded server whatever port it got this launch', () => {
-    setWindowLocation('?kimi_origin=http%3A%2F%2F127.0.0.1%3A4242&kimi_embedded=1');
+    setWindowLocation('?xycode_origin=http%3A%2F%2F127.0.0.1%3A4242&xycode_embedded=1');
     const first = uiPreferencesServerKey();
-    setWindowLocation('?kimi_origin=http%3A%2F%2F127.0.0.1%3A5353&kimi_embedded=1');
+    setWindowLocation('?xycode_origin=http%3A%2F%2F127.0.0.1%3A5353&xycode_embedded=1');
 
     expect(first).toBe(EMBEDDED_UI_PREFERENCES_KEY);
     expect(uiPreferencesServerKey()).toBe(first);
@@ -82,7 +82,7 @@ describe('UI preferences server key', () => {
 
   it('keeps the embedded key after a reload that dropped the query string', () => {
     const session: Record<string, string> = {};
-    setWindowLocationWithSession('?kimi_origin=http%3A%2F%2F127.0.0.1%3A4242&kimi_embedded=1', session);
+    setWindowLocationWithSession('?xycode_origin=http%3A%2F%2F127.0.0.1%3A4242&xycode_embedded=1', session);
     uiPreferencesServerKey();
     setWindowLocationWithSession('', session);
 
@@ -91,9 +91,9 @@ describe('UI preferences server key', () => {
 
   it('uses the server address for an external server, even after an embedded launch in this window', () => {
     const session: Record<string, string> = {};
-    setWindowLocationWithSession('?kimi_origin=http%3A%2F%2F127.0.0.1%3A4242&kimi_embedded=1', session);
+    setWindowLocationWithSession('?xycode_origin=http%3A%2F%2F127.0.0.1%3A4242&xycode_embedded=1', session);
     uiPreferencesServerKey();
-    setWindowLocationWithSession('?kimi_origin=https%3A%2F%2Fremote.example.com', session);
+    setWindowLocationWithSession('?xycode_origin=https%3A%2F%2Fremote.example.com', session);
 
     expect(uiPreferencesServerKey()).toBe('https://remote.example.com');
     setWindowLocationWithSession('', session);

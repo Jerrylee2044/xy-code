@@ -7,7 +7,7 @@ const root = fileURLToPath(new URL('./src/renderer', import.meta.url));
 const outDir = fileURLToPath(new URL('./desktop-dist', import.meta.url));
 
 const iconsDir = fileURLToPath(
-  new URL('./src/icons/kimi', import.meta.resolve('@xy-code/app-ui/package.json')),
+  new URL('./src/icons/xycode', import.meta.resolve('@xy-code/app-ui/package.json')),
 );
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf-8')) as {

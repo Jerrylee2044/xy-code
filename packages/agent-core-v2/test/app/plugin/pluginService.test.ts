@@ -168,7 +168,7 @@ describe('PluginService (plugin boundary)', () => {
   const createdDirs: string[] = [];
 
   async function makeHome(): Promise<string> {
-    const home = await mkdtemp(path.join(tmpdir(), 'kimi-home-'));
+    const home = await mkdtemp(path.join(tmpdir(), 'xycode-home-'));
     createdDirs.push(home);
     return home;
   }
@@ -1009,7 +1009,7 @@ describe('PluginService (plugin boundary)', () => {
       stubProviderService({
         [XY_CODE_PROVIDER_NAME]: {
           baseUrl: 'https://api.example.test/',
-          oauth: { storage: 'file', key: 'kimi', oauthHost: 'https://auth.example.test' },
+          oauth: { storage: 'file', key: 'xycode', oauthHost: 'https://auth.example.test' },
         },
       }),
     );
@@ -1051,7 +1051,7 @@ describe('PluginService (plugin boundary)', () => {
       stubProviderService({
         [XY_CODE_PROVIDER_NAME]: {
           baseUrl: 'https://api.example.test/',
-          oauth: { storage: 'file', key: 'kimi', oauthHost: 'https://auth.example.test' },
+          oauth: { storage: 'file', key: 'xycode', oauthHost: 'https://auth.example.test' },
         },
       }),
     );
@@ -1118,7 +1118,7 @@ describe('PluginService (plugin boundary)', () => {
       await readyAccessed.promise;
       providerConfigs[XY_CODE_PROVIDER_NAME] = {
         baseUrl: 'https://ready.example.test/',
-        oauth: { storage: 'file', key: 'kimi', oauthHost: 'https://auth.ready.example.test' },
+        oauth: { storage: 'file', key: 'xycode', oauthHost: 'https://auth.ready.example.test' },
       };
       readyGate.resolve(undefined);
 
@@ -1143,7 +1143,7 @@ describe('PluginService (plugin boundary)', () => {
       stubProviderService({
         [XY_CODE_PROVIDER_NAME]: {
           baseUrl: 'https://api.example.test',
-          oauth: { storage: 'file', key: 'kimi', oauthHost: 'https://auth.example.test' },
+          oauth: { storage: 'file', key: 'xycode', oauthHost: 'https://auth.example.test' },
         },
       }),
       {
@@ -1247,7 +1247,7 @@ describe('PluginService (plugin boundary)', () => {
     }
   });
 
-  it('does not inject managed env when neither env nor the kimi provider supplies it', async () => {
+  it('does not inject managed env when neither env nor the xycode provider supplies it', async () => {
     const home = await makeHome();
     await writeValidInstalledFile(home);
     const host = makeHost(home);

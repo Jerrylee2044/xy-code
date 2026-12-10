@@ -126,7 +126,7 @@ watch(
 function beginAnswer(response: AppSessionRatingResponse): void {
   const rootEl = root.value;
   focusUndoAfterFlight = rootEl !== null && rootEl.contains(document.activeElement);
-  const face = rootEl?.querySelector(`.sr-face[data-response="${response}"] .kimi-face`);
+  const face = rootEl?.querySelector(`.sr-face[data-response="${response}"] .xycode-face`);
   const question = rootEl?.querySelector('.sr-question');
   if (!rootEl || !face || !question || reducedMotion()) {
     stage.value = 'result';
@@ -162,7 +162,7 @@ function fly(from: DOMRect, questionRect: DOMRect, questionText: string): void {
   };
   void nextTick(() => {
     if (!flying.value || !root.value) return;
-    const glyph = root.value.querySelector('.sr-chosen .kimi-face');
+    const glyph = root.value.querySelector('.sr-chosen .xycode-face');
     if (glyph instanceof SVGElement) {
       const to = glyph.getBoundingClientRect();
       const dx = from.left - to.left;
@@ -327,7 +327,7 @@ function onKeydown(event: KeyboardEvent): void {
           :data-response="response"
           @click="choose(response)"
         >
-          <svg class="kimi-face" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="xycode-face" viewBox="0 0 24 24" aria-hidden="true">
             <rect class="kf-head" x="2.5" y="5.5" width="19" height="13" rx="4.5" />
             <path class="kf-eye" :d="EYES[response][0]" />
             <path class="kf-eye" :d="EYES[response][1]" />
@@ -338,7 +338,7 @@ function onKeydown(event: KeyboardEvent): void {
     <template v-else-if="chosen">
       <span class="sr-chosen" :aria-label="t(LABEL_KEYS[chosen])">
         <svg
-          class="kimi-face"
+          class="xycode-face"
           :class="{ solid: !flying, flying, land: landing, blink: blinking }"
           viewBox="0 0 24 24"
           aria-hidden="true"
@@ -446,7 +446,7 @@ function onKeydown(event: KeyboardEvent): void {
   transform: scale(0.82);
 }
 
-.session-rating.picking .sr-face.picked .kimi-face {
+.session-rating.picking .sr-face.picked .xycode-face {
   color: var(--color-accent);
 }
 
@@ -465,7 +465,7 @@ function onKeydown(event: KeyboardEvent): void {
   transform: translateX(8px);
 }
 
-.kimi-face {
+.xycode-face {
   display: block;
   width: 20px;
   height: 20px;
@@ -495,7 +495,7 @@ function onKeydown(event: KeyboardEvent): void {
   transition: stroke 220ms var(--ease-out);
 }
 
-.armed .sr-face:hover .kimi-face {
+.armed .sr-face:hover .xycode-face {
   color: var(--color-accent);
   transform: translateY(-1px);
 }
@@ -504,28 +504,28 @@ function onKeydown(event: KeyboardEvent): void {
   fill: var(--color-accent-soft);
 }
 
-.kimi-face.flying {
+.xycode-face.flying {
   color: var(--color-accent);
 }
 
-.kimi-face.flying .kf-head {
+.xycode-face.flying .kf-head {
   fill: var(--color-bg);
 }
 
-.kimi-face.solid {
+.xycode-face.solid {
   color: var(--color-accent);
 }
 
-.kimi-face.solid .kf-head {
+.xycode-face.solid .kf-head {
   fill: currentColor;
 }
 
-.kimi-face.solid .kf-eye {
+.xycode-face.solid .kf-eye {
   stroke: var(--color-text-on-accent);
   stroke-width: 1.5;
 }
 
-.kimi-face.land {
+.xycode-face.land {
   animation: sr-land 480ms cubic-bezier(0.3, 1.5, 0.5, 1);
 }
 
@@ -536,7 +536,7 @@ function onKeydown(event: KeyboardEvent): void {
   100% { transform: scale(1); }
 }
 
-.kimi-face.blink .kf-eye {
+.xycode-face.blink .kf-eye {
   animation: sr-blink 260ms ease-in-out;
 }
 
@@ -598,8 +598,8 @@ function onKeydown(event: KeyboardEvent): void {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .kimi-face.land,
-  .kimi-face.blink .kf-eye,
+  .xycode-face.land,
+  .xycode-face.blink .kf-eye,
   .sr-burst {
     animation: none;
     display: none;

@@ -4,7 +4,7 @@ import type { AppApprovalRequest, AppQuestionRequest } from '@xy-code/app-core/a
 import { applyRecordDiff } from '@xy-code/app-core/client';
 import { clientPinia } from './pinia';
 
-export const useApprovalsStore = defineStore('kimi.approvals', () => {
+export const useApprovalsStore = defineStore('xycode.approvals', () => {
   const approvalsBySession = ref<Record<string, AppApprovalRequest[]>>({});
   const questionsBySession = ref<Record<string, AppQuestionRequest[]>>({});
   const pendingApprovalActions = ref<Record<string, true>>({});

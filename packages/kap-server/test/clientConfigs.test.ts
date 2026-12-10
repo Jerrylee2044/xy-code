@@ -53,7 +53,7 @@ describe('fetchClientConfig', () => {
         name: MODEL_SWITCH_CONFIRM_CONFIG_NAME,
         config: {
           enable: true,
-          rules: [{ session_type: 'old', from: 'kimi-k2.5', to: 'kimi-k3', hint: { en: 'heads-up', zh: '注意' } }],
+          rules: [{ session_type: 'old', from: 'xycode-k2.5', to: 'xycode-k3', hint: { en: 'heads-up', zh: '注意' } }],
         },
       }),
     );
@@ -64,7 +64,7 @@ describe('fetchClientConfig', () => {
     );
     expect(config).toEqual({
       enable: true,
-      rules: [{ session_type: 'old', from: 'kimi-k2.5', to: 'kimi-k3', hint: { en: 'heads-up', zh: '注意' } }],
+      rules: [{ session_type: 'old', from: 'xycode-k2.5', to: 'xycode-k3', hint: { en: 'heads-up', zh: '注意' } }],
     });
     expect(fetchImpl).toHaveBeenCalledTimes(1);
     const [url, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
@@ -196,7 +196,7 @@ describe('server-v2 GET /api/v1/client-configs/{name}', () => {
   let base: string;
 
   beforeEach(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-client-configs-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-client-configs-'));
     cloud = await startXYCodeServices();
   });
 

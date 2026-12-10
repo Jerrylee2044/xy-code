@@ -5,7 +5,7 @@ import { registerMigrateCommand } from '#/migration/command';
 
 describe('registerMigrateCommand', () => {
   it('adds a migrate subcommand with --run and --config-only options', () => {
-    const program = new Command('kimi');
+    const program = new Command('xycode');
     registerMigrateCommand(program, () => {});
     const sub = program.commands.find((c) => c.name() === 'migrate');
     expect(sub).toBeDefined();
@@ -15,7 +15,7 @@ describe('registerMigrateCommand', () => {
   });
 
   it('invokes the host handler with both flags false by default', () => {
-    const program = new Command('kimi');
+    const program = new Command('xycode');
     const onMigrate = vi.fn();
     registerMigrateCommand(program, onMigrate);
     program.parse(['migrate'], { from: 'user' });
@@ -23,7 +23,7 @@ describe('registerMigrateCommand', () => {
   });
 
   it('parses --run and --config-only', () => {
-    const program = new Command('kimi');
+    const program = new Command('xycode');
     const onMigrate = vi.fn();
     registerMigrateCommand(program, onMigrate);
     program.parse(['migrate', '--run', '--config-only'], { from: 'user' });
@@ -31,7 +31,7 @@ describe('registerMigrateCommand', () => {
   });
 
   it('is not shadowed by a same-named parent option', () => {
-    const program = new Command('kimi');
+    const program = new Command('xycode');
     program.option('--yes', 'legacy alias', false);
     program.option('-y, --yolo', 'yolo', false);
     const onMigrate = vi.fn();

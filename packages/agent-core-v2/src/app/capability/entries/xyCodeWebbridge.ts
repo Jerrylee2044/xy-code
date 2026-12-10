@@ -23,9 +23,9 @@ import type {
 } from '../types';
 import type { CapabilityEntryContext } from './context';
 
-const PLUGIN_ID = 'kimi-browser-extension';
-const LEGACY_PLUGIN_ID = 'kimi-webbridge';
-const PLUGIN_ZIP_PATH = 'plugins/official/kimi-webbridge.zip';
+const PLUGIN_ID = 'xycode-browser-extension';
+const LEGACY_PLUGIN_ID = 'xycode-webbridge';
+const PLUGIN_ZIP_PATH = 'plugins/official/xycode-webbridge.zip';
 const BINARY_CDN_PATH = 'webbridge/latest/releases';
 const DEFAULT_DAEMON_BASE_URL = 'http://127.0.0.1:10086';
 const STATUS_TIMEOUT_MS = 1_500;
@@ -41,38 +41,38 @@ interface DaemonStatus {
 
 function binaryAssetName(platform: NodeJS.Platform, arch: string): string | undefined {
   if (platform === 'darwin') {
-    if (arch === 'arm64') return 'kimi-webbridge-darwin-arm64';
-    if (arch === 'x64') return 'kimi-webbridge-darwin-amd64';
+    if (arch === 'arm64') return 'xycode-webbridge-darwin-arm64';
+    if (arch === 'x64') return 'xycode-webbridge-darwin-amd64';
     return undefined;
   }
   if (platform === 'linux') {
-    if (arch === 'arm64') return 'kimi-webbridge-linux-arm64';
-    if (arch === 'x64') return 'kimi-webbridge-linux-amd64';
+    if (arch === 'arm64') return 'xycode-webbridge-linux-arm64';
+    if (arch === 'x64') return 'xycode-webbridge-linux-amd64';
     return undefined;
   }
-  if (platform === 'win32' && arch === 'x64') return 'kimi-webbridge-windows-amd64.exe';
+  if (platform === 'win32' && arch === 'x64') return 'xycode-webbridge-windows-amd64.exe';
   return undefined;
 }
 
 export function createXYCodeWebbridgeEntry(ctx: CapabilityEntryContext): CapabilityEntry {
   const baseUrl = ctx.webbridgeBaseUrl ?? DEFAULT_DAEMON_BASE_URL;
-  const binDir = path.join(ctx.userHomeDir, '.kimi-webbridge', 'bin');
-  const binName = ctx.platform === 'win32' ? 'kimi-webbridge.exe' : 'kimi-webbridge';
+  const binDir = path.join(ctx.userHomeDir, '.xycode-webbridge', 'bin');
+  const binName = ctx.platform === 'win32' ? 'xycode-webbridge.exe' : 'xycode-webbridge';
   const binPath = path.join(binDir, binName);
   const userSourceSkillDirs = [
     {
       label: 'xy-code',
-      path: path.join(ctx.xyCodeHomeDir, 'skills', 'kimi-webbridge'),
+      path: path.join(ctx.xyCodeHomeDir, 'skills', 'xycode-webbridge'),
     },
     {
       label: 'agents',
-      path: path.join(ctx.userHomeDir, '.agents', 'skills', 'kimi-webbridge'),
+      path: path.join(ctx.userHomeDir, '.agents', 'skills', 'xycode-webbridge'),
     },
   ];
   const standaloneSkillBackupDir = path.join(
     ctx.xyCodeHomeDir,
     'backups',
-    'kimi-webbridge-skills',
+    'xycode-webbridge-skills',
   );
   const supported = binaryAssetName(ctx.platform, ctx.arch) !== undefined;
   let standaloneSkillBackupPath: string | undefined;
@@ -197,7 +197,7 @@ export function createXYCodeWebbridgeEntry(ctx: CapabilityEntryContext): Capabil
         setTimeout(resolve, START_POLL_INTERVAL_MS);
       });
     }
-    throw new Error(`WebBridge daemon did not come up on ${baseUrl} — check ~/.kimi-webbridge/logs`);
+    throw new Error(`WebBridge daemon did not come up on ${baseUrl} — check ~/.xycode-webbridge/logs`);
   }
 
   async function waitForDaemonStopped(): Promise<void> {
@@ -226,7 +226,7 @@ export function createXYCodeWebbridgeEntry(ctx: CapabilityEntryContext): Capabil
   ): Promise<string | undefined> {
     const asset = binaryAssetName(ctx.platform, ctx.arch);
     if (asset === undefined) {
-      throw new Error(`kimi-webbridge is not supported on ${ctx.platform}/${ctx.arch}`);
+      throw new Error(`xycode-webbridge is not supported on ${ctx.platform}/${ctx.arch}`);
     }
 
     const defaultCatalog = await ctx.marketplace.isDefaultMarketplace().catch(() => false);
@@ -291,7 +291,7 @@ export function createXYCodeWebbridgeEntry(ctx: CapabilityEntryContext): Capabil
         if (stopped.code !== 0) {
           throw new Error2(
             CapabilityErrors.codes.CAPABILITY_PROCESS_CONTROL_FAILED,
-            `kimi-webbridge stop failed: ${stopped.stderr || stopped.stdout}`,
+            `xycode-webbridge stop failed: ${stopped.stderr || stopped.stdout}`,
           );
         }
         await waitForDaemonStopped();
@@ -305,7 +305,7 @@ export function createXYCodeWebbridgeEntry(ctx: CapabilityEntryContext): Capabil
             timeout: START_TIMEOUT_MS,
           });
           if (started.code !== 0) {
-            throw new Error(`kimi-webbridge start failed: ${started.stderr || started.stdout}`);
+            throw new Error(`xycode-webbridge start failed: ${started.stderr || started.stdout}`);
           }
           await waitForDaemon();
         }
@@ -353,7 +353,7 @@ export function createXYCodeWebbridgeEntry(ctx: CapabilityEntryContext): Capabil
         standaloneSkillMigrationError = undefined;
       } catch (error) {
         standaloneSkillMigrationError =
-          `Could not back up the standalone kimi-webbridge skill: ${error instanceof Error ? error.message : String(error)}`;
+          `Could not back up the standalone xycode-webbridge skill: ${error instanceof Error ? error.message : String(error)}`;
       }
     }
     return standaloneSkillMigrationPending && standaloneSkillMigrationError === undefined
@@ -369,7 +369,7 @@ export function createXYCodeWebbridgeEntry(ctx: CapabilityEntryContext): Capabil
     const url = xyCodeCdnContentUrl(`${BINARY_CDN_PATH}/${asset}`);
     const staging = path.join(
       tmpdir(),
-      `kimi-webbridge-${Date.now()}-${Math.random().toString(36).slice(2, 8)}${ctx.platform === 'win32' ? '.exe' : ''}`,
+      `xycode-webbridge-${Date.now()}-${Math.random().toString(36).slice(2, 8)}${ctx.platform === 'win32' ? '.exe' : ''}`,
     );
     try {
       await downloadToFile(
@@ -397,7 +397,7 @@ export function createXYCodeWebbridgeEntry(ctx: CapabilityEntryContext): Capabil
   }
 
   return {
-    id: 'kimi-webbridge',
+    id: 'xycode-webbridge',
     pluginId: PLUGIN_ID,
     displayName: 'XYCode Browser Extension',
     description:
@@ -420,4 +420,4 @@ async function renameAcrossDevicesFallback(from: string, to: string): Promise<vo
   await rm(from, { force: true });
 }
 
-export const __kimiWebbridgeInternals = { binaryAssetName, renameAcrossDevicesFallback };
+export const __xycodeWebbridgeInternals = { binaryAssetName, renameAcrossDevicesFallback };

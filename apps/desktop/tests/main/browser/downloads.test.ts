@@ -44,11 +44,11 @@ function makeDeps(showSaveDialog: (opts: { defaultPath: string }) => string | un
 describe('installDownloadHandler', () => {
   it('offers the system downloads dir plus the suggested filename on the first download', () => {
     const { session, fireDownload } = fakeSession();
-    const deps = makeDeps(() => '/Users/x/Downloads/kimi-session.zip');
+    const deps = makeDeps(() => '/Users/x/Downloads/xycode-session.zip');
     installDownloadHandler(session as any, deps);
-    fireDownload(fakeItem('kimi-session.zip'));
+    fireDownload(fakeItem('xycode-session.zip'));
     expect(deps.showSaveDialog).toHaveBeenCalledWith({
-      defaultPath: join('/Users/x/Downloads', 'kimi-session.zip'),
+      defaultPath: join('/Users/x/Downloads', 'xycode-session.zip'),
     });
   });
 
@@ -56,7 +56,7 @@ describe('installDownloadHandler', () => {
     const { session, fireDownload } = fakeSession();
     const deps = makeDeps(() => '/Users/x/Desktop/report.zip');
     installDownloadHandler(session as any, deps);
-    const item = fakeItem('kimi-session.zip');
+    const item = fakeItem('xycode-session.zip');
     fireDownload(item);
     expect(item.setSavePath).toHaveBeenCalledWith('/Users/x/Desktop/report.zip');
     expect(item.cancel).not.toHaveBeenCalled();
@@ -66,7 +66,7 @@ describe('installDownloadHandler', () => {
     const { session, fireDownload } = fakeSession();
     const deps = makeDeps(() => undefined);
     installDownloadHandler(session as any, deps);
-    const item = fakeItem('kimi-session.zip');
+    const item = fakeItem('xycode-session.zip');
     fireDownload(item);
     expect(item.cancel).toHaveBeenCalledOnce();
     expect(item.setSavePath).not.toHaveBeenCalled();

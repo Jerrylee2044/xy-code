@@ -23,7 +23,7 @@ vi.mock('@xy-code/app-components', async () => {
 });
 
 const models: AppModel[] = [
-  { id: 'kimi/k2.5', provider: 'managed:xy-code', model: 'k2.5', displayName: 'XYCode K2.5', maxContextSize: 262144, supportEfforts: ['low', 'high'] },
+  { id: 'xycode/k2.5', provider: 'managed:xy-code', model: 'k2.5', displayName: 'XYCode K2.5', maxContextSize: 262144, supportEfforts: ['low', 'high'] },
   { id: 'openrouter/gpt', provider: 'openrouter', model: 'gpt', displayName: 'GPT-5.1', maxContextSize: 400 * 1024 },
 ];
 

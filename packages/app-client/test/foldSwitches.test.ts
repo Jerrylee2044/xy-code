@@ -23,7 +23,7 @@ describe('useTurnFolding', () => {
   });
 
   it("reads a stored '1' as on", async () => {
-    stubStorage({ 'kimi-web.turn-folding': '1' });
+    stubStorage({ 'xycode-web.turn-folding': '1' });
     const { useTurnFolding } = await import('../src/composables/useTurnFolding');
     expect(useTurnFolding().turnFolding.value).toBe(true);
   });
@@ -33,9 +33,9 @@ describe('useTurnFolding', () => {
     const { useTurnFolding } = await import('../src/composables/useTurnFolding');
     useTurnFolding().setTurnFolding(true);
     expect(useTurnFolding().turnFolding.value).toBe(true);
-    expect(map.get('kimi-web.turn-folding')).toBe('1');
+    expect(map.get('xycode-web.turn-folding')).toBe('1');
     useTurnFolding().setTurnFolding(false);
-    expect(map.get('kimi-web.turn-folding')).toBe('0');
+    expect(map.get('xycode-web.turn-folding')).toBe('0');
   });
 
   it('falls back to the default when storage throws', async () => {
@@ -61,7 +61,7 @@ describe('useActivityRunFolding', () => {
   });
 
   it("reads a stored '0' as off", async () => {
-    stubStorage({ 'kimi-web.activity-run-folding': '0' });
+    stubStorage({ 'xycode-web.activity-run-folding': '0' });
     const { useActivityRunFolding } = await import('../src/composables/useActivityRunFolding');
     expect(useActivityRunFolding().activityRunFolding.value).toBe(false);
   });
@@ -71,7 +71,7 @@ describe('useActivityRunFolding', () => {
     const { useActivityRunFolding } = await import('../src/composables/useActivityRunFolding');
     useActivityRunFolding().setActivityRunFolding(false);
     expect(useActivityRunFolding().activityRunFolding.value).toBe(false);
-    expect(map.get('kimi-web.activity-run-folding')).toBe('0');
+    expect(map.get('xycode-web.activity-run-folding')).toBe('0');
   });
 });
 
@@ -82,10 +82,10 @@ describe('the two switches are independent', () => {
     const { useActivityRunFolding } = await import('../src/composables/useActivityRunFolding');
     useTurnFolding().setTurnFolding(true);
     expect(useActivityRunFolding().activityRunFolding.value).toBe(true);
-    expect(map.has('kimi-web.activity-run-folding')).toBe(false);
+    expect(map.has('xycode-web.activity-run-folding')).toBe(false);
     useActivityRunFolding().setActivityRunFolding(false);
     expect(useTurnFolding().turnFolding.value).toBe(true);
-    expect(map.get('kimi-web.turn-folding')).toBe('1');
-    expect(map.get('kimi-web.activity-run-folding')).toBe('0');
+    expect(map.get('xycode-web.turn-folding')).toBe('1');
+    expect(map.get('xycode-web.activity-run-folding')).toBe('0');
   });
 });

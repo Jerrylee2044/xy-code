@@ -75,7 +75,7 @@ describe('summarizeActivity', () => {
   it('merges distinct untyped tools into one counter at the first position', () => {
     const s = summarizeActivity(t, [
       tool('read'),
-      tool('mcp__kimi-cu__list_windows'),
+      tool('mcp__xycode-cu__list_windows'),
       tool('bash'),
       tool('mcp__other__a', { status: 'error' }),
       tool('frobnicate'),

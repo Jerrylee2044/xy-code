@@ -50,7 +50,7 @@ describe('logWindowsBashSelection', () => {
     vi.stubEnv('XY_CODE_SHELL_PATH', override ?? (source === 'override' ? shell : undefined));
     const info = vi.spyOn(log, 'info').mockImplementation(() => {});
     await logWindowsBashSelection(shell);
-    expect(info).toHaveBeenCalledExactlyOnceWith(`[kimi-desktop] Windows Bash selected bundled=${bundled} source=${source} path="${shell}"`);
+    expect(info).toHaveBeenCalledExactlyOnceWith(`[xycode-desktop] Windows Bash selected bundled=${bundled} source=${source} path="${shell}"`);
   });
 });
 
@@ -61,7 +61,7 @@ describe('resolveWindowsBashEnv', () => {
     expect(env).toEqual({});
   });
 
-  it.each(['XY_CODE_SHELL_PATH', 'kimi_shell_path'])('preserves an explicit %s and the existing PATH', async (key) => {
+  it.each(['XY_CODE_SHELL_PATH', 'xycode_shell_path'])('preserves an explicit %s and the existing PATH', async (key) => {
     const env = { [key]: 'D:\\Custom\\bash.exe', Path: 'D:\\Tools' };
     expect(await resolveWindowsBashEnv({ platform: 'win32', env, runtimeRoot: root, fileExists: path => path === env[key] }))
       .toEqual({ XY_CODE_SHELL_PATH: env[key] });

@@ -153,8 +153,8 @@ function templated(content: string, paths: CapturedPaths, machinePaths: readonly
 
 function describeStep(step: RichStep): string {
   return 'compact' in step
-    ? '- `POST /api/v1/sessions/{id}:compact` on its own KAP server (`kimi web`), waiting until the compaction completed'
-    : `- \`kimi -S {id} -p '${step.prompt}'\` (exit code ${step.exitCode})`;
+    ? '- `POST /api/v1/sessions/{id}:compact` on its own KAP server (`xycode web`), waiting until the compaction completed'
+    : `- \`xycode -S {id} -p '${step.prompt}'\` (exit code ${step.exitCode})`;
 }
 
 const { positionals, values } = parseArgs({ allowPositionals: true, options: { out: { type: 'string' } } });

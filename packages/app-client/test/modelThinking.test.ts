@@ -1253,11 +1253,11 @@ describe('useModelProviderState provider refresh failures', () => {
     await provider.refreshAllProviders();
     expect(pushOperationFailure).toHaveBeenCalledTimes(1);
 
-    await provider.updateProvider('xy-code', { type: 'kimi', models: [] });
+    await provider.updateProvider('xy-code', { type: 'xycode', models: [] });
     await provider.refreshAllProviders();
     await provider.deleteProvider('xy-code');
     await provider.refreshAllProviders();
-    await provider.addProvider({ type: 'kimi' });
+    await provider.addProvider({ type: 'xycode' });
     await provider.refreshAllProviders();
     await provider.importCatalogProvider({ catalogId: 'xy-code' });
     await provider.refreshAllProviders();

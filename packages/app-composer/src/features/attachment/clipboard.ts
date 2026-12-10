@@ -71,7 +71,7 @@ export function mergePastedEntries(
   return { entries, attIdRemap };
 }
 
-export const COMPOSER_CLIPBOARD_MIME = 'application/x-kimi-composer';
+export const COMPOSER_CLIPBOARD_MIME = 'application/x-xycode-composer';
 
 export interface ComposerClipboardPayload {
   v: 1;

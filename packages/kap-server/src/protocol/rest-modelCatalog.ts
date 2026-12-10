@@ -22,7 +22,7 @@ export const getProviderResponseSchema = providerCatalogItemSchema.extend({
 export type GetProviderResponse = z.infer<typeof getProviderResponseSchema>;
 
 export const providerWireTypeSchema = z.enum([
-  'kimi',
+  'xycode',
   'openai',
   'openai_responses',
   'anthropic',

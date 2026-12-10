@@ -11,14 +11,14 @@ describe('mergeRefreshedModelAlias', () => {
     const merged = mergeRefreshedModelAlias(
       {
         provider: 'managed:xy-code',
-        model: 'kimi-k2',
+        model: 'xycode-k2',
         maxContextSize: 262144,
         supportEfforts: ['low'],
         overrides: { supportEfforts: ['low'] },
       },
       {
         provider: 'managed:xy-code',
-        model: 'kimi-k2',
+        model: 'xycode-k2',
         maxContextSize: 262144,
         supportEfforts: ['low', 'high', 'max'],
       },
@@ -33,13 +33,13 @@ describe('mergeRefreshedModelAlias', () => {
     const merged = mergeRefreshedModelAlias(
       {
         provider: 'managed:xy-code',
-        model: 'kimi-k2',
+        model: 'xycode-k2',
         maxContextSize: 262144,
         supportEfforts: ['low'],
       },
       {
         provider: 'managed:xy-code',
-        model: 'kimi-k2',
+        model: 'xycode-k2',
         maxContextSize: 262144,
       },
       MANAGED_XY_CODE_MODEL_FIELDS,

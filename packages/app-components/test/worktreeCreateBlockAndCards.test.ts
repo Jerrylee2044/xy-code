@@ -42,7 +42,7 @@ describe('CreateProgressBlock', () => {
       commandsRan: 1,
       steps: [
         step('fetch', 'done', { ref: 'origin/main', command: 'git fetch --no-tags origin main' }),
-        step('create', 'running', { ref: 'origin/main', command: 'git worktree add --no-track -b kimi/1 /w origin/main' }),
+        step('create', 'running', { ref: 'origin/main', command: 'git worktree add --no-track -b xycode/1 /w origin/main' }),
         step('changes', 'pending', { command: 'git cherry-pick --no-commit abc' }),
       ],
     });
@@ -117,7 +117,7 @@ describe('CreateProgressBlock', () => {
 
     state.worktree = sessionWorktree(
       'running',
-      { branch: 'kimi/1', missing: true },
+      { branch: 'xycode/1', missing: true },
       { purpose: 'recreate', steps: [step('prune', 'running'), step('create', 'pending')] },
     );
     await nextTick();
@@ -191,11 +191,11 @@ describe('CreateDecisionCard', () => {
     const card = createInvalidCardView(
       sessionWorktree(
         'failed',
-        { branch: 'kimi/1', missing: true },
+        { branch: 'xycode/1', missing: true },
         {
           purpose: 'recreate',
           failure: { kind: 'disk_full' },
-          steps: [step('create', 'failed', { command: 'git worktree add /w kimi/1', output: 'No space left on device' })],
+          steps: [step('create', 'failed', { command: 'git worktree add /w xycode/1', output: 'No space left on device' })],
         },
       ),
       t,
@@ -211,7 +211,7 @@ describe('CreateDecisionCard', () => {
     await nextTick();
     const hide = view.getByRole('button', { name: msg('worktreeCreate.action.hideOutput') });
     expect(hide.getAttribute('aria-expanded')).toBe('true');
-    expect(textOf(group)).toContain('git worktree add /w kimi/1 No space left on device');
+    expect(textOf(group)).toContain('git worktree add /w xycode/1 No space left on device');
 
     hide.click();
     await nextTick();

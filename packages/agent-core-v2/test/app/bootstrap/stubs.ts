@@ -13,7 +13,7 @@ export const stubClientIdentity = {
 } as const;
 
 export function stubBootstrap(
-  homeDir = '/tmp/kimi-home',
+  homeDir = '/tmp/xycode-home',
   env: NodeJS.ProcessEnv = {},
   args: HostArgsInput = {},
   osHomeDir = '/nonexistent',

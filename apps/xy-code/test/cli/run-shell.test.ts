@@ -195,7 +195,7 @@ vi.mock('../../src/utils/process/resolve-command', () => ({
 
 describe('runShell', () => {
   beforeEach(() => {
-    vi.stubEnv('XY_CODE_OAUTH_HOST', 'https://auth.kimi.com');
+    vi.stubEnv('XY_CODE_OAUTH_HOST', 'https://auth.xycode.com');
     vi.stubEnv('XY_CODE_TUI_FULL_SCREEN', '');
     vi.stubEnv('XY_CODE_TUI_ANIMATION_FPS', '');
     vi.stubEnv('TERM', 'xterm-256color');
@@ -349,7 +349,7 @@ describe('runShell', () => {
     const telemetryOptions = mocks.initializeTelemetry.mock.calls[0]![0] as {
       endpoint: () => string;
     };
-    expect(telemetryOptions.endpoint()).toBe('https://telemetry-logs.kimi.com/v1/event');
+    expect(telemetryOptions.endpoint()).toBe('https://telemetry-logs.xycode.com/v1/event');
     expect(mocks.setCrashPhase).toHaveBeenCalledWith('runtime');
 
     const [, harness, startupInput] = mocks.xyCodeTuiConstructor.mock.calls[0]!;
@@ -420,7 +420,7 @@ describe('runShell', () => {
 
   it('resolves relative --agent-file against the launch directory when -w is set', async () => {
     stubTuiStartup();
-    const launchDir = await mkdtemp(join(tmpdir(), 'kimi-shell-agent-launch-'));
+    const launchDir = await mkdtemp(join(tmpdir(), 'xycode-shell-agent-launch-'));
     await writeFile(
       join(launchDir, 'local.md'),
       '---\nname: local-agent\ndescription: Local.\n---\n\nPrompt.\n',
@@ -623,7 +623,7 @@ describe('runShell', () => {
       notifications: { enabled: true, condition: 'unfocused' },
     });
     mocks.tuiStart.mockResolvedValue(undefined);
-    const repository = await mkdtemp(join(tmpdir(), 'kimi-launch-paths-'));
+    const repository = await mkdtemp(join(tmpdir(), 'xycode-launch-paths-'));
     const launchDir = join(repository, 'src');
     await mkdir(join(repository, '.git'));
     await mkdir(launchDir);

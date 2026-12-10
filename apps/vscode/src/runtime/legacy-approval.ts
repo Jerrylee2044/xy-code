@@ -20,7 +20,7 @@ export function readLegacyApprovalFlags(
 export async function readMigratedLegacyApprovalFlags(
   metadata: Readonly<Record<string, unknown>> | undefined,
 ): Promise<LegacyApprovalFlags | undefined> {
-  const sourcePath = metadata?.["kimi_cli_source_path"];
+  const sourcePath = metadata?.["xycode_cli_source_path"];
   if (typeof sourcePath !== "string" || sourcePath.length === 0) return undefined;
   let text: string;
   try {

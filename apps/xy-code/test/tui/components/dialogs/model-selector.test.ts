@@ -49,8 +49,8 @@ function text(component: ModelSelectorComponent, width = 120): string {
 describe('ModelSelectorComponent', () => {
   it('lays out the provider as a right column and marks the current model', () => {
     const picker = new ModelSelectorComponent({
-      models: { kimi: model('XYCode K2') },
-      currentValue: 'kimi',
+      models: { xycode: model('XYCode K2') },
+      currentValue: 'xycode',
       currentThinkingEffort: 'on',
       onSelect: vi.fn(),
       onCancel: vi.fn(),
@@ -64,8 +64,8 @@ describe('ModelSelectorComponent', () => {
   it('toggles thinking with Left/Right (not with "/")', () => {
     const onSelect = vi.fn();
     const picker = new ModelSelectorComponent({
-      models: { kimi: model('XYCode K2', ['thinking']) },
-      currentValue: 'kimi',
+      models: { xycode: model('XYCode K2', ['thinking']) },
+      currentValue: 'xycode',
       currentThinkingEffort: 'on',
       onSelect,
       onCancel: vi.fn(),
@@ -73,21 +73,21 @@ describe('ModelSelectorComponent', () => {
 
     picker.handleInput('/');
     picker.handleInput('\r');
-    expect(onSelect).toHaveBeenLastCalledWith({ alias: 'kimi', thinking: 'on' });
+    expect(onSelect).toHaveBeenLastCalledWith({ alias: 'xycode', thinking: 'on' });
 
     picker.handleInput(RIGHT);
     picker.handleInput('\r');
-    expect(onSelect).toHaveBeenLastCalledWith({ alias: 'kimi', thinking: 'off' });
+    expect(onSelect).toHaveBeenLastCalledWith({ alias: 'xycode', thinking: 'off' });
 
     picker.handleInput(LEFT);
     picker.handleInput('\r');
-    expect(onSelect).toHaveBeenLastCalledWith({ alias: 'kimi', thinking: 'on' });
+    expect(onSelect).toHaveBeenLastCalledWith({ alias: 'xycode', thinking: 'on' });
   });
 
   it('shows the Left/Right thinking hint only for toggleable models', () => {
     const picker = new ModelSelectorComponent({
-      models: { kimi: model('XYCode K2', ['thinking']) },
-      currentValue: 'kimi',
+      models: { xycode: model('XYCode K2', ['thinking']) },
+      currentValue: 'xycode',
       currentThinkingEffort: 'off',
       onSelect: vi.fn(),
       onCancel: vi.fn(),
@@ -97,8 +97,8 @@ describe('ModelSelectorComponent', () => {
 
   it('hides the Thinking footer when thinkingControl is false', () => {
     const picker = new ModelSelectorComponent({
-      models: { kimi: model('XYCode K2', ['thinking']) },
-      currentValue: 'kimi',
+      models: { xycode: model('XYCode K2', ['thinking']) },
+      currentValue: 'xycode',
       currentThinkingEffort: 'on',
       thinkingControl: false,
       onSelect: vi.fn(),
@@ -111,8 +111,8 @@ describe('ModelSelectorComponent', () => {
   it('ignores Left/Right when thinkingControl is false', () => {
     const onSelect = vi.fn();
     const picker = new ModelSelectorComponent({
-      models: { kimi: model('XYCode K2', ['thinking']) },
-      currentValue: 'kimi',
+      models: { xycode: model('XYCode K2', ['thinking']) },
+      currentValue: 'xycode',
       currentThinkingEffort: 'on',
       thinkingControl: false,
       onSelect,
@@ -121,10 +121,10 @@ describe('ModelSelectorComponent', () => {
 
     picker.handleInput(LEFT);
     picker.handleInput('\r');
-    expect(onSelect).toHaveBeenLastCalledWith({ alias: 'kimi', thinking: 'on' });
+    expect(onSelect).toHaveBeenLastCalledWith({ alias: 'xycode', thinking: 'on' });
     picker.handleInput(RIGHT);
     picker.handleInput('\r');
-    expect(onSelect).toHaveBeenLastCalledWith({ alias: 'kimi', thinking: 'on' });
+    expect(onSelect).toHaveBeenLastCalledWith({ alias: 'xycode', thinking: 'on' });
   });
 
   it('forces always-thinking models on and unsupported models off', () => {
@@ -298,8 +298,8 @@ describe('ModelSelectorComponent', () => {
     const onSelect = vi.fn();
     const onSessionOnlySelect = vi.fn();
     const picker = new ModelSelectorComponent({
-      models: { kimi: model('XYCode K2', ['thinking']) },
-      currentValue: 'kimi',
+      models: { xycode: model('XYCode K2', ['thinking']) },
+      currentValue: 'xycode',
       currentThinkingEffort: 'on',
       onSelect,
       onSessionOnlySelect,
@@ -308,15 +308,15 @@ describe('ModelSelectorComponent', () => {
 
     picker.handleInput(RIGHT);
     picker.handleInput(`${ESC}s`);
-    expect(onSessionOnlySelect).toHaveBeenCalledWith({ alias: 'kimi', thinking: 'off' });
+    expect(onSessionOnlySelect).toHaveBeenCalledWith({ alias: 'xycode', thinking: 'off' });
     expect(onSelect).not.toHaveBeenCalled();
   });
 
   it('ignores Alt+S and hides its hint when onSessionOnlySelect is not provided', () => {
     const onSelect = vi.fn();
     const picker = new ModelSelectorComponent({
-      models: { kimi: model('XYCode K2') },
-      currentValue: 'kimi',
+      models: { xycode: model('XYCode K2') },
+      currentValue: 'xycode',
       currentThinkingEffort: 'on',
       onSelect,
       onCancel: vi.fn(),
@@ -329,8 +329,8 @@ describe('ModelSelectorComponent', () => {
 
   it('shows the Alt+S session-only hint when onSessionOnlySelect is provided', () => {
     const picker = new ModelSelectorComponent({
-      models: { kimi: model('XYCode K2') },
-      currentValue: 'kimi',
+      models: { xycode: model('XYCode K2') },
+      currentValue: 'xycode',
       currentThinkingEffort: 'on',
       onSelect: vi.fn(),
       onSessionOnlySelect: vi.fn(),
@@ -341,8 +341,8 @@ describe('ModelSelectorComponent', () => {
 
   it('renders effort segments with the default effort highlighted', () => {
     const picker = new ModelSelectorComponent({
-      models: { kimi: effortModel('XYCode K2', ['low', 'high', 'max'], 'high') },
-      currentValue: 'kimi',
+      models: { xycode: effortModel('XYCode K2', ['low', 'high', 'max'], 'high') },
+      currentValue: 'xycode',
       currentThinkingEffort: 'high',
       onSelect: vi.fn(),
       onCancel: vi.fn(),
@@ -408,8 +408,8 @@ describe('ModelSelectorComponent', () => {
   it('cycles efforts with Left/Right and clamps at the ends', () => {
     const onSelect = vi.fn();
     const picker = new ModelSelectorComponent({
-      models: { kimi: effortModel('XYCode K2', ['low', 'high', 'max'], 'high') },
-      currentValue: 'kimi',
+      models: { xycode: effortModel('XYCode K2', ['low', 'high', 'max'], 'high') },
+      currentValue: 'xycode',
       currentThinkingEffort: 'high',
       onSelect,
       onCancel: vi.fn(),
@@ -418,23 +418,23 @@ describe('ModelSelectorComponent', () => {
     picker.handleInput(RIGHT);
     picker.handleInput(RIGHT);
     picker.handleInput('\r');
-    expect(onSelect).toHaveBeenLastCalledWith({ alias: 'kimi', thinking: 'max' });
+    expect(onSelect).toHaveBeenLastCalledWith({ alias: 'xycode', thinking: 'max' });
 
     picker.handleInput(LEFT);
     picker.handleInput(LEFT);
     picker.handleInput(LEFT);
     picker.handleInput(LEFT);
     picker.handleInput('\r');
-    expect(onSelect).toHaveBeenLastCalledWith({ alias: 'kimi', thinking: 'off' });
+    expect(onSelect).toHaveBeenLastCalledWith({ alias: 'xycode', thinking: 'off' });
   });
 
   it('always-on effort models hide Off and clamp selection at the last effort', () => {
     const onSelect = vi.fn();
     const picker = new ModelSelectorComponent({
       models: {
-        kimi: effortModel('XYCode K2', ['low', 'high', 'max'], 'high', ['always_thinking']),
+        xycode: effortModel('XYCode K2', ['low', 'high', 'max'], 'high', ['always_thinking']),
       },
-      currentValue: 'kimi',
+      currentValue: 'xycode',
       currentThinkingEffort: 'high',
       onSelect,
       onCancel: vi.fn(),
@@ -447,7 +447,7 @@ describe('ModelSelectorComponent', () => {
     picker.handleInput(RIGHT);
     picker.handleInput(RIGHT);
     picker.handleInput('\r');
-    expect(onSelect).toHaveBeenLastCalledWith({ alias: 'kimi', thinking: 'max' });
+    expect(onSelect).toHaveBeenLastCalledWith({ alias: 'xycode', thinking: 'max' });
   });
 
   it('defaults an effort model without a current level to its defaultEffort', () => {
@@ -483,8 +483,8 @@ describe('ModelSelectorComponent', () => {
 
   it('renders the warning line directly below the key-hint line when provided', () => {
     const picker = new ModelSelectorComponent({
-      models: { kimi: model('XYCode K2') },
-      currentValue: 'kimi',
+      models: { xycode: model('XYCode K2') },
+      currentValue: 'xycode',
       currentThinkingEffort: 'on',
       warning: 'Switching may increase token usage.',
       onSelect: vi.fn(),
@@ -502,8 +502,8 @@ describe('ModelSelectorComponent', () => {
     const warning =
       'Note: Switching models invalidates the existing prompt cache. Use /new to avoid extra token costs.';
     const picker = new ModelSelectorComponent({
-      models: { kimi: model('XYCode K2') },
-      currentValue: 'kimi',
+      models: { xycode: model('XYCode K2') },
+      currentValue: 'xycode',
       currentThinkingEffort: 'on',
       warning,
       onSelect: vi.fn(),
@@ -523,10 +523,10 @@ describe('ModelSelectorComponent effort descriptions', () => {
   it('updates descriptions for the highlighted effort and hides them for other providers', () => {
     const picker = new ModelSelectorComponent({
       models: {
-        kimi: effortModel('XYCode K3', ['low', 'high', 'max'], 'high'),
+        xycode: effortModel('XYCode K3', ['low', 'high', 'max'], 'high'),
         custom: { ...effortModel('Custom K3', ['low', 'high', 'max'], 'high'), provider: 'custom' },
       },
-      currentValue: 'kimi',
+      currentValue: 'xycode',
       currentThinkingEffort: 'high',
       effortDescriptions: {
         low: 'Light reasoning.',
@@ -608,12 +608,12 @@ describe('ModelSelectorComponent overrides', () => {
   it('uses overridden support_efforts for selectable efforts', () => {
     const picker = new ModelSelectorComponent({
       models: {
-        kimi: {
+        xycode: {
           ...effortModel('XYCode K2', ['low', 'high', 'max'], 'max'),
           overrides: { supportEfforts: ['low', 'high'] },
         },
       },
-      currentValue: 'kimi',
+      currentValue: 'xycode',
       currentThinkingEffort: 'max',
       onSelect: vi.fn(),
       onCancel: vi.fn(),

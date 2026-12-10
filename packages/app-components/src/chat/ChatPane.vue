@@ -2316,7 +2316,7 @@ function streamingTailIndex(turn: ChatTurn): number | null {
   border-radius: var(--radius-lg);
   background: var(--color-danger-soft);
   box-shadow: var(--shadow-xs);
-  animation: kimi-card-in var(--duration-slow) var(--ease-out);
+  animation: xycode-card-in var(--duration-slow) var(--ease-out);
 }
 .turn-failed :deep(.ui-button) {
   user-select: none;

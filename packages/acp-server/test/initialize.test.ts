@@ -176,7 +176,7 @@ describe('acp-server initialize handshake', () => {
         const server = await runAcpServerWithStream(stream, {
           homeDir,
           terminalAuthEnv: { XY_CODE_HOME: '/tmp/sandbox' },
-          terminalAuthLegacyCommand: '/opt/kimi/bin/kimi',
+          terminalAuthLegacyCommand: '/opt/xycode/bin/xycode',
         });
 
         toAgent.write(
@@ -201,7 +201,7 @@ describe('acp-server initialize handshake', () => {
         expect(method.args).toEqual(['--login']);
         expect(method.env).toEqual({ XY_CODE_HOME: '/tmp/sandbox' });
         expect(method._meta?.['terminal-auth']).toMatchObject({
-          command: '/opt/kimi/bin/kimi',
+          command: '/opt/xycode/bin/xycode',
           args: ['login'],
           env: { XY_CODE_HOME: '/tmp/sandbox' },
         });

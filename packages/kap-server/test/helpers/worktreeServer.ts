@@ -108,8 +108,8 @@ export function useWorktreeServer(name: string, options: { extraConfig?: string 
   const sockets: WebSocket[] = [];
 
   beforeAll(async () => {
-    home = await realpath(await mkdtemp(join(tmpdir(), `kimi-server-v2-${name}-home-`)));
-    scratch = await realpath(await mkdtemp(join(tmpdir(), `kimi-server-v2-${name}-`)));
+    home = await realpath(await mkdtemp(join(tmpdir(), `xycode-server-v2-${name}-home-`)));
+    scratch = await realpath(await mkdtemp(join(tmpdir(), `xycode-server-v2-${name}-`)));
     await writeFile(join(home, 'config.toml'), STUB_CONFIG + (options.extraConfig ?? ''), 'utf-8');
     template = await createGitRepositoryTemplate({ files: { 'README.md': 'hello\n', 'notes.txt': 'one\ntwo\nthree\n' } });
     server = await startServer({
@@ -304,7 +304,7 @@ export function useWorktreeServer(name: string, options: { extraConfig?: string 
 
   async function expectNothingLeft(root: string, before: readonly string[]): Promise<void> {
     expect(gitOutput(root, 'worktree', 'list', '--porcelain').match(/^worktree /gm)).toHaveLength(1);
-    expect(gitOutput(root, 'branch', '--list', 'kimi/*')).toBe('');
+    expect(gitOutput(root, 'branch', '--list', 'xycode/*')).toBe('');
     expect(await worktreeDirectories()).toEqual(before);
   }
 

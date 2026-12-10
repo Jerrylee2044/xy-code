@@ -29,7 +29,7 @@ vi.mock('../../../src/main/diagnostics/track', () => ({ trackDesktopEvent: vi.fn
 vi.mock('../../../src/main/app/ui-state', () => ({ isUpdateAutoDownloadEnabled: () => false, setUpdateAutoDownloadEnabled: vi.fn() }));
 vi.mock('../../../src/main/server/region', () => ({
   refreshServerRegion: async () => mocks.region.value,
-  serverRegionProfile: (region = mocks.region.value) => ({ cdnBase: region === 'global' ? 'https://code.kimi.ai/xy-code' : 'https://code.kimi.com/xy-code' }),
+  serverRegionProfile: (region = mocks.region.value) => ({ cdnBase: region === 'global' ? 'https://code.xycode.ai/xy-code' : 'https://code.xycode.com/xy-code' }),
   whenServerRegionSource: async () => true,
 }));
 vi.mock('electron-updater', async () => {
@@ -74,7 +74,7 @@ for (const region of ['mainland-cn', 'global']) {
     expect(updater.allowDowngrade).toBe(false);
     expect(updater.autoDownload).toBe(false);
     await vi.advanceTimersByTimeAsync(10_000);
-    expect(mocks.feed).toHaveBeenCalledWith({ provider: 'generic', url: `https://${region === 'global' ? 'code.kimi.ai' : 'code.kimi.com'}/xy-code/desktop/`, channel: 'canary' });
+    expect(mocks.feed).toHaveBeenCalledWith({ provider: 'generic', url: `https://${region === 'global' ? 'code.xycode.ai' : 'code.xycode.com'}/xy-code/desktop/`, channel: 'canary' });
     expect(mocks.check).toHaveBeenCalledTimes(1);
     await vi.advanceTimersByTimeAsync(30 * 60 * 1000);
     expect(mocks.check).toHaveBeenCalledTimes(2);
@@ -183,7 +183,7 @@ describe('channel isolation', () => {
     await vi.advanceTimersByTimeAsync(10_000);
     expect(mocks.feed).toHaveBeenCalledWith({
       provider: 'generic',
-      url: 'https://code.kimi.com/xy-code/desktop/',
+      url: 'https://code.xycode.com/xy-code/desktop/',
       channel: 'stable',
     });
     expect(mocks.check).toHaveBeenCalledTimes(1);

@@ -28,9 +28,9 @@ describe('sessionWorktreeDisplay', () => {
     (status) => {
       expect(
         sessionWorktreeDisplay(
-          source({ path: '/wt', branch: 'kimi/1', base: { ref: 'origin/main', remote: true }, setup: { status } }),
+          source({ path: '/wt', branch: 'xycode/1', base: { ref: 'origin/main', remote: true }, setup: { status } }),
         ),
-      ).toEqual({ path: '/wt', branch: 'kimi/1', base: { ref: 'origin/main', remote: true }, missing: false });
+      ).toEqual({ path: '/wt', branch: 'xycode/1', base: { ref: 'origin/main', remote: true }, missing: false });
     },
   );
 

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-const KEY = 'kimi-web.paste-image-auto-mention';
+const KEY = 'xycode-web.paste-image-auto-mention';
 
 function stubStorage(initial: Record<string, string> = {}) {
   const map = new Map(Object.entries(initial));
@@ -35,21 +35,21 @@ describe('usePasteImageAutoMention', () => {
   });
 
   it('shares the setting and persists it across a reload', async () => {
-    const map = stubStorage({ 'kimi-web.draft.s1': 'keep this draft' });
+    const map = stubStorage({ 'xycode-web.draft.s1': 'keep this draft' });
     const first = await import('../src/composables/usePasteImageAutoMention');
     const one = first.usePasteImageAutoMention();
     const two = first.usePasteImageAutoMention();
     one.setPasteImageAutoMention(true);
     expect(two.pasteImageAutoMention.value).toBe(true);
     expect(map.get(KEY)).toBe('1');
-    expect(map.get('kimi-web.draft.s1')).toBe('keep this draft');
+    expect(map.get('xycode-web.draft.s1')).toBe('keep this draft');
 
     vi.resetModules();
     const reloaded = await import('../src/composables/usePasteImageAutoMention');
     expect(reloaded.usePasteImageAutoMention().pasteImageAutoMention.value).toBe(true);
     reloaded.usePasteImageAutoMention().setPasteImageAutoMention(false);
     expect(map.get(KEY)).toBe('0');
-    expect(map.get('kimi-web.draft.s1')).toBe('keep this draft');
+    expect(map.get('xycode-web.draft.s1')).toBe('keep this draft');
   });
 
   it('stays OFF after a reload when storage throws', async () => {

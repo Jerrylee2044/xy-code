@@ -93,7 +93,7 @@ const HUMAN_VOCABULARY = new Set([
   'llm/protocol/rules/status',
   'media/upload',
   'llm/protocol/kit/media',
-  'llm/builtin/provider/kimi/protocol',
+  'llm/builtin/provider/xycode/protocol',
   'interaction/interaction',
   'interaction/machine',
   'interaction/facade',

@@ -33,7 +33,7 @@ function makeHost(
     },
     availableProviders: {
       compatible: { type: 'anthropic' },
-      'managed:xy-code': { type: 'kimi' },
+      'managed:xy-code': { type: 'xycode' },
     },
   };
   const host = {
@@ -236,9 +236,9 @@ function makeRefreshHost(result: RefreshProviderModelsResponse | Error) {
 
 describe('handleProviderCommand refresh', () => {
   it('refreshes every provider and reports added, removed, and failed', async () => {
-    const retired = { from: 'kimi/old', to: 'kimi/new', from_display_name: 'Old Model' };
+    const retired = { from: 'xycode/old', to: 'xycode/new', from_display_name: 'Old Model' };
     const { host, spinner } = makeRefreshHost({
-      changed: [{ provider_id: 'kimi', provider_name: 'XY Code', added: 2, removed: 1 }],
+      changed: [{ provider_id: 'xycode', provider_name: 'XY Code', added: 2, removed: 1 }],
       unchanged: ['other'],
       failed: [{ provider: 'broken', reason: 'HTTP 500' }],
       retired_default: retired,
@@ -268,7 +268,7 @@ describe('handleProviderCommand refresh', () => {
 
   it('reports a plain status when nothing was removed', async () => {
     const { host } = makeRefreshHost({
-      changed: [{ provider_id: 'kimi', provider_name: 'XY Code', added: 1, removed: 0 }],
+      changed: [{ provider_id: 'xycode', provider_name: 'XY Code', added: 1, removed: 0 }],
       unchanged: [],
       failed: [],
     });

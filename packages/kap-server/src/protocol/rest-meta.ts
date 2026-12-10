@@ -61,7 +61,7 @@ export const metaExperimentalFeatureSchema = z.object({
 export type MetaExperimentalFeature = z.infer<typeof metaExperimentalFeatureSchema>;
 
 export const metaResponseSchema = z.object({
-  kimi_agent_protocol_version: z.string().min(1),
+  xycode_agent_protocol_version: z.string().min(1),
   server_version: z.string().min(1),
   product: z.string().min(1).optional(),
   capabilities: metaCapabilitiesSchema,

@@ -187,7 +187,7 @@ describe('notification formatting helpers', () => {
   it('compacts long output paths to the trailing task segment and filename', () => {
     expect(
       compactNotificationOutputPath(
-        '/Users/demo/.kimi/sessions/019a7c40/agents/main/tasks/bash-wcoonksc/output.log',
+        '/Users/demo/.xycode/sessions/019a7c40/agents/main/tasks/bash-wcoonksc/output.log',
       ),
     ).toBe('bash-wcoonksc/output.log');
     expect(compactNotificationOutputPath('C:\\Users\\demo\\tasks\\bash-1\\output.log')).toBe(

@@ -1,6 +1,6 @@
 import type { OAuthFlowConfig } from './types';
 
-export const DEFAULT_XY_CODE_OAUTH_HOST = 'https://auth.kimi.com';
+export const DEFAULT_XY_CODE_OAUTH_HOST = 'https://auth.xycode.com';
 
 function envOverride(key: string): string | undefined {
   const proc = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process;

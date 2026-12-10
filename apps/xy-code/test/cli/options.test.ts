@@ -21,7 +21,7 @@ function parse(argv: string[]): CLIOptions {
     writeErr: () => {},
   });
 
-  program.parse(['node', 'kimi', ...argv]);
+  program.parse(['node', 'xycode', ...argv]);
 
   if (captured === undefined) {
     throw new Error('Main action handler was not called');
@@ -63,7 +63,7 @@ describe('CLI options parsing', () => {
         },
       });
 
-      expect(() => program.parse(['node', 'kimi', '--version'])).toThrow();
+      expect(() => program.parse(['node', 'xycode', '--version'])).toThrow();
       expect(output).toContain('1.2.3');
     });
 
@@ -81,7 +81,7 @@ describe('CLI options parsing', () => {
         },
       });
 
-      expect(() => program.parse(['node', 'kimi', '-V'])).toThrow();
+      expect(() => program.parse(['node', 'xycode', '-V'])).toThrow();
       expect(output).toContain('4.5.6');
     });
   });
@@ -107,7 +107,7 @@ describe('CLI options parsing', () => {
 
       program.parse([
         'node',
-        'kimi',
+        'xycode',
         '__plugin_run_node',
         '/plugin/tool.mjs',
         '--',
@@ -590,7 +590,7 @@ describe('CLI options parsing', () => {
         writeErr: () => {},
       });
 
-      program.parse(['node', 'kimi', 'upgrade']);
+      program.parse(['node', 'xycode', 'upgrade']);
 
       expect(upgradeYes).toEqual([false]);
     });
@@ -614,7 +614,7 @@ describe('CLI options parsing', () => {
         writeErr: () => {},
       });
 
-      program.parse(['node', 'kimi', 'update', '-y']);
+      program.parse(['node', 'xycode', 'update', '-y']);
 
       expect(upgradeYes).toEqual([true]);
     });

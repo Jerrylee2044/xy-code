@@ -80,7 +80,7 @@ describe('WorkspaceMcpService', () => {
   let dirsChanges: Emitter<void>;
 
   beforeEach(() => {
-    cwd = mkdtempSync(join(tmpdir(), 'kimi-workspace-mcp-cwd-'));
+    cwd = mkdtempSync(join(tmpdir(), 'xycode-workspace-mcp-cwd-'));
     disposables = new DisposableStore();
     dirsChanges = disposables.add(new Emitter<void>());
     primaryDirs = {

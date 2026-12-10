@@ -187,7 +187,7 @@ function emitDownloadsChanged(): void {
   clearTimeout(downloadsTimer);
   downloadsTimer = undefined;
   for (const listener of downloadListeners) {
-    try { listener(); } catch (error) { log.error('[kimi-desktop] browser downloads listener failed', error); }
+    try { listener(); } catch (error) { log.error('[xycode-desktop] browser downloads listener failed', error); }
   }
 }
 
@@ -224,7 +224,7 @@ function scheduleRecords(): void {
   if (recordsTimer !== undefined) return;
   recordsTimer = setTimeout(() => {
     recordsTimer = undefined;
-    try { persistRecords(); } catch (error) { log.error('[kimi-desktop] failed to save browser records', error); }
+    try { persistRecords(); } catch (error) { log.error('[xycode-desktop] failed to save browser records', error); }
   }, 250);
   recordsTimer.unref?.();
 }
@@ -733,7 +733,7 @@ export async function openBrowserDownload(
   }
   const error = await deps.shell.openPath(path);
   if (error === '') return true;
-  log.warn(`[kimi-desktop] could not open download: ${error}`);
+  log.warn(`[xycode-desktop] could not open download: ${error}`);
   const failed = strings.openFailedDialog;
   await deps.showMessageBox({
     type: 'error', title: failed.title, message: failed.message.replace('{name}', () => name),

@@ -3,8 +3,8 @@ import { buildSecondaryModelPatch } from './secondaryModel';
 
 describe('buildSecondaryModelPatch', () => {
   it('writes defaultModel when no pool exists', () => {
-    expect(buildSecondaryModelPatch(undefined, { model: 'kimi/k2' })).toEqual({
-      defaultModel: 'kimi/k2',
+    expect(buildSecondaryModelPatch(undefined, { model: 'xycode/k2' })).toEqual({
+      defaultModel: 'xycode/k2',
     });
   });
 
@@ -27,8 +27,8 @@ describe('buildSecondaryModelPatch', () => {
   });
 
   it('passes effort through as defaultEffort when set', () => {
-    expect(buildSecondaryModelPatch(undefined, { model: 'kimi/k2', effort: 'high' })).toEqual({
-      defaultModel: 'kimi/k2',
+    expect(buildSecondaryModelPatch(undefined, { model: 'xycode/k2', effort: 'high' })).toEqual({
+      defaultModel: 'xycode/k2',
       defaultEffort: 'high',
     });
   });

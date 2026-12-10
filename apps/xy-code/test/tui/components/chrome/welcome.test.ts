@@ -17,7 +17,7 @@ const appState: AppState = {
   additionalDirs: [],
   sessionId: 'ses-1',
   sessionTitle: null,
-  model: 'kimi-k2',
+  model: 'xycode-k2',
   permissionMode: 'manual',
   thinkingEffort: 'off',
   contextUsage: 0,

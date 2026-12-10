@@ -462,7 +462,7 @@ export class XYCodeHarness {
 
   /**
    * App-global capability readiness and setup (the built-in product
-   * capabilities kimi-cu / kimi-webbridge), no session required. Routed
+   * capabilities xycode-cu / xycode-webbridge), no session required. Routed
    * through the same global channel as session capability calls; requires
    * the v2 engine and throws on v1, which has no capability surface.
    */

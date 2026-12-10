@@ -41,7 +41,7 @@ export const XY_CODE_AGENT_PROTOCOL_VERSION = '1.0.0';
 export function registerMetaRoute(app: RouteHost, opts: MetaRouteOptions): void {
   const product = opts.product !== undefined && opts.product.length > 0 ? opts.product : undefined;
   const staticData = Object.freeze({
-    kimi_agent_protocol_version: XY_CODE_AGENT_PROTOCOL_VERSION,
+    xycode_agent_protocol_version: XY_CODE_AGENT_PROTOCOL_VERSION,
     server_version: opts.serverVersion,
     product,
     capabilities: Object.freeze({

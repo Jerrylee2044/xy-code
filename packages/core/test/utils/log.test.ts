@@ -12,7 +12,7 @@ describe('utils log', () => {
     const stdout = vi.spyOn(process.stdout, 'write').mockReturnValue(true);
     const stderr = vi.spyOn(process.stderr, 'write').mockReturnValue(true);
     log.debug('zeroth');
-    log.info({ provider: 'kimi' }, 'first');
+    log.info({ provider: 'xycode' }, 'first');
     log.warn('second');
     log.error('third');
     expect(stdout).not.toHaveBeenCalled();
@@ -28,12 +28,12 @@ describe('utils log', () => {
       error: (...args) => received.push(['error', ...args]),
     });
     log.debug('plain');
-    log.info({ provider: 'kimi', attempt: 2 }, 'structured');
+    log.info({ provider: 'xycode', attempt: 2 }, 'structured');
     log.warn('plain warn');
     log.error({ kind: 'provider' }, 'structured error');
     expect(received).toEqual([
       ['debug', 'plain'],
-      ['info', { provider: 'kimi', attempt: 2 }, 'structured'],
+      ['info', { provider: 'xycode', attempt: 2 }, 'structured'],
       ['warn', 'plain warn'],
       ['error', { kind: 'provider' }, 'structured error'],
     ]);

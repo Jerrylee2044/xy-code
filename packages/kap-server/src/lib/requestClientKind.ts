@@ -7,7 +7,7 @@ import {
 } from '@xy-code/agent-core-v2';
 import { REMOTE_CONTROL_ACCESS_HEADER } from '@xy-code/remote-control';
 
-export const CALLER_CLIENT_KIND_HEADER = 'x-kimi-caller-client-kind';
+export const CALLER_CLIENT_KIND_HEADER = 'x-xycode-caller-client-kind';
 
 export function callerClientKind(
   core: Scope,

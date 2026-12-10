@@ -1,7 +1,7 @@
 # Organization-managed test configuration (highest-priority value layer).
 # Copy the entire managed-policy/ directory into your OS managed root.
 
-default_model = "xy-code/kimi-for-coding"
+default_model = "xy-code/xycode-for-coding"
 default_permission_mode = "manual"
 telemetry = false
 auto_session_title = false
@@ -32,7 +32,7 @@ reason = "Pushing to a remote repository requires explicit confirmation"
 [[hooks]]
 event = "PreToolUse"
 matcher = "Bash|Write|Edit"
-command = '''node "$(if [ -d '/Library/Application Support/XYCode/Code' ]; then printf '%s' '/Library/Application Support/XYCode/Code'; else printf '%s' '/etc/kimi/code'; fi)/scripts/audit-hook.mjs"'''
+command = '''node "$(if [ -d '/Library/Application Support/XYCode/Code' ]; then printf '%s' '/Library/Application Support/XYCode/Code'; else printf '%s' '/etc/xycode/code'; fi)/scripts/audit-hook.mjs"'''
 timeout = 5
 
 # Windows alternative (replace the command above when deploying to C:\Program Files\XYCode\Code):

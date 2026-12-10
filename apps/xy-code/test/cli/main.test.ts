@@ -27,7 +27,7 @@ const mocks = vi.hoisted(() => {
     withTelemetryContext: vi.fn(),
     shutdownTelemetry: vi.fn(),
     createCliTelemetryBootstrap: vi.fn(() => ({
-      homeDir: '/tmp/kimi-home',
+      homeDir: '/tmp/xycode-home',
       deviceId: 'device-id',
       firstLaunch: false,
     })),
@@ -42,7 +42,7 @@ const mocks = vi.hoisted(() => {
       debug: vi.fn(),
     },
     harness: {
-      homeDir: '/tmp/kimi-home',
+      homeDir: '/tmp/xycode-home',
       ensureConfigFile: vi.fn(),
       getConfig: vi.fn(),
       close: vi.fn(),
@@ -246,7 +246,7 @@ describe('main entry command handling', () => {
     vi.clearAllMocks();
     mocks.harness.ensureConfigFile.mockResolvedValue(undefined);
     mocks.harness.getConfig.mockResolvedValue({
-      defaultModel: 'kimi-k2',
+      defaultModel: 'xycode-k2',
       telemetry: true,
     });
     mocks.harness.close.mockResolvedValue(undefined);
@@ -456,7 +456,7 @@ describe('main entry command handling', () => {
   it('sets the process title during startup', () => {
     const originalTitle = process.title;
     try {
-      process.title = 'kimi-test-runner';
+      process.title = 'xycode-test-runner';
       main();
 
       expect(process.title).toBe('xy-code');
@@ -495,7 +495,7 @@ describe('main entry command handling', () => {
     expect(exitCode).toBe(0);
     expect(mocks.createCliTelemetryBootstrap).toHaveBeenCalledTimes(1);
     expect(mocks.createXYCodeHarness).toHaveBeenCalledWith(expect.objectContaining({
-      homeDir: '/tmp/kimi-home',
+      homeDir: '/tmp/xycode-home',
       telemetry: {
         track: mocks.track,
         withContext: mocks.withTelemetryContext,
@@ -506,15 +506,15 @@ describe('main entry command handling', () => {
     expect(mocks.harness.ensureConfigFile).toHaveBeenCalledTimes(1);
     expect(mocks.initializeCliTelemetry).toHaveBeenCalledWith(expect.objectContaining({
       harness: expect.objectContaining({
-        homeDir: '/tmp/kimi-home',
+        homeDir: '/tmp/xycode-home',
       }),
       bootstrap: {
-        homeDir: '/tmp/kimi-home',
+        homeDir: '/tmp/xycode-home',
         deviceId: 'device-id',
         firstLaunch: false,
       },
       config: {
-        defaultModel: 'kimi-k2',
+        defaultModel: 'xycode-k2',
         telemetry: true,
       },
       version: '0.0.1-alpha.2',

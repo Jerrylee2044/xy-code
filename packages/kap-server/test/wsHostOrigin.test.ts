@@ -53,7 +53,7 @@ describe('WS upgrade Host/Origin checks', () => {
   const sockets: WebSocket[] = [];
 
   beforeAll(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-ws-host-origin-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-ws-host-origin-'));
     server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,
       host: '127.0.0.1',

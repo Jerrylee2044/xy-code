@@ -16,7 +16,7 @@ import { getUpdateInstallStateFile, getUpdateStateFile } from '#/utils/paths';
 let dir: string;
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'kimi-update-cache-'));
+  dir = mkdtempSync(join(tmpdir(), 'xycode-update-cache-'));
   vi.stubEnv('XY_CODE_HOME', dir);
 });
 

@@ -86,7 +86,7 @@ export function createBrowserUserAgentSync(contents: WebContents, options: Brows
       () => { retry = false; },
       (error: unknown) => {
         retry = true;
-        log.warn(`[kimi-desktop] ${options.label} user agent update failed: ${String(error)}`);
+        log.warn(`[xycode-desktop] ${options.label} user agent update failed: ${String(error)}`);
       },
     );
   };

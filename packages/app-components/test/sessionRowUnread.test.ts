@@ -83,7 +83,7 @@ describe('SessionRow unread menu', () => {
     await nextTick();
 
     expect(sessionViewsStore().unreadBySession.s1).toBe(true);
-    expect(JSON.parse(window.localStorage.getItem('kimi-web.manual-unread') ?? '{}')).toEqual({ s1: true });
+    expect(JSON.parse(window.localStorage.getItem('xycode-web.manual-unread') ?? '{}')).toEqual({ s1: true });
     expect(host.querySelector('[data-testid="session-unread"]')).not.toBeNull();
 
     await openContextMenu();
@@ -91,7 +91,7 @@ describe('SessionRow unread menu', () => {
     await nextTick();
 
     expect(sessionViewsStore().unreadBySession.s1).toBeUndefined();
-    expect(JSON.parse(window.localStorage.getItem('kimi-web.manual-unread') ?? '{}')).toEqual({});
+    expect(JSON.parse(window.localStorage.getItem('xycode-web.manual-unread') ?? '{}')).toEqual({});
     expect(host.querySelector('[data-testid="session-unread"]')).toBeNull();
   });
 });

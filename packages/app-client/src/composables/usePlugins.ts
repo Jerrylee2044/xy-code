@@ -430,7 +430,7 @@ export function pluginRowShowsInstall(row: PluginViewModel): boolean {
     if (capability === undefined || !capability.supported) return false;
     if (capability.install.running) return true;
     return row.installedPlugin === undefined ||
-      (row.updateAvailable && (capability.id === 'kimi-webbridge' || capability.state === 'ready'));
+      (row.updateAvailable && (capability.id === 'xycode-webbridge' || capability.state === 'ready'));
   }
   return row.installedPlugin === undefined || row.updateAvailable;
 }
@@ -446,7 +446,7 @@ function rowInstallInProgress(row: PluginViewModel): boolean {
 
 export function isWebBridgeExtensionDisconnected(row: PluginViewModel): boolean {
   const capability = row.capability;
-  if (capability?.id !== 'kimi-webbridge' || !capability.supported) return false;
+  if (capability?.id !== 'xycode-webbridge' || !capability.supported) return false;
   if (row.installedPlugin === undefined || !row.installedPlugin.enabled) return false;
   if (rowInstallInProgress(row)) return false;
   if (!capabilityStepOk(row, 'daemon') || !capabilityStepOk(row, 'skill')) return false;
@@ -456,8 +456,8 @@ export function isWebBridgeExtensionDisconnected(row: PluginViewModel): boolean 
 export function isXYCodeCuMacCapability(row: PluginViewModel): boolean {
   const capability = row.capability;
   return isMacosDesktop &&
-    capability?.id === 'kimi-cu' &&
-    capability.pluginId !== 'kimi-cu-win' &&
+    capability?.id === 'xycode-cu' &&
+    capability.pluginId !== 'xycode-cu-win' &&
     capability.supported;
 }
 
@@ -635,8 +635,8 @@ function installedPluginForCapability(
 ): AppPluginSummary | undefined {
   const current = installedById.get(capability.pluginId ?? capability.id);
   if (current !== undefined && current.origin !== 'custom') return current;
-  if (capability.id !== 'kimi-webbridge') return undefined;
-  const legacy = installedById.get('kimi-webbridge');
+  if (capability.id !== 'xycode-webbridge') return undefined;
+  const legacy = installedById.get('xycode-webbridge');
   return legacy?.origin === 'custom' ? undefined : legacy;
 }
 

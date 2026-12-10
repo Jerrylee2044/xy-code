@@ -210,7 +210,7 @@ function seedActiveState(userDataDir: string, bootFailures = 0, lastBootError?: 
 let tempRoot = '';
 
 beforeEach(() => {
-  tempRoot = mkdtempSync(join(tmpdir(), 'kimi-pr-preview-test-'));
+  tempRoot = mkdtempSync(join(tmpdir(), 'xycode-pr-preview-test-'));
   appMock.isPackaged = true;
   appMock.getVersion.mockReturnValue('1.6.0-canary.42');
   appMock.getPath.mockReturnValue(tempRoot);

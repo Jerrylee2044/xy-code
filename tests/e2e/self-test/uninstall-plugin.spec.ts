@@ -12,8 +12,8 @@ selfTest('uninstallPlugin', {
   positive: {
     'uninstalls a plugin so that new sessions no longer offer its skill': {
       xyCodeAccount: true,
-      run: async ({ product, model, kimi }) => {
-        kimi.pluginMarketplace({ plugins: [publishPlugin(kimi, RELEASE_KIT)] });
+      run: async ({ product, model, xycode }) => {
+        xycode.pluginMarketplace({ plugins: [publishPlugin(xycode, RELEASE_KIT)] });
         model.script(say('The plugin is gone.'));
         await product.signIn();
         await product.installPlugin(RELEASE_KIT.displayName);
@@ -29,8 +29,8 @@ selfTest('uninstallPlugin', {
   negative: {
     'fails for a plugin that is not installed': {
       xyCodeAccount: true,
-      run: async ({ product, model, kimi }) => {
-        kimi.pluginMarketplace({ plugins: [publishPlugin(kimi, RELEASE_KIT)] });
+      run: async ({ product, model, xycode }) => {
+        xycode.pluginMarketplace({ plugins: [publishPlugin(xycode, RELEASE_KIT)] });
         model.script(say('The plugin is here.'));
         await product.signIn();
         await expect(product.uninstallPlugin(RELEASE_KIT.displayName)).rejects.toThrow('the installed plugins to list "Release Kit"');

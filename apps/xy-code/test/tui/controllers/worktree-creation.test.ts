@@ -247,7 +247,7 @@ describe('WorktreeCreationController', () => {
     expect(text()).toBe(['', '✓ Moved session to worktree fix-login'].join('\n'));
 
     const failed = makeHost();
-    const repoDir = mkdtempSync(join(tmpdir(), 'kimi-wt-sub-fail-'));
+    const repoDir = mkdtempSync(join(tmpdir(), 'xycode-wt-sub-fail-'));
     const subDir = join(repoDir, 'packages', 'sub');
     mkdirSync(subDir, { recursive: true });
     try {
@@ -358,7 +358,7 @@ describe('WorktreeCreationController', () => {
 
   it('falls back to projectRoot when creating a worktree from a missing workDir', async () => {
     const { host, controller } = makeHost();
-    host.state.appState = { workDir: '/nonexistent-kimi-missing-worktree', projectRoot: '/repo' } as {
+    host.state.appState = { workDir: '/nonexistent-xycode-missing-worktree', projectRoot: '/repo' } as {
       workDir: string;
       projectRoot?: string;
     };

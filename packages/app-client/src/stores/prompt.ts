@@ -17,7 +17,7 @@ export function isCurrentSteerChain(sid: string, promise: Promise<unknown>): boo
   return steerChainBySession.get(sid) === promise;
 }
 
-export const usePromptStore = defineStore('kimi.prompt', () => {
+export const usePromptStore = defineStore('xycode.prompt', () => {
   const queuedBySession = ref<Record<string, QueuedPrompt[]>>({});
   const inFlightBySession = ref<Record<string, boolean>>({});
   const optimisticMessagesBySession = ref<Record<string, AppMessage[]>>({});

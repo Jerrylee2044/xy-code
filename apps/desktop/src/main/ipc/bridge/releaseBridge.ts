@@ -155,11 +155,11 @@ export type ReleaseBridge = PrPreviewBridge &
 
 export const releaseBridge: ReleaseBridge = {
   getUpdateStatus: async () => {
-    const status = asUpdateStatus(await ipcRenderer.invoke('kimi:update-get-status'));
+    const status = asUpdateStatus(await ipcRenderer.invoke('xycode:update-get-status'));
     return status ?? { state: 'idle' };
   },
   checkForUpdates: async () => {
-    const result = asUpdateCheckResult(await ipcRenderer.invoke('kimi:update-check'));
+    const result = asUpdateCheckResult(await ipcRenderer.invoke('xycode:update-check'));
     return result ?? { outcome: 'error', message: 'invalid update-check response' };
   },
   onUpdateStatus: (cb) => {
@@ -169,23 +169,23 @@ export const releaseBridge: ReleaseBridge = {
         cb(status);
       }
     };
-    ipcRenderer.on('kimi:update-status', listener);
-    return () => ipcRenderer.removeListener('kimi:update-status', listener);
+    ipcRenderer.on('xycode:update-status', listener);
+    return () => ipcRenderer.removeListener('xycode:update-status', listener);
   },
-  downloadUpdate: () => ipcRenderer.invoke('kimi:update-download'),
-  installUpdate: () => ipcRenderer.invoke('kimi:update-install'),
+  downloadUpdate: () => ipcRenderer.invoke('xycode:update-download'),
+  installUpdate: () => ipcRenderer.invoke('xycode:update-install'),
   getUpdateAutoDownload: async () => {
-    const enabled: unknown = await ipcRenderer.invoke('kimi:update-get-auto-download');
+    const enabled: unknown = await ipcRenderer.invoke('xycode:update-get-auto-download');
     return enabled === true;
   },
   setUpdateAutoDownload: async (enabled) => {
     if (typeof enabled !== 'boolean') {
       return;
     }
-    await ipcRenderer.invoke('kimi:update-set-auto-download', enabled);
+    await ipcRenderer.invoke('xycode:update-set-auto-download', enabled);
   },
   getRemoteControlRestoreState: async () => {
-    const state = (await ipcRenderer.invoke('kimi:remote-control-restore-state-get')) as {
+    const state = (await ipcRenderer.invoke('xycode:remote-control-restore-state-get')) as {
       restoreEnabled?: unknown;
       previousEnabled?: unknown;
     } | null;
@@ -198,23 +198,23 @@ export const releaseBridge: ReleaseBridge = {
     const value: Record<string, boolean> = {};
     if (typeof patch.restoreEnabled === 'boolean') value['restoreEnabled'] = patch.restoreEnabled;
     if (typeof patch.previousEnabled === 'boolean') value['previousEnabled'] = patch.previousEnabled;
-    await ipcRenderer.invoke('kimi:remote-control-restore-state-set', value);
+    await ipcRenderer.invoke('xycode:remote-control-restore-state-set', value);
   },
   onRemoteControlRestoreFinished: (cb) => {
     const listener = (): void => cb();
-    ipcRenderer.on('kimi:remote-control-restore-finished', listener);
-    return () => ipcRenderer.removeListener('kimi:remote-control-restore-finished', listener);
+    ipcRenderer.on('xycode:remote-control-restore-finished', listener);
+    return () => ipcRenderer.removeListener('xycode:remote-control-restore-finished', listener);
   },
   getCanaryInfo: async () => {
-    const info = asCanaryInfo(await ipcRenderer.invoke('kimi:canary-get-info'));
+    const info = asCanaryInfo(await ipcRenderer.invoke('xycode:canary-get-info'));
     return info ?? { enabled: false, isCanaryBuild: false, isRealCanaryBuild: false };
   },
   canaryImportStableSettings: async () => {
-    const result = asCanaryStableImportResult(await ipcRenderer.invoke('kimi:canary-import-stable-settings'));
+    const result = asCanaryStableImportResult(await ipcRenderer.invoke('xycode:canary-import-stable-settings'));
     return result ?? { status: 'error', error: 'invalid canary-import-stable-settings response' };
   },
   getPrPreviewState: async () => {
-    const state = asPrPreviewState(await ipcRenderer.invoke('kimi:pr-preview-get-state'));
+    const state = asPrPreviewState(await ipcRenderer.invoke('xycode:pr-preview-get-state'));
     return (
       state ?? {
         available: false,
@@ -228,18 +228,18 @@ export const releaseBridge: ReleaseBridge = {
     if (typeof input !== 'string') {
       return { status: 'error', code: 'invalid-pr', message: 'invalid pull request input' };
     }
-    const result = asPrPreviewStartResult(await ipcRenderer.invoke('kimi:pr-preview-start', input));
+    const result = asPrPreviewStartResult(await ipcRenderer.invoke('xycode:pr-preview-start', input));
     return result ?? { status: 'error', code: 'network-error', message: 'invalid pr-preview-start response' };
   },
   cancelPrPreviewDownload: async () => {
-    await ipcRenderer.invoke('kimi:pr-preview-cancel');
+    await ipcRenderer.invoke('xycode:pr-preview-cancel');
   },
   exitPrPreview: async () => {
-    const result = asPrPreviewExitResult(await ipcRenderer.invoke('kimi:pr-preview-exit'));
+    const result = asPrPreviewExitResult(await ipcRenderer.invoke('xycode:pr-preview-exit'));
     return result ?? { status: 'error', error: 'invalid pr-preview-exit response' };
   },
   dismissPrPreviewRollback: async () => {
-    await ipcRenderer.invoke('kimi:pr-preview-dismiss-rollback');
+    await ipcRenderer.invoke('xycode:pr-preview-dismiss-rollback');
   },
   onPrPreviewProgress: (cb) => {
     const listener = (_event: unknown, payload: unknown): void => {
@@ -248,11 +248,11 @@ export const releaseBridge: ReleaseBridge = {
         cb(progress);
       }
     };
-    ipcRenderer.on('kimi:pr-preview-progress', listener);
-    return () => ipcRenderer.removeListener('kimi:pr-preview-progress', listener);
+    ipcRenderer.on('xycode:pr-preview-progress', listener);
+    return () => ipcRenderer.removeListener('xycode:pr-preview-progress', listener);
   },
   getRuntimeEnvironmentState: async () => {
-    const state = asRuntimeEnvironmentState(await ipcRenderer.invoke('kimi:runtime-environment-get-state'));
+    const state = asRuntimeEnvironmentState(await ipcRenderer.invoke('xycode:runtime-environment-get-state'));
     return (
       state ?? {
         available: false,
@@ -272,7 +272,7 @@ export const releaseBridge: ReleaseBridge = {
     ) {
       return { status: 'invalid', code: 'invalid-shape', message: 'invalid save payload' };
     }
-    const result = asRuntimeEnvironmentSaveResult(await ipcRenderer.invoke('kimi:runtime-environment-save', input));
+    const result = asRuntimeEnvironmentSaveResult(await ipcRenderer.invoke('xycode:runtime-environment-save', input));
     return result ?? { status: 'error', error: 'invalid runtime-environment-save response' };
   },
 };

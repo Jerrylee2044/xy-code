@@ -106,7 +106,7 @@ function toggle(): void {
   background: var(--color-bg);
   font-family: var(--font-ui);
   text-align: left;
-  animation: kimi-card-in var(--duration-base) var(--ease-out);
+  animation: xycode-card-in var(--duration-base) var(--ease-out);
 }
 .wcb-head {
   color: var(--color-text);

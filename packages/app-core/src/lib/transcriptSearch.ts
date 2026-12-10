@@ -296,8 +296,8 @@ export function collectMatchRanges(
   return { ranges, truncated: false };
 }
 
-const HIGHLIGHT_ALL = 'kimi-transcript-search';
-const HIGHLIGHT_CURRENT = 'kimi-transcript-search-current';
+const HIGHLIGHT_ALL = 'xycode-transcript-search';
+const HIGHLIGHT_CURRENT = 'xycode-transcript-search-current';
 
 type HighlightRegistryLike = { set(name: string, highlight: unknown): void; delete(name: string): void };
 type HighlightInstanceLike = { add(range: Range): void };

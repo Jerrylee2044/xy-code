@@ -3,7 +3,7 @@ import { safeGetString, safeSetString } from '@xy-code/app-core/lib';
 
 export type FileTreePosition = 'left' | 'right';
 
-const TREE_POSITION_KEY = 'kimi-web.file-tree-position';
+const TREE_POSITION_KEY = 'xycode-web.file-tree-position';
 
 const position: Ref<FileTreePosition> = ref(
   safeGetString(TREE_POSITION_KEY) === 'left' ? 'left' : 'right',

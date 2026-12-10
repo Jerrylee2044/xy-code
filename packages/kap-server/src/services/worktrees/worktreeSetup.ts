@@ -21,7 +21,7 @@ import {
   type TakenBranchNames,
 } from './gitRefs';
 
-export const WORKTREE_BRANCH_PREFIX = 'kimi/';
+export const WORKTREE_BRANCH_PREFIX = 'xycode/';
 export const FETCH_TIMEOUT_MS = 30_000;
 const WORKTREE_ADD_TIMEOUT_MS = 10 * 60_000;
 const CHANGES_TIMEOUT_MS = 10 * 60_000;
@@ -424,7 +424,7 @@ async function snapshotLocalChanges(
   repoRoot: string,
   signal: AbortSignal,
 ): Promise<{ readonly commit?: string; readonly result: CommandResult }> {
-  const indexDir = await mkdtemp(join(tmpdir(), 'kimi-worktree-index-'));
+  const indexDir = await mkdtemp(join(tmpdir(), 'xycode-worktree-index-'));
   const env = { ...SNAPSHOT_IDENTITY, GIT_INDEX_FILE: join(indexDir, 'index') };
   const options = { env, signal, timeoutMs: CHANGES_TIMEOUT_MS };
   try {

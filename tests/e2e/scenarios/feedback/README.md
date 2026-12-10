@@ -20,4 +20,4 @@
 ## 红了先看
 
 - `sendFeedback()` 或 `rateReply()` 报「ticked before the user chose it」：附上对话的选项默认就勾上了。这是隐私问题，不要改驱动，先查产品。
-- 第二次反馈等不到上传：附件是提交之后在后台上传的。先看替身收尾时报出的问题，例如存储请求的方法不对、带了 Authorization、etag 对不上；没有问题，就看 `kimi.feedback()[1].uploads` 停在哪一步：没有这一项是没要上传地址，没有 `bytes` 是没传到存储，没有 `completion` 是没报上传完成。
+- 第二次反馈等不到上传：附件是提交之后在后台上传的。先看替身收尾时报出的问题，例如存储请求的方法不对、带了 Authorization、etag 对不上；没有问题，就看 `xycode.feedback()[1].uploads` 停在哪一步：没有这一项是没要上传地址，没有 `bytes` 是没传到存储，没有 `completion` 是没报上传完成。

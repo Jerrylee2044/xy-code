@@ -13,7 +13,7 @@ vi.mock('electron', () => {
   });
   return { nativeImage: { createFromBuffer: () => image(2000, 1000) } };
 });
-const request = { protocol: 'kimi.browser/1.0.0' as const, operation: 'page.visual.crop' as const, tabId: 'tab', snapshotId: 'visual-1', region: { x: 100, y: 50, width: 200, height: 100 } };
+const request = { protocol: 'xycode.browser/1.0.0' as const, operation: 'page.visual.crop' as const, tabId: 'tab', snapshotId: 'visual-1', region: { x: 100, y: 50, width: 200, height: 100 } };
 afterEach(() => { vi.useRealTimers(); mocks.crop.mockClear(); mocks.contentsId = 1; });
 
 it('crops the retained original pixels and returns an exact mapping without a clickable snapshot ID', () => {

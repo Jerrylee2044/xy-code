@@ -60,7 +60,7 @@ pre::selection, pre ::selection {
   background: var(--color-code-selection);
   color: var(--color-code-selection-text);
 }
-::highlight(kimi-selection-comment-keep) {
+::highlight(xycode-selection-comment-keep) {
   background-color: var(--color-code-selection);
   color: var(--color-code-selection-text);
 }

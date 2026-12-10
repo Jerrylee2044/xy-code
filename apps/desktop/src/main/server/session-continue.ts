@@ -41,7 +41,7 @@ export function prepareSessionContinue(sessionIds: readonly string[]): void {
     return;
   }
   savePendingSessionContinue({ sessionIds: [...sessionIds], armedAt: Date.now(), fromVersion: app.getVersion() });
-  log.info(`[kimi-desktop] ${sessionIds.length} running sessions will continue after the update restart`);
+  log.info(`[xycode-desktop] ${sessionIds.length} running sessions will continue after the update restart`);
   trySendDesktopEvent('update_session_continue', { outcome: 'armed', session_count: sessionIds.length });
 }
 
@@ -54,13 +54,13 @@ export async function continueSessionsAfterRestart(
   if (pending === undefined || pending.sessionIds.length === 0) return;
   const sessionCount = pending.sessionIds.length;
   if (pending.fromVersion === app.getVersion()) {
-    log.info(`[kimi-desktop] skipped continuing ${sessionCount} sessions: the update was not applied`);
+    log.info(`[xycode-desktop] skipped continuing ${sessionCount} sessions: the update was not applied`);
     trySendDesktopEvent('update_session_continue', { outcome: 'not_updated', session_count: sessionCount });
     return;
   }
   const age = Date.now() - pending.armedAt;
   if (age < 0 || age > SESSION_CONTINUE_TTL_MS) {
-    log.info(`[kimi-desktop] skipped continuing ${sessionCount} sessions: the update restart was too long ago`);
+    log.info(`[xycode-desktop] skipped continuing ${sessionCount} sessions: the update restart was too long ago`);
     trySendDesktopEvent('update_session_continue', { outcome: 'expired', session_count: sessionCount });
     return;
   }
@@ -68,7 +68,7 @@ export async function continueSessionsAfterRestart(
   for (const sessionId of pending.sessionIds) {
     if (await continueSession(origin, token, sessionId, fetcher)) continued += 1;
   }
-  log.info(`[kimi-desktop] continued ${continued} of ${sessionCount} sessions after the update restart`);
+  log.info(`[xycode-desktop] continued ${continued} of ${sessionCount} sessions after the update restart`);
   trySendDesktopEvent('update_session_continue', {
     outcome: 'attempted',
     session_count: sessionCount,
@@ -96,7 +96,7 @@ async function continueSession(
   } catch (error) {
     failure = errorMessage(error);
   }
-  log.warn(`[kimi-desktop] session ${sessionId} was not continued after the update restart: ${failure}`);
+  log.warn(`[xycode-desktop] session ${sessionId} was not continued after the update restart: ${failure}`);
   return false;
 }
 

@@ -50,7 +50,7 @@ describe('server-v2 /api/v1 fs routes', () => {
   let base: string;
 
   beforeAll(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-fs-home-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-fs-home-'));
     vi.stubEnv('XY_CODE_HOME', home);
     server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,
@@ -65,7 +65,7 @@ describe('server-v2 /api/v1 fs routes', () => {
 
   beforeEach(async () => {
     vi.stubEnv('XY_CODE_HOME', home);
-    work = await mkdtemp(join(tmpdir(), 'kimi-server-v2-fs-work-'));
+    work = await mkdtemp(join(tmpdir(), 'xycode-server-v2-fs-work-'));
   });
 
   afterEach(async () => {
@@ -308,7 +308,7 @@ describe('server-v2 /api/v1 fs routes', () => {
 
   it('serves fs actions and downloads from the environment the session was created on', async () => {
     await writeFile(join(work!, 'selected.txt'), 'local');
-    const remote = await realpath(await mkdtemp(join(tmpdir(), 'kimi-server-v2-fs-remote-')));
+    const remote = await realpath(await mkdtemp(join(tmpdir(), 'xycode-server-v2-fs-remote-')));
     await writeFile(join(remote, 'selected.txt'), 'remote');
     const provider = await server!.core.accessor.get(IEnvironmentService).addProvider({
       id: 'remote-session-provider',
@@ -382,7 +382,7 @@ describe('server-v2 /api/v1 fs routes', () => {
     await mkdir(join(work!, 'real/nested'), { recursive: true });
     await writeFile(join(work!, 'real/nested/inside.txt'), '');
     await symlink(join(work!, 'real'), join(work!, 'link'), type);
-    const outside = await mkdtemp(join(tmpdir(), 'kimi-server-v2-fs-outside-'));
+    const outside = await mkdtemp(join(tmpdir(), 'xycode-server-v2-fs-outside-'));
     await writeFile(join(outside, 'secret.txt'), '');
     await symlink(outside, join(work!, 'outside-link'), type);
     try {
@@ -689,7 +689,7 @@ describe('server-v2 /api/v1 fs routes', () => {
   });
 
   it('fs:git_status selects and scopes an additional root', async () => {
-    const extra = await mkdtemp(join(tmpdir(), 'kimi-server-v2-fs-extra-'));
+    const extra = await mkdtemp(join(tmpdir(), 'xycode-server-v2-fs-extra-'));
     try {
       for (const [cwd, name] of [[work!, 'main.txt'], [extra, 'extra.txt']] as const) {
         git(cwd, 'init', '-b', 'main');
@@ -736,7 +736,7 @@ describe('server-v2 /api/v1 fs routes', () => {
   }, 20000);
 
   it('fs:git_status reports the head, untracked additions and the pull request lookup outcome', async () => {
-    const fakeBin = await mkdtemp(join(tmpdir(), 'kimi-server-v2-fake-gh-'));
+    const fakeBin = await mkdtemp(join(tmpdir(), 'xycode-server-v2-fake-gh-'));
     const filename = process.platform === 'win32' ? 'gh.cmd' : 'gh';
     const script = process.platform === 'win32'
       ? '@echo off\r\necho no pull requests found for branch "main" >&2\r\nexit /b 1\r\n'
@@ -816,7 +816,7 @@ describe('server-v2 /api/v1 fs routes', () => {
   });
 
   it('serves project additional dirs but not the main checkout to a session pinned in a worktree', async () => {
-    const lab = await mkdtemp(join(tmpdir(), 'kimi-server-v2-fs-worktree-'));
+    const lab = await mkdtemp(join(tmpdir(), 'xycode-server-v2-fs-worktree-'));
     try {
       const main = join(lab, 'app');
       const worktree = join(lab, 'app-fix');
@@ -876,7 +876,7 @@ describe('server-v2 /api/v1 fs routes', () => {
   }, 20000);
 
   it('reads and writes project permission rules in the checkout of the session working directory', async () => {
-    const lab = await mkdtemp(join(tmpdir(), 'kimi-server-v2-fs-rules-'));
+    const lab = await mkdtemp(join(tmpdir(), 'xycode-server-v2-fs-rules-'));
     try {
       const main = join(lab, 'app');
       const worktree = join(lab, 'app-fix');
@@ -953,7 +953,7 @@ describe('server-v2 /api/v1 fs routes', () => {
   });
 
   it.each(directoryLinkTypes)('rejects reads, writes and downloads that escape the workspace through a symlink (%s link)', async (type) => {
-    const outside = await mkdtemp(join(tmpdir(), 'kimi-server-v2-fs-outside-'));
+    const outside = await mkdtemp(join(tmpdir(), 'xycode-server-v2-fs-outside-'));
     try {
       await writeFile(join(outside, 'secret.txt'), 'top-secret');
       await symlink(outside, join(work!, 'docs'), type);
@@ -977,7 +977,7 @@ describe('server-v2 /api/v1 fs routes', () => {
   });
 
   it('serves fs actions when the session cwd itself goes through a symlink', async () => {
-    const link = join(tmpdir(), `kimi-server-v2-fs-cwd-link-${process.pid}`);
+    const link = join(tmpdir(), `xycode-server-v2-fs-cwd-link-${process.pid}`);
     await symlink(work!, link, 'dir');
     try {
       const res = await fetch(`${base}/api/v1/sessions`, {
@@ -1053,7 +1053,7 @@ describe('server-v2 /api/v1 fs routes', () => {
   });
 
   it('workspace fs:list can open external symlink directories when enabled', async () => {
-    const outside = await mkdtemp(join(tmpdir(), 'kimi-server-v2-fs-workspace-outside-'));
+    const outside = await mkdtemp(join(tmpdir(), 'xycode-server-v2-fs-workspace-outside-'));
     await writeFile(join(outside, 'secret.txt'), '');
     await symlink(outside, join(work!, 'outside-link'));
     try {
@@ -1196,7 +1196,7 @@ describe('server-v2 /api/v1 fs routes', () => {
   }
 
   it('workspace fs:suggest searches registered source folders with root-specific paths', async () => {
-    const extra = await mkdtemp(join(tmpdir(), 'kimi-server-v2-fs-extra-'));
+    const extra = await mkdtemp(join(tmpdir(), 'xycode-server-v2-fs-extra-'));
     try {
       await writeFile(join(work!, 'primary-only.ts'), '');
       await writeFile(join(work!, 'shared.ts'), 'primary');
@@ -1250,7 +1250,7 @@ describe('server-v2 /api/v1 fs routes', () => {
   });
 
   it('workspace fs:search searches registered source folders including cold session refs', async () => {
-    const extra = await mkdtemp(join(tmpdir(), 'kimi-server-v2-fs-extra-'));
+    const extra = await mkdtemp(join(tmpdir(), 'xycode-server-v2-fs-extra-'));
     try {
       await writeFile(join(work!, 'shared.ts'), 'primary');
       await writeFile(join(extra, 'shared.ts'), 'secondary');
@@ -1289,8 +1289,8 @@ describe('server-v2 /api/v1 fs routes', () => {
   });
 
   it('workspace fs routes use the latest registered source folders after materialization', async () => {
-    const removed = await mkdtemp(join(tmpdir(), 'kimi-server-v2-fs-removed-'));
-    const added = await mkdtemp(join(tmpdir(), 'kimi-server-v2-fs-added-'));
+    const removed = await mkdtemp(join(tmpdir(), 'xycode-server-v2-fs-removed-'));
+    const added = await mkdtemp(join(tmpdir(), 'xycode-server-v2-fs-added-'));
     try {
       await writeFile(join(removed, 'removed-only.ts'), '');
       await writeFile(join(added, 'added-only.ts'), '');
@@ -1329,8 +1329,8 @@ describe('server-v2 /api/v1 fs routes', () => {
   });
 
   it('workspace fs:list respects registered source folder boundaries', async () => {
-    const extra = await mkdtemp(join(tmpdir(), 'kimi-server-v2-fs-extra-'));
-    const outside = await mkdtemp(join(tmpdir(), 'kimi-server-v2-fs-outside-'));
+    const extra = await mkdtemp(join(tmpdir(), 'xycode-server-v2-fs-extra-'));
+    const outside = await mkdtemp(join(tmpdir(), 'xycode-server-v2-fs-outside-'));
     try {
       await writeFile(join(work!, 'primary.ts'), '');
       await writeFile(join(extra, 'secondary.ts'), '');
@@ -1436,9 +1436,9 @@ describe('server-v2 /api/v1 fs routes', () => {
   });
 
   it('workspace fs routes keep additional dirs scoped to the requested registered workspace', async () => {
-    const shared = await mkdtemp(join(tmpdir(), 'kimi-server-v2-fs-shared-'));
-    const firstOnly = await mkdtemp(join(tmpdir(), 'kimi-server-v2-fs-first-'));
-    const secondOnly = await mkdtemp(join(tmpdir(), 'kimi-server-v2-fs-second-'));
+    const shared = await mkdtemp(join(tmpdir(), 'xycode-server-v2-fs-shared-'));
+    const firstOnly = await mkdtemp(join(tmpdir(), 'xycode-server-v2-fs-first-'));
+    const secondOnly = await mkdtemp(join(tmpdir(), 'xycode-server-v2-fs-second-'));
     try {
       await writeFile(join(shared, 'shared-file.ts'), '');
       await writeFile(join(firstOnly, 'first-only.ts'), '');
@@ -1647,7 +1647,7 @@ describe('server-v2 /api/v1 fs routes', () => {
   });
 
   it('workspace fs routes keep the additional dirs of the implicit project whose primary is the path ref', async () => {
-    const extra = await mkdtemp(join(tmpdir(), 'kimi-server-v2-fs-path-ref-extra-'));
+    const extra = await mkdtemp(join(tmpdir(), 'xycode-server-v2-fs-path-ref-extra-'));
     try {
       await writeFile(join(extra, 'extra-file.ts'), '');
       await mkdir(join(work!, 'nested'));
@@ -1680,7 +1680,7 @@ describe('server-v2 /api/v1 fs routes', () => {
   });
 
   it('workspace fs routes keep the additional dirs of a worktree whose own implicit project holds no sessions', async () => {
-    const lab = await realpath(await mkdtemp(join(tmpdir(), 'kimi-server-v2-fs-path-ref-worktree-')));
+    const lab = await realpath(await mkdtemp(join(tmpdir(), 'xycode-server-v2-fs-path-ref-worktree-')));
     try {
       const { worktree } = await createGitWorktree({ main: join(lab, 'app'), worktree: join(lab, 'app-fix') });
       const extra = join(lab, 'shared');
@@ -1769,7 +1769,7 @@ describe('server-v2 /api/v1 fs routes', () => {
   });
 
   it('fs:suggest merges candidates across roots with relative paths for the primary root only', async () => {
-    const extra = await mkdtemp(join(tmpdir(), 'kimi-server-v2-fs-extra-'));
+    const extra = await mkdtemp(join(tmpdir(), 'xycode-server-v2-fs-extra-'));
     try {
       await writeFile(join(work!, 'shared-name.ts'), '');
       await mkdir(join(extra, 'lib'));
@@ -1791,7 +1791,7 @@ describe('server-v2 /api/v1 fs routes', () => {
   });
 
   it('fs:suggest lists top-level entries of every root for an empty query', async () => {
-    const extra = await mkdtemp(join(tmpdir(), 'kimi-server-v2-fs-extra-'));
+    const extra = await mkdtemp(join(tmpdir(), 'xycode-server-v2-fs-extra-'));
     try {
       await writeFile(join(work!, 'top-work.ts'), '');
       await writeFile(join(extra, 'top-extra.ts'), '');
@@ -1833,7 +1833,7 @@ describe('server-v2 /api/v1 fs routes', () => {
   });
 
   it('fs:suggest applies the limit to the merged ranking across roots', async () => {
-    const extra = await mkdtemp(join(tmpdir(), 'kimi-server-v2-fs-extra-'));
+    const extra = await mkdtemp(join(tmpdir(), 'xycode-server-v2-fs-extra-'));
     try {
       await writeFile(join(work!, 'a1.ts'), '');
       await writeFile(join(extra, 'a2.ts'), '');
@@ -1852,7 +1852,7 @@ describe('server-v2 /api/v1 fs routes', () => {
   });
 
   it('fs:suggest includes ignored files by default and honors explicit filtering on each root', async () => {
-    const extra = await mkdtemp(join(tmpdir(), 'kimi-server-v2-fs-extra-'));
+    const extra = await mkdtemp(join(tmpdir(), 'xycode-server-v2-fs-extra-'));
     try {
       await writeFile(join(extra, '.gitignore'), 'ignored-extra.ts\n.tmp/**\n');
       await writeFile(join(extra, 'ignored-extra.ts'), '');

@@ -1732,7 +1732,7 @@ describe('panel tab persistence', () => {
     first.openTab('diff', {});
     await nextTick();
     firstScope.stop();
-    expect(JSON.parse(storage.values.get('kimi-web.panel-tabs.v1:session-1')!).workspaceId).toBe('deleted-workspace');
+    expect(JSON.parse(storage.values.get('xycode-web.panel-tabs.v1:session-1')!).workspaceId).toBe('deleted-workspace');
     const secondClient = createClient();
     secondClient.activeSessionId.value = 'unrelated-session';
     secondClient.activeWorkspaceId.value = 'other-workspace';
@@ -1741,8 +1741,8 @@ describe('panel tab persistence', () => {
     second.openTab('diff', {});
     await nextTick();
     notifyWorkspaceDestroyed('deleted-workspace', '/deleted', []);
-    expect(storage.values.has('kimi-web.panel-tabs.v1:session-1')).toBe(false);
-    expect(storage.values.has('kimi-web.panel-tabs.v1:unrelated-session')).toBe(true);
+    expect(storage.values.has('xycode-web.panel-tabs.v1:session-1')).toBe(false);
+    expect(storage.values.has('xycode-web.panel-tabs.v1:unrelated-session')).toBe(true);
     secondScope.stop();
   });
 
@@ -1788,7 +1788,7 @@ describe('panel tab persistence', () => {
     await nextTick();
     expect(panel.panelTabs.value[0]?.payload).toEqual({ path: '/restored.md' });
     scope.stop();
-    expect(storage.values.get('kimi-web.panel-tabs.v1:session-1')).toContain('/restored.md');
+    expect(storage.values.get('xycode-web.panel-tabs.v1:session-1')).toContain('/restored.md');
   });
 
   it('restores an empty visible launcher on session switches and recreation', async () => {
@@ -1872,7 +1872,7 @@ describe('panel tab persistence', () => {
 
   it('ignores corrupt or unsupported descriptors while retaining valid tabs', () => {
     const storage = memoryStorage();
-    storage.setItem('kimi-web.panel-tabs.v1:session-1', JSON.stringify({
+    storage.setItem('xycode-web.panel-tabs.v1:session-1', JSON.stringify({
       tabs: [{ type: 'future', payload: {} }, { type: 'file', payload: {} }, { type: 'file', payload: { path: '/valid' } }],
       activeIndex: 2, visible: true,
     }));
@@ -1884,7 +1884,7 @@ describe('panel tab persistence', () => {
 
   it('purges persisted btw tab when closed before its session is hydrated', async () => {
     const storage = memoryStorage();
-    storage.setItem('kimi-web.panel-tabs.v1:session-2', JSON.stringify({
+    storage.setItem('xycode-web.panel-tabs.v1:session-2', JSON.stringify({
       tabs: [{ type: 'btw', payload: { parentId: 'session-2', agentId: 'btw-closed', seq: 1 } }],
       activeIndex: 0,
       visible: true,

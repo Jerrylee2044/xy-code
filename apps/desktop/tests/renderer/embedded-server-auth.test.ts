@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const CREDENTIAL_KEY = 'kimi-web.server-credential';
+const CREDENTIAL_KEY = 'xycode-web.server-credential';
 
 let store: Map<string, string>;
 
@@ -46,7 +46,7 @@ describe('clearEmbeddedServerCredential', () => {
     const { auth, embedded } = await importModules();
     storeEnvelope('stale-server-token');
 
-    expect(embedded.clearEmbeddedServerCredential('?kimi_desktop=1&kimi_embedded=1')).toBe(true);
+    expect(embedded.clearEmbeddedServerCredential('?xycode_desktop=1&xycode_embedded=1')).toBe(true);
 
     expect(store.has(CREDENTIAL_KEY)).toBe(false);
     expect(auth.getCredential()).toBeUndefined();
@@ -56,7 +56,7 @@ describe('clearEmbeddedServerCredential', () => {
     const { auth, embedded } = await importModules();
     store.set(CREDENTIAL_KEY, 'legacy-raw-token');
 
-    expect(embedded.clearEmbeddedServerCredential('?kimi_embedded=1')).toBe(true);
+    expect(embedded.clearEmbeddedServerCredential('?xycode_embedded=1')).toBe(true);
 
     expect(store.has(CREDENTIAL_KEY)).toBe(false);
     expect(auth.getCredential()).toBeUndefined();
@@ -67,7 +67,7 @@ describe('clearEmbeddedServerCredential', () => {
     auth.setCredential('stale-server-token');
     expect(store.has(CREDENTIAL_KEY)).toBe(true);
 
-    expect(embedded.clearEmbeddedServerCredential('?kimi_embedded=1')).toBe(true);
+    expect(embedded.clearEmbeddedServerCredential('?xycode_embedded=1')).toBe(true);
 
     expect(auth.getCredential()).toBeUndefined();
     expect(store.has(CREDENTIAL_KEY)).toBe(false);
@@ -77,7 +77,7 @@ describe('clearEmbeddedServerCredential', () => {
     const { embedded } = await importModules();
     storeEnvelope('external-server-token');
 
-    expect(embedded.clearEmbeddedServerCredential('?kimi_desktop=1')).toBe(false);
+    expect(embedded.clearEmbeddedServerCredential('?xycode_desktop=1')).toBe(false);
 
     expect(store.has(CREDENTIAL_KEY)).toBe(true);
   });
@@ -85,7 +85,7 @@ describe('clearEmbeddedServerCredential', () => {
   it('is a no-op when there is nothing stored', async () => {
     const { embedded } = await importModules();
 
-    expect(embedded.clearEmbeddedServerCredential('?kimi_embedded=1')).toBe(true);
+    expect(embedded.clearEmbeddedServerCredential('?xycode_embedded=1')).toBe(true);
     expect(store.has(CREDENTIAL_KEY)).toBe(false);
   });
 });

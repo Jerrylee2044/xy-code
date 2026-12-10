@@ -75,14 +75,14 @@ function patchCanaryUpdateConfig(context) {
   console.log('[afterPack] canary updaterCacheDirName=xy-code-canary-updater written into app-update.yml');
 }
 
-const LINUX_METAINFO_TEMPLATE = 'com.kimi.code.desktop.metainfo.xml';
-const LINUX_METAINFO_NAME = canary ? 'com.kimi.code.desktop.canary.metainfo.xml' : LINUX_METAINFO_TEMPLATE;
+const LINUX_METAINFO_TEMPLATE = 'com.xycode.code.desktop.metainfo.xml';
+const LINUX_METAINFO_NAME = canary ? 'com.xycode.code.desktop.canary.metainfo.xml' : LINUX_METAINFO_TEMPLATE;
 
 function injectLinuxMetainfo(context) {
   if (context.electronPlatformName !== 'linux') return;
   const template = fs.readFileSync(path.join(__dirname, 'build', 'linux', LINUX_METAINFO_TEMPLATE), 'utf8');
   const xml = (canary
-    ? template.replaceAll('com.kimi.code.desktop', 'com.kimi.code.desktop.canary')
+    ? template.replaceAll('com.xycode.code.desktop', 'com.xycode.code.desktop.canary')
       .replaceAll('XY Code', 'XY Code Canary')
       .replaceAll('xy-code', 'xy-code-canary')
     : template)
@@ -97,7 +97,7 @@ function injectLinuxMetainfo(context) {
 }
 
 module.exports = {
-  appId: preview ? 'com.kimi.code.desktop.preview' : canary ? 'com.kimi.code.desktop.canary' : 'com.kimi.code.desktop',
+  appId: preview ? 'com.xycode.code.desktop.preview' : canary ? 'com.xycode.code.desktop.canary' : 'com.xycode.code.desktop',
   productName: preview ? 'XY Code Preview' : canary ? 'XY Code Canary' : 'XY Code',
   copyright: 'Copyright © Moonshot AI',
 
@@ -134,7 +134,7 @@ module.exports = {
     : [
         {
           provider: 'generic',
-          url: 'https://code.kimi.com/xy-code/desktop/',
+          url: 'https://code.xycode.com/xy-code/desktop/',
           channel: canary ? 'canary' : 'latest',
         },
       ],

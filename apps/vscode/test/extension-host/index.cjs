@@ -6,16 +6,16 @@ const vscode = require("vscode");
 
 const EXTENSION_ID = "moonshot-ai.xy-code";
 const EXPECTED_COMMANDS = [
-  "kimi.clearAllState",
-  "kimi.focusInput",
-  "kimi.insertMention",
-  "kimi.logout",
-  "kimi.migrateLegacyData",
-  "kimi.newConversation",
-  "kimi.openInSideBar",
-  "kimi.openInTab",
-  "kimi.resetXYCode",
-  "kimi.showLogs",
+  "xycode.clearAllState",
+  "xycode.focusInput",
+  "xycode.insertMention",
+  "xycode.logout",
+  "xycode.migrateLegacyData",
+  "xycode.newConversation",
+  "xycode.openInSideBar",
+  "xycode.openInTab",
+  "xycode.resetXYCode",
+  "xycode.showLogs",
 ];
 
 exports.run = async function run() {
@@ -49,20 +49,20 @@ exports.run = async function run() {
     assert.ok(commands.has(command), `missing registered command: ${command}`);
   }
 
-  const config = vscode.workspace.getConfiguration("kimi");
+  const config = vscode.workspace.getConfiguration("xycode");
   assert.equal(config.get("autosave"), true);
   assert.equal(config.get("executablePath"), undefined, "removed Python CLI setting is still contributed");
   assert.equal(config.get("environmentVariables"), undefined, "removed global CLI env setting is still contributed");
 
-  await vscode.commands.executeCommand("kimi.openInTab");
+  await vscode.commands.executeCommand("xycode.openInTab");
   await waitFor(() => {
     return vscode.window.tabGroups.all.some((group) =>
       group.tabs.some((tab) =>
         tab.input instanceof vscode.TabInputWebview && isXYCodePanelViewType(tab.input.viewType)));
   }, 5_000, () => `XYCode Webview tab did not open; tabs=${describeTabs()}`);
 
-  await vscode.commands.executeCommand("kimi.showLogs");
-  await vscode.commands.executeCommand("kimi.resetXYCode");
+  await vscode.commands.executeCommand("xycode.showLogs");
+  await vscode.commands.executeCommand("xycode.resetXYCode");
   await vscode.commands.executeCommand("workbench.action.closeActiveEditor");
 
   console.log(

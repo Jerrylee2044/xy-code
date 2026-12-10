@@ -107,7 +107,7 @@ interface MigrateExitDriver extends StartupDriver {
 }
 
 const MIGRATION_PLAN: MigrationPlan = {
-  sourceHome: '/x/.kimi',
+  sourceHome: '/x/.xycode',
   hasConfig: false,
   hasMcp: false,
   hasUserHistory: false,
@@ -216,7 +216,7 @@ function createResumeState(overrides: { permissionMode?: string; planMode?: bool
   return {
     id: 'ses-latest',
     workDir: '/tmp/proj-a',
-    sessionDir: '/tmp/proj-a/.kimi/sessions/ses-latest',
+    sessionDir: '/tmp/proj-a/.xycode/sessions/ses-latest',
     createdAt: Date.now(),
     updatedAt: Date.now(),
     sessionMetadata: {},
@@ -3270,7 +3270,7 @@ describe('XYCodeTUI startup', () => {
     expect(driver.state.appState.sessionId).toBe('');
   });
 
-  it('disposes terminal focus/theme tracking on the kimi migrate exit', async () => {
+  it('disposes terminal focus/theme tracking on the xycode migrate exit', async () => {
     const harness = makeHarness();
     const driver = makeDriver(harness, {
       ...makeStartupInput(),
@@ -3684,7 +3684,7 @@ describe('XYCodeTUI startup', () => {
     });
     const driver = makeDriver(harness, {
       ...makeStartupInput({ session: 'ses-target' }),
-      workDir: String.raw`C:\Users\kimi\project`,
+      workDir: String.raw`C:\Users\xycode\project`,
     });
 
     await expect(driver.init()).resolves.toBe(true);
@@ -3757,11 +3757,11 @@ describe('XYCodeTUI startup', () => {
   it('resumes a startup session when Windows workdir uses backslashes', async () => {
     const session = makeSession({ id: 'ses-target' });
     const harness = makeHarness(session, {
-      listSessions: vi.fn(async () => [{ id: 'ses-target', workDir: 'C:/Users/kimi/project' }]),
+      listSessions: vi.fn(async () => [{ id: 'ses-target', workDir: 'C:/Users/xycode/project' }]),
     });
     const driver = makeDriver(harness, {
       ...makeStartupInput({ session: 'ses-target' }),
-      workDir: String.raw`C:\Users\kimi\project`,
+      workDir: String.raw`C:\Users\xycode\project`,
     });
 
     await expect(driver.init()).resolves.toBe(true);
@@ -3827,9 +3827,9 @@ describe('XYCodeTUI resume location and sessions tabs', () => {
   }
 
   function places() {
-    const project = tempDir('kimi-resume-project-');
-    const worktree = tempDir('kimi-resume-worktree-');
-    const elsewhere = tempDir('kimi-resume-elsewhere-');
+    const project = tempDir('xycode-resume-project-');
+    const worktree = tempDir('xycode-resume-worktree-');
+    const elsewhere = tempDir('xycode-resume-elsewhere-');
     const resolveWorkLocation = vi.fn(async (cwd: string): Promise<WorkLocation> =>
       cwd === worktree
         ? {
@@ -4087,8 +4087,8 @@ describe('XYCodeTUI work location', () => {
   }
 
   it('shows the applied working directory in the footer, the welcome panel, and the git badge', async () => {
-    const project = tempDir('kimi-location-project-');
-    const worktree = tempDir('kimi-location-worktree-');
+    const project = tempDir('xycode-location-project-');
+    const worktree = tempDir('xycode-location-worktree-');
     const harness = makeHarness(makeSession(), {
       getGitStatus: vi.fn(async (dir: string) => ({
         branch: dir === worktree ? 'worktree-branch' : 'project-branch',
@@ -4130,7 +4130,7 @@ describe('XYCodeTUI work location', () => {
   });
 
   it('blocks sending while a worktree is being created and cancels it on Esc', async () => {
-    const project = tempDir('kimi-location-project-');
+    const project = tempDir('xycode-location-project-');
     let signal: AbortSignal | undefined;
     const harness = makeHarness(makeSession(), {
       createWorktree: vi.fn(
@@ -4176,8 +4176,8 @@ describe('XYCodeTUI work location', () => {
   });
 
   it('completes @ mentions from the applied working directory', async () => {
-    const project = tempDir('kimi-location-project-');
-    const worktree = tempDir('kimi-location-worktree-');
+    const project = tempDir('xycode-location-project-');
+    const worktree = tempDir('xycode-location-worktree-');
     writeFileSync(join(project, 'project-notes.txt'), '');
     writeFileSync(join(worktree, 'worktree-notes.txt'), '');
     const driver = makeDriver(makeHarness(), {
@@ -4204,9 +4204,9 @@ describe('XYCodeTUI work location', () => {
   });
 
   it('reloads input history when switching working directories', async () => {
-    vi.stubEnv('XY_CODE_HOME', tempDir('kimi-location-home-'));
-    const projectA = tempDir('kimi-location-a-');
-    const projectB = tempDir('kimi-location-b-');
+    vi.stubEnv('XY_CODE_HOME', tempDir('xycode-location-home-'));
+    const projectA = tempDir('xycode-location-a-');
+    const projectB = tempDir('xycode-location-b-');
     await appendInputHistory(getInputHistoryFile(projectA), { content: 'typed in A' });
     await appendInputHistory(getInputHistoryFile(projectB), { content: 'typed in B' });
     const driver = await startAt(projectA, makeHarness());
@@ -4333,7 +4333,7 @@ describe('XYCodeTUI work location', () => {
     }
 
     it('lists /worktree without an experimental flag', async () => {
-      const project = tempDir('kimi-location-project-');
+      const project = tempDir('xycode-location-project-');
       const commands = (driver: LocationDriver): string[] =>
         (driver as unknown as { getSlashCommands(): readonly { name: string }[] })
           .getSlashCommands()
@@ -4343,8 +4343,8 @@ describe('XYCodeTUI work location', () => {
     });
 
     it('moves an active session with content into a newly created worktree without clearing transcript, or starts fresh on Start new', async () => {
-      const project = tempDir('kimi-location-project-');
-      const newWt = tempDir('kimi-location-created-wt-');
+      const project = tempDir('xycode-location-project-');
+      const newWt = tempDir('xycode-location-created-wt-');
       const session = makeSession({ id: 'ses-1' });
       const { harness } = worktreeHarness(project, newWt, session);
       const createWorktree = vi.fn(async () => ({
@@ -4432,7 +4432,7 @@ describe('XYCodeTUI work location', () => {
       const footerLine = stripVTControlCharacters(driver.state.footer.render(200)[0] ?? '');
       expect(footerLine).toContain('worktree feat-move');
 
-      const newWt2 = tempDir('kimi-location-created-wt2-');
+      const newWt2 = tempDir('xycode-location-created-wt2-');
       createWorktree.mockResolvedValueOnce({
         worktree: {
           path: newWt2,
@@ -4466,8 +4466,8 @@ describe('XYCodeTUI work location', () => {
     });
 
     it('starts a fresh session in the chosen checkout and omits source for bare repos', async () => {
-      const project = tempDir('kimi-location-project-');
-      const worktree = tempDir('kimi-location-worktree-');
+      const project = tempDir('xycode-location-project-');
+      const worktree = tempDir('xycode-location-worktree-');
       const { harness } = worktreeHarness(project, worktree);
       const driver = await startAt(project, harness);
       await driver.ensureSession();
@@ -4525,8 +4525,8 @@ describe('XYCodeTUI work location', () => {
     });
 
     it('lands in the matching subdirectory of the worktree, or its root when the commit lacks it', async () => {
-      const project = tempDir('kimi-location-project-');
-      const worktree = tempDir('kimi-location-worktree-');
+      const project = tempDir('xycode-location-project-');
+      const worktree = tempDir('xycode-location-worktree-');
       mkdirSync(join(project, 'pkg'));
       const driver = await startAt(join(project, 'pkg'), worktreeHarness(project, worktree).harness);
       const enter = async (key: string): Promise<void> => {
@@ -4563,9 +4563,9 @@ describe('XYCodeTUI work location', () => {
     });
 
     it('pins an external linked checkout as current, preserves ..cache subdirs, and keeps external worktrees unmanaged', async () => {
-      const project = tempDir('kimi-location-project-');
-      const managed = tempDir('kimi-location-managed-');
-      const external = tempDir('kimi-location-external-');
+      const project = tempDir('xycode-location-project-');
+      const managed = tempDir('xycode-location-managed-');
+      const external = tempDir('xycode-location-external-');
       mkdirSync(join(external, '..cache'));
       mkdirSync(join(managed, '..cache'));
       const { harness, listWorktrees } = worktreeHarness(project, managed);
@@ -4633,7 +4633,7 @@ describe('XYCodeTUI work location', () => {
     });
 
     it('reports why the panel cannot open', async () => {
-      const project = tempDir('kimi-location-project-');
+      const project = tempDir('xycode-location-project-');
       const outside = worktreeHarness(project, project);
       outside.listWorktrees.mockRejectedValue(
         new XYCodeError(ErrorCodes.WORKTREE_NOT_GIT_REPO, `${project} is not inside a git repository.`),
@@ -4661,8 +4661,8 @@ describe('XYCodeTUI work location', () => {
     });
 
     it('deletes a worktree after the user picks what to discard', async () => {
-      const project = tempDir('kimi-location-project-');
-      const worktree = tempDir('kimi-location-worktree-');
+      const project = tempDir('xycode-location-project-');
+      const worktree = tempDir('xycode-location-worktree-');
       const { harness, listWorktrees, inspectWorktreeRemoval, removeWorktree } = worktreeHarness(
         project,
         worktree,
@@ -4710,8 +4710,8 @@ describe('XYCodeTUI work location', () => {
     });
 
     it('removes a worktree optimistically without blocking and rolls back if background deletion fails', async () => {
-      const project = tempDir('kimi-location-project-');
-      const worktree = tempDir('kimi-location-worktree-');
+      const project = tempDir('xycode-location-project-');
+      const worktree = tempDir('xycode-location-worktree-');
       const { harness, inspectWorktreeRemoval, removeWorktree } = worktreeHarness(project, worktree);
       inspectWorktreeRemoval.mockResolvedValue(removalCheck(worktree, { hasSubmodules: true }));
 
@@ -4784,8 +4784,8 @@ describe('XYCodeTUI work location', () => {
     });
 
     it('resolves relative startup --agent-file and --add-dir against the launch checkout before a sessionless /worktree switch', async () => {
-      const project = tempDir('kimi-location-project-');
-      const worktree = tempDir('kimi-location-worktree-');
+      const project = tempDir('xycode-location-project-');
+      const worktree = tempDir('xycode-location-worktree-');
       const { harness } = worktreeHarness(project, worktree);
       const driver = makeDriver(harness, {
         ...makeStartupInput({ model: 'k2', agentFiles: ['./local.md'] }),
@@ -4814,8 +4814,8 @@ describe('XYCodeTUI work location', () => {
     });
 
     it('switches to a local worktree without probing a broken remote default environment', async () => {
-      const project = tempDir('kimi-location-project-');
-      const worktree = tempDir('kimi-location-worktree-');
+      const project = tempDir('xycode-location-project-');
+      const worktree = tempDir('xycode-location-worktree-');
       const { harness } = worktreeHarness(project, worktree);
       const driver = await startAt(project, harness);
       await driver.ensureSession();
@@ -4842,8 +4842,8 @@ describe('XYCodeTUI work location', () => {
     });
 
     it('refuses to delete a worktree that another window has open', async () => {
-      const project = tempDir('kimi-location-project-');
-      const worktree = tempDir('kimi-location-worktree-');
+      const project = tempDir('xycode-location-project-');
+      const worktree = tempDir('xycode-location-worktree-');
       const { harness, inspectWorktreeRemoval, removeWorktree } = worktreeHarness(project, worktree);
       inspectWorktreeRemoval.mockResolvedValueOnce(
         removalCheck(worktree, { openSessionIds: ['ses-9'] }),
@@ -4875,7 +4875,7 @@ describe('XYCodeTUI work location', () => {
     });
 
     it('resumes a same-project session from /sessions even when its directory was deleted and resolveSessionEnvironment rejects missing paths', async () => {
-      const project = tempDir('kimi-missing-resume-project-');
+      const project = tempDir('xycode-missing-resume-project-');
       const missingDir = join(project, 'deleted-worktree');
       const resumed = makeSession({ id: 'ses-missing' });
       const listSessionsPage = vi.fn(async () => ({
@@ -4924,7 +4924,7 @@ describe('XYCodeTUI work location', () => {
     });
 
     it('forces -w startup onto the local environment even when config defaults to a remote environment', async () => {
-      const project = tempDir('kimi-wt-local-env-');
+      const project = tempDir('xycode-wt-local-env-');
       const harness = makeHarness(makeSession({ id: 'ses-local' }), {
         resolveSessionEnvironment: vi.fn(async (input: { environmentId?: string }) => ({
           environmentId: input.environmentId ?? 'dev-box',
@@ -4950,7 +4950,7 @@ describe('XYCodeTUI work location', () => {
     });
 
     it('keeps the latest tab sessions when an earlier slower tab query resolves later', async () => {
-      const project = tempDir('kimi-tab-race-project-');
+      const project = tempDir('xycode-tab-race-project-');
       let resolveProject!: (page: { items: Array<{ id: string; title: string; workDir: string; updatedAt: number }>; nextCursor?: string }) => void;
       const projectPage = new Promise<{
         items: Array<{ id: string; title: string; workDir: string; updatedAt: number }>;
@@ -5002,7 +5002,7 @@ describe('XYCodeTUI work location', () => {
     });
 
     it('drops stale pagination pages when the tab switches while sessionLocationTags is resolving', async () => {
-      const project = tempDir('kimi-page-race-project-');
+      const project = tempDir('xycode-page-race-project-');
       const wtDir = join(project, 'wt-a');
       mkdirSync(wtDir);
       let resolveTag!: (loc: { cwd: string; projectRoot: string; isGitRepo: boolean }) => void;
@@ -5062,7 +5062,7 @@ describe('XYCodeTUI work location', () => {
     });
 
     it('ignores pagination triggered from the previous tab while a scope switch is in flight', async () => {
-      const project = tempDir('kimi-scope-race-project-');
+      const project = tempDir('xycode-scope-race-project-');
       let resolveProject!: (page: { items: unknown[]; nextCursor?: string }) => void;
       const listSessionsPage = vi.fn(
         (input: { workDir?: string; scope?: string; before?: string }) => {
@@ -5109,7 +5109,7 @@ describe('XYCodeTUI work location', () => {
     });
 
     it('rolls back appState and reports an error when switching to a vanished worktree fails', async () => {
-      const project = tempDir('kimi-switch-rollback-project-');
+      const project = tempDir('xycode-switch-rollback-project-');
       const vanished = join(project, 'vanished-wt');
       const { harness } = worktreeHarness(project, vanished);
       harness.resolveSessionEnvironment.mockImplementation(async (options) => {
@@ -5139,7 +5139,7 @@ describe('XYCodeTUI work location', () => {
     });
 
     it('keeps the previous /sessions tab and rows when a scope query fails', async () => {
-      const project = tempDir('kimi-scope-fail-project-');
+      const project = tempDir('xycode-scope-fail-project-');
       const harness = makeHarness(makeSession({ id: 'ses-current' }), {
         listSessionsPage: vi.fn(async (input: { workDir?: string; scope?: string }) => {
           if (input.scope === 'project') {
@@ -5171,7 +5171,7 @@ describe('XYCodeTUI work location', () => {
     });
 
     it('rolls back appState and closes the resumed session when cross-worktree applyWorkLocation fails', async () => {
-      const project = tempDir('kimi-resume-rollback-project-');
+      const project = tempDir('xycode-resume-rollback-project-');
       const targetDir = join(project, 'wt-target');
       mkdirSync(targetDir);
       const current = makeSession({ id: 'ses-current' });
@@ -5217,7 +5217,7 @@ describe('XYCodeTUI work location', () => {
     });
 
     it('skips default-environment resolution when resuming a same-project session in another directory', async () => {
-      const project = tempDir('kimi-resume-skip-env-project-');
+      const project = tempDir('xycode-resume-skip-env-project-');
       const targetDir = join(project, 'wt-target');
       mkdirSync(targetDir);
       const current = makeSession({ id: 'ses-current' });
@@ -5265,9 +5265,9 @@ describe('XYCodeTUI work location', () => {
     });
 
     it('falls back to projectRoot in /worktree and lets the user switch back to source when active workDir is missing', async () => {
-      const project = tempDir('kimi-missing-wt-panel-project-');
+      const project = tempDir('xycode-missing-wt-panel-project-');
       const missingWt = join(project, 'deleted-wt');
-      const otherWt = tempDir('kimi-missing-wt-panel-other-');
+      const otherWt = tempDir('xycode-missing-wt-panel-other-');
       const { harness, listWorktrees } = worktreeHarness(project, otherWt);
       const driver = await startAt(missingWt, harness, {}, {
         projectRoot: project,
@@ -5287,8 +5287,8 @@ describe('XYCodeTUI work location', () => {
     });
 
     it('clears cached Cwd sessions when reopening /sessions fails after switching checkouts', async () => {
-      const project = tempDir('kimi-stale-cwd-project-');
-      const otherWt = tempDir('kimi-stale-cwd-wt-');
+      const project = tempDir('xycode-stale-cwd-project-');
+      const otherWt = tempDir('xycode-stale-cwd-wt-');
       const listSessionsPage = vi.fn(async (input: { workDir?: string }) => {
         if (input.workDir === otherWt) {
           throw new Error('Session index unreadable');
@@ -5323,9 +5323,9 @@ describe('XYCodeTUI work location', () => {
     });
 
     it('falls back to the worktree root instead of following an escaping directory symlink', async () => {
-      const project = tempDir('kimi-symlink-project-');
-      const worktree = tempDir('kimi-symlink-worktree-');
-      const outside = tempDir('kimi-symlink-outside-');
+      const project = tempDir('xycode-symlink-project-');
+      const worktree = tempDir('xycode-symlink-worktree-');
+      const outside = tempDir('xycode-symlink-outside-');
       const projectLink = join(project, 'link-out');
       const worktreeLink = join(worktree, 'link-out');
       symlinkSync(outside, projectLink, 'dir');
@@ -5348,7 +5348,7 @@ describe('XYCodeTUI work location', () => {
     });
 
     it('falls back to the existing project root when replacing a deleted missing-directory session or running /new', async () => {
-      const project = tempDir('kimi-missing-fallback-project-');
+      const project = tempDir('xycode-missing-fallback-project-');
       const missingDir = join(project, 'deleted-wt');
       const initial = makeSession({ id: 'ses-initial' });
       const resumed = makeSession({ id: 'ses-missing' });
@@ -5410,7 +5410,7 @@ describe('XYCodeTUI work location', () => {
     });
 
     it('preserves remote environment binding when deleting a current remote session whose local workDir is missing', async () => {
-      const project = tempDir('kimi-remote-missing-project-');
+      const project = tempDir('xycode-remote-missing-project-');
       const missingDir = join(project, 'deleted-wt');
       const initial = makeSession({ id: 'ses-initial' });
       const remoteResumed = makeSession({
@@ -5487,7 +5487,7 @@ describe('XYCodeTUI work location', () => {
     });
 
     it('preserves remote environment binding when running /new on a remote session whose local workDir is missing', async () => {
-      const project = tempDir('kimi-remote-new-project-');
+      const project = tempDir('xycode-remote-new-project-');
       const missingDir = join(project, 'deleted-wt');
       const remoteSession = makeSession({
         id: 'ses-remote-current',
@@ -5547,7 +5547,7 @@ describe('XYCodeTUI work location', () => {
     });
 
     it('reports an error instead of falling back to local when deleting a current remote session with no cwd', async () => {
-      const project = tempDir('kimi-remote-err-project-');
+      const project = tempDir('xycode-remote-err-project-');
       const missingDir = join(project, 'deleted-wt');
       const initial = makeSession({ id: 'ses-initial' });
       const brokenRemote = makeSession({
@@ -5622,8 +5622,8 @@ describe('XYCodeTUI work location', () => {
       onTestFinished(() => {
         setExperimentalFeatures([]);
       });
-      const project = tempDir('kimi-exit-project-');
-      const worktree = tempDir('kimi-exit-worktree-');
+      const project = tempDir('xycode-exit-project-');
+      const worktree = tempDir('xycode-exit-worktree-');
       const inspectWorktreeRemoval = vi.fn(async () => ({
         path: worktree,
         missing: false,
@@ -5847,8 +5847,8 @@ describe('XYCodeTUI work location', () => {
       onTestFinished(() => {
         setExperimentalFeatures([]);
       });
-      const project = tempDir('kimi-bg-delete-project-');
-      const otherWt = tempDir('kimi-bg-delete-other-');
+      const project = tempDir('xycode-bg-delete-project-');
+      const otherWt = tempDir('xycode-bg-delete-other-');
       let finishRemove!: () => void;
       const removeWorktree = vi.fn(
         () =>
@@ -5971,7 +5971,7 @@ describe('OSC 7577 program resume lifecycle', () => {
     return { tui, events };
   }
 
-  it('stays silent on sessionless startup and reports kimi -r <id> with workDir after the first transcript entry', async () => {
+  it('stays silent on sessionless startup and reports xycode -r <id> with workDir after the first transcript entry', async () => {
     const session = makeSession({ id: 'ses-first' });
     const harness = makeHarness(session);
     const { tui, events } = createOsc7577Tui(harness);

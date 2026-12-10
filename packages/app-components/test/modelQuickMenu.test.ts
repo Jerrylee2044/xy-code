@@ -9,9 +9,9 @@ import { getIcon, type IconName } from '@xy-code/app-ui/icons';
 import ModelQuickMenu from '../src/composer/ModelQuickMenu.vue';
 
 const xyCodeModels: AppModel[] = [
-  { id: 'kimi/k2.5', provider: 'managed:xy-code', model: 'k2.5', displayName: 'XYCode K2.5', maxContextSize: 262144, capabilities: ['thinking', 'tool_use', 'image_in'], supportEfforts: ['low', 'high'], defaultEffort: 'high' },
-  { id: 'kimi/turbo', provider: 'managed:xy-code', model: 'turbo', displayName: 'XYCode K2 Turbo', maxContextSize: 262144, capabilities: ['tool_use'] },
-  { id: 'kimi/thinking', provider: 'managed:xy-code', model: 'thinking', displayName: 'XYCode K2 Thinking', maxContextSize: 262144, capabilities: ['always_thinking', 'tool_use'] },
+  { id: 'xycode/k2.5', provider: 'managed:xy-code', model: 'k2.5', displayName: 'XYCode K2.5', maxContextSize: 262144, capabilities: ['thinking', 'tool_use', 'image_in'], supportEfforts: ['low', 'high'], defaultEffort: 'high' },
+  { id: 'xycode/turbo', provider: 'managed:xy-code', model: 'turbo', displayName: 'XYCode K2 Turbo', maxContextSize: 262144, capabilities: ['tool_use'] },
+  { id: 'xycode/thinking', provider: 'managed:xy-code', model: 'thinking', displayName: 'XYCode K2 Thinking', maxContextSize: 262144, capabilities: ['always_thinking', 'tool_use'] },
 ];
 
 const otherModels: AppModel[] = [
@@ -37,7 +37,7 @@ function initialState(overrides: Partial<QuickModelMenuPayload> = {}): QuickMode
     ],
     activeProvider: 'managed:xy-code',
     activeProviderLabel: 'XYCode 订阅',
-    currentModelId: 'kimi/k2.5',
+    currentModelId: 'xycode/k2.5',
     currentEffort: 'high',
     ...overrides,
   };
@@ -104,7 +104,7 @@ describe('ModelQuickMenu states', () => {
     expect(recentRows[1]?.querySelector('.mqm-two-line-text > .mqm-provider')?.textContent).toBe('openrouter');
     const providerRows = rows('.mqm-provider-scroll .mqm-row');
     expect(providerRows.every((row) => !row.classList.contains('mqm-row--two-line') && row.querySelector('.mqm-provider') === null)).toBe(true);
-    expect(host.querySelectorAll('[data-row-key="provider:kimi/k2.5"] svg')).toHaveLength(1);
+    expect(host.querySelectorAll('[data-row-key="provider:xycode/k2.5"] svg')).toHaveLength(1);
   });
 
   it('names providers from the supplied labels when the provider catalog is not loaded', async () => {
@@ -237,7 +237,7 @@ describe('ModelQuickMenu states', () => {
   });
 
   it('disables the thinking submenu when the current model does not support thinking', async () => {
-    mountMenu(initialState({ currentModelId: 'kimi/turbo' }));
+    mountMenu(initialState({ currentModelId: 'xycode/turbo' }));
     const effortRow = host.querySelector<HTMLElement>('[data-row-key="action:effort"]')!;
     expect(effortRow.textContent).toContain('不支持');
     expect(effortRow.getAttribute('aria-disabled')).toBe('true');
@@ -336,7 +336,7 @@ describe('ModelQuickMenu states', () => {
     input.value = 'XYCode K2.5';
     input.dispatchEvent(new Event('input'));
     await nextTick();
-    host.querySelector<HTMLElement>('[data-row-key="search:kimi/k2.5"]')!.click();
+    host.querySelector<HTMLElement>('[data-row-key="search:xycode/k2.5"]')!.click();
     await nextTick();
     const checked = host.querySelector('.mqm-flyout .mqm-row[aria-checked="true"]');
     expect(checked?.textContent?.trim()).toBe('High');
@@ -452,7 +452,7 @@ describe('ModelQuickMenu states', () => {
     Object.defineProperty(window, 'innerHeight', { configurable: true, value: 900 });
 
     const manyModels = Array.from({ length: 10 }, (_, i) => ({
-      id: `kimi/m${i}`,
+      id: `xycode/m${i}`,
       provider: 'managed:xy-code',
       model: `m${i}`,
       displayName: `Model ${i}`,

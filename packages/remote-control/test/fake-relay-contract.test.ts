@@ -38,7 +38,7 @@ const handles: RemoteControlHandle[] = [];
 
 beforeEach(async () => {
   relay = await startRemoteControlRelay({ refreshToken: REFRESH_TOKEN });
-  homeDir = await mkdtemp(join(tmpdir(), 'kimi-rc-fake-relay-'));
+  homeDir = await mkdtemp(join(tmpdir(), 'xycode-rc-fake-relay-'));
   await new FileTokenStorage(join(homeDir, 'credentials')).save(resolveXYCodeTokenStorageName({ providerName: XY_CODE_PROVIDER_NAME }), {
     accessToken: 'contract-access-token',
     refreshToken: REFRESH_TOKEN,

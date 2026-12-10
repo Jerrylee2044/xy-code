@@ -12,7 +12,7 @@ describe('web asset cache policy', () => {
   let assetsDir: string;
 
   beforeEach(async () => {
-    assetsDir = await mkdtemp(join(tmpdir(), 'kimi-web-assets-'));
+    assetsDir = await mkdtemp(join(tmpdir(), 'xycode-web-assets-'));
     await mkdir(join(assetsDir, 'assets'));
     await Promise.all([
       writeFile(join(assetsDir, 'index.html'), '<main>XYCode</main>'),

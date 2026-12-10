@@ -263,7 +263,7 @@ describe('runUpdatePreflight', () => {
   beforeEach(() => {
     vi.stubEnv('XY_CODE_EXPERIMENTAL_FLAG', '');
     vi.stubEnv('XY_CODE_UPDATE_CHANNEL', '');
-    vi.stubEnv('XY_CODE_OAUTH_HOST', 'https://auth.kimi.com');
+    vi.stubEnv('XY_CODE_OAUTH_HOST', 'https://auth.xycode.com');
     resetXYCodeRegionCache();
     mocks.readUpdateInstallState.mockResolvedValue(emptyUpdateInstallState());
     mocks.writeUpdateInstallState.mockResolvedValue(undefined);
@@ -272,7 +272,7 @@ describe('runUpdatePreflight', () => {
     mocks.detectInstallSource.mockResolvedValue('unsupported');
     mocks.appendRolloutDecisionLog.mockResolvedValue(undefined);
     mocks.tryAcquireUpdateInstallLock.mockResolvedValue({
-      filePath: '/tmp/kimi-update-install.lock',
+      filePath: '/tmp/xycode-update-install.lock',
       release: vi.fn().mockResolvedValue(undefined),
     });
     mocks.resolveCommandPath.mockImplementation((cmd: string) => cmd);
@@ -885,7 +885,7 @@ describe('runUpdatePreflight', () => {
       if (acquired) return null;
       acquired = true;
       return {
-        filePath: '/tmp/kimi-update-install.lock',
+        filePath: '/tmp/xycode-update-install.lock',
         release: vi.fn().mockResolvedValue(undefined),
       };
     });
@@ -1622,7 +1622,7 @@ describe('runUpdatePreflight stable channel', () => {
     mocks.resolveUpdateDeviceId.mockReturnValue('test-device');
     mocks.appendRolloutDecisionLog.mockResolvedValue(undefined);
     mocks.tryAcquireUpdateInstallLock.mockResolvedValue({
-      filePath: '/tmp/kimi-update-install.lock',
+      filePath: '/tmp/xycode-update-install.lock',
       release: vi.fn().mockResolvedValue(undefined),
     });
   });

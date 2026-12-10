@@ -4,7 +4,7 @@ import { delimiter, dirname, join } from 'node:path';
 
 import { executableCandidates, pathFlavor } from './platform.mjs';
 
-const LEGACY_BIN = 'kimi';
+const LEGACY_BIN = 'xycode';
 const IS_WINDOWS = process.platform === 'win32';
 
 export function detectPackageManager() {

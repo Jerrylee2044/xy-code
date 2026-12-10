@@ -7,7 +7,7 @@ const FILE_ID = 'f_mcp_5e11109c55f64a836d922354d0be8f936a9300ac4f6fd0ecc8871acde
 const RESULT = '{"ok":true,"operation":"page.visual.snapshot","visual":{"snapshotId":"visual-1","mimeType":"image/png","width":1166,"height":2000}}';
 const NOTICE = [
   `Original attachment saved at: "/Users/me/.xy-code/sessions/wd/session-1/media/${FILE_ID}.png"`,
-  `Attachment reference: "kimi-file://${FILE_ID}"`,
+  `Attachment reference: "xycode-file://${FILE_ID}"`,
   `Session-relative attachment: "media/${FILE_ID}.png"`,
   'MIME: "image/png"; size: 152616 bytes. Pass the attachment reference to Read or ReadMediaFile in the current session.',
 ].join('\n');
@@ -19,7 +19,7 @@ function browserTool(output: string, extra: { media?: ConversationMedia[]; name?
     items: [{
       type: 'tool_call', item_id: 'tool-1', status: 'ended', outcome: extra.failed === true ? 'failed' : 'completed',
       created_at: AT, started_at: AT, name: extra.name ?? 'mcp__desktop_browser__run',
-      input: { protocol: 'kimi.browser/1.0.0', operation: 'page.visual.snapshot', tabId: 'tab-1' },
+      input: { protocol: 'xycode.browser/1.0.0', operation: 'page.visual.snapshot', tabId: 'tab-1' },
       ...(extra.failed === true ? { error: output } : { output }),
       media: extra.media,
     }],
@@ -76,7 +76,7 @@ describe('browser tool result text', () => {
   it('leaves the trailing caption and attachment notice out of the result text', () => {
     const tool = browserTool(`${TOON}${CAPTION}\n${NOTICE}`, { media: [INLINE] });
     expect(tool?.resultText).toBe(TOON);
-    expect(tool?.output?.join('\n')).toContain(`Attachment reference: "kimi-file://${FILE_ID}"`);
+    expect(tool?.output?.join('\n')).toContain(`Attachment reference: "xycode-file://${FILE_ID}"`);
   });
 
   it('strips the attachment notice merged into the same text', () => {

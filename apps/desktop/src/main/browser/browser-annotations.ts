@@ -100,8 +100,8 @@ export async function resetBrowserAnnotationCaptures(): Promise<void> {
 
 export function attachBrowserAnnotationWindow(win: MainWindow): void {
   stagedAssets(captureOwner);
-  void stagingReady.catch((error) => log.warn(`[kimi-desktop] annotation staging cleanup failed: ${String(error)}`));
-  const reset = (): void => { void resetBrowserAnnotationCaptures().catch((error) => log.warn(`[kimi-desktop] annotation capture cleanup failed: ${String(error)}`)); };
+  void stagingReady.catch((error) => log.warn(`[xycode-desktop] annotation staging cleanup failed: ${String(error)}`));
+  const reset = (): void => { void resetBrowserAnnotationCaptures().catch((error) => log.warn(`[xycode-desktop] annotation capture cleanup failed: ${String(error)}`)); };
   win.webContents.on('did-start-navigation', (details) => { if (details.isMainFrame && !details.isSameDocument) reset(); });
   win.webContents.on('render-process-gone', reset);
   win.once('closed', reset);

@@ -23,7 +23,7 @@ afterEach(() => {
 const running: ToolCall = {
   id: 'tool-1',
   name: 'mcp__desktop_browser__run',
-  arg: JSON.stringify({ protocol: 'kimi.browser/1.0.0', operation: 'tab.get_state', tabId: 'panel-tab-3' }),
+  arg: JSON.stringify({ protocol: 'xycode.browser/1.0.0', operation: 'tab.get_state', tabId: 'panel-tab-3' }),
   status: 'running',
 };
 

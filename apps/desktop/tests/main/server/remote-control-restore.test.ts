@@ -70,7 +70,7 @@ describe('Remote Control startup restore', () => {
       restoreRemoteControlOnStartup('http://127.0.0.1:58627', undefined, fetcher),
     ).resolves.toBeUndefined();
     expect(mocks.warn).toHaveBeenCalledWith(
-      '[kimi-desktop] failed to restore Remote Control state: HTTP 503',
+      '[xycode-desktop] failed to restore Remote Control state: HTTP 503',
     );
   });
 
@@ -83,7 +83,7 @@ describe('Remote Control startup restore', () => {
     await restoreRemoteControlOnStartup('http://127.0.0.1:58627', undefined, fetcher);
 
     expect(mocks.warn).toHaveBeenCalledWith(
-      '[kimi-desktop] failed to restore Remote Control state: Remote Control is already running',
+      '[xycode-desktop] failed to restore Remote Control state: Remote Control is already running',
     );
   });
 });

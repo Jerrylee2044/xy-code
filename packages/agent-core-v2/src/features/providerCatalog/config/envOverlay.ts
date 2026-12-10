@@ -8,7 +8,7 @@ import { resolveProviderEndpoint } from '#/features/providerCatalog/catalog/prov
 
 import { ENV_MODEL_PROVIDER_KEY } from './configSection';
 
-export const ENV_MODEL_ALIAS_KEY = '__kimi_env_model__';
+export const ENV_MODEL_ALIAS_KEY = '__xycode_env_model__';
 
 const DEFAULT_MAX_CONTEXT_SIZE = 262144;
 
@@ -151,14 +151,14 @@ export const xyCodeModelEnvOverlay: ConfigEffectiveOverlay = {
     const providers = asRecord(effective['providers']);
     const envProvider = asRecord(providers[ENV_MODEL_PROVIDER_KEY]);
     const providerType =
-      typeof envProvider['type'] === 'string' ? envProvider['type'] : 'kimi';
+      typeof envProvider['type'] === 'string' ? envProvider['type'] : 'xycode';
     const providerBaseUrl =
       typeof envProvider['baseUrl'] === 'string' && envProvider['baseUrl'].length > 0
         ? envProvider['baseUrl']
         :
           resolveProviderEndpoint(providerType, envBagOf(getEnv)).baseUrl;
     const providerPatch: Record<string, unknown> = {};
-    if (envProvider['type'] === undefined) providerPatch['type'] = 'kimi';
+    if (envProvider['type'] === undefined) providerPatch['type'] = 'xycode';
     if (providerBaseUrl !== undefined && envProvider['baseUrl'] === undefined) {
       providerPatch['baseUrl'] = providerBaseUrl;
     }

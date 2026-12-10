@@ -5,8 +5,8 @@ import type { AppHostConnectFailure } from '@xy-code/app-core/api';
 import { copyTextToClipboard } from '@xy-code/app-core/lib';
 import { Icon, Spinner, Tooltip } from '@xy-code/app-ui';
 
-const UPDATE_COMMAND = 'kimi upgrade';
-const INSTALL_COMMAND = 'curl -fsSL https://code.kimi.com/xy-code/install.sh | bash';
+const UPDATE_COMMAND = 'xycode upgrade';
+const INSTALL_COMMAND = 'curl -fsSL https://code.xycode.com/xy-code/install.sh | bash';
 
 const props = defineProps<{
   state: 'running' | 'failed';

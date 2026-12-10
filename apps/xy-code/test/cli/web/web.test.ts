@@ -37,7 +37,7 @@ function stripAnsi(text: string): string {
 }
 
 function makeProgram(): Command {
-  const program = new Command('kimi').exitOverride();
+  const program = new Command('xycode').exitOverride();
   registerWebCommand(program);
   return program;
 }
@@ -79,7 +79,7 @@ function makeIo(): {
   };
 }
 
-describe('kimi web', () => {
+describe('xycode web', () => {
   it('registers the `web` command with only the rotate-token subcommand', () => {
     const program = makeProgram();
     const web = program.commands.find((c) => c.name() === 'web');
@@ -88,10 +88,10 @@ describe('kimi web', () => {
     expect(subs).toEqual(['rotate-token']);
   });
 
-  it('reports the host protocol from `kimi server ensure-daemon --probe` without starting a server', async () => {
+  it('reports the host protocol from `xycode server ensure-daemon --probe` without starting a server', async () => {
     const write = vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
     try {
-      await makeProgram().parseAsync(['node', 'kimi', 'server', 'ensure-daemon', '--probe']);
+      await makeProgram().parseAsync(['node', 'xycode', 'server', 'ensure-daemon', '--probe']);
       const line = String(write.mock.calls.at(-1)?.[0]);
       expect(line.startsWith('__XY_CODE_ENSURE_DAEMON__')).toBe(true);
       const payload = JSON.parse(line.slice('__XY_CODE_ENSURE_DAEMON__'.length)) as Record<string, unknown>;
@@ -103,7 +103,7 @@ describe('kimi web', () => {
 
 
 
-  it('runs a hidden `kimi server` with the same options as `kimi web` but `open: false` by default', async () => {
+  it('runs a hidden `xycode server` with the same options as `xycode web` but `open: false` by default', async () => {
     const program = makeProgram();
     expect(program.helpInformation()).not.toMatch(/^\s+server\s/m);
     const server = program.commands.find((c) => c.name() === 'server');
@@ -117,15 +117,15 @@ describe('kimi web', () => {
     server!.action((opts: Record<string, unknown>) => {
       parsedOpts = opts;
     });
-    await program.parseAsync(['node', 'kimi', 'server', '--port', '59000']);
+    await program.parseAsync(['node', 'xycode', 'server', '--port', '59000']);
     expect(parsedOpts).toMatchObject({ port: '59000', open: false });
 
-    await program.parseAsync(['node', 'kimi', 'server', '--open']);
+    await program.parseAsync(['node', 'xycode', 'server', '--open']);
     expect(parsedOpts).toMatchObject({ open: true });
   });
 });
 
-describe('`kimi web` ready banner', () => {
+describe('`xycode web` ready banner', () => {
   it('prints the TUI-style ready panel once listening', async () => {
     const { handleWebCommand } = await import('#/cli/sub/web/run');
     const { runner } = makeRunner('http://127.0.0.1:58628');
@@ -302,7 +302,7 @@ describe('ready banner reflects the bind class', () => {
   });
 });
 
-describe('`kimi web` opens the browser', () => {
+describe('`xycode web` opens the browser', () => {
   afterEach(() => {
     resetCapabilitiesCache();
   });
@@ -418,7 +418,7 @@ describe('`kimi web` opens the browser', () => {
 
   it('requests foreground shutdown when the relay takes the device offline', async () => {
     const { handleWebCommand } = await import('#/cli/sub/web/run');
-    const home = mkdtempSync(join(tmpdir(), 'kimi-web-rc-'));
+    const home = mkdtempSync(join(tmpdir(), 'xycode-web-rc-'));
     vi.stubEnv('XY_CODE_HOME', home);
     const { stdout, stderr, readStdout } = makeIo();
     const requestShutdown = vi.fn();
@@ -469,7 +469,7 @@ describe('`kimi web` opens the browser', () => {
 
   it('does not request shutdown when the tunnel closes locally', async () => {
     const { handleWebCommand } = await import('#/cli/sub/web/run');
-    const home = mkdtempSync(join(tmpdir(), 'kimi-web-rc-'));
+    const home = mkdtempSync(join(tmpdir(), 'xycode-web-rc-'));
     vi.stubEnv('XY_CODE_HOME', home);
     const { stdout, stderr } = makeIo();
     const requestShutdown = vi.fn();
@@ -514,7 +514,7 @@ describe('`kimi web` opens the browser', () => {
 });
 
 
-describe('`kimi web` option threading', () => {
+describe('`xycode web` option threading', () => {
   it('threads the CLI flags into the foreground runner options', async () => {
     const { handleWebCommand } = await import('#/cli/sub/web/run');
     const { runner, calls } = makeRunner();
@@ -680,7 +680,7 @@ describe('shared parsers stay strict', () => {
 describe('server web asset directory resolution', () => {
   it('uses extracted SEA web assets when available', async () => {
     const { resolveServerWebAssetsDir } = await import('#/cli/sub/web/run');
-    expect(resolveServerWebAssetsDir('/cache/kimi/web-dist')).toBe('/cache/kimi/web-dist');
+    expect(resolveServerWebAssetsDir('/cache/xycode/web-dist')).toBe('/cache/xycode/web-dist');
   });
 
   it('falls back to package web-dist outside SEA mode', async () => {
@@ -690,7 +690,7 @@ describe('server web asset directory resolution', () => {
 
   it('returns the assets dir when it is built, dev mode or not', async () => {
     const { serverWebAssetsDir } = await import('#/cli/sub/web/run');
-    const dir = mkdtempSync(join(tmpdir(), 'kimi-web-assets-'));
+    const dir = mkdtempSync(join(tmpdir(), 'xycode-web-assets-'));
     try {
       writeFileSync(join(dir, 'index.html'), '<html></html>');
       expect(serverWebAssetsDir({}, dir)).toBe(dir);
@@ -702,7 +702,7 @@ describe('server web asset directory resolution', () => {
 
   it('requires built assets outside dev mode', async () => {
     const { serverWebAssetsDir } = await import('#/cli/sub/web/run');
-    const dir = mkdtempSync(join(tmpdir(), 'kimi-web-assets-'));
+    const dir = mkdtempSync(join(tmpdir(), 'xycode-web-assets-'));
     try {
       expect(serverWebAssetsDir({}, dir)).toBe(dir);
     } finally {
@@ -712,7 +712,7 @@ describe('server web asset directory resolution', () => {
 
   it('tolerates missing assets in dev mode (API-only server)', async () => {
     const { serverWebAssetsDir } = await import('#/cli/sub/web/run');
-    const dir = mkdtempSync(join(tmpdir(), 'kimi-web-assets-'));
+    const dir = mkdtempSync(join(tmpdir(), 'xycode-web-assets-'));
     try {
       expect(serverWebAssetsDir({ XY_CODE_DEV_SERVER: '1' }, dir)).toBeUndefined();
     } finally {
@@ -769,7 +769,7 @@ function makeLegacyKillDeps(overrides: Partial<LegacyKillDeps> = {}): {
   return { deps, writes, errors, signals, state, clock };
 }
 
-describe('`kimi server kill` (deprecated, legacy servers only)', () => {
+describe('`xycode server kill` (deprecated, legacy servers only)', () => {
   const legacyLock = { pid: 1234, host: '127.0.0.1', port: 58627 };
 
   it('is registered as a subcommand of `server`', () => {
@@ -907,7 +907,7 @@ describe('`kimi server kill` (deprecated, legacy servers only)', () => {
 describe('readLegacyLock', () => {
   let dir: string;
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), 'kimi-legacy-lock-'));
+    dir = mkdtempSync(join(tmpdir(), 'xycode-legacy-lock-'));
   });
   afterEach(() => {
     rmSync(dir, { recursive: true, force: true });
@@ -949,7 +949,7 @@ describe('readLegacyLock', () => {
 describe('resolveServerToken', () => {
   let dir: string;
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), 'kimi-server-token-'));
+    dir = mkdtempSync(join(tmpdir(), 'xycode-server-token-'));
   });
   afterEach(() => {
     rmSync(dir, { recursive: true, force: true });
@@ -1047,11 +1047,11 @@ describe('browserOpenOrigin', () => {
   });
 });
 
-describe('`kimi server ensure-daemon`', () => {
+describe('`xycode server ensure-daemon`', () => {
   let homeDir: string;
 
   beforeEach(() => {
-    homeDir = mkdtempSync(join(tmpdir(), 'kimi-ensure-daemon-'));
+    homeDir = mkdtempSync(join(tmpdir(), 'xycode-ensure-daemon-'));
   });
 
   afterEach(() => {
@@ -1187,11 +1187,11 @@ describe('`kimi server ensure-daemon`', () => {
   });
 });
 
-describe('`kimi web rotate-token`', () => {
+describe('`xycode web rotate-token`', () => {
   let dir: string;
 
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), 'kimi-rotate-'));
+    dir = mkdtempSync(join(tmpdir(), 'xycode-rotate-'));
     vi.stubEnv('XY_CODE_HOME', dir);
     vi.resetModules();
   });
@@ -1202,7 +1202,7 @@ describe('`kimi web rotate-token`', () => {
 
   it('writes a new token to server.token and prints it', async () => {
     const { registerWebCommand } = await import('#/cli/sub/web');
-    const program = new Command('kimi').exitOverride();
+    const program = new Command('xycode').exitOverride();
     registerWebCommand(program);
     let stdout = '';
     const writeSpy = vi.spyOn(process.stdout, 'write').mockImplementation((chunk) => {
@@ -1210,7 +1210,7 @@ describe('`kimi web rotate-token`', () => {
       return true;
     });
 
-    await program.parseAsync(['node', 'kimi', 'web', 'rotate-token']);
+    await program.parseAsync(['node', 'xycode', 'web', 'rotate-token']);
     writeSpy.mockRestore();
 
     const token = readFileSync(join(dir, 'server.token'), 'utf8').trim();
@@ -1235,7 +1235,7 @@ describe('`kimi web rotate-token`', () => {
       }),
     );
 
-    const program = new Command('kimi').exitOverride();
+    const program = new Command('xycode').exitOverride();
     registerWebCommand(program);
     let stdout = '';
     const writeSpy = vi.spyOn(process.stdout, 'write').mockImplementation((chunk) => {
@@ -1243,7 +1243,7 @@ describe('`kimi web rotate-token`', () => {
       return true;
     });
 
-    await program.parseAsync(['node', 'kimi', 'web', 'rotate-token']);
+    await program.parseAsync(['node', 'xycode', 'web', 'rotate-token']);
     writeSpy.mockRestore();
 
     const token = readFileSync(join(dir, 'server.token'), 'utf8').trim();
@@ -1285,7 +1285,7 @@ describe('filterDisplayAddresses', () => {
   });
 });
 
-describe('kimi web --json', () => {
+describe('xycode web --json', () => {
   it('mints an ephemeral in-memory bearer token, skips openUrl and server.token, and prints a single-line JSON ready payload', async () => {
     const { handleWebCommand, formatJsonBootLine } = await import('#/cli/sub/web/run');
     const { runner, calls } = makeRunner('http://127.0.0.1:49123/');
@@ -1322,7 +1322,7 @@ describe('kimi web --json', () => {
       origin: 'http://127.0.0.1:49123',
       ws_url: 'ws://127.0.0.1:49123/api/v1/ws',
       token: issuedToken,
-      kimi_agent_protocol_version: '1.0.0',
+      xycode_agent_protocol_version: '1.0.0',
     });
 
     expect(JSON.parse(formatJsonBootLine('http://::1:58627', 'tok_1'))).toMatchObject({

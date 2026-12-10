@@ -15,7 +15,7 @@ import {
 const tmpRoots: string[] = [];
 
 function tempHome(): string {
-  const dir = mkdtempSync(join(tmpdir(), 'kimi-oauth-identity-'));
+  const dir = mkdtempSync(join(tmpdir(), 'xycode-oauth-identity-'));
   tmpRoots.push(dir);
   return dir;
 }

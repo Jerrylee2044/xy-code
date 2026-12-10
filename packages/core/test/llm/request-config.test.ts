@@ -4,7 +4,7 @@ import { anthropicProtocol } from '#/llm/builtin/protocol/anthropic/index';
 import { googleGenAIProtocol } from '#/llm/builtin/protocol/google-genai/index';
 import { openAIResponsesProtocol } from '#/llm/builtin/protocol/openai-responses/index';
 import { openAIProtocol } from '#/llm/builtin/protocol/openai/index';
-import { xyCodeOpenAIProtocol } from '#/llm/builtin/provider/kimi/protocol';
+import { xyCodeOpenAIProtocol } from '#/llm/builtin/provider/xycode/protocol';
 import {
   createAssistantMessage,
   createToolMessage,
@@ -113,7 +113,7 @@ describe('response format and tool result conversion', () => {
     ]);
   });
 
-  it('lets the request config override the kimi keep_parts default', () => {
+  it('lets the request config override the xycode keep_parts default', () => {
     const keeping = xyCodeOpenAIProtocol.encode(modelWith({ messages: toolHistory() }));
     const keptTool = records(record(keeping.params)['messages']).find((message) => message['role'] === 'tool');
     expect(keptTool?.['content']).toEqual([

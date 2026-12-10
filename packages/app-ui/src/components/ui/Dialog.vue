@@ -42,7 +42,7 @@ const { t } = useXYCodeI18n();
 const panel = ref<HTMLElement | null>(null);
 let previouslyFocused: Element | null = null;
 
-const dialogId = Symbol('kimi-dialog');
+const dialogId = Symbol('xycode-dialog');
 const isTop = computed(() => topDialogId.value === dialogId);
 
 const FOCUSABLE =
@@ -183,9 +183,9 @@ onBeforeUnmount(() => {
   justify-content: center;
   padding: var(--space-6);
   background: rgba(13, 17, 23, 0.28);
-  animation: kimi-dialog-overlay-in var(--duration-base) var(--ease-out);
+  animation: xycode-dialog-overlay-in var(--duration-base) var(--ease-out);
 }
-@keyframes kimi-dialog-overlay-in {
+@keyframes xycode-dialog-overlay-in {
   from { opacity: 0; }
   to { opacity: 1; }
 }
@@ -199,7 +199,7 @@ onBeforeUnmount(() => {
   box-shadow: var(--shadow-xl);
   outline: none;
   overflow: hidden;
-  animation: kimi-card-in var(--duration-slow) var(--ease-out);
+  animation: xycode-card-in var(--duration-slow) var(--ease-out);
 }
 .ui-dialog--sm { width: min(360px, 100%); }
 .ui-dialog--md { width: min(440px, 100%); }

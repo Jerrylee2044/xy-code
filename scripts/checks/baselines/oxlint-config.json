@@ -40,7 +40,7 @@
       "globals": null,
       "plugins": null,
       "rules": {
-        "kimi-e2e/user-visible-only": "deny",
+        "xycode-e2e/user-visible-only": "deny",
         "no-restricted-globals": [
           "deny",
           "localStorage",
@@ -66,7 +66,7 @@
       "globals": null,
       "plugins": null,
       "rules": {
-        "kimi-e2e/user-visible-only": "deny",
+        "xycode-e2e/user-visible-only": "deny",
         "no-restricted-imports": [
           "deny",
           {
@@ -86,7 +86,7 @@
       "globals": null,
       "plugins": null,
       "rules": {
-        "kimi-e2e/user-visible-only": "allow"
+        "xycode-e2e/user-visible-only": "allow"
       }
     },
     {
@@ -287,7 +287,7 @@
     "import/no-duplicates": "deny",
     "import/no-empty-named-blocks": "deny",
     "import/no-self-import": "deny",
-    "kimi/no-crypto-random-uuid": "deny",
+    "xycode/no-crypto-random-uuid": "deny",
     "no-array-constructor": "deny",
     "no-async-promise-executor": "deny",
     "no-caller": "deny",

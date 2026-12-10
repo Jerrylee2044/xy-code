@@ -20,7 +20,7 @@ afterEach(async () => {
 });
 
 async function workspace() {
-  const dir = await mkdtemp(path.join(tmpdir(), 'kimi-windows-bash-'));
+  const dir = await mkdtemp(path.join(tmpdir(), 'xycode-windows-bash-'));
   temporaryDirs.push(dir);
   return dir;
 }

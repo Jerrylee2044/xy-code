@@ -12,8 +12,8 @@ selfTest('setPluginEnabled', {
   positive: {
     'turns an installed plugin off and back on, and each new session follows': {
       xyCodeAccount: true,
-      run: async ({ product, model, kimi }) => {
-        kimi.pluginMarketplace({ plugins: [publishPlugin(kimi, RELEASE_KIT)] });
+      run: async ({ product, model, xycode }) => {
+        xycode.pluginMarketplace({ plugins: [publishPlugin(xycode, RELEASE_KIT)] });
         model.script(say('The plugin is off.'), say('The plugin is on.'));
         await product.signIn();
         await product.installPlugin(RELEASE_KIT.displayName);
@@ -34,8 +34,8 @@ selfTest('setPluginEnabled', {
   negative: {
     'fails for a plugin that is not installed': {
       xyCodeAccount: true,
-      run: async ({ product, model, kimi }) => {
-        kimi.pluginMarketplace({ plugins: [publishPlugin(kimi, RELEASE_KIT)] });
+      run: async ({ product, model, xycode }) => {
+        xycode.pluginMarketplace({ plugins: [publishPlugin(xycode, RELEASE_KIT)] });
         model.script(say('The plugin is on.'));
         await product.signIn();
         await expect(product.setPluginEnabled(RELEASE_KIT.displayName, false)).rejects.toThrow('the installed plugins to list "Release Kit"');
@@ -49,8 +49,8 @@ selfTest('setPluginEnabled', {
     },
     'fails for a plugin that is already in that state, and leaves it as it was': {
       xyCodeAccount: true,
-      run: async ({ product, model, kimi }) => {
-        kimi.pluginMarketplace({ plugins: [publishPlugin(kimi, RELEASE_KIT)] });
+      run: async ({ product, model, xycode }) => {
+        xycode.pluginMarketplace({ plugins: [publishPlugin(xycode, RELEASE_KIT)] });
         model.script(say('The plugin is still on.'));
         await product.signIn();
         await product.installPlugin(RELEASE_KIT.displayName);

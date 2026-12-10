@@ -17,7 +17,7 @@ function gitStatus(branch: string): GitStatusEntry {
 }
 
 function readyWorktree() {
-  return sessionWorktree('ready', { path: '/wt/a', branch: 'kimi/a' });
+  return sessionWorktree('ready', { path: '/wt/a', branch: 'xycode/a' });
 }
 
 function deferred<T>() {
@@ -353,7 +353,7 @@ describe('sessionInfoStore', () => {
         '/wt/a': { code: 40422, msg: 'directory not found' },
         '/plain': { code: 40908, msg: 'not a repo' },
       }))
-      .mockResolvedValueOnce(statusBatch({ '/wt/a': gitStatus('kimi/a') }, { '/plain': { code: 40908, msg: 'not a repo' } }));
+      .mockResolvedValueOnce(statusBatch({ '/wt/a': gitStatus('xycode/a') }, { '/plain': { code: 40908, msg: 'not a repo' } }));
     mockBatches(getGitStatusBatch, vi.fn().mockResolvedValue(prBatch({ '/wt/a': null })));
 
     await useSessionInfo().observe('s1', useSessionInfo().foldersForSession('s1'));

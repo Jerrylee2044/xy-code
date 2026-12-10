@@ -52,8 +52,8 @@ afterEach(() => {
   resetXYCodeClientDeps();
 });
 
-describe('kimi.auth — checkAuth snapshot', () => {
-  it('stores the managed status, marks authChecked, and transcribes modelsReady into kimi.models', async () => {
+describe('xycode.auth — checkAuth snapshot', () => {
+  it('stores the managed status, marks authChecked, and transcribes modelsReady into xycode.models', async () => {
     mockApi(vi.fn().mockResolvedValue(AUTHENTICATED));
 
     await expect(authStore().checkAuth()).resolves.toBe('proceed');
@@ -222,7 +222,7 @@ describe('kimi.auth — checkAuth snapshot', () => {
   });
 });
 
-describe('kimi.auth — membership derivation', () => {
+describe('xycode.auth — membership derivation', () => {
   beforeEach(() => {
     mockApi(vi.fn().mockResolvedValue(AUTHENTICATED));
   });
@@ -344,7 +344,7 @@ describe('kimi.auth — membership derivation', () => {
   });
 });
 
-describe('kimi.auth — failure outcomes + connectIssue', () => {
+describe('xycode.auth — failure outcomes + connectIssue', () => {
   it.each([401, 40101])('returns server-auth-required on a %i rejection', async (code) => {
     mockApi(vi.fn().mockRejectedValue(new DaemonApiError({ code, msg: 'Unauthorized', requestId: 'req_1' })));
 
@@ -371,7 +371,7 @@ describe('kimi.auth — failure outcomes + connectIssue', () => {
   });
 });
 
-describe('kimi.auth — single-flight with trailing + epoch', () => {
+describe('xycode.auth — single-flight with trailing + epoch', () => {
   it('an explicit mid-flight call joins the trailing probe instead of sharing the stale flight', async () => {
     let resolveAuth!: (value: typeof ANONYMOUS) => void;
     const getAuth = vi.fn(
@@ -524,7 +524,7 @@ describe('kimi.auth — single-flight with trailing + epoch', () => {
   });
 });
 
-describe('kimi.auth — enterprise workspaces and membership revocation', () => {
+describe('xycode.auth — enterprise workspaces and membership revocation', () => {
   it('keeps hasBusinessWorkspace false for pure personal accounts', async () => {
     initClientApi(createFakeXYCodeWebApi({
       getAuth: vi.fn().mockResolvedValue(AUTHENTICATED),

@@ -8,11 +8,11 @@ import {
 } from 'openai';
 import { describe, expect, it } from 'vitest';
 
-import { classifyXYCodeQuotaError } from '#/llm/builtin/provider/kimi/errors';
+import { classifyXYCodeQuotaError } from '#/llm/builtin/provider/xycode/errors';
 import {
   xyCodeAnthropicProtocol,
   xyCodeOpenAIProtocol,
-} from '#/llm/builtin/provider/kimi/protocol';
+} from '#/llm/builtin/provider/xycode/protocol';
 import { decodeError as convertAnthropicError } from '#/llm/builtin/protocol/anthropic/decode';
 import { decodeError as convertGoogleGenAIError } from '#/llm/builtin/protocol/google-genai/decode';
 import { decodeError as decodeOpenAIError } from '#/llm/builtin/protocol/openai/decode';

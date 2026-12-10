@@ -81,8 +81,8 @@ const baseUserInfo: ManagedUserInfo = {
 };
 
 const baseStatus: ConversationStatus = {
-  model: 'kimi-k2',
-  modelId: 'kimi-k2',
+  model: 'xycode-k2',
+  modelId: 'xycode-k2',
   ctxUsed: 0,
   ctxMax: 128_000,
   permission: 'manual',

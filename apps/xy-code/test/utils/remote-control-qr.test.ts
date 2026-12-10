@@ -52,7 +52,7 @@ describe('generateRemoteControlQr terminal rendering', () => {
   });
 
   async function generateInTempDir(url: string) {
-    const dir = mkdtempSync(join(tmpdir(), 'kimi-rc-qr-'));
+    const dir = mkdtempSync(join(tmpdir(), 'xycode-rc-qr-'));
     try {
       const result = await generateRemoteControlQr(url, dir);
       return { ...result, dir };

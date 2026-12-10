@@ -89,9 +89,9 @@ async function removePluginAction(ctx: PluginActionCtx): Promise<void> {
 }
 
 const CAPABILITY_ROW_IDS: Readonly<Record<string, string>> = {
-  'kimi-cu': 'kimi-cu',
-  'kimi-cu-win': 'kimi-cu',
-  'kimi-browser-extension': 'kimi-webbridge',
+  'xycode-cu': 'xycode-cu',
+  'xycode-cu-win': 'xycode-cu',
+  'xycode-browser-extension': 'xycode-webbridge',
 };
 
 function toPluginSummaryWire(summary: PluginSummary): PluginSummaryWire {
@@ -253,7 +253,7 @@ export function registerPluginsRoutes(
       const client = pluginClientForIdentity(bootstrap.clientIdentity.platform);
       const entries: PluginMarketplaceEntryWire[] = [];
       for (const entry of marketplace.plugins) {
-        if (entry.id === 'kimi-webbridge') continue;
+        if (entry.id === 'xycode-webbridge') continue;
         if (!marketplaceEntryVisibleOnHost(entry, client, bootstrap.platform)) continue;
         const capabilityId =
           marketplaceIsDefault ? CAPABILITY_ROW_IDS[entry.id] : undefined;
@@ -268,8 +268,8 @@ export function registerPluginsRoutes(
         const byIdRecord = byId.get(entry.id);
         const record =
           capability !== undefined
-            ? capability.id === 'kimi-webbridge'
-              ? (byIdRecord ?? byId.get('kimi-webbridge'))
+            ? capability.id === 'xycode-webbridge'
+              ? (byIdRecord ?? byId.get('xycode-webbridge'))
               : byIdRecord
             : (byCatalogId.get(entry.id) ??
               (byIdRecord?.origin === 'unknown' ? byIdRecord : undefined));

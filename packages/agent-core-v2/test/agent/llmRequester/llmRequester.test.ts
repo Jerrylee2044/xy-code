@@ -488,7 +488,7 @@ describe('LLMRequester service migration coverage', () => {
           agent_id: 'main',
           model: 'mock-model',
           alias: 'mock-model',
-          provider_type: 'kimi',
+          provider_type: 'xycode',
           protocol: 'openai',
           retryable: expect.any(Boolean),
           duration_ms: expect.any(Number),
@@ -707,7 +707,7 @@ describe('LLMRequester service migration coverage', () => {
         try {
           ctx.configure({
             provider: {
-              type: 'kimi',
+              type: 'xycode',
               apiKey: 'test-key',
               baseUrl: 'https://api.example/v1',
               model: 'xy-code',

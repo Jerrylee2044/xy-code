@@ -20,7 +20,7 @@ import { authedFetch } from './helpers/auth';
 interface MetaBody {
   code: number;
   data: {
-    kimi_agent_protocol_version?: string;
+    xycode_agent_protocol_version?: string;
     home_dir?: string;
     experimental_flags?: Record<string, boolean>;
     experimental_beta?: MetaExperimentalBeta;
@@ -33,7 +33,7 @@ describe('/api/v1/meta experimental_flags', () => {
   let home: string | undefined;
 
   beforeAll(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-meta-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-meta-'));
     server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,
       host: '127.0.0.1',
@@ -70,7 +70,7 @@ describe('/api/v1/meta experimental_flags', () => {
     expect(res.status).toBe(200);
     const body = (await res.json()) as MetaBody;
     expect(body.code).toBe(0);
-    expect(body.data.kimi_agent_protocol_version).toBe('1.0.0');
+    expect(body.data.xycode_agent_protocol_version).toBe('1.0.0');
     expect(body.data).not.toHaveProperty('backend');
     expect(body.data.experimental_flags).toBeDefined();
     return body.data.experimental_flags as Record<string, boolean>;
@@ -250,8 +250,8 @@ describe('/api/v1/meta legacy master env tower migration', () => {
   });
 
   it('migrates XY_CODE_EXPERIMENTAL_FLAG=1 on an existing installation so tower assembles on startup', async () => {
-    migratedHome = await mkdtemp(join(tmpdir(), 'kimi-server-v2-meta-tower-mig-'));
-    await writeFile(join(migratedHome, 'config.toml'), 'default_model = "kimi-k2"\n', 'utf-8');
+    migratedHome = await mkdtemp(join(tmpdir(), 'xycode-server-v2-meta-tower-mig-'));
+    await writeFile(join(migratedHome, 'config.toml'), 'default_model = "xycode-k2"\n', 'utf-8');
     vi.stubEnv('XY_CODE_EXPERIMENTAL_FLAG', '1');
 
     migratedServer = await startServer({
@@ -303,7 +303,7 @@ describe('/api/v1/meta web_title', () => {
   async function bootWithWebTitle(
     webTitle?: string,
   ): Promise<{ base: string; body: { data: { web_title?: string } } }> {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-meta-title-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-meta-title-'));
     server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,
       host: '127.0.0.1',
@@ -342,7 +342,7 @@ describe('/api/v1/meta features', () => {
   }
 
   beforeAll(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-meta-features-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-meta-features-'));
     server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,
       host: '127.0.0.1',

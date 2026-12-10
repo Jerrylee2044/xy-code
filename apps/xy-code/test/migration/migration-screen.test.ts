@@ -12,7 +12,7 @@ import type {
 
 function makePlan(over: Partial<MigrationPlan> = {}): MigrationPlan {
   return {
-    sourceHome: '/x/.kimi',
+    sourceHome: '/x/.xycode',
     hasConfig: true,
     hasMcp: true,
     hasUserHistory: true,
@@ -35,27 +35,27 @@ describe('MigrationScreenComponent — ask phase', () => {
   it('ask1 renders the intro block and three options', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
-      sourceHome: '/x/.kimi',
+      sourceHome: '/x/.xycode',
       targetHome: '/y/.xy-code',
       onComplete: () => {},
     });
     const out = render(c);
-    expect(out).toContain('Migrate from kimi-cli');
+    expect(out).toContain('Migrate from xycode-cli');
     expect(out).toContain('1365 sessions');
     expect(out).toContain('Migrate now');
     expect(out).toContain('Ask me later');
     expect(out).toContain('Never ask again');
   });
 
-  it('ask1 summary does not mention kimi-cli login (oauth is not a migrated kind)', async () => {
+  it('ask1 summary does not mention xycode-cli login (oauth is not a migrated kind)', async () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
-      sourceHome: '/x/.kimi',
+      sourceHome: '/x/.xycode',
       targetHome: '/y/.xy-code',
       onComplete: () => {},
     });
     const out = render(c);
-    expect(out).not.toContain('kimi-cli login');
+    expect(out).not.toContain('xycode-cli login');
     expect(out).not.toContain('/login');
   });
 
@@ -63,7 +63,7 @@ describe('MigrationScreenComponent — ask phase', () => {
     let result: { decision: string } | undefined;
     const c = new MigrationScreenComponent({
       plan: makePlan(),
-      sourceHome: '/x/.kimi',
+      sourceHome: '/x/.xycode',
       targetHome: '/y/.xy-code',
       onComplete: (r) => {
         result = r;
@@ -78,7 +78,7 @@ describe('MigrationScreenComponent — ask phase', () => {
     let captured: RunMigrationInput | undefined;
     const c = new MigrationScreenComponent({
       plan: makePlan(),
-      sourceHome: '/x/.kimi',
+      sourceHome: '/x/.xycode',
       targetHome: '/y/.xy-code',
       runMigration: async (input) => {
         captured = input;
@@ -96,7 +96,7 @@ describe('MigrationScreenComponent — ask phase', () => {
     let captured: RunMigrationInput | undefined;
     const c = new MigrationScreenComponent({
       plan: makePlan(),
-      sourceHome: '/x/.kimi',
+      sourceHome: '/x/.xycode',
       targetHome: '/y/.xy-code',
       runMigration: async (input) => {
         captured = input;
@@ -114,7 +114,7 @@ describe('MigrationScreenComponent — ask phase', () => {
   it('ask2 shows the detected session count alongside the "config only" option', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan({ totalSessions: 1365 }),
-      sourceHome: '/x/.kimi',
+      sourceHome: '/x/.xycode',
       targetHome: '/y/.xy-code',
       onComplete: () => {},
     });
@@ -129,7 +129,7 @@ describe('MigrationScreenComponent — ask phase', () => {
   it('ask2 falls back to "Config + all sessions" when no sessions were detected', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan({ totalSessions: 0 }),
-      sourceHome: '/x/.kimi',
+      sourceHome: '/x/.xycode',
       targetHome: '/y/.xy-code',
       onComplete: () => {},
     });
@@ -142,7 +142,7 @@ describe('MigrationScreenComponent — ask phase', () => {
   it('skipDecisionStep starts at the scope question with the now/later/never gate hidden', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
-      sourceHome: '/x/.kimi',
+      sourceHome: '/x/.xycode',
       targetHome: '/y/.xy-code',
       skipDecisionStep: true,
       onComplete: () => {},
@@ -157,7 +157,7 @@ describe('MigrationScreenComponent — ask phase', () => {
     let captured: RunMigrationInput | undefined;
     const c = new MigrationScreenComponent({
       plan: makePlan(),
-      sourceHome: '/x/.kimi',
+      sourceHome: '/x/.xycode',
       targetHome: '/y/.xy-code',
       skipDecisionStep: true,
       runMigration: async (input) => {
@@ -176,7 +176,7 @@ describe('MigrationScreenComponent — progress phase', () => {
   it('renders a step checklist and the session counter when in progress', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
-      sourceHome: '/x/.kimi',
+      sourceHome: '/x/.xycode',
       targetHome: '/y/.xy-code',
       onComplete: () => {},
     });
@@ -184,7 +184,7 @@ describe('MigrationScreenComponent — progress phase', () => {
     c._testUpdateStep('config done');
     c._testUpdateSessionProgress(32, 50);
     const out = c.render(80).join('\n');
-    expect(out).toContain('Migrating from kimi-cli');
+    expect(out).toContain('Migrating from xycode-cli');
     expect(out).toContain('32 / 50');
     expect(out).toContain('Config');
   });
@@ -194,7 +194,7 @@ describe('MigrationScreenComponent — progress phase', () => {
     try {
       const c = new MigrationScreenComponent({
         plan: makePlan(),
-        sourceHome: '/x/.kimi',
+        sourceHome: '/x/.xycode',
         targetHome: '/y/.xy-code',
         skipDecisionStep: true,
         runMigration: () => new Promise<MigrationReport>(() => {}),
@@ -214,7 +214,7 @@ describe('MigrationScreenComponent — progress phase', () => {
   it('tracks Config and MCP as independent steps', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
-      sourceHome: '/x/.kimi',
+      sourceHome: '/x/.xycode',
       targetHome: '/y/.xy-code',
       onComplete: () => {},
     });
@@ -235,7 +235,7 @@ function makeReport(
     startedAt: 's',
     completedAt: 'e',
     migratorVersion: '0.1.1',
-    source: '/x/.kimi',
+    source: '/x/.xycode',
     target: '/y/.xy-code',
     summary: {
       config: {
@@ -290,7 +290,7 @@ describe('MigrationScreenComponent — result phase', () => {
   it('renders the report summary including plugin notices', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
-      sourceHome: '/x/.kimi',
+      sourceHome: '/x/.xycode',
       targetHome: '/y/.xy-code',
       onComplete: () => {},
     });
@@ -298,13 +298,13 @@ describe('MigrationScreenComponent — result phase', () => {
     const out = c.render(80).join('\n');
     expect(out).toContain('Migration complete');
     expect(out).toContain('50 sessions migrated');
-    expect(out).toContain('2 kimi-cli plugins');
+    expect(out).toContain('2 xycode-cli plugins');
   });
 
   it('renders nothing-needed-migrating when every counter is zero', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
-      sourceHome: '/x/.kimi',
+      sourceHome: '/x/.xycode',
       targetHome: '/y/.xy-code',
       onComplete: () => {},
     });
@@ -338,7 +338,7 @@ describe('MigrationScreenComponent — result phase', () => {
   it('renders migrated hooks in the ✓ line and dropped hooks as a warning', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
-      sourceHome: '/x/.kimi',
+      sourceHome: '/x/.xycode',
       targetHome: '/y/.xy-code',
       onComplete: () => {},
     });
@@ -373,7 +373,7 @@ describe('MigrationScreenComponent — result phase', () => {
     let result: MigrationScreenResult | undefined;
     const c = new MigrationScreenComponent({
       plan: makePlan(),
-      sourceHome: '/x/.kimi',
+      sourceHome: '/x/.xycode',
       targetHome: '/y/.xy-code',
       onComplete: (r) => {
         result = r;
@@ -388,7 +388,7 @@ describe('MigrationScreenComponent — result phase', () => {
   it('omits a data class from the result when it was not migrated', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
-      sourceHome: '/x/.kimi',
+      sourceHome: '/x/.xycode',
       targetHome: '/y/.xy-code',
       onComplete: () => {},
     });
@@ -422,7 +422,7 @@ describe('MigrationScreenComponent — result phase', () => {
   it('surfaces conflict and failure warnings on the result screen', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
-      sourceHome: '/x/.kimi',
+      sourceHome: '/x/.xycode',
       targetHome: '/y/.xy-code',
       onComplete: () => {},
     });
@@ -450,15 +450,15 @@ describe('MigrationScreenComponent — result phase', () => {
       ),
     );
     const out = c.render(80).join('\n');
-    expect(out).toContain('config.migrated-from-kimi-cli.toml');
-    expect(out).toContain('mcp.migrated-from-kimi-cli.json');
+    expect(out).toContain('config.migrated-from-xycode-cli.toml');
+    expect(out).toContain('mcp.migrated-from-xycode-cli.json');
     expect(out).toContain('1 sessions failed');
   });
 
   it('lists sibling-file contents in the config-fallback warning so the user knows what to merge', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
-      sourceHome: '/x/.kimi',
+      sourceHome: '/x/.xycode',
       targetHome: '/y/.xy-code',
       onComplete: () => {},
     });
@@ -489,7 +489,7 @@ describe('MigrationScreenComponent — result phase', () => {
       ),
     );
     const out = c.render(80).join('\n');
-    expect(out).toContain('config.migrated-from-kimi-cli.toml');
+    expect(out).toContain('config.migrated-from-xycode-cli.toml');
     expect(out).toContain('could not be parsed');
     expect(out).toContain('2 providers');
     expect(out).toContain('1 model');
@@ -499,7 +499,7 @@ describe('MigrationScreenComponent — result phase', () => {
   it('shows skipped empty sessions as a muted line, not a failure', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
-      sourceHome: '/x/.kimi',
+      sourceHome: '/x/.xycode',
       targetHome: '/y/.xy-code',
       onComplete: () => {},
     });
@@ -509,10 +509,10 @@ describe('MigrationScreenComponent — result phase', () => {
     expect(out).not.toContain('3 sessions failed');
   });
 
-  it('lists kept config settings on the result screen when kimi-cli differed', () => {
+  it('lists kept config settings on the result screen when xycode-cli differed', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
-      sourceHome: '/x/.kimi',
+      sourceHome: '/x/.xycode',
       targetHome: '/y/.xy-code',
       onComplete: () => {},
     });
@@ -526,7 +526,7 @@ describe('MigrationScreenComponent — result phase', () => {
             droppedProviders: [],
             droppedModels: [],
             droppedKeys: [],
-            configConflicts: ['default_model', 'providers.kimi'],
+            configConflicts: ['default_model', 'providers.xycode'],
             wroteSiblingDueToConflict: false,
             wroteTuiSibling: false,
             migratedHooks: 0,
@@ -540,13 +540,13 @@ describe('MigrationScreenComponent — result phase', () => {
     );
     const out = c.render(80).join('\n');
     expect(out).toContain('2 config conflicts kept yours');
-    expect(out).toContain('default_model · providers.kimi');
+    expect(out).toContain('default_model · providers.xycode');
   });
 
   it('surfaces MCP servers that need re-authentication', () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
-      sourceHome: '/x/.kimi',
+      sourceHome: '/x/.xycode',
       targetHome: '/y/.xy-code',
       onComplete: () => {},
     });
@@ -562,7 +562,7 @@ describe('MigrationScreenComponent — execution wiring', () => {
     let onCompleteResult: MigrationScreenResult | undefined;
     const c = new MigrationScreenComponent({
       plan: makePlan(),
-      sourceHome: '/x/.kimi',
+      sourceHome: '/x/.xycode',
       targetHome: '/y/.xy-code',
       onComplete: (r) => {
         onCompleteResult = r;
@@ -581,7 +581,7 @@ describe('MigrationScreenComponent — execution wiring', () => {
   it('lands on the failure screen with the runner rejection reason', async () => {
     const c = new MigrationScreenComponent({
       plan: makePlan(),
-      sourceHome: '/x/.kimi',
+      sourceHome: '/x/.xycode',
       targetHome: '/y/.xy-code',
       onComplete: () => {},
       runMigration: async () => {

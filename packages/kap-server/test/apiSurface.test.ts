@@ -49,7 +49,7 @@ describe('KAP API surface', () => {
   beforeAll(async () => {
     vi.stubEnv('XY_CODE_MODEL_CATALOG_REFRESH_ON_START', '0');
     vi.stubEnv('XY_CODE_MODEL_CATALOG_REFRESH_INTERVAL_MS', '0');
-    home = await mkdtemp(join(tmpdir(), 'kimi-kap-server-api-surface-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-kap-server-api-surface-'));
     server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,
       host: '127.0.0.1',

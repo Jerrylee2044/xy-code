@@ -9,7 +9,7 @@ vi.mock('@xy-code/app-markdown', () => ({
   createHistoryImageCache: () => ({}),
 }));
 
-const KEY = 'kimi-web.inline-slash-trigger';
+const KEY = 'xycode-web.inline-slash-trigger';
 let app: App | null = null;
 
 afterEach(async () => {

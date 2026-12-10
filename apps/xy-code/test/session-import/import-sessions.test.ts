@@ -44,7 +44,7 @@ async function setup() {
   const root = await mkdtemp(join(tmpdir(), 'import-sessions-'));
   roots.push(root);
   const project = join(root, 'project');
-  const xyCodeHome = join(root, 'kimi');
+  const xyCodeHome = join(root, 'xycode');
   await mkdir(project);
   const harness = { homeDir: xyCodeHome, resolveSessionPlacement: async (workDir: string) => ({ projectId: PROJECT_ID, projectRoot: workDir, workDir }) };
   return { root, project, xyCodeHome, harness, claudeHome: join(root, 'claude'), codexHome: join(root, 'codex') };
@@ -533,7 +533,7 @@ describe('/import-sessions', () => {
 
 describe('registerImportSessionsCommand', () => {
   it('adds the import-sessions subcommand and passes its exit code through', async () => {
-    const program = new Command('kimi');
+    const program = new Command('xycode');
     const run = vi.fn(async () => 0);
     registerImportSessionsCommand(program, run);
 

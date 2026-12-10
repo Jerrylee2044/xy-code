@@ -158,7 +158,7 @@ describe('BusinessSystemPromptService', () => {
     identityEvents = disposables.add(new Emitter<OAuthIdentityChange>());
     getAccessToken = vi.fn(async () => 'access-token');
     provider = {
-      type: 'kimi',
+      type: 'xycode',
       baseUrl: BASE_URL,
       oauth: { storage: 'file', key: 'business-prompt-test', oauthHost: OAUTH_HOST },
     };

@@ -31,7 +31,7 @@ function planService(): IAgentPlanService {
       ({
         id: 'test-plan',
         content: '# Plan',
-        path: '/tmp/kimi-plan.md',
+        path: '/tmp/xycode-plan.md',
       } satisfies NonNullable<PlanData>),
   };
 }
@@ -131,7 +131,7 @@ describe('ExitPlanMode review display', () => {
     expect(display).toEqual({
       kind: 'plan_review',
       plan: '# Plan',
-      path: '/tmp/kimi-plan.md',
+      path: '/tmp/xycode-plan.md',
     });
   });
 
@@ -141,7 +141,7 @@ describe('ExitPlanMode review display', () => {
     expect(display).toEqual({
       kind: 'plan_review',
       plan: '# Plan',
-      path: '/tmp/kimi-plan.md',
+      path: '/tmp/xycode-plan.md',
       options,
     });
   });
@@ -173,7 +173,7 @@ describe('ExitPlanMode review display', () => {
     const service: IAgentPlanService = {
       ...planService(),
       recordRevision,
-      status: async () => ({ id: 'test-plan', content: '   ', path: '/tmp/kimi-plan.md' }),
+      status: async () => ({ id: 'test-plan', content: '   ', path: '/tmp/xycode-plan.md' }),
     };
 
     const result = await executeTool(new ExitPlanModeTool(service), {
@@ -241,7 +241,7 @@ describe('ExitPlanMode approved review', () => {
     expect(result.output).toContain('Exited plan mode.');
     expect(result.output).toContain('Selected approach: Approach B');
     expect(result.output).toContain('Execute ONLY the selected approach');
-    expect(result.output).toContain('Plan saved to: /tmp/kimi-plan.md');
+    expect(result.output).toContain('Plan saved to: /tmp/xycode-plan.md');
     expect(result.output).toContain('## Approved Plan:\n# Plan');
   });
 

@@ -6,7 +6,7 @@ import type { BrowserOverlayMenuRegistration } from '../../src/renderer/lib/brow
 const mocks = vi.hoisted(() => ({ client: null as unknown, archive: vi.fn(), reload: vi.fn(), registration: null as BrowserOverlayMenuRegistration | null, sessionLinks: true }));
 vi.mock('vue-i18n',()=>({useI18n:()=>({t:(k:string)=>k})}));
 vi.mock('../../src/renderer/lib/browserOverlayMenu',()=>({registerBrowserOverlayMenu:(r: BrowserOverlayMenuRegistration)=>{mocks.registration=r;return {available:true,open:ref(false),close(){},refresh(){}}}}));
-vi.mock('@xy-code/app-core/lib',async(importOriginal)=>({sessionLink:(await importOriginal<typeof import('@xy-code/app-core/lib')>()).sessionLink,copyTextToClipboard:vi.fn(),sessionLinksSupported:()=>mocks.sessionLinks,isMacosDesktop:true,safeGetJson:vi.fn(()=>null),safeSetJson:vi.fn(),STORAGE_KEYS:{shortcutOverrides:'kimi.shortcutOverrides'}}));
+vi.mock('@xy-code/app-core/lib',async(importOriginal)=>({sessionLink:(await importOriginal<typeof import('@xy-code/app-core/lib')>()).sessionLink,copyTextToClipboard:vi.fn(),sessionLinksSupported:()=>mocks.sessionLinks,isMacosDesktop:true,safeGetJson:vi.fn(()=>null),safeSetJson:vi.fn(),STORAGE_KEYS:{shortcutOverrides:'xycode.shortcutOverrides'}}));
 vi.mock('@xy-code/app-core/composables',()=>({useSidebarTabs:()=>({sidebarTabs:ref(false)})}));
 vi.mock('@xy-code/app-components',()=>({OpenInMenu:{}}));
 vi.mock('@xy-code/app-client/contracts',()=>({track(){}}));

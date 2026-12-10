@@ -457,7 +457,7 @@ export async function startPrPreview(
     if (controller.signal.aborted) {
       return { status: 'cancelled' };
     }
-    log.error('[kimi-desktop] failed to start PR preview', error);
+    log.error('[xycode-desktop] failed to start PR preview', error);
     return {
       status: 'error',
       code: 'network-error',

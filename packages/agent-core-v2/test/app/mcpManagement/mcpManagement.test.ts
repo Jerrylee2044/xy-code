@@ -89,7 +89,7 @@ describe('McpManagementService', () => {
   let management: IMcpManagementService;
 
   beforeEach(() => {
-    home = mkdtempSync(join(tmpdir(), 'kimi-mcp-management-home-'));
+    home = mkdtempSync(join(tmpdir(), 'xycode-mcp-management-home-'));
     vi.stubEnv('XY_CODE_HOME', home);
     disposables = new DisposableStore();
     tempDirs = [home];
@@ -463,7 +463,7 @@ describe('McpManagementService', () => {
       ['update', (cwd: string) => management.updateServer(stdioServer('local'), { cwd })],
       ['remove', (cwd: string) => management.removeServer('local', { cwd })],
     ])('rejects %s when a trusted project-layer entry is read-only', async (_operation, mutate) => {
-      const project = mkdtempSync(join(tmpdir(), 'kimi-mcp-management-read-only-'));
+      const project = mkdtempSync(join(tmpdir(), 'xycode-mcp-management-read-only-'));
       tempDirs.push(project);
       await mkdir(join(project, '.xy-code'), { recursive: true });
       await writeFile(
@@ -669,7 +669,7 @@ describe('McpManagementService', () => {
     });
 
     it('lists project-layer entries as read-only redacted views when a cwd is given', async () => {
-      const project = mkdtempSync(join(tmpdir(), 'kimi-mcp-management-proj-'));
+      const project = mkdtempSync(join(tmpdir(), 'xycode-mcp-management-proj-'));
       tempDirs.push(project);
       await mkdir(join(project, '.xy-code'), { recursive: true });
       await writeFile(
@@ -703,7 +703,7 @@ describe('McpManagementService', () => {
     });
 
     it('hides project-layer entries when the workspace is untrusted', async () => {
-      const project = mkdtempSync(join(tmpdir(), 'kimi-mcp-management-untrusted-'));
+      const project = mkdtempSync(join(tmpdir(), 'xycode-mcp-management-untrusted-'));
       tempDirs.push(project);
       await mkdir(join(project, '.xy-code'), { recursive: true });
       await writeFile(
@@ -756,7 +756,7 @@ describe('McpManagementService', () => {
     }, 20000);
 
     it('probes an inline stdio config without retaining the probe cwd workspace', async () => {
-      const cwd = mkdtempSync(join(tmpdir(), 'kimi-mcp-management-cwd-'));
+      const cwd = mkdtempSync(join(tmpdir(), 'xycode-mcp-management-cwd-'));
       tempDirs.push(cwd);
 
       const result = await management.testServer({
@@ -796,7 +796,7 @@ describe('McpManagementService', () => {
     });
 
     it('does not execute a project server while the workspace is untrusted', async () => {
-      const project = mkdtempSync(join(tmpdir(), 'kimi-mcp-management-untrusted-probe-'));
+      const project = mkdtempSync(join(tmpdir(), 'xycode-mcp-management-untrusted-probe-'));
       tempDirs.push(project);
       await mkdir(join(project, '.xy-code'), { recursive: true });
       await writeFile(
@@ -824,7 +824,7 @@ describe('McpManagementService', () => {
       identityReady = new Promise<AgentIdentitySnapshot>((resolve) => {
         releaseIdentity = () => resolve(identitySnapshot);
       });
-      const cwd = mkdtempSync(join(tmpdir(), 'kimi-mcp-management-ready-'));
+      const cwd = mkdtempSync(join(tmpdir(), 'xycode-mcp-management-ready-'));
       tempDirs.push(cwd);
 
       const probe = management.testServer({
@@ -1024,7 +1024,7 @@ describe('McpManagementService', () => {
 
   describe('inspectServers', () => {
     it('includes trusted project-layer entries when cwd is provided', async () => {
-      const project = mkdtempSync(join(tmpdir(), 'kimi-mcp-management-inspect-project-'));
+      const project = mkdtempSync(join(tmpdir(), 'xycode-mcp-management-inspect-project-'));
       tempDirs.push(project);
       await mkdir(join(project, '.xy-code'), { recursive: true });
       await writeFile(
@@ -1196,7 +1196,7 @@ describe('McpManagementService', () => {
 
   describe('resolveServerByName', () => {
     it('resolves a project-layer-only name when cwd is provided', async () => {
-      const project = mkdtempSync(join(tmpdir(), 'kimi-mcp-management-resolve-project-'));
+      const project = mkdtempSync(join(tmpdir(), 'xycode-mcp-management-resolve-project-'));
       tempDirs.push(project);
       await mkdir(join(project, '.xy-code'), { recursive: true });
       await writeFile(
@@ -1275,7 +1275,7 @@ describe('McpManagementService', () => {
 
   describe('OAuth operations', () => {
     it('begins authorization against the project-layer URL when cwd is provided', async () => {
-      const project = mkdtempSync(join(tmpdir(), 'kimi-mcp-management-begin-project-'));
+      const project = mkdtempSync(join(tmpdir(), 'xycode-mcp-management-begin-project-'));
       tempDirs.push(project);
       await mkdir(join(project, '.xy-code'), { recursive: true });
       await writeFile(
@@ -1311,7 +1311,7 @@ describe('McpManagementService', () => {
     });
 
     it('resets credentials for the project-layer URL when cwd is provided', async () => {
-      const project = mkdtempSync(join(tmpdir(), 'kimi-mcp-management-reset-project-'));
+      const project = mkdtempSync(join(tmpdir(), 'xycode-mcp-management-reset-project-'));
       tempDirs.push(project);
       await mkdir(join(project, '.xy-code'), { recursive: true });
       await writeFile(

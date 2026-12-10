@@ -812,10 +812,10 @@ describe('handleWorkspaceCommand', () => {
       isCompacting: false,
       model: 'k2',
       availableModels: {
-        k2: { provider: 'managed:xy-code', model: 'kimi-k2', maxContextSize: 200_000 },
+        k2: { provider: 'managed:xy-code', model: 'xycode-k2', maxContextSize: 200_000 },
       },
       availableProviders: {
-        'managed:xy-code': { type: 'kimi' },
+        'managed:xy-code': { type: 'xycode' },
       },
       managedWorkspace: null as unknown,
     };

@@ -113,7 +113,7 @@ export function pinMenu(pin: PinnedImage, locale: Locale): Menu {
       label: zh ? '另存为…' : 'Save As…',
       click: () => {
         void saveScreenshot(pin.png, pin.window).catch((error: unknown) => {
-          log.error('[kimi-desktop] pinned screenshot save failed', error);
+          log.error('[xycode-desktop] pinned screenshot save failed', error);
           showFailureFeedback(
             'screenshot-save',
             { title: '无法保存截图', detail: '请选择其他保存位置后重试', ok: '确定' },

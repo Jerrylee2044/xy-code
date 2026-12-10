@@ -55,7 +55,7 @@ describe('server-v2 /api/v1/workspaces', () => {
   let base: string;
 
   beforeAll(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-workspaces-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-workspaces-'));
     server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,
       host: '127.0.0.1',
@@ -183,8 +183,8 @@ describe('server-v2 /api/v1/workspaces', () => {
   });
 
   it('filters workspaces and session_count by an explicit caller client kind header', async () => {
-    const cliDir = await mkdtemp(join(tmpdir(), 'kimi-ws-caller-cli-'));
-    const webDir = await mkdtemp(join(tmpdir(), 'kimi-ws-caller-web-'));
+    const cliDir = await mkdtemp(join(tmpdir(), 'xycode-ws-caller-cli-'));
+    const webDir = await mkdtemp(join(tmpdir(), 'xycode-ws-caller-web-'));
     try {
       const projects = server!.core.accessor.get(IProjectService);
       const cliProject = await projects.create({ root: cliDir, clientKind: 'cli' });
@@ -195,7 +195,7 @@ describe('server-v2 /api/v1/workspaces', () => {
       await sessions.create({ workspaceId: webProject.id, workDir: webDir, clientKind: 'cli/web' });
 
       const res = await fetch(`${base}/api/v1/workspaces`, {
-        headers: authHeaders(server as RunningServer, { 'x-kimi-caller-client-kind': 'desktop' }),
+        headers: authHeaders(server as RunningServer, { 'x-xycode-caller-client-kind': 'desktop' }),
       } as never);
       const body = (await res.json()) as Envelope<ListWire>;
       const ids = body.data.items.map((w) => w.id);
@@ -408,7 +408,7 @@ describe('server-v2 /api/v1/workspaces', () => {
   });
 
   it('rejects promoting a folder of an implicit workspace with WORKSPACE_PRIMARY_IMMUTABLE (40941)', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'kimi-server-v2-workspaces-implicit-primary-'));
+    const root = await mkdtemp(join(tmpdir(), 'xycode-server-v2-workspaces-implicit-primary-'));
     try {
       const extra = join(root, 'candidate');
       await mkdir(extra);
@@ -506,7 +506,7 @@ describe('server-v2 /api/v1/workspaces', () => {
   });
 
   it('reads and writes trust without materializing the workspace runtime', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'kimi-server-v2-workspaces-trust-no-runtime-'));
+    const root = await mkdtemp(join(tmpdir(), 'xycode-server-v2-workspaces-trust-no-runtime-'));
     try {
       const created = await postJson<WorkspaceWire>('/api/v1/workspaces', { root });
       expect(created.body.code).toBe(0);
@@ -537,8 +537,8 @@ describe('server-v2 /api/v1/workspaces', () => {
   });
 
   it('reports a project trusted only through its primary record and clears every directory record on untrust', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'kimi-server-v2-workspaces-trust-primary-'));
-    const extra = await mkdtemp(join(tmpdir(), 'kimi-server-v2-workspaces-trust-extra-'));
+    const root = await mkdtemp(join(tmpdir(), 'xycode-server-v2-workspaces-trust-primary-'));
+    const extra = await mkdtemp(join(tmpdir(), 'xycode-server-v2-workspaces-trust-extra-'));
     try {
       const neighbour = await postJson<WorkspaceWire>('/api/v1/workspaces', { root: extra });
       const trustedNeighbour = await postJson<{ trusted: boolean }>(`/api/v1/workspaces/${neighbour.body.data.id}/trust`);
@@ -561,7 +561,7 @@ describe('server-v2 /api/v1/workspaces', () => {
   });
 
   it('returns trust storage errors with their original message and request id', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'kimi-server-v2-workspaces-trust-error-'));
+    const root = await mkdtemp(join(tmpdir(), 'xycode-server-v2-workspaces-trust-error-'));
     try {
       const created = await postJson<WorkspaceWire>('/api/v1/workspaces', { root });
       const id = created.body.data.id;
@@ -588,7 +588,7 @@ describe('server-v2 /api/v1/workspaces', () => {
   });
 
   it('returns trust write and delete failures and allows later mutations to succeed', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'kimi-server-v2-workspaces-trust-mutation-error-'));
+    const root = await mkdtemp(join(tmpdir(), 'xycode-server-v2-workspaces-trust-mutation-error-'));
     try {
       const created = await postJson<WorkspaceWire>('/api/v1/workspaces', { root });
       const id = created.body.data.id;
@@ -624,7 +624,7 @@ describe('server-v2 /api/v1/workspaces', () => {
   });
 
   it('reloads project config when trust initialization recovers to an existing marker', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'kimi-server-v2-workspaces-trust-recovery-'));
+    const root = await mkdtemp(join(tmpdir(), 'xycode-server-v2-workspaces-trust-recovery-'));
     try {
       await mkdir(join(root, '.xy-code'), { recursive: true });
       await writeFile(
@@ -680,7 +680,7 @@ describe('server-v2 /api/v1/workspaces', () => {
 
   it('reloads project config after a failed initial read under the environment override', async () => {
     vi.stubEnv('XY_CODE_TRUST_WORKSPACE', '1');
-    const root = await mkdtemp(join(tmpdir(), 'kimi-server-v2-workspaces-trust-env-recovery-'));
+    const root = await mkdtemp(join(tmpdir(), 'xycode-server-v2-workspaces-trust-env-recovery-'));
     try {
       await mkdir(join(root, '.xy-code'), { recursive: true });
       await writeFile(
@@ -730,7 +730,7 @@ describe('server-v2 /api/v1/workspaces', () => {
   });
 
   it('shares route trust changes with an already materialized workspace', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'kimi-server-v2-workspaces-trust-shared-'));
+    const root = await mkdtemp(join(tmpdir(), 'xycode-server-v2-workspaces-trust-shared-'));
     const created = await postJson<WorkspaceWire>('/api/v1/workspaces', { root });
     expect(created.body.code).toBe(0);
     const id = created.body.data.id;
@@ -760,7 +760,7 @@ describe('server-v2 /api/v1/workspaces', () => {
 
   it('reports the effective trust state after untrust while XY_CODE_TRUST_WORKSPACE is set', async () => {
     vi.stubEnv('XY_CODE_TRUST_WORKSPACE', '1');
-    const root = await mkdtemp(join(tmpdir(), 'kimi-server-v2-workspaces-trust-env-'));
+    const root = await mkdtemp(join(tmpdir(), 'xycode-server-v2-workspaces-trust-env-'));
     try {
       const created = await postJson<WorkspaceWire>('/api/v1/workspaces', { root });
       expect(created.body.code).toBe(0);
@@ -1009,7 +1009,7 @@ describe('server-v2 /api/v1/workspaces over legacy split buckets on disk', () =>
     const lowerRoot = 'c:\\users\\foo\\proj';
     const typedId = encodeWorkDirKey(typedRoot);
     const lowerId = encodeWorkDirKey(lowerRoot);
-    const home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-workspaces-legacy-'));
+    const home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-workspaces-legacy-'));
     await writeFile(
       join(home, 'projects.json'),
       JSON.stringify({

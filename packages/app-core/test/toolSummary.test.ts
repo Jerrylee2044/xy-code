@@ -79,15 +79,15 @@ describe('toolSummary skill tool', () => {
 });
 
 describe('toolSummary computer use tools', () => {
-  const PREFIXES = ['kimi-cu', 'plugin-kimi-cu_mac', 'plugin-kimi-cu-win_win'];
+  const PREFIXES = ['xycode-cu', 'plugin-xycode-cu_mac', 'plugin-xycode-cu-win_win'];
   const summary = (translate: Translator, tool: string, args: object) =>
-    toolSummary(translate, `mcp__kimi-cu__${tool}`, JSON.stringify(args));
+    toolSummary(translate, `mcp__xycode-cu__${tool}`, JSON.stringify(args));
 
   it.each<[string, object, string, string]>([
     ['list_windows', { app: 'com.anysphere.sand' }, 'com.anysphere.sand', 'com.anysphere.sand'],
     ['activate_window', { pid: 67483, window_id: 120281 }, '', ''],
     ['get_window_state', { pid: 67483, window_id: 120281, include_screenshot: true }, '', ''],
-    ['open_thing', { url: 'https://a.example', query: 'kimi', nested: { a: 1 }, flag: true, n: 1 }, 'https://a.example · kimi', 'https://a.example · kimi'],
+    ['open_thing', { url: 'https://a.example', query: 'xycode', nested: { a: 1 }, flag: true, n: 1 }, 'https://a.example · xycode', 'https://a.example · xycode'],
     ['open_thing', { blob: '{"a":1}', query: '{"a":1}' }, '', ''],
     ['get_app_state', { mode: 'image', app: 'com.google.Chrome' }, 'com.google.Chrome', 'com.google.Chrome'],
     ['get_app_state', { app: 'Google Chrome', ax_filter: 'interactive' }, 'Google Chrome · interactive', 'Google Chrome · interactive'],
@@ -143,10 +143,10 @@ describe('toolSummary computer use tools', () => {
 
   it('hides raw args for unknown tools and leaves other MCP servers alone', () => {
     const arg = '{"app":"com.google.Chrome","x":1}';
-    expect(toolSummary(en, 'mcp__kimi-cu__wait_for_window', arg)).toBe('com.google.Chrome');
-    expect(toolSummary(en, 'mcp__kimi-cu__wait_for_window', arg, true)).toBe('');
-    expect(toolSummary(en, 'mcp__kimi-cu__wait_for_window', '{"pid":1,"inc')).toBe('');
-    expect(toolSummary(en, 'mcp__kimi-cu__wait_for_window', '"quoted"')).toBe('');
+    expect(toolSummary(en, 'mcp__xycode-cu__wait_for_window', arg)).toBe('com.google.Chrome');
+    expect(toolSummary(en, 'mcp__xycode-cu__wait_for_window', arg, true)).toBe('');
+    expect(toolSummary(en, 'mcp__xycode-cu__wait_for_window', '{"pid":1,"inc')).toBe('');
+    expect(toolSummary(en, 'mcp__xycode-cu__wait_for_window', '"quoted"')).toBe('');
     expect(toolSummary(en, 'mcp__other__click', arg)).toBe(arg);
   });
 });

@@ -16,7 +16,7 @@ export function stubManagedPolicyService(
     _serviceBrand: undefined,
     ready: Promise.resolve(),
     onDidReload: Event.None as Event<void>,
-    rootDir: '/etc/kimi/code',
+    rootDir: '/etc/xycode/code',
     active: false,
     managedConfig: {},
     managedRawSnake: {},

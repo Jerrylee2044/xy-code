@@ -708,18 +708,18 @@ describe('Agent tool description', () => {
     vi.stubGlobal('fetch', fetchMock);
     ctx = createTestAgent({
       initialConfig: {
-        defaultModel: 'registry-kimi/k3',
+        defaultModel: 'registry-xycode/k3',
         providers: {
-          'registry-kimi': {
-            type: 'kimi',
+          'registry-xycode': {
+            type: 'xycode',
             baseUrl: 'https://registry.example.test/v1',
             apiKey: 'YOUR_API_KEY',
             searchUrl: 'https://registry.example.test/v1/search',
           },
         },
         models: {
-          'registry-kimi/k3': {
-            provider: 'registry-kimi',
+          'registry-xycode/k3': {
+            provider: 'registry-xycode',
             model: 'k3',
             maxContextSize: 131_072,
             capabilities: ['tool_use'],
@@ -727,7 +727,7 @@ describe('Agent tool description', () => {
         },
       },
     });
-    ctx.get(IAgentLoopService).update({ modelAlias: 'registry-kimi/k3' });
+    ctx.get(IAgentLoopService).update({ modelAlias: 'registry-xycode/k3' });
     await ctx.get(IAgentToolActivationService).activate();
 
     const webSearch = ctx.get(IAgentToolRegistryService).resolve('WebSearch');

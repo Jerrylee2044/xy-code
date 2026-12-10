@@ -4,8 +4,8 @@ import Ajv2020 from 'ajv/dist/2020';
 import { describe, expect, it } from 'vitest';
 
 import { openAIProtocol, type OpenAIOptions } from '#/llm/builtin/protocol/openai/index';
-import { xyCodeOpenAIProtocol } from '#/llm/builtin/provider/kimi/protocol';
-import { derefJsonSchema, normalizeXYCodeToolSchema } from '#/llm/builtin/provider/kimi/schema';
+import { xyCodeOpenAIProtocol } from '#/llm/builtin/provider/xycode/protocol';
+import { derefJsonSchema, normalizeXYCodeToolSchema } from '#/llm/builtin/provider/xycode/schema';
 import { SyntaxRequestFormatError } from '#/llm/protocol/errors';
 
 import { testModule } from '../harness';

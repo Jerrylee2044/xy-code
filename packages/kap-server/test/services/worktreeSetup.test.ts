@@ -31,7 +31,7 @@ describe('worktree setup engine', () => {
   let hangingRemote: HangingGitRemote;
 
   beforeAll(async () => {
-    scratch = await realpath(await mkdtemp(join(tmpdir(), 'kimi-worktree-setup-')));
+    scratch = await realpath(await mkdtemp(join(tmpdir(), 'xycode-worktree-setup-')));
     template = await createGitRepositoryTemplate({ files: { 'README.md': 'hello\n' } });
     hangingRemote = await startHangingGitRemote();
   });
@@ -81,15 +81,15 @@ describe('worktree setup engine', () => {
 
   it('avoids names taken by local branches, remote-tracking branches and directories', async () => {
     const root = await createRepo('collide');
-    gitOutput(root, 'branch', 'kimi/0102-beef');
-    gitOutput(root, 'update-ref', 'refs/remotes/origin/kimi/0102-beef-2', 'HEAD');
+    gitOutput(root, 'branch', 'xycode/0102-beef');
+    gitOutput(root, 'update-ref', 'refs/remotes/origin/xycode/0102-beef-2', 'HEAD');
     gitOutput(root, 'remote', 'add', 'origin', join(scratch, 'nowhere.git'));
     const projectDir = join(scratch, 'collide-worktrees');
     await mkdir(join(projectDir, '0102-beef-3'), { recursive: true });
 
     const creation = await plan(root, 'collide', { now: () => new Date(2026, 0, 2), randomSuffix: () => 'beef' });
     expect(creation.target).toEqual({
-      branch: 'kimi/0102-beef-4',
+      branch: 'xycode/0102-beef-4',
       path: join(projectDir, '0102-beef-4'),
     });
     expect(creation.plannedSteps()).toEqual([
@@ -98,17 +98,17 @@ describe('worktree setup engine', () => {
         state: 'pending',
         ref: 'main',
         command: process.platform === 'win32'
-          ? `git worktree add --no-track -b kimi/0102-beef-4 '~\\collide-worktrees\\0102-beef-4' refs/heads/main`
-          : 'git worktree add --no-track -b kimi/0102-beef-4 ~/collide-worktrees/0102-beef-4 refs/heads/main',
+          ? `git worktree add --no-track -b xycode/0102-beef-4 '~\\collide-worktrees\\0102-beef-4' refs/heads/main`
+          : 'git worktree add --no-track -b xycode/0102-beef-4 ~/collide-worktrees/0102-beef-4 refs/heads/main',
       },
     ]);
 
     expect(await run(creation)).toMatchObject({
       kind: 'done',
-      value: { branch: 'kimi/0102-beef-4', base: { ref: 'main', remote: false } },
+      value: { branch: 'xycode/0102-beef-4', base: { ref: 'main', remote: false } },
     });
     expect(gitOutput(join(projectDir, '0102-beef-4'), 'rev-parse', '--abbrev-ref', 'HEAD')).toBe(
-      'kimi/0102-beef-4',
+      'xycode/0102-beef-4',
     );
   });
 
@@ -216,7 +216,7 @@ describe('worktree setup engine', () => {
     ]);
     expect(progress.commandsRan).toBe(1);
     expect(existsSync(creation.target.path)).toBe(false);
-    expect(gitOutput(root, 'branch', '--list', 'kimi/*')).toBe('');
+    expect(gitOutput(root, 'branch', '--list', 'xycode/*')).toBe('');
   });
 
   it('resolves the remote branch from the upstream, then by name, without the network', async () => {

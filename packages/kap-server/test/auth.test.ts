@@ -24,7 +24,7 @@ describe('server-v2 GET /api/v1/auth', () => {
   let base: string;
 
   beforeAll(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-auth-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-auth-'));
     server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,
       host: '127.0.0.1',
@@ -74,7 +74,7 @@ describe('server-v2 GET /api/v1/auth', () => {
         'default_model = "x"',
         '',
         '[providers.x]',
-        'type = "kimi"',
+        'type = "xycode"',
         'api_key = "sk-test"',
         '',
         '[models.x]',
@@ -95,7 +95,7 @@ describe('server-v2 GET /api/v1/auth', () => {
     await boot(
       [
         '[providers.x]',
-        'type = "kimi"',
+        'type = "xycode"',
         'api_key = "sk-test"',
         '',
         '[models.x]',
@@ -117,7 +117,7 @@ describe('server-v2 GET /api/v1/auth', () => {
         'default_model = "gone"',
         '',
         '[providers.x]',
-        'type = "kimi"',
+        'type = "xycode"',
         'api_key = "sk-test"',
         '',
         '[models.x]',
@@ -155,7 +155,7 @@ describe('server-v2 GET /api/v1/auth', () => {
     await boot(
       [
         '[providers."managed:xy-code"]',
-        'type = "kimi"',
+        'type = "xycode"',
         'base_url = "https://example.test/v1"',
         '',
         '[providers."managed:xy-code".oauth]',

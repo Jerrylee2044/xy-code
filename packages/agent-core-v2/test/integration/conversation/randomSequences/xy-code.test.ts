@@ -1,3 +1,3 @@
 import { describeRandomSequences } from './suite';
 
-describeRandomSequences(['kimi'], 1, 25);
+describeRandomSequences(['xycode'], 1, 25);

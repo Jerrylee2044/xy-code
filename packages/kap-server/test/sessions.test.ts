@@ -162,7 +162,7 @@ describe('server-v2 /api/v1/sessions', () => {
   let base: string;
 
   beforeAll(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-sessions-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-sessions-'));
     server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,
       host: '127.0.0.1',
@@ -205,7 +205,7 @@ describe('server-v2 /api/v1/sessions', () => {
       await new Promise((resolve) => setTimeout(resolve, 25));
       await removeDirectory(home);
     }
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-sessions-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-sessions-'));
     await seed?.(home);
     server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,
@@ -340,7 +340,7 @@ describe('server-v2 /api/v1/sessions', () => {
     expect(res.status).toBe(200);
     expect(res.headers.get('content-type')).toBe('application/zip');
     expect(res.headers.get('content-disposition')).toBe(
-      `attachment; filename="kimi-session-${id}.zip"`,
+      `attachment; filename="xycode-session-${id}.zip"`,
     );
     expect(res.headers.get('content-length')).toBe(String(archive.length));
     expect(res.headers.get('cache-control')).toBe('no-store');
@@ -352,11 +352,11 @@ describe('server-v2 /api/v1/sessions', () => {
       desktopVersion?: string;
       webLogPath?: string;
     };
-    expect(entries.get('logs/kimi-web.jsonl')?.toString('utf8')).toBe(webLog);
+    expect(entries.get('logs/xycode-web.jsonl')?.toString('utf8')).toBe(webLog);
     expect(manifest).toMatchObject({
       sessionId: id,
       xyCodeVersion: TEST_HOST_IDENTITY.version,
-      webLogPath: 'logs/kimi-web.jsonl',
+      webLogPath: 'logs/xycode-web.jsonl',
     });
     expect(manifest.desktopVersion).toBeUndefined();
     await expect.poll(() => listExportTempDirs(id)).toEqual([]);
@@ -443,10 +443,10 @@ describe('server-v2 /api/v1/sessions', () => {
       desktopLogPath?: string;
       desktopVersion?: string;
     };
-    expect(entries.get('logs/kimi-desktop.log')?.toString('utf8')).toBe(
+    expect(entries.get('logs/xycode-desktop.log')?.toString('utf8')).toBe(
       '2026-07-27T00:00:00.000Z INFO  [renderer] hello\n',
     );
-    expect(manifest.desktopLogPath).toBe('logs/kimi-desktop.log');
+    expect(manifest.desktopLogPath).toBe('logs/xycode-desktop.log');
     expect(manifest.xyCodeVersion).toBe(TEST_HOST_IDENTITY.version);
     expect(manifest.desktopVersion).toBe(TEST_HOST_IDENTITY.version);
   });
@@ -572,7 +572,7 @@ describe('server-v2 /api/v1/sessions', () => {
 
   it('reports the requested cwd of a remote session in the create response', async () => {
     const cwd = home as string;
-    const remote = await realpath(await mkdtemp(join(tmpdir(), 'kimi-server-v2-sessions-remote-')));
+    const remote = await realpath(await mkdtemp(join(tmpdir(), 'xycode-server-v2-sessions-remote-')));
     const environment = Object.assign(
       new FakeEnvironment(
         { environmentId: 'remote-create', generation: 'remote-create-generation' },
@@ -654,7 +654,7 @@ describe('server-v2 /api/v1/sessions', () => {
   it.each(['missing', 'not-a-directory'] as const)(
     'rejects create via workspace_id when the registered root is %s (40409)',
     async (state) => {
-      const cwd = await mkdtemp(join(tmpdir(), 'kimi-server-v2-workspace-root-'));
+      const cwd = await mkdtemp(join(tmpdir(), 'xycode-server-v2-workspace-root-'));
       let workspaceId: string | undefined;
       try {
         const created = await postJson<{ id: string }>('/api/v1/workspaces', { root: cwd });
@@ -695,7 +695,7 @@ describe('server-v2 /api/v1/sessions', () => {
   });
 
   it('shares one workspace until the last session closes', async () => {
-    const cwd = await mkdtemp(join(tmpdir(), 'kimi-server-v2-shared-workspace-'));
+    const cwd = await mkdtemp(join(tmpdir(), 'xycode-server-v2-shared-workspace-'));
     let firstId: string | undefined;
     let secondId: string | undefined;
     try {
@@ -737,7 +737,7 @@ describe('server-v2 /api/v1/sessions', () => {
   });
 
   async function repositoryWithWorktree(): Promise<{ readonly lab: string; readonly main: string; readonly worktree: string }> {
-    const lab = await realpath(await mkdtemp(join(tmpdir(), 'kimi-server-v2-sessions-repo-')));
+    const lab = await realpath(await mkdtemp(join(tmpdir(), 'xycode-server-v2-sessions-repo-')));
     const { main, worktree } = await createGitWorktree(
       { main: join(lab, 'app'), worktree: join(lab, 'app-fix') },
       { files: { 'src/tracked.txt': 'one\n' } },
@@ -882,7 +882,7 @@ describe('server-v2 /api/v1/sessions', () => {
   });
 
   it('rejects a workspace cwd that is a symlink inside the repository to an outside checkout (40001)', async () => {
-    const lab = await mkdtemp(join(tmpdir(), 'kimi-server-v2-sessions-escape-'));
+    const lab = await mkdtemp(join(tmpdir(), 'xycode-server-v2-sessions-escape-'));
     try {
       const root = join(lab, 'trusted');
       const outside = join(lab, 'outside');
@@ -910,7 +910,7 @@ describe('server-v2 /api/v1/sessions', () => {
   });
 
   it('accepts a workspace cwd that reaches the project root through a symlinked spelling', async () => {
-    const lab = await mkdtemp(join(tmpdir(), 'kimi-server-v2-sessions-alias-'));
+    const lab = await mkdtemp(join(tmpdir(), 'xycode-server-v2-sessions-alias-'));
     try {
       const root = join(lab, 'real');
       const alias = join(lab, 'alias');
@@ -995,8 +995,8 @@ describe('server-v2 /api/v1/sessions', () => {
   });
 
   it('rejects the former root of a managed workspace outside a repository (40001)', async () => {
-    const one = await mkdtemp(join(tmpdir(), 'kimi-server-v2-sessions-former-one-'));
-    const two = await mkdtemp(join(tmpdir(), 'kimi-server-v2-sessions-former-two-'));
+    const one = await mkdtemp(join(tmpdir(), 'xycode-server-v2-sessions-former-one-'));
+    const two = await mkdtemp(join(tmpdir(), 'xycode-server-v2-sessions-former-two-'));
     try {
       const { id } = (await postJson<{ id: string }>('/api/v1/workspaces', { root: one, additional_dirs: [two] })).body.data;
       expect((await postJson<unknown>(`/api/v1/workspaces/${id}/primary`, { path: two })).body.code).toBe(0);
@@ -1063,7 +1063,7 @@ describe('server-v2 /api/v1/sessions', () => {
   });
 
   it('keeps one directory in both a managed and an implicit workspace with a session in each', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'kimi-server-v2-sessions-shared-dir-'));
+    const dir = await mkdtemp(join(tmpdir(), 'xycode-server-v2-sessions-shared-dir-'));
     try {
       const managed = await postJson<{ id: string }>('/api/v1/workspaces', { root: dir });
       const inManaged = await postJson<SessionWire>('/api/v1/sessions', { workspace_id: managed.body.data.id, cwd: dir });
@@ -1079,7 +1079,7 @@ describe('server-v2 /api/v1/sessions', () => {
   });
 
   it('starts a session in the directory it was asked for even when its old implicit project moved its primary', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'kimi-server-v2-sessions-moved-primary-'));
+    const dir = await mkdtemp(join(tmpdir(), 'xycode-server-v2-sessions-moved-primary-'));
     try {
       const moved = join(dir, 'moved');
       await mkdir(moved);
@@ -1174,8 +1174,8 @@ describe('server-v2 /api/v1/sessions', () => {
   });
 
   it('reports a session at the project root at the current primary on get, wait and fork', async () => {
-    const first = await mkdtemp(join(tmpdir(), 'kimi-server-v2-sessions-primary-a-'));
-    const second = await mkdtemp(join(tmpdir(), 'kimi-server-v2-sessions-primary-b-'));
+    const first = await mkdtemp(join(tmpdir(), 'xycode-server-v2-sessions-primary-a-'));
+    const second = await mkdtemp(join(tmpdir(), 'xycode-server-v2-sessions-primary-b-'));
     try {
       const workspace = await postJson<{ id: string }>('/api/v1/workspaces', { root: first, additional_dirs: [second] });
       const created = await postJson<SessionWire>('/api/v1/sessions', { workspace_id: workspace.body.data.id });
@@ -1490,9 +1490,9 @@ describe('server-v2 /api/v1/sessions', () => {
   });
 
   it('generates and persists a title through the public REST path', async () => {
-    const kimi = await startXYCodeServices({ accessToken: 'test-token' });
-    onTestFinished(() => kimi.close());
-    kimi.title(...Array.from({ length: 4 }, () => 'generated from REST'));
+    const xycode = await startXYCodeServices({ accessToken: 'test-token' });
+    onTestFinished(() => xycode.close());
+    xycode.title(...Array.from({ length: 4 }, () => 'generated from REST'));
     await server?.close();
     server = undefined;
     await writeFile(
@@ -1511,8 +1511,8 @@ describe('server-v2 /api/v1/sessions', () => {
         'max_context_size = 1000',
         '',
         '[providers."managed:xy-code"]',
-        'type = "kimi"',
-        `base_url = "${kimi.baseUrl}"`,
+        'type = "xycode"',
+        `base_url = "${xycode.baseUrl}"`,
         '',
         '[providers."managed:xy-code".oauth]',
         'storage = "file"',
@@ -1558,7 +1558,7 @@ describe('server-v2 /api/v1/sessions', () => {
     base = `http://127.0.0.1:${server.port}`;
 
     const titleInputs = (): string[] =>
-      kimi.requests('title').map((request) => (request.json as { params: { chat_content: string } }).params.chat_content);
+      xycode.requests('title').map((request) => (request.json as { params: { chat_content: string } }).params.chat_content);
 
     const created = await postJson<SessionWire>('/api/v1/sessions', {
       metadata: { cwd: home as string },
@@ -1604,7 +1604,7 @@ describe('server-v2 /api/v1/sessions', () => {
     });
     expect(digested.body).toMatchObject({ code: 0, data: { title: 'generated from REST' } });
     expect(titleInputs().at(-1)).toBe('user: first REST prompt\nuser: second REST prompt\nuser: third REST prompt');
-    kimi.verify();
+    xycode.verify();
   });
 
   it('returns session-not-found when generating a title for a missing session', async () => {
@@ -2124,7 +2124,7 @@ describe('server-v2 /api/v1/sessions', () => {
   });
 
   it('archives a session, force-kills a SIGTERM-ignoring baseline MCP, and reacquires the workspace', async () => {
-    const cwd = await mkdtemp(join(tmpdir(), 'kimi-server-v2-session-archive-mcp-'));
+    const cwd = await mkdtemp(join(tmpdir(), 'xycode-server-v2-session-archive-mcp-'));
     const spawned: IHostProcess[] = [];
     let disposeReplacement: (() => void) | undefined;
     let releaseReplacementMcp: (() => Promise<void>) | undefined;
@@ -2263,7 +2263,7 @@ describe('server-v2 /api/v1/sessions', () => {
 
     beforeEach(async () => {
       vi.stubEnv('XY_CODE_TRUST_WORKSPACE', '1');
-      root = await realpath(await mkdtemp(join(tmpdir(), 'kimi-server-v2-session-mcp-')));
+      root = await realpath(await mkdtemp(join(tmpdir(), 'xycode-server-v2-session-mcp-')));
       await writeServer(root, 'home');
       opened = [];
       spawned = [];
@@ -2284,7 +2284,7 @@ describe('server-v2 /api/v1/sessions', () => {
 
     it('start with its first session, serve every session, and stop with the last while the workspace stays open', async () => {
       const src = join(root, 'src');
-      const elsewhere = await realpath(await mkdtemp(join(tmpdir(), 'kimi-server-v2-session-mcp-other-')));
+      const elsewhere = await realpath(await mkdtemp(join(tmpdir(), 'xycode-server-v2-session-mcp-other-')));
       const lease = await (server as RunningServer).core.accessor.get(IProjectInstanceManager).acquire({ cwd: root });
       try {
         await writeServer(src, 'own');
@@ -2547,8 +2547,8 @@ describe('server-v2 /api/v1/sessions', () => {
     });
     base = `http://127.0.0.1:${server.port}`;
 
-    const cwd = await mkdtemp(join(tmpdir(), 'kimi-reload-cwd-'));
-    const extra = await mkdtemp(join(tmpdir(), 'kimi-reload-extra-'));
+    const cwd = await mkdtemp(join(tmpdir(), 'xycode-reload-cwd-'));
+    const extra = await mkdtemp(join(tmpdir(), 'xycode-reload-extra-'));
     await mkdir(join(cwd, '.git'));
     try {
       const created = await postJson<SessionWire>('/api/v1/sessions', { metadata: { cwd } });
@@ -2639,7 +2639,7 @@ describe('server-v2 /api/v1/sessions', () => {
     });
     base = `http://127.0.0.1:${server.port}`;
 
-    const cwd = await mkdtemp(join(tmpdir(), 'kimi-reload-pool-cwd-'));
+    const cwd = await mkdtemp(join(tmpdir(), 'xycode-reload-pool-cwd-'));
     await mkdir(join(cwd, '.git'));
     try {
       const created = await postJson<SessionWire>('/api/v1/sessions', { metadata: { cwd } });
@@ -4138,7 +4138,7 @@ describe('server-v2 /api/v1/sessions', () => {
 });
 
 async function listExportTempDirs(sessionId: string): Promise<string[]> {
-  const prefix = `kimi-session-export-${sessionId}-`;
+  const prefix = `xycode-session-export-${sessionId}-`;
   return (await readdir(tmpdir())).filter((entry) => entry.startsWith(prefix)).toSorted();
 }
 
@@ -4192,8 +4192,8 @@ describe('server-v2 request clientKind tagging', () => {
   });
 
   async function startTaggedServer(clientKind: 'cli' | 'desktop') {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-kap-client-kind-home-'));
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-kap-client-kind-work-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-kap-client-kind-home-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-kap-client-kind-work-'));
     tempDirs.push(homeDir, workDir);
     const server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,
@@ -4234,7 +4234,7 @@ describe('server-v2 request clientKind tagging', () => {
       visibility: ['desktop', 'cli'],
     });
 
-    const rcDir = await mkdtemp(join(tmpdir(), 'kimi-kap-client-kind-rc-'));
+    const rcDir = await mkdtemp(join(tmpdir(), 'xycode-kap-client-kind-rc-'));
     tempDirs.push(rcDir);
     const rcSession = await post<{ id: string; workspace_id: string }>(
       '/api/v1/sessions',
@@ -4260,7 +4260,7 @@ describe('server-v2 request clientKind tagging', () => {
       method: 'POST',
       headers: authHeaders(server, {
         'content-type': 'application/json',
-        'x-kimi-caller-client-kind': 'desktop',
+        'x-xycode-caller-client-kind': 'desktop',
         [REMOTE_CONTROL_ACCESS_HEADER]: 'rc',
       }),
       body: JSON.stringify({ cwd: workDir }),
@@ -4295,20 +4295,20 @@ describe('server-v2 /api/v1/sessions status context window', () => {
   let base: string;
 
   beforeAll(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-status-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-status-'));
     await writeFile(
       join(home, 'config.toml'),
       [
         'default_model = "k2"',
         '',
-        '[providers.kimi]',
-        'type = "kimi"',
+        '[providers.xycode]',
+        'type = "xycode"',
         'api_key = "sk-test"',
         'base_url = "https://api.example.test/v1"',
         '',
         '[models.k2]',
-        'provider = "kimi"',
-        'model = "kimi-k2"',
+        'provider = "xycode"',
+        'model = "xycode-k2"',
         'max_context_size = 131072',
         'display_name = "XYCode K2"',
         '',
@@ -4422,7 +4422,7 @@ describe('server-v2 /api/v1/sessions (node:sqlite read model)', () => {
 
   beforeAll(async () => {
     vi.stubEnv(READ_MODEL_ENV, '1');
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-sessions-rm-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-sessions-rm-'));
     await writeFile(join(home, 'config.toml'), READ_MODEL_CONFIG, 'utf8');
     server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,
@@ -4522,7 +4522,7 @@ describe('server-v2 /api/v1/sessions (node:sqlite read model)', () => {
   });
 
   it('keeps the first session of a new project listed after the read model rebuilds for that project', async () => {
-    const project = await mkdtemp(join(tmpdir(), 'kimi-server-v2-sessions-rm-project-'));
+    const project = await mkdtemp(join(tmpdir(), 'xycode-server-v2-sessions-rm-project-'));
     try {
       const status = async () =>
         (await getJson<{ state: string; generation?: number }>('/api/v1/debug/sessionIndex/status')).body.data;
@@ -4606,7 +4606,7 @@ describe('server-v2 /api/v1/sessions:btw', () => {
     model = await startFakeModel();
     sideLane = model.route('side-chat', asksSideQuestion);
     mainLane = model.route('main-chat', () => true);
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-btw-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-btw-'));
     await writeFile(
       join(home, 'config.toml'),
       [
@@ -4773,7 +4773,7 @@ describe('POST /api/v1/sessions/{id}:wait and live turns buffer flush', () => {
 
   beforeAll(async () => {
     model = await startFakeModel();
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-wait-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-wait-'));
     await writeFile(
       join(home, 'config.toml'),
       [

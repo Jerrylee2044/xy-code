@@ -21,7 +21,7 @@ const baseState: AppState = {
   additionalDirs: [],
   sessionId: 'ses-1',
   sessionTitle: null,
-  model: 'kimi-k2',
+  model: 'xycode-k2',
   permissionMode: 'manual',
   thinkingEffort: 'off',
   contextUsage: 0,
@@ -47,7 +47,7 @@ const baseState: AppState = {
 };
 
 const payload: StatusLinePayload = {
-  model: 'kimi-k2',
+  model: 'xycode-k2',
   cwd: '/tmp/project',
   gitBranch: 'main',
   permissionMode: 'manual',
@@ -73,7 +73,7 @@ describe('FooterComponent status_line items', () => {
 
     const line1 = plain(footer.render(120)[0]!);
     const cwdAt = line1.indexOf('/tmp/project');
-    const modelAt = line1.indexOf('kimi-k2');
+    const modelAt = line1.indexOf('xycode-k2');
     expect(cwdAt).toBeGreaterThanOrEqual(0);
     expect(modelAt).toBeGreaterThan(cwdAt);
     expect(line1).not.toContain('goal');
@@ -83,7 +83,7 @@ describe('FooterComponent status_line items', () => {
     const footer = new FooterComponent({ ...baseState });
 
     const line1 = plain(footer.render(120)[0]!);
-    expect(line1).toContain('kimi-k2');
+    expect(line1).toContain('xycode-k2');
     expect(line1).toContain('/tmp/project');
   });
 
@@ -96,7 +96,7 @@ describe('FooterComponent status_line items', () => {
     const withoutTips = plain(new FooterComponent(state).render(200)[0]!);
 
     expect(withoutTips.length).toBeLessThan(withTips.length);
-    expect(withoutTips.trimEnd()).toMatch(/kimi-k2 {2}\/tmp\/project$/);
+    expect(withoutTips.trimEnd()).toMatch(/xycode-k2 {2}\/tmp\/project$/);
   });
 
   it('honors the configured position of the tips slot', () => {
@@ -121,8 +121,8 @@ describe('FooterComponent status_line items', () => {
     );
 
     expect(tipsOnly.length).toBeGreaterThan(0);
-    expect(tipsFirst.indexOf(tipsOnly)).toBeLessThan(tipsFirst.indexOf('kimi-k2'));
-    expect(tipsLast.indexOf('kimi-k2')).toBeLessThan(tipsLast.indexOf(tipsOnly));
+    expect(tipsFirst.indexOf(tipsOnly)).toBeLessThan(tipsFirst.indexOf('xycode-k2'));
+    expect(tipsLast.indexOf('xycode-k2')).toBeLessThan(tipsLast.indexOf(tipsOnly));
   });
 
   it('renders nothing on line 1 for an empty items list', () => {
@@ -142,7 +142,7 @@ describe('runStatusLineCommand', () => {
 
     expect(line).not.toBeNull();
     const parsed = JSON.parse(line!);
-    expect(parsed.model).toBe('kimi-k2');
+    expect(parsed.model).toBe('xycode-k2');
     expect(parsed.gitBranch).toBe('main');
     expect(parsed.cwd).toBe('/tmp/project');
   });
@@ -216,7 +216,7 @@ describe('FooterComponent status_line command', () => {
     const updated = deferred();
     const footer = new FooterComponent(state, () => updated.resolve());
 
-    expect(plain(footer.render(120)[0]!)).toContain('kimi-k2');
+    expect(plain(footer.render(120)[0]!)).toContain('xycode-k2');
 
     await updated.promise;
 
@@ -233,7 +233,7 @@ describe('FooterComponent status_line command', () => {
 
     await new Promise((resolve) => setTimeout(resolve, 200));
 
-    expect(plain(footer.render(120)[0]!)).toContain('kimi-k2');
+    expect(plain(footer.render(120)[0]!)).toContain('xycode-k2');
   });
 });
 

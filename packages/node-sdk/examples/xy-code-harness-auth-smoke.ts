@@ -11,8 +11,8 @@ const MANAGED_XY_CODE_PROVIDER = 'managed:xy-code';
 async function main(): Promise<void> {
   const explicitHomeDir = process.env['XY_CODE_SDK_AUTH_SMOKE_HOME'];
   const explicitWorkDir = process.env['XY_CODE_SDK_AUTH_SMOKE_WORK_DIR'];
-  const homeDir = explicitHomeDir ?? (await mkdtemp(join(tmpdir(), 'kimi-sdk-auth-smoke-home-')));
-  const workDir = explicitWorkDir ?? (await mkdtemp(join(tmpdir(), 'kimi-sdk-auth-smoke-work-')));
+  const homeDir = explicitHomeDir ?? (await mkdtemp(join(tmpdir(), 'xycode-sdk-auth-smoke-home-')));
+  const workDir = explicitWorkDir ?? (await mkdtemp(join(tmpdir(), 'xycode-sdk-auth-smoke-work-')));
   const keepToken = shouldKeepToken(explicitHomeDir !== undefined);
   const forceLogin = process.env['XY_CODE_SDK_AUTH_SMOKE_FORCE_LOGIN'] === '1';
   const prompt =

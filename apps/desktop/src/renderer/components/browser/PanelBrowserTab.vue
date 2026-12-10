@@ -20,11 +20,11 @@ import BrowserSiteInfo from './BrowserSiteInfo.vue';
 import BrowserDownloadButton from './BrowserDownloadButton.vue';
 
 const deviceBackground = ref('auto');
-try { const saved = localStorage.getItem('kimi-web.browser-device-background'); if (saved === 'auto' || /^#[0-9a-f]{6}$/i.test(saved ?? '')) deviceBackground.value = saved!; } catch {}
+try { const saved = localStorage.getItem('xycode-web.browser-device-background'); if (saved === 'auto' || /^#[0-9a-f]{6}$/i.test(saved ?? '')) deviceBackground.value = saved!; } catch {}
 function setDeviceBackground(value: string): void {
   if (value !== 'auto' && !/^#[0-9a-f]{6}$/i.test(value)) return;
   deviceBackground.value = value;
-  try { localStorage.setItem('kimi-web.browser-device-background', value); } catch {}
+  try { localStorage.setItem('xycode-web.browser-device-background', value); } catch {}
 }
 
 const annotationHost = useComposerBrowserReferenceHost();

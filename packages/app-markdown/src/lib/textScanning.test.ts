@@ -148,7 +148,7 @@ describe('findFilePathLinks', () => {
 });
 
 describe('isRelativeLinkCandidate', () => {
-  it.each(['package.json', 'resources/kimi/kimi-logo-light.svg', './src/a.ts'])('accepts %s', (path) => {
+  it.each(['package.json', 'resources/xycode/xycode-logo-light.svg', './src/a.ts'])('accepts %s', (path) => {
     expect(isRelativeLinkCandidate(path)).toBe(true);
   });
 

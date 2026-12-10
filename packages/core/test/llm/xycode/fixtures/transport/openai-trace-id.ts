@@ -9,11 +9,11 @@ export default {
     headers: { 'x-trace-id': 'trace-openai' },
     sse: {
       events: [{
-        id: 'chat-kimi',
+        id: 'chat-xycode',
         object: 'chat.completion.chunk',
         created: 0,
         model: 'test-model',
-        choices: [{ index: 0, delta: { content: 'kimi' }, finish_reason: 'stop' }],
+        choices: [{ index: 0, delta: { content: 'xycode' }, finish_reason: 'stop' }],
       }],
     },
   },
@@ -25,7 +25,7 @@ export default {
       requestId: 'trace-openai',
       message: {
         role: 'assistant',
-        content: [{ type: 'text', text: 'kimi' }],
+        content: [{ type: 'text', text: 'xycode' }],
         toolCalls: [],
       },
     },

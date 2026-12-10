@@ -1,7 +1,7 @@
 import { useExtensionImageUrl } from "./hooks/useExtensionImageUrl";
 
 export function XYCodeLogo({ className }: { className?: string }) {
-  const logoUrl = useExtensionImageUrl("kimi-logo.png");
+  const logoUrl = useExtensionImageUrl("xycode-logo.png");
 
   if (!logoUrl) {
     return null;

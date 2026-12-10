@@ -87,7 +87,7 @@ describe('installed VSIX Extension Host smoke', () => {
 });
 
 async function makeFixture(): Promise<{ vsixPath: string; cachePath: string }> {
-  const root = await mkdtemp(join(tmpdir(), 'kimi-extension-host-smoke-'));
+  const root = await mkdtemp(join(tmpdir(), 'xycode-extension-host-smoke-'));
   tempDirs.push(root);
   const cachePath = join(root, 'cache');
   const vsixPath = join(root, 'xy-code-test.vsix');

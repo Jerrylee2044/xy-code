@@ -344,7 +344,7 @@ describe('XYCodeTUI resume message replay', () => {
           { type: 'text', text: 'what is this? ' },
           {
             type: 'image_url',
-            imageUrl: { url: 'kimi-file://f_1?path=%2FUsers%2Falice%2Fmedia%2Ff_1.png' },
+            imageUrl: { url: 'xycode-file://f_1?path=%2FUsers%2Falice%2Fmedia%2Ff_1.png' },
           },
         ],
         { origin: { kind: 'user' } },
@@ -355,7 +355,7 @@ describe('XYCodeTUI resume message replay', () => {
     expect(transcript).toContain('what is this?');
     expect(transcript).toContain('[image]');
     expect(transcript).not.toContain('/Users/alice');
-    expect(transcript).not.toContain('kimi-file');
+    expect(transcript).not.toContain('xycode-file');
   });
 
   it('keeps the tag of a legacy upload pair as user text on replay', async () => {
@@ -367,7 +367,7 @@ describe('XYCodeTUI resume message replay', () => {
           { type: 'text', text: '<image path="/Users/alice/media/f_1.png"></image>' },
           {
             type: 'image_url',
-            imageUrl: { url: 'kimi-file://f_1?path=%2FUsers%2Falice%2Fmedia%2Ff_1.png' },
+            imageUrl: { url: 'xycode-file://f_1?path=%2FUsers%2Falice%2Fmedia%2Ff_1.png' },
           },
         ],
         { origin: { kind: 'user' } },
@@ -378,7 +378,7 @@ describe('XYCodeTUI resume message replay', () => {
     expect(transcript).toContain('what is this?');
     expect(transcript).toContain('[image]');
     expect(transcript).toContain('<image path="/Users/alice/media/f_1.png"></image>');
-    expect(transcript).not.toContain('kimi-file');
+    expect(transcript).not.toContain('xycode-file');
   });
 
   it('unescapes bash tag delimiters when replaying shell output', async () => {
@@ -1513,7 +1513,7 @@ describe('XYCodeTUI resume message replay', () => {
         [
           { type: 'text', text: 'expanded skill body' },
           { type: 'text', text: 'Captured page evidence' },
-          { type: 'image_url', imageUrl: { url: 'kimi-file://file-evidence' } },
+          { type: 'image_url', imageUrl: { url: 'xycode-file://file-evidence' } },
         ] as ContentPart[],
         {
           origin: {
@@ -1904,7 +1904,7 @@ describe('replayBackgroundProjection', () => {
       {
         'k2-cheap': {
           provider: 'managed:xy-code',
-          model: 'kimi-k2-cheap',
+          model: 'xycode-k2-cheap',
           displayName: 'XYCode K2 Cheap',
         },
       } as never,

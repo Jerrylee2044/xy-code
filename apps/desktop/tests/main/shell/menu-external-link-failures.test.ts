@@ -67,12 +67,12 @@ describe('help menu external link failures', () => {
     vi.clearAllMocks();
     mocks.whenServerRegionSource.mockResolvedValue(true);
     mocks.refreshServerRegion.mockResolvedValue('mainland-cn');
-    mocks.serverRegionProfile.mockReturnValue({ siteBase: 'https://www.kimi.com' });
+    mocks.serverRegionProfile.mockReturnValue({ siteBase: 'https://www.xycode.com' });
   });
 
   it.each([
-    ['help-docs', 'https://www.kimi.com/code/docs/'],
-    ['help-console', 'https://www.kimi.com/code/console?from=xy_code_desktop'],
+    ['help-docs', 'https://www.xycode.com/code/docs/'],
+    ['help-console', 'https://www.xycode.com/code/console?from=xy_code_desktop'],
   ] as const)('handles the complete %s promise chain rejection', async (id, url) => {
     const failure = new Error('Failed to open URL');
     mocks.openExternal.mockRejectedValue(failure);
@@ -95,8 +95,8 @@ describe('help menu external link failures', () => {
   it('uses the refreshed region for the actual browser URL and failure report', async () => {
     const failure = new Error('Failed to open URL');
     mocks.serverRegionProfile
-      .mockReturnValueOnce({ siteBase: 'https://www.kimi.com' })
-      .mockReturnValueOnce({ siteBase: 'https://www.kimi.ai' });
+      .mockReturnValueOnce({ siteBase: 'https://www.xycode.com' })
+      .mockReturnValueOnce({ siteBase: 'https://www.xycode.ai' });
     mocks.openExternal.mockRejectedValue(failure);
     const unhandled = vi.fn();
     const onUnhandled = (reason: unknown): void => {
@@ -107,8 +107,8 @@ describe('help menu external link failures', () => {
       helpClick('help-docs')();
       await new Promise<void>((resolve) => setImmediate(resolve));
       expect(unhandled).not.toHaveBeenCalled();
-      expect(mocks.openExternal).toHaveBeenCalledWith('https://www.kimi.ai/code/docs/');
-      expect(mocks.reportExternalLinkFailure).toHaveBeenCalledWith('https://www.kimi.ai/code/docs/', failure);
+      expect(mocks.openExternal).toHaveBeenCalledWith('https://www.xycode.ai/code/docs/');
+      expect(mocks.reportExternalLinkFailure).toHaveBeenCalledWith('https://www.xycode.ai/code/docs/', failure);
     } finally {
       process.removeListener('unhandledRejection', onUnhandled);
     }
@@ -127,7 +127,7 @@ describe('help menu external link failures', () => {
       await new Promise<void>((resolve) => setImmediate(resolve));
       expect(unhandled).not.toHaveBeenCalled();
       expect(mocks.openExternal).not.toHaveBeenCalled();
-      expect(mocks.reportExternalLinkFailure).toHaveBeenCalledWith('https://www.kimi.com/code/docs/', failure);
+      expect(mocks.reportExternalLinkFailure).toHaveBeenCalledWith('https://www.xycode.com/code/docs/', failure);
     } finally {
       process.removeListener('unhandledRejection', onUnhandled);
     }

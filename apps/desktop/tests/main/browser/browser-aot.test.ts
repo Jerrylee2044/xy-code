@@ -334,15 +334,15 @@ it('rejects missing control leases and malformed control pushes in the built bri
     controller: { run: { agentId: 'agent-1', generation: 2, turnId: 7 } },
     command: { action: 'close_tab', tabId: 'tab-1', expectedLeaseId: 'lease-1' },
   };
-  main.listeners.get('kimi:browser-automation-ui-request')!({}, request);
-  main.listeners.get('kimi:browser-automation-ui-request')!({}, { requestId: 4, command: { action: 'close_tab', tabId: 'tab-1' } });
+  main.listeners.get('xycode:browser-automation-ui-request')!({}, request);
+  main.listeners.get('xycode:browser-automation-ui-request')!({}, { requestId: 4, command: { action: 'close_tab', tabId: 'tab-1' } });
   expect(onRequest).toHaveBeenCalledExactlyOnceWith(request);
   const control = execute('browser-control-preload');
   const pointer = vi.fn();
   control.exposed.get('xyCodeBrowserControl')!['onPointer']!(pointer);
   const payload = { browserId: 'browser-1', revision: 1, kind: 'move', x: 10, y: 20 };
-  control.listeners.get('kimi:browser-control-pointer')!({}, payload);
-  control.listeners.get('kimi:browser-control-pointer')!({}, { ...payload, x: NaN });
+  control.listeners.get('xycode:browser-control-pointer')!({}, payload);
+  control.listeners.get('xycode:browser-control-pointer')!({}, { ...payload, x: NaN });
   expect(pointer).toHaveBeenCalledExactlyOnceWith(payload);
 });
 
@@ -353,8 +353,8 @@ it('keeps overlay normalization and rejects invalid geometry in the built bridge
   bridge['rendered']!({ requestId: 1, width: -1, height: 100 });
   bridge['submitForm']!({ requestId: 2, action: 'confirm', value: '', checked: false, ignored: true });
   expect(overlay.send.mock.calls).toEqual([
-    ['kimi:browser-overlay-rendered', { requestId: 1, width: 201, height: 101 }],
-    ['kimi:browser-overlay-form-action', { requestId: 2, action: 'confirm', value: '', checked: false }],
+    ['xycode:browser-overlay-rendered', { requestId: 1, width: 201, height: 101 }],
+    ['xycode:browser-overlay-form-action', { requestId: 2, action: 'confirm', value: '', checked: false }],
   ]);
 });
 

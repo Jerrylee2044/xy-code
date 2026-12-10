@@ -8,7 +8,7 @@ import { asBrowserRunRequest } from '../../../src/shared/browser-automation';
 const mocks = vi.hoisted(() => ({ generation: 1, snapshotId: 'elements-1', capture: vi.fn() }));
 vi.mock('../../../src/main/browser/browser-view', () => ({ getBrowserPage: () => ({ generation: mocks.generation, webContents: { id: 1 } }) }));
 vi.mock('../../../src/main/browser/browser-page', () => ({ captureBrowserElements: mocks.capture, currentBrowserElementSnapshot: async () => mocks.snapshotId }));
-const base = { protocol: 'kimi.browser/1.0.0' as const, operation: 'page.elements.snapshot' as const, tabId: 'tab-1' };
+const base = { protocol: 'xycode.browser/1.0.0' as const, operation: 'page.elements.snapshot' as const, tabId: 'tab-1' };
 const elements = Array.from({ length: 30 }, (_, i) => ({ ref: `e${i}`, role: 'link', name: `新闻, "${i}"\n内容`, text: `新闻, "${i}"\n内容`, bounds: { x: 0, y: i * 20, width: 100, height: 20 }, inViewport: true }));
 beforeEach(() => { mocks.generation = 1; mocks.snapshotId = 'elements-1'; mocks.capture.mockReset().mockResolvedValue({ snapshotId: mocks.snapshotId, scope: 'viewport', elements }); });
 

@@ -8,7 +8,7 @@ import { afterAll, expect, test as base } from 'vitest';
 
 import { scenarioFixtures, type ScenarioFixtures } from './support/scenario';
 
-const dir = mkdtempSync(join(tmpdir(), 'kimi-mcp-dropping-'));
+const dir = mkdtempSync(join(tmpdir(), 'xycode-mcp-dropping-'));
 const startLog = join(dir, 'starts.jsonl');
 const dropSignal = join(dir, 'drop');
 

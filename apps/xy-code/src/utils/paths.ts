@@ -30,7 +30,7 @@ export function getDataDir(): string {
     return envDir;
   }
   const current = join(homedir(), XY_CODE_DATA_DIR_NAME);
-  const previous = join(homedir(), '.kimi-code');
+  const previous = join(homedir(), '.xycode-code');
   return !existsSync(current) && existsSync(previous) ? previous : current;
 }
 

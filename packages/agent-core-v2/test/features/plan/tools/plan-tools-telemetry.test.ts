@@ -24,7 +24,7 @@ import {
 const ACTIVE_PLAN: NonNullable<PlanData> = {
   id: 'test-plan',
   content: '# Plan\n\n- Inspect\n- Change\n- Verify',
-  path: '/tmp/kimi-plan.md',
+  path: '/tmp/xycode-plan.md',
 };
 
 function planService({

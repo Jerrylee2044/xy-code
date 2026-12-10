@@ -18,7 +18,7 @@ export interface EffortSwitchConfirmRequest {
   resolve: (action: EffortSwitchAction) => void;
 }
 
-export const useEffortSwitchStore = defineStore('kimi.effortSwitch', () => {
+export const useEffortSwitchStore = defineStore('xycode.effortSwitch', () => {
   const {
     value: config,
     refresh,

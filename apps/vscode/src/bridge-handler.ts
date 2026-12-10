@@ -295,14 +295,14 @@ export class BridgeHandler {
 
   private trace(id: string, method: string, durationMs: number, ok: boolean): void {
     const line = `[bridge] id=${id} method=${method} ok=${String(ok)} durationMs=${durationMs}`;
-    console.debug(`[kimi-vscode] ${line}`);
+    console.debug(`[xycode-vscode] ${line}`);
     this.writeLog(line);
   }
 
   private logRuntimeError(message: string, error?: unknown): void {
     const detail = errorDetail(error);
     const line = `${message}${detail ? `: ${detail}` : ""}`;
-    console.error(`[kimi-vscode] ${line}`);
+    console.error(`[xycode-vscode] ${line}`);
     this.writeLog(line);
   }
 }

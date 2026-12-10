@@ -13,7 +13,7 @@ scenario(
     onlyOn: ['desktop', 'web'],
     reason: 'Only Desktop and Web put rating buttons under each reply. The terminal UI only asks now and then how the whole session went, and ACP has no request that rates a reply.',
   },
-  async ({ product, model, kimi }) => {
+  async ({ product, model, xycode }) => {
     model.script(say('The first plan.'), say('The second plan.'), say('Still here.'));
     await product.send('Plan the first step.');
     await product.waitIdle();
@@ -27,9 +27,9 @@ scenario(
     await product.rateReply('The second plan.', 'down', { reasons: ['incorrect'], text: 'It skipped the tests.' });
     await product.rateReply('The first plan.', 'none');
     await product.rateReply('The first plan.', 'down', { reasons: ['lost_context', 'other'], conversation: true });
-    await expect.poll(() => kimi.feedback()[2]?.uploads[0]?.completion, { timeout: 30_000 }).toBeDefined();
+    await expect.poll(() => xycode.feedback()[2]?.uploads[0]?.completion, { timeout: 30_000 }).toBeDefined();
 
-    const [liked, disliked, again, ...more] = kimi.feedback();
+    const [liked, disliked, again, ...more] = xycode.feedback();
     expect(more).toEqual([]);
     expect(info(liked)).toMatchObject({ kind: 'turn', rating: 'up' });
     expect(info(disliked)).toMatchObject({ kind: 'turn', rating: 'down' });
@@ -53,7 +53,7 @@ scenario(
     await product.restart();
     await product.expectReply('The second plan.');
     await product.rateReply('The second plan.', 'up');
-    const afterRestart = kimi.feedback()[3];
+    const afterRestart = xycode.feedback()[3];
     expect(info(afterRestart)).toMatchObject({ kind: 'turn', rating: 'up', turn_id: info(disliked)['turn_id'], reply_id: info(disliked)['reply_id'] });
     expect(afterRestart?.body['session_id']).toBe(liked?.body['session_id']);
     await product.send('Are you there?');

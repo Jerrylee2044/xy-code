@@ -84,7 +84,7 @@ async function install(): Promise<void> {
 
 const stopProcessesConfirmOpen = ref(false);
 const stopProcessesConfirmCopy = computed(() => {
-  const webbridge = props.row.updateAvailable && props.row.capability?.id === 'kimi-webbridge';
+  const webbridge = props.row.updateAvailable && props.row.capability?.id === 'xycode-webbridge';
   return {
     title: t(webbridge
       ? 'settings.plugins.webbridgeStopProcessesConfirmTitle'

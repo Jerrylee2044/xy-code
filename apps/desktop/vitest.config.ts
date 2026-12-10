@@ -7,7 +7,7 @@ import { HOST_COMPAT } from './scripts/pr-preview-compat.mjs';
 const preset = xyCodeRendererViteConfig({
   root: fileURLToPath(new URL('./src/renderer', import.meta.url)),
   iconsDir: fileURLToPath(
-    new URL('./src/icons/kimi', import.meta.resolve('@xy-code/app-ui/package.json')),
+    new URL('./src/icons/xycode', import.meta.resolve('@xy-code/app-ui/package.json')),
   ),
 });
 

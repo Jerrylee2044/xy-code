@@ -17,7 +17,7 @@ let home: string;
 let server: RunningServer | undefined;
 
 beforeAll(async () => {
-  home = mkdtempSync(join(tmpdir(), 'kimi-server-v2-files-'));
+  home = mkdtempSync(join(tmpdir(), 'xycode-server-v2-files-'));
   server = await startServer({
     hostIdentity: TEST_HOST_IDENTITY,
     host: '127.0.0.1',

@@ -3079,7 +3079,7 @@ describe('ToolCallComponent with spilled tool output', () => {
       'tool_name: Read',
       'tool_call_id: call_read_big',
       'output_size_chars: 90000',
-      'output_path: /tmp/kimi/tool-output.txt',
+      'output_path: /tmp/xycode/tool-output.txt',
       'next_step: Use Read with output_path to page through the saved output, or Grep to search it.',
       '',
       '[preview: chars [0, 10)]',

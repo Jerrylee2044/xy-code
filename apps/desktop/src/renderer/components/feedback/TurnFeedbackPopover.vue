@@ -89,7 +89,7 @@ function outside(event: Event): void {
   const panel = menu.value?.el;
   const path = event.composedPath();
   if (!panel || path.includes(panel) || path.includes(props.anchor)) return;
-  if (path.some(node => node instanceof HTMLElement && node.hasAttribute('data-kimi-toast-host'))) return;
+  if (path.some(node => node instanceof HTMLElement && node.hasAttribute('data-xycode-toast-host'))) return;
   emit('close');
 }
 

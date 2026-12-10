@@ -86,7 +86,7 @@ await test('a hand-written XYCode service stub counts everywhere except the mana
     { file: 'packages/oauth/test/managed-tools.test.ts', text: stub },
     { file: 'packages/agent-core-v2/test/session/title.test.ts', text: "services.title('x');\nconst hold = services.holdNext('title');" },
   ]);
-  assert.deepEqual(counts['kimi-service-stub'], { 'packages/kap-server/test/feedback.test.ts': 6 });
+  assert.deepEqual(counts['xycode-service-stub'], { 'packages/kap-server/test/feedback.test.ts': 6 });
   const added = formatReport(compareCounts({}, counts)).join('\n');
   assert.match(added, /instead: script session titles, feedback and client or resource configs with the testkit fake XYCode services/);
 });
@@ -107,7 +107,7 @@ await test('a hand-written config service counts unless the file is a listed cli
       text: "expect(docPaths['/api/v1/client_configs']).toBeUndefined();\nenv: { XY_CODE_BASE_URL: services.baseUrl },\nvi.stubEnv('XY_CODE_BASE_URL', `${services.origin}/coding/v1`);",
     },
   ]);
-  assert.deepEqual(counts['kimi-service-stub'], { 'packages/kap-server/test/clientConfigs.test.ts': 4 });
+  assert.deepEqual(counts['xycode-service-stub'], { 'packages/kap-server/test/clientConfigs.test.ts': 4 });
   for (const reason of XY_CODE_CLIENT_PROTOCOL_TESTS.values()) assert.ok(reason.length > 0);
   const added = formatReport(compareCounts({}, counts)).join('\n');
   assert.match(added, /client or resource configs with the testkit fake XYCode services/);

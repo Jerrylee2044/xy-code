@@ -15,7 +15,7 @@ const mocks = vi.hoisted(() => ({
   startServerForeground: vi.fn(),
   startRemoteControl: vi.fn(),
   tryResolveServerToken: vi.fn(),
-  getDataDir: vi.fn(() => '/tmp/kimi-home'),
+  getDataDir: vi.fn(() => '/tmp/xycode-home'),
   openUrl: vi.fn(),
 }));
 
@@ -92,7 +92,7 @@ describe('web slash command', () => {
 describe('handleWebCommand', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mocks.getDataDir.mockReturnValue('/tmp/kimi-home');
+    mocks.getDataDir.mockReturnValue('/tmp/xycode-home');
   });
 
   it('shows an error and does nothing when there is no active session', async () => {
@@ -151,7 +151,7 @@ describe('handleRemoteControlCommand', () => {
     const { mkdtempSync, mkdirSync, rmSync, writeFileSync } = await import('node:fs');
     const { tmpdir } = await import('node:os');
     const { join } = await import('node:path');
-    const tempRoot = mkdtempSync(join(tmpdir(), 'kimi-rc-lock-'));
+    const tempRoot = mkdtempSync(join(tmpdir(), 'xycode-rc-lock-'));
     const dataDir = join(tempRoot, 'home');
     mkdirSync(join(dataDir, 'server'), { recursive: true });
     writeFileSync(
@@ -161,7 +161,7 @@ describe('handleRemoteControlCommand', () => {
         nonce: 'holder',
         local_origin: 'http://127.0.0.1:58627',
         device_id: 'device-1',
-        url: 'https://code-rc.kimi.com/devices/device-1/?rc=1&from=xy_code_cli',
+        url: 'https://code-rc.xycode.com/devices/device-1/?rc=1&from=xy_code_cli',
         started_at: Date.now(),
       }),
     );
@@ -190,12 +190,12 @@ describe('handleRemoteControlCommand', () => {
     const { tmpdir } = await import('node:os');
     const { isAbsolute, join } = await import('node:path');
     const QRCode = await import('qrcode');
-    const tempRoot = mkdtempSync(join(tmpdir(), 'kimi-rc-qrcode-'));
+    const tempRoot = mkdtempSync(join(tmpdir(), 'xycode-rc-qrcode-'));
     const dataDir = join(tempRoot, 'custom-home');
     const entryUrl =
-      'https://code-rc.kimi.com/devices/device-1/?rc=1&from=xy_code_cli';
+      'https://code-rc.xycode.com/devices/device-1/?rc=1&from=xy_code_cli';
     const sessionUrl =
-      'https://code-rc.kimi.com/devices/device-1/sessions/ses-1?rc=1&from=xy_code_cli';
+      'https://code-rc.xycode.com/devices/device-1/sessions/ses-1?rc=1&from=xy_code_cli';
     const pngPath = join(dataDir, 'rc-qrcode.png');
     mocks.getDataDir.mockReturnValue(dataDir);
     mocks.tryResolveServerToken.mockReturnValue('local-server-token');
@@ -204,7 +204,7 @@ describe('handleRemoteControlCommand', () => {
       deviceId: 'device-1',
       deviceName: 'example-device',
       url: entryUrl,
-      relayOrigin: 'https://code-rc.kimi.com',
+      relayOrigin: 'https://code-rc.xycode.com',
       closed: new Promise(() => {}),
       close,
     });
@@ -264,10 +264,10 @@ describe('handleRemoteControlCommand', () => {
     const { tmpdir } = await import('node:os');
     const { join } = await import('node:path');
     const QRCode = await import('qrcode');
-    const tempRoot = mkdtempSync(join(tmpdir(), 'kimi-rc-entry-'));
+    const tempRoot = mkdtempSync(join(tmpdir(), 'xycode-rc-entry-'));
     const dataDir = join(tempRoot, 'custom-home');
     const entryUrl =
-      'https://code-rc.kimi.com/devices/device-1/?rc=1&from=xy_code_cli';
+      'https://code-rc.xycode.com/devices/device-1/?rc=1&from=xy_code_cli';
     mocks.getDataDir.mockReturnValue(dataDir);
     mocks.tryResolveServerToken.mockReturnValue('local-server-token');
     const close = vi.fn(async () => {});
@@ -275,7 +275,7 @@ describe('handleRemoteControlCommand', () => {
       deviceId: 'device-1',
       deviceName: 'example-device',
       url: entryUrl,
-      relayOrigin: 'https://code-rc.kimi.com',
+      relayOrigin: 'https://code-rc.xycode.com',
       closed: new Promise(() => {}),
       close,
     });

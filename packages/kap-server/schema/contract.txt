@@ -108,7 +108,7 @@ GET /api/v1/catalog/providers response 200<code=0>.data.items[].name: string min
 GET /api/v1/catalog/providers response 200<code=0>.data.items[].needs_base_url: boolean
 GET /api/v1/catalog/providers response 200<code=0>.data.items[].reject_reason: string nullable
 GET /api/v1/catalog/providers response 200<code=0>.data.items[].rejected: boolean
-GET /api/v1/catalog/providers response 200<code=0>.data.items[].wire_type: enum "anthropic"|"bedrock"|"google-genai"|"kimi"|"openai"|"openai_responses"|"vertexai" nullable
+GET /api/v1/catalog/providers response 200<code=0>.data.items[].wire_type: enum "anthropic"|"bedrock"|"google-genai"|"xycode"|"openai"|"openai_responses"|"vertexai" nullable
 GET /api/v1/catalog/providers response 200<code=0>.data.items[]: object closed
 GET /api/v1/catalog/providers response 200<code=0>.data: object closed
 GET /api/v1/catalog/providers response 200<code=0>.details: any optional
@@ -135,7 +135,7 @@ GET /api/v1/catalog/providers/{catalog_id} response 200<code=0>.data.name: strin
 GET /api/v1/catalog/providers/{catalog_id} response 200<code=0>.data.needs_base_url: boolean
 GET /api/v1/catalog/providers/{catalog_id} response 200<code=0>.data.reject_reason: string nullable
 GET /api/v1/catalog/providers/{catalog_id} response 200<code=0>.data.rejected: boolean
-GET /api/v1/catalog/providers/{catalog_id} response 200<code=0>.data.wire_type: enum "anthropic"|"bedrock"|"google-genai"|"kimi"|"openai"|"openai_responses"|"vertexai" nullable
+GET /api/v1/catalog/providers/{catalog_id} response 200<code=0>.data.wire_type: enum "anthropic"|"bedrock"|"google-genai"|"xycode"|"openai"|"openai_responses"|"vertexai" nullable
 GET /api/v1/catalog/providers/{catalog_id} response 200<code=0>.data: object closed
 GET /api/v1/catalog/providers/{catalog_id} response 200<code=0>.details: any optional
 GET /api/v1/catalog/providers/{catalog_id} response 200<code=0>.msg: string
@@ -361,7 +361,7 @@ GET /api/v1/meta response 200.data.features[].name: string minLength=1
 GET /api/v1/meta response 200.data.features[].state: enum "Activating"|"Active"|"Failed"|"Pending"|"Unloading"
 GET /api/v1/meta response 200.data.features[]: object closed
 GET /api/v1/meta response 200.data.home_dir: string minLength=1
-GET /api/v1/meta response 200.data.kimi_agent_protocol_version: string minLength=1
+GET /api/v1/meta response 200.data.xycode_agent_protocol_version: string minLength=1
 GET /api/v1/meta response 200.data.open_in_apps: array
 GET /api/v1/meta response 200.data.open_in_apps[]: enum "cursor"|"finder"|"iterm"|"terminal"|"vscode"
 GET /api/v1/meta response 200.data.product: string minLength=1 optional
@@ -634,7 +634,7 @@ GET /api/v1/plugins/{tail} response 200<code=0>.data.id: string
 GET /api/v1/plugins/{tail} response 200<code=0>.data.installed_at: string
 GET /api/v1/plugins/{tail} response 200<code=0>.data.long_description: string optional
 GET /api/v1/plugins/{tail} response 200<code=0>.data.managed: boolean optional
-GET /api/v1/plugins/{tail} response 200<code=0>.data.manifest_kind: enum "kimi-plugin-dir"|"kimi-plugin-root" optional
+GET /api/v1/plugins/{tail} response 200<code=0>.data.manifest_kind: enum "xycode-plugin-dir"|"xycode-plugin-root" optional
 GET /api/v1/plugins/{tail} response 200<code=0>.data.manifest_path: string optional
 GET /api/v1/plugins/{tail} response 200<code=0>.data.mcp_server_count: number
 GET /api/v1/plugins/{tail} response 200<code=0>.data.mcp_servers: array
@@ -2426,7 +2426,7 @@ POST /api/v1/providers request.models[].protocol: enum "anthropic"|"openai"|"ope
 POST /api/v1/providers request.models[].support_efforts: array optional
 POST /api/v1/providers request.models[].support_efforts[]: string minLength=1
 POST /api/v1/providers request.models[]: object
-POST /api/v1/providers request.type: enum "anthropic"|"bedrock"|"google-genai"|"kimi"|"openai"|"openai_responses"|"vertexai"
+POST /api/v1/providers request.type: enum "anthropic"|"bedrock"|"google-genai"|"xycode"|"openai"|"openai_responses"|"vertexai"
 POST /api/v1/providers request: object
 POST /api/v1/providers response 200: oneOf
 POST /api/v1/providers response 200<code=0>.code: enum 0
@@ -4132,7 +4132,7 @@ PUT /api/v1/providers/{provider_id} request.models[].support_efforts: array opti
 PUT /api/v1/providers/{provider_id} request.models[].support_efforts[]: string minLength=1
 PUT /api/v1/providers/{provider_id} request.models[]: object
 PUT /api/v1/providers/{provider_id} request.new_id: string pattern="^[\\p{L}\\p{N}][\\p{L}\\p{N}\\-_ ]*$" optional
-PUT /api/v1/providers/{provider_id} request.type: enum "anthropic"|"bedrock"|"google-genai"|"kimi"|"openai"|"openai_responses"|"vertexai"
+PUT /api/v1/providers/{provider_id} request.type: enum "anthropic"|"bedrock"|"google-genai"|"xycode"|"openai"|"openai_responses"|"vertexai"
 PUT /api/v1/providers/{provider_id} request: object
 PUT /api/v1/providers/{provider_id} response 200: oneOf
 PUT /api/v1/providers/{provider_id} response 200<code=0>.code: enum 0

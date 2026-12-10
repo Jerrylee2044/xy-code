@@ -6,8 +6,8 @@ import { log } from '../diagnostics/log';
 export type ServerRegion = 'mainland-cn' | 'global';
 
 export const SERVER_REGION_PROFILES: Record<ServerRegion, { cdnBase: string; siteBase: string }> = {
-  'mainland-cn': { cdnBase: 'https://code.kimi.com/xy-code', siteBase: 'https://www.kimi.com' },
-  global: { cdnBase: 'https://code.kimi.ai/xy-code', siteBase: 'https://www.kimi.ai' },
+  'mainland-cn': { cdnBase: 'https://code.xycode.com/xy-code', siteBase: 'https://www.xycode.com' },
+  global: { cdnBase: 'https://code.xycode.ai/xy-code', siteBase: 'https://www.xycode.ai' },
 };
 
 let cachedRegion: ServerRegion = 'mainland-cn';
@@ -115,11 +115,11 @@ export function refreshServerRegion(timeoutMs = REGION_FETCH_TIMEOUT_MS): Promis
           const region = parseServerRegionEnvelope(await response.json());
           if (region !== null && seq === refreshSeq && source === regionSource && region !== cachedRegion) {
             cachedRegion = region;
-            log.info(`[kimi-desktop] server region resolved: ${region}`);
+            log.info(`[xycode-desktop] server region resolved: ${region}`);
           }
         }
       } catch (error) {
-        log.warn(`[kimi-desktop] server region refresh failed: ${error instanceof Error ? error.message : String(error)}`);
+        log.warn(`[xycode-desktop] server region refresh failed: ${error instanceof Error ? error.message : String(error)}`);
       }
     }
     return cachedRegion;

@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SRC_ROOT = join(__dirname, '..', '..', 'src');
 
-const VENDOR_GATE_RE = /[!=]==?\s*'kimi'|'kimi'\s*[!=]==?|\bcase\s+'kimi'\s*:/;
+const VENDOR_GATE_RE = /[!=]==?\s*'xycode'|'xycode'\s*[!=]==?|\bcase\s+'xycode'\s*:/;
 
 interface GateHit {
   readonly file: string;
@@ -52,27 +52,27 @@ describe('vendor-name gates', () => {
   it('flags vendor compares and switch cases in code', () => {
     const hits = findVendorGates(
       [
-        `if (provider.type === 'kimi') return;`,
-        `if (provider?.type !== 'kimi' || provider.oauth === undefined) return;`,
-        `const managed = 'kimi' === vendor;`,
-        `switch (type) { case 'kimi': break; }`,
-        `if (type == 'kimi') return;`,
+        `if (provider.type === 'xycode') return;`,
+        `if (provider?.type !== 'xycode' || provider.oauth === undefined) return;`,
+        `const managed = 'xycode' === vendor;`,
+        `switch (type) { case 'xycode': break; }`,
+        `if (type == 'xycode') return;`,
       ].join('\n'),
       'fixture.ts',
     );
     expect(hits.map((hit) => hit.line)).toEqual([1, 2, 3, 4, 5]);
   });
 
-  it('ignores comments, brand/env names, and kimi as data', () => {
+  it('ignores comments, brand/env names, and xycode as data', () => {
     const hits = findVendorGates(
       [
-        '// v1 `provider.type === \'kimi\'` gate restored.',
-        ' * `provider.type === \'kimi\'` parity): strict validation',
-        '/* legacy: provider.type === \'kimi\' */',
+        '// v1 `provider.type === \'xycode\'` gate restored.',
+        ' * `provider.type === \'xycode\'` parity): strict validation',
+        '/* legacy: provider.type === \'xycode\' */',
         'const home = process.env.XY_CODE_HOME;',
-        `const event = { provider_type: 'kimi' };`,
-        `const provider = { type: 'kimi', oauth };`,
-        `registerProviderDefinition({ id: 'kimi', ...rest });`,
+        `const event = { provider_type: 'xycode' };`,
+        `const provider = { type: 'xycode', oauth };`,
+        `registerProviderDefinition({ id: 'xycode', ...rest });`,
       ].join('\n'),
       'fixture.ts',
     );

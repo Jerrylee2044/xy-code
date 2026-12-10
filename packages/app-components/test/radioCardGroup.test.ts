@@ -15,7 +15,7 @@ afterEach(() => {
 
 const OPTIONS = [
   { value: 'system', label: 'System default', description: 'Like other apps' },
-  { value: 'kimi', label: 'XY Code default' },
+  { value: 'xycode', label: 'XY Code default' },
   { value: 'custom', label: 'Custom' },
 ];
 
@@ -53,7 +53,7 @@ function key(el: HTMLElement, name: string): void {
 
 describe('RadioCardGroup', () => {
   it('renders a labelled radio group with one checked, focusable radio', () => {
-    const { radios, root } = mount('kimi');
+    const { radios, root } = mount('xycode');
     expect(root.querySelector('[role="radiogroup"]')?.getAttribute('aria-label')).toBe('Font');
     expect(radios().map((r) => r.getAttribute('aria-checked'))).toEqual(['false', 'true', 'false']);
     expect(radios().map((r) => r.tabIndex)).toEqual([-1, 0, -1]);
@@ -85,14 +85,14 @@ describe('RadioCardGroup', () => {
     key(radios()[0]!, 'ArrowDown');
     await nextTick();
     await nextTick();
-    expect(updates).toEqual(['kimi']);
+    expect(updates).toEqual(['xycode']);
     expect(document.activeElement).toBe(radios()[1]);
     key(radios()[1]!, 'ArrowRight');
     await nextTick();
     key(radios()[2]!, 'ArrowDown');
     await nextTick();
     await nextTick();
-    expect(updates).toEqual(['kimi', 'custom', 'system']);
+    expect(updates).toEqual(['xycode', 'custom', 'system']);
     expect(document.activeElement).toBe(radios()[0]);
     key(radios()[0]!, 'ArrowUp');
     await nextTick();

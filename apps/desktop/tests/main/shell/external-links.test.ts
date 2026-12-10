@@ -70,12 +70,12 @@ describe('isServerApiUrl', () => {
   });
 
   it('honours a server base path', () => {
-    const base = 'https://example.test/kimi';
-    expect(isServerApiUrl('https://example.test/kimi/api/v1/sessions/s1/fs/a.pdf:download', base)).toBe(true);
-    expect(isServerApiUrl('https://example.test/kimi/api/v1/files/f1', `${base}/`)).toBe(true);
+    const base = 'https://example.test/xycode';
+    expect(isServerApiUrl('https://example.test/xycode/api/v1/sessions/s1/fs/a.pdf:download', base)).toBe(true);
+    expect(isServerApiUrl('https://example.test/xycode/api/v1/files/f1', `${base}/`)).toBe(true);
     expect(isServerApiUrl('https://example.test/api/v1/files/f1', base)).toBe(false);
-    expect(isServerApiUrl('https://example.test/kimi-other/api/v1/files/f1', base)).toBe(false);
-    expect(isServerApiUrl('https://example.test/kimi', base)).toBe(false);
+    expect(isServerApiUrl('https://example.test/xycode-other/api/v1/files/f1', base)).toBe(false);
+    expect(isServerApiUrl('https://example.test/xycode', base)).toBe(false);
   });
 });
 
@@ -179,9 +179,9 @@ describe('installExternalLinkGuard', () => {
   it('downloads in-app from a server behind a path prefix', () => {
     const { contents, fireWindowOpen } = fakeContents('app://renderer/index.html');
     const openExternal = vi.fn<(url: string) => Promise<void>>(() => Promise.resolve());
-    const prefixed = 'https://example.test/kimi/api/v1/sessions/s1/fs/report.pdf:download';
+    const prefixed = 'https://example.test/xycode/api/v1/sessions/s1/fs/report.pdf:download';
     installExternalLinkGuard(contents as any, openExternal, () => ({
-      baseUrl: 'https://example.test/kimi',
+      baseUrl: 'https://example.test/xycode',
       authorization: 'Bearer server-token',
     }));
     expect(fireWindowOpen(prefixed)).toEqual({ action: 'deny' });

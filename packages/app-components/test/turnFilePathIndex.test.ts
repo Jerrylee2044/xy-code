@@ -24,10 +24,10 @@ describe('createChatFilePathResolver', () => {
   });
 
   it('resolves a multi-segment relative path by suffix', () => {
-    const turn = turnFromBlocks(['{"path":"/tmp/repro-proj-b/resources/kimi/kimi-logo-light.svg"}']);
+    const turn = turnFromBlocks(['{"path":"/tmp/repro-proj-b/resources/xycode/xycode-logo-light.svg"}']);
     const resolve = createChatFilePathResolver(turn, '/Users/me/repo-a');
-    expect(resolve('resources/kimi/kimi-logo-light.svg')).toEqual({
-      path: '/tmp/repro-proj-b/resources/kimi/kimi-logo-light.svg',
+    expect(resolve('resources/xycode/xycode-logo-light.svg')).toEqual({
+      path: '/tmp/repro-proj-b/resources/xycode/xycode-logo-light.svg',
       assumed: false,
     });
   });

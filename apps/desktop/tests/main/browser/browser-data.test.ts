@@ -426,7 +426,7 @@ describe('download files', () => {
     mocks.failingPaths.clear();
     mocks.failingLinkPaths.clear();
     mocks.delayedStats.clear();
-    directory = mkdtempSync(join(tmpdir(), 'kimi-downloads-'));
+    directory = mkdtempSync(join(tmpdir(), 'xycode-downloads-'));
     shell.openPath.mockClear();
     shell.openPath.mockResolvedValue('');
     shell.showItemInFolder.mockClear();
@@ -1049,7 +1049,7 @@ describe('executable download detection', () => {
 
   it.skipIf(process.platform === 'win32')('reads the execute bit from a real file', async () => {
     const { stat } = await vi.importActual<typeof import('node:fs/promises')>('node:fs/promises');
-    const directory = mkdtempSync(join(tmpdir(), 'kimi-exec-'));
+    const directory = mkdtempSync(join(tmpdir(), 'xycode-exec-'));
     try {
       const path = join(directory, 'tool');
       writeFileSync(path, '#!/bin/sh\n');
@@ -1067,7 +1067,7 @@ it('never uses a truncated save path for file checks or actions', async () => {
   resetBrowserDataForTest();
   const { BROWSER_RECORD_PATH_MAX } = await import('../../../src/shared/browser-data');
   const { asBrowserDownloadEntry } = await import('../../../src/shared/browser-data-records');
-  const directory = mkdtempSync(join(tmpdir(), 'kimi-long-path-'));
+  const directory = mkdtempSync(join(tmpdir(), 'xycode-long-path-'));
   try {
     const cut = join(directory, 'x'.repeat(8));
     writeFileSync(cut, 'data');

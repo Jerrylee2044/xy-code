@@ -16,7 +16,7 @@ describe('screenshotBitmapFrame', () => {
       29, 19, 9, 255, 16, 32, 64, 128, 0, 0, 0, 0,
     ]);
     const original = Buffer.from(bitmap);
-    const directory = await mkdtemp(join(tmpdir(), 'kimi-screenshot-frame-'));
+    const directory = await mkdtemp(join(tmpdir(), 'xycode-screenshot-frame-'));
     const file = join(directory, 'frame.bmp');
     try {
       await writeFile(file, screenshotBitmapFrame(bitmap, 3, 2));

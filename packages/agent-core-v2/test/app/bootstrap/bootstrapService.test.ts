@@ -28,18 +28,18 @@ describe('BootstrapService (scoped)', () => {
 
   it('resolves homeDir/configPath from the seeded context token', () => {
     const host = createScopedTestHost(
-      bootstrapSeed({ homeDir: '/tmp/kimi-home', clientIdentity: stubClientIdentity }),
+      bootstrapSeed({ homeDir: '/tmp/xycode-home', clientIdentity: stubClientIdentity }),
     );
     const svc = host.app.accessor.get(IBootstrapService);
-    expect(svc.homeDir).toBe('/tmp/kimi-home');
-    expect(svc.configPath).toBe('/tmp/kimi-home/config.toml');
+    expect(svc.homeDir).toBe('/tmp/xycode-home');
+    expect(svc.configPath).toBe('/tmp/xycode-home/config.toml');
     expect(svc.scope('sessions')).toBe('sessions');
     host.dispose();
   });
 
   it('exposes the seeded client identity', () => {
     const host = createScopedTestHost(
-      bootstrapSeed({ homeDir: '/tmp/kimi-home', clientIdentity: stubClientIdentity }),
+      bootstrapSeed({ homeDir: '/tmp/xycode-home', clientIdentity: stubClientIdentity }),
     );
     const svc = host.app.accessor.get(IBootstrapService);
     expect(svc.clientIdentity).toEqual(stubClientIdentity);
@@ -84,7 +84,7 @@ describe('resolveBootstrapOptions', () => {
 
 describe('bootstrap() storage seeding', () => {
   it('seeds IFileSystemStorageService as a FileStorageService instance', () => {
-    const { app } = bootstrap({ homeDir: '/tmp/kimi-home', clientIdentity: stubClientIdentity });
+    const { app } = bootstrap({ homeDir: '/tmp/xycode-home', clientIdentity: stubClientIdentity });
     try {
       const storage = app.accessor.get(IFileSystemStorageService);
       expect(storage).toBeInstanceOf(FileStorageService);

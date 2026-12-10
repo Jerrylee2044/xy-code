@@ -22,7 +22,7 @@ afterEach(async () => {
 });
 
 async function makeTempDir(): Promise<string> {
-  const dir = await mkdtemp(join(tmpdir(), 'kimi-sdk-config-'));
+  const dir = await mkdtemp(join(tmpdir(), 'xycode-sdk-config-'));
   tempDirs.push(dir);
   return dir;
 }
@@ -41,12 +41,12 @@ describe('SDK config TOML', () => {
     await expect(
       rpc.validateConfigToml({
         text: `
-[providers.kimi]
-type = "kimi"
+[providers.xycode]
+type = "xycode"
 
-[models.kimi]
-provider = "kimi"
-model = "kimi"
+[models.xycode]
+provider = "xycode"
+model = "xycode"
 max_context_size = "large"
 `,
         filePath: 'broken.toml',
@@ -55,7 +55,7 @@ max_context_size = "large"
       details: {
         validationIssues: [
           {
-            path: ['models', 'kimi', 'maxContextSize'],
+            path: ['models', 'xycode', 'maxContextSize'],
           },
         ],
       },
@@ -98,7 +98,7 @@ max_context_size = "large"
     const { config, fileWarnings } = loadRuntimeConfigSafe(file, {});
     expect(config.permission).toBeUndefined();
     expect(fileWarnings).toEqual([
-      `Ignored invalid config in ${file}: permission. Run \`kimi doctor\` for details.`,
+      `Ignored invalid config in ${file}: permission. Run \`xycode doctor\` for details.`,
     ]);
   });
 
@@ -142,7 +142,7 @@ max_context_size = "large"
     const { config, fileWarnings } = loadRuntimeConfigSafe(file, {});
     expect(config.loopControl).toBeUndefined();
     expect(fileWarnings).toEqual([
-      `Ignored invalid config in ${file}: loop_control. Run \`kimi doctor\` for details.`,
+      `Ignored invalid config in ${file}: loop_control. Run \`xycode doctor\` for details.`,
     ]);
   });
 
@@ -159,9 +159,9 @@ type = "bedrock"
 [providers.bedrock.env]
 AWS_REGION = "us-east-1"
 
-[models."bedrock/kimi"]
+[models."bedrock/xycode"]
 provider = "bedrock"
-model = "global.moonshotai.kimi-k3"
+model = "global.moonshotai.xycode-k3"
 protocol = "openai"
 max_context_size = 1000000
 `;
@@ -173,7 +173,7 @@ max_context_size = 1000000
       type: 'bedrock',
       env: { AWS_REGION: 'us-east-1' },
     });
-    expect(config.models?.['bedrock/kimi']?.protocol).toBe('openai');
+    expect(config.models?.['bedrock/xycode']?.protocol).toBe('openai');
   });
 
   it('keeps a valid [environments] section through parseConfigString', () => {
@@ -210,7 +210,7 @@ default = "dev_box"
 type = "ssh"
 host = "dev-box"
 default_cwd = "/remote/dev"
-remote_bin = "~/.xy-code/bin/kimi"
+remote_bin = "~/.xy-code/bin/xycode"
 `;
     const config = parseConfigString(text);
     expect(config.environments?.default).toBe('dev_box');
@@ -218,7 +218,7 @@ remote_bin = "~/.xy-code/bin/kimi"
       type: 'ssh',
       host: 'dev-box',
       defaultCwd: '/remote/dev',
-      remoteBin: '~/.xy-code/bin/kimi',
+      remoteBin: '~/.xy-code/bin/xycode',
     });
   });
 
@@ -274,7 +274,7 @@ retirement_at = "2030-01-01T00:00:00Z"
   it('preserves and removes provider search_url and feedback_url', () => {
     const config = parseConfigString(`
 [providers.acme]
-type = "kimi"
+type = "xycode"
 base_url = "https://registry.example.test/v1"
 api_key = "YOUR_API_KEY"
 search_url = "https://registry.example.test/v1/search"
@@ -287,7 +287,7 @@ feedback_url = "https://registry.example.test/v1/feedback"
     });
 
     config.providers['acme'] = {
-      type: 'kimi',
+      type: 'xycode',
       baseUrl: 'https://registry.example.test/v1',
       apiKey: 'YOUR_API_KEY',
       searchUrl: 'https://registry.example.test/v1/search',

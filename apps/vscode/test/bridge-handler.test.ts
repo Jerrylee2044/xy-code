@@ -117,7 +117,7 @@ let writeLog: Mock<(message: string) => void>;
 let workspaceState: { get: ReturnType<typeof vi.fn>; update: ReturnType<typeof vi.fn> };
 
 beforeEach(async () => {
-  root = await mkdtemp(join(tmpdir(), "kimi-vscode-bridge-"));
+  root = await mkdtemp(join(tmpdir(), "xycode-vscode-bridge-"));
   host.workspaceFolders.splice(0, host.workspaceFolders.length, { uri: new host.Uri(root) });
   broadcast = vi.fn();
   showLogs = vi.fn();
@@ -377,7 +377,7 @@ describe("Webview RPC boundary (validates requests before host dispatch)", () =>
       {
         id: "session-1",
         workDir: root,
-        sessionDir: "/private/kimi/sessions/session-1",
+        sessionDir: "/private/xycode/sessions/session-1",
         updatedAt: 123,
         title: "Visible title",
       },
@@ -392,20 +392,20 @@ describe("Webview RPC boundary (validates requests before host dispatch)", () =>
       id: "rpc-1",
       result: [{ id: "session-1", workDir: root, updatedAt: 123, brief: "Visible title" }],
     });
-    expect(JSON.stringify(result)).not.toContain("/private/kimi/sessions");
+    expect(JSON.stringify(result)).not.toContain("/private/xycode/sessions");
   });
 
   it("does not expose the session storage path when forking a session", async () => {
     const source = {
       id: "session-1",
       workDir: root,
-      sessionDir: "/private/kimi/sessions/session-1",
+      sessionDir: "/private/xycode/sessions/session-1",
       updatedAt: 123,
     };
     const target = {
       id: "session-2",
       workDir: root,
-      sessionDir: "/private/kimi/sessions/session-2",
+      sessionDir: "/private/xycode/sessions/session-2",
       updatedAt: 124,
     };
     host.harness.listSessions.mockResolvedValueOnce([source] as never);
@@ -421,20 +421,20 @@ describe("Webview RPC boundary (validates requests before host dispatch)", () =>
     );
 
     expect(result).toEqual({ id: "rpc-1", result: { sessionId: "session-2" } });
-    expect(JSON.stringify(result)).not.toContain("/private/kimi/sessions");
+    expect(JSON.stringify(result)).not.toContain("/private/xycode/sessions");
   });
 
   it("runs a fork through the active session cancellation boundary", async () => {
     const source = {
       id: "session-1",
       workDir: root,
-      sessionDir: "/private/kimi/sessions/session-1",
+      sessionDir: "/private/xycode/sessions/session-1",
       updatedAt: 123,
     };
     const target = {
       id: "session-2",
       workDir: root,
-      sessionDir: "/private/kimi/sessions/session-2",
+      sessionDir: "/private/xycode/sessions/session-2",
       updatedAt: 124,
     };
     const runExclusiveAfterCancelling = vi.fn(async <T>(action: () => Promise<T>) => action());
@@ -595,9 +595,9 @@ describe("Webview config saves (thinking effort persistence parity with the TUI)
 
   function mockConfig(thinking?: { enabled: boolean; effort?: string }) {
     host.harness.getConfig.mockResolvedValue({
-      defaultModel: "kimi/reasoning",
+      defaultModel: "xycode/reasoning",
       thinking,
-      models: { "kimi/reasoning": effortModel },
+      models: { "xycode/reasoning": effortModel },
     } as never);
   }
 
@@ -605,13 +605,13 @@ describe("Webview config saves (thinking effort persistence parity with the TUI)
     mockConfig();
 
     const result = await bridge.handle(
-      { id: "rpc-1", method: Methods.SaveConfig, params: { model: "kimi/reasoning", thinking: true, effort: "high" } },
+      { id: "rpc-1", method: Methods.SaveConfig, params: { model: "xycode/reasoning", thinking: true, effort: "high" } },
       "view-1",
     );
 
     expect(result).toEqual({ id: "rpc-1", result: { ok: true } });
     expect(host.harness.setConfig).toHaveBeenCalledWith({
-      defaultModel: "kimi/reasoning",
+      defaultModel: "xycode/reasoning",
       thinking: { enabled: true, effort: "high" },
     });
   });
@@ -620,29 +620,29 @@ describe("Webview config saves (thinking effort persistence parity with the TUI)
     mockConfig();
 
     await bridge.handle(
-      { id: "rpc-1", method: Methods.SaveConfig, params: { model: "kimi/reasoning", thinking: true, effort: "max" } },
+      { id: "rpc-1", method: Methods.SaveConfig, params: { model: "xycode/reasoning", thinking: true, effort: "max" } },
       "view-1",
     );
 
     expect(host.harness.setConfig).toHaveBeenCalledWith({
-      defaultModel: "kimi/reasoning",
+      defaultModel: "xycode/reasoning",
       thinking: { enabled: true },
     });
   });
 
   it("persists the top tier when the model's delivered default is the top tier", async () => {
     host.harness.getConfig.mockResolvedValue({
-      defaultModel: "kimi/reasoning",
-      models: { "kimi/reasoning": { ...effortModel, defaultEffort: "max" } },
+      defaultModel: "xycode/reasoning",
+      models: { "xycode/reasoning": { ...effortModel, defaultEffort: "max" } },
     } as never);
 
     await bridge.handle(
-      { id: "rpc-1", method: Methods.SaveConfig, params: { model: "kimi/reasoning", thinking: true, effort: "max" } },
+      { id: "rpc-1", method: Methods.SaveConfig, params: { model: "xycode/reasoning", thinking: true, effort: "max" } },
       "view-1",
     );
 
     expect(host.harness.setConfig).toHaveBeenCalledWith({
-      defaultModel: "kimi/reasoning",
+      defaultModel: "xycode/reasoning",
       thinking: { enabled: true, effort: "max" },
     });
   });
@@ -682,12 +682,12 @@ describe("Webview config saves (thinking effort persistence parity with the TUI)
     mockConfig({ enabled: false, effort: "low" });
 
     await bridge.handle(
-      { id: "rpc-1", method: Methods.SaveConfig, params: { model: "kimi/reasoning", thinking: true, effort: "high", effortChanged: false } },
+      { id: "rpc-1", method: Methods.SaveConfig, params: { model: "xycode/reasoning", thinking: true, effort: "high", effortChanged: false } },
       "view-1",
     );
 
     expect(host.harness.setConfig).toHaveBeenCalledWith({
-      defaultModel: "kimi/reasoning",
+      defaultModel: "xycode/reasoning",
       thinking: { enabled: true },
     });
   });
@@ -696,7 +696,7 @@ describe("Webview config saves (thinking effort persistence parity with the TUI)
     mockConfig({ enabled: true, effort: "high" });
 
     await bridge.handle(
-      { id: "rpc-1", method: Methods.SaveConfig, params: { model: "kimi/reasoning", thinking: true, effort: "high" } },
+      { id: "rpc-1", method: Methods.SaveConfig, params: { model: "xycode/reasoning", thinking: true, effort: "high" } },
       "view-1",
     );
 
@@ -1006,12 +1006,12 @@ describe("Enterprise workspace RPC and membership revocation", () => {
     await bridge.handle({ id: "rpc-profile-stream-acme", method: Methods.GetAccountProfile }, "view-1");
 
     host.harness.getConfig.mockResolvedValue({
-      defaultModel: "xy-code/kimi-for-coding",
-      providers: { "managed:xy-code": { type: "kimi", apiKey: "" } },
+      defaultModel: "xy-code/xycode-for-coding",
+      providers: { "managed:xy-code": { type: "xycode", apiKey: "" } },
       models: {
-        "xy-code/kimi-for-coding": {
+        "xy-code/xycode-for-coding": {
           provider: "managed:xy-code",
-          model: "kimi-for-coding",
+          model: "xycode-for-coding",
         },
       },
     });
@@ -1020,7 +1020,7 @@ describe("Enterprise workspace RPC and membership revocation", () => {
     const managedSession = {
       ...createResumedSession("ses-stream-revoked", root),
       getStatus: vi.fn(async () => ({
-        model: "xy-code/kimi-for-coding",
+        model: "xy-code/xycode-for-coding",
         thinkingEffort: "off",
         permission: "manual",
       })),
@@ -1086,14 +1086,14 @@ describe("Enterprise workspace RPC and membership revocation", () => {
       providers: [{ providerName: "managed:xy-code", hasToken: false }],
     });
     host.harness.getConfig.mockResolvedValue({
-      defaultModel: "xy-code/kimi-k2",
-      providers: { "managed:xy-code": { type: "kimi", apiKey: "" } },
+      defaultModel: "xy-code/xycode-k2",
+      providers: { "managed:xy-code": { type: "xycode", apiKey: "" } },
       models: {
-        "xy-code/kimi-k2": { provider: "managed:xy-code", model: "kimi-k2" },
+        "xy-code/xycode-k2": { provider: "managed:xy-code", model: "xycode-k2" },
       },
     });
 
-    await bridge.runtime.handleModelBusinessMembershipRevoked("xy-code/kimi-k2");
+    await bridge.runtime.handleModelBusinessMembershipRevoked("xy-code/xycode-k2");
 
     expect(host.harness.auth.logout).toHaveBeenCalledOnce();
     expect(broadcast).toHaveBeenCalledWith(Events.ModelCatalogChanged, {});
@@ -1119,12 +1119,12 @@ describe("Enterprise workspace RPC and membership revocation", () => {
     const actionId = runtime.beginHostAction("streaming prompt");
 
     host.harness.getConfig.mockResolvedValue({
-      defaultModel: "xy-code/kimi-for-coding",
+      defaultModel: "xy-code/xycode-for-coding",
       thinking: { enabled: true, effort: "high" },
       models: {
-        "xy-code/kimi-for-coding": {
+        "xy-code/xycode-for-coding": {
           provider: "managed:xy-code",
-          model: "kimi-for-coding",
+          model: "xycode-for-coding",
         },
       },
     });
@@ -1134,14 +1134,14 @@ describe("Enterprise workspace RPC and membership revocation", () => {
 
     runtime.completeHostAction("finished", actionId);
     await vi.waitFor(() => {
-      expect(setModel).toHaveBeenCalledWith("xy-code/kimi-for-coding");
+      expect(setModel).toHaveBeenCalledWith("xy-code/xycode-for-coding");
     });
     expect(setThinking).toHaveBeenCalledWith("high");
     expect(broadcast).toHaveBeenCalledWith(
       Events.StreamEvent,
       expect.objectContaining({
         type: "StatusUpdate",
-        payload: expect.objectContaining({ model: "xy-code/kimi-for-coding" }),
+        payload: expect.objectContaining({ model: "xy-code/xycode-for-coding" }),
       }),
       "view-busy",
     );
@@ -1282,17 +1282,17 @@ describe("Enterprise workspace RPC and membership revocation", () => {
     const busySession = {
       ...createResumedSession("ses-managed-busy", root),
       getStatus: vi.fn(async () => ({
-        model: "xy-code/kimi-for-coding",
+        model: "xy-code/xycode-for-coding",
         thinkingEffort: "off",
         permission: "manual",
       })),
     };
     host.harness.getConfig.mockResolvedValue({
-      defaultModel: "xy-code/kimi-for-coding",
+      defaultModel: "xy-code/xycode-for-coding",
       models: {
-        "xy-code/kimi-for-coding": {
+        "xy-code/xycode-for-coding": {
           provider: "managed:xy-code",
-          model: "kimi-for-coding",
+          model: "xycode-for-coding",
         },
       },
     });
@@ -1339,7 +1339,7 @@ describe("Enterprise workspace RPC and membership revocation", () => {
       {
         id: "rpc-chat-after-switch",
         method: Methods.StreamChat,
-        params: { content: "hello", model: "xy-code/kimi-for-coding" },
+        params: { content: "hello", model: "xy-code/xycode-for-coding" },
       },
       "view-1",
     );
@@ -1392,12 +1392,12 @@ describe("Enterprise workspace RPC and membership revocation", () => {
 
   function mockManagedXYCodeConfig() {
     host.harness.getConfig.mockResolvedValue({
-      defaultModel: "xy-code/kimi-for-coding",
-      providers: { "managed:xy-code": { type: "kimi", apiKey: "" } },
+      defaultModel: "xy-code/xycode-for-coding",
+      providers: { "managed:xy-code": { type: "xycode", apiKey: "" } },
       models: {
-        "xy-code/kimi-for-coding": {
+        "xy-code/xycode-for-coding": {
           provider: "managed:xy-code",
-          model: "kimi-for-coding",
+          model: "xycode-for-coding",
         },
       },
     });
@@ -1698,7 +1698,7 @@ describe("Enterprise workspace RPC and membership revocation", () => {
   });
 
   it("clears lastRevokedWorkspaceName when CheckLoginStatus observes an external re-login", async () => {
-    vi.stubEnv("XY_CODE_HOME", join(root, "kimi-home"));
+    vi.stubEnv("XY_CODE_HOME", join(root, "xycode-home"));
     await seedProfile(
       buildProfile({
         activeKey: "business:biz_acme",
@@ -1776,7 +1776,7 @@ describe("Enterprise workspace RPC and membership revocation", () => {
     const terminalSession = {
       ...createResumedSession("ses-term-revoked", root),
       getStatus: vi.fn(async () => ({
-        model: "xy-code/kimi-for-coding",
+        model: "xy-code/xycode-for-coding",
         thinkingEffort: "off",
         permission: "manual",
       })),
@@ -1854,7 +1854,7 @@ describe("Enterprise workspace RPC and membership revocation", () => {
     const promptErrorSession = {
       ...createResumedSession("ses-prompt-revoked", root),
       getStatus: vi.fn(async () => ({
-        model: "xy-code/kimi-for-coding",
+        model: "xy-code/xycode-for-coding",
         thinkingEffort: "off",
         permission: "manual",
       })),
@@ -1902,7 +1902,7 @@ describe("Enterprise workspace RPC and membership revocation", () => {
       {
         id: "rpc-chat-preflight-revoked",
         method: Methods.StreamChat,
-        params: { content: "hello", model: "xy-code/kimi-for-coding" },
+        params: { content: "hello", model: "xy-code/xycode-for-coding" },
       },
       "view-3",
     );
@@ -2231,7 +2231,7 @@ function createResumedSession(id: string, workDir: string) {
   const summary = {
     id,
     workDir,
-    sessionDir: join("/private/kimi/sessions", id),
+    sessionDir: join("/private/xycode/sessions", id),
     createdAt: 1,
     updatedAt: 2,
     metadata: { vscode_legacy_approval: { yolo: false, afk: false } },

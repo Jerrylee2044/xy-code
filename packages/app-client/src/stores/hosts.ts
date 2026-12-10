@@ -38,7 +38,7 @@ export function hostDefinition(host: AppHost): AppHostDefinition {
   return { host: host.host, identityFile: host.identityFile, remoteBin: host.remoteBin, name: host.name, enabled: host.enabled };
 }
 
-export const useHostsStore = defineStore('kimi.hosts', () => {
+export const useHostsStore = defineStore('xycode.hosts', () => {
   const byId = ref<Record<string, AppHost>>({});
   const loaded = ref(false);
   const connecting = ref<Record<string, boolean>>({});

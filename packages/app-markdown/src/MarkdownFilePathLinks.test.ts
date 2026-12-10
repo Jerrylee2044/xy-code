@@ -120,12 +120,12 @@ describe('Markdown file path links with resolveFilePath', () => {
 
   it('behaves as before without a resolveFilePath prop', async () => {
     const openFile = vi.fn();
-    await render('查看 resources/kimi/kimi-logo-light.svg 了解详情', { openFile });
-    const link = linkWithText('resources/kimi/kimi-logo-light.svg');
-    expect(link.title).toBe('resources/kimi/kimi-logo-light.svg');
+    await render('查看 resources/xycode/xycode-logo-light.svg 了解详情', { openFile });
+    const link = linkWithText('resources/xycode/xycode-logo-light.svg');
+    expect(link.title).toBe('resources/xycode/xycode-logo-light.svg');
     click(link);
     const target = openFile.mock.calls[0]![0] as Target;
-    expect(target.path).toBe('resources/kimi/kimi-logo-light.svg');
+    expect(target.path).toBe('resources/xycode/xycode-logo-light.svg');
     expect(target.assumed).toBeUndefined();
   });
 
@@ -253,13 +253,13 @@ describe('Markdown file path links with resolveFilePath', () => {
   it('prefers the resolveImage prop over the injected resolver', async () => {
     const injected = vi.fn(async (src: string) => src);
     const prop = vi.fn(async (src: string) => `data:image/svg+xml;base64,PHN2Zy8+`);
-    app = createApp({ render: () => h(Markdown, { text: '![logo](resources/kimi/kimi-logo-light.svg)', resolveImage: prop }) });
+    app = createApp({ render: () => h(Markdown, { text: '![logo](resources/xycode/xycode-logo-light.svg)', resolveImage: prop }) });
     app.use(createXYCodeI18n({ locale: 'en' }));
     app.provide(ResolveImageKey, injected);
     app.mount(host);
     await vi.waitFor(async () => {
       await nextTick();
-      expect(prop).toHaveBeenCalledWith('resources/kimi/kimi-logo-light.svg');
+      expect(prop).toHaveBeenCalledWith('resources/xycode/xycode-logo-light.svg');
     });
     expect(injected).not.toHaveBeenCalled();
   });

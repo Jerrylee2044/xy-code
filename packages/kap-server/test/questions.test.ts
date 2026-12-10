@@ -38,7 +38,7 @@ describe('server-v2 /api/v1/sessions/{sid}/interactions (question)', () => {
   let base: string;
 
   beforeAll(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-questions-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-questions-'));
     server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,
       host: '127.0.0.1',

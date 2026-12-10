@@ -181,7 +181,7 @@ describe.skipIf(process.platform === 'win32')('SSH platform detection before exe
   let callsPath: string;
 
   beforeEach(async () => {
-    binDir = await mkdtemp(join(tmpdir(), 'kimi-ssh-probe-'));
+    binDir = await mkdtemp(join(tmpdir(), 'xycode-ssh-probe-'));
     callsPath = join(binDir, 'calls');
     const fakeSsh = join(binDir, 'ssh');
     await writeFile(fakeSsh, `#!${process.execPath}
@@ -237,18 +237,18 @@ if (mode === 'timeout') {
     expect(commands).toHaveLength(mode === 'windows' ? 3 : 2);
     expect(commands[0]).toBe('uname -s');
     if (mode === 'posix') {
-      expect(commands[1]).toBe(`"$HOME"'/.xy-code/bin/kimi' 'exec-server' '--listen' 'stdio'`);
+      expect(commands[1]).toBe(`"$HOME"'/.xy-code/bin/xycode' 'exec-server' '--listen' 'stdio'`);
     } else {
       expect(commands.at(-1)).toMatch(/^powershell .* -EncodedCommand [A-Za-z0-9+/=]+$/);
-      expect(Buffer.from(commands.at(-1)!.split(' ').at(-1)!, 'base64').toString('utf16le')).toContain('/.xy-code/bin/kimi.exe');
+      expect(Buffer.from(commands.at(-1)!.split(' ').at(-1)!, 'base64').toString('utf16le')).toContain('/.xy-code/bin/xycode.exe');
     }
   });
 
   it('keeps a bare executor invocation free of probes', async () => {
     await expect(RemoteSession.connect({
-      environmentId: 'example', launcher: { type: 'ssh', host: 'example.test', remoteBin: 'kimi.exe' },
+      environmentId: 'example', launcher: { type: 'ssh', host: 'example.test', remoteBin: 'xycode.exe' },
     })).rejects.toMatchObject({ kind: 'executor-exit', exitCode: 23 });
-    expect(await calls()).toEqual(['kimi.exe exec-server --listen stdio']);
+    expect(await calls()).toEqual(['xycode.exe exec-server --listen stdio']);
   });
 
   it('stops on authentication failure before probing another shell', async () => {
@@ -270,7 +270,7 @@ if (mode === 'timeout') {
   it('reports unsupported shells without passing remoteBin to a probe', async () => {
     vi.stubEnv('TEST_SSH_MODE', 'unknown');
     await expect(RemoteSession.connect({
-      environmentId: 'example', launcher: { type: 'ssh', host: 'example.test', remoteBin: '/opt/$(printf INJECTED)/kimi' },
+      environmentId: 'example', launcher: { type: 'ssh', host: 'example.test', remoteBin: '/opt/$(printf INJECTED)/xycode' },
     })).rejects.toMatchObject({ kind: 'executor-exit', message: expect.stringContaining('powershell unavailable') });
     const commands = await calls();
     expect(commands).toHaveLength(2);

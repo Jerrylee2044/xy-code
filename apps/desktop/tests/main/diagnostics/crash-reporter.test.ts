@@ -38,7 +38,7 @@ beforeEach(async () => {
   vi.clearAllMocks();
   mocks.version = '1.2.0';
   mocks.isPackaged = true;
-  vi.stubEnv('XY_CODE_HOME', await mkdtemp(join(tmpdir(), 'kimi-crash-home-')));
+  vi.stubEnv('XY_CODE_HOME', await mkdtemp(join(tmpdir(), 'xycode-crash-home-')));
 });
 
 describe('startCrashReporter', () => {
@@ -55,7 +55,7 @@ describe('startCrashReporter', () => {
   it('keeps the folder it started in among the diagnostic roots after XY_CODE_HOME moves', async () => {
     const startupLogs = join(process.env['XY_CODE_HOME']!, 'logs');
     startCrashReporter();
-    const movedHome = await mkdtemp(join(tmpdir(), 'kimi-crash-moved-'));
+    const movedHome = await mkdtemp(join(tmpdir(), 'xycode-crash-moved-'));
     vi.stubEnv('XY_CODE_HOME', movedHome);
     expect(diagnosticRoots()).toEqual(expect.arrayContaining([join(movedHome, 'logs'), startupLogs]));
     expect(diagnosticRoots()[0]).toBe(join(movedHome, 'logs'));

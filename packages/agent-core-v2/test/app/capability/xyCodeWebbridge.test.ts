@@ -15,7 +15,7 @@ import type {
 import type { ResolvedMarketplacePluginInstallOptions } from '#/app/plugin/pluginService';
 import type { IHostProcess, IHostProcessService } from '#/os/interface/hostProcess';
 import {
-  __kimiWebbridgeInternals,
+  __xycodeWebbridgeInternals,
   createXYCodeWebbridgeEntry,
 } from '#/app/capability/entries/xyCodeWebbridge';
 import type { CapabilityEntryContext } from '#/app/capability/entries/context';
@@ -65,7 +65,7 @@ function fakeHostProcess(script?: Array<{ match: string; code: number; stdout?: 
 
 function fakeMarketplace(
   entries: readonly { id: string; version?: string; sha256sum?: string }[] = [
-    { id: 'kimi-browser-extension', version: '1.11.3', sha256sum: '0'.repeat(64) },
+    { id: 'xycode-browser-extension', version: '1.11.3', sha256sum: '0'.repeat(64) },
   ],
 ): IPluginMarketplaceService {
   return {
@@ -197,7 +197,7 @@ function fakeFetch(opts: {
       if (step === 'error' || step === undefined) throw new Error('connection refused');
       return new Response(JSON.stringify(step), { status: 200 });
     }
-    if (u.includes('cdn.kimi.com/webbridge/')) {
+    if (u.includes('cdn.xycode.com/webbridge/')) {
       if (opts.binaryError !== undefined) throw new Error(opts.binaryError);
       const bytes = opts.binary ?? new Uint8Array([1, 2, 3, 4]);
       return new Response(bytes, {
@@ -210,11 +210,11 @@ function fakeFetch(opts: {
   return { fetchImpl };
 }
 
-describe('kimi-webbridge entry', () => {
+describe('xycode-webbridge entry', () => {
   let root: string;
 
   beforeEach(async () => {
-    root = await mkdtemp(path.join(tmpdir(), 'kimi-webbridge-entry-'));
+    root = await mkdtemp(path.join(tmpdir(), 'xycode-webbridge-entry-'));
   });
   afterEach(async () => {
     await rm(root, { recursive: true, force: true });
@@ -224,7 +224,7 @@ describe('kimi-webbridge entry', () => {
     return {
       platform: 'darwin',
       arch: 'arm64',
-      xyCodeHomeDir: path.join(root, 'kimi-home'),
+      xyCodeHomeDir: path.join(root, 'xycode-home'),
       userHomeDir: path.join(root, 'user-home'),
       plugins: fakePlugins([]).service,
       marketplace: fakeMarketplace(),
@@ -234,20 +234,20 @@ describe('kimi-webbridge entry', () => {
   }
 
   it('maps platforms to CDN asset names', () => {
-    const { binaryAssetName } = __kimiWebbridgeInternals;
-    expect(binaryAssetName('darwin', 'arm64')).toBe('kimi-webbridge-darwin-arm64');
-    expect(binaryAssetName('darwin', 'x64')).toBe('kimi-webbridge-darwin-amd64');
-    expect(binaryAssetName('linux', 'arm64')).toBe('kimi-webbridge-linux-arm64');
-    expect(binaryAssetName('linux', 'x64')).toBe('kimi-webbridge-linux-amd64');
-    expect(binaryAssetName('win32', 'x64')).toBe('kimi-webbridge-windows-amd64.exe');
+    const { binaryAssetName } = __xycodeWebbridgeInternals;
+    expect(binaryAssetName('darwin', 'arm64')).toBe('xycode-webbridge-darwin-arm64');
+    expect(binaryAssetName('darwin', 'x64')).toBe('xycode-webbridge-darwin-amd64');
+    expect(binaryAssetName('linux', 'arm64')).toBe('xycode-webbridge-linux-arm64');
+    expect(binaryAssetName('linux', 'x64')).toBe('xycode-webbridge-linux-amd64');
+    expect(binaryAssetName('win32', 'x64')).toBe('xycode-webbridge-windows-amd64.exe');
     expect(binaryAssetName('win32', 'arm64')).toBeUndefined();
     expect(binaryAssetName('freebsd', 'x64')).toBeUndefined();
   });
 
   it('EXDEV fallback replaces the destination without opening it for write', async () => {
-    const { renameAcrossDevicesFallback } = __kimiWebbridgeInternals;
-    const from = path.join(root, 'staging', 'kimi-webbridge');
-    const to = path.join(root, 'bin', 'kimi-webbridge');
+    const { renameAcrossDevicesFallback } = __xycodeWebbridgeInternals;
+    const from = path.join(root, 'staging', 'xycode-webbridge');
+    const to = path.join(root, 'bin', 'xycode-webbridge');
     await mkdir(path.dirname(from), { recursive: true });
     await mkdir(path.dirname(to), { recursive: true });
     await writeFile(from, 'new');
@@ -268,11 +268,11 @@ describe('kimi-webbridge entry', () => {
 
   it('detects a fully installed daemon with extension as soft gate', async () => {
     const userHome = path.join(root, 'user-home');
-    await mkdir(path.join(userHome, '.kimi-webbridge', 'bin'), { recursive: true });
-    const binPath = path.join(userHome, '.kimi-webbridge', 'bin', 'kimi-webbridge');
+    await mkdir(path.join(userHome, '.xycode-webbridge', 'bin'), { recursive: true });
+    const binPath = path.join(userHome, '.xycode-webbridge', 'bin', 'xycode-webbridge');
     await writeFile(binPath, 'bin');
     await chmod(binPath, 0o755);
-    const plugins = fakePlugins([{ id: 'kimi-browser-extension', enabled: true, state: 'ok', version: '1.11.3' }]);
+    const plugins = fakePlugins([{ id: 'xycode-browser-extension', enabled: true, state: 'ok', version: '1.11.3' }]);
     const { fetchImpl } = fakeFetch({
       statusSequence: [{ running: true, version: 'v1.11.3', extension_connected: false }],
     });
@@ -289,13 +289,13 @@ describe('kimi-webbridge entry', () => {
   });
 
   it('backs up standalone skills after refreshing the managed plugin', async () => {
-    const xyCodeHome = path.join(root, 'kimi-home');
+    const xyCodeHome = path.join(root, 'xycode-home');
     const userHome = path.join(root, 'user-home');
-    await mkdir(path.join(xyCodeHome, 'skills', 'kimi-webbridge'), { recursive: true });
-    await writeFile(path.join(xyCodeHome, 'skills', 'kimi-webbridge', 'SKILL.md'), 'old');
-    await mkdir(path.join(userHome, '.agents', 'skills', 'kimi-webbridge'), { recursive: true });
-    await writeFile(path.join(userHome, '.agents', 'skills', 'kimi-webbridge', 'SKILL.md'), 'old');
-    const plugins = fakePlugins([{ id: 'kimi-browser-extension', enabled: true, state: 'ok' }]);
+    await mkdir(path.join(xyCodeHome, 'skills', 'xycode-webbridge'), { recursive: true });
+    await writeFile(path.join(xyCodeHome, 'skills', 'xycode-webbridge', 'SKILL.md'), 'old');
+    await mkdir(path.join(userHome, '.agents', 'skills', 'xycode-webbridge'), { recursive: true });
+    await writeFile(path.join(userHome, '.agents', 'skills', 'xycode-webbridge', 'SKILL.md'), 'old');
+    const plugins = fakePlugins([{ id: 'xycode-browser-extension', enabled: true, state: 'ok' }]);
     const { fetchImpl } = fakeFetch({
       statusSequence: [{ running: true, version: 'v1.11.3', extension_connected: true }],
     });
@@ -306,7 +306,7 @@ describe('kimi-webbridge entry', () => {
     expect(detected.steps.find((step) => step.id === 'standalone-skill-migration')).toEqual({
       id: 'standalone-skill-migration',
       state: 'missing',
-      detail: `${path.join(xyCodeHome, 'skills', 'kimi-webbridge')}, ${path.join(userHome, '.agents', 'skills', 'kimi-webbridge')}`,
+      detail: `${path.join(xyCodeHome, 'skills', 'xycode-webbridge')}, ${path.join(userHome, '.agents', 'skills', 'xycode-webbridge')}`,
       optional: true,
     });
     const reports: string[] = [];
@@ -314,17 +314,17 @@ describe('kimi-webbridge entry', () => {
 
     expect(plugins.installs).toEqual([
       {
-        marketplaceId: 'kimi-browser-extension',
+        marketplaceId: 'xycode-browser-extension',
         expectedVersion: '1.11.3',
         migrateFrom: undefined,
       },
     ]);
     expect(note).toBe('user-skill-migrated');
     expect(reports).toContain('standalone-skill-migration');
-    await expect(access(path.join(xyCodeHome, 'skills', 'kimi-webbridge'))).rejects.toThrow();
-    await expect(access(path.join(userHome, '.agents', 'skills', 'kimi-webbridge'))).rejects.toThrow();
+    await expect(access(path.join(xyCodeHome, 'skills', 'xycode-webbridge'))).rejects.toThrow();
+    await expect(access(path.join(userHome, '.agents', 'skills', 'xycode-webbridge'))).rejects.toThrow();
 
-    const backupDir = path.join(xyCodeHome, 'backups', 'kimi-webbridge-skills');
+    const backupDir = path.join(xyCodeHome, 'backups', 'xycode-webbridge-skills');
     const backups = await readdir(backupDir);
     expect(backups).toHaveLength(1);
     await expect(
@@ -352,12 +352,12 @@ describe('kimi-webbridge entry', () => {
 
     await entry.install((step, percent) => reports.push([step, percent]));
 
-    const binPath = path.join(root, 'user-home', '.kimi-webbridge', 'bin', 'kimi-webbridge');
+    const binPath = path.join(root, 'user-home', '.xycode-webbridge', 'bin', 'xycode-webbridge');
     await access(binPath);
     expect(host.calls.map((c) => `${c.command} ${c.args.join(' ')}`)).toEqual([`${binPath} start`]);
     expect(plugins.installs).toEqual([
       {
-        marketplaceId: 'kimi-browser-extension',
+        marketplaceId: 'xycode-browser-extension',
         expectedVersion: '1.11.3',
         migrateFrom: undefined,
       },
@@ -376,7 +376,7 @@ describe('kimi-webbridge entry', () => {
     const entry = createXYCodeWebbridgeEntry(
       makeCtx({
         plugins: plugins.service,
-        marketplace: fakeMarketplace([{ id: 'kimi-browser-extension', version: '9.8.7' }]),
+        marketplace: fakeMarketplace([{ id: 'xycode-browser-extension', version: '9.8.7' }]),
         hostProcess: host.service,
         fetchImpl,
       }),
@@ -386,7 +386,7 @@ describe('kimi-webbridge entry', () => {
 
     expect(plugins.installs).toEqual([
       {
-        marketplaceId: 'kimi-browser-extension',
+        marketplaceId: 'xycode-browser-extension',
         expectedVersion: '9.8.7',
         migrateFrom: undefined,
       },
@@ -416,9 +416,9 @@ describe('kimi-webbridge entry', () => {
 
     expect(plugins.installOptions).toHaveLength(1);
     expect(plugins.installOptions[0]?.resolved).toMatchObject({
-      source: expect.stringContaining('plugins/official/kimi-webbridge.zip'),
+      source: expect.stringContaining('plugins/official/xycode-webbridge.zip'),
       sha256sum: undefined,
-      expectedPluginId: 'kimi-browser-extension',
+      expectedPluginId: 'xycode-browser-extension',
     });
   });
 
@@ -445,8 +445,8 @@ describe('kimi-webbridge entry', () => {
     await entry.install(() => {});
 
     expect(plugins.installOptions[0]?.resolved).toMatchObject({
-      source: expect.stringContaining('plugins/official/kimi-webbridge.zip'),
-      expectedPluginId: 'kimi-browser-extension',
+      source: expect.stringContaining('plugins/official/xycode-webbridge.zip'),
+      expectedPluginId: 'xycode-browser-extension',
     });
   });
 
@@ -467,11 +467,11 @@ describe('kimi-webbridge entry', () => {
 
   it('reinstalls the latest binary and plugin for a ready capability', async () => {
     const userHome = path.join(root, 'user-home');
-    await mkdir(path.join(userHome, '.kimi-webbridge', 'bin'), { recursive: true });
-    const binPath = path.join(userHome, '.kimi-webbridge', 'bin', 'kimi-webbridge');
+    await mkdir(path.join(userHome, '.xycode-webbridge', 'bin'), { recursive: true });
+    const binPath = path.join(userHome, '.xycode-webbridge', 'bin', 'xycode-webbridge');
     await writeFile(binPath, 'old-bin');
     await chmod(binPath, 0o755);
-    const plugins = fakePlugins([{ id: 'kimi-browser-extension', enabled: true, state: 'ok', version: '1.11.3' }]);
+    const plugins = fakePlugins([{ id: 'xycode-browser-extension', enabled: true, state: 'ok', version: '1.11.3' }]);
     const host = fakeHostProcess();
     const { fetchImpl } = fakeFetch({
       statusSequence: [{ running: true, version: 'v1.11.3', extension_connected: true }],
@@ -489,7 +489,7 @@ describe('kimi-webbridge entry', () => {
     expect(host.calls).toEqual([]);
     expect(plugins.installs).toEqual([
       {
-        marketplaceId: 'kimi-browser-extension',
+        marketplaceId: 'xycode-browser-extension',
         expectedVersion: '1.11.3',
         migrateFrom: undefined,
       },
@@ -499,11 +499,11 @@ describe('kimi-webbridge entry', () => {
 
   it('asks before replacing a running Windows daemon binary', async () => {
     const userHome = path.join(root, 'user-home');
-    await mkdir(path.join(userHome, '.kimi-webbridge', 'bin'), { recursive: true });
-    const binPath = path.join(userHome, '.kimi-webbridge', 'bin', 'kimi-webbridge.exe');
+    await mkdir(path.join(userHome, '.xycode-webbridge', 'bin'), { recursive: true });
+    const binPath = path.join(userHome, '.xycode-webbridge', 'bin', 'xycode-webbridge.exe');
     await writeFile(binPath, 'old-bin');
     const plugins = fakePlugins([
-      { id: 'kimi-browser-extension', enabled: true, state: 'ok', version: '1.11.3' },
+      { id: 'xycode-browser-extension', enabled: true, state: 'ok', version: '1.11.3' },
     ]);
     const host = fakeHostProcess();
     const { fetchImpl } = fakeFetch({
@@ -522,11 +522,11 @@ describe('kimi-webbridge entry', () => {
 
   it('continues a confirmed Windows update after the daemon has already stopped', async () => {
     const userHome = path.join(root, 'user-home');
-    await mkdir(path.join(userHome, '.kimi-webbridge', 'bin'), { recursive: true });
-    const binPath = path.join(userHome, '.kimi-webbridge', 'bin', 'kimi-webbridge.exe');
+    await mkdir(path.join(userHome, '.xycode-webbridge', 'bin'), { recursive: true });
+    const binPath = path.join(userHome, '.xycode-webbridge', 'bin', 'xycode-webbridge.exe');
     await writeFile(binPath, 'old-bin');
     const plugins = fakePlugins([
-      { id: 'kimi-browser-extension', enabled: true, state: 'ok', version: '1.11.3' },
+      { id: 'xycode-browser-extension', enabled: true, state: 'ok', version: '1.11.3' },
     ]);
     const host = fakeHostProcess();
     const { fetchImpl } = fakeFetch({
@@ -553,9 +553,9 @@ describe('kimi-webbridge entry', () => {
 
   it('installs a missing managed Windows binary without stopping an external daemon', async () => {
     const userHome = path.join(root, 'user-home');
-    const binPath = path.join(userHome, '.kimi-webbridge', 'bin', 'kimi-webbridge.exe');
+    const binPath = path.join(userHome, '.xycode-webbridge', 'bin', 'xycode-webbridge.exe');
     const plugins = fakePlugins([
-      { id: 'kimi-browser-extension', enabled: true, state: 'ok', version: '1.11.3' },
+      { id: 'xycode-browser-extension', enabled: true, state: 'ok', version: '1.11.3' },
     ]);
     const host = fakeHostProcess();
     const { fetchImpl } = fakeFetch({
@@ -577,11 +577,11 @@ describe('kimi-webbridge entry', () => {
 
   it('stops and restarts a running Windows daemon around a confirmed binary update', async () => {
     const userHome = path.join(root, 'user-home');
-    await mkdir(path.join(userHome, '.kimi-webbridge', 'bin'), { recursive: true });
-    const binPath = path.join(userHome, '.kimi-webbridge', 'bin', 'kimi-webbridge.exe');
+    await mkdir(path.join(userHome, '.xycode-webbridge', 'bin'), { recursive: true });
+    const binPath = path.join(userHome, '.xycode-webbridge', 'bin', 'xycode-webbridge.exe');
     await writeFile(binPath, 'old-bin');
     const plugins = fakePlugins([
-      { id: 'kimi-browser-extension', enabled: true, state: 'ok', version: '1.11.3' },
+      { id: 'xycode-browser-extension', enabled: true, state: 'ok', version: '1.11.3' },
     ]);
     const host = fakeHostProcess();
     const { fetchImpl } = fakeFetch({
@@ -613,11 +613,11 @@ describe('kimi-webbridge entry', () => {
 
   it('rechecks an indeterminate status response before replacing the binary', async () => {
     const userHome = path.join(root, 'user-home');
-    await mkdir(path.join(userHome, '.kimi-webbridge', 'bin'), { recursive: true });
-    const binPath = path.join(userHome, '.kimi-webbridge', 'bin', 'kimi-webbridge.exe');
+    await mkdir(path.join(userHome, '.xycode-webbridge', 'bin'), { recursive: true });
+    const binPath = path.join(userHome, '.xycode-webbridge', 'bin', 'xycode-webbridge.exe');
     await writeFile(binPath, 'old-bin');
     const plugins = fakePlugins([
-      { id: 'kimi-browser-extension', enabled: true, state: 'ok', version: '1.11.3' },
+      { id: 'xycode-browser-extension', enabled: true, state: 'ok', version: '1.11.3' },
     ]);
     const host = fakeHostProcess();
     const { fetchImpl } = fakeFetch({
@@ -649,11 +649,11 @@ describe('kimi-webbridge entry', () => {
 
   it('keeps the running daemon untouched when the binary download fails', async () => {
     const userHome = path.join(root, 'user-home');
-    await mkdir(path.join(userHome, '.kimi-webbridge', 'bin'), { recursive: true });
-    const binPath = path.join(userHome, '.kimi-webbridge', 'bin', 'kimi-webbridge.exe');
+    await mkdir(path.join(userHome, '.xycode-webbridge', 'bin'), { recursive: true });
+    const binPath = path.join(userHome, '.xycode-webbridge', 'bin', 'xycode-webbridge.exe');
     await writeFile(binPath, 'old-bin');
     const plugins = fakePlugins([
-      { id: 'kimi-browser-extension', enabled: true, state: 'ok', version: '1.11.3' },
+      { id: 'xycode-browser-extension', enabled: true, state: 'ok', version: '1.11.3' },
     ]);
     const host = fakeHostProcess();
     const { fetchImpl } = fakeFetch({
@@ -674,11 +674,11 @@ describe('kimi-webbridge entry', () => {
 
   it('preserves the backup when replacement and restoration both fail', async () => {
     const userHome = path.join(root, 'user-home');
-    const binPath = path.join(userHome, '.kimi-webbridge', 'bin', 'kimi-webbridge.exe');
+    const binPath = path.join(userHome, '.xycode-webbridge', 'bin', 'xycode-webbridge.exe');
     await mkdir(path.dirname(binPath), { recursive: true });
     await writeFile(binPath, 'old-bin');
     const plugins = fakePlugins([
-      { id: 'kimi-browser-extension', enabled: true, state: 'ok', version: '1.11.3' },
+      { id: 'xycode-browser-extension', enabled: true, state: 'ok', version: '1.11.3' },
     ]);
     const host = fakeHostProcess();
     const { fetchImpl } = fakeFetch({
@@ -709,11 +709,11 @@ describe('kimi-webbridge entry', () => {
 
   it('restores the previous binary when the replacement daemon cannot start', async () => {
     const userHome = path.join(root, 'user-home');
-    const binPath = path.join(userHome, '.kimi-webbridge', 'bin', 'kimi-webbridge.exe');
+    const binPath = path.join(userHome, '.xycode-webbridge', 'bin', 'xycode-webbridge.exe');
     await mkdir(path.dirname(binPath), { recursive: true });
     await writeFile(binPath, 'old-bin');
     const plugins = fakePlugins([
-      { id: 'kimi-browser-extension', enabled: true, state: 'ok', version: '1.11.3' },
+      { id: 'xycode-browser-extension', enabled: true, state: 'ok', version: '1.11.3' },
     ]);
     const host = fakeHostProcess([{ match: ' start', code: 1, stderr: 'broken binary' }]);
     const { fetchImpl } = fakeFetch({
@@ -730,7 +730,7 @@ describe('kimi-webbridge entry', () => {
     );
 
     await expect(entry.install(() => {}, { stopRunningProcesses: true })).rejects.toThrow(
-      'kimi-webbridge start failed: broken binary',
+      'xycode-webbridge start failed: broken binary',
     );
 
     expect(host.calls.map((call) => `${call.command} ${call.args.join(' ')}`)).toEqual([
@@ -744,8 +744,8 @@ describe('kimi-webbridge entry', () => {
 
   it('does not require process confirmation for a Windows plugin-only repair', async () => {
     const userHome = path.join(root, 'user-home');
-    await mkdir(path.join(userHome, '.kimi-webbridge', 'bin'), { recursive: true });
-    const binPath = path.join(userHome, '.kimi-webbridge', 'bin', 'kimi-webbridge.exe');
+    await mkdir(path.join(userHome, '.xycode-webbridge', 'bin'), { recursive: true });
+    const binPath = path.join(userHome, '.xycode-webbridge', 'bin', 'xycode-webbridge.exe');
     await writeFile(binPath, 'bin');
     const plugins = fakePlugins([]);
     const host = fakeHostProcess();
@@ -764,8 +764,8 @@ describe('kimi-webbridge entry', () => {
 
   it('resumes partial setup without repeating completed runtime layers', async () => {
     const userHome = path.join(root, 'user-home');
-    await mkdir(path.join(userHome, '.kimi-webbridge', 'bin'), { recursive: true });
-    const binPath = path.join(userHome, '.kimi-webbridge', 'bin', 'kimi-webbridge');
+    await mkdir(path.join(userHome, '.xycode-webbridge', 'bin'), { recursive: true });
+    const binPath = path.join(userHome, '.xycode-webbridge', 'bin', 'xycode-webbridge');
     await writeFile(binPath, 'bin');
     await chmod(binPath, 0o755);
     const plugins = fakePlugins([]);
@@ -787,12 +787,12 @@ describe('kimi-webbridge entry', () => {
 
   it('refreshes the wiring plugin when daemon recovery is the only missing layer', async () => {
     const userHome = path.join(root, 'user-home');
-    await mkdir(path.join(userHome, '.kimi-webbridge', 'bin'), { recursive: true });
-    const binPath = path.join(userHome, '.kimi-webbridge', 'bin', 'kimi-webbridge');
+    await mkdir(path.join(userHome, '.xycode-webbridge', 'bin'), { recursive: true });
+    const binPath = path.join(userHome, '.xycode-webbridge', 'bin', 'xycode-webbridge');
     await writeFile(binPath, 'bin');
     await chmod(binPath, 0o755);
     const plugins = fakePlugins([
-      { id: 'kimi-browser-extension', enabled: true, state: 'ok', version: '1.11.3' },
+      { id: 'xycode-browser-extension', enabled: true, state: 'ok', version: '1.11.3' },
     ]);
     const host = fakeHostProcess();
     const { fetchImpl } = fakeFetch({
@@ -810,7 +810,7 @@ describe('kimi-webbridge entry', () => {
 
     expect(plugins.installs).toEqual([
       {
-        marketplaceId: 'kimi-browser-extension',
+        marketplaceId: 'xycode-browser-extension',
         expectedVersion: '1.11.3',
         migrateFrom: undefined,
       },
@@ -830,8 +830,8 @@ describe('kimi-webbridge entry', () => {
   });
   it.skipIf(process.platform === 'win32')('treats a non-executable leftover binary as missing and re-downloads it', async () => {
     const userHome = path.join(root, 'user-home');
-    await mkdir(path.join(userHome, '.kimi-webbridge', 'bin'), { recursive: true });
-    const binPath = path.join(userHome, '.kimi-webbridge', 'bin', 'kimi-webbridge');
+    await mkdir(path.join(userHome, '.xycode-webbridge', 'bin'), { recursive: true });
+    const binPath = path.join(userHome, '.xycode-webbridge', 'bin', 'xycode-webbridge');
     await writeFile(binPath, 'stale');
     await chmod(binPath, 0o644);
     const plugins = fakePlugins([]);
@@ -856,7 +856,7 @@ describe('kimi-webbridge entry', () => {
 
   it('re-enables a previously disabled wiring plugin during setup', async () => {
     const plugins = fakePlugins([
-      { id: 'kimi-browser-extension', enabled: false, state: 'ok', version: '1.11.3' },
+      { id: 'xycode-browser-extension', enabled: false, state: 'ok', version: '1.11.3' },
     ]);
     const { fetchImpl } = fakeFetch({
       statusSequence: [{ running: true, version: 'v1.11.3', extension_connected: true }],
@@ -864,13 +864,13 @@ describe('kimi-webbridge entry', () => {
     const entry = createXYCodeWebbridgeEntry(makeCtx({ plugins: plugins.service, fetchImpl }));
 
     await entry.install(() => {});
-    expect(plugins.enabledCalls).toEqual([{ id: 'kimi-browser-extension', enabled: true }]);
+    expect(plugins.enabledCalls).toEqual([{ id: 'xycode-browser-extension', enabled: true }]);
   });
 
   it('keeps the capability id while using the canonical wiring plugin id', () => {
     const entry = createXYCodeWebbridgeEntry(makeCtx());
-    expect(entry.id).toBe('kimi-webbridge');
-    expect(entry.pluginId).toBe('kimi-browser-extension');
+    expect(entry.id).toBe('xycode-webbridge');
+    expect(entry.pluginId).toBe('xycode-browser-extension');
   });
 
   it('detects legacy wiring and prefers the canonical plugin when both exist', async () => {
@@ -878,7 +878,7 @@ describe('kimi-webbridge entry', () => {
       statusSequence: [{ running: true, version: 'v1.11.3', extension_connected: true }],
     });
     const legacyPlugins = fakePlugins([
-      { id: 'kimi-webbridge', enabled: true, state: 'ok', version: '1.0.0' },
+      { id: 'xycode-webbridge', enabled: true, state: 'ok', version: '1.0.0' },
     ]);
     const legacyEntry = createXYCodeWebbridgeEntry(
       makeCtx({ plugins: legacyPlugins.service, fetchImpl }),
@@ -892,8 +892,8 @@ describe('kimi-webbridge entry', () => {
     });
 
     const bothPlugins = fakePlugins([
-      { id: 'kimi-webbridge', enabled: true, state: 'ok', version: '1.0.0' },
-      { id: 'kimi-browser-extension', enabled: true, state: 'ok', version: '1.11.3' },
+      { id: 'xycode-webbridge', enabled: true, state: 'ok', version: '1.0.0' },
+      { id: 'xycode-browser-extension', enabled: true, state: 'ok', version: '1.11.3' },
     ]);
     const bothEntry = createXYCodeWebbridgeEntry(
       makeCtx({ plugins: bothPlugins.service, fetchImpl }),
@@ -909,7 +909,7 @@ describe('kimi-webbridge entry', () => {
 
   it('migrates the legacy plugin through marketplace installation', async () => {
     const plugins = fakePlugins([
-      { id: 'kimi-webbridge', enabled: true, state: 'ok', version: '1.0.0' },
+      { id: 'xycode-webbridge', enabled: true, state: 'ok', version: '1.0.0' },
     ]);
     const { fetchImpl } = fakeFetch({
       statusSequence: [{ running: true, version: 'v1.11.3', extension_connected: true }],
@@ -920,28 +920,28 @@ describe('kimi-webbridge entry', () => {
 
     expect(plugins.installs).toEqual([
       {
-        marketplaceId: 'kimi-browser-extension',
+        marketplaceId: 'xycode-browser-extension',
         expectedVersion: '1.11.3',
-        migrateFrom: 'kimi-webbridge',
+        migrateFrom: 'xycode-webbridge',
       },
     ]);
     expect(plugins.installOptions[0]).toMatchObject({
-      requiredSkill: 'kimi-webbridge',
+      requiredSkill: 'xycode-webbridge',
       resolved: {
         version: '1.11.3',
-        catalogId: 'kimi-browser-extension',
-        expectedPluginId: 'kimi-browser-extension',
+        catalogId: 'xycode-browser-extension',
+        expectedPluginId: 'xycode-browser-extension',
       },
     });
     const installed = await plugins.service.listPlugins();
-    expect(installed.map((plugin) => plugin.id)).toEqual(['kimi-browser-extension']);
+    expect(installed.map((plugin) => plugin.id)).toEqual(['xycode-browser-extension']);
     expect(installed[0]).toMatchObject({ enabled: true, version: '1.11.3' });
   });
 
   it('leaves only the canonical plugin when legacy and canonical records both exist', async () => {
     const plugins = fakePlugins([
-      { id: 'kimi-webbridge', enabled: false, state: 'ok', version: '1.0.0' },
-      { id: 'kimi-browser-extension', enabled: true, state: 'ok', version: '1.11.2' },
+      { id: 'xycode-webbridge', enabled: false, state: 'ok', version: '1.0.0' },
+      { id: 'xycode-browser-extension', enabled: true, state: 'ok', version: '1.11.2' },
     ]);
     const { fetchImpl } = fakeFetch({
       statusSequence: [{ running: true, version: 'v1.11.3', extension_connected: true }],
@@ -952,19 +952,19 @@ describe('kimi-webbridge entry', () => {
 
     expect(plugins.installs).toEqual([
       {
-        marketplaceId: 'kimi-browser-extension',
+        marketplaceId: 'xycode-browser-extension',
         expectedVersion: '1.11.3',
-        migrateFrom: 'kimi-webbridge',
+        migrateFrom: 'xycode-webbridge',
       },
     ]);
     const installed = await plugins.service.listPlugins();
-    expect(installed.map((plugin) => plugin.id)).toEqual(['kimi-browser-extension']);
+    expect(installed.map((plugin) => plugin.id)).toEqual(['xycode-browser-extension']);
     expect(installed[0]).toMatchObject({ enabled: true, version: '1.11.3' });
   });
 
   it('keeps the legacy plugin and runtime untouched when the canonical marketplace entry is missing', async () => {
     const plugins = fakePlugins([
-      { id: 'kimi-webbridge', enabled: true, state: 'ok', version: '1.0.0' },
+      { id: 'xycode-webbridge', enabled: true, state: 'ok', version: '1.0.0' },
     ]);
     const host = fakeHostProcess();
     const { fetchImpl } = fakeFetch({
@@ -980,15 +980,15 @@ describe('kimi-webbridge entry', () => {
     );
 
     await expect(entry.install(() => {})).rejects.toThrow(
-      'Marketplace plugin "kimi-browser-extension" was not found in the current catalog',
+      'Marketplace plugin "xycode-browser-extension" was not found in the current catalog',
     );
     expect(plugins.installs).toEqual([]);
     expect(host.calls).toEqual([]);
     await expect(
-      access(path.join(root, 'user-home', '.kimi-webbridge', 'bin', 'kimi-webbridge')),
+      access(path.join(root, 'user-home', '.xycode-webbridge', 'bin', 'xycode-webbridge')),
     ).rejects.toThrow();
     await expect(plugins.service.listPlugins()).resolves.toMatchObject([
-      { id: 'kimi-webbridge', enabled: true, state: 'ok', version: '1.0.0' },
+      { id: 'xycode-webbridge', enabled: true, state: 'ok', version: '1.0.0' },
     ]);
   });
 
@@ -1001,25 +1001,25 @@ describe('kimi-webbridge entry', () => {
     const entry = createXYCodeWebbridgeEntry(
       makeCtx({
         plugins: plugins.service,
-        marketplace: fakeMarketplace([{ id: 'kimi-browser-extension' }]),
+        marketplace: fakeMarketplace([{ id: 'xycode-browser-extension' }]),
         hostProcess: host.service,
         fetchImpl,
       }),
     );
 
     await expect(entry.install(() => {})).rejects.toThrow(
-      'Marketplace plugin "kimi-browser-extension" has no version in the current catalog',
+      'Marketplace plugin "xycode-browser-extension" has no version in the current catalog',
     );
     expect(plugins.installs).toEqual([]);
     expect(host.calls).toEqual([]);
     await expect(
-      access(path.join(root, 'user-home', '.kimi-webbridge', 'bin', 'kimi-webbridge')),
+      access(path.join(root, 'user-home', '.xycode-webbridge', 'bin', 'xycode-webbridge')),
     ).rejects.toThrow();
   });
 
   it('fails without binary or daemon side effects when marketplace resolution fails', async () => {
     const plugins = fakePlugins([
-      { id: 'kimi-webbridge', enabled: true, state: 'ok', version: '1.0.0' },
+      { id: 'xycode-webbridge', enabled: true, state: 'ok', version: '1.0.0' },
     ]);
     const host = fakeHostProcess();
     const marketplace = fakeMarketplace();
@@ -1042,10 +1042,10 @@ describe('kimi-webbridge entry', () => {
     expect(plugins.installs).toEqual([]);
     expect(host.calls).toEqual([]);
     await expect(
-      access(path.join(root, 'user-home', '.kimi-webbridge', 'bin', 'kimi-webbridge')),
+      access(path.join(root, 'user-home', '.xycode-webbridge', 'bin', 'xycode-webbridge')),
     ).rejects.toThrow();
     await expect(plugins.service.listPlugins()).resolves.toMatchObject([
-      { id: 'kimi-webbridge', enabled: true, state: 'ok', version: '1.0.0' },
+      { id: 'xycode-webbridge', enabled: true, state: 'ok', version: '1.0.0' },
     ]);
   });
 });

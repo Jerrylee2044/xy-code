@@ -16,7 +16,7 @@
         "${workspaceFolder}/../../.tmp/vscode-extension-dev/workspace"
       ],
       "env": {
-        "XY_CODE_HOME": "${workspaceFolder}/../../.tmp/vscode-extension-dev/kimi-home"
+        "XY_CODE_HOME": "${workspaceFolder}/../../.tmp/vscode-extension-dev/xycode-home"
       },
       "outFiles": ["${workspaceFolder}/dist/**/*.js", "${workspaceFolder}/dist/**/*.mjs"],
       "sourceMaps": true,

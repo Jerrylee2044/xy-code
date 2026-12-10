@@ -57,7 +57,7 @@ selfTest('switchModel', {
       run: async ({ product, model, configure }) => {
         await configure((config) => ({
           ...config,
-          providers: { ...config.providers, other: { type: 'kimi', baseUrl: model.baseUrl, apiKey: 'sk-other' } },
+          providers: { ...config.providers, other: { type: 'xycode', baseUrl: model.baseUrl, apiKey: 'sk-other' } },
           models: { ...config.models, other: { provider: 'other', model: 'other-model', maxContextSize: 262_144, displayName: 'Other Model' } },
         }));
         await product.restart();

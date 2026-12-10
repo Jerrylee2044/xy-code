@@ -63,25 +63,25 @@ describe('refreshProviderModels', () => {
     const config: ManagedXYCodeConfigShape = {
       providers: {
         [XY_CODE_PROVIDER_NAME]: {
-          type: 'kimi',
+          type: 'xycode',
           baseUrl: configuredBaseUrl,
           apiKey: '',
           oauth: {
             storage: 'file',
             key: configuredOauthKey,
-            oauthHost: 'https://auth.kimi.com',
+            oauthHost: 'https://auth.xycode.com',
           },
         },
       },
       models: {
-        'xy-code/kimi-for-coding': {
+        'xy-code/xycode-for-coding': {
           provider: XY_CODE_PROVIDER_NAME,
-          model: 'kimi-for-coding',
+          model: 'xycode-for-coding',
           maxContextSize: 262144,
           capabilities: ['thinking', 'tool_use'],
         },
       },
-      defaultModel: 'xy-code/kimi-for-coding',
+      defaultModel: 'xy-code/xycode-for-coding',
       telemetry: true,
     };
     vi.stubEnv('XY_CODE_BASE_URL', envBaseUrl);
@@ -97,7 +97,7 @@ describe('refreshProviderModels', () => {
         JSON.stringify({
           data: [
             {
-              id: 'kimi-for-coding',
+              id: 'xycode-for-coding',
               limit: { context: 262144 },
               reasoning: { type: 'both' },
             },
@@ -127,7 +127,7 @@ describe('refreshProviderModels', () => {
     const config: ManagedXYCodeConfigShape = {
       providers: {
         [XY_CODE_PROVIDER_NAME]: {
-          type: 'kimi',
+          type: 'xycode',
           baseUrl,
           apiKey: '',
           oauth: {
@@ -143,9 +143,9 @@ describe('refreshProviderModels', () => {
         },
       },
       models: {
-        'xy-code/kimi-for-coding': {
+        'xy-code/xycode-for-coding': {
           provider: XY_CODE_PROVIDER_NAME,
-          model: 'kimi-for-coding',
+          model: 'xycode-for-coding',
           maxContextSize: 262144,
           capabilities: ['thinking', 'tool_use'],
           displayName: 'Old XYCode',
@@ -158,7 +158,7 @@ describe('refreshProviderModels', () => {
           displayName: 'Custom M1',
         },
       },
-      defaultModel: 'xy-code/kimi-for-coding',
+      defaultModel: 'xy-code/xycode-for-coding',
       telemetry: true,
     };
     const host = makeRefreshHost(config);
@@ -170,7 +170,7 @@ describe('refreshProviderModels', () => {
         JSON.stringify({
           data: [
             {
-              id: 'kimi-for-coding',
+              id: 'xycode-for-coding',
               limit: { context: 262144 },
               reasoning: { type: 'both' },
               display_name: 'Fresh XYCode',
@@ -203,7 +203,7 @@ describe('refreshProviderModels', () => {
     ]);
     expect(result.unchanged).toEqual([]);
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    expect(host.current().models?.['xy-code/kimi-for-coding']?.displayName).toBe('Fresh XYCode');
+    expect(host.current().models?.['xy-code/xycode-for-coding']?.displayName).toBe('Fresh XYCode');
     expect(host.current().models?.['custom/m1']?.displayName).toBe('Custom M1');
   });
 
@@ -942,20 +942,20 @@ describe('refreshProviderModels', () => {
     const host = makeRefreshHost({
       providers: {
         [XY_CODE_PROVIDER_NAME]: {
-          type: 'kimi',
+          type: 'xycode',
           apiKey: '',
           oauth: { storage: 'file', key: 'oauth/xy-code' },
         },
       },
       models: {
-        'xy-code/kimi-deep-coder': {
+        'xy-code/xycode-deep-coder': {
           provider: XY_CODE_PROVIDER_NAME,
-          model: 'kimi-deep-coder',
+          model: 'xycode-deep-coder',
           maxContextSize: 262144,
           capabilities: ['thinking', 'tool_use'],
         },
       },
-      defaultModel: 'xy-code/kimi-deep-coder',
+      defaultModel: 'xy-code/xycode-deep-coder',
       thinking: { enabled: false },
       telemetry: true,
     } as unknown as ManagedXYCodeConfigShape);
@@ -966,7 +966,7 @@ describe('refreshProviderModels', () => {
           JSON.stringify({
             data: [
               {
-                id: 'kimi-deep-coder',
+                id: 'xycode-deep-coder',
                 limit: { context: 262144 },
                 reasoning: { type: 'only' },
               },
@@ -985,12 +985,12 @@ describe('refreshProviderModels', () => {
     });
 
     expect(result.failed).toEqual([]);
-    expect(host.current().models?.['xy-code/kimi-deep-coder']?.capabilities).toEqual([
+    expect(host.current().models?.['xy-code/xycode-deep-coder']?.capabilities).toEqual([
       'thinking',
       'always_thinking',
       'tool_use',
     ]);
-    expect(host.current().defaultModel).toBe('xy-code/kimi-deep-coder');
+    expect(host.current().defaultModel).toBe('xy-code/xycode-deep-coder');
     expect(host.current().thinking?.enabled).toBe(true);
   });
 
@@ -998,37 +998,37 @@ describe('refreshProviderModels', () => {
     const baseUrl = 'https://api.managed.example.test/coding/v1';
     vi.stubEnv('XY_CODE_BASE_URL', baseUrl);
     const userAliasModel = {
-      provider: 'my-kimi',
-      model: 'kimi-for-coding',
+      provider: 'my-xycode',
+      model: 'xycode-for-coding',
       maxContextSize: 131072,
       capabilities: ['tool_use'],
       displayName: 'My Coding',
     };
     const host = makeRefreshHost({
       providers: {
-        'my-kimi': {
-          type: 'kimi',
+        'my-xycode': {
+          type: 'xycode',
           baseUrl,
           apiKey: 'sk-distributed-key',
         },
       },
       models: {
-        'my-kimi/kimi-for-coding': {
-          provider: 'my-kimi',
-          model: 'kimi-for-coding',
+        'my-xycode/xycode-for-coding': {
+          provider: 'my-xycode',
+          model: 'xycode-for-coding',
           maxContextSize: 262144,
           capabilities: ['tool_use'],
           displayName: 'Old XYCode',
         },
-        'my-kimi/kimi-old': {
-          provider: 'my-kimi',
-          model: 'kimi-old',
+        'my-xycode/xycode-old': {
+          provider: 'my-xycode',
+          model: 'xycode-old',
           maxContextSize: 131072,
           capabilities: ['tool_use'],
         },
         'my-fav': userAliasModel,
       },
-      defaultModel: 'my-kimi/kimi-for-coding',
+      defaultModel: 'my-xycode/xycode-for-coding',
       telemetry: true,
     } as unknown as ManagedXYCodeConfigShape);
 
@@ -1039,12 +1039,12 @@ describe('refreshProviderModels', () => {
         JSON.stringify({
           data: [
             {
-              id: 'kimi-for-coding',
+              id: 'xycode-for-coding',
               limit: { context: 262144 },
               reasoning: { type: 'both' },
               display_name: 'Fresh XYCode',
             },
-            { id: 'kimi-k2', limit: { context: 131072 } },
+            { id: 'xycode-k2', limit: { context: 131072 } },
           ],
         }),
         { status: 200, headers: { 'Content-Type': 'application/json' } },
@@ -1061,22 +1061,22 @@ describe('refreshProviderModels', () => {
 
     expect(result.failed).toEqual([]);
     expect(result.changed).toEqual([
-      { providerId: 'my-kimi', providerName: 'my-kimi', added: 1, removed: 1 },
+      { providerId: 'my-xycode', providerName: 'my-xycode', added: 1, removed: 1 },
     ]);
-    expect(host.current().providers['my-kimi']).toEqual({
-      type: 'kimi',
+    expect(host.current().providers['my-xycode']).toEqual({
+      type: 'xycode',
       baseUrl,
       apiKey: 'sk-distributed-key',
     });
-    expect(host.current().models?.['my-kimi/kimi-for-coding']?.displayName).toBe('Fresh XYCode');
-    expect(host.current().models?.['my-kimi/kimi-for-coding']?.capabilities).toEqual([
+    expect(host.current().models?.['my-xycode/xycode-for-coding']?.displayName).toBe('Fresh XYCode');
+    expect(host.current().models?.['my-xycode/xycode-for-coding']?.capabilities).toEqual([
       'thinking',
       'tool_use',
     ]);
-    expect(host.current().models?.['my-kimi/kimi-k2']).toBeDefined();
-    expect(host.current().models?.['my-kimi/kimi-old']).toBeUndefined();
+    expect(host.current().models?.['my-xycode/xycode-k2']).toBeDefined();
+    expect(host.current().models?.['my-xycode/xycode-old']).toBeUndefined();
     expect(host.current().models?.['my-fav']).toEqual(userAliasModel);
-    expect(host.current().defaultModel).toBe('my-kimi/kimi-for-coding');
+    expect(host.current().defaultModel).toBe('my-xycode/xycode-for-coding');
   });
 
   it('resolves the API key from the provider env sub-table when api_key is empty', async () => {
@@ -1084,17 +1084,17 @@ describe('refreshProviderModels', () => {
     vi.stubEnv('XY_CODE_BASE_URL', baseUrl);
     const host = makeRefreshHost({
       providers: {
-        'my-kimi': {
-          type: 'kimi',
+        'my-xycode': {
+          type: 'xycode',
           baseUrl,
           apiKey: '',
           env: { XY_CODE_API_KEY: 'sk-env-key' },
         },
       },
       models: {
-        'my-kimi/kimi-for-coding': {
-          provider: 'my-kimi',
-          model: 'kimi-for-coding',
+        'my-xycode/xycode-for-coding': {
+          provider: 'my-xycode',
+          model: 'xycode-for-coding',
           maxContextSize: 262144,
           capabilities: ['thinking', 'tool_use'],
         },
@@ -1108,7 +1108,7 @@ describe('refreshProviderModels', () => {
       return new Response(
         JSON.stringify({
           data: [
-            { id: 'kimi-for-coding', limit: { context: 262144 }, reasoning: { type: 'both' } },
+            { id: 'xycode-for-coding', limit: { context: 262144 }, reasoning: { type: 'both' } },
           ],
         }),
         { status: 200, headers: { 'Content-Type': 'application/json' } },
@@ -1124,7 +1124,7 @@ describe('refreshProviderModels', () => {
     });
 
     expect(result.failed).toEqual([]);
-    expect(result.unchanged).toEqual(['my-kimi']);
+    expect(result.unchanged).toEqual(['my-xycode']);
     expect(host.setConfig).not.toHaveBeenCalled();
   });
 
@@ -1132,8 +1132,8 @@ describe('refreshProviderModels', () => {
     vi.stubEnv('XY_CODE_BASE_URL', 'https://api.managed.example.test/coding/v1');
     const host = makeRefreshHost({
       providers: {
-        'my-kimi': {
-          type: 'kimi',
+        'my-xycode': {
+          type: 'xycode',
           baseUrl: 'https://api.managed.example.test/coding/v1/',
           apiKey: 'sk-distributed-key',
         },
@@ -1145,7 +1145,7 @@ describe('refreshProviderModels', () => {
     const fetchMock = vi.fn<FetchMock>(async (input) => {
       expect(fetchInputUrl(input)).toBe('https://api.managed.example.test/coding/v1/models');
       return new Response(
-        JSON.stringify({ data: [{ id: 'kimi-for-coding', limit: { context: 262144 } }] }),
+        JSON.stringify({ data: [{ id: 'xycode-for-coding', limit: { context: 262144 } }] }),
         { status: 200, headers: { 'Content-Type': 'application/json' } },
       );
     });
@@ -1160,7 +1160,7 @@ describe('refreshProviderModels', () => {
 
     expect(result.failed).toEqual([]);
     expect(result.changed).toEqual([
-      { providerId: 'my-kimi', providerName: 'my-kimi', added: 1, removed: 0 },
+      { providerId: 'my-xycode', providerName: 'my-xycode', added: 1, removed: 0 },
     ]);
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
@@ -1170,12 +1170,12 @@ describe('refreshProviderModels', () => {
     const host = makeRefreshHost({
       providers: {
         gateway: {
-          type: 'kimi',
+          type: 'xycode',
           baseUrl: 'https://gateway.example.test/v1',
           apiKey: 'sk-gateway-key',
         },
         'moonshot-lookalike': {
-          type: 'kimi',
+          type: 'xycode',
           baseUrl: 'https://api.moonshot.cn/v1',
           apiKey: 'sk-platform-key',
         },
@@ -1204,21 +1204,21 @@ describe('refreshProviderModels', () => {
     const host = makeRefreshHost({
       providers: {
         [XY_CODE_PROVIDER_NAME]: {
-          type: 'kimi',
+          type: 'xycode',
           baseUrl,
           apiKey: 'sk-distributed-key',
         },
       },
       models: {
-        'xy-code/kimi-for-coding': {
+        'xy-code/xycode-for-coding': {
           provider: XY_CODE_PROVIDER_NAME,
-          model: 'kimi-for-coding',
+          model: 'xycode-for-coding',
           maxContextSize: 262144,
           capabilities: ['tool_use'],
           displayName: 'Old XYCode',
         },
       },
-      defaultModel: 'xy-code/kimi-for-coding',
+      defaultModel: 'xy-code/xycode-for-coding',
       telemetry: true,
     } as unknown as ManagedXYCodeConfigShape);
 
@@ -1230,7 +1230,7 @@ describe('refreshProviderModels', () => {
         JSON.stringify({
           data: [
             {
-              id: 'kimi-for-coding',
+              id: 'xycode-for-coding',
               limit: { context: 262144 },
               reasoning: { type: 'both' },
               display_name: 'Fresh XYCode',
@@ -1260,13 +1260,13 @@ describe('refreshProviderModels', () => {
     ]);
     expect(resolveOAuthToken).not.toHaveBeenCalled();
     expect(host.current().providers[XY_CODE_PROVIDER_NAME]).toEqual({
-      type: 'kimi',
+      type: 'xycode',
       baseUrl,
       apiKey: 'sk-distributed-key',
     });
     expect(host.current().services).toBeUndefined();
-    expect(host.current().models?.['xy-code/kimi-for-coding']?.displayName).toBe('Fresh XYCode');
-    expect(host.current().defaultModel).toBe('xy-code/kimi-for-coding');
+    expect(host.current().models?.['xy-code/xycode-for-coding']?.displayName).toBe('Fresh XYCode');
+    expect(host.current().defaultModel).toBe('xy-code/xycode-for-coding');
   });
 
   it('reports a failed refresh and keeps config when the managed endpoint rejects the API key', async () => {
@@ -1274,16 +1274,16 @@ describe('refreshProviderModels', () => {
     vi.stubEnv('XY_CODE_BASE_URL', baseUrl);
     const host = makeRefreshHost({
       providers: {
-        'my-kimi': {
-          type: 'kimi',
+        'my-xycode': {
+          type: 'xycode',
           baseUrl,
           apiKey: 'sk-revoked-key',
         },
       },
       models: {
-        'my-kimi/kimi-for-coding': {
-          provider: 'my-kimi',
-          model: 'kimi-for-coding',
+        'my-xycode/xycode-for-coding': {
+          provider: 'my-xycode',
+          model: 'xycode-for-coding',
           maxContextSize: 262144,
           capabilities: ['tool_use'],
         },
@@ -1309,10 +1309,10 @@ describe('refreshProviderModels', () => {
 
     expect(result.changed).toEqual([]);
     expect(result.failed).toHaveLength(1);
-    expect(result.failed[0]?.provider).toBe('my-kimi');
+    expect(result.failed[0]?.provider).toBe('my-xycode');
     expect(result.failed[0]?.reason).toContain('the API key');
     expect(host.setConfig).not.toHaveBeenCalled();
-    expect(host.current().models?.['my-kimi/kimi-for-coding']).toBeDefined();
+    expect(host.current().models?.['my-xycode/xycode-for-coding']).toBeDefined();
   });
 
   it('skips the API-key refresh when the managed endpoint returns no models', async () => {
@@ -1320,16 +1320,16 @@ describe('refreshProviderModels', () => {
     vi.stubEnv('XY_CODE_BASE_URL', baseUrl);
     const host = makeRefreshHost({
       providers: {
-        'my-kimi': {
-          type: 'kimi',
+        'my-xycode': {
+          type: 'xycode',
           baseUrl,
           apiKey: 'sk-distributed-key',
         },
       },
       models: {
-        'my-kimi/kimi-for-coding': {
-          provider: 'my-kimi',
-          model: 'kimi-for-coding',
+        'my-xycode/xycode-for-coding': {
+          provider: 'my-xycode',
+          model: 'xycode-for-coding',
           maxContextSize: 262144,
           capabilities: ['tool_use'],
         },
@@ -1355,7 +1355,7 @@ describe('refreshProviderModels', () => {
 
     expect(result).toEqual({ changed: [], unchanged: [], failed: [] });
     expect(host.setConfig).not.toHaveBeenCalled();
-    expect(host.current().models?.['my-kimi/kimi-for-coding']).toBeDefined();
+    expect(host.current().models?.['my-xycode/xycode-for-coding']).toBeDefined();
   });
 
   it('writes defaultProvider back when refreshing the provider it points at', async () => {
@@ -1363,22 +1363,22 @@ describe('refreshProviderModels', () => {
     vi.stubEnv('XY_CODE_BASE_URL', baseUrl);
     const host = makeRefreshHost({
       providers: {
-        'my-kimi': {
-          type: 'kimi',
+        'my-xycode': {
+          type: 'xycode',
           baseUrl,
           apiKey: 'sk-distributed-key',
         },
       },
       models: {
-        'my-kimi/kimi-for-coding': {
-          provider: 'my-kimi',
-          model: 'kimi-for-coding',
+        'my-xycode/xycode-for-coding': {
+          provider: 'my-xycode',
+          model: 'xycode-for-coding',
           maxContextSize: 262144,
           capabilities: ['tool_use'],
           displayName: 'Old XYCode',
         },
       },
-      defaultProvider: 'my-kimi',
+      defaultProvider: 'my-xycode',
       telemetry: true,
     } as unknown as ManagedXYCodeConfigShape);
 
@@ -1388,7 +1388,7 @@ describe('refreshProviderModels', () => {
           JSON.stringify({
             data: [
               {
-                id: 'kimi-for-coding',
+                id: 'xycode-for-coding',
                 limit: { context: 262144 },
                 reasoning: { type: 'both' },
                 display_name: 'Fresh XYCode',
@@ -1410,9 +1410,9 @@ describe('refreshProviderModels', () => {
     expect(result.failed).toEqual([]);
     expect(result.changed).toHaveLength(1);
     expect(host.setConfig).toHaveBeenCalledWith(
-      expect.objectContaining({ defaultProvider: 'my-kimi' }),
+      expect.objectContaining({ defaultProvider: 'my-xycode' }),
     );
-    expect(host.current()['defaultProvider']).toBe('my-kimi');
+    expect(host.current()['defaultProvider']).toBe('my-xycode');
   });
 
   it('leaves registry-sourced providers at the managed base URL to the registry branch', async () => {
@@ -1422,7 +1422,7 @@ describe('refreshProviderModels', () => {
     const host = makeRefreshHost({
       providers: {
         custom: {
-          type: 'kimi',
+          type: 'xycode',
           baseUrl,
           apiKey: 'sk-test-token',
           source: { kind: 'apiJson', url: registryUrl, apiKey: 'sk-test-token' },
@@ -1448,7 +1448,7 @@ describe('refreshProviderModels', () => {
             id: 'custom',
             name: 'Custom',
             api: baseUrl,
-            type: 'kimi',
+            type: 'xycode',
             models: { m1: { id: 'm1' } },
           },
         }),

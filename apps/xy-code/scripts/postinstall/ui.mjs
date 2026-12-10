@@ -97,11 +97,11 @@ export function logMigrationDone(outcomes, pm) {
     errors,
   } = outcomes;
 
-  const lines = [successHeading('kimi now runs the new version'), ''];
+  const lines = [successHeading('xycode now runs the new version'), ''];
 
   if (renames.length > 0) {
-    lines.push(pad('   Renamed your old kimi so you can still run it as'));
-    lines.push(pad('   kimi-legacy:'));
+    lines.push(pad('   Renamed your old xycode so you can still run it as'));
+    lines.push(pad('   xycode-legacy:'));
     for (const c of renames) {
       lines.push(pathInBox(c.shimPath + '  ->  ' + c.target));
     }
@@ -109,18 +109,18 @@ export function logMigrationDone(outcomes, pm) {
   }
 
   if (consolidates.length > 0) {
-    lines.push(pad('   Removed an extra copy of your old kimi (kimi-legacy'));
+    lines.push(pad('   Removed an extra copy of your old xycode (xycode-legacy'));
     lines.push(pad('   was already set up here from before):'));
     for (const c of consolidates) {
       lines.push(pathInBox(c.shimPath));
-      lines.push(pathInBox('  (kimi-legacy is at ' + c.target + ')'));
+      lines.push(pathInBox('  (xycode-legacy is at ' + c.target + ')'));
     }
     lines.push('');
   }
 
   if (skippedForeignTarget.length > 0) {
-    lines.push(pad('   Removed your old kimi (a file you created was already'));
-    lines.push(pad('   using the name kimi-legacy, so we left it alone):'));
+    lines.push(pad('   Removed your old xycode (a file you created was already'));
+    lines.push(pad('   using the name xycode-legacy, so we left it alone):'));
     for (const c of skippedForeignTarget) {
       lines.push(pathInBox(c.shimPath));
       lines.push(pathInBox('  (your file at ' + c.target + ' is untouched)'));
@@ -130,7 +130,7 @@ export function logMigrationDone(outcomes, pm) {
 
   if (deletes.length > 0) {
     lines.push(pad('   Also removed (these would have run instead of the'));
-    lines.push(pad('   new kimi if we left them):'));
+    lines.push(pad('   new xycode if we left them):'));
     for (const c of deletes) {
       lines.push(pathInBox(c.shimPath));
     }
@@ -139,7 +139,7 @@ export function logMigrationDone(outcomes, pm) {
 
   if (blockedHarmless.length > 0) {
     lines.push(pad('   Note: we can\'t change these files, but it\'s OK —'));
-    lines.push(pad('   they won\'t run instead of the new kimi:'));
+    lines.push(pad('   they won\'t run instead of the new xycode:'));
     for (const c of blockedHarmless) {
       lines.push(pathInBox(c.shimPath));
     }
@@ -159,42 +159,42 @@ export function logMigrationDone(outcomes, pm) {
   const preservedSomewhere = renames.length > 0 || consolidates.length > 0;
   if (preservedSomewhere) {
     lines.push(
-      pad('   Now typing `kimi` runs the new version. To run the old'),
-      pad('   version, type `kimi-legacy` instead. Your settings from'),
+      pad('   Now typing `xycode` runs the new version. To run the old'),
+      pad('   version, type `xycode-legacy` instead. Your settings from'),
       pad('   the old version will be moved over the first time you'),
-      pad('   run `kimi`.'),
+      pad('   run `xycode`.'),
       '',
-      pad('   Note: if you reinstall the old kimi later (e.g. with'),
-      pad('   `uv tool`, `pip`, or `pipx`), it will put `kimi` back.'),
+      pad('   Note: if you reinstall the old xycode later (e.g. with'),
+      pad('   `uv tool`, `pip`, or `pipx`), it will put `xycode` back.'),
       pad('   Run this command again to switch to the new one:'),
       pathInBox(reinstallCmd),
       '',
-      pad('   If typing `kimi` still runs the old version, open a new'),
+      pad('   If typing `xycode` still runs the old version, open a new'),
       pad('   terminal window — your current one may have remembered'),
       pad('   the old path.'),
     );
   } else if (skippedForeignTarget.length > 0) {
     lines.push(
-      pad('   Now typing `kimi` runs the new version. Your settings'),
+      pad('   Now typing `xycode` runs the new version. Your settings'),
       pad('   from the old version will be moved over the first time'),
-      pad('   you run `kimi`.'),
+      pad('   you run `xycode`.'),
       '',
-      pad('   We couldn\'t save the old kimi as `kimi-legacy` because'),
+      pad('   We couldn\'t save the old xycode as `xycode-legacy` because'),
       pad('   that name was already taken by a file you\'d created.'),
-      pad('   If you need the old kimi back, install it again with'),
-      pad('   `uv tool install kimi-cli` (or pipx / pip).'),
+      pad('   If you need the old xycode back, install it again with'),
+      pad('   `uv tool install xycode-cli` (or pipx / pip).'),
       '',
-      pad('   If typing `kimi` still runs the old version, open a new'),
+      pad('   If typing `xycode` still runs the old version, open a new'),
       pad('   terminal window — your current one may have remembered'),
       pad('   the old path.'),
     );
   } else {
     lines.push(
-      pad('   Now typing `kimi` runs the new version. Your settings'),
+      pad('   Now typing `xycode` runs the new version. Your settings'),
       pad('   from the old version will be moved over the first time'),
-      pad('   you run `kimi`.'),
+      pad('   you run `xycode`.'),
       '',
-      pad('   If typing `kimi` still runs the old version, open a new'),
+      pad('   If typing `xycode` still runs the old version, open a new'),
       pad('   terminal window — your current one may have remembered'),
       pad('   the old path.'),
     );
@@ -208,10 +208,10 @@ export function logMigrationBlocked(blocked, actionable, pm) {
   const reinstallCmd = pmGlobalInstallCommand(pm, '@xy-code/xy-code');
 
   const lines = [
-    warningHeading('Can\'t switch to the new kimi yet'),
+    warningHeading('Can\'t switch to the new xycode yet'),
     '',
-    pad('   There\'s an old kimi on your computer that we can\'t change.'),
-    pad('   As long as it\'s there, typing `kimi` will still run the old'),
+    pad('   There\'s an old xycode on your computer that we can\'t change.'),
+    pad('   As long as it\'s there, typing `xycode` will still run the old'),
     pad('   version. Files we can\'t change:'),
   ];
 
@@ -237,7 +237,7 @@ export function logMigrationBlocked(blocked, actionable, pm) {
   if (actionable.length > 0) {
     lines.push(
       '',
-      pad('   We also found these old kimi files. We could remove them'),
+      pad('   We also found these old xycode files. We could remove them'),
       pad('   ourselves, once the ones above are gone:'),
     );
     for (const c of actionable) {
@@ -260,17 +260,17 @@ export function logForeignXYCodeInTheWay(foreignPath, pm) {
   const reinstallCmd = pmGlobalInstallCommand(pm, '@xy-code/xy-code');
   emit(
     renderBox([
-      warningHeading('Can\'t switch to the new kimi yet'),
+      warningHeading('Can\'t switch to the new xycode yet'),
       '',
-      pad('   There\'s another file called `kimi` on your computer that\'s'),
+      pad('   There\'s another file called `xycode` on your computer that\'s'),
       pad('   not the new CLI and not the old one — it looks like'),
       pad('   something you set up yourself. As long as it\'s there,'),
-      pad('   typing `kimi` will run it instead of the new version.'),
+      pad('   typing `xycode` will run it instead of the new version.'),
       '',
       pad('   We found it at:'),
       pathInBox(foreignPath),
       '',
-      pad('   To use the new kimi, delete or rename that file, then'),
+      pad('   To use the new xycode, delete or rename that file, then'),
       pad('   install again:'),
       pathInBox(reinstallCmd),
       '',
@@ -285,25 +285,25 @@ export function logMigrationIncomplete(input, pm) {
   const isWindows = process.platform === 'win32';
   const reinstallCmd = pmGlobalInstallCommand(pm, '@xy-code/xy-code');
 
-  const lines = [warningHeading('Couldn\'t finish switching to the new kimi'), ''];
+  const lines = [warningHeading('Couldn\'t finish switching to the new xycode'), ''];
 
   if (verify.kind === 'blocked-legacy') {
     lines.push(
-      pad('   Typing `kimi` still runs the old version. This file is in'),
+      pad('   Typing `xycode` still runs the old version. This file is in'),
       pad('   the way and we couldn\'t change it:'),
       pathInBox(verify.shim),
       '',
     );
   } else if (verify.kind === 'foreign') {
     lines.push(
-      pad('   Typing `kimi` runs a file we don\'t recognize (not the new'),
+      pad('   Typing `xycode` runs a file we don\'t recognize (not the new'),
       pad('   CLI, not the old one). It\'s still in the way:'),
       pathInBox(verify.path),
       '',
     );
   } else {
     lines.push(
-      pad('   Typing `kimi` currently finds nothing at all — the old'),
+      pad('   Typing `xycode` currently finds nothing at all — the old'),
       pad('   shim was removed but the new one isn\'t reachable yet.'),
       '',
     );
@@ -311,7 +311,7 @@ export function logMigrationIncomplete(input, pm) {
 
   const changed = [
     ...renames.map((c) => c.shimPath + '  ->  ' + c.target),
-    ...consolidates.map((c) => c.shimPath + '  (removed; kimi-legacy kept)'),
+    ...consolidates.map((c) => c.shimPath + '  (removed; xycode-legacy kept)'),
     ...skippedForeignTarget.map((c) => c.shimPath + '  (removed)'),
     ...deletes.map((c) => c.shimPath + '  (removed)'),
   ];
@@ -347,7 +347,7 @@ export function logMigrationIncomplete(input, pm) {
     );
   } else {
     lines.push(
-      pad('   Open a new terminal and check `which kimi`. If it finds'),
+      pad('   Open a new terminal and check `which xycode`. If it finds'),
       pad('   nothing, reinstall to restore a working shim:'),
       pathInBox(reinstallCmd),
       '',
@@ -356,7 +356,7 @@ export function logMigrationIncomplete(input, pm) {
 
   if (renames.length > 0 || consolidates.length > 0) {
     lines.push(
-      pad('   The old version is still available as `kimi-legacy`.'),
+      pad('   The old version is still available as `xycode-legacy`.'),
     );
   }
 
@@ -377,22 +377,22 @@ export function logNewCliNotOnPath(detection, pm) {
 
   emit(
     renderBox([
-      warningHeading('New kimi is installed, but your terminal can\'t find it'),
+      warningHeading('New xycode is installed, but your terminal can\'t find it'),
       '',
-      pad('   The old kimi is still here:'),
+      pad('   The old xycode is still here:'),
       pathInBox(detection.shimPath),
       '',
-      pad('   The new kimi was installed by ' + pm + ', but it landed in a'),
+      pad('   The new xycode was installed by ' + pm + ', but it landed in a'),
       pad('   folder your terminal doesn\'t search. (Your terminal looks'),
       pad('   for commands in folders listed in your PATH.) If we removed'),
-      pad('   the old kimi now, typing `kimi` wouldn\'t find anything.'),
+      pad('   the old xycode now, typing `xycode` wouldn\'t find anything.'),
       '',
-      pad('   Add the new kimi\'s folder to your PATH (and save the change'),
+      pad('   Add the new xycode\'s folder to your PATH (and save the change'),
       pad('   in your ' + rcLabel + ' so it sticks), then install again:'),
       pathInBox(newPathHint),
       pathInBox(reinstallCmd),
       '',
-      pad('   The old kimi is still where it was.'),
+      pad('   The old xycode is still where it was.'),
     ]),
   );
 }

@@ -11,7 +11,7 @@ const mocks = vi.hoisted(() => ({
       config: { defaultModel?: string; telemetry?: boolean };
       fileError: Error | undefined;
     } => ({
-      config: { defaultModel: 'kimi-k2', telemetry: true },
+      config: { defaultModel: 'xycode-k2', telemetry: true },
       fileError: undefined,
     }),
   ),
@@ -50,12 +50,12 @@ vi.mock('@xy-code/xy-code-sdk/lite', async (importOriginal) => {
 
 describe('initializeServerTelemetry', () => {
   beforeEach(() => {
-    vi.stubEnv('XY_CODE_OAUTH_HOST', 'https://auth.kimi.com');
+    vi.stubEnv('XY_CODE_OAUTH_HOST', 'https://auth.xycode.com');
     resetXYCodeRegionCache();
     mocks.initializeTelemetry.mockClear();
     mocks.loadRuntimeConfigSafe.mockClear();
     mocks.loadRuntimeConfigSafe.mockReturnValue({
-      config: { defaultModel: 'kimi-k2', telemetry: true },
+      config: { defaultModel: 'xycode-k2', telemetry: true },
       fileError: undefined,
     });
   });
@@ -72,7 +72,7 @@ describe('initializeServerTelemetry', () => {
         appName: 'xy-code-cli',
         version: '1.2.3',
         uiMode: 'web',
-        model: 'kimi-k2',
+        model: 'xycode-k2',
         enabled: true,
         deviceId: 'device-123',
         homeDir: '/home/.xy-code',
@@ -89,7 +89,7 @@ describe('initializeServerTelemetry', () => {
 
   it('disables telemetry when config.toml sets telemetry = false', async () => {
     mocks.loadRuntimeConfigSafe.mockReturnValue({
-      config: { defaultModel: 'kimi-k2', telemetry: false },
+      config: { defaultModel: 'xycode-k2', telemetry: false },
       fileError: undefined,
     });
     const { initializeServerTelemetry } = await import('#/cli/telemetry');

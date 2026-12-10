@@ -55,7 +55,7 @@ vi.mock('../../../src/main/browser/browser-automation', () => ({
 }));
 
 const NAME = 'mcp__desktop_browser__run';
-const PROTOCOL = 'kimi.browser/1.0.0';
+const PROTOCOL = 'xycode.browser/1.0.0';
 
 type Control = DesktopBrowserAgentControl & { set(enabled: boolean): void };
 

@@ -102,7 +102,7 @@ export async function wireDesktopTelemetry(
       configValue = undefined;
     }
     if (!isTelemetryConsentEnabled(configValue, process.env[DISABLE_ENV])) {
-      log.info('[kimi-desktop] telemetry disabled by config or env');
+      log.info('[xycode-desktop] telemetry disabled by config or env');
       return null;
     }
 
@@ -136,7 +136,7 @@ export async function wireDesktopTelemetry(
       telemetry.track2('first_launch');
       markFirstLaunchReported();
     }
-    log.info('[kimi-desktop] telemetry wired (cloud appender)');
+    log.info('[xycode-desktop] telemetry wired (cloud appender)');
 
     let shutdownOnce: Promise<void> | undefined;
     return {
@@ -151,7 +151,7 @@ export async function wireDesktopTelemetry(
     };
   } catch (error) {
     log.error(
-      `[kimi-desktop] telemetry wiring failed: ${error instanceof Error ? error.message : String(error)}`,
+      `[xycode-desktop] telemetry wiring failed: ${error instanceof Error ? error.message : String(error)}`,
     );
     return null;
   }

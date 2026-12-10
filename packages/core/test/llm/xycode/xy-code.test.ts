@@ -4,7 +4,7 @@ import {
   xyCodeAnthropicProtocol,
   xyCodeOpenAIProtocol,
   xyCodeResponsesProtocol,
-} from '#/llm/builtin/provider/kimi/protocol';
+} from '#/llm/builtin/provider/xycode/protocol';
 
 import {
   runDecodeFixtures,

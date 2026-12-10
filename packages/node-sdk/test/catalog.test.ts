@@ -166,7 +166,7 @@ describe('applyCatalogProvider', () => {
 
   it('writes declared effort levels from reasoning_options into the model alias', () => {
     const models = catalogProviderModels({
-      id: 'kimi-for-coding',
+      id: 'xycode-for-coding',
       models: {
         k3: {
           id: 'k3',
@@ -185,17 +185,17 @@ describe('applyCatalogProvider', () => {
     const config = { providers: {} } as XYCodeConfig;
 
     applyCatalogProvider(config, {
-      providerId: 'kimi-for-coding',
+      providerId: 'xycode-for-coding',
       wire: 'anthropic',
-      baseUrl: 'https://api.kimi.com/coding',
+      baseUrl: 'https://api.xycode.com/coding',
       apiKey: 'sk',
       models,
       selectedModelId: 'k3',
       thinking: true,
     });
 
-    expect(config.models?.['kimi-for-coding/k3']).toMatchObject({
-      provider: 'kimi-for-coding',
+    expect(config.models?.['xycode-for-coding/k3']).toMatchObject({
+      provider: 'xycode-for-coding',
       model: 'k3',
       capabilities: ['image_in', 'video_in', 'thinking', 'tool_use'],
       supportEfforts: ['low', 'high', 'max'],

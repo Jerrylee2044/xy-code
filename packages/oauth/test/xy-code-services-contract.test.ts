@@ -49,7 +49,7 @@ describe('the testkit XYCode services answer the real managed clients', () => {
     if (granted.kind !== 'success') throw new Error(`expected a token, got ${JSON.stringify(granted)}`);
     expect(granted.token).toMatchObject({ accessToken: `${ACCESS_TOKEN}-2`, refreshToken: 'testkit-refresh-token-2', expiresIn: 3600, tokenType: 'Bearer' });
     const models = await fetchManagedXYCodeModels({ accessToken: granted.token.accessToken, baseUrl: services.baseUrl });
-    expect(models).toEqual([expect.objectContaining({ id: 'kimi-testkit', displayName: 'XYCode testkit', contextLength: 131072 })]);
+    expect(models).toEqual([expect.objectContaining({ id: 'xycode-testkit', displayName: 'XYCode testkit', contextLength: 131072 })]);
     const profile = await fetchManagedAccountProfile({
       userInfoUrl: `${services.baseUrl}/me`,
       workspacesUrl: `${services.baseUrl}/workspaces`,
@@ -83,7 +83,7 @@ describe('the testkit XYCode services answer the real managed clients', () => {
     const usage = await fetchManagedUsage(`${services.baseUrl}/usages`, accessToken);
 
     expect(applied.defaultModel).toBe(`xy-code/${services.modelName}`);
-    expect(config.providers['managed:xy-code']).toMatchObject({ type: 'kimi', baseUrl: services.baseUrl });
+    expect(config.providers['managed:xy-code']).toMatchObject({ type: 'xycode', baseUrl: services.baseUrl });
     expect(usage).toMatchObject({ kind: 'ok' });
     services.verify();
   });

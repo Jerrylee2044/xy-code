@@ -4,7 +4,7 @@ import Icons from 'unplugin-icons/vite';
 import { FileSystemIconLoader } from 'unplugin-icons/loaders';
 import { execFileSync } from 'node:child_process';
 
-const RAW_ICON_PREFIX = '\0kimi-raw-icon:';
+const RAW_ICON_PREFIX = '\0xy-code-raw-icon:';
 
 function resolveCommitSha(): string {
   const fromEnv = process.env['XY_CODE_BUILD_COMMIT_SHA'];
@@ -32,7 +32,7 @@ function resolveBranch(): string {
 
 function rawIconPlugin(icons: Plugin): Plugin {
   return {
-    name: 'kimi-raw-icons',
+    name: 'xycode-raw-icons',
     enforce: 'pre',
     resolveId(id) {
       if (/^(?:\/?~icons\/|virtual[:/]icons\/).+[?&]raw(?:[=&]|$)/.test(id)) {
@@ -62,7 +62,7 @@ export function xyCodeRendererViteConfig(opts: XYCodeRendererViteOptions): UserC
     Icons({
       compiler: 'vue3',
       customCollections: {
-        kimi: FileSystemIconLoader(iconsDir),
+        xycode: FileSystemIconLoader(iconsDir),
       },
     }),
   ].flat();

@@ -77,7 +77,7 @@ describe('runtime-environment persistence and process env management', () => {
     writeFileSync(
       runtimeEnvironmentFilePath(appMocks.userDataDir),
       JSON.stringify({
-        XY_CODE_HOME: resolve(fakeHome, '.kimi-legacy'),
+        XY_CODE_HOME: resolve(fakeHome, '.xycode-legacy'),
         XY_CODE_BASE_URL: 'https://legacy.example.com/coding/v1',
       }),
       'utf8',
@@ -85,7 +85,7 @@ describe('runtime-environment persistence and process env management', () => {
     expect(readRuntimeEnvironment(appMocks.userDataDir)).toEqual({
       enabled: true,
       overrides: {
-        XY_CODE_HOME: resolve(fakeHome, '.kimi-legacy'),
+        XY_CODE_HOME: resolve(fakeHome, '.xycode-legacy'),
         XY_CODE_BASE_URL: 'https://legacy.example.com/coding/v1',
       },
     });

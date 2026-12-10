@@ -40,7 +40,7 @@ describe('server-v2 /api/v1 tools', () => {
   let base: string;
 
   beforeAll(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-tools-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-tools-'));
     const modelCatalog = fakeModelCatalog();
     server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,

@@ -65,7 +65,7 @@ afterEach(async () => {
 });
 
 async function makeTempDir(): Promise<string> {
-  const dir = await mkdtemp(join(tmpdir(), 'kimi-sdk-prompt-'));
+  const dir = await mkdtemp(join(tmpdir(), 'xycode-sdk-prompt-'));
   tempDirs.push(dir);
   return dir;
 }
@@ -1157,7 +1157,7 @@ async function configureFakeProvider(harness: XYCodeHarness): Promise<void> {
   await harness.setConfig({
     providers: {
       local: {
-        type: 'kimi',
+        type: 'xycode',
         baseUrl: 'https://model.example.test/v1',
         apiKey: 'sk-test',
       },

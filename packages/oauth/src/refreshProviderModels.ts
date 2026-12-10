@@ -392,7 +392,7 @@ export async function refreshProviderModels(
   if (
     managedWanted &&
     managedProvider !== undefined &&
-    managedProvider.type === 'kimi' &&
+    managedProvider.type === 'xycode' &&
     managedProvider.oauth !== undefined
   ) {
     try {
@@ -545,7 +545,7 @@ export async function refreshProviderModels(
     if (targetId !== undefined && targetId !== providerId) continue;
     const provider = readProvider(config, providerId);
     if (provider === undefined) continue;
-    if (provider.type !== 'kimi') continue;
+    if (provider.type !== 'xycode') continue;
     const earlyDeclared = declaredProviderCredential(provider, providerId);
     if (earlyDeclared.kind === 'conflict') {
       if (providerId !== XY_CODE_PROVIDER_NAME || provider.oauth === undefined) {

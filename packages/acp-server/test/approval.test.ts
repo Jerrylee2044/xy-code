@@ -114,7 +114,7 @@ describe('permissionResponseToApprovalResponse', () => {
     ).toEqual({ decision: 'rejected' });
   });
 
-  it('maps the legacy Python kimi-cli optionIds like their canonical counterparts', () => {
+  it('maps the legacy Python xycode-cli optionIds like their canonical counterparts', () => {
     expect(
       permissionResponseToApprovalResponse(makeRequest(commandDisplay), selected('approve')),
     ).toEqual({ decision: 'approved' });

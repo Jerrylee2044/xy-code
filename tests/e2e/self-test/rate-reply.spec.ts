@@ -6,7 +6,7 @@ selfTest('rateReply', {
   positive: {
     'likes a reply, dislikes another with reasons, removes a rating and dislikes without details': {
       xyCodeAccount: true,
-      run: async ({ product, model, kimi }) => {
+      run: async ({ product, model, xycode }) => {
         model.script(say('First answer.'), say('Second answer.'));
         await product.send('Answer once.');
         await product.waitIdle();
@@ -19,7 +19,7 @@ selfTest('rateReply', {
         await product.rateReply('Second answer.', 'down', { reasons: ['incorrect'], text: 'It missed a case.' });
         await product.rateReply('First answer.', 'none');
         await product.rateReply('First answer.', 'down');
-        const ratings = kimi.feedback().map((record) => (record.body['info'] as Record<string, unknown>)['rating']);
+        const ratings = xycode.feedback().map((record) => (record.body['info'] as Record<string, unknown>)['rating']);
         expect(ratings).toEqual(['up', 'down', 'down']);
       },
     },
@@ -27,18 +27,18 @@ selfTest('rateReply', {
   negative: {
     'fails when the user is not signed in, because the product asks for a sign-in instead': {
       xyCodeAccount: true,
-      run: async ({ product, model, kimi }) => {
+      run: async ({ product, model, xycode }) => {
         model.script(say('Nothing to rate.'));
         await product.send('Say something.');
         await product.waitIdle();
         await product.expectReply('Nothing to rate.');
         await expect(product.rateReply('Nothing to rate.', 'up')).rejects.toThrow('sign in first');
-        expect(kimi.feedback()).toEqual([]);
+        expect(xycode.feedback()).toEqual([]);
       },
     },
     'fails for a reply the conversation does not show, a rating that is not there to remove, a reply rated already and details on a like': {
       xyCodeAccount: true,
-      run: async ({ product, model, kimi }) => {
+      run: async ({ product, model, xycode }) => {
         model.script(say('Here it is.'));
         await product.send('Say it.');
         await product.waitIdle();
@@ -49,7 +49,7 @@ selfTest('rateReply', {
         await expect(product.rateReply('Here it is.', 'up', { reasons: ['other'] })).rejects.toThrow("only for a 'down' rating");
         await product.rateReply('Here it is.', 'up');
         await expect(product.rateReply('Here it is.', 'down')).rejects.toThrow('already rated');
-        expect(kimi.feedback()).toHaveLength(1);
+        expect(xycode.feedback()).toHaveLength(1);
       },
     },
   },

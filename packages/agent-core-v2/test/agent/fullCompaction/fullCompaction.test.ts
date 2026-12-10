@@ -101,7 +101,7 @@ function testAgent(
 }
 
 const CATALOGUED_PROVIDER = {
-  type: 'kimi',
+  type: 'xycode',
   apiKey: 'test-key',
   baseUrl: 'https://api.example/v1',
   model: 'xy-code',
@@ -402,8 +402,8 @@ describe('FullCompaction', () => {
   });
 
   it('keeps the active profile system prompt frozen after compaction without resetting active tools', async () => {
-    const homeDir = mkdtempSync(join(tmpdir(), 'kimi-compact-refresh-home-'));
-    const workDir = mkdtempSync(join(tmpdir(), 'kimi-compact-refresh-work-'));
+    const homeDir = mkdtempSync(join(tmpdir(), 'xycode-compact-refresh-home-'));
+    const workDir = mkdtempSync(join(tmpdir(), 'xycode-compact-refresh-work-'));
     try {
       writeFileSync(join(workDir, 'AGENTS.md'), 'old project instructions', 'utf-8');
       const ctx = testAgent(
@@ -579,7 +579,7 @@ describe('FullCompaction', () => {
   });
 
   it('fires PreCompact and PostCompact hooks from the compaction module', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'kimi-compact-hooks-'));
+    const dir = mkdtempSync(join(tmpdir(), 'xycode-compact-hooks-'));
     const hookLog = join(dir, 'hooks.jsonl');
     const hookCommand = hookPayloadLoggerCommand(hookLog);
     const ctx = testAgent({
@@ -1072,7 +1072,7 @@ describe('FullCompaction', () => {
         mode: 'agent',
         model: 'xy-code',
         protocol: 'openai',
-        provider_type: 'kimi',
+        provider_type: 'xycode',
       },
     });
     vi.useRealTimers();
@@ -3964,7 +3964,7 @@ function oauthTestAgentOptions(
       models: {
         'xy-code': {
           provider: 'managed:xy-code',
-          model: 'kimi-for-coding',
+          model: 'xycode-for-coding',
           maxContextSize: 1_000_000,
         },
       },
@@ -4298,7 +4298,7 @@ describe('FullCompaction cache probe', () => {
     expect(probes).toHaveLength(1);
     expect(probes[0]?.properties).toMatchObject({
       source: 'compaction',
-      provider_type: 'kimi',
+      provider_type: 'xycode',
       protocol: 'openai',
       input_tokens: 120,
       input_cache_read: 80,

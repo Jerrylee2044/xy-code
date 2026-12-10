@@ -89,14 +89,14 @@ it('limits viewport reads and preserves long text in explicit parts', () => {
 
 it('rejects stale subtree references', () => {
   setup(new ElementNode('DIV', 'body'));
-  vi.stubGlobal('__kimiBrowserElementState', { snapshotId: 'new', elements: new Map() });
+  vi.stubGlobal('__xycodeBrowserElementState', { snapshotId: 'new', elements: new Map() });
   expect(() => collectBrowserText({ kind: 'element', snapshotId: 'old', ref: 'e1' })).toThrow('STALE_ELEMENT');
 });
 
 it('paginates frozen text without rereading a mutated DOM', async () => {
   const blocks = Array.from({ length: 30 }, (_, i) => ({ id: `b${i}`, kind: 'paragraph', text: '正文'.repeat(200), part: 1, continued: false }));
   mocks.execute.mockResolvedValue({ blocks, scanTruncated: false });
-  const base = { protocol: 'kimi.browser/1.0.0' as const, operation: 'page.text.snapshot' as const, tabId: 'tab' };
+  const base = { protocol: 'xycode.browser/1.0.0' as const, operation: 'page.text.snapshot' as const, tabId: 'tab' };
   const first = await readBrowserText('browser', { ...base, maxChars: 2048 });
   const formatted = formatBrowserToolResult({ ok: true, operation: base.operation, text: first });
   expect(formatted.length).toBeLessThanOrEqual(2048);

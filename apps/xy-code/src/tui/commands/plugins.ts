@@ -527,7 +527,7 @@ async function installCapabilityFromPanel(
   }
   if (result.state !== 'ready') {
     const permissionsRequired =
-      capabilityId === 'kimi-cu' &&
+      capabilityId === 'xycode-cu' &&
       result.steps.some((step) => step.id.startsWith('permissions.') && step.state !== 'ok');
     if (permissionsRequired) {
       host.showStatus(
@@ -542,7 +542,7 @@ async function installCapabilityFromPanel(
     host.showStatus(PLUGIN_RELOAD_HINT, 'warning');
     return;
   }
-  if (capabilityId === 'kimi-webbridge') {
+  if (capabilityId === 'xycode-webbridge') {
     host.showNotice(`${label} is installed.`);
     host.state.transcriptContainer.addChild(new Spacer(1));
     host.state.transcriptContainer.addChild(
@@ -598,9 +598,9 @@ async function installMarketplaceEntryFromPanel(
   catalogIsDefault: boolean,
   marketplaceSource?: string,
 ): Promise<void> {
-  if (entry.id === 'kimi-webbridge') {
+  if (entry.id === 'xycode-webbridge') {
     throw new Error(
-      'Marketplace plugin "kimi-webbridge" is legacy; install "kimi-browser-extension" instead',
+      'Marketplace plugin "xycode-webbridge" is legacy; install "xycode-browser-extension" instead',
     );
   }
   const capabilityId = capabilityIdForMarketplaceEntry(entry.id, catalogIsDefault);
@@ -787,9 +787,9 @@ async function installPluginFromMarketplace(
   const session = await resolvePluginApi(host);
   const beforeList = await session.listPlugins();
   const migrateFrom =
-    entry.id === 'kimi-browser-extension' &&
-    beforeList.some((plugin) => plugin.id === 'kimi-webbridge')
-      ? 'kimi-webbridge'
+    entry.id === 'xycode-browser-extension' &&
+    beforeList.some((plugin) => plugin.id === 'xycode-webbridge')
+      ? 'xycode-webbridge'
       : undefined;
   const summary = await session.installPlugin({
     marketplaceId: entry.id,
@@ -807,9 +807,9 @@ const WEBBRIDGE_POST_INSTALL_MARKDOWN = [
   '*Two steps left to use XYCode Browser Extension:*',
   '1. Install the browser extension',
   '',
-  '   - [Chrome Web Store](https://chromewebstore.google.com/detail/kimi-webbridge/fldmhceldgbpfpkbgopacenieobmligc)',
-  '   - [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/kimi-webbridge/bnlffdbcfnanfbknnlaflhlhkocccckg)',
-  '   - [Manual installation guide](https://www.kimi.com/code/docs/xy-code-cli/customization/plugins.html#install-the-browser-extension)',
+  '   - [Chrome Web Store](https://chromewebstore.google.com/detail/xycode-webbridge/fldmhceldgbpfpkbgopacenieobmligc)',
+  '   - [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/xycode-webbridge/bnlffdbcfnanfbknnlaflhlhkocccckg)',
+  '   - [Manual installation guide](https://www.xycode.com/code/docs/xy-code-cli/customization/plugins.html#install-the-browser-extension)',
   '',
   '2. Run `/reload` or `/new` to apply it.',
 ].join('\n');

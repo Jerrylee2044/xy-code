@@ -16,7 +16,7 @@ import {
 } from './types';
 
 export const XY_CODE_PLUGIN_ROOT_PATH = 'xy-code.plugin.json';
-export const XY_CODE_PLUGIN_DIR_PATH = '.kimi-plugin/plugin.json';
+export const XY_CODE_PLUGIN_DIR_PATH = '.xycode-plugin/plugin.json';
 
 export const PLUGIN_SYSTEM_PROMPT_MAX_BYTES = 32 * 1024;
 
@@ -83,7 +83,7 @@ export async function parseManifest(pluginRoot: string): Promise<ParsedManifestR
   }
 
   const manifestPath = rootJsonExists ? rootJsonPath : dirJsonPath;
-  const manifestKind: PluginManifestKind = rootJsonExists ? 'kimi-plugin-root' : 'kimi-plugin-dir';
+  const manifestKind: PluginManifestKind = rootJsonExists ? 'xycode-plugin-root' : 'xycode-plugin-dir';
   const shadowedManifestPath = rootJsonExists && dirJsonExists ? dirJsonPath : undefined;
 
   let raw: unknown;

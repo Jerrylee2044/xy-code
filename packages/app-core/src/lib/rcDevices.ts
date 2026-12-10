@@ -1,7 +1,7 @@
 
 const DEVICE_PATH_PREFIX = '/devices/';
 
-const RC_DEVICE_STORAGE_KEY = 'kimi-rc-device-id';
+const RC_DEVICE_STORAGE_KEY = 'xycode-rc-device-id';
 
 export function isRcLocation(loc: Pick<Location, 'search'>): boolean {
   return new URLSearchParams(loc.search).get('rc') === '1';

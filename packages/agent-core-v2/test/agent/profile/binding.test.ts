@@ -109,7 +109,7 @@ describe('AgentProfileService.bind', () => {
   });
 
   beforeEach(async () => {
-    homeDir = await mkdtemp(join(tmpdir(), 'kimi-bind-home-'));
+    homeDir = await mkdtemp(join(tmpdir(), 'xycode-bind-home-'));
   });
 
   afterEach(async () => {
@@ -248,11 +248,11 @@ describe('AgentProfileService.bind', () => {
         autoConfigure: false,
         initialConfig: {
           providers: {
-            kimi: { type: 'kimi', apiKey: 'test-key', baseUrl: 'https://api.example.test/v1' },
+            xycode: { type: 'xycode', apiKey: 'test-key', baseUrl: 'https://api.example.test/v1' },
           },
           models: {
             [MOCK_MODEL]: {
-              provider: 'kimi',
+              provider: 'xycode',
               model: MOCK_MODEL,
               maxContextSize: 1_000_000,
               capabilities: ['always_thinking'],
@@ -514,7 +514,7 @@ describe('AgentProfileService.bind', () => {
   });
 
   it('keeps the system prompt frozen after a default bind when AGENTS.md changes', async () => {
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-bind-work-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-bind-work-'));
     try {
       await writeFile(join(workDir, 'AGENTS.md'), 'v1 instructions', 'utf-8');
       ctx = createTestAgent(hostEnvironmentServices(homeDir), { cwd: workDir });
@@ -606,12 +606,12 @@ describe('AgentProfileService.bind', () => {
         autoConfigure: false,
         initialConfig: {
           providers: {
-            kimi: { type: 'kimi', apiKey: 'test-key', baseUrl: 'https://api.example.test/v1' },
+            xycode: { type: 'xycode', apiKey: 'test-key', baseUrl: 'https://api.example.test/v1' },
           },
           models: {
-            'xy-code/kimi-for-coding': {
-              provider: 'kimi',
-              model: 'kimi-for-coding',
+            'xy-code/xycode-for-coding': {
+              provider: 'xycode',
+              model: 'xycode-for-coding',
               maxContextSize: 1_000_000,
               capabilities: ['thinking'],
               supportEfforts: ['low', 'high'],
@@ -626,14 +626,14 @@ describe('AgentProfileService.bind', () => {
     await expect(
       ctx.get(IAgentLoopService).bindProfile({
         profile: DEFAULT_AGENT_PROFILE_NAME,
-        model: 'xy-code/kimi-for-coding',
+        model: 'xy-code/xycode-for-coding',
         thinking: 'ultra',
         strictThinking: true,
       }),
     ).rejects.toThrow(/not supported by model/);
 
     expect(svc.data().profileName).toBeUndefined();
-    await ctx.get(IAgentLoopService).bindProfile({ profile: DEFAULT_AGENT_PROFILE_NAME, model: 'xy-code/kimi-for-coding' });
+    await ctx.get(IAgentLoopService).bindProfile({ profile: DEFAULT_AGENT_PROFILE_NAME, model: 'xy-code/xycode-for-coding' });
     expect(svc.data().profileName).toBe(DEFAULT_AGENT_PROFILE_NAME);
   });
 
@@ -642,12 +642,12 @@ describe('AgentProfileService.bind', () => {
       {
         initialConfig: {
           providers: {
-            kimi: { type: 'kimi', apiKey: 'test-key', baseUrl: 'https://api.example.test/v1' },
+            xycode: { type: 'xycode', apiKey: 'test-key', baseUrl: 'https://api.example.test/v1' },
           },
           models: {
-            'xy-code/kimi-for-coding': {
-              provider: 'kimi',
-              model: 'kimi-for-coding',
+            'xy-code/xycode-for-coding': {
+              provider: 'xycode',
+              model: 'xycode-for-coding',
               maxContextSize: 1_000_000,
               capabilities: ['thinking'],
               supportEfforts: ['low', 'high'],
@@ -661,7 +661,7 @@ describe('AgentProfileService.bind', () => {
 
     await ctx.get(IAgentLoopService).bindProfile({
       profile: DEFAULT_AGENT_PROFILE_NAME,
-      model: 'xy-code/kimi-for-coding',
+      model: 'xy-code/xycode-for-coding',
       thinking: 'ultra',
     });
 
@@ -715,7 +715,7 @@ describe('AgentToolPolicyService tool denylist', () => {
   let homeDir: string;
 
   beforeEach(async () => {
-    homeDir = await mkdtemp(join(tmpdir(), 'kimi-deny-home-'));
+    homeDir = await mkdtemp(join(tmpdir(), 'xycode-deny-home-'));
   });
 
   afterEach(async () => {
@@ -926,7 +926,7 @@ describe('AgentToolPolicyService global [tools] config', () => {
   let homeDir: string;
 
   beforeEach(async () => {
-    homeDir = await mkdtemp(join(tmpdir(), 'kimi-tools-config-home-'));
+    homeDir = await mkdtemp(join(tmpdir(), 'xycode-tools-config-home-'));
   });
 
   afterEach(async () => {
@@ -1009,7 +1009,7 @@ describe('AgentToolPolicyService.setSessionDisabledTools', () => {
   let homeDir: string;
 
   beforeEach(async () => {
-    homeDir = await mkdtemp(join(tmpdir(), 'kimi-session-deny-home-'));
+    homeDir = await mkdtemp(join(tmpdir(), 'xycode-session-deny-home-'));
   });
 
   afterEach(async () => {
@@ -1251,7 +1251,7 @@ describe('AgentToolPolicyService executor enforcement', () => {
   });
 
   beforeEach(async () => {
-    homeDir = await mkdtemp(join(tmpdir(), 'kimi-executor-policy-home-'));
+    homeDir = await mkdtemp(join(tmpdir(), 'xycode-executor-policy-home-'));
   });
 
   afterEach(async () => {
@@ -1432,7 +1432,7 @@ describe('AgentProfileService tool-pattern warnings', () => {
   let homeDir: string;
 
   beforeEach(async () => {
-    homeDir = await mkdtemp(join(tmpdir(), 'kimi-tool-pattern-home-'));
+    homeDir = await mkdtemp(join(tmpdir(), 'xycode-tool-pattern-home-'));
   });
 
   afterEach(async () => {
@@ -1599,8 +1599,8 @@ describe('agentsMdReminder seeding', () => {
   });
 
   beforeEach(async () => {
-    homeDir = await mkdtemp(join(tmpdir(), 'kimi-seed-home-'));
-    workDir = await mkdtemp(join(tmpdir(), 'kimi-seed-work-'));
+    homeDir = await mkdtemp(join(tmpdir(), 'xycode-seed-home-'));
+    workDir = await mkdtemp(join(tmpdir(), 'xycode-seed-work-'));
   });
 
   afterEach(async () => {
@@ -1684,8 +1684,8 @@ describe('change-notifier belief seeding', () => {
   });
 
   beforeEach(async () => {
-    homeDir = await mkdtemp(join(tmpdir(), 'kimi-belief-home-'));
-    workDir = await mkdtemp(join(tmpdir(), 'kimi-belief-work-'));
+    homeDir = await mkdtemp(join(tmpdir(), 'xycode-belief-home-'));
+    workDir = await mkdtemp(join(tmpdir(), 'xycode-belief-work-'));
   });
 
   afterEach(async () => {

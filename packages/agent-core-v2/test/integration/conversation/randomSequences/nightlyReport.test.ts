@@ -17,7 +17,7 @@ const RUN = {
   repository: { html_url: 'https://github.com/example/repo' },
 };
 
-const PASSED: NightlyOutcome = { suite: 'kimi', firstSeed: 4_200_100, sequences: 812, minutes: 20, errors: [], notes: [] };
+const PASSED: NightlyOutcome = { suite: 'xycode', firstSeed: 4_200_100, sequences: 812, minutes: 20, errors: [], notes: [] };
 
 const FAILED: NightlyOutcome = {
   suite: 'openai and openai_responses',
@@ -76,7 +76,7 @@ describe('nightly results of the random operation sequences', () => {
     expect(summary).toContain('request #5 (turn 2) breaks the prompt cache of request #4: input[3] changed');
     expect(summary).toContain('2. restart');
     expect(summary).toContain(FAILED.failure!.replay);
-    expect(nightlySummary(PASSED)).toContain('### 引擎随机序列 · kimi：通过');
+    expect(nightlySummary(PASSED)).toContain('### 引擎随机序列 · xycode：通过');
   });
 
   it('fails the nightly test on an error outside any sequence, as the results file does', () => {

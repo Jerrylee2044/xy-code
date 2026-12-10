@@ -67,19 +67,19 @@ const entrySuperpowers = {
 };
 
 const entryWebbridge = {
-  id: 'kimi-webbridge',
+  id: 'xycode-webbridge',
   tier: 'official' as const,
   displayName: 'XYCode WebBridge',
   version: '1.11.3',
-  source: 'https://cdn.example.test/kimi-webbridge.zip',
-  capabilityId: 'kimi-webbridge',
+  source: 'https://cdn.example.test/xycode-webbridge.zip',
+  capabilityId: 'xycode-webbridge',
   installed: { version: '1.11.0', enabled: true },
   updateAvailable: true,
 };
 
 const capabilityCu = {
-  id: 'kimi-cu',
-  pluginId: 'kimi-cu',
+  id: 'xycode-cu',
+  pluginId: 'xycode-cu',
   displayName: 'XYCode Computer Use',
   description: 'GUI automation',
   supported: true,
@@ -89,8 +89,8 @@ const capabilityCu = {
 };
 
 const capabilityWebbridge = {
-  id: 'kimi-webbridge',
-  pluginId: 'kimi-webbridge',
+  id: 'xycode-webbridge',
+  pluginId: 'xycode-webbridge',
   displayName: 'XYCode WebBridge',
   description: 'Browser control',
   supported: true,
@@ -207,7 +207,7 @@ describe('usePlugins', () => {
     apiMock.listPluginMarketplace.mockRejectedValue(new Error('catalog offline'));
     apiMock.listCapabilities.mockResolvedValue([capabilityCu, capabilityWebbridge]);
     apiMock.listPlugins.mockResolvedValue([
-      { id: 'kimi-webbridge', enabled: true, version: '1.11.0' },
+      { id: 'xycode-webbridge', enabled: true, version: '1.11.0' },
     ]);
     const { state, rows, installedRows, installRow, refresh } = usePlugins();
 
@@ -215,8 +215,8 @@ describe('usePlugins', () => {
 
     expect(state.entries).toEqual([]);
     expect(state.catalogError).toBe('catalog offline');
-    expect(rows.value.map((row) => row.id)).toEqual(['kimi-webbridge']);
-    expect(installedRows.value.map((row) => row.id)).toEqual(['kimi-webbridge']);
+    expect(rows.value.map((row) => row.id)).toEqual(['xycode-webbridge']);
+    expect(installedRows.value.map((row) => row.id)).toEqual(['xycode-webbridge']);
     const installedOnly = rows.value[0]!;
     expect(installedOnly.catalogEntry).toBeUndefined();
     expect(pluginRowShowsInstall(installedOnly)).toBe(false);
@@ -229,7 +229,7 @@ describe('usePlugins', () => {
     apiMock.listPluginMarketplace.mockResolvedValue([]);
     apiMock.listCapabilities.mockResolvedValue([capabilityCu, capabilityWebbridge]);
     apiMock.listPlugins.mockResolvedValue([
-      { id: 'kimi-webbridge', enabled: true, version: '1.11.0' },
+      { id: 'xycode-webbridge', enabled: true, version: '1.11.0' },
     ]);
     const { state, marketplaceRows, installedRows, refresh } = usePlugins();
 
@@ -238,25 +238,25 @@ describe('usePlugins', () => {
     expect(state.catalogError).toBeNull();
     expect(state.entries).toEqual([]);
     expect(marketplaceRows.value).toEqual([]);
-    expect(installedRows.value.map((row) => row.id)).toEqual(['kimi-webbridge']);
+    expect(installedRows.value.map((row) => row.id)).toEqual(['xycode-webbridge']);
   });
 
   it('drops stale rows and blocks their installs after a catalog refresh failure', async () => {
     apiMock.listPluginMarketplace.mockResolvedValueOnce([entryVercel, entryWebbridge]);
     apiMock.listCapabilities.mockResolvedValue([capabilityCu, capabilityWebbridge]);
     apiMock.listPlugins.mockResolvedValue([
-      { id: 'kimi-webbridge', enabled: true, version: '1.11.0' },
+      { id: 'xycode-webbridge', enabled: true, version: '1.11.0' },
     ]);
     const { state, rows, install, installRow, refresh } = usePlugins();
     await refresh();
-    const staleCapabilityRow = rows.value.find((row) => row.id === 'kimi-webbridge')!;
+    const staleCapabilityRow = rows.value.find((row) => row.id === 'xycode-webbridge')!;
 
     apiMock.listPluginMarketplace.mockRejectedValue(new Error('refresh offline'));
     await refresh(true);
 
     expect(state.entries).toEqual([]);
     expect(state.catalogError).toBe('refresh offline');
-    expect(rows.value.map((row) => row.id)).toEqual(['kimi-webbridge']);
+    expect(rows.value.map((row) => row.id)).toEqual(['xycode-webbridge']);
     expect(rows.value[0]?.catalogEntry).toBeUndefined();
     expect(pluginRowShowsInstall(rows.value[0]!)).toBe(false);
 
@@ -407,20 +407,20 @@ describe('usePlugins', () => {
     apiMock.listPluginMarketplace.mockResolvedValue([entryWebbridge, entryVercel]);
     apiMock.listCapabilities.mockResolvedValue([capabilityCu, capabilityWebbridge]);
     apiMock.listPlugins.mockResolvedValue([
-      { id: 'kimi-webbridge', enabled: true, version: '1.11.0' },
+      { id: 'xycode-webbridge', enabled: true, version: '1.11.0' },
     ]);
     const { capabilityRows, officialRows, refresh } = usePlugins();
 
     await refresh();
 
     expect(officialRows.value.map((row) => row.id)).toEqual([
-      'kimi-webbridge',
+      'xycode-webbridge',
       'vercel-plugin',
     ]);
-    const webbridge = capabilityRows.value.find((row) => row.capability?.id === 'kimi-webbridge');
+    const webbridge = capabilityRows.value.find((row) => row.capability?.id === 'xycode-webbridge');
     expect(webbridge?.installedPlugin?.version).toBe('1.11.0');
     expect(webbridge?.updateAvailable).toBe(true);
-    expect(capabilityRows.value.some((row) => row.capability?.id === 'kimi-cu')).toBe(false);
+    expect(capabilityRows.value.some((row) => row.capability?.id === 'xycode-cu')).toBe(false);
   });
 
   it('includes every installed plugin in installed rows', async () => {
@@ -504,33 +504,33 @@ describe('usePlugins', () => {
 
   it('capability setup goes through the capability route and settles via events', async () => {
     apiMock.installCapability.mockResolvedValue({ install: { running: true } });
-    apiMock.getCapability.mockResolvedValue({ id: 'kimi-cu', install: { running: false } });
+    apiMock.getCapability.mockResolvedValue({ id: 'xycode-cu', install: { running: false } });
     const { state, setupCapability, refresh } = usePlugins();
     await refresh();
 
-    const pending = setupCapability('kimi-cu');
-    emitCapabilitySettled('kimi-cu');
+    const pending = setupCapability('xycode-cu');
+    emitCapabilitySettled('xycode-cu');
     await pending;
 
-    expect(apiMock.installCapability).toHaveBeenCalledWith('kimi-cu', undefined);
+    expect(apiMock.installCapability).toHaveBeenCalledWith('xycode-cu', undefined);
     expect(apiMock.installPlugin).not.toHaveBeenCalled();
-    expect(state.rowErrors['kimi-cu']).toBeUndefined();
+    expect(state.rowErrors['xycode-cu']).toBeUndefined();
   });
 
   it('capability setup failures land as row errors (backend reason verbatim)', async () => {
     apiMock.installCapability.mockResolvedValue({ install: { running: true } });
     apiMock.getCapability.mockResolvedValue({
-      id: 'kimi-cu',
+      id: 'xycode-cu',
       install: { running: false, error: 'ditto failed' },
     });
     const { state, setupCapability, refresh } = usePlugins();
     await refresh();
 
-    const pending = setupCapability('kimi-cu');
-    emitCapabilitySettled('kimi-cu');
+    const pending = setupCapability('xycode-cu');
+    emitCapabilitySettled('xycode-cu');
     await pending;
 
-    expect(state.rowErrors['kimi-cu']).toBe('ditto failed');
+    expect(state.rowErrors['xycode-cu']).toBe('ditto failed');
   });
 
   it('follows an install already running server-side on refresh', async () => {
@@ -541,7 +541,7 @@ describe('usePlugins', () => {
     const { state, refresh } = usePlugins();
 
     await refresh();
-    emitCapabilitySettled('kimi-cu');
+    emitCapabilitySettled('xycode-cu');
     await vi.waitFor(() => {
       expect(state.capabilities[0]?.install.running).toBe(false);
     });
@@ -640,14 +640,14 @@ describe('usePlugins', () => {
         { ...capabilityWebbridge, state: capCalls === 1 ? ('ready' as const) : ('partial' as const) },
       ]);
     });
-    apiMock.listPlugins.mockResolvedValue([{ id: 'kimi-webbridge', enabled: true }]);
+    apiMock.listPlugins.mockResolvedValue([{ id: 'xycode-webbridge', enabled: true }]);
     apiMock.removePlugin.mockResolvedValue({ ok: true });
     const { state, remove, refresh } = usePlugins();
     await refresh();
 
-    await remove('kimi-webbridge');
+    await remove('xycode-webbridge');
 
-    expect(state.busy['kimi-webbridge:remove']).toBeUndefined();
+    expect(state.busy['xycode-webbridge:remove']).toBeUndefined();
     expect(state.capabilities[0]?.state).toBe('partial');
   });
 
@@ -681,8 +681,8 @@ describe('usePlugins', () => {
     const { state, setupCapability, refresh } = usePlugins();
     await refresh();
 
-    const pending = setupCapability('kimi-webbridge');
-    emitCapabilitySettled('kimi-webbridge');
+    const pending = setupCapability('xycode-webbridge');
+    emitCapabilitySettled('xycode-webbridge');
     await pending;
 
     expect(state.capabilities[0]?.install.running).toBe(false);
@@ -734,8 +734,8 @@ describe('usePlugins', () => {
     const { state, setupCapability, refresh } = usePlugins();
     await refresh();
 
-    const pending = setupCapability('kimi-webbridge');
-    emitCapabilitySettled('kimi-webbridge');
+    const pending = setupCapability('xycode-webbridge');
+    emitCapabilitySettled('xycode-webbridge');
     await pending;
 
     expect(state.capabilities[0]?.install.running).toBe(false);
@@ -748,12 +748,12 @@ describe('usePlugins', () => {
     apiMock.listPlugins.mockImplementation(() => {
       pluginCalls += 1;
       return Promise.resolve(
-        pluginCalls === 1 ? [] : [{ id: 'kimi-webbridge', enabled: true }],
+        pluginCalls === 1 ? [] : [{ id: 'xycode-webbridge', enabled: true }],
       );
     });
     apiMock.installCapability.mockResolvedValue({ install: { running: true } });
     apiMock.getCapability.mockResolvedValue({
-      id: 'kimi-webbridge',
+      id: 'xycode-webbridge',
       install: { running: false },
       steps: [{ id: 'extension', state: 'ok', optional: true }],
     });
@@ -761,11 +761,11 @@ describe('usePlugins', () => {
     await refresh();
     expect(state.installed).toEqual([]);
 
-    const pending = setupCapability('kimi-webbridge');
-    emitCapabilitySettled('kimi-webbridge');
+    const pending = setupCapability('xycode-webbridge');
+    emitCapabilitySettled('xycode-webbridge');
     await pending;
 
-    expect(state.installed.map((p) => p.id)).toEqual(['kimi-webbridge']);
+    expect(state.installed.map((p) => p.id)).toEqual(['xycode-webbridge']);
   });
 
   it('queues a forced refresh requested while another is in flight', async () => {
@@ -794,31 +794,31 @@ describe('usePlugins', () => {
 
   it('arms the settle waiter before starting a capability install', async () => {
     apiMock.installCapability.mockImplementation(() => {
-      queueMicrotask(() => emitCapabilitySettled('kimi-cu'));
+      queueMicrotask(() => emitCapabilitySettled('xycode-cu'));
       return Promise.resolve({ install: { running: true } });
     });
-    apiMock.getCapability.mockResolvedValue({ id: 'kimi-cu', install: { running: false } });
+    apiMock.getCapability.mockResolvedValue({ id: 'xycode-cu', install: { running: false } });
     const { state, setupCapability, refresh } = usePlugins();
     await refresh();
 
-    await setupCapability('kimi-cu');
+    await setupCapability('xycode-cu');
 
-    expect(state.rowErrors['kimi-cu']).toBeUndefined();
+    expect(state.rowErrors['xycode-cu']).toBeUndefined();
   });
 
   it('a toggle-heal downgrades a ready capability so the row keeps Install', async () => {
     apiMock.listCapabilities.mockResolvedValue([{ ...capabilityWebbridge, state: 'ready' as const }]);
-    apiMock.listPlugins.mockResolvedValue([{ id: 'kimi-webbridge', enabled: true }]);
+    apiMock.listPlugins.mockResolvedValue([{ id: 'xycode-webbridge', enabled: true }]);
     apiMock.setPluginEnabled.mockRejectedValue(
       new DaemonApiError({ code: 40419, msg: 'not installed', requestId: 'r' }),
     );
     const { state, setEnabled, refresh } = usePlugins();
     await refresh();
 
-    await setEnabled('kimi-webbridge', false);
+    await setEnabled('xycode-webbridge', false);
 
     expect(state.capabilities[0]?.state).toBe('partial');
-    expect(state.rowErrors['kimi-webbridge']).toBeUndefined();
+    expect(state.rowErrors['xycode-webbridge']).toBeUndefined();
   });
 
   it('clears the update flag when the install lands locally', async () => {
@@ -904,16 +904,16 @@ describe('usePlugins', () => {
       new DaemonApiError({ code: 404, msg: 'Not Found', requestId: 'r' }),
     );
     apiMock.listPluginMarketplace.mockResolvedValue([
-      { id: 'kimi-webbridge', tier: 'official' as const, displayName: 'WB', source: 'https://cdn.example.test/wb.zip', capabilityId: 'kimi-webbridge' },
+      { id: 'xycode-webbridge', tier: 'official' as const, displayName: 'WB', source: 'https://cdn.example.test/wb.zip', capabilityId: 'xycode-webbridge' },
     ]);
-    apiMock.listPlugins.mockResolvedValue([{ id: 'kimi-webbridge', enabled: true, version: '1.11.5' }]);
+    apiMock.listPlugins.mockResolvedValue([{ id: 'xycode-webbridge', enabled: true, version: '1.11.5' }]);
     const { state, installedRows, officialRows, refresh } = usePlugins();
     await refresh();
 
     expect(officialRows.value).toHaveLength(1);
     expect(officialRows.value[0]?.capabilityUnavailable).toBe(true);
     expect(pluginRowShowsInstall(officialRows.value[0]!)).toBe(false);
-    expect(installedRows.value.map((row) => row.id)).toEqual(['kimi-webbridge']);
+    expect(installedRows.value.map((row) => row.id)).toEqual(['xycode-webbridge']);
     expect(state.capabilitiesUnsupported).toBe(true);
   });
 
@@ -928,13 +928,13 @@ describe('usePlugins', () => {
     const confirmStopProcesses = vi.fn(async () => confirmed);
     const { state, refresh, setupCapability } = usePlugins();
     await refresh();
-    await setupCapability('kimi-cu', { confirmStopProcesses });
+    await setupCapability('xycode-cu', { confirmStopProcesses });
     expect(confirmStopProcesses).toHaveBeenCalledOnce();
     expect(apiMock.installCapability).toHaveBeenCalledTimes(confirmed ? 2 : 1);
     if (confirmed) {
-      expect(apiMock.installCapability).toHaveBeenLastCalledWith('kimi-cu', { stopRunningProcesses: true });
+      expect(apiMock.installCapability).toHaveBeenLastCalledWith('xycode-cu', { stopRunningProcesses: true });
     }
-    expect(state.rowErrors['kimi-cu']).toBeUndefined();
+    expect(state.rowErrors['xycode-cu']).toBeUndefined();
   });
 
   it('cancels the settle waiter when the install start fails', async () => {
@@ -942,30 +942,30 @@ describe('usePlugins', () => {
     const { state, setupCapability, refresh } = usePlugins();
     await refresh();
 
-    await setupCapability('kimi-cu');
+    await setupCapability('xycode-cu');
 
-    expect(state.rowErrors['kimi-cu']).toBe('daemon rejected');
+    expect(state.rowErrors['xycode-cu']).toBe('daemon rejected');
     apiMock.listCapabilities.mockResolvedValue([capabilityCu]);
     await refresh(true);
-    expect(state.capabilities[0]?.id).toBe('kimi-cu');
+    expect(state.capabilities[0]?.id).toBe('xycode-cu');
   });
 
   it('applies a failed settle status before surfacing its error', async () => {
     apiMock.listCapabilities.mockResolvedValue([capabilityCu]);
     apiMock.installCapability.mockResolvedValue({ install: { running: true } });
     apiMock.getCapability.mockResolvedValue({
-      id: 'kimi-cu',
+      id: 'xycode-cu',
       install: { running: false, error: 'download stalled' },
     });
     const { state, setupCapability, refresh } = usePlugins();
     await refresh();
 
-    const pending = setupCapability('kimi-cu');
-    emitCapabilitySettled('kimi-cu');
+    const pending = setupCapability('xycode-cu');
+    emitCapabilitySettled('xycode-cu');
     await pending;
 
     expect(state.capabilities[0]?.install.running).toBe(false);
-    expect(state.rowErrors['kimi-cu']).toBe('download stalled');
+    expect(state.rowErrors['xycode-cu']).toBe('download stalled');
   });
 
   it('keeps the update flag when a custom source installs an older version', async () => {
@@ -989,7 +989,7 @@ describe('usePlugins', () => {
   it('shows an unavailable capability row without a normal install fallback', async () => {
     apiMock.listCapabilities.mockRejectedValue(new Error('detector wedge'));
     apiMock.listPluginMarketplace.mockResolvedValue([
-      { id: 'kimi-cu', tier: 'official' as const, displayName: 'CU', source: 'capability:kimi-cu', capabilityId: 'kimi-cu' },
+      { id: 'xycode-cu', tier: 'official' as const, displayName: 'CU', source: 'capability:xycode-cu', capabilityId: 'xycode-cu' },
     ]);
     apiMock.listPlugins.mockResolvedValue([]);
     const { state, officialRows, refresh } = usePlugins();
@@ -1007,27 +1007,27 @@ describe('usePlugins', () => {
     apiMock.listCapabilities.mockResolvedValue([capabilityWebbridge]);
     apiMock.installCapability.mockResolvedValue({ install: { running: true } });
     apiMock.getCapability.mockResolvedValue({
-      id: 'kimi-webbridge',
+      id: 'xycode-webbridge',
       install: { running: true, step: 'download' },
     });
     const { state, setupCapability, refresh } = usePlugins();
     await refresh();
 
-    await setupCapability('kimi-webbridge');
+    await setupCapability('xycode-webbridge');
 
-    expect(state.rowErrors['kimi-webbridge']).toBeUndefined();
+    expect(state.rowErrors['xycode-webbridge']).toBeUndefined();
   });
 
   it('settles immediately when the install response is already non-running', async () => {
     apiMock.listCapabilities.mockResolvedValue([capabilityCu]);
     apiMock.installCapability.mockResolvedValue({ install: { running: true } });
-    apiMock.getCapability.mockResolvedValue({ id: 'kimi-cu', install: { running: false } });
+    apiMock.getCapability.mockResolvedValue({ id: 'xycode-cu', install: { running: false } });
     const { state, setupCapability, refresh } = usePlugins();
     await refresh();
 
-    await setupCapability('kimi-cu');
+    await setupCapability('xycode-cu');
 
-    expect(state.rowErrors['kimi-cu']).toBeUndefined();
+    expect(state.rowErrors['xycode-cu']).toBeUndefined();
   });
 
   it('reconciles the installed list even when the settle carries an error', async () => {
@@ -1036,23 +1036,23 @@ describe('usePlugins', () => {
     apiMock.listPlugins.mockImplementation(() => {
       pluginCalls += 1;
       return Promise.resolve(
-        pluginCalls === 1 ? [] : [{ id: 'kimi-webbridge', enabled: true, version: '1.11.5' }],
+        pluginCalls === 1 ? [] : [{ id: 'xycode-webbridge', enabled: true, version: '1.11.5' }],
       );
     });
     apiMock.installCapability.mockResolvedValue({ install: { running: true } });
     apiMock.getCapability.mockResolvedValue({
-      id: 'kimi-webbridge',
+      id: 'xycode-webbridge',
       install: { running: false, error: 'daemon start failed' },
     });
     const { state, setupCapability, refresh } = usePlugins();
     await refresh();
 
-    const pending = setupCapability('kimi-webbridge');
-    emitCapabilitySettled('kimi-webbridge');
+    const pending = setupCapability('xycode-webbridge');
+    emitCapabilitySettled('xycode-webbridge');
     await pending;
 
-    expect(state.rowErrors['kimi-webbridge']).toBe('daemon start failed');
-    expect(state.installed.map((p) => p.id)).toContain('kimi-webbridge');
+    expect(state.rowErrors['xycode-webbridge']).toBe('daemon start failed');
+    expect(state.installed.map((p) => p.id)).toContain('xycode-webbridge');
   });
 
   it('discards an in-flight refresh snapshot once a forced refresh is queued', async () => {
@@ -1096,8 +1096,8 @@ describe('usePlugins', () => {
     });
     const { state, setupCapability, refresh } = usePlugins();
     await refresh();
-    const pending = setupCapability('kimi-webbridge');
-    emitCapabilitySettled('kimi-webbridge');
+    const pending = setupCapability('xycode-webbridge');
+    emitCapabilitySettled('xycode-webbridge');
     await pending;
     expect(state.capabilities[0]?.steps.find((step) => step.id === 'extension')?.state).toBe('missing');
 
@@ -1118,7 +1118,7 @@ describe('usePlugins', () => {
     apiMock.listPlugins.mockImplementation(() => {
       pluginCalls += 1;
       return Promise.resolve(
-        pluginCalls === 1 ? [] : [{ id: 'kimi-webbridge', enabled: true, version: '1.11.5' }],
+        pluginCalls === 1 ? [] : [{ id: 'xycode-webbridge', enabled: true, version: '1.11.5' }],
       );
     });
     apiMock.listCapabilities.mockResolvedValue([{ ...capabilityWebbridge, state: 'ready' as const }]);
@@ -1127,7 +1127,7 @@ describe('usePlugins', () => {
     await refresh();
 
     await vi.waitFor(() => {
-      expect(state.installed.map((p) => p.id)).toContain('kimi-webbridge');
+      expect(state.installed.map((p) => p.id)).toContain('xycode-webbridge');
     });
   });
 
@@ -1145,7 +1145,7 @@ describe('usePlugins', () => {
 
     followUp.reject(new Error('wiring read failed'));
     await vi.waitFor(() => {
-      expect(state.rowErrors['kimi-webbridge']).toBe('wiring read failed');
+      expect(state.rowErrors['xycode-webbridge']).toBe('wiring read failed');
     });
 
     const row = capabilityRows.value[0];
@@ -1168,16 +1168,16 @@ describe('usePlugins', () => {
     await refresh();
 
     handlePluginsShelfEvent({ type: 'pluginsChanged' });
-    newer.resolve([{ id: 'kimi-webbridge', enabled: true, version: '1.11.5' }]);
+    newer.resolve([{ id: 'xycode-webbridge', enabled: true, version: '1.11.5' }]);
     await vi.waitFor(() => {
-      expect(state.installed.map((plugin) => plugin.id)).toEqual(['kimi-webbridge']);
+      expect(state.installed.map((plugin) => plugin.id)).toEqual(['xycode-webbridge']);
     });
 
     older.resolve([]);
     await new Promise((resolve) => setTimeout(resolve, 0));
 
-    expect(state.installed.map((plugin) => plugin.id)).toEqual(['kimi-webbridge']);
-    expect(state.rowErrors['kimi-webbridge']).toBeUndefined();
+    expect(state.installed.map((plugin) => plugin.id)).toEqual(['xycode-webbridge']);
+    expect(state.rowErrors['xycode-webbridge']).toBeUndefined();
   });
 
   it('probeSupport re-checks route existence in both directions', async () => {
@@ -1199,13 +1199,13 @@ describe('usePlugins', () => {
     apiMock.installCapability.mockRejectedValue(
       new DaemonApiError({ code: 40924, msg: 'already installing', requestId: 'r' }),
     );
-    apiMock.getCapability.mockResolvedValue({ id: 'kimi-cu', install: { running: false } });
+    apiMock.getCapability.mockResolvedValue({ id: 'xycode-cu', install: { running: false } });
     const { state, setupCapability, refresh } = usePlugins();
     await refresh();
 
-    await setupCapability('kimi-cu');
+    await setupCapability('xycode-cu');
 
-    expect(state.rowErrors['kimi-cu']).toBeUndefined();
+    expect(state.rowErrors['xycode-cu']).toBeUndefined();
   });
 
   it('a live plugin event marks an in-flight refresh stale (fresh read wins)', async () => {
@@ -1252,23 +1252,23 @@ describe('usePlugins', () => {
       { ...capabilityWebbridge, supported: false, state: 'unsupported' as const },
     ]);
     apiMock.listPluginMarketplace.mockResolvedValue([
-      { id: 'kimi-webbridge', tier: 'official' as const, displayName: 'WB', source: 'https://cdn.example.test/wb.zip', capabilityId: 'kimi-webbridge' },
+      { id: 'xycode-webbridge', tier: 'official' as const, displayName: 'WB', source: 'https://cdn.example.test/wb.zip', capabilityId: 'xycode-webbridge' },
     ]);
-    apiMock.listPlugins.mockResolvedValue([{ id: 'kimi-webbridge', enabled: true, version: '1.11.5' }]);
+    apiMock.listPlugins.mockResolvedValue([{ id: 'xycode-webbridge', enabled: true, version: '1.11.5' }]);
     const { installedRows, capabilityRows, officialRows, refresh } = usePlugins();
     await refresh();
 
     expect(capabilityRows.value).toHaveLength(1);
     expect(officialRows.value).toHaveLength(1);
     expect(pluginRowShowsInstall(officialRows.value[0]!)).toBe(false);
-    expect(installedRows.value.map((row) => row.id)).toEqual(['kimi-webbridge']);
+    expect(installedRows.value.map((row) => row.id)).toEqual(['xycode-webbridge']);
   });
 
   it('keeps capability-marked entries unavailable when their status is absent', async () => {
     apiMock.listCapabilities.mockResolvedValue([capabilityCu]);
     apiMock.listPluginMarketplace.mockResolvedValue([
-      { id: 'kimi-cu', tier: 'official' as const, displayName: 'CU', source: 'capability:kimi-cu', capabilityId: 'kimi-cu' },
-      { id: 'kimi-webbridge', tier: 'official' as const, displayName: 'WB', source: 'https://cdn.example.test/wb.zip', capabilityId: 'kimi-webbridge' },
+      { id: 'xycode-cu', tier: 'official' as const, displayName: 'CU', source: 'capability:xycode-cu', capabilityId: 'xycode-cu' },
+      { id: 'xycode-webbridge', tier: 'official' as const, displayName: 'WB', source: 'https://cdn.example.test/wb.zip', capabilityId: 'xycode-webbridge' },
       entryVercel,
     ]);
     apiMock.listPlugins.mockResolvedValue([]);
@@ -1276,8 +1276,8 @@ describe('usePlugins', () => {
     await refresh();
 
     expect(officialRows.value.map((row) => row.id)).toEqual([
-      'kimi-cu',
-      'kimi-webbridge',
+      'xycode-cu',
+      'xycode-webbridge',
       'vercel-plugin',
     ]);
     expect(officialRows.value[1]?.capabilityUnavailable).toBe(true);
@@ -1419,26 +1419,26 @@ describe('usePlugins', () => {
 
   it('associates a capability by capabilityId across different plugin IDs', async () => {
     const entry = {
-      id: 'kimi-browser-extension',
+      id: 'xycode-browser-extension',
       tier: 'official' as const,
       displayName: 'XYCode browser extension',
       version: '2.0.0',
       source: 'https://cdn.example.test/browser.zip',
-      capabilityId: 'kimi-webbridge',
+      capabilityId: 'xycode-webbridge',
       installed: { version: '2.0.0', enabled: true },
       updateAvailable: true,
     };
     const capability = {
       ...capabilityWebbridge,
-      id: 'kimi-webbridge',
-      pluginId: 'kimi-browser-extension',
+      id: 'xycode-webbridge',
+      pluginId: 'xycode-browser-extension',
       state: 'ready' as const,
     };
     apiMock.listPluginMarketplace.mockResolvedValue([entry]);
     apiMock.listCapabilities.mockResolvedValue([capability]);
     apiMock.listPlugins.mockResolvedValue([
       {
-        id: 'kimi-browser-extension',
+        id: 'xycode-browser-extension',
         enabled: false,
         version: '1.0.0',
         origin: 'marketplace',
@@ -1451,16 +1451,16 @@ describe('usePlugins', () => {
     await refresh();
 
     expect(rows.value).toHaveLength(1);
-    expect(rows.value[0]?.catalogEntry?.id).toBe('kimi-browser-extension');
-    expect(rows.value[0]?.capability?.id).toBe('kimi-webbridge');
-    expect(rows.value[0]?.installedPlugin?.id).toBe('kimi-browser-extension');
+    expect(rows.value[0]?.catalogEntry?.id).toBe('xycode-browser-extension');
+    expect(rows.value[0]?.capability?.id).toBe('xycode-webbridge');
+    expect(rows.value[0]?.installedPlugin?.id).toBe('xycode-browser-extension');
     expect(rows.value[0]?.installedPlugin?.enabled).toBe(false);
     expect(rows.value[0]?.updateAvailable).toBe(true);
     expect(installedRows.value).toHaveLength(1);
 
     await install(entry);
 
-    expect(apiMock.installCapability).toHaveBeenCalledWith('kimi-webbridge', undefined);
+    expect(apiMock.installCapability).toHaveBeenCalledWith('xycode-webbridge', undefined);
     expect(apiMock.installPlugin).not.toHaveBeenCalled();
   });
 
@@ -1468,7 +1468,7 @@ describe('usePlugins', () => {
     apiMock.listPluginMarketplace.mockResolvedValue([entryWebbridge]);
     apiMock.listCapabilities.mockResolvedValue([capabilityWebbridge]);
     apiMock.listPlugins.mockResolvedValue([{
-      id: 'kimi-webbridge',
+      id: 'xycode-webbridge',
       enabled: true,
       version: '1.0.0',
       origin: 'custom',
@@ -1488,24 +1488,24 @@ describe('usePlugins', () => {
 
   it('associates a legacy WebBridge installation with the canonical migration entry', async () => {
     const entry = {
-      id: 'kimi-browser-extension',
+      id: 'xycode-browser-extension',
       tier: 'official' as const,
       displayName: 'XYCode browser extension',
       version: '2.0.0',
       source: 'https://cdn.example.test/browser.zip',
-      capabilityId: 'kimi-webbridge',
+      capabilityId: 'xycode-webbridge',
       updateAvailable: true,
     };
     const capability = {
       ...capabilityWebbridge,
-      pluginId: 'kimi-browser-extension',
+      pluginId: 'xycode-browser-extension',
       state: 'ready' as const,
     };
     apiMock.listPluginMarketplace.mockResolvedValue([entry]);
     apiMock.listCapabilities.mockResolvedValue([capability]);
     apiMock.listPlugins.mockResolvedValue([
       {
-        id: 'kimi-webbridge',
+        id: 'xycode-webbridge',
         enabled: false,
         version: '1.0.0',
         origin: 'unknown',
@@ -1519,19 +1519,19 @@ describe('usePlugins', () => {
 
     expect(rows.value).toHaveLength(1);
     const row = rows.value[0]!;
-    expect(row.catalogEntry?.id).toBe('kimi-browser-extension');
-    expect(row.installedPlugin?.id).toBe('kimi-webbridge');
+    expect(row.catalogEntry?.id).toBe('xycode-browser-extension');
+    expect(row.installedPlugin?.id).toBe('xycode-webbridge');
     expect(row.installedPlugin?.enabled).toBe(false);
     expect(row.updateAvailable).toBe(true);
     expect(pluginRowShowsInstall(row)).toBe(true);
     expect(installedRows.value).toHaveLength(1);
     expect(installedGroups.value.marketplace.map((item) => item.installedPlugin?.id)).toEqual([
-      'kimi-webbridge',
+      'xycode-webbridge',
     ]);
 
     await installRow(row);
 
-    expect(apiMock.installCapability).toHaveBeenCalledWith('kimi-webbridge', undefined);
+    expect(apiMock.installCapability).toHaveBeenCalledWith('xycode-webbridge', undefined);
     expect(apiMock.installPlugin).not.toHaveBeenCalled();
   });
 
@@ -1772,14 +1772,14 @@ describe('usePlugins', () => {
       steps: [{ id: 'extension', state: 'missing' as const, optional: true }],
     };
     apiMock.listCapabilities.mockResolvedValue([missing]);
-    apiMock.listPlugins.mockResolvedValue([{ id: 'kimi-webbridge', enabled: true }]);
+    apiMock.listPlugins.mockResolvedValue([{ id: 'xycode-webbridge', enabled: true }]);
     apiMock.installCapability.mockRejectedValue(new Error('installation rejected'));
     const { state, refresh, setupCapability } = usePlugins();
     await refresh();
 
-    await setupCapability('kimi-webbridge');
+    await setupCapability('xycode-webbridge');
 
-    expect(state.rowErrors['kimi-webbridge']).toBe('installation rejected');
+    expect(state.rowErrors['xycode-webbridge']).toBe('installation rejected');
   });
 
   it('allows a cloud plus local entry to use the ordinary local install route', async () => {
@@ -1842,7 +1842,7 @@ describe('usePlugins', () => {
       ],
     });
 
-    const status = await refreshCapability('kimi-webbridge');
+    const status = await refreshCapability('xycode-webbridge');
 
     expect(status?.steps.find((step) => step.id === 'extension')?.state).toBe('ok');
     expect(state.loading).toBe(false);
@@ -1859,8 +1859,8 @@ describe('usePlugins', () => {
     const second = deferred<AppCapabilityStatus>();
     apiMock.getCapability.mockReturnValueOnce(first.promise).mockReturnValueOnce(second.promise);
 
-    const firstCall = refreshCapability('kimi-webbridge');
-    const secondCall = refreshCapability('kimi-webbridge');
+    const firstCall = refreshCapability('xycode-webbridge');
+    const secondCall = refreshCapability('xycode-webbridge');
     second.resolve({
       ...capabilityWebbridge,
       state: 'ready',
@@ -1902,7 +1902,7 @@ describe('usePlugins', () => {
       state: 'ready',
       install: { running: false, confirmationRequired: 'stop-processes' },
     });
-    const webbridgeRow = rows.value.find((row) => row.id === 'kimi-webbridge')!;
+    const webbridgeRow = rows.value.find((row) => row.id === 'xycode-webbridge')!;
     await expect(
       installRow(webbridgeRow, { confirmStopProcesses: () => Promise.resolve(false) }),
     ).resolves.toBe('cancelled');
@@ -1917,13 +1917,13 @@ describe('usePlugins', () => {
     apiMock.requestCapabilityPermissions.mockReturnValueOnce(slowRequest.promise);
     apiMock.getCapability.mockResolvedValueOnce(capabilityCu);
 
-    const pending = requestCapabilityPermissions('kimi-cu');
-    await refreshCapability('kimi-cu');
+    const pending = requestCapabilityPermissions('xycode-cu');
+    await refreshCapability('xycode-cu');
     slowRequest.reject(new Error('helper launch failed'));
     const result = await pending;
 
     expect(result).toEqual({ failed: true });
-    expect(state.rowErrors['kimi-cu']).toBeUndefined();
+    expect(state.rowErrors['xycode-cu']).toBeUndefined();
   });
 
   it('requestCapabilityPermissions treats helper wait timeouts as unfinished without row errors', async () => {
@@ -1932,7 +1932,7 @@ describe('usePlugins', () => {
     await refresh();
 
     apiMock.requestCapabilityPermissions.mockRejectedValueOnce(
-      new Error('command timed out after 240000ms: /Applications/XYCodeCU.app/Contents/MacOS/kimi-cu'),
+      new Error('command timed out after 240000ms: /Applications/XYCodeCU.app/Contents/MacOS/xycode-cu'),
     );
     apiMock.getCapability.mockResolvedValueOnce({
       ...capabilityCu,
@@ -1940,11 +1940,11 @@ describe('usePlugins', () => {
       steps: [{ id: 'permissions', state: 'missing' }],
     });
 
-    const result = await requestCapabilityPermissions('kimi-cu');
+    const result = await requestCapabilityPermissions('xycode-cu');
 
     expect(result.failed).toBe(false);
     expect(result.status?.state).toBe('partial');
-    expect(state.rowErrors['kimi-cu']).toBeUndefined();
+    expect(state.rowErrors['xycode-cu']).toBeUndefined();
   });
 
   it('requestCapabilityPermissions tolerates client fetch timeouts and aborts without row errors', async () => {
@@ -1959,28 +1959,28 @@ describe('usePlugins', () => {
 
     apiMock.requestCapabilityPermissions.mockRejectedValueOnce(
       new DaemonNetworkError({
-        message: 'Network error calling POST /capabilities/kimi-cu:request-permissions',
+        message: 'Network error calling POST /capabilities/xycode-cu:request-permissions',
         cause: Object.assign(new Error('timed out'), { name: 'TimeoutError' }),
         method: 'POST',
-        path: '/capabilities/kimi-cu:request-permissions',
-        url: 'http://test.local/api/v1/capabilities/kimi-cu:request-permissions',
+        path: '/capabilities/xycode-cu:request-permissions',
+        url: 'http://test.local/api/v1/capabilities/xycode-cu:request-permissions',
         requestId: 'r1',
         phase: 'fetch',
         timeoutMs: 30_000,
       }),
     );
-    const afterTimeout = await requestCapabilityPermissions('kimi-cu');
+    const afterTimeout = await requestCapabilityPermissions('xycode-cu');
     expect(afterTimeout.failed).toBe(false);
     expect(afterTimeout.status?.state).toBe('partial');
-    expect(state.rowErrors['kimi-cu']).toBeUndefined();
+    expect(state.rowErrors['xycode-cu']).toBeUndefined();
 
     apiMock.requestCapabilityPermissions.mockRejectedValueOnce(
       Object.assign(new Error('aborted'), { name: 'AbortError' }),
     );
-    const afterAbort = await requestCapabilityPermissions('kimi-cu');
+    const afterAbort = await requestCapabilityPermissions('xycode-cu');
     expect(afterAbort.failed).toBe(false);
     expect(afterAbort.status?.state).toBe('partial');
-    expect(state.rowErrors['kimi-cu']).toBeUndefined();
+    expect(state.rowErrors['xycode-cu']).toBeUndefined();
   });
 
   it('requestCapabilityPermissions flags business and HTTP errors for toast without inline row errors', async () => {
@@ -1991,20 +1991,20 @@ describe('usePlugins', () => {
     apiMock.requestCapabilityPermissions.mockRejectedValueOnce(
       new DaemonApiError({
         code: 50001,
-        msg: 'kimi-cu request-permissions failed: xpc service unavailable',
+        msg: 'xycode-cu request-permissions failed: xpc service unavailable',
         requestId: 'r2',
       }),
     );
-    await expect(requestCapabilityPermissions('kimi-cu')).resolves.toEqual({ failed: true });
-    expect(state.rowErrors['kimi-cu']).toBeUndefined();
+    await expect(requestCapabilityPermissions('xycode-cu')).resolves.toEqual({ failed: true });
+    expect(state.rowErrors['xycode-cu']).toBeUndefined();
 
     apiMock.requestCapabilityPermissions.mockRejectedValueOnce(
       new DaemonNetworkError({
-        message: 'Failed to parse JSON response from POST /capabilities/kimi-cu:request-permissions',
+        message: 'Failed to parse JSON response from POST /capabilities/xycode-cu:request-permissions',
         cause: new SyntaxError('Unexpected token'),
         method: 'POST',
-        path: '/capabilities/kimi-cu:request-permissions',
-        url: 'http://test.local/api/v1/capabilities/kimi-cu:request-permissions',
+        path: '/capabilities/xycode-cu:request-permissions',
+        url: 'http://test.local/api/v1/capabilities/xycode-cu:request-permissions',
         requestId: 'r3',
         phase: 'parse',
         timeoutMs: 250_000,
@@ -2012,15 +2012,15 @@ describe('usePlugins', () => {
         statusText: 'Bad Gateway',
       }),
     );
-    await expect(requestCapabilityPermissions('kimi-cu')).resolves.toEqual({ failed: true });
-    expect(state.rowErrors['kimi-cu']).toBeUndefined();
+    await expect(requestCapabilityPermissions('xycode-cu')).resolves.toEqual({ failed: true });
+    expect(state.rowErrors['xycode-cu']).toBeUndefined();
   });
 });
 
 
 describe('pluginRowShowsInstall', () => {
   const installedWiring = {
-    id: 'kimi-webbridge',
+    id: 'xycode-webbridge',
     displayName: 'XYCode WebBridge',
     enabled: true,
     state: 'ok' as const,

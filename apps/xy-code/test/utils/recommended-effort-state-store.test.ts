@@ -14,7 +14,7 @@ describe('recommended-effort-state-store', () => {
   let file: string;
 
   beforeEach(async () => {
-    dir = await mkdtemp(join(tmpdir(), 'kimi-recommended-effort-state-'));
+    dir = await mkdtemp(join(tmpdir(), 'xycode-recommended-effort-state-'));
     file = join(dir, 'recommended-effort-state.json');
   });
 

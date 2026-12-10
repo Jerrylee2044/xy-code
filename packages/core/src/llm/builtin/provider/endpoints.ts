@@ -1,5 +1,5 @@
 import type { LlmEndpointDeclaration } from '#/llm/endpoint';
-import { XY_CODE_DEFAULT_BASE_URL } from '#/llm/builtin/provider/kimi/protocol';
+import { XY_CODE_DEFAULT_BASE_URL } from '#/llm/builtin/provider/xycode/protocol';
 
 export const openAIEndpoint: LlmEndpointDeclaration = {
   apiKeyEnv: 'OPENAI_API_KEY',

@@ -37,7 +37,7 @@ describe('stripPort', () => {
 describe('formatHostErrorMessage', () => {
   it('includes the rejected host and allow guidance', () => {
     expect(formatHostErrorMessage('APP.Example.com:443')).toBe(
-      "Invalid Host header: app.example.com; allow this host with XY_CODE_ALLOWED_HOSTS=app.example.com or 'kimi web --allowed-host app.example.com'.",
+      "Invalid Host header: app.example.com; allow this host with XY_CODE_ALLOWED_HOSTS=app.example.com or 'xycode web --allowed-host app.example.com'.",
     );
   });
 });
@@ -149,7 +149,7 @@ describe('createHostCheck (onRequest hook)', () => {
     const body = res.json() as Record<string, unknown>;
     expect(body['code']).toBe(40301);
     expect(body['msg']).toBe(
-      "Invalid Host header: evil.example.test; allow this host with XY_CODE_ALLOWED_HOSTS=evil.example.test or 'kimi web --allowed-host evil.example.test'.",
+      "Invalid Host header: evil.example.test; allow this host with XY_CODE_ALLOWED_HOSTS=evil.example.test or 'xycode web --allowed-host evil.example.test'.",
     );
     expect(body['data']).toBeNull();
     expect(typeof body['request_id']).toBe('string');
@@ -179,7 +179,7 @@ describe('startServer allowedHosts — env + option merge', () => {
 
   it('appends opts.allowedHosts to XY_CODE_ALLOWED_HOSTS instead of replacing it', async () => {
     vi.stubEnv(ENV_KEY, 'env-only.example.com');
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-host-merge-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-host-merge-'));
     server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,
       host: '127.0.0.1',

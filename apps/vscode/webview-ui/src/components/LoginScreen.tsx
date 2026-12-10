@@ -32,7 +32,7 @@ export function LoginScreen({ onLoginSuccess, onSkip }: LoginScreenProps) {
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [showSubscribeDialog, setShowSubscribeDialog] = useState(false);
-  const [siteBase, setSiteBase] = useState("https://www.kimi.com");
+  const [siteBase, setSiteBase] = useState("https://www.xycode.com");
 
   useEffect(() => {
     return bridge.on<{ url: string }>(Events.LoginUrl, ({ url }) => {

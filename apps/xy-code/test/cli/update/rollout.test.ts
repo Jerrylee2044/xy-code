@@ -280,7 +280,7 @@ describe('appendRolloutDecisionLog', () => {
   let dir: string;
 
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), 'kimi-rollout-log-'));
+    dir = mkdtempSync(join(tmpdir(), 'xycode-rollout-log-'));
   });
 
   afterEach(() => {
@@ -319,7 +319,7 @@ describe('resolveUpdateDeviceId', () => {
   let dir: string;
 
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), 'kimi-rollout-device-id-'));
+    dir = mkdtempSync(join(tmpdir(), 'xycode-rollout-device-id-'));
     vi.stubEnv('XY_CODE_HOME', dir);
   });
 

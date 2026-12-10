@@ -14,7 +14,7 @@ let home: string;
 let server: RunningServer | undefined;
 
 beforeAll(async () => {
-  home = mkdtempSync(join(tmpdir(), 'kimi-server-v2-file-history-'));
+  home = mkdtempSync(join(tmpdir(), 'xycode-server-v2-file-history-'));
   server = await startServer({
     hostIdentity: TEST_HOST_IDENTITY,
     host: '127.0.0.1',
@@ -101,7 +101,7 @@ describe('file history of forked and deleted sessions', () => {
       expect(envelope.code, res.body).toBe(0);
       return envelope.data as T;
     };
-    const lab = await realpath(await mkdtemp(join(tmpdir(), 'kimi-server-v2-file-history-repo-')));
+    const lab = await realpath(await mkdtemp(join(tmpdir(), 'xycode-server-v2-file-history-repo-')));
     try {
       const { main, worktree } = await createGitWorktree({ main: join(lab, 'app'), worktree: join(lab, 'app-fix') });
       const forkOf = async (cwd: string, environment?: { environment_id: string; environment_cwd: string }): Promise<{ id: string; workspace_id: string }> => {

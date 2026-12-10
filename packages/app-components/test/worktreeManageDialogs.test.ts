@@ -103,7 +103,7 @@ describe('single worktree deletion dialog', () => {
     await requestDeletion(['/wt/fix-login']);
 
     expect(dialog(msg('worktreeManage.dialogTitle'))).toBeTruthy();
-    expect(dialogText()).toContain(msg('worktreeManage.targetDirectory', { branch: 'kimi/fix-login' }));
+    expect(dialogText()).toContain(msg('worktreeManage.targetDirectory', { branch: 'xycode/fix-login' }));
     expect(dialogText()).toContain(msg('worktreeManage.filesUncommitted', { n: 3 }));
     expect(dialogText()).not.toContain(msg('worktreeManage.commitsUnpushed', { n: 2 }));
     expect(within(dialog()).queryByRole('list')).toBeNull();
@@ -116,7 +116,7 @@ describe('single worktree deletion dialog', () => {
     await nextTick();
 
     expect(dialogs.deleteDialog.value).toMatchObject({ deleteBranch: true });
-    expect(dialogText()).toContain(msg('worktreeManage.targetDirectoryAndBranch', { branch: 'kimi/fix-login' }));
+    expect(dialogText()).toContain(msg('worktreeManage.targetDirectoryAndBranch', { branch: 'xycode/fix-login' }));
     expect(dialogText()).toContain(msg('worktreeManage.commitsUnpushed', { n: 2 }));
   });
 
@@ -134,7 +134,7 @@ describe('single worktree deletion dialog', () => {
     await requestDeletion(['/wt/a', '/wt/b']);
 
     const [branchItem, directoryItem] = within(dialog()).getAllByRole('listitem');
-    expect(within(branchItem!).getByText('kimi/a').classList.contains('is-directory')).toBe(false);
+    expect(within(branchItem!).getByText('xycode/a').classList.contains('is-directory')).toBe(false);
     expect(within(directoryItem!).getByText('b').classList.contains('is-directory')).toBe(true);
   });
 
@@ -160,9 +160,9 @@ describe('batch deletion dialog', () => {
     expect(dialog(msg('worktreeManage.dialogTitleBatch'))).toBeTruthy();
     expect(dialogText()).toContain(msg('worktreeManage.targetList'));
     expect(listItems()).toEqual([
-      `kimi/b xy-code-app ${msg('worktreeManage.shortUncommitted', { n: 3 })}`,
-      'kimi/a xy-code-app',
-      'kimi/c demo',
+      `xycode/b xy-code-app ${msg('worktreeManage.shortUncommitted', { n: 3 })}`,
+      'xycode/a xy-code-app',
+      'xycode/c demo',
     ]);
     expect(within(dialog()).getByRole('list').classList.contains('is-capped')).toBe(false);
     expect(button(msg('worktreeManage.confirmDeleteBatch', { n: 3 }))).toBeTruthy();
@@ -182,7 +182,7 @@ describe('deletion progress and result', () => {
 
     expect(dialog()).toBe(panel);
     expect(dialogText()).toContain(`${msg('worktreeManage.progressTitle')} ${msg('worktreeManage.progressCount', { done: 0, total: 2 })}`);
-    expect(listItems()).toEqual([entry('kimi/a', 'worktreeManage.stateDeleting'), entry('kimi/b', 'worktreeManage.stateWaiting')]);
+    expect(listItems()).toEqual([entry('xycode/a', 'worktreeManage.stateDeleting'), entry('xycode/b', 'worktreeManage.stateWaiting')]);
     expect(branchOption()).toBeNull();
     expect(within(dialog()).queryByRole('button', { name: msg('common.cancel') })).toBeNull();
     expect(api.removeWorktree).toHaveBeenCalledWith({ path: '/wt/a', deleteBranch: false, batchCount: 2 });
@@ -210,9 +210,9 @@ describe('deletion progress and result', () => {
     await settled();
 
     expect(listItems()).toEqual([
-      entry('kimi/c', 'worktreeManage.stateFailed'),
-      entry('kimi/a', 'worktreeManage.stateDeleted'),
-      entry('kimi/b', 'worktreeManage.stateDeleted'),
+      entry('xycode/c', 'worktreeManage.stateFailed'),
+      entry('xycode/a', 'worktreeManage.stateDeleted'),
+      entry('xycode/b', 'worktreeManage.stateDeleted'),
     ]);
     expect(dialogText()).not.toContain('Directory not empty');
     expect(worktreesStore().removals.map((entry) => [entry.path, entry.state, entry.reason, entry.output])).toEqual([
@@ -226,7 +226,7 @@ describe('deletion progress and result', () => {
     await nextTick();
     expect(api.removeWorktree).toHaveBeenLastCalledWith({ path: '/wt/c', deleteBranch: false, batchCount: 1 });
     expect(dialogText()).toContain(msg('worktreeManage.progressCount', { done: 0, total: 1 }));
-    expect(listItems()).toEqual([entry('kimi/c', 'worktreeManage.stateDeleting')]);
+    expect(listItems()).toEqual([entry('xycode/c', 'worktreeManage.stateDeleting')]);
 
     retry.resolve({ removed: true, branchDeleted: false });
     await settled();
@@ -240,7 +240,7 @@ describe('deletion progress and result', () => {
     await requestDeletion(['/wt/a']);
     button(msg('worktreeManage.confirmDelete')).click();
     await settled();
-    expect(dialogText()).toContain(msg('worktreeManage.summarySingleFailed', { name: 'kimi/a' }));
+    expect(dialogText()).toContain(msg('worktreeManage.summarySingleFailed', { name: 'xycode/a' }));
 
     button(msg('worktreeManage.done')).click();
     await nextTick();
@@ -261,7 +261,7 @@ describe('worktree session deletion dialog', () => {
     expect(dialog(msg('sidebar.deleteConfirmTitle'))).toBeTruthy();
     expect(dialogText()).toContain(msg('worktreeManage.sessionTarget', { title: 'Fix login' }));
     expect(dialogText()).toContain(msg('worktreeManage.filesUncommitted', { n: 4 }));
-    within(dialog()).getByRole('checkbox', { name: msg('worktreeManage.alsoDeleteNamedBranch', { branch: 'kimi/a' }) }).click();
+    within(dialog()).getByRole('checkbox', { name: msg('worktreeManage.alsoDeleteNamedBranch', { branch: 'xycode/a' }) }).click();
     await nextTick();
     button(msg('sidebar.deleteConfirmButton')).click();
 
@@ -305,11 +305,11 @@ describe('existing project prompt', () => {
   const warning = () => dialog().querySelector('.confirm-dialog__row--warning');
 
   it('warns about sessions sharing the worktree and resolves Switch', async () => {
-    const pending = dialogs.askExistingWorktreeProject({ project: 'repo', branch: 'kimi/1109-a3f2', sessionCount: 2 });
+    const pending = dialogs.askExistingWorktreeProject({ project: 'repo', branch: 'xycode/1109-a3f2', sessionCount: 2 });
     await nextTick();
 
     expect(dialog(msg('worktreeManage.existingProjectTitle'))).toBeTruthy();
-    expect(dialogText()).toContain(msg('worktreeManage.existingProjectBody', { project: 'repo', branch: 'kimi/1109-a3f2' }));
+    expect(dialogText()).toContain(msg('worktreeManage.existingProjectBody', { project: 'repo', branch: 'xycode/1109-a3f2' }));
     expect(textOf(warning())).toBe(msg('worktreeManage.existingProjectSessions', { n: 2 }));
     expect(button(msg('worktreeManage.existingProjectCreate'))).toBeTruthy();
 

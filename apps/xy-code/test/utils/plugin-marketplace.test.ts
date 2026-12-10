@@ -14,7 +14,7 @@ import {
 } from '#/utils/plugin-marketplace';
 
 beforeEach(async () => {
-  vi.stubEnv('XY_CODE_HOME', await mkdtemp(join(tmpdir(), 'kimi-plugin-marketplace-home-')));
+  vi.stubEnv('XY_CODE_HOME', await mkdtemp(join(tmpdir(), 'xycode-plugin-marketplace-home-')));
 });
 
 afterEach(() => {
@@ -41,7 +41,7 @@ function catalogEntry(overrides: Record<string, unknown> = {}): Record<string, u
 }
 
 async function writeCatalog(entries: readonly Record<string, unknown>[]): Promise<string> {
-  const dir = await mkdtemp(join(tmpdir(), 'kimi-plugin-marketplace-'));
+  const dir = await mkdtemp(join(tmpdir(), 'xycode-plugin-marketplace-'));
   const file = join(dir, 'marketplace.json');
   await writeFile(file, JSON.stringify({ plugins: entries }), 'utf8');
   return file;
@@ -180,16 +180,16 @@ describe('computeUpdateStatus', () => {
 
 describe('loadPluginMarketplace', () => {
   it('loads a local marketplace file and resolves relative plugin sources', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'kimi-plugin-marketplace-'));
+    const dir = await mkdtemp(join(tmpdir(), 'xycode-plugin-marketplace-'));
     const file = join(dir, 'marketplace.json');
     await writeFile(
       file,
       JSON.stringify({
         plugins: [
           catalogEntry({
-            id: 'kimi-datasource',
+            id: 'xycode-datasource',
             displayName: 'XYCode Datasource',
-            source: './kimi-datasource.zip',
+            source: './xycode-datasource.zip',
             distribution: { category: 'official', weight: 1 },
           }),
           catalogEntry({
@@ -213,7 +213,7 @@ describe('loadPluginMarketplace', () => {
 
     expect(marketplace.source).toBe(file);
     expect(marketplace.plugins.map((entry) => [entry.id, entry.source])).toEqual([
-      ['kimi-datasource', join(file, '..', 'kimi-datasource.zip')],
+      ['xycode-datasource', join(file, '..', 'xycode-datasource.zip')],
       ['superpowers', join(file, '..', 'curated/superpowers.zip')],
       ['absolute', join(file, '..', 'absolute.zip')],
       ['file-url', join(file, '..', 'file-url.zip')],
@@ -405,7 +405,7 @@ describe('loadPluginMarketplace', () => {
   });
 
   it('allows anonymous default marketplace browsing without credentials', async () => {
-    const emptyHome = await mkdtemp(join(tmpdir(), 'kimi-empty-home-'));
+    const emptyHome = await mkdtemp(join(tmpdir(), 'xycode-empty-home-'));
     vi.stubEnv('XY_CODE_HOME', emptyHome);
     vi.stubEnv('XY_CODE_BASE_URL', 'https://api.example.test/coding/v1');
     const fetchImpl = catalogFetch([catalogEntry()]);

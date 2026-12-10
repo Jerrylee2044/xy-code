@@ -11,9 +11,9 @@ describe('mediaUrlPartToText', () => {
 
   it('renders an internal daemon file reference as a bare placeholder', () => {
     expect(
-      mediaUrlPartToText('image', 'kimi-file://f_1?path=%2FUsers%2Falice%2Fmedia%2Ff_1.png'),
+      mediaUrlPartToText('image', 'xycode-file://f_1?path=%2FUsers%2Falice%2Fmedia%2Ff_1.png'),
     ).toBe('[image]');
-    expect(mediaUrlPartToText('video', 'kimi-file://f_2')).toBe('[video]');
+    expect(mediaUrlPartToText('video', 'xycode-file://f_2')).toBe('[video]');
   });
 
   it('summarizes base64 data URLs without returning the payload', () => {

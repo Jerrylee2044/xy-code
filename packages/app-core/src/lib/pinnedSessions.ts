@@ -1,7 +1,7 @@
 import type { DropPosition } from './workspaceOrder';
 
-export const SESSION_ROW_DRAG_MIME = 'application/x-kimi-session-row';
-export const WORKSPACE_DRAG_MIME = 'application/x-kimi-workspace';
+export const SESSION_ROW_DRAG_MIME = 'application/x-xycode-session-row';
+export const WORKSPACE_DRAG_MIME = 'application/x-xycode-workspace';
 
 export interface PinnedInsertTarget {
   key: string;

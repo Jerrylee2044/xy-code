@@ -75,7 +75,7 @@ function readZip(path: string): Promise<Map<string, string>> {
 }
 
 async function seedHome(): Promise<string> {
-  const home = await mkdtemp(join(tmpdir(), 'kimi-export-home-'));
+  const home = await mkdtemp(join(tmpdir(), 'xycode-export-home-'));
   const logs = join(home, 'logs');
   await put(join(logs, 'xy-code-desktop.log'), 'desktop current\n');
   await put(join(logs, 'xy-code-desktop.log.1'), 'desktop rotated\n');
@@ -91,8 +91,8 @@ async function seedHome(): Promise<string> {
 
 beforeEach(async () => {
   vi.clearAllMocks();
-  mocks.paths.downloads = await mkdtemp(join(tmpdir(), 'kimi-export-downloads-'));
-  mocks.paths.temp = await mkdtemp(join(tmpdir(), 'kimi-export-temp-'));
+  mocks.paths.downloads = await mkdtemp(join(tmpdir(), 'xycode-export-downloads-'));
+  mocks.paths.temp = await mkdtemp(join(tmpdir(), 'xycode-export-temp-'));
   vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
   vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
 });
@@ -114,7 +114,7 @@ describe('collectDiagnosticsEntries', () => {
 
   it('prefixes extra log folders and skips duplicates', async () => {
     const first = await seedHome();
-    const second = await mkdtemp(join(tmpdir(), 'kimi-export-other-'));
+    const second = await mkdtemp(join(tmpdir(), 'xycode-export-other-'));
     await put(join(second, 'xy-code-desktop.log'), 'before re-target\n');
     const entries = await collectDiagnosticsEntries([join(first, 'logs'), second, join(first, 'logs')]);
     expect(entries.at(-1)?.name).toBe('extra-1/logs/xy-code-desktop.log');
@@ -125,7 +125,7 @@ describe('collectDiagnosticsEntries', () => {
 describe('writeDiagnosticsZip', () => {
   it('writes copies of the files plus the snapshot and skips files that vanished', async () => {
     const home = await seedHome();
-    const scratch = await mkdtemp(join(tmpdir(), 'kimi-export-scratch-'));
+    const scratch = await mkdtemp(join(tmpdir(), 'xycode-export-scratch-'));
     const target = join(mocks.paths.downloads, 'out.zip');
     const result = await writeDiagnosticsZip(
       target,
@@ -170,7 +170,7 @@ it('collects only the selected feedback diagnostic scope and cleans the temporar
 });
 
 it('omits logs when the feedback log directory is a symbolic link', async () => {
-  const home = await mkdtemp(join(tmpdir(), 'kimi-export-home-'));
+  const home = await mkdtemp(join(tmpdir(), 'xycode-export-home-'));
   const source = join(home, 'sample-logs');
   await put(join(source, 'xy-code.log'), 'local sample');
   await symlink(source, join(home, 'logs'), 'junction');
@@ -220,7 +220,7 @@ describe('exportDiagnostics', () => {
 
   it('lists every diagnostic folder in the failure dialog once there is more than one', async () => {
     const home = await seedHome();
-    const startupLogs = await mkdtemp(join(tmpdir(), 'kimi-export-startup-'));
+    const startupLogs = await mkdtemp(join(tmpdir(), 'xycode-export-startup-'));
     vi.stubEnv('XY_CODE_HOME', home);
     addDiagnosticRoot(startupLogs);
     mocks.paths.downloads = join(home, 'missing');
@@ -256,7 +256,7 @@ describe('exportDiagnostics', () => {
 
 describe('openLogsFolder', () => {
   it('creates and opens the fixed logs folder', async () => {
-    const home = await mkdtemp(join(tmpdir(), 'kimi-export-empty-'));
+    const home = await mkdtemp(join(tmpdir(), 'xycode-export-empty-'));
     vi.stubEnv('XY_CODE_HOME', home);
     await openLogsFolder();
     expect(mocks.openPath).toHaveBeenCalledWith(join(home, 'logs'));

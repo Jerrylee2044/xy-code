@@ -224,12 +224,12 @@ await test('backdoor: each pattern is reported with its line and what to do inst
     '--dangerous-bypass-auth': "const args = ['web', '--dangerous-bypass-auth'];",
     '--socket': "const args = ['web', '--socket', path];",
     '--allow-remote-shutdown': "const args = ['web', '--allow-remote-shutdown'];",
-    kimi_onboarded: 'const url = `${origin}/?kimi_onboarded=1`;',
-    kimi_desktop: 'const url = `${origin}/?kimi_desktop=1`;',
-    kimi_origin: 'const url = `${origin}/?kimi_origin=x`;',
-    kimi_embedded: 'const url = `${origin}/?kimi_embedded=1`;',
-    kimi_native_titlebar: 'const url = `${origin}/?kimi_native_titlebar=1`;',
-    __kimiApi: 'const api = window.__kimiApi;',
+    xycode_onboarded: 'const url = `${origin}/?xycode_onboarded=1`;',
+    xycode_desktop: 'const url = `${origin}/?xycode_desktop=1`;',
+    xycode_origin: 'const url = `${origin}/?xycode_origin=x`;',
+    xycode_embedded: 'const url = `${origin}/?xycode_embedded=1`;',
+    xycode_native_titlebar: 'const url = `${origin}/?xycode_native_titlebar=1`;',
+    __xycodeApi: 'const api = window.__xycodeApi;',
     xyCodeDesktop: 'const bridge = window.xyCodeDesktop;',
     localStorage: "const token = localStorage.getItem('token');",
     sessionStorage: 'sessionStorage.clear();',
@@ -357,7 +357,7 @@ await test('scenario-environment: support and drivers may use the process and th
   assert.deepEqual(patternFindings(SCENARIO, scenario), []);
 });
 
-await test('kimi-names: a XY_CODE_* name must be documented for users, and each undocumented name is reported once per file', () => {
+await test('xycode-names: a XY_CODE_* name must be documented for users, and each undocumented name is reported once per file', () => {
   const documented = documentedNames(DOCS);
   assert.deepEqual([...documented].toSorted(byName), ['XY_CODE_HOME', 'XY_CODE_TRUST_WORKSPACE']);
   const text = [
@@ -366,7 +366,7 @@ await test('kimi-names: a XY_CODE_* name must be documented for users, and each 
     "const again = { XY_CODE_DESKTOP_E2E: '1', XY_CODE: 'prefix of a documented name' };",
   ].join('\n');
   const findings = xyCodeNameFindings(DESKTOP, text, documented);
-  assert.deepEqual(findings.map(({ pattern, line, rule }) => `${rule}:${pattern}:${line}`), ['kimi-names:XY_CODE_DESKTOP_E2E:2', 'kimi-names:XY_CODE_DESKTOP_NO_SHELL_ENV:2', 'kimi-names:XY_CODE:3']);
+  assert.deepEqual(findings.map(({ pattern, line, rule }) => `${rule}:${pattern}:${line}`), ['xycode-names:XY_CODE_DESKTOP_E2E:2', 'xycode-names:XY_CODE_DESKTOP_NO_SHELL_ENV:2', 'xycode-names:XY_CODE:3']);
   assert.match(findings[0].instead, /testSwitches/);
   assert.deepEqual(xyCodeNameFindings(DESKTOP, "const env = { XY_CODE_HOME: home, XY_CODE_TRUST_WORKSPACE: '1' };", documented), []);
 });
@@ -383,7 +383,7 @@ await test('checkBoundary reports every rule for files under tests/e2e and ignor
     [
       `${DESKTOP}:1 backdoor .evaluate(`,
       `${DESKTOP}:2 no-flake-masking waitForTimeout(`,
-      `${DESKTOP}:3 kimi-names XY_CODE_DESKTOP_E2E`,
+      `${DESKTOP}:3 xycode-names XY_CODE_DESKTOP_E2E`,
       `${SCENARIO}:1 imports @playwright/test`,
       `${SCENARIO}:2 scenario-environment process.`,
     ].toSorted(byName),
@@ -427,7 +427,7 @@ await test('exceptions: an entry needs a reason, a known rule, a checked file, a
   assert.deepEqual(stale.map(({ rule }) => rule), ['exceptions']);
   assert.match(stale[0].instead, /delete the entry/);
 
-  const wrongRule = problems({ ...valid, rule: 'kimi-names' });
+  const wrongRule = problems({ ...valid, rule: 'xycode-names' });
   assert.deepEqual(wrongRule.map(({ rule }) => rule).toSorted(byName), ['exceptions', 'no-flake-masking']);
   assert.match(wrongRule.find(({ rule }) => rule === 'exceptions').instead, /testSwitches/);
 });
@@ -440,7 +440,7 @@ await test('testSwitches: a registered switch allows an undocumented XY_CODE_* n
   const table = { exceptions: [], testSwitches: [{ name: 'XY_CODE_DESKTOP_E2E', files: [DESKTOP], reason: 'only hides DevTools, the tray and the quit prompt' }] };
   assert.deepEqual(
     checkBoundary(files, table, DOCS).map(({ file, rule, pattern }) => `${file} ${rule} ${pattern}`),
-    [`${TUI} kimi-names XY_CODE_DESKTOP_E2E`],
+    [`${TUI} xycode-names XY_CODE_DESKTOP_E2E`],
   );
 });
 
@@ -466,7 +466,7 @@ await test('testSwitches: an entry needs a reason, a XY_CODE_* name, checked fil
   assert.match(unused[0].instead, /no longer uses the name/);
 
   const documented = problems({ name: 'XY_CODE_HOME', files: [DESKTOP], reason: 'already public' });
-  assert.deepEqual(documented.map(({ rule, pattern }) => `${rule}:${pattern}`).toSorted(byName), ['exceptions:test switch XY_CODE_HOME in tests/e2e/surfaces/desktop.ts', 'kimi-names:XY_CODE_DESKTOP_E2E']);
+  assert.deepEqual(documented.map(({ rule, pattern }) => `${rule}:${pattern}`).toSorted(byName), ['exceptions:test switch XY_CODE_HOME in tests/e2e/surfaces/desktop.ts', 'xycode-names:XY_CODE_DESKTOP_E2E']);
 });
 
 await test('formatReport groups findings by rule and says why the rule exists and what to do', () => {

@@ -46,7 +46,7 @@ describe('production auth wiring', () => {
   const sockets: WebSocket[] = [];
 
   beforeAll(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-auth-wiring-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-auth-wiring-'));
     await boot();
   });
 

@@ -9,12 +9,12 @@ import { ensureXYCodeHome, resolveConfigPath, resolveXYCodeHome } from '#/app/bo
 describe('bootstrap path helpers', () => {
   describe('resolveXYCodeHome', () => {
     it('uses explicit homeDir when provided', () => {
-      expect(resolveXYCodeHome('/tmp/kimi')).toBe('/tmp/kimi');
+      expect(resolveXYCodeHome('/tmp/xycode')).toBe('/tmp/xycode');
     });
 
     it('falls back to XY_CODE_HOME env', () => {
-      vi.stubEnv('XY_CODE_HOME', '/env/kimi');
-      expect(resolveXYCodeHome()).toBe('/env/kimi');
+      vi.stubEnv('XY_CODE_HOME', '/env/xycode');
+      expect(resolveXYCodeHome()).toBe('/env/xycode');
     });
   });
 
@@ -24,7 +24,7 @@ describe('bootstrap path helpers', () => {
     });
 
     it('joins homeDir with config.toml', () => {
-      expect(resolveConfigPath({ homeDir: '/tmp/kimi' })).toBe('/tmp/kimi/config.toml');
+      expect(resolveConfigPath({ homeDir: '/tmp/xycode' })).toBe('/tmp/xycode/config.toml');
     });
   });
 
@@ -35,7 +35,7 @@ describe('bootstrap path helpers', () => {
     });
 
     it('creates the directory with 0700 permissions', () => {
-      dir = join(mkdtempSync(join(tmpdir(), 'kimi-home-')), 'nested');
+      dir = join(mkdtempSync(join(tmpdir(), 'xycode-home-')), 'nested');
       ensureXYCodeHome(dir);
       expect(existsSync(dir)).toBe(true);
     });

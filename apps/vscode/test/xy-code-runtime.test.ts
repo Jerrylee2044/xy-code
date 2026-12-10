@@ -74,7 +74,7 @@ function createFakeSession(
   let closes = 0;
   let promptImpl: (input: string | PromptInput) => Promise<void> = async () => {};
   let status: SessionStatus = {
-    model: initial.model ?? "kimi-test",
+    model: initial.model ?? "xycode-test",
     thinkingEffort: initial.thinkingEffort ?? "off",
     permission: initial.permission ?? "manual",
     planMode: initial.planMode ?? false,
@@ -256,7 +256,7 @@ function openOptions(overrides: Partial<OpenSessionOptions> = {}): OpenSessionOp
   return {
     webviewId: "view-1",
     workDir: "/workspace",
-    model: "kimi-test",
+    model: "xycode-test",
     effort: "off",
     yoloMode: false,
     ...overrides,
@@ -533,13 +533,13 @@ describe("XYCode runtime (owns shared SDK sessions for Webviews)", () => {
     const { runtime, sdk } = createRuntime();
 
     const opened = await runtime.openSession(
-      openOptions({ model: "kimi-k2", effort: "high", yoloMode: true }),
+      openOptions({ model: "xycode-k2", effort: "high", yoloMode: true }),
     );
 
     expect(sdk.createInputs).toEqual([
       {
         workDir: "/workspace",
-        model: "kimi-k2",
+        model: "xycode-k2",
         thinking: "high",
         permission: "yolo",
         metadata: { vscode_legacy_approval: { yolo: true, afk: false } },
@@ -744,7 +744,7 @@ describe("XYCode runtime (owns shared SDK sessions for Webviews)", () => {
       log: () => undefined,
     });
     sdk.addSession("saved-1", "/workspace", {
-      model: "kimi-test",
+      model: "xycode-test",
       thinkingEffort: "max",
       planMode: true,
     });
@@ -756,7 +756,7 @@ describe("XYCode runtime (owns shared SDK sessions for Webviews)", () => {
       data: {
         type: "StatusUpdate",
         payload: {
-          model: "kimi-test",
+          model: "xycode-test",
           thinking_effort: "max",
           plan_mode: true,
           context_usage: 0,

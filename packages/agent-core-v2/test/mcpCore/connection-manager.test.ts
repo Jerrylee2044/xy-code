@@ -593,8 +593,8 @@ describe('McpConnectionManager', () => {
   }, 15000);
 
   it('resolves stdioCwd for every stdio connection', async () => {
-    const first = mkdtempSync(join(tmpdir(), 'kimi-mcp-manager-cwd-first-'));
-    const next = mkdtempSync(join(tmpdir(), 'kimi-mcp-manager-cwd-next-'));
+    const first = mkdtempSync(join(tmpdir(), 'xycode-mcp-manager-cwd-first-'));
+    const next = mkdtempSync(join(tmpdir(), 'xycode-mcp-manager-cwd-next-'));
     let cwd = first;
     const cm = createManager({ stdioCwd: () => cwd });
     const readCwd = async (): Promise<string> => {
@@ -1607,7 +1607,7 @@ describe('McpConnectionManager', () => {
     const cm = createManager();
     const seen: Array<{ name: string; status: McpServerEntry['status'] }> = [];
     cm.onStatusChange((e) => seen.push({ name: e.name, status: e.status }));
-    const signalDir = mkdtempSync(join(tmpdir(), 'kimi-mcp-exit-signal-'));
+    const signalDir = mkdtempSync(join(tmpdir(), 'xycode-mcp-exit-signal-'));
     const exitSignal = join(signalDir, 'exit');
     try {
       await cm.connectAll({

@@ -19,7 +19,7 @@ import { ErrorCodes, XYCodeError } from '#/errors';
 export const ProviderTypeSchema = z.enum([
   'anthropic',
   'openai',
-  'kimi',
+  'xycode',
   'google-genai',
   'openai_responses',
   'bedrock',

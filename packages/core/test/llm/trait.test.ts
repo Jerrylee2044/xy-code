@@ -5,9 +5,9 @@ import { openAIProtocol } from '#/llm/builtin/protocol/openai/index';
 import {
   XY_CODE_DEFAULT_BASE_URL,
   xyCodeAnthropicRequester,
-} from '#/llm/builtin/provider/kimi/index';
-import { xyCodeAnthropicFiles, xyCodeFiles } from '#/llm/builtin/provider/kimi/files';
-import { xyCodeOpenAIProtocol } from '#/llm/builtin/provider/kimi/protocol';
+} from '#/llm/builtin/provider/xycode/index';
+import { xyCodeAnthropicFiles, xyCodeFiles } from '#/llm/builtin/provider/xycode/files';
+import { xyCodeOpenAIProtocol } from '#/llm/builtin/provider/xycode/protocol';
 import {
   createAssistantMessage,
   createToolMessage,
@@ -174,7 +174,7 @@ describe('XYCode media traits', () => {
     expect(urls).toEqual(['https://example.test/v1/files']);
   });
 
-  it('restores the stripped /v1 for anthropic-routed kimi models', async () => {
+  it('restores the stripped /v1 for anthropic-routed xycode models', async () => {
     const urls: string[] = [];
     const fetch: typeof globalThis.fetch = async (input, init) => {
       const url = new Request(input, init).url;
@@ -211,7 +211,7 @@ describe('XYCode media traits', () => {
 });
 
 describe('endpoint and tool traits', () => {
-  it('normalizes tool schemas for kimi', () => {
+  it('normalizes tool schemas for xycode', () => {
     const request = xyCodeOpenAIProtocol.encode(moduleWith({
       profile: {
         tools: [{
@@ -229,7 +229,7 @@ describe('endpoint and tool traits', () => {
     expect(record(record(parameters['properties'])['unit'])['type']).toBe('string');
   });
 
-  it('drops tool-declaration-only system messages without the kimi protocol', () => {
+  it('drops tool-declaration-only system messages without the xycode protocol', () => {
     const messages: readonly Message[] = [{
       role: 'system',
       content: [],

@@ -73,7 +73,7 @@ async function readFuseWithin(options: LocalPagesPolicyOptions): Promise<boolean
       readFuse(electronFuseBinary(options.execPath, options.platform)).catch(() => false),
       new Promise<boolean>((resolve) => {
         timer = setTimeout(() => {
-          options.warn(`[kimi-desktop] reading the grantFileProtocolExtraPrivileges fuse timed out after ${FUSE_READ_TIMEOUT_MS}ms: local HTML pages stay off for this run`);
+          options.warn(`[xycode-desktop] reading the grantFileProtocolExtraPrivileges fuse timed out after ${FUSE_READ_TIMEOUT_MS}ms: local HTML pages stay off for this run`);
           resolve(false);
         }, FUSE_READ_TIMEOUT_MS);
       }),
@@ -92,6 +92,6 @@ async function decide(options: LocalPagesPolicyOptions, keepPrivileges: (value: 
     }
   }
   if (options.env[UNSAFE_LOCAL_PAGES_ENV] !== '1') return false;
-  options.warn(`[kimi-desktop] ${UNSAFE_LOCAL_PAGES_ENV}=1: local HTML pages run with Electron's extra file:// privileges and can read other local files. This flag cannot reproduce shipped file:// behaviour, because grantFileProtocolExtraPrivileges is a build-time property of the binary: module scripts, workers, cross-frame DOM access, canvas tainting, service workers and storage all behave differently here than in a packaged build.`);
+  options.warn(`[xycode-desktop] ${UNSAFE_LOCAL_PAGES_ENV}=1: local HTML pages run with Electron's extra file:// privileges and can read other local files. This flag cannot reproduce shipped file:// behaviour, because grantFileProtocolExtraPrivileges is a build-time property of the binary: module scripts, workers, cross-frame DOM access, canvas tainting, service workers and storage all behave differently here than in a packaged build.`);
   return true;
 }

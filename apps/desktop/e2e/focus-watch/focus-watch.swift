@@ -8,7 +8,7 @@ guard arguments.count >= 4, let separator = arguments.firstIndex(of: "--"), sepa
 let logPath = arguments[1]
 let passive = arguments[..<separator].contains("--passive")
 let command = Array(arguments[(separator + 1)...])
-let offender = try! NSRegularExpression(pattern: "electron|kimi", options: [.caseInsensitive])
+let offender = try! NSRegularExpression(pattern: "electron|xycode", options: [.caseInsensitive])
 let started = Date()
 
 FileManager.default.createFile(atPath: logPath, contents: nil)

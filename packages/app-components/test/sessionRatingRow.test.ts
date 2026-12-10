@@ -92,7 +92,7 @@ function keydown(key: string, target?: Element): KeyboardEvent {
 }
 
 function chosenFace(): Element {
-  return host.querySelector('.sr-chosen .kimi-face')!;
+  return host.querySelector('.sr-chosen .xycode-face')!;
 }
 
 beforeEach(() => {

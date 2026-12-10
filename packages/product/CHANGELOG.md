@@ -1,4 +1,4 @@
-# @xy-code/kimi-code-product
+# @xy-code/xycode-code-product
 
 ## 0.1.0
 

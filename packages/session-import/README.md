@@ -8,7 +8,7 @@ import { convertSession } from '@xy-code/session-import';
 const result = await convertSession({
   source: 'claude-code',
   sourcePath: '/example/source/session.jsonl',
-  attachmentDirectory: '/example/kimi-session/attachments',
+  attachmentDirectory: '/example/xycode-session/attachments',
   contextWindow: 262144,
 });
 

@@ -159,7 +159,7 @@ async function detectPluginRoot(dir: string): Promise<string> {
 
 async function hasManifest(dir: string): Promise<boolean> {
   const rootManifest = path.join(dir, 'xy-code.plugin.json');
-  const dirManifest = path.join(dir, '.kimi-plugin', 'plugin.json');
+  const dirManifest = path.join(dir, '.xycode-plugin', 'plugin.json');
   return (await isFile(rootManifest)) || (await isFile(dirManifest));
 }
 

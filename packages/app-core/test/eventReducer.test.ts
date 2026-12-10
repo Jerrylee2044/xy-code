@@ -221,7 +221,7 @@ describe('turn liveness and session recency', () => {
     const initial = stateWithRow();
     initial.sessions[0] = {
       ...initial.sessions[0]!,
-      model: 'kimi-k2',
+      model: 'xycode-k2',
       usage: {
         inputTokens: 120,
         outputTokens: 80,
@@ -277,7 +277,7 @@ describe('turn liveness and session recency', () => {
     expect(next.sessions[0]).toMatchObject({
       title: 'Renamed Session',
       updatedAt: '2026-01-02T00:00:00.000Z',
-      model: 'kimi-k2',
+      model: 'xycode-k2',
       messageCount: 6,
       usage: {
         inputTokens: 120,

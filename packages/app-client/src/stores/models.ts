@@ -19,7 +19,7 @@ function saveRecentModelsToStorage(value: string[]): void {
   safeSetJson(RECENT_MODELS_STORAGE_KEY, value);
 }
 
-export const useModelsStore = defineStore('kimi.models', () => {
+export const useModelsStore = defineStore('xycode.models', () => {
   const models = ref<AppModel[]>([]);
   const recentModelIds = ref<string[]>(loadRecentModelsFromStorage());
   const providers = ref<AppProvider[]>([]);

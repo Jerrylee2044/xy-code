@@ -294,9 +294,9 @@ describe('SessionSubagentScopeCacheService', () => {
       _serviceBrand: undefined,
       sessionId: 'sess_test',
       workspaceId: 'ws_test',
-      sessionDir: '/tmp/kimi-subagentScopeCache-test',
+      sessionDir: '/tmp/xycode-subagentScopeCache-test',
       metaScope: 'test',
-      cwd: '/tmp/kimi-subagentScopeCache-work',
+      cwd: '/tmp/xycode-subagentScopeCache-work',
       scope: (subKey?: string) =>
         subKey === undefined || subKey === ''
           ? 'sessions/ws_test/sess_test'
@@ -345,8 +345,8 @@ describe('SessionSubagentScopeCacheService', () => {
     });
     ix.stub(IBootstrapService, {
       _serviceBrand: undefined,
-      homeDir: '/tmp/kimi-subagentScopeCache-home',
-      cwd: '/tmp/kimi-subagentScopeCache-home',
+      homeDir: '/tmp/xycode-subagentScopeCache-home',
+      cwd: '/tmp/xycode-subagentScopeCache-home',
       getEnv: () => undefined,
     } as unknown as IBootstrapService);
     ix.stub(IFlagService, {
@@ -356,7 +356,7 @@ describe('SessionSubagentScopeCacheService', () => {
     ix.stub(ISessionNotify, { _serviceBrand: undefined, ready: Promise.resolve(), enabled: false });
     ix.stub(ISessionWorkspaceContext, {
       _serviceBrand: undefined,
-      workDir: '/tmp/kimi-subagentScopeCache-work',
+      workDir: '/tmp/xycode-subagentScopeCache-work',
       additionalDirs: [],
       setWorkDir: () => {},
     } as unknown as ISessionWorkspaceContext);

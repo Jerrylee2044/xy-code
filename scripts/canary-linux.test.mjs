@@ -22,7 +22,7 @@ for (const canary of [false, true]) {
       delete require.cache[configPath];
       const config = require(configPath);
       const executable = canary ? 'xy-code-canary' : 'xy-code';
-      const appId = canary ? 'com.kimi.code.desktop.canary' : 'com.kimi.code.desktop';
+      const appId = canary ? 'com.xycode.code.desktop.canary' : 'com.xycode.code.desktop';
       assert.equal(config.linux.executableName, executable);
       assert.deepEqual(config.linux.target, ['AppImage', 'deb', 'rpm']);
       if (canary) {

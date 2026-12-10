@@ -13,7 +13,7 @@ import {
   levelEnabled,
 } from './types';
 
-const ROOT_SYMBOL = Symbol.for('kimi.logger.root');
+const ROOT_SYMBOL = Symbol.for('xycode.logger.root');
 
 class RootLoggerImpl implements RootLogger {
   private config: LoggingConfig | undefined;

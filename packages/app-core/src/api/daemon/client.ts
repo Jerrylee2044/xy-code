@@ -321,7 +321,7 @@ interface WireMetaExperimentalFeature {
 }
 
 interface WireMeta {
-  kimi_agent_protocol_version?: string;
+  xycode_agent_protocol_version?: string;
   server_version: string;
   server_id: string;
   started_at: string;
@@ -445,7 +445,7 @@ export class DaemonXYCodeWebApi implements XYCodeWebApi {
   async getMeta(): Promise<ServerMeta> {
     const data = await this.http.get<WireMeta>('/meta');
     return {
-      protocolVersion: data.kimi_agent_protocol_version ?? '',
+      protocolVersion: data.xycode_agent_protocol_version ?? '',
       serverVersion: data.server_version,
       serverId: data.server_id,
       startedAt: data.started_at,

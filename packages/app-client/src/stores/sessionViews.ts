@@ -56,7 +56,7 @@ function documentHidden(): boolean {
   return typeof document !== 'undefined' && document.visibilityState === 'hidden';
 }
 
-export const useSessionViewsStore = defineStore('kimi.sessionViews', () => {
+export const useSessionViewsStore = defineStore('xycode.sessionViews', () => {
   const unreadState = ref<Record<string, boolean>>(loadUnread());
   const manualUnreadState = ref<Record<string, boolean>>(loadUnread(STORAGE_KEYS.manualUnread));
   const flatSessionsFrontier = ref<number | null>(null);

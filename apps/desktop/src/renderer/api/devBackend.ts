@@ -21,7 +21,7 @@ export function initialDevBackendState(): DevBackendState | null {
 export async function fetchDevBackendState(): Promise<DevBackendState | null> {
   if (!import.meta.env.DEV) return null;
   try {
-    const res = await fetch('/__kimi-dev/backend');
+    const res = await fetch('/__xycode-dev/backend');
     if (!res.ok) return null;
     return (await res.json()) as DevBackendState;
   } catch {
@@ -31,7 +31,7 @@ export async function fetchDevBackendState(): Promise<DevBackendState | null> {
 
 export async function switchDevBackend(name: BackendName): Promise<DevBackendState | null> {
   try {
-    const res = await fetch('/__kimi-dev/backend', {
+    const res = await fetch('/__xycode-dev/backend', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name }),

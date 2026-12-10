@@ -265,7 +265,7 @@ const CATALOG_BODY = {
   },
 };
 
-describe('kimi provider add', () => {
+describe('xycode provider add', () => {
   it('imports providers and models from a custom registry, persisting source on each provider', async () => {
     serveCatalog();
     const { harness, current } = await makeRegistryHarness({ providers: {} } as XYCodeConfig);
@@ -418,7 +418,7 @@ describe('kimi provider add', () => {
   });
 });
 
-describe('kimi provider remove', () => {
+describe('xycode provider remove', () => {
   it('removes a provider and reports success', async () => {
     const initial: XYCodeConfig = {
       providers: {
@@ -455,7 +455,7 @@ describe('kimi provider remove', () => {
   });
 });
 
-describe('kimi provider list', () => {
+describe('xycode provider list', () => {
   const config: XYCodeConfig = {
     providers: {
       kohub: {
@@ -465,8 +465,8 @@ describe('kimi provider list', () => {
         source: { kind: 'apiJson', url: REGISTRY_URL, apiKey: 'k' },
       },
       'managed:xy-code': {
-        type: 'kimi',
-        baseUrl: 'https://api.kimi.com/coding/v1',
+        type: 'xycode',
+        baseUrl: 'https://api.xycode.com/coding/v1',
         oauth: { storage: 'file', key: 'oauth/xy-code' },
       },
       manual: { type: 'openai', baseUrl: 'https://y', apiKey: 'm' },
@@ -502,7 +502,7 @@ describe('kimi provider list', () => {
 
     const out = stdout.join('');
     expect(out).toMatch(/kohub\s+type=anthropic\s+models=2\s+source=apiJson\(/);
-    expect(out).toMatch(/managed:xy-code\s+type=kimi\s+models=0\s+source=oauth/);
+    expect(out).toMatch(/managed:xy-code\s+type=xycode\s+models=0\s+source=oauth/);
     expect(out).toMatch(/manual\s+type=openai\s+models=1\s+source=inline/);
     expect(out).toContain('Default model: kohub/a');
   });
@@ -541,7 +541,7 @@ describe('registerProviderCommand', () => {
     const { harness, current } = await makeRegistryHarness({ providers: {} } as XYCodeConfig);
     const { deps, exitCodes, stdout } = makeDeps(harness);
 
-    const program = new Command('kimi');
+    const program = new Command('xycode');
     registerProviderCommand(program, deps);
 
     const providerCmd = program.commands.find((c) => c.name() === 'provider');
@@ -549,7 +549,7 @@ describe('registerProviderCommand', () => {
 
     await tryRun(() =>
       program.parseAsync(
-        ['node', 'kimi', 'provider', 'add', REGISTRY_URL, '--api-key', 'sk-cli'],
+        ['node', 'xycode', 'provider', 'add', REGISTRY_URL, '--api-key', 'sk-cli'],
         { from: 'node' },
       ),
     );
@@ -563,20 +563,20 @@ describe('registerProviderCommand', () => {
 
   it('reports write failures on stderr and exits 1 instead of crashing', async () => {
     const { harness } = makeHarness({
-      providers: { kimi: { type: 'kimi' } },
+      providers: { xycode: { type: 'xycode' } },
     } as unknown as XYCodeConfig);
     harness.removeProvider = async () => {
       throw new Error(
-        'Cannot change settings while config.toml is invalid — fix it first (run `kimi doctor` for details).',
+        'Cannot change settings while config.toml is invalid — fix it first (run `xycode doctor` for details).',
       );
     };
     const { deps, stderr, exitCodes } = makeDeps(harness);
 
-    const program = new Command('kimi');
+    const program = new Command('xycode');
     registerProviderCommand(program, deps);
 
     await tryRun(() =>
-      program.parseAsync(['node', 'kimi', 'provider', 'remove', 'kimi'], { from: 'node' }),
+      program.parseAsync(['node', 'xycode', 'provider', 'remove', 'xycode'], { from: 'node' }),
     );
 
     expect(exitCodes).toEqual([1]);
@@ -585,7 +585,7 @@ describe('registerProviderCommand', () => {
   });
 });
 
-describe('kimi provider catalog list', () => {
+describe('xycode provider catalog list', () => {
   it('lists catalog providers with wire/model counts, sorted by id', async () => {
     serveCatalog(CATALOG_BODY);
     const { harness } = makeHarness({ providers: {} } as XYCodeConfig);
@@ -665,12 +665,12 @@ describe('kimi provider catalog list', () => {
   });
 });
 
-describe('kimi provider catalog add', () => {
+describe('xycode provider catalog add', () => {
   it('imports a provider from the catalog without changing the default model', async () => {
     serveCatalog(CATALOG_BODY);
     const initial: XYCodeConfig = {
       providers: {
-        other: { type: 'kimi', baseUrl: 'https://x', apiKey: 'k' },
+        other: { type: 'xycode', baseUrl: 'https://x', apiKey: 'k' },
       },
       models: {
         'other/main': {
@@ -1073,7 +1073,7 @@ describe('kimi provider catalog add', () => {
   });
 });
 
-describe('kimi provider engine routing', () => {
+describe('xycode provider engine routing', () => {
   beforeEach(() => {
     harnessRouting.xyCodeHarnessConstructor.mockClear();
     harnessRouting.harness = makeHarness({ providers: {} } as XYCodeConfig).harness;
@@ -1091,10 +1091,10 @@ describe('kimi provider engine routing', () => {
   }
 
   it('builds the harness through the SDK factory', async () => {
-    const program = new Command('kimi');
+    const program = new Command('xycode');
     registerWithDefaultHarness(program);
 
-    await program.parseAsync(['node', 'kimi', 'provider', 'list'], { from: 'node' });
+    await program.parseAsync(['node', 'xycode', 'provider', 'list'], { from: 'node' });
 
     expect(harnessRouting.xyCodeHarnessConstructor).toHaveBeenCalledTimes(1);
   });

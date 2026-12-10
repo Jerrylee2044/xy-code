@@ -160,7 +160,7 @@ export class LegacyMigrationManager {
       throw new Error("LegacyMigrationManager requires a non-empty targetHome.");
     }
     this.targetHome = resolve(options.targetHome);
-    this.defaultSourceHome = resolve(options.defaultSourceHome ?? join(homedir(), ".kimi"));
+    this.defaultSourceHome = resolve(options.defaultSourceHome ?? join(homedir(), ".xycode"));
     this.workspaceRoot =
       options.workspaceRoot === undefined || options.workspaceRoot === null
         ? null
@@ -422,7 +422,7 @@ function readLegacyShareDir(
   ) {
     return {
       kind: "invalid",
-      message: "The legacy kimi.environmentVariables setting is invalid and was ignored.",
+      message: "The legacy xycode.environmentVariables setting is invalid and was ignored.",
     };
   }
 
@@ -586,13 +586,13 @@ function aggregateManualActions(
     const summary = source.report?.summary;
     if (summary === undefined) continue;
     if (summary.config.wroteSiblingDueToConflict) {
-      actions.push("Review and merge config.migrated-from-kimi-cli.toml.");
+      actions.push("Review and merge config.migrated-from-xycode-cli.toml.");
     }
     if (summary.config.wroteTuiSibling) {
-      actions.push("Review and merge tui.migrated-from-kimi-cli.toml.");
+      actions.push("Review and merge tui.migrated-from-xycode-cli.toml.");
     }
     if (summary.mcp.wroteSiblingDueToConflict) {
-      actions.push("Review and merge mcp.migrated-from-kimi-cli.json.");
+      actions.push("Review and merge mcp.migrated-from-xycode-cli.json.");
     }
     if (summary.sessions.sessionsConflicts.length > 0) {
       actions.push(

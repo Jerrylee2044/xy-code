@@ -21,7 +21,7 @@ afterEach(async () => {
 });
 
 function makeTempDir(): string {
-  const dir = mkdtempSync(join(tmpdir(), 'kimi-mcp-loader-'));
+  const dir = mkdtempSync(join(tmpdir(), 'xycode-mcp-loader-'));
   tempDirs.push(dir);
   return dir;
 }
@@ -363,7 +363,7 @@ describe('loadMcpServers', () => {
         legacy: {
           transport: 'sse',
           url: 'https://mcp.example.com/sse',
-          headers: { 'X-Tenant': 'kimi' },
+          headers: { 'X-Tenant': 'xycode' },
           bearerTokenEnvVar: 'LEGACY_MCP_TOKEN',
         },
       },
@@ -372,7 +372,7 @@ describe('loadMcpServers', () => {
     expect(servers['legacy']).toEqual({
       transport: 'sse',
       url: 'https://mcp.example.com/sse',
-      headers: { 'X-Tenant': 'kimi' },
+      headers: { 'X-Tenant': 'xycode' },
       bearerTokenEnvVar: 'LEGACY_MCP_TOKEN',
     });
   });

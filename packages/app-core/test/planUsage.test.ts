@@ -63,7 +63,7 @@ describe('quotaUsageRows', () => {
 });
 
 describe('monthlyBreakdown', () => {
-  it('splits the monthly total into kimi and code shares', () => {
+  it('splits the monthly total into xycode and code shares', () => {
     expect(
       monthlyBreakdown(
         quota({
@@ -78,7 +78,7 @@ describe('monthlyBreakdown', () => {
     expect(monthlyBreakdown(quota({ usages: { limit7d: { usedRatio: 0.2 } } }))).toBeNull();
   });
 
-  it('clamps the kimi share against float noise and over-100 code shares', () => {
+  it('clamps the xycode share against float noise and over-100 code shares', () => {
     expect(
       monthlyBreakdown(
         quota({

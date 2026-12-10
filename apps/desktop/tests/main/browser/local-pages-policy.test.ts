@@ -19,7 +19,7 @@ function wire(grantFileProtocolExtraPrivileges: string, { version = 1, length = 
 }
 
 function binary(...parts: Buffer[]): string {
-  const file = join(mkdtempSync(join(tmpdir(), 'kimi-fuse-')), 'Electron');
+  const file = join(mkdtempSync(join(tmpdir(), 'xycode-fuse-')), 'Electron');
   writeFileSync(file, Buffer.concat(parts));
   return file;
 }
@@ -70,7 +70,7 @@ describe('electronFuseBinary', () => {
 });
 
 describe('createLocalPagesPolicy', () => {
-  const base = { execPath: '/opt/app/kimi', platform: 'linux' as const, env: {} };
+  const base = { execPath: '/opt/app/xycode', platform: 'linux' as const, env: {} };
 
   it('keeps local pages off in unpackaged builds without reading the binary', async () => {
     const readFuse = vi.fn(async () => true);
@@ -90,7 +90,7 @@ describe('createLocalPagesPolicy', () => {
     await allowed();
     await allowed();
     expect(readFuse).toHaveBeenCalledOnce();
-    expect(readFuse).toHaveBeenCalledWith('/opt/app/kimi');
+    expect(readFuse).toHaveBeenCalledWith('/opt/app/xycode');
   });
 
   it('gives up on a fuse read that never returns', async () => {

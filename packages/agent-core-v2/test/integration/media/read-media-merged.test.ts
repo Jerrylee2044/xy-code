@@ -113,7 +113,7 @@ mergedTest('freezes merged Read on a text-only model and uses it after switching
     .toContain('an image, or a video file');
 
   agent.configureRuntimeModel({
-    type: 'kimi',
+    type: 'xycode',
     apiKey: 'test-key',
     baseUrl: 'https://api.example.test/v1',
     model: 'vision-model',

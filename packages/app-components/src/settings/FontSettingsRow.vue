@@ -43,7 +43,7 @@ const summaryText = computed(() => {
   if (mode === 'same') return followLabel.value + suffix;
   const names = prefs.value.families.map(displayFamily);
   if (mode !== 'custom' || names.length === 0) {
-    return t(mode === 'kimi' ? 'settings.fontXYCodeDefault' : 'settings.fontSystemDefault') + suffix;
+    return t(mode === 'xycode' ? 'settings.fontXYCodeDefault' : 'settings.fontSystemDefault') + suffix;
   }
   const width = summaryWidth.value;
   const el = summaryRef.value;

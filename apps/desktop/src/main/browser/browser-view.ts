@@ -243,7 +243,7 @@ function publishState(entry: BrowserEntry): void {
     const restorable = isRestorableBrowserUrl(entry.restoreUrl);
     pagePersistence?.savePage(entry.browserId, { url: restorable ? entry.restoreUrl : '', title: restorable ? entry.state.title : '', favicon: restorable ? entry.state.favicon : undefined, zoomFactor: entry.state.zoomFactor ?? 1, ...(entry.soundOverride === undefined ? {} : { muted: entry.soundOverride }) });
   } catch (error) {
-    log.error('[kimi-desktop] failed to persist browser page', error);
+    log.error('[xycode-desktop] failed to persist browser page', error);
   }
   const payload: BrowserStateEvent = {
     browserId: entry.browserId,
@@ -646,7 +646,7 @@ function applyViewGeometry(entry: BrowserEntry, refreshDeviceMetrics = false): v
   if (deviceChanged) publishState(entry);
   if ((deviceChanged || refreshDeviceMetrics) && entry.state.device !== undefined) {
     void queueDeviceEmulation(entry, false).catch((error: unknown) => {
-      log.warn(`[kimi-desktop] browser device metrics update failed: ${String(error)}`);
+      log.warn(`[xycode-desktop] browser device metrics update failed: ${String(error)}`);
     });
   }
 }
@@ -808,7 +808,7 @@ function configureSession(browserSession: Session): void {
       let directory: string | undefined;
       try { directory = agent ? ensureBrowserDownloadsAccess().path : app.getPath('downloads'); setAutomaticDownloadPath(item, directory); automatic = true; }
       catch (error) {
-        log.warn(`[kimi-desktop] automatic download path could not be reserved: ${String(error)}`);
+        log.warn(`[xycode-desktop] automatic download path could not be reserved: ${String(error)}`);
         if (agent) {
           noteBrowserDownloadsFailure(error);
           event.preventDefault();
@@ -883,7 +883,7 @@ async function removeBlockedPartial(browserId: BrowserId, item: DownloadItem, do
     }
   }
   const code = (failure as NodeJS.ErrnoException | null)?.code;
-  log.warn(`[kimi-desktop] blocked agent download partial file could not be removed: ${String(failure)}`);
+  log.warn(`[xycode-desktop] blocked agent download partial file could not be removed: ${String(failure)}`);
   updateBrowserDownloadRecord(downloadId, { path: partial });
   pushBrowserNotice(browserId, `The partial file of the blocked download ${JSON.stringify(item.getFilename() || 'download')} could not be deleted${code ? ` (${code})` : ''} and remains at ${JSON.stringify(partial)}. Tell the user so they can delete it.`);
 }
@@ -989,7 +989,7 @@ function handleControlDownloadAction(action: 'show' | 'move', downloadId: string
 
 function moveBrowserDownloadOrReport(item: DownloadItem | undefined, downloadId: string, source?: string): Promise<string | undefined> {
   return moveBrowserDownload(item, downloadId, source).catch((error: unknown) => {
-    log.warn(`[kimi-desktop] browser download could not be moved: ${String(error)}`);
+    log.warn(`[xycode-desktop] browser download could not be moved: ${String(error)}`);
     dialog.showErrorBox(browserStrings().saveDialog.download, error instanceof Error ? error.message : String(error));
     return undefined;
   });
@@ -1114,7 +1114,7 @@ function promptWindowUnload(browserId: BrowserId, popup: BrowserWindow, keepOpen
       type: 'question', title: strings.title, message: strings.title,
       detail: [browserPageOrigin(contents.getURL()), strings.message, ...(repeat === null ? [] : [repeat])].join('\n'), buttons: [strings.stay, strings.leave],
       defaultId: 0, cancelId: 0, noLink: true,
-    }).then(({ response }) => { if (response === 1) { attributeDownloadsToUser(browserId); void leave(); } else stay(); }, (error: unknown) => { stay(); log.warn(`[kimi-desktop] browser unload confirmation failed: ${String(error)}`); });
+    }).then(({ response }) => { if (response === 1) { attributeDownloadsToUser(browserId); void leave(); } else stay(); }, (error: unknown) => { stay(); log.warn(`[xycode-desktop] browser unload confirmation failed: ${String(error)}`); });
   };
 }
 
@@ -1186,7 +1186,7 @@ function openBrowserPopup(entry: BrowserEntry, url: string, history?: BrowserHis
     retry: (target) => {
       if (popup.isDestroyed()) return;
       if (target.kind === 'close') popup.close();
-      else if (target.url !== undefined) void contents.loadURL(target.url).catch((error: unknown) => log.warn(`[kimi-desktop] browser window navigation failed: ${String(error)}`));
+      else if (target.url !== undefined) void contents.loadURL(target.url).catch((error: unknown) => log.warn(`[xycode-desktop] browser window navigation failed: ${String(error)}`));
     },
     prompt: promptWindowUnload(entry.browserId, popup, () => { closingAt = null; }),
     onLeave: () => {
@@ -1259,7 +1259,7 @@ function openBrowserPopup(entry: BrowserEntry, url: string, history?: BrowserHis
   const load = (): void => {
     if (popup.isDestroyed()) return;
     const navigation = history === undefined ? popup.loadURL(url) : restoreAutoplayHistory(contents, url, history);
-    void navigation.catch((error: unknown) => log.warn(`[kimi-desktop] browser window navigation failed: ${String(error)}`));
+    void navigation.catch((error: unknown) => log.warn(`[xycode-desktop] browser window navigation failed: ${String(error)}`));
   };
   if (userAgentSync.pending === 0) load();
   else void userAgentSync.whenReadyToNavigate().then(load);
@@ -1520,7 +1520,7 @@ function ensureBrowserView(entry: BrowserEntry): WebContentsView {
     applyViewGeometry(entry);
     publishState(entry);
     rejectLoadWaiters(entry, description || `Page failed to load (${code})`);
-    log.warn(`[kimi-desktop] browser navigation failed: ${redactUrlForLog(url)} (${code})`);
+    log.warn(`[xycode-desktop] browser navigation failed: ${redactUrlForLog(url)} (${code})`);
   });
   view.webContents.on('render-process-gone', (_event, details) => {
     entry.deviceEmulationBlocked = true;
@@ -1534,7 +1534,7 @@ function ensureBrowserView(entry: BrowserEntry): WebContentsView {
     applyViewGeometry(entry);
     publishState(entry);
     rejectLoadWaiters(entry, 'The page process stopped unexpectedly.');
-    log.error(`[kimi-desktop] browser renderer gone (reason=${details.reason})`);
+    log.error(`[xycode-desktop] browser renderer gone (reason=${details.reason})`);
   });
 
   applyViewGeometry(entry);
@@ -2026,7 +2026,7 @@ async function loadBrowserUrl(
     if (keepPageAfterRefusedUnload(entry, view, generation, error, previousFavicon)) {
       options.onCancelled?.();
     } else {
-      log.warn(`[kimi-desktop] browser loadURL rejected: ${redactUrlForLog(url)}`);
+      log.warn(`[xycode-desktop] browser loadURL rejected: ${redactUrlForLog(url)}`);
       failBrowserNavigation(entry, view, generation, error);
     }
   } finally {
@@ -2373,7 +2373,7 @@ function flushDeviceEmulation(entry: BrowserEntry, view: WebContentsView): boole
   }).catch((error: unknown) => {
     failed = true;
     if (liveView(entry) === view) entry.deviceSyncPending = true;
-    log.warn(`[kimi-desktop] browser device emulation sync failed: ${String(error)}`);
+    log.warn(`[xycode-desktop] browser device emulation sync failed: ${String(error)}`);
   }).finally(() => {
     entry.deviceSyncInFlight -= 1;
     if (failed && entry.generation === generation) {
@@ -2765,7 +2765,7 @@ export function closeBrowser(browserId: BrowserId): void {
   try {
     pagePersistence?.deletePage(browserId);
   } catch (error) {
-    log.error('[kimi-desktop] failed to remove persisted browser page', error);
+    log.error('[xycode-desktop] failed to remove persisted browser page', error);
   }
   agentAttributedTabs.delete(browserId);
   userDownloadTabs.delete(browserId);
@@ -2779,7 +2779,7 @@ export function closeBrowser(browserId: BrowserId): void {
 
 
 export function destroyBrowserView(): void {
-  try { pagePersistence?.flush(); } catch (error) { log.error('[kimi-desktop] failed to flush browser pages', error); }
+  try { pagePersistence?.flush(); } catch (error) { log.error('[xycode-desktop] failed to flush browser pages', error); }
   for (const popup of browserWindows) popup.destroy();
   browserWindows.clear();
   for (const entry of browserEntries.values()) {

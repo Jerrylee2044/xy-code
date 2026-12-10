@@ -323,7 +323,7 @@ function ensureFile(path: string, bytes: Buffer, expectedSha256: string, mode?: 
 }
 
 function ensureEntryFile(cacheRoot: string): void {
-  const entryPath = join(cacheRoot, 'node_modules', '.kimi-native-entry.cjs');
+  const entryPath = join(cacheRoot, 'node_modules', '.xycode-native-entry.cjs');
   ensureFile(
     entryPath,
     Buffer.from('module.exports = require;\n'),

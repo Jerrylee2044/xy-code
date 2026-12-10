@@ -146,8 +146,8 @@ describe('TypeBox boundary constraints', () => {
   it('infers exclusive selectors and required tab IDs statically', () => {
     type Select = Extract<BrowserRunRequest, { operation: 'page.element.select_option' }>;
     expectTypeOf<typeof element>().not.toExtend<Select>();
-    expectTypeOf<{ protocol: 'kimi.browser/1.0.0'; operation: 'tab.reload' }>().not.toExtend<BrowserRunRequest>();
-    expectTypeOf<{ protocol: 'kimi.browser/1.0.0'; operation: 'page.element.select_option'; tabId: string; snapshotId: string; ref: string; value: string; label: string }>().not.toExtend<Select>();
+    expectTypeOf<{ protocol: 'xycode.browser/1.0.0'; operation: 'tab.reload' }>().not.toExtend<BrowserRunRequest>();
+    expectTypeOf<{ protocol: 'xycode.browser/1.0.0'; operation: 'page.element.select_option'; tabId: string; snapshotId: string; ref: string; value: string; label: string }>().not.toExtend<Select>();
   });
 
   it.each([{ value: '' }, { label: 'Medium' }, { index: 0 }])('accepts selector %j', selector => {

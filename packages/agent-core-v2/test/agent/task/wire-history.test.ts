@@ -55,7 +55,7 @@ describe('AgentTaskService Wire history', () => {
   const model = useTestkitModel();
 
   beforeEach(async () => {
-    sessionDir = await mkdtemp(join(tmpdir(), 'kimi-task-wire-history-'));
+    sessionDir = await mkdtemp(join(tmpdir(), 'xycode-task-wire-history-'));
     ctx = createTestAgent(homeDirServices(sessionDir), taskServices(), { model: model() });
   });
 

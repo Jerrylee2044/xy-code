@@ -59,7 +59,7 @@ function onceEvent<TPayloadMap extends object, E extends keyof TPayloadMap & str
   });
 }
 
-type ProviderKind = 'openai' | 'openai-vision' | 'kimi' | 'anthropic' | 'google';
+type ProviderKind = 'openai' | 'openai-vision' | 'xycode' | 'anthropic' | 'google';
 
 const IMAGE_BAD_MIME_URL = 'data:image/tiff;base64,QUJD';
 const IMAGE_XY_CODE_ONLY_MIME_URL = 'data:image/bmp;base64,QUJD';
@@ -107,11 +107,11 @@ afterAll(async () => {
 async function registerModel(kind: ProviderKind, id: string, origin: string): Promise<void> {
   const kosong = klient.global.kosong;
   switch (kind) {
-    case 'kimi': {
+    case 'xycode': {
       const provider = `${id}-provider`;
-      await kosong.addProvider(provider, { type: 'kimi', auth: API_AUTH, baseUrl: `${origin}/v1` });
+      await kosong.addProvider(provider, { type: 'xycode', auth: API_AUTH, baseUrl: `${origin}/v1` });
       await app!.accessor.get(IProviderCatalogService).setModelRecord(id, {
-        model: 'kimi-k2-matrix',
+        model: 'xycode-k2-matrix',
         provider,
         protocol: 'openai',
         maxContextSize: 262_144,
@@ -280,7 +280,7 @@ describe('image blocks with invalid data', () => {
   it('a data-URL image with an unaccepted mime is replaced at prompt ingestion on EVERY provider (l2)', async () => {
     const cases = [
       { label: 'tiff-openai', kind: 'openai' },
-      { label: 'tiff-kimi', kind: 'kimi' },
+      { label: 'tiff-xycode', kind: 'xycode' },
       { label: 'tiff-anthropic', kind: 'anthropic' },
       { label: 'tiff-google', kind: 'google' },
     ] as const;
@@ -301,7 +301,7 @@ describe('image blocks with invalid data', () => {
 
   it('a data-URL image in a XYCode-only format reaches a XYCode model but is replaced elsewhere (l2)', async () => {
     const cases = [
-      { label: 'bmp-kimi', kind: 'kimi', accepted: true },
+      { label: 'bmp-xycode', kind: 'xycode', accepted: true },
       { label: 'bmp-openai', kind: 'openai', accepted: false },
       { label: 'bmp-anthropic', kind: 'anthropic', accepted: false },
     ] as const;
@@ -358,8 +358,8 @@ describe('image blocks with invalid data', () => {
     expect(ctx.payloads('prompt.completed')[0]?.['reason']).toBe('completed');
   }, 30_000);
 
-  it('kimi (composed): same media-strip fallback as plain openai (l3 + engine fallback)', async () => {
-    const ctx = await newCase('kimi', 'kimi-image-base64');
+  it('xycode (composed): same media-strip fallback as plain openai (l3 + engine fallback)', async () => {
+    const ctx = await newCase('xycode', 'xycode-image-base64');
     ctx.lane.script(httpError(400, { message: 'Invalid image data' }), say('OK'));
 
     await promptAndWait(ctx, [
@@ -433,22 +433,22 @@ describe('image blocks with invalid data', () => {
   }, 30_000);
 });
 
-describe('daemon file references (kimi-file://)', () => {
-  it('a kimi-file image reference reaches a non-kimi provider as a data URL, never verbatim', async () => {
+describe('daemon file references (xycode-file://)', () => {
+  it('a xycode-file image reference reaches a non-xycode provider as a data URL, never verbatim', async () => {
     const meta = await klient.global.files.save({
       data: new Uint8Array(Buffer.from(PNG_1X1_BASE64, 'base64')),
       filename: 'pasted-image.png',
       mimeType: 'image/png',
       expiresInSec: 3600,
     });
-    const ctx = await newCase('openai-vision', 'kimifile-image-openai');
+    const ctx = await newCase('openai-vision', 'xy-code-file-image-openai');
     ctx.lane.script(say('OK'));
     await promptAndWait(ctx, [
-      { type: 'image_url', imageUrl: { url: `kimi-file://${meta.id}` } },
+      { type: 'image_url', imageUrl: { url: `xycode-file://${meta.id}` } },
       { type: 'text', text: 'what is this?' },
     ]);
     expect(ctx.model.requests()).toHaveLength(1);
-    expect(JSON.stringify(ctx.body(0))).not.toContain(`kimi-file://${meta.id}`);
+    expect(JSON.stringify(ctx.body(0))).not.toContain(`xycode-file://${meta.id}`);
     const content = openAiMessages(ctx, 0).at(-1)?.['content'] as unknown[];
     const imagePart = content.find(
       (part) => (part as { type?: string }).type === 'image_url',
@@ -458,17 +458,17 @@ describe('daemon file references (kimi-file://)', () => {
     expect(ctx.payloads('prompt.completed')[0]?.['reason']).toBe('completed');
   }, 60_000);
 
-  it('a kimi-file image reference reaches kimi as an uploaded ms:// reference, never verbatim', async () => {
+  it('a xycode-file image reference reaches xycode as an uploaded ms:// reference, never verbatim', async () => {
     const meta = await klient.global.files.save({
       data: new Uint8Array(Buffer.from(PNG_1X1_BASE64, 'base64')),
       filename: 'pasted-image.png',
       mimeType: 'image/png',
       expiresInSec: 3600,
     });
-    const ctx = await newCase('kimi', 'kimifile-image-kimi');
+    const ctx = await newCase('xycode', 'xy-code-file-image-xycode');
     ctx.lane.script(say('OK'));
     await promptAndWait(ctx, [
-      { type: 'image_url', imageUrl: { url: `kimi-file://${meta.id}` } },
+      { type: 'image_url', imageUrl: { url: `xycode-file://${meta.id}` } },
       { type: 'text', text: 'what is this?' },
     ]);
 
@@ -478,7 +478,7 @@ describe('daemon file references (kimi-file://)', () => {
     expect(uploads[0]?.contentType).toContain('multipart/form-data');
 
     expect(ctx.model.requests()).toHaveLength(1);
-    expect(JSON.stringify(ctx.body(0))).not.toContain(`kimi-file://${meta.id}`);
+    expect(JSON.stringify(ctx.body(0))).not.toContain(`xycode-file://${meta.id}`);
     const content = openAiMessages(ctx, 0).at(-1)?.['content'] as unknown[];
     const imagePart = content.find(
       (part) => (part as { type?: string }).type === 'image_url',
@@ -509,8 +509,8 @@ describe('video blocks', () => {
         },
       },
       {
-        label: 'video-url-kimi',
-        kind: 'kimi',
+        label: 'video-url-xycode',
+        kind: 'xycode',
         assertBody: (body) => {
           const parts = (body as { messages: { content?: unknown }[] }).messages.flatMap(
             (message) => (Array.isArray(message.content) ? message.content : []),
@@ -561,8 +561,8 @@ describe('video blocks', () => {
     }
   }, 60_000);
 
-  it('kimi (composed): ReadMediaFile on a video uploads via the files API (uploadVideo trait)', async () => {
-    const ctx = await newCase('kimi', 'kimi-video-upload');
+  it('xycode (composed): ReadMediaFile on a video uploads via the files API (uploadVideo trait)', async () => {
+    const ctx = await newCase('xycode', 'xycode-video-upload');
     await writeFile(join(ctx.workDir, 'clip.mp4'), Buffer.from(MP4_FTYP_HEX, 'hex'));
     ctx.lane.script(call('ReadMediaFile', { path: 'clip.mp4' }), say('OK'));
 
@@ -580,8 +580,8 @@ describe('video blocks', () => {
     expect(ctx.payloads('prompt.completed')[0]?.['reason']).toBe('completed');
   }, 30_000);
 
-  it('kimi (composed): cancelling ReadMediaFile aborts the in-flight video upload', async () => {
-    const ctx = await newCase('kimi', 'kimi-video-upload-cancel');
+  it('xycode (composed): cancelling ReadMediaFile aborts the in-flight video upload', async () => {
+    const ctx = await newCase('xycode', 'xycode-video-upload-cancel');
     await writeFile(
       join(ctx.workDir, 'clip.mp4'),
       Buffer.concat([Buffer.from(MP4_FTYP_HEX, 'hex'), Buffer.from([0])]),
@@ -671,7 +671,7 @@ describe('tool exchange structure', () => {
     expect(ctx.payloads('prompt.completed')[0]?.['reason']).toBe('completed');
   }, 30_000);
 
-  it('media tool result: plain openai extracts text + appends a media user message; kimi keeps parts in place', async () => {
+  it('media tool result: plain openai extracts text + appends a media user message; xycode keeps parts in place', async () => {
     const runMediaToolResultCase = async (
       kind: ProviderKind,
       label: string,
@@ -697,7 +697,7 @@ describe('tool exchange structure', () => {
     });
     expect(trailingContent.some((part) => part.type === 'image_url')).toBe(true);
 
-    const xyCodeWire = await runMediaToolResultCase('kimi', 'media-result-kimi');
+    const xyCodeWire = await runMediaToolResultCase('xycode', 'media-result-xycode');
     const xyCodeTool = xyCodeWire.find((message) => message['role'] === 'tool');
     const xyCodeContent = xyCodeTool?.['content'] as { type: string }[];
     expect(Array.isArray(xyCodeContent)).toBe(true);
@@ -720,7 +720,7 @@ describe('tool exchange structure', () => {
 
     for (const [kind, label] of [
       ['openai', 'tool-id-openai'],
-      ['kimi', 'tool-id-kimi'],
+      ['xycode', 'tool-id-xycode'],
     ] as const) {
       const messages = await runIdCase(kind, label);
       const assistant = messages.find((message) => message['tool_calls'] !== undefined);

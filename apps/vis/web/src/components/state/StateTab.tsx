@@ -19,7 +19,7 @@ interface StateJsonShape {
   createdAt?: string | number;
   updatedAt?: string | number;
   agents?: Record<string, unknown>;
-  custom?: Record<string, unknown> & { imported_from_kimi_cli?: boolean };
+  custom?: Record<string, unknown> & { imported_from_xycode_cli?: boolean };
 }
 
 export function StateTab({ state, importMeta }: StateTabProps) {
@@ -30,7 +30,7 @@ export function StateTab({ state, importMeta }: StateTabProps) {
   const createdMs = parseTimestamp(s.createdAt);
   const updatedMs = parseTimestamp(s.updatedAt);
   const agentIds = s.agents !== undefined ? Object.keys(s.agents) : [];
-  const importedFromXYCodeCli = s.custom?.imported_from_kimi_cli === true;
+  const importedFromXYCodeCli = s.custom?.imported_from_xycode_cli === true;
 
   return (
     <div className="min-h-0 flex-1 overflow-y-auto p-4">
@@ -46,7 +46,7 @@ export function StateTab({ state, importMeta }: StateTabProps) {
       {importedFromXYCodeCli ? (
         <div className="mt-3 border border-[var(--color-sev-warning)] bg-[color-mix(in_oklab,var(--color-sev-warning)_10%,transparent)] px-3 py-2 font-mono text-[11px] text-[var(--color-sev-warning)]">
           warning · this session is marked
-          <code className="mx-1 px-1 bg-surface-0">imported_from_kimi_cli</code>
+          <code className="mx-1 px-1 bg-surface-0">imported_from_xycode_cli</code>
           and would normally be filtered out of the list.
         </div>
       ) : null}

@@ -14,7 +14,7 @@ describe('model-migration-state', () => {
   let file: string;
 
   beforeEach(async () => {
-    dir = await mkdtemp(join(tmpdir(), 'kimi-model-migration-state-'));
+    dir = await mkdtemp(join(tmpdir(), 'xycode-model-migration-state-'));
     file = join(dir, 'model-migrations.json');
   });
 

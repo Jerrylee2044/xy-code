@@ -35,19 +35,19 @@ describe('provider config section helpers', () => {
   it('strips only the env provider before write-back', () => {
     expect(
       stripProvidersEnv({
-        user: { type: 'kimi', apiKey: 'sk-user' },
+        user: { type: 'xycode', apiKey: 'sk-user' },
         [ENV_MODEL_PROVIDER_KEY]: { type: 'openai', apiKey: 'sk-env' },
       }),
     ).toEqual({
-      user: { type: 'kimi', apiKey: 'sk-user' },
+      user: { type: 'xycode', apiKey: 'sk-user' },
     });
   });
 
   it('maps provider entries from TOML snake_case to camelCase', () => {
     expect(
       providersFromToml({
-        kimi: {
-          type: 'kimi',
+        xycode: {
+          type: 'xycode',
           api_key: 'sk',
           base_url: 'https://api.example.com/v1',
           custom_headers: { 'X-Test': '1' },
@@ -55,8 +55,8 @@ describe('provider config section helpers', () => {
         },
       }),
     ).toEqual({
-      kimi: {
-        type: 'kimi',
+      xycode: {
+        type: 'xycode',
         apiKey: 'sk',
         baseUrl: 'https://api.example.com/v1',
         customHeaders: { 'X-Test': '1' },
@@ -69,8 +69,8 @@ describe('provider config section helpers', () => {
     expect(
       providersToToml(
         {
-          kimi: {
-            type: 'kimi',
+          xycode: {
+            type: 'xycode',
             apiKey: 'sk',
             baseUrl: 'https://api.example.com/v1',
             customHeaders: { 'X-Test': '1' },
@@ -80,8 +80,8 @@ describe('provider config section helpers', () => {
         {},
       ),
     ).toEqual({
-      kimi: {
-        type: 'kimi',
+      xycode: {
+        type: 'xycode',
         api_key: 'sk',
         base_url: 'https://api.example.com/v1',
         custom_headers: { 'X-Test': '1' },

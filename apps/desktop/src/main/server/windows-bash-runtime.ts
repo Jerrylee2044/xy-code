@@ -66,7 +66,7 @@ export async function logWindowsBashSelection(shellPath: string): Promise<void> 
   const bundled = (await bundledShellName(shellPath)) !== undefined;
   const usedOverride = override && (normalizedPath(shellPath) === normalizedPath(override) || (bundled && await bundledShellName(override)));
   const source = usedOverride ? 'override' : bundled ? 'fallback' : 'system';
-  log.info(`[kimi-desktop] Windows Bash selected bundled=${bundled} source=${source} path="${shellPath}"`);
+  log.info(`[xycode-desktop] Windows Bash selected bundled=${bundled} source=${source} path="${shellPath}"`);
 }
 
 function checkRuntime(root: string, fileExists: (path: string) => boolean): void {

@@ -11,7 +11,7 @@ function loadBootstrap(rawSource: string, dev: boolean) {
   const disposeHandlers: Array<() => void> = [];
   const createApi = vi.fn(createXYCodeWebApi);
   const exports = {} as { api: XYCodeWebApi; getXYCodeWebApi: () => XYCodeWebApi };
-  const window: { __kimiApi?: XYCodeWebApi } = {};
+  const window: { __xycodeApi?: XYCodeWebApi } = {};
   const dependencies: Record<string, unknown> = {
     '@xy-code/app-core/api': { createXYCodeWebApi: createApi },
     '@xy-code/app-core/lib': { getCredential: () => undefined, markAuthRequired: vi.fn() },
@@ -49,7 +49,7 @@ describe.each(bootstraps)('$name API bootstrap', ({ name, source }) => {
     expect(bootstrap.getXYCodeWebApi()).toBe(bootstrap.api);
     expect(bootstrap.getXYCodeWebApi()).toBe(bootstrap.api);
     expect(bootstrap.disposeHandlers).toHaveLength(0);
-    expect(bootstrap.window.__kimiApi).toBeUndefined();
+    expect(bootstrap.window.__xycodeApi).toBeUndefined();
     await expect(bootstrap.api.getHealth()).resolves.toEqual({ status: 'ok', uptimeSec: 5 });
     bootstrap.api.dispose();
   });
@@ -64,7 +64,7 @@ describe.each(bootstraps)('$name API bootstrap', ({ name, source }) => {
     vi.stubGlobal('fetch', fetchMock);
     const bootstrap = loadBootstrap(source, true);
     expect(bootstrap.disposeHandlers).toHaveLength(1);
-    expect(bootstrap.window.__kimiApi).toBe(name === 'desktop' ? bootstrap.api : undefined);
+    expect(bootstrap.window.__xycodeApi).toBe(name === 'desktop' ? bootstrap.api : undefined);
     const first = bootstrap.api.getSessionWarnings('first');
     const second = bootstrap.api.getSessionWarnings('second');
     const queued = bootstrap.api.getSessionWarnings('queued');

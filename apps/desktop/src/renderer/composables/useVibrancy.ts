@@ -23,13 +23,13 @@ export function initVibrancy(): void {
   if (!isMacosDesktop || started) return;
   started = true;
   try {
-    const cached = sessionStorage.getItem('kimi-vibrancy');
+    const cached = sessionStorage.getItem('xycode-vibrancy');
     if (cached === '0' || cached === '1') {
       enabled.value = cached === '1';
     } else {
-      const pinned = new URLSearchParams(window.location.search).get('kimi_vibrancy');
+      const pinned = new URLSearchParams(window.location.search).get('xycode_vibrancy');
       if (pinned === '0' || pinned === '1') {
-        sessionStorage.setItem('kimi-vibrancy', pinned);
+        sessionStorage.setItem('xycode-vibrancy', pinned);
         enabled.value = pinned === '1';
       }
     }
@@ -54,7 +54,7 @@ export function useVibrancy(): {
     enabled.value = on;
     if (isMacosDesktop) paintClass(on);
     try {
-      sessionStorage.setItem('kimi-vibrancy', on ? '1' : '0');
+      sessionStorage.setItem('xycode-vibrancy', on ? '1' : '0');
     } catch {}
     try {
       bridge()?.setVibrancy?.(on);

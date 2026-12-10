@@ -440,7 +440,7 @@ describe('runV2Print', () => {
     vi.stubEnv('XY_CODE_EXPERIMENTAL_FLAG', '1');
     vi.stubEnv('XY_CODE_MODEL_OUTPUT_FORMAT', '');
     vi.stubEnv('XY_CODE_DISABLE_TELEMETRY', '');
-    vi.stubEnv('XY_CODE_OAUTH_HOST', 'https://auth.kimi.com');
+    vi.stubEnv('XY_CODE_OAUTH_HOST', 'https://auth.xycode.com');
     resetXYCodeRegionCache();
     trustInfo.mockResolvedValue(gated());
   });
@@ -614,7 +614,7 @@ describe('runV2Print', () => {
   });
 
   it('binds the profile named by --agent-file when --agent is absent', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'kimi-agent-file-'));
+    const dir = await mkdtemp(join(tmpdir(), 'xycode-agent-file-'));
     const agentFile = join(dir, 'reviewer.md');
     await writeFile(
       agentFile,
@@ -685,7 +685,7 @@ describe('runV2Print', () => {
   });
 
   it('fails before any turn when --agent-file is invalid', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'kimi-agent-file-'));
+    const dir = await mkdtemp(join(tmpdir(), 'xycode-agent-file-'));
     const agentFile = join(dir, 'broken.md');
     await writeFile(agentFile, '---\nname: broken\n---\n\nbody\n');
     const stdout = writer();
@@ -738,7 +738,7 @@ describe('runV2Print', () => {
   });
 
   it('resolves relative --agent-file and --skills-dir paths from the directory the command was started in', async () => {
-    const repository = await mkdtemp(join(tmpdir(), 'kimi-launch-paths-'));
+    const repository = await mkdtemp(join(tmpdir(), 'xycode-launch-paths-'));
     const launchDir = join(repository, 'src');
     await mkdir(join(repository, '.git'));
     await mkdir(launchDir);
@@ -1018,7 +1018,7 @@ describe('runV2Print', () => {
   it('refuses to resume a session from another project and names that directory', async () => {
     const stdout = writer();
     const stderr = writer();
-    const otherDir = await mkdtemp(join(tmpdir(), 'kimi-print-app-fix-'));
+    const otherDir = await mkdtemp(join(tmpdir(), 'xycode-print-app-fix-'));
     const { app, appServices } = makeFakeHarness();
     const index = appServices.get(ISessionIndex) as { get: ReturnType<typeof vi.fn> };
     index.get.mockResolvedValue({
@@ -1049,7 +1049,7 @@ describe('runV2Print', () => {
   it('refuses to resume a session from another project whose directory no longer exists and gives no cd hint', async () => {
     const stdout = writer();
     const stderr = writer();
-    const removed = await mkdtemp(join(tmpdir(), 'kimi-print-removed-'));
+    const removed = await mkdtemp(join(tmpdir(), 'xycode-print-removed-'));
     const missing = join(removed, 'app-fix');
     const { app, appServices } = makeFakeHarness();
     const index = appServices.get(ISessionIndex) as { get: ReturnType<typeof vi.fn> };
@@ -1715,7 +1715,7 @@ describe('runV2Print', () => {
     });
 
     it('auto-switches for -S in another directory of the same project, warns if missing, and rejects other projects', async () => {
-      const existingOtherDir = await mkdtemp(join(tmpdir(), 'kimi-print-same-project-'));
+      const existingOtherDir = await mkdtemp(join(tmpdir(), 'xycode-print-same-project-'));
       try {
         const { app, appServices } = makeFakeHarness();
         (appServices.get(ISessionIndex) as { get: ReturnType<typeof vi.fn> }).get.mockResolvedValue({
@@ -1754,8 +1754,8 @@ describe('runV2Print', () => {
     });
 
     it('resolves relative --agent-file and --add-dir from the launch directory when creating a -w worktree', async () => {
-      const launchDir = await mkdtemp(join(tmpdir(), 'kimi-print-agent-launch-'));
-      const worktreeDir = await mkdtemp(join(tmpdir(), 'kimi-print-agent-wt-'));
+      const launchDir = await mkdtemp(join(tmpdir(), 'xycode-print-agent-launch-'));
+      const worktreeDir = await mkdtemp(join(tmpdir(), 'xycode-print-agent-wt-'));
       await writeFile(
         join(launchDir, 'local-reviewer.md'),
         '---\nname: local-reviewer\ndescription: Reviews code.\n---\n\nYou review code.\n',

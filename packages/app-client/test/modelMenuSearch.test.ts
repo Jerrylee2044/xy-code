@@ -32,7 +32,7 @@ describe('searchModelsForMenu', () => {
   });
 
   it('highlights both model and provider when the query hits both', () => {
-    const results = searchModelsForMenu(models, 'kimi', label);
+    const results = searchModelsForMenu(models, 'xycode', label);
     expect(results).toHaveLength(1);
     expect(results[0]?.modelRanges).toEqual([{ start: 0, end: 4 }]);
     expect(results[0]?.providerRanges).toEqual([{ start: 0, end: 4 }]);

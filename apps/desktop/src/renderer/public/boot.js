@@ -1,13 +1,13 @@
 (function () {
   try {
-    var v = localStorage.getItem('kimi-web.color-scheme');
+    var v = localStorage.getItem('xycode-web.color-scheme');
     if (v === 'light' || v === 'dark' || v === 'system') {
       document.documentElement.dataset.colorScheme = v;
     }
-    var fs = localStorage.getItem('kimi-web.font-scale');
+    var fs = localStorage.getItem('xycode-web.font-scale');
     if (fs === 'xxlarge') fs = 'xlarge';
     if (fs !== 'small' && fs !== 'medium' && fs !== 'large' && fs !== 'xlarge') {
-      var legacy = localStorage.getItem('kimi-web.ui-font-size');
+      var legacy = localStorage.getItem('xycode-web.ui-font-size');
       var px = Number(legacy);
       fs =
         legacy !== null && isFinite(px)
@@ -21,7 +21,7 @@
           : 'medium';
     }
     document.documentElement.dataset.fontScale = fs;
-    var fp = localStorage.getItem('kimi-web.fonts');
+    var fp = localStorage.getItem('xycode-web.fonts');
     if (fp) {
       var fpGeneric = { serif: 1, 'sans-serif': 1, monospace: 1, cursive: 1, fantasy: 1, 'ui-serif': 1, 'ui-rounded': 1, emoji: 1, math: 1, fangsong: 1 };
       var fpKeyword = { '-apple-system': 1, blinkmacsystemfont: 1, 'system-ui': 1, 'ui-sans-serif': 1, 'ui-monospace': 1 };
@@ -57,14 +57,14 @@
       };
       var fpMode = function (target, r) {
         var followable = target === 'transcript' || target === 'terminal';
-        if (r.mode === 'system' || r.mode === 'kimi' || r.mode === 'custom') return r.mode;
+        if (r.mode === 'system' || r.mode === 'xycode' || r.mode === 'custom') return r.mode;
         if (r.mode === 'same') return followable ? 'same' : 'system';
         if (followable && r.follow !== false) return 'same';
         return fpList(r).length > 0 ? 'custom' : 'system';
       };
       var fpFamilies = function (target, r) {
         var m = fpMode(target, r);
-        if (m === 'kimi') return fpXYCode[target];
+        if (m === 'xycode') return fpXYCode[target];
         if (m === 'custom') return fpList(r);
         return [];
       };

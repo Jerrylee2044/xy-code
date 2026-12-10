@@ -6,7 +6,7 @@ vi.mock('electron', () => ({ app: { isPackaged: true }, dialog: { showErrorBox: 
 vi.mock('@xy-code/kap-server', () => ({ createServerLogger: vi.fn() }));
 
 function pinoLine(record: Record<string, unknown>): string {
-  return `${JSON.stringify({ time: '2026-10-29T00:00:00.000Z', name: 'kimi-server-v2', pid: 1, hostname: 'h', ...record })}\n`;
+  return `${JSON.stringify({ time: '2026-10-29T00:00:00.000Z', name: 'xycode-server-v2', pid: 1, hostname: 'h', ...record })}\n`;
 }
 
 describe('serverLogPayload', () => {

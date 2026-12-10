@@ -20,10 +20,10 @@ import type {
 import type { CapabilityEntryContext } from './context';
 import { findWindowsCuProcesses, manageWindowsCuProcesses } from './windowsCuProcesses';
 
-const MAC_PLUGIN_ID = 'kimi-cu';
-const WINDOWS_PLUGIN_ID = 'kimi-cu-win';
+const MAC_PLUGIN_ID = 'xycode-cu';
+const WINDOWS_PLUGIN_ID = 'xycode-cu-win';
 const APP_BUNDLE = 'XYCodeCU.app';
-const LAUNCHD_LABEL = 'ai.kimi.cu.service';
+const LAUNCHD_LABEL = 'ai.xycode.cu.service';
 const COMMAND_TIMEOUT_MS = 30_000;
 const PERMISSIONS_TIMEOUT_MS = 15_000;
 const EXPLICIT_PERMISSIONS_TIMEOUT_MS = 240_000;
@@ -42,9 +42,9 @@ const WINDOWS_INSTALLER_PROBE_SCRIPT =
   "[Console]::Out.Write(('PowerShell ' + $PSVersionTable.PSVersion));";
 const WINDOWS_DOCTOR_SCRIPT =
   '$candidates = @($env:XY_CODE_CU_WINDOWS_EXE); ' +
-  "if ($env:XY_CODE_CU_WINDOWS_HOME) { $candidates += (Join-Path $env:XY_CODE_CU_WINDOWS_HOME 'kimi-cu.exe') }; " +
-  "if ($env:LOCALAPPDATA) { $candidates += (Join-Path $env:LOCALAPPDATA 'XYCodeCU\\kimi-cu.exe') }; " +
-  "if ($env:ProgramFiles) { $candidates += (Join-Path $env:ProgramFiles 'XYCodeCU\\kimi-cu.exe') }; " +
+  "if ($env:XY_CODE_CU_WINDOWS_HOME) { $candidates += (Join-Path $env:XY_CODE_CU_WINDOWS_HOME 'xycode-cu.exe') }; " +
+  "if ($env:LOCALAPPDATA) { $candidates += (Join-Path $env:LOCALAPPDATA 'XYCodeCU\\xycode-cu.exe') }; " +
+  "if ($env:ProgramFiles) { $candidates += (Join-Path $env:ProgramFiles 'XYCodeCU\\xycode-cu.exe') }; " +
   "$exe = $candidates | Where-Object { -not [string]::IsNullOrWhiteSpace($_) -and (Test-Path -LiteralPath $_ -PathType Leaf) } | Select-Object -First 1; " +
   'if (-not $exe) { exit 3 }; & $exe doctor; exit $LASTEXITCODE';
 
@@ -56,14 +56,14 @@ interface PluginLayerConfig {
 function macPlugin(): PluginLayerConfig {
   return {
     id: MAC_PLUGIN_ID,
-    zipUrl: xyCodeCdnContentUrl('kimi-computer-use/latest/kimi-cu-plugin.zip'),
+    zipUrl: xyCodeCdnContentUrl('xycode-computer-use/latest/xycode-cu-plugin.zip'),
   };
 }
 
 function windowsPlugin(): PluginLayerConfig {
   return {
     id: WINDOWS_PLUGIN_ID,
-    zipUrl: xyCodeCdnContentUrl('kimi-computer-use-windows/latest/kimi-cu-win-plugin.zip'),
+    zipUrl: xyCodeCdnContentUrl('xycode-computer-use-windows/latest/xycode-cu-win-plugin.zip'),
   };
 }
 
@@ -244,7 +244,7 @@ function parseLegacyMcpFile(raw: string, appBin: string): LegacyMcpFile | undefi
   }
   const root = objectRecord(value);
   const servers = objectRecord(root?.['mcpServers']);
-  const legacy = objectRecord(servers?.['kimi-cu']);
+  const legacy = objectRecord(servers?.['xycode-cu']);
   if (root === undefined || servers === undefined || legacy === undefined) return undefined;
   if (legacy['command'] !== appBin) return undefined;
   if (legacy['enabled'] === false) return undefined;
@@ -270,7 +270,7 @@ export function elevatedDittoScript(from: string, to: string): string {
 function createMacXYCodeCuEntry(ctx: CapabilityEntryContext): CapabilityEntry {
   const applicationsDir = ctx.applicationsDir ?? '/Applications';
   const appPath = path.join(applicationsDir, APP_BUNDLE);
-  const appBin = path.join(appPath, 'Contents', 'MacOS', 'kimi-cu');
+  const appBin = path.join(appPath, 'Contents', 'MacOS', 'xycode-cu');
   const infoPlist = path.join(appPath, 'Contents', 'Info.plist');
   const probeTimeoutMs = ctx.detectProbeTimeoutMs ?? DETECT_PROBE_TIMEOUT_MS;
   const commandTimeoutMs = ctx.commandTimeoutMs ?? COMMAND_TIMEOUT_MS;
@@ -321,10 +321,10 @@ function createMacXYCodeCuEntry(ctx: CapabilityEntryContext): CapabilityEntry {
     if (legacy === undefined) return false;
 
     const nextServers = { ...legacy.servers };
-    delete nextServers['kimi-cu'];
+    delete nextServers['xycode-cu'];
     const next = { ...legacy.value, mcpServers: nextServers };
     const mode = (await stat(userMcpConfigPath)).mode & 0o777;
-    const tempPath = `${userMcpConfigPath}.kimi-cu-migration-${process.pid}-${Date.now()}`;
+    const tempPath = `${userMcpConfigPath}.xycode-cu-migration-${process.pid}-${Date.now()}`;
     try {
       await writeFile(tempPath, `${JSON.stringify(next, null, 2)}\n`, {
         encoding: 'utf8',
@@ -349,7 +349,7 @@ function createMacXYCodeCuEntry(ctx: CapabilityEntryContext): CapabilityEntry {
       steps.push({
         id: 'legacy-mcp',
         state: 'missing',
-        detail: 'duplicate standalone kimi-cu MCP registration',
+        detail: 'duplicate standalone xycode-cu MCP registration',
         optional: true,
       });
     }
@@ -430,7 +430,7 @@ function createMacXYCodeCuEntry(ctx: CapabilityEntryContext): CapabilityEntry {
     }
     await bestEffort('launchctl', ['bootout', `gui/${uid}/${LAUNCHD_LABEL}`]);
     for (const mode of ['service', 'overlay']) {
-      await bestEffort('pkill', ['-f', `${APP_BUNDLE}/Contents/MacOS/kimi-cu[[:space:]]+${mode}`]);
+      await bestEffort('pkill', ['-f', `${APP_BUNDLE}/Contents/MacOS/xycode-cu[[:space:]]+${mode}`]);
     }
     await new Promise((resolve) => {
       setTimeout(resolve, 1_000);
@@ -460,7 +460,7 @@ function createMacXYCodeCuEntry(ctx: CapabilityEntryContext): CapabilityEntry {
 
   async function install(report: CapabilityInstallReporter): Promise<string | undefined> {
     if (!supported) {
-      throw new Error(`kimi-cu is only supported on macOS (current: ${ctx.platform})`);
+      throw new Error(`xycode-cu is only supported on macOS (current: ${ctx.platform})`);
     }
 
     const before = await detect();
@@ -479,12 +479,12 @@ function createMacXYCodeCuEntry(ctx: CapabilityEntryContext): CapabilityEntry {
 
     const installApp = stepStates.get('app') !== 'ok' || readyBefore;
     if (installApp) {
-      const workDir = await mkdtemp(path.join(tmpdir(), 'kimi-cu-install-'));
+      const workDir = await mkdtemp(path.join(tmpdir(), 'xycode-cu-install-'));
       try {
         report('download', 0);
         const zipPath = path.join(workDir, 'XYCodeCU.app.zip');
         await downloadToFile(
-          xyCodeCdnContentUrl('kimi-computer-use/latest/XYCodeCU.app.zip'),
+          xyCodeCdnContentUrl('xycode-computer-use/latest/XYCodeCU.app.zip'),
           zipPath,
           (percent) => {
             report('download', percent);
@@ -516,14 +516,14 @@ function createMacXYCodeCuEntry(ctx: CapabilityEntryContext): CapabilityEntry {
         timeout: commandTimeoutMs,
       });
       if (registered.code !== 0) {
-        throw new Error(`kimi-cu install failed: ${registered.stderr || registered.stdout}`);
+        throw new Error(`xycode-cu install failed: ${registered.stderr || registered.stdout}`);
       }
       await new Promise((resolve) => {
         setTimeout(resolve, 1_000);
       });
       const running = await serviceRunning().catch(() => false);
       if (!running) {
-        throw new Error('kimi-cu background service is not running after install');
+        throw new Error('xycode-cu background service is not running after install');
       }
     }
 
@@ -542,7 +542,7 @@ function createMacXYCodeCuEntry(ctx: CapabilityEntryContext): CapabilityEntry {
       throw new Error2(
         CapabilityErrors.codes.CAPABILITY_UNSUPPORTED,
         'XYCodeCU.app is not installed or not executable',
-        { details: { id: 'kimi-cu' } },
+        { details: { id: 'xycode-cu' } },
       );
     }
     const result = await runCommand(
@@ -557,8 +557,8 @@ function createMacXYCodeCuEntry(ctx: CapabilityEntryContext): CapabilityEntry {
     if (result !== undefined && result.code !== 0) {
       throw new Error2(
         CapabilityErrors.codes.CAPABILITY_PROCESS_CONTROL_FAILED,
-        `kimi-cu request-permissions failed: ${result.stderr || result.stdout || `exit ${result.code}`}`,
-        { details: { id: 'kimi-cu', code: result.code } },
+        `xycode-cu request-permissions failed: ${result.stderr || result.stdout || `exit ${result.code}`}`,
+        { details: { id: 'xycode-cu', code: result.code } },
       );
     }
   }
@@ -568,7 +568,7 @@ function createMacXYCodeCuEntry(ctx: CapabilityEntryContext): CapabilityEntry {
   }
 
   return {
-    id: 'kimi-cu',
+    id: 'xycode-cu',
     pluginId: MAC_PLUGIN_ID,
     displayName: 'XYCode Computer Use',
     description:
@@ -685,7 +685,7 @@ function createWindowsXYCodeCuEntry(ctx: CapabilityEntryContext): CapabilityEntr
   async function install(report: CapabilityInstallReporter): Promise<string | undefined> {
     if (!supported) {
       throw new Error(
-        `kimi-cu is only supported on macOS or Windows x64 (current: ${ctx.platform}/${ctx.arch})`,
+        `xycode-cu is only supported on macOS or Windows x64 (current: ${ctx.platform}/${ctx.arch})`,
       );
     }
 
@@ -717,12 +717,12 @@ function createWindowsXYCodeCuEntry(ctx: CapabilityEntryContext): CapabilityEntr
     }
 
     if (installPowerShell !== undefined) {
-      const workDir = await mkdtemp(path.join(tmpdir(), 'kimi-cu-windows-install-'));
+      const workDir = await mkdtemp(path.join(tmpdir(), 'xycode-cu-windows-install-'));
       try {
         const setupPath = path.join(workDir, 'setup_windows.ps1');
         report('download', 0);
         await downloadToFile(
-          xyCodeCdnContentUrl('kimi-computer-use-windows/latest/setup_windows.ps1'),
+          xyCodeCdnContentUrl('xycode-computer-use-windows/latest/setup_windows.ps1'),
           setupPath,
           (percent) => {
             report('download', percent);
@@ -746,7 +746,7 @@ function createWindowsXYCodeCuEntry(ctx: CapabilityEntryContext): CapabilityEntr
         );
         if (installed.code !== 0) {
           throw new Error(
-            `kimi-cu Windows runtime install failed: ${
+            `xycode-cu Windows runtime install failed: ${
               installed.stderr.trim() || installed.stdout.trim() || `exit code ${installed.code}`
             }`,
           );
@@ -758,7 +758,7 @@ function createWindowsXYCodeCuEntry(ctx: CapabilityEntryContext): CapabilityEntr
       const runtime = await runtimeStep(installPowerShell);
       if (runtime.step.state !== 'ok') {
         throw new Error(
-          `kimi-cu Windows runtime is not ready after install: ${runtime.step.detail ?? runtime.step.state}`,
+          `xycode-cu Windows runtime is not ready after install: ${runtime.step.detail ?? runtime.step.state}`,
         );
       }
     }
@@ -766,7 +766,7 @@ function createWindowsXYCodeCuEntry(ctx: CapabilityEntryContext): CapabilityEntr
   }
 
   return {
-    id: 'kimi-cu',
+    id: 'xycode-cu',
     pluginId: WINDOWS_PLUGIN_ID,
     displayName: 'XYCode Computer Use for Windows',
     description:

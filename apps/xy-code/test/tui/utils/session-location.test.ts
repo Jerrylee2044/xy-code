@@ -22,7 +22,7 @@ describe('session-location', () => {
   });
 
   it('checks directory existence asynchronously for dirs, files, and missing paths', async () => {
-    const dir = tempDir('kimi-is-dir-async-');
+    const dir = tempDir('xycode-is-dir-async-');
     const file = join(dir, 'file.txt');
     writeFileSync(file, 'hello');
 
@@ -32,8 +32,8 @@ describe('session-location', () => {
   });
 
   it('tags missing, plain, and worktree directories while deduplicating workDirs', async () => {
-    const plain = tempDir('kimi-loc-plain-');
-    const wt = tempDir('kimi-loc-wt-');
+    const plain = tempDir('xycode-loc-plain-');
+    const wt = tempDir('xycode-loc-wt-');
     const missing = join(plain, 'deleted');
     const resolveWorkLocation = vi.fn(async (cwd: string) => ({
       cwd,
@@ -56,7 +56,7 @@ describe('session-location', () => {
   });
 
   it('bounds concurrent directory probes and stops early when cancelled', async () => {
-    const dirs = Array.from({ length: 16 }, (_, index) => tempDir(`kimi-loc-conc-${index}-`));
+    const dirs = Array.from({ length: 16 }, (_, index) => tempDir(`xycode-loc-conc-${index}-`));
     let inFlight = 0;
     let maxInFlight = 0;
     const resolvers: Array<() => void> = [];
@@ -93,7 +93,7 @@ describe('session-location', () => {
   });
 
   it('plans same-project switch with missing detection asynchronously', async () => {
-    const project = tempDir('kimi-plan-project-');
+    const project = tempDir('xycode-plan-project-');
     const missing = join(project, 'gone');
     const resolveWorkLocation = vi.fn();
 

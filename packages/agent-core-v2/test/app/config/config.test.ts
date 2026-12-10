@@ -192,10 +192,10 @@ describe('Agent config', () => {
     };
     ctx.configureRuntimeModel(
       {
-        type: 'kimi',
+        type: 'xycode',
         apiKey: 'sk-next',
         baseUrl: 'https://next.example/v1',
-        model: 'kimi-next',
+        model: 'xycode-next',
       },
       { ...nextCapability, maxContextSize: 262144 },
     );
@@ -369,7 +369,7 @@ describe('Agent config', () => {
     `);
 
     ctx.configureRuntimeModel({
-      type: 'kimi',
+      type: 'xycode',
       apiKey: 'test-key',
       baseUrl: 'https://changed.example.test/v1',
       model: 'changed-model',
@@ -485,7 +485,7 @@ describe('ConfigService env overlay (live)', () => {
     const disposables = new DisposableStore();
     const ix = disposables.add(new TestInstantiationService());
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg', env));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg', env));
     ix.stub(IFileSystemStorageService, new InMemoryStorageService());
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -507,7 +507,7 @@ describe('ConfigService env overlay (live)', () => {
     const disposables = new DisposableStore();
     const ix = disposables.add(new TestInstantiationService());
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg', env));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg', env));
     ix.stub(IFileSystemStorageService, new InMemoryStorageService());
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -542,7 +542,7 @@ describe('ConfigService env overlay (live)', () => {
     const disposables = new DisposableStore();
     const ix = disposables.add(new TestInstantiationService());
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg', env));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg', env));
     ix.stub(IFileSystemStorageService, new InMemoryStorageService());
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -574,7 +574,7 @@ describe('ConfigService env overlay (live)', () => {
     const disposables = new DisposableStore();
     const ix = disposables.add(new TestInstantiationService());
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg', env));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg', env));
     ix.stub(IFileSystemStorageService, new InMemoryStorageService());
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -599,7 +599,7 @@ describe('ConfigService env overlay (live)', () => {
     const disposables = new DisposableStore();
     const ix = disposables.add(new TestInstantiationService());
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg', env));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg', env));
     ix.stub(IFileSystemStorageService, new InMemoryStorageService());
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -624,7 +624,7 @@ describe('ConfigService env overlay (live)', () => {
     const disposables = new DisposableStore();
     const ix = disposables.add(new TestInstantiationService());
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg', env));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg', env));
     ix.stub(IFileSystemStorageService, new InMemoryStorageService());
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -645,7 +645,7 @@ describe('ConfigService env overlay (live)', () => {
     const disposables = new DisposableStore();
     const ix = disposables.add(new TestInstantiationService());
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg'));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg'));
     ix.stub(IFileSystemStorageService, new InMemoryStorageService());
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -666,7 +666,7 @@ describe('ConfigService env overlay (live)', () => {
     const disposables = new DisposableStore();
     const ix = disposables.add(new TestInstantiationService());
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg'));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg'));
     ix.stub(IFileSystemStorageService, new InMemoryStorageService());
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -674,11 +674,11 @@ describe('ConfigService env overlay (live)', () => {
     const config = ix.get(IConfigService);
     await config.ready;
 
-    await config.replace('defaultModel', 'xy-code/kimi-k2');
-    expect(config.get<string>('defaultModel')).toBe('xy-code/kimi-k2');
+    await config.replace('defaultModel', 'xy-code/xycode-k2');
+    expect(config.get<string>('defaultModel')).toBe('xy-code/xycode-k2');
 
     await config.set('defaultModel', undefined);
-    expect(config.get<string>('defaultModel')).toBe('xy-code/kimi-k2');
+    expect(config.get<string>('defaultModel')).toBe('xy-code/xycode-k2');
 
     await config.replace('defaultModel', undefined);
     expect(config.get<string>('defaultModel')).toBeUndefined();
@@ -687,11 +687,11 @@ describe('ConfigService env overlay (live)', () => {
   });
 
   it('marks the env-injected flat model ready in the auth legacy summary', async () => {
-    const env: Record<string, string> = { XY_CODE_MODEL_NAME: 'kimi-for-coding' };
+    const env: Record<string, string> = { XY_CODE_MODEL_NAME: 'xycode-for-coding' };
     const disposables = new DisposableStore();
     const ix = disposables.add(new TestInstantiationService());
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg', env));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg', env));
     ix.stub(IFileSystemStorageService, new InMemoryStorageService());
     ix.stub(IOAuthService, { status: vi.fn() } as unknown as IOAuthService);
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
@@ -719,7 +719,7 @@ describe('services config section env bindings', () => {
     const disposables = new DisposableStore();
     const ix = disposables.add(new TestInstantiationService());
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg', env));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg', env));
     ix.stub(IFileSystemStorageService, new InMemoryStorageService());
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -922,7 +922,7 @@ describe('image config section', () => {
     const disposables = new DisposableStore();
     const ix = disposables.add(new TestInstantiationService());
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg', env));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg', env));
     ix.stub(IFileSystemStorageService, new InMemoryStorageService());
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -960,7 +960,7 @@ describe('image config section', () => {
       new TextEncoder().encode('[image]\nread_byte_budget = 131072\n'),
     );
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg', env));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg', env));
     ix.stub(IFileSystemStorageService, storage);
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -1005,7 +1005,7 @@ describe('tokenCounting config section', () => {
     const disposables = new DisposableStore();
     const ix = disposables.add(new TestInstantiationService());
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg', env));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg', env));
     ix.stub(IFileSystemStorageService, new InMemoryStorageService());
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -1060,7 +1060,7 @@ describe('loopControl config section', () => {
     const disposables = new DisposableStore();
     const ix = disposables.add(new TestInstantiationService());
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg', env));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg', env));
     ix.stub(IFileSystemStorageService, new InMemoryStorageService());
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -1101,7 +1101,7 @@ describe('loopControl config section', () => {
       new TextEncoder().encode('[loop_control]\nmax_steps_per_turn = 100\n'),
     );
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg', env));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg', env));
     ix.stub(IFileSystemStorageService, storage);
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -1137,7 +1137,7 @@ describe('loopControl config section', () => {
     const disposables = new DisposableStore();
     const ix = disposables.add(new TestInstantiationService());
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg', env));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg', env));
     ix.stub(IFileSystemStorageService, new InMemoryStorageService());
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -1159,7 +1159,7 @@ describe('loopControl config section', () => {
     const disposables = new DisposableStore();
     const ix = disposables.add(new TestInstantiationService());
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg', env));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg', env));
     ix.stub(IFileSystemStorageService, new InMemoryStorageService());
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -1188,7 +1188,7 @@ describe('loopControl config section', () => {
       new TextEncoder().encode('[loop_control]\nmax_steps_per_turn = 100\n'),
     );
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg', env));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg', env));
     ix.stub(IFileSystemStorageService, storage);
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -1227,7 +1227,7 @@ describe('loopControl config section', () => {
       new TextEncoder().encode('[loop_control]\nmax_steps_per_run = 100\n'),
     );
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg', env));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg', env));
     ix.stub(IFileSystemStorageService, storage);
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -1264,7 +1264,7 @@ describe('loopControl config section', () => {
       new TextEncoder().encode('[loop_control]\nfuture_field = 1\n'),
     );
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg', env));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg', env));
     ix.stub(IFileSystemStorageService, storage);
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -1296,7 +1296,7 @@ describe('loopControl config section', () => {
       new TextEncoder().encode('[loop_control]\nmax_steps_per_turn = -1\n'),
     );
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg', env));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg', env));
     ix.stub(IFileSystemStorageService, storage);
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -1325,7 +1325,7 @@ describe('config deprecations', () => {
       await storage.write('', 'config.toml', new TextEncoder().encode(toml));
     }
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg', env));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg', env));
     ix.stub(IFileSystemStorageService, storage);
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -1484,7 +1484,7 @@ describe('config deprecations', () => {
       new TextEncoder().encode('[loop_control]\nmax_retries_per_step = 3\n'),
     );
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg', {}));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg', {}));
     ix.stub(IFileSystemStorageService, storage);
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -1527,7 +1527,7 @@ describe('malformed models config entries', () => {
     const storage = new InMemoryStorageService();
     await storage.write('', 'config.toml', new TextEncoder().encode(toml));
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg', {}));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg', {}));
     ix.stub(IFileSystemStorageService, storage);
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -1539,15 +1539,15 @@ describe('malformed models config entries', () => {
 
   it('warns at load time when a dotted alias parses as a nested table', async () => {
     const { config, disposables } = await createConfig(
-      '[models.kimi-k2.7-code]\nmodel = "kimi-k2.7-code"\nmax_context_size = 262144\n',
+      '[models.xycode-k2.7-code]\nmodel = "xycode-k2.7-code"\nmax_context_size = 262144\n',
     );
 
     expect(config.diagnostics()).toContainEqual({
       domain: 'models',
       severity: 'warning',
       message:
-        "[models] entry 'kimi-k2' is missing the 'model' field and cannot be used as a model; " +
-        'if the alias contains dots, quote the table name (e.g. [models."kimi-k2.7-code"]).',
+        "[models] entry 'xycode-k2' is missing the 'model' field and cannot be used as a model; " +
+        'if the alias contains dots, quote the table name (e.g. [models."xycode-k2.7-code"]).',
     });
 
     disposables.dispose();
@@ -1555,7 +1555,7 @@ describe('malformed models config entries', () => {
 
   it('stays silent for quoted dotted aliases and entries with a wire-facing name', async () => {
     const { config, disposables } = await createConfig(
-      '[models."kimi-k2.7-code"]\nmodel = "kimi-k2.7-code"\n\n[models.renamed]\nname = "wire-name"\n',
+      '[models."xycode-k2.7-code"]\nmodel = "xycode-k2.7-code"\n\n[models.renamed]\nname = "wire-name"\n',
     );
 
     expect(config.diagnostics()).toEqual([]);
@@ -1595,14 +1595,14 @@ describe('malformed models config entries', () => {
 
   it('clears the warning on reload once the entry is fixed', async () => {
     const { config, disposables, storage } = await createConfig(
-      '[models.kimi-k2.7-code]\nmodel = "kimi-k2.7-code"\n',
+      '[models.xycode-k2.7-code]\nmodel = "xycode-k2.7-code"\n',
     );
     expect(config.diagnostics()).toHaveLength(1);
 
     await storage.write(
       '',
       'config.toml',
-      new TextEncoder().encode('[models."kimi-k2.7-code"]\nmodel = "kimi-k2.7-code"\n'),
+      new TextEncoder().encode('[models."xycode-k2.7-code"]\nmodel = "xycode-k2.7-code"\n'),
     );
     await config.reload();
 
@@ -1619,7 +1619,7 @@ describe('invalid config section warnings', () => {
     const storage = new InMemoryStorageService();
     await storage.write('', 'config.toml', new TextEncoder().encode(toml));
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg', {}));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg', {}));
     ix.stub(IFileSystemStorageService, storage);
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -1708,7 +1708,7 @@ describe('permission config section', () => {
     const disposables = new DisposableStore();
     const ix = disposables.add(new TestInstantiationService());
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg', env));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg', env));
     ix.stub(IFileSystemStorageService, storage);
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -1788,7 +1788,7 @@ describe('task config section', () => {
     const disposables = new DisposableStore();
     const ix = disposables.add(new TestInstantiationService());
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg', env));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg', env));
     ix.stub(IFileSystemStorageService, new InMemoryStorageService());
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -1822,7 +1822,7 @@ describe('task config section', () => {
       ),
     );
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg', env));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg', env));
     ix.stub(IFileSystemStorageService, storage);
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -1923,7 +1923,7 @@ describe('task config section', () => {
       await storage.write('', 'config.toml', new TextEncoder().encode(toml));
     }
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg', env));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg', env));
     ix.stub(IFileSystemStorageService, storage);
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -2070,7 +2070,7 @@ describe('applyPrintModeConfigDefaults', () => {
       await storage.write('', 'config.toml', new TextEncoder().encode(toml));
     }
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg', env));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg', env));
     ix.stub(IFileSystemStorageService, storage);
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -2241,7 +2241,7 @@ describe('swarm config section', () => {
       await storage.write('', 'config.toml', new TextEncoder().encode(toml));
     }
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg', env));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg', env));
     ix.stub(IFileSystemStorageService, storage);
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -2326,7 +2326,7 @@ describe('subagent config section', () => {
       await storage.write('', 'config.toml', new TextEncoder().encode(toml));
     }
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg', env));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg', env));
     ix.stub(IFileSystemStorageService, storage);
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -2675,7 +2675,7 @@ describe('mcp config section', () => {
       await storage.write('', 'config.toml', new TextEncoder().encode(toml));
     }
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg', env));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg', env));
     ix.stub(IFileSystemStorageService, storage);
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -2816,7 +2816,7 @@ describe('get() freshness for overlay-written domains', () => {
     const disposables = new DisposableStore();
     const ix = disposables.add(new TestInstantiationService());
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg', env));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg', env));
     ix.stub(IFileSystemStorageService, new InMemoryStorageService());
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -2854,7 +2854,7 @@ describe('nested env bindings', () => {
       new TextEncoder().encode('[nested_demo.inner]\nvalue = "file"\n'),
     );
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg', env));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg', env));
     ix.stub(IFileSystemStorageService, storage);
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -2944,7 +2944,7 @@ describe('config section collection fold (D12)', () => {
     const ix = disposables.add(new TestInstantiationService());
     const storage = new InMemoryStorageService();
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg', env));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg', env));
     ix.stub(IFileSystemStorageService, storage);
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -3089,7 +3089,7 @@ describe('ConfigService replaceSections', () => {
     const storage = new InMemoryStorageService();
     await storage.write('', 'config.toml', new TextEncoder().encode(toml));
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg-replace-sections'));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg-replace-sections'));
     ix.stub(IFileSystemStorageService, storage);
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -3393,7 +3393,7 @@ describe('ConfigService persistence guards', () => {
     const storage = new InMemoryStorageService();
     await storage.write('', 'config.toml', new TextEncoder().encode(toml));
     ix.stub(ILogService, stubLog());
-    ix.stub(IBootstrapService, stubBootstrap('/tmp/kimi-cfg-guards', env));
+    ix.stub(IBootstrapService, stubBootstrap('/tmp/xycode-cfg-guards', env));
     ix.stub(IFileSystemStorageService, storage);
     ix.set(IAtomicTomlDocumentStore, new SyncDescriptor(TomlAtomicDocumentStore));
     ix.set(IConfigRegistry, new SyncDescriptor(ConfigRegistry));
@@ -3559,7 +3559,7 @@ describe('ConfigService persistence guards', () => {
       'default_model = "acme/m1"\n\n[providers.acme]\ntype = "openai"\napi_key = "sk-acme"\n\n[models."acme/m1"]\nprovider = "acme"\nmodel = "m1"\n',
       { XY_CODE_MODEL_NAME: 'env-model' },
     );
-    expect(config.get(DEFAULT_MODEL_SECTION)).toBe('__kimi_env_model__');
+    expect(config.get(DEFAULT_MODEL_SECTION)).toBe('__xycode_env_model__');
 
     await overwrite(
       storage,

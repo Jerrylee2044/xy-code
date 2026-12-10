@@ -28,7 +28,7 @@ function target(name: string, overrides: Partial<WorktreeDeleteTarget> = {}): Wo
   return {
     path: `/wt/${name}`,
     name,
-    branch: `kimi/${name}`,
+    branch: `xycode/${name}`,
     projectName: 'xy-code-app',
     sessionCount: 0,
     risk: { uncommittedFiles: 0, unpushedCommits: 0 },
@@ -77,7 +77,7 @@ describe('single deletion dialog', () => {
   it('puts the affected sessions between the target and the risk', () => {
     const rows = worktreeDeleteRows([target('a', { sessionCount: 3 })], false, en);
     expect(rows.map((row) => [row.key, row.icon, row.text])).toEqual([
-      ['target', 'folder', 'The Worktree directory for kimi/a will be deleted.'],
+      ['target', 'folder', 'The Worktree directory for xycode/a will be deleted.'],
       ['sessions', 'message', '3 associated sessions will no longer be able to use this directory.'],
       ['safe', 'circle-check', 'There are no uncommitted files.'],
     ]);
@@ -103,9 +103,9 @@ describe('batch deletion dialog', () => {
     const rows = worktreeDeleteRows(targets, false, en);
     expect(rows[0]).toMatchObject({ key: 'target', text: 'Worktrees to delete', trailing: '3 total' });
     expect(rows[0]?.items).toEqual([
-      { key: '/wt/dirty', name: 'kimi/dirty', nameIsDirectory: false, meta: 'xy-code-app', loss: '3 uncommitted files' },
-      { key: '/wt/one', name: 'kimi/one', nameIsDirectory: false, meta: 'xy-code-app', loss: '1 uncommitted file' },
-      { key: '/wt/clean', name: 'kimi/clean', nameIsDirectory: false, meta: 'demo', loss: '' },
+      { key: '/wt/dirty', name: 'xycode/dirty', nameIsDirectory: false, meta: 'xy-code-app', loss: '3 uncommitted files' },
+      { key: '/wt/one', name: 'xycode/one', nameIsDirectory: false, meta: 'xy-code-app', loss: '1 uncommitted file' },
+      { key: '/wt/clean', name: 'xycode/clean', nameIsDirectory: false, meta: 'demo', loss: '' },
     ]);
     expect(rows.slice(1).map((row) => [row.key, row.text])).toEqual([
       ['sessions', '4 associated sessions will no longer be able to use these directories.'],
@@ -189,7 +189,7 @@ describe('failure wording', () => {
 
 describe('removal progress and receipts', () => {
   function item(name: string, state: WorktreeRemovalProgressItem['state'], branchDeleted?: boolean) {
-    return { path: `/wt/${name}`, name: `kimi/${name}`, state, branchDeleted };
+    return { path: `/wt/${name}`, name: `xycode/${name}`, state, branchDeleted };
   }
 
   it('counts finished rows and puts failures first', () => {
@@ -205,16 +205,16 @@ describe('removal progress and receipts', () => {
   });
 
   it.each([
-    ['Worktree kimi/a deleted; branch retained', en, [item('a', 'deleted', false)]],
-    ['Worktree kimi/a and its local branch deleted', en, [item('a', 'deleted', true)]],
-    ['已删除 kimi/a 及本地分支', zh, [item('a', 'deleted', true)]],
+    ['Worktree xycode/a deleted; branch retained', en, [item('a', 'deleted', false)]],
+    ['Worktree xycode/a and its local branch deleted', en, [item('a', 'deleted', true)]],
+    ['已删除 xycode/a 及本地分支', zh, [item('a', 'deleted', true)]],
     ['3 Worktrees deleted; branches retained', en, [item('a', 'deleted', false), item('b', 'deleted', false), item('c', 'deleted')]],
     ['已删除 3 个工作树，分支已保留', zh, [item('a', 'deleted', false), item('b', 'deleted', false), item('c', 'deleted')]],
     ['2 Worktrees and local branches deleted', en, [item('a', 'deleted', true), item('b', 'deleted', true)]],
     ['2 Worktrees deleted; 1 local branch deleted', en, [item('a', 'deleted', true), item('b', 'deleted', false)]],
     ['2 Worktrees deleted; 1 deletion failed', en, [item('a', 'deleted'), item('b', 'deleted'), item('c', 'failed')]],
     ['2 deletions failed', en, [item('a', 'failed'), item('b', 'failed')]],
-    ['Deletion of kimi/a failed', en, [item('a', 'failed')]],
+    ['Deletion of xycode/a failed', en, [item('a', 'failed')]],
   ])('summarizes the run as "%s"', (text, t, items) => {
     expect(worktreeRemovalSummaryText(items, t)).toBe(text);
   });

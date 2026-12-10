@@ -19,9 +19,9 @@ import { clientPinia } from './pinia';
 type NotificationKind = 'turn_complete' | 'question' | 'approval';
 
 function kindFromTag(tag: string): NotificationKind | undefined {
-  if (tag.startsWith('kimi-complete-')) return 'turn_complete';
-  if (tag.startsWith('kimi-question-')) return 'question';
-  if (tag.startsWith('kimi-approval-')) return 'approval';
+  if (tag.startsWith('xycode-complete-')) return 'turn_complete';
+  if (tag.startsWith('xycode-question-')) return 'question';
+  if (tag.startsWith('xycode-approval-')) return 'approval';
   return undefined;
 }
 
@@ -32,7 +32,7 @@ function loadPref(key: string, defaultOn: boolean): boolean {
 
 const NOTIFICATION_ICON = '/favicon.ico';
 
-export const useNotificationsStore = defineStore('kimi.notifications', () => {
+export const useNotificationsStore = defineStore('xycode.notifications', () => {
   const notifyEnabled = ref(loadPref(STORAGE_KEYS.notifyEnabled, true));
   const notifySound = ref(loadPref(STORAGE_KEYS.notifySound, true));
   const notifyPermission = ref<string>(
@@ -105,7 +105,7 @@ export const useNotificationsStore = defineStore('kimi.notifications', () => {
     maybeNotify(
       ctx,
       completionNotificationCopy(t, ctx.sessionTitle),
-      `kimi-complete-${sid}-${ctx.promptId ?? Date.now()}`,
+      `xycode-complete-${sid}-${ctx.promptId ?? Date.now()}`,
     );
   }
 
@@ -113,7 +113,7 @@ export const useNotificationsStore = defineStore('kimi.notifications', () => {
     maybeNotify(
       ctx,
       questionNotificationCopy(t, ctx.sessionTitle, ctx.questionPreview),
-      `kimi-question-${ctx.questionId}`,
+      `xycode-question-${ctx.questionId}`,
     );
   }
 
@@ -121,7 +121,7 @@ export const useNotificationsStore = defineStore('kimi.notifications', () => {
     maybeNotify(
       ctx,
       approvalNotificationCopy(t, ctx.sessionTitle, ctx.toolName),
-      `kimi-approval-${ctx.approvalId}`,
+      `xycode-approval-${ctx.approvalId}`,
     );
   }
 

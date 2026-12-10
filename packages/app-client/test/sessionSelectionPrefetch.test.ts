@@ -20,7 +20,7 @@ function session(id: string): AppSession {
     busy: false,
     archived: false,
     cwd: '/workspace',
-    model: 'kimi',
+    model: 'xycode',
     usage: {
       inputTokens: 0,
       outputTokens: 0,

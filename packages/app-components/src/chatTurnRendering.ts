@@ -363,7 +363,7 @@ export function turnTocTitle(turn: ChatTurn, t: (key: string) => string): string
   const text = (turn.text || turn.thinking || '').trim().replaceAll(/\s+/g, ' ');
   if (text.length > 0) return text;
   if ((turn.tools?.length ?? 0) > 0) return `${turn.tools!.length} tools`;
-  return 'kimi';
+  return 'xycode';
 }
 
 export function toolStackKey(item: ToolStackItem): string {

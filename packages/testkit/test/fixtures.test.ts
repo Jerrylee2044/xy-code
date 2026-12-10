@@ -670,7 +670,7 @@ describe('useIsolatedTestProcess', () => {
   });
 
   it('keeps a Unix socket in a folder made in the temp folder under the 104-byte macOS path limit', async () => {
-    const socketPath = join(await mkdtemp(join(tmpdir(), 'kimi-host-remote-')), 'daemon.sock');
+    const socketPath = join(await mkdtemp(join(tmpdir(), 'xycode-host-remote-')), 'daemon.sock');
     expect(Buffer.byteLength(socketPath)).toBeLessThan(104);
   });
 
@@ -736,7 +736,7 @@ describe('xyCodeConfigToml', () => {
       defaultModel: 'e2e/stub',
       defaultPermissionMode: 'yolo',
       defaultPlanMode: true,
-      providers: { e2e: { type: 'kimi', baseUrl: 'http://127.0.0.1:1/v1', apiKey: 'sk-test', customHeaders: { 'X-Test': '1' } } },
+      providers: { e2e: { type: 'xycode', baseUrl: 'http://127.0.0.1:1/v1', apiKey: 'sk-test', customHeaders: { 'X-Test': '1' } } },
       models: { 'e2e/stub': { provider: 'e2e', model: 'stub', maxContextSize: 128_000, capabilities: ['image_in'], supportEfforts: ['low', 'high'], defaultEffort: 'high' } },
       loopControl: { max_attempts_per_step: 1 },
       hooks: [{ event: 'Stop', command: 'echo stopped' }],
@@ -748,7 +748,7 @@ describe('xyCodeConfigToml', () => {
         'default_plan_mode = true',
         '',
         '[providers.e2e]',
-        'type = "kimi"',
+        'type = "xycode"',
         'base_url = "http://127.0.0.1:1/v1"',
         'api_key = "sk-test"',
         '',
@@ -810,7 +810,7 @@ describe('xyCodeConfigToml', () => {
   it('merges configs so a test can extend a base config', () => {
     const merged = mergeXYCodeConfig(
       { defaultModel: 'a', providers: { one: { type: 'openai' } }, hooks: [{ event: 'Stop', command: 'x' }] },
-      { providers: { two: { type: 'kimi' } }, hooks: [{ event: 'Notification', command: 'y' }], raw: '# trailing' },
+      { providers: { two: { type: 'xycode' } }, hooks: [{ event: 'Notification', command: 'y' }], raw: '# trailing' },
     );
     expect(merged.defaultModel).toBe('a');
     expect(Object.keys(merged.providers ?? {})).toEqual(['one', 'two']);

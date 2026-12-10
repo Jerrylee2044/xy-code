@@ -115,7 +115,7 @@ describe('worktree deletion from the management page', () => {
         {
           path: '/wt/a',
           name: 'a',
-          branch: 'kimi/a',
+          branch: 'xycode/a',
           projectName: 'Repo',
           sessionCount: 2,
           risk: { uncommittedFiles: 3, unpushedCommits: 2, detached: false },
@@ -186,8 +186,8 @@ describe('worktree deletion from the management page', () => {
     expect(dialogs.deleteDialog.value).toMatchObject({ kind: 'worktrees', phase: 'progress' });
     expect(dialogs.deleteProgress.value).toMatchObject({ total: 2, completed: 0, running: true });
     expect(dialogs.deleteProgress.value?.items.map((entry) => [entry.name, entry.state])).toEqual([
-      ['kimi/a', 'deleting'],
-      ['kimi/b', 'waiting'],
+      ['xycode/a', 'deleting'],
+      ['xycode/b', 'waiting'],
     ]);
     expect(api.removeWorktree).toHaveBeenCalledWith({ path: '/wt/a', deleteBranch: true, batchCount: 2 });
 
@@ -291,7 +291,7 @@ describe('worktree session deletion', () => {
     const run = vi.fn(async (options: { deleteBranch: boolean }) => options);
 
     const pending = dialogs.requestSessionDeletion(
-      { sessionId: 's1', title: 'One', path: '/wt/a', branch: 'kimi/a' },
+      { sessionId: 's1', title: 'One', path: '/wt/a', branch: 'xycode/a' },
       run,
     );
     await waitFor(() => expect(dialogs.deleteDialog.value).not.toBeNull());
@@ -304,12 +304,12 @@ describe('worktree session deletion', () => {
   });
 
   it('names the branch the checkout is on now instead of the one the session last recorded', async () => {
-    api.inspectWorktrees.mockResolvedValueOnce({ items: [worktreeRisk('a', { branch: 'kimi/renamed' })], errors: {} });
+    api.inspectWorktrees.mockResolvedValueOnce({ items: [worktreeRisk('a', { branch: 'xycode/renamed' })], errors: {} });
 
-    void dialogs.requestSessionDeletion({ sessionId: 's1', title: 'One', path: '/wt/a', branch: 'kimi/a' }, vi.fn());
+    void dialogs.requestSessionDeletion({ sessionId: 's1', title: 'One', path: '/wt/a', branch: 'xycode/a' }, vi.fn());
     await waitFor(() => expect(dialogs.deleteDialog.value).not.toBeNull());
 
-    expect(dialogs.deleteDialog.value).toMatchObject({ kind: 'session', branch: 'kimi/renamed' });
+    expect(dialogs.deleteDialog.value).toMatchObject({ kind: 'session', branch: 'xycode/renamed' });
     dialogs.closeDeleteDialog();
   });
 
@@ -319,7 +319,7 @@ describe('worktree session deletion', () => {
       vi.useRealTimers();
     });
 
-    void dialogs.requestSessionDeletion({ sessionId: 's1', title: 'One', path: '/wt/a', branch: 'kimi/a' }, vi.fn());
+    void dialogs.requestSessionDeletion({ sessionId: 's1', title: 'One', path: '/wt/a', branch: 'xycode/a' }, vi.fn());
     await waitFor(() => expect(dialogs.deleteDialog.value).not.toBeNull());
     vi.setSystemTime(5_000);
     dialogs.closeDeleteDialog();
@@ -337,7 +337,7 @@ describe('worktree session deletion', () => {
   it('names no branch when the checkout is detached, even if the session recorded one', async () => {
     api.inspectWorktrees.mockResolvedValueOnce({ items: [worktreeRisk('a', { branch: undefined })], errors: {} });
 
-    void dialogs.requestSessionDeletion({ sessionId: 's1', title: 'One', path: '/wt/a', branch: 'kimi/a' }, vi.fn());
+    void dialogs.requestSessionDeletion({ sessionId: 's1', title: 'One', path: '/wt/a', branch: 'xycode/a' }, vi.fn());
     await waitFor(() => expect(dialogs.deleteDialog.value).not.toBeNull());
 
     expect(dialogs.deleteDialog.value).not.toHaveProperty('branch');

@@ -66,7 +66,7 @@ function fakeHost(overrides: {
       hasErrors: false,
       source: marketplace ? 'zip-url' : 'local-path',
       originalSource: marketplace
-        ? 'https://code.kimi.com/xy-code/plugins/official/demo.zip'
+        ? 'https://code.xycode.com/xy-code/plugins/official/demo.zip'
         : undefined,
       origin: marketplace ? 'marketplace' : 'custom',
       installedAt: '2026-01-01T00:00:00.000Z',
@@ -207,12 +207,12 @@ describe('plugins command capability surface', () => {
   });
 
   it('maps only known default-catalog entries to capabilities', () => {
-    expect(capabilityIdForMarketplaceEntry('kimi-browser-extension', true)).toBe('kimi-webbridge');
-    expect(capabilityIdForMarketplaceEntry('kimi-webbridge', true)).toBeUndefined();
-    expect(capabilityIdForMarketplaceEntry('kimi-cu', true)).toBe('kimi-cu');
-    expect(capabilityIdForMarketplaceEntry('kimi-cu-win', true)).toBe('kimi-cu');
-    expect(capabilityIdForMarketplaceEntry('kimi-browser-extension', false)).toBeUndefined();
-    expect(capabilityIdForMarketplaceEntry('kimi-cu', false)).toBeUndefined();
+    expect(capabilityIdForMarketplaceEntry('xycode-browser-extension', true)).toBe('xycode-webbridge');
+    expect(capabilityIdForMarketplaceEntry('xycode-webbridge', true)).toBeUndefined();
+    expect(capabilityIdForMarketplaceEntry('xycode-cu', true)).toBe('xycode-cu');
+    expect(capabilityIdForMarketplaceEntry('xycode-cu-win', true)).toBe('xycode-cu');
+    expect(capabilityIdForMarketplaceEntry('xycode-browser-extension', false)).toBeUndefined();
+    expect(capabilityIdForMarketplaceEntry('xycode-cu', false)).toBeUndefined();
     expect(capabilityIdForMarketplaceEntry('superpowers', true)).toBeUndefined();
   });
 
@@ -280,7 +280,7 @@ describe('plugins command capability surface', () => {
         displayName: 'Demo',
         version: '2.0.0',
         sha256sum: 'a'.repeat(64),
-        source: 'https://code.kimi.com/xy-code/plugins/official/demo.zip',
+        source: 'https://code.xycode.com/xy-code/plugins/official/demo.zip',
       } as never,
       true,
     );
@@ -303,7 +303,7 @@ describe('plugins command capability surface', () => {
       {
         id: 'demo',
         displayName: 'Demo',
-        source: 'https://code.kimi.com/xy-code/plugins/official/demo.zip',
+        source: 'https://code.xycode.com/xy-code/plugins/official/demo.zip',
       } as never,
       false,
     );
@@ -328,7 +328,7 @@ describe('plugins command capability surface', () => {
         id: 'demo',
         displayName: 'Demo',
         version: '7.0.0',
-        source: 'https://code.kimi.com/xy-code/plugins/official/demo.zip',
+        source: 'https://code.xycode.com/xy-code/plugins/official/demo.zip',
       } as never,
       false,
     );
@@ -351,8 +351,8 @@ describe('plugins command capability surface', () => {
   });
 
   it.each([
-    ['kimi-browser-extension', 'kimi-webbridge'],
-    ['kimi-cu-win', 'kimi-cu'],
+    ['xycode-browser-extension', 'xycode-webbridge'],
+    ['xycode-cu-win', 'xycode-cu'],
   ] as const)('dispatches %s to the %s capability', async (entryId, capabilityId) => {
     const { host, installCapability, installPlugin } = fakeHost({});
     await withInstantCapabilityPoll(() => installMarketplaceEntryFromPanel(
@@ -378,7 +378,7 @@ describe('plugins command capability surface', () => {
         host,
         fakePanel().panel,
         {
-          id: 'kimi-webbridge',
+          id: 'xycode-webbridge',
           displayName: 'Legacy WebBridge',
           version: '1.0.0',
           source: 'https://example.test/legacy.zip',
@@ -386,7 +386,7 @@ describe('plugins command capability surface', () => {
         false,
         '/tmp/legacy.json',
       ),
-    ).rejects.toThrow('install "kimi-browser-extension" instead');
+    ).rejects.toThrow('install "xycode-browser-extension" instead');
 
     expect(installCapability).not.toHaveBeenCalled();
     expect(installPlugin).not.toHaveBeenCalled();
@@ -395,19 +395,19 @@ describe('plugins command capability surface', () => {
   it('keeps the selected catalog for a same-id/version artifact and migrates legacy ids', async () => {
     const { host, installCapability, installPlugin } = fakeHost({
       installed: [
-        installedPlugin('kimi-webbridge'),
-        installedPlugin('kimi-browser-extension', '2.0.0'),
+        installedPlugin('xycode-webbridge'),
+        installedPlugin('xycode-browser-extension', '2.0.0'),
       ],
     });
     await installMarketplaceEntryFromPanel(
       host,
       fakePanel().panel,
       {
-        id: 'kimi-browser-extension',
+        id: 'xycode-browser-extension',
         displayName: 'XYCode Browser Extension',
         version: '3.0.0',
         sha256sum: 'b'.repeat(64),
-        source: 'https://code.kimi.com/xy-code/plugins/official/alternate/kimi-browser-extension.zip',
+        source: 'https://code.xycode.com/xy-code/plugins/official/alternate/xycode-browser-extension.zip',
         builtIn: true,
       } as never,
       false,
@@ -416,10 +416,10 @@ describe('plugins command capability surface', () => {
 
     expect(installCapability).not.toHaveBeenCalled();
     expect(installPlugin).toHaveBeenCalledWith({
-      marketplaceId: 'kimi-browser-extension',
+      marketplaceId: 'xycode-browser-extension',
       expectedVersion: '3.0.0',
       expectedSha256: 'b'.repeat(64),
-      migrateFrom: 'kimi-webbridge',
+      migrateFrom: 'xycode-webbridge',
       marketplaceSource: '/tmp/alternate-marketplace.json',
     });
   });
@@ -435,11 +435,11 @@ describe('plugins command capability surface', () => {
         return Promise.resolve({ install: { running: false } });
       },
     });
-    const result = await withInstantCapabilityPoll(() => pollCapabilityInstall(host, 'kimi-cu'));
+    const result = await withInstantCapabilityPoll(() => pollCapabilityInstall(host, 'xycode-cu'));
 
     expect(result?.install.running).toBe(false);
     expect(log.info).toHaveBeenCalledWith('capability install progress', {
-      capabilityId: 'kimi-cu',
+      capabilityId: 'xycode-cu',
       step: 'download',
       percent: 40,
     });
@@ -447,8 +447,8 @@ describe('plugins command capability surface', () => {
 
   it('removePlugin notes that capability environments are left untouched', async () => {
     const { host, statuses } = fakeHost({});
-    await removePlugin(host, 'kimi-cu');
-    expect(statuses.some((s) => s.includes('Removed kimi-cu'))).toBe(true);
+    await removePlugin(host, 'xycode-cu');
+    expect(statuses.some((s) => s.includes('Removed xycode-cu'))).toBe(true);
     expect(statuses.some((s) => s.includes('runtime binaries were left untouched'))).toBe(true);
     expect(statuses.some((s) => s.includes('plugin wiring is disabled for new sessions'))).toBe(true);
     expect(statuses.some((s) => s.includes('Restart XY Code before reinstalling'))).toBe(true);
@@ -457,20 +457,20 @@ describe('plugins command capability surface', () => {
 
   it('keeps the runtime note for the Windows backing plugin id', async () => {
     const { host, statuses } = fakeHost({});
-    await removePlugin(host, 'kimi-cu-win');
-    expect(statuses.some((s) => s.includes('Removed kimi-cu-win'))).toBe(true);
+    await removePlugin(host, 'xycode-cu-win');
+    expect(statuses.some((s) => s.includes('Removed xycode-cu-win'))).toBe(true);
     expect(statuses.some((s) => s.includes('runtime binaries were left untouched'))).toBe(true);
   });
 
   it('keeps the runtime note for the canonical WebBridge plugin id', async () => {
     const { host, statuses } = fakeHost({});
-    await removePlugin(host, 'kimi-browser-extension');
-    expect(statuses.some((s) => s.includes('Removed kimi-browser-extension'))).toBe(true);
+    await removePlugin(host, 'xycode-browser-extension');
+    expect(statuses.some((s) => s.includes('Removed xycode-browser-extension'))).toBe(true);
     expect(statuses.some((s) => s.includes('runtime binaries were left untouched'))).toBe(true);
   });
 
   it('treats managed base URL catalogs as default and explicit catalogs as custom', () => {
-    vi.stubEnv('XY_CODE_BASE_URL', 'https://api.kimi.com/coding/v1');
+    vi.stubEnv('XY_CODE_BASE_URL', 'https://api.xycode.com/coding/v1');
     expect(isDefaultMarketplaceCatalog(undefined, {})).toBe(true);
     vi.stubEnv('XY_CODE_BASE_URL', 'https://coding.example.com/coding/v1');
     expect(isDefaultMarketplaceCatalog(undefined, {})).toBe(true);
@@ -501,10 +501,10 @@ describe('plugins command capability surface', () => {
     await withInstantCapabilityPoll(() => installCapabilityFromPanel(
       idle.host,
       fakePanel().panel,
-      { id: 'kimi-cu', displayName: 'XYCode Computer Use', source: 'capability:kimi-cu' } as never,
-      'kimi-cu',
+      { id: 'xycode-cu', displayName: 'XYCode Computer Use', source: 'capability:xycode-cu' } as never,
+      'xycode-cu',
     ));
-    expect(idle.installCapability).toHaveBeenCalledWith('kimi-cu');
+    expect(idle.installCapability).toHaveBeenCalledWith('xycode-cu');
   });
 
   it.each(['cancel', 'escape', 'confirm', 'retry-error', 'still-blocked'] as const)(
@@ -528,13 +528,13 @@ describe('plugins command capability surface', () => {
         const installing = installCapabilityFromPanel(
           pending.host,
           panel.panel,
-          { id: 'kimi-cu-win', displayName: 'XYCode Computer Use', source: 'capability:kimi-cu' } as never,
-          'kimi-cu',
+          { id: 'xycode-cu-win', displayName: 'XYCode Computer Use', source: 'capability:xycode-cu' } as never,
+          'xycode-cu',
         );
         await vi.advanceTimersByTimeAsync(700);
         expect(pending.mountEditorReplacement).toHaveBeenCalled();
         expect(pending.installCapability).toHaveBeenCalledTimes(1);
-        expect(pending.installCapability).toHaveBeenCalledWith('kimi-cu');
+        expect(pending.installCapability).toHaveBeenCalledWith('xycode-cu');
         const dialog = pending.mountEditorReplacement.mock.calls[0]![0] as PluginStopProcessesConfirmComponent;
         expect(dialog).toBeInstanceOf(PluginStopProcessesConfirmComponent);
         if (action === 'escape') {
@@ -552,7 +552,7 @@ describe('plugins command capability surface', () => {
           expect(pending.statuses).toContain('Install cancelled: XYCode Computer Use.');
         } else {
           expect(pending.installCapability).toHaveBeenCalledTimes(2);
-          expect(pending.installCapability).toHaveBeenLastCalledWith('kimi-cu', { stopRunningProcesses: true });
+          expect(pending.installCapability).toHaveBeenLastCalledWith('xycode-cu', { stopRunningProcesses: true });
           expect(pending.mountEditorReplacement).toHaveBeenLastCalledWith(panel.panel);
           if (action === 'retry-error') {
             expect(pending.statuses).toContain('Failed to install XYCode Computer Use: Access denied');
@@ -585,8 +585,8 @@ describe('plugins command capability surface', () => {
     await withInstantCapabilityPoll(() => installCapabilityFromPanel(
       host,
       fakePanel().panel,
-      { id: 'kimi-cu', displayName: 'XYCode Computer Use', source: 'capability:kimi-cu' } as never,
-      'kimi-cu',
+      { id: 'xycode-cu', displayName: 'XYCode Computer Use', source: 'capability:xycode-cu' } as never,
+      'xycode-cu',
     ));
 
     expect(installCapability).not.toHaveBeenCalled();
@@ -602,18 +602,18 @@ describe('plugins command capability surface', () => {
       host,
       fakePanel().panel,
       {
-        id: 'kimi-browser-extension',
+        id: 'xycode-browser-extension',
         displayName: 'XYCode Browser Extension',
-        source: 'https://example.test/kimi-browser-extension.zip',
+        source: 'https://example.test/xycode-browser-extension.zip',
       } as never,
-      'kimi-webbridge',
+      'xycode-webbridge',
     ));
 
     expect(notices).toContainEqual({ title: 'XYCode Browser Extension is installed.', detail: undefined });
     expect(statuses).not.toContain('Run /new or /reload to apply plugin changes.');
     const rendered = transcriptEntries.flatMap((entry) => entry.render(100)).join('\n');
     expect(rendered).toContain(
-      '\u001B]8;;https://chromewebstore.google.com/detail/kimi-webbridge/fldmhceldgbpfpkbgopacenieobmligc\u001B\\',
+      '\u001B]8;;https://chromewebstore.google.com/detail/xycode-webbridge/fldmhceldgbpfpkbgopacenieobmligc\u001B\\',
     );
     expect(rendered).toContain('Chrome Web Store');
     expect(rendered).toContain('Edge Add-ons');
@@ -630,17 +630,17 @@ describe('plugins command capability surface', () => {
       host,
       fakePanel().panel,
       {
-        id: 'kimi-webbridge',
+        id: 'xycode-webbridge',
         displayName: 'XYCode Browser Extension',
-        source: 'capability:kimi-webbridge',
+        source: 'capability:xycode-webbridge',
       } as never,
-      'kimi-webbridge',
+      'xycode-webbridge',
     ));
 
     const rendered = transcriptEntries.flatMap((entry) => entry.render(100)).join('\n');
     expect(rendered).not.toContain('\u001B]8;;');
     expect(unwrappedVisibleText(transcriptEntries)).toContain(
-      'https://chromewebstore.google.com/detail/kimi-webbridge/fldmhceldgbpfpkbgopacenieobmligc',
+      'https://chromewebstore.google.com/detail/xycode-webbridge/fldmhceldgbpfpkbgopacenieobmligc',
     );
   });
 
@@ -652,11 +652,11 @@ describe('plugins command capability surface', () => {
       host,
       fakePanel().panel,
       {
-        id: 'kimi-webbridge',
+        id: 'xycode-webbridge',
         displayName: 'XYCode Browser Extension',
-        source: 'capability:kimi-webbridge',
+        source: 'capability:xycode-webbridge',
       } as never,
-      'kimi-webbridge',
+      'xycode-webbridge',
     ));
 
     const lines = visibleLines(transcriptEntries, 180);
@@ -690,8 +690,8 @@ describe('plugins command capability surface', () => {
     await withInstantCapabilityPoll(() => installCapabilityFromPanel(
       host,
       fakePanel().panel,
-      { id: 'kimi-cu', displayName: 'XYCode Computer Use', source: 'capability:kimi-cu' } as never,
-      'kimi-cu',
+      { id: 'xycode-cu', displayName: 'XYCode Computer Use', source: 'capability:xycode-cu' } as never,
+      'xycode-cu',
     ));
 
     expect(statuses).toContain(
@@ -703,7 +703,7 @@ describe('plugins command capability surface', () => {
   it('shows required permissions once after installation instead of exposing step details', async () => {
     const { host, statuses } = fakeHost({
       capabilityStatus: () => Promise.resolve({
-        id: 'kimi-cu',
+        id: 'xycode-cu',
         state: 'partial',
         steps: [
           { id: 'permissions.accessibility', state: 'ok' },
@@ -717,11 +717,11 @@ describe('plugins command capability surface', () => {
       host,
       fakePanel().panel,
       {
-        id: 'kimi-cu-win',
+        id: 'xycode-cu-win',
         displayName: 'XYCode Computer Use for Windows',
-        source: 'https://example.test/kimi-cu-win.zip',
+        source: 'https://example.test/xycode-cu-win.zip',
       } as never,
-      'kimi-cu',
+      'xycode-cu',
     ));
 
     expect(statuses.some((s) => s.includes('Grant Accessibility and Screen Recording'))).toBe(true);
@@ -729,7 +729,7 @@ describe('plugins command capability surface', () => {
     expect(log.warn).toHaveBeenCalledWith(
       'capability needs attention',
       expect.objectContaining({
-        capabilityId: 'kimi-cu',
+        capabilityId: 'xycode-cu',
         steps: [
           { id: 'permissions.accessibility', state: 'ok' },
           { id: 'permissions.screenRecording', state: 'missing' },

@@ -49,7 +49,7 @@ describe('toolLabel', () => {
 });
 
 describe('toolLabel computer use tools', () => {
-  const PREFIXES = ['kimi-cu', 'plugin-kimi-cu_mac', 'plugin-kimi-cu-win_win'];
+  const PREFIXES = ['xycode-cu', 'plugin-xycode-cu_mac', 'plugin-xycode-cu-win_win'];
   const locale = (name: 'en' | 'zh'): Translator => {
     const i18n = createXYCodeI18n({ locale: name });
     return (key, params) => (params === undefined ? i18n.global.t(key) : i18n.global.t(key, params));
@@ -90,8 +90,8 @@ describe('toolLabel computer use tools', () => {
 
   it('leaves other MCP tools raw', () => {
     expect(toolLabel(t, 'mcp__other__click')).toBe('mcp__other__click');
-    expect(toolLabel(t, 'mcp__kimi_cu__click')).toBe('mcp__kimi_cu__click');
-    expect(toolLabel(t, 'mcp__plugin-kimi-cu_win__click')).toBe('mcp__plugin-kimi-cu_win__click');
-    expect(toolLabel(t, 'mcp__kimi-cu__')).toBe('mcp__kimi-cu__');
+    expect(toolLabel(t, 'mcp__xycode_cu__click')).toBe('mcp__xycode_cu__click');
+    expect(toolLabel(t, 'mcp__plugin-xycode-cu_win__click')).toBe('mcp__plugin-xycode-cu_win__click');
+    expect(toolLabel(t, 'mcp__xycode-cu__')).toBe('mcp__xycode-cu__');
   });
 });

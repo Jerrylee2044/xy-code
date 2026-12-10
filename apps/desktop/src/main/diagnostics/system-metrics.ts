@@ -167,7 +167,7 @@ async function sampleSafely(): Promise<void> {
     await sample();
   } catch (error) {
     log.error(
-      `[kimi-desktop] system metrics sampling failed; will retry: ${error instanceof Error ? error.message : String(error)}`,
+      `[xycode-desktop] system metrics sampling failed; will retry: ${error instanceof Error ? error.message : String(error)}`,
     );
   } finally {
     sampleInFlight = false;

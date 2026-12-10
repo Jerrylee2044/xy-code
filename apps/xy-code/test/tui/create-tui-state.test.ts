@@ -22,7 +22,7 @@ import { beginScreenTakeover, endScreenTakeover } from '#/tui/utils/screen-takeo
 function fakeInitialAppState(): AppState {
   return {
     model: 'test-model',
-    workDir: '/tmp/kimi-test',
+    workDir: '/tmp/xycode-test',
     additionalDirs: [],
     sessionId: 'sess-1',
     permissionMode: 'manual',

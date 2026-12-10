@@ -918,14 +918,14 @@ describe('ReadTool', () => {
       '/tmp/sample.png': { bytes: pngHeader },
       '/tmp/note.txt': { bytes: Buffer.from('hello\n') },
     });
-    const put = vi.fn(async () => 'kimi-file://f_merged');
+    const put = vi.fn(async () => 'xycode-file://f_merged');
     const tool = createMergedReadTool(fs, put);
 
     const result = await execute(tool, { path: '/tmp/sample.png' });
     expect(result.isError).not.toBe(true);
     expect(result.output).toEqual([
       { type: 'text', text: '<image path="/tmp/sample.png">' },
-      { type: 'image_url', imageUrl: { url: 'kimi-file://f_merged' } },
+      { type: 'image_url', imageUrl: { url: 'xycode-file://f_merged' } },
       { type: 'text', text: '</image>' },
     ]);
     expect(result.note).toContain('Read image file.');
@@ -941,7 +941,7 @@ describe('ReadTool', () => {
     const { fs } = createSpiedMapFs({
       '/tmp/sample.png': { bytes: pngHeader },
     });
-    const put = vi.fn(async () => 'kimi-file://f_merged');
+    const put = vi.fn(async () => 'xycode-file://f_merged');
     const tool = createMergedReadTool(fs, put);
     const controller = new AbortController();
     controller.abort();
@@ -959,14 +959,14 @@ describe('ReadTool', () => {
       '/tmp/clip.mpg': { bytes: mpegBytes },
       '/tmp/clip.mov': { bytes: quicktimeMoovBytes },
     });
-    const put = vi.fn(async () => 'kimi-file://f_video');
+    const put = vi.fn(async () => 'xycode-file://f_video');
     const tool = createMergedReadTool(fs, put);
 
     const mpegResult = await execute(tool, { path: '/tmp/clip.mpg' });
     expect(mpegResult.isError).not.toBe(true);
     expect(mpegResult.output).toEqual([
       { type: 'text', text: '<video path="/tmp/clip.mpg">' },
-      { type: 'video_url', videoUrl: { url: 'kimi-file://f_video' } },
+      { type: 'video_url', videoUrl: { url: 'xycode-file://f_video' } },
       { type: 'text', text: '</video>' },
     ]);
 
@@ -974,7 +974,7 @@ describe('ReadTool', () => {
     expect(movResult.isError).not.toBe(true);
     expect(movResult.output).toEqual([
       { type: 'text', text: '<video path="/tmp/clip.mov">' },
-      { type: 'video_url', videoUrl: { url: 'kimi-file://f_video' } },
+      { type: 'video_url', videoUrl: { url: 'xycode-file://f_video' } },
       { type: 'text', text: '</video>' },
     ]);
     expect(put).toHaveBeenCalledTimes(2);

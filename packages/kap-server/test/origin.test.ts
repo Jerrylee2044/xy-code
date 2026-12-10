@@ -158,13 +158,13 @@ describe('createOriginHook (onRequest hook)', () => {
         origin: 'https://foo.example.com',
         host: 'localhost:80',
         'access-control-request-method': 'GET',
-        'access-control-request-headers': 'x-request-id, x-kimi-client-version, authorization',
+        'access-control-request-headers': 'x-request-id, x-xycode-client-version, authorization',
       },
     });
     expect(res.statusCode).toBe(204);
     expect(res.headers['access-control-allow-origin']).toBe('https://foo.example.com');
     expect(res.headers['access-control-allow-headers']).toBe(
-      'x-request-id, x-kimi-client-version, authorization',
+      'x-request-id, x-xycode-client-version, authorization',
     );
   });
 

@@ -5,9 +5,9 @@ import type { XYCodeOpenAIDecodeFixture } from '../types';
 const usage = { prompt_tokens: 5, completion_tokens: 1 };
 
 export const xyCodeOpenAIDecodeFixtures = [{
-  name: 'kimi-openai-usage-hoist',
+  name: 'xycode-openai-usage-hoist',
   chunks: [{
-    id: 'chat-kimi',
+    id: 'chat-xycode',
     choices: [{
       delta: { content: 'ok' },
       finish_reason: 'stop',
@@ -15,7 +15,7 @@ export const xyCodeOpenAIDecodeFixtures = [{
     }],
   }] as unknown as OpenAIRawChunk[],
   expected: [
-    { type: 'messageId', messageId: 'chat-kimi' },
+    { type: 'messageId', messageId: 'chat-xycode' },
     {
       type: 'usage',
       usage: {
@@ -31,7 +31,7 @@ export const xyCodeOpenAIDecodeFixtures = [{
   ],
   replay: {
     response: {
-      id: 'chat-kimi',
+      id: 'chat-xycode',
       choices: [{ message: { content: 'ok' }, finish_reason: 'stop', usage }],
     } as unknown as OpenAIRawResponse,
   },

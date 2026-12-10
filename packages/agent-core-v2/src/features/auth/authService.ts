@@ -712,7 +712,7 @@ export class OAuthService extends Disposable implements IOAuthService {
     const existing = this.providerService.getProviderConfig(provider);
     const baseUrl = loginBaseUrl ?? existing?.baseUrl ?? xyCodeBaseUrl();
     await this.providerService.setProviderConfig(provider, {
-      type: 'kimi',
+      type: 'xycode',
       baseUrl,
       apiKey: '',
       oauth: oauthRef,

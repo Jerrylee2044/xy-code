@@ -139,7 +139,7 @@ function trackQuitConfirmation(action: 'shown' | 'quit' | 'cancel'): void {
 
 function warnQueryFailed(error: unknown): void {
   log.warn(
-    `[kimi-desktop] quit confirmation: quit-block query failed (${error instanceof Error ? error.message : String(error)})`,
+    `[xycode-desktop] quit confirmation: quit-block query failed (${error instanceof Error ? error.message : String(error)})`,
   );
 }
 
@@ -267,7 +267,7 @@ function confirmQuitInApp(win: BaseWindow, prompt: QuitConfirmPrompt): Promise<Q
     pendingQuitConfirmResolve = (choice, continueSessions) => {
       if (choice === 'unavailable') {
         sendToRenderer(IPC.quitConfirmCancel, requestId);
-        log.warn('[kimi-desktop] quit confirmation: renderer unavailable, falling back to native dialog');
+        log.warn('[xycode-desktop] quit confirmation: renderer unavailable, falling back to native dialog');
         void confirmQuitNative(win, prompt).then(resolve);
         return;
       }
@@ -332,7 +332,7 @@ async function confirmQuitNative(
         : await dialog.showMessageBox(options);
     return { quit: response === 1, continueSessionIds: sessionsToContinue(prompt, checkboxChecked) };
   } catch (error) {
-    log.warn(`[kimi-desktop] quit confirmation skipped: dialog failed (${error instanceof Error ? error.message : String(error)})`);
+    log.warn(`[xycode-desktop] quit confirmation skipped: dialog failed (${error instanceof Error ? error.message : String(error)})`);
     return null;
   }
 }

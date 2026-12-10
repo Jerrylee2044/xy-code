@@ -21,14 +21,14 @@ const SAMPLE_BODY: CreateFeedbackUploadUrlBody = {
 
 describe('xyCodeFeedbackUploadUrl', () => {
   it('uses the feedback upload_url path', () => {
-    expect(xyCodeFeedbackUploadUrl()).toBe('https://api.kimi.com/coding/v1/feedback/upload_url');
+    expect(xyCodeFeedbackUploadUrl()).toBe('https://api.xycode.com/coding/v1/feedback/upload_url');
   });
 });
 
 describe('xyCodeFeedbackUploadCompleteUrl', () => {
   it('uses the feedback upload_complete path', () => {
     expect(xyCodeFeedbackUploadCompleteUrl()).toBe(
-      'https://api.kimi.com/coding/v1/feedback/upload_complete',
+      'https://api.xycode.com/coding/v1/feedback/upload_complete',
     );
   });
 });
@@ -64,7 +64,7 @@ describe('fetchCreateFeedbackUploadUrl', () => {
 
     const calls = fetchMock.mock.calls as unknown as [string, RequestInit?][];
     const [calledUrl, init] = calls[0]!;
-    expect(calledUrl).toBe('https://api.kimi.com/coding/v1/feedback/upload_url');
+    expect(calledUrl).toBe('https://api.xycode.com/coding/v1/feedback/upload_url');
     expect(init?.method).toBe('POST');
 
     const headers = new Headers((init?.headers ?? {}) as Record<string, string>);
@@ -185,7 +185,7 @@ describe('fetchCompleteFeedbackUpload', () => {
     expect(result).toEqual({ kind: 'ok' });
     const calls = fetchMock.mock.calls as unknown as [string, RequestInit?][];
     const [calledUrl, init] = calls[0]!;
-    expect(calledUrl).toBe('https://api.kimi.com/coding/v1/feedback/upload_complete');
+    expect(calledUrl).toBe('https://api.xycode.com/coding/v1/feedback/upload_complete');
     expect(JSON.parse(init?.body as string)).toEqual({
       upload_id: 28,
       parts: [

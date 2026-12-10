@@ -2,11 +2,11 @@ import { held, say } from '@xy-code/testkit/model';
 
 import { expect, selfTest } from '../support/scenario';
 
-const OFFLINE = 'Sent while kimi web is stopped.';
+const OFFLINE = 'Sent while xycode web is stopped.';
 
 selfTest('sendWithoutServer', {
   positive: {
-    'says it cannot connect, shows nothing as sent and gives the text back while kimi web is stopped': {
+    'says it cannot connect, shows nothing as sent and gives the text back while xycode web is stopped': {
       run: async ({ product, model }) => {
         model.script(say('Before the stop.'), say('Got it after the restart.'));
         await product.send('Say something first.');
@@ -26,7 +26,7 @@ selfTest('sendWithoutServer', {
     },
   },
   negative: {
-    'fails when kimi web runs, because the message goes out': {
+    'fails when xycode web runs, because the message goes out': {
       run: async ({ product, model }) => {
         model.script(say('Sent straight away.'));
         await expect(product.sendWithoutServer(OFFLINE)).rejects.toThrow('it sent');

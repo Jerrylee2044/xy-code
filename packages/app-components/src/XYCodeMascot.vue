@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useIsDark } from '@xy-code/app-core/composables';
-import rivUrl from './assets/mascot/kimi_avatar_default.riv?inline';
+import rivUrl from './assets/mascot/xycode_avatar_default.riv?inline';
 import { bindRivePlayback, fireTrigger, setInputValue, type RiveLike } from '@xy-code/app-core/lib';
 
 const THEME_INPUT = 'light/dark';

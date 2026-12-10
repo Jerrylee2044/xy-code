@@ -676,7 +676,7 @@ export interface TraceOptions {
   onRendererError?: (error: TraceRendererError) => void;
 }
 
-let traceOptions: TraceOptions = { logPrefix: '[kimi-web]', logFilePrefix: 'kimi-web-log' };
+let traceOptions: TraceOptions = { logPrefix: '[xycode-web]', logFilePrefix: 'xycode-web-log' };
 
 export function configureTrace(options: TraceOptions): void {
   traceOptions = options;

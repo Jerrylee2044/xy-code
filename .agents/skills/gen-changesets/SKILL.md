@@ -15,13 +15,13 @@ Three user-facing products live under `apps/`. Workspace packages under `package
 | Desktop | `xy-code-app` | `apps/desktop` | GitHub Release + CDN |
 | VS Code extension | `xy-code` | `apps/vscode` | VS Marketplace + Open VSX |
 
-`kimi web` is not a separate package: it serves the browser UI built from `apps/desktop/src/renderer` and `packages/app-*`, bundled inside `@xy-code/xy-code`. Web-facing entries therefore go on `@xy-code/xy-code`.
+`xycode web` is not a separate package: it serves the browser UI built from `apps/desktop/src/renderer` and `packages/app-*`, bundled inside `@xy-code/xy-code`. Web-facing entries therefore go on `@xy-code/xy-code`.
 
 Product changesets are user-facing changelog entries (they feed release notes, update dialogs, and marketplace changelogs). Library changesets are technical entries for the library's own changelog.
 
 ## 1. Whether To Write
 
-- **Changed a product's code and users can perceive it** → write for that product (see section 2 for desktop vs. `kimi web`).
+- **Changed a product's code and users can perceive it** → write for that product (see section 2 for desktop vs. `xycode web`).
 - **Changed a library's source code** → always write for that library, even for internal refactors; the library's own changelog is the honest record of what changed. Test-only and docs-only changes are exempt. The test infrastructure packages `@xy-code/testkit` (`packages/testkit`), `@xy-code/e2e` (`tests/e2e`) and `@xy-code/scenarios` (`tests/scenarios`) count as test-only, source included: no product or library depends on them at runtime, so their changes need no changeset. **Never write a library changeset for `packages/app-*`** — they are private UI layers bundled into the apps, not published libraries.
 - **Changed public KAP (HTTP API) behavior that external callers can perceive** → write for the owning package (for example `kap-server`); hidden first-party endpoints (`hide: true`) are exempt.
 - **A library change flows into a product and is user-perceivable there** → also write for the product, as a separate file with a user-facing sentence.
@@ -38,20 +38,20 @@ Product changesets are user-facing changelog entries (they feed release notes, u
 - `packages/app-*` → no package entry; write `xy-code-app` when user-perceivable (subject to the desktop/web rule below).
 - `packages/<lib>/**` (other libraries) → `<lib>`, plus one entry per affected product when the change is user-perceivable there.
 
-### Desktop vs. `kimi web`
+### Desktop vs. `xycode web`
 
-Desktop and `kimi web` share `apps/desktop/src/renderer` and `packages/app-*`, **but a desktop change does not automatically get a `kimi web` entry**. Do not mirror desktop entries onto `@xy-code/xy-code`:
+Desktop and `xycode web` share `apps/desktop/src/renderer` and `packages/app-*`, **but a desktop change does not automatically get a `xycode web` entry**. Do not mirror desktop entries onto `@xy-code/xy-code`:
 
-- **Desktop-only** (`apps/desktop/src/main/**`, `apps/desktop/src/shared/**`, or `isDesktop` branches such as the updater, tray, native menus, window chrome, and screenshots) → `xy-code-app` only. These never run in `kimi web`.
-- **Shared UI and session behavior** (`apps/desktop/src/renderer/**`, `packages/app-*`, shared `kap-server` behavior) → `xy-code-app` only by default, even though `kimi web` ships the same code.
+- **Desktop-only** (`apps/desktop/src/main/**`, `apps/desktop/src/shared/**`, or `isDesktop` branches such as the updater, tray, native menus, window chrome, and screenshots) → `xy-code-app` only. These never run in `xycode web`.
+- **Shared UI and session behavior** (`apps/desktop/src/renderer/**`, `packages/app-*`, shared `kap-server` behavior) → `xy-code-app` only by default, even though `xycode web` ships the same code.
 
-Add a `@xy-code/xy-code` entry **only when the change specifically targets `kimi web`**, and name `kimi web` in the sentence:
+Add a `@xy-code/xy-code` entry **only when the change specifically targets `xycode web`**, and name `xycode web` in the sentence:
 
-- `kimi web` CLI flags, daemon lifecycle, token/host handling, or serving `web-dist`.
+- `xycode web` CLI flags, daemon lifecycle, token/host handling, or serving `web-dist`.
 - Browser-only behavior: `!isDesktop` branches, web-only routes, browser APIs, CSP, or insecure/non-loopback browser contexts.
 - If the change fixes both a web-specific path and desktop, write both entries; otherwise write only `@xy-code/xy-code`.
 
-To judge whether a library change reaches a product, check its consumers (`pnpm why <pkg>`). Common flows: `kap-server` → CLI (`kimi web`) and desktop (embedded server); `agent-core` / `pi-tui` → CLI; `oauth` → all three products. When a flow reaches both desktop and `kimi web`, apply the desktop/web rule above instead of writing both product entries.
+To judge whether a library change reaches a product, check its consumers (`pnpm why <pkg>`). Common flows: `kap-server` → CLI (`xycode web`) and desktop (embedded server); `agent-core` / `pi-tui` → CLI; `oauth` → all three products. When a flow reaches both desktop and `xycode web`, apply the desktop/web rule above instead of writing both product entries.
 
 One PR may carry several changesets — a library plus affected products, or several products changed at once. Never mix packages ignored in the config with non-ignored packages in one frontmatter.
 

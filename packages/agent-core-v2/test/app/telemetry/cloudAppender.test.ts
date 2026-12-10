@@ -101,7 +101,7 @@ describe('CloudAppender', () => {
     await appender.flush();
 
     expect(requests).toHaveLength(1);
-    expect(requests[0]?.url).toBe('https://telemetry-logs.kimi.com/v1/event');
+    expect(requests[0]?.url).toBe('https://telemetry-logs.xycode.com/v1/event');
     expect(requests[0]?.body.user_id).toBe('kfc_device_id_dev123');
     const event = requests[0]?.body.events[0];
     expect(event?.['event']).toBe('kfc_tool.call');
@@ -120,7 +120,7 @@ describe('CloudAppender', () => {
   });
 
   it('sends to the global collector when the env pins the global region', async () => {
-    vi.stubEnv('XY_CODE_OAUTH_HOST', 'https://auth.kimi.ai');
+    vi.stubEnv('XY_CODE_OAUTH_HOST', 'https://auth.xycode.ai');
     const requests: CapturedRequest[] = [];
     const appender = new CloudAppender(
       baseOptions({
@@ -136,7 +136,7 @@ describe('CloudAppender', () => {
     await appender.flush();
 
     expect(requests).toHaveLength(1);
-    expect(requests[0]?.url).toBe('https://telemetry-logs.kimi.ai/v1/event');
+    expect(requests[0]?.url).toBe('https://telemetry-logs.xycode.ai/v1/event');
   });
 
   it('sends to the global collector when the install marker is global', async () => {
@@ -156,7 +156,7 @@ describe('CloudAppender', () => {
     await appender.flush();
 
     expect(requests).toHaveLength(1);
-    expect(requests[0]?.url).toBe('https://telemetry-logs.kimi.ai/v1/event');
+    expect(requests[0]?.url).toBe('https://telemetry-logs.xycode.ai/v1/event');
   });
 
   it('honors the marker opt-out from the bootstrap env bag (no process.env needed)', async () => {
@@ -177,7 +177,7 @@ describe('CloudAppender', () => {
     await appender.flush();
 
     expect(requests).toHaveLength(1);
-    expect(requests[0]?.url).toBe('https://telemetry-logs.kimi.com/v1/event');
+    expect(requests[0]?.url).toBe('https://telemetry-logs.xycode.com/v1/event');
   });
 
   it('honors XY_CODE_REGION_MARKER=off so embedded servers ignore the install marker', async () => {
@@ -198,7 +198,7 @@ describe('CloudAppender', () => {
     await appender.flush();
 
     expect(requests).toHaveLength(1);
-    expect(requests[0]?.url).toBe('https://telemetry-logs.kimi.com/v1/event');
+    expect(requests[0]?.url).toBe('https://telemetry-logs.xycode.com/v1/event');
   });
 
   it('uses the ambient session_id for the top-level envelope session_id', async () => {

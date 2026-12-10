@@ -278,24 +278,24 @@ async function probeWireEncoding(): Promise<void> {
   };
 
   try {
-    await collect(makeRequester('kimi'), input);
+    await collect(makeRequester('xycode'), input);
     const xyCodeBody = lastBody;
     const declaration = xyCodeBody?.messages?.find((m) => Array.isArray(m.tools));
-    assert(declaration !== undefined, 'kimi: a wire message carries the loaded tool schemas');
+    assert(declaration !== undefined, 'xycode: a wire message carries the loaded tool schemas');
     assert(
       declaration.tools?.some((t) => t.function?.name === 'computer_screenshot') === true,
-      'kimi: declaration embeds computer_screenshot',
+      'xycode: declaration embeds computer_screenshot',
     );
     assert(
       xyCodeBody?.tools?.some((t) => t.function?.name === 'select_tools') === true,
-      'kimi: top-level tools[] keeps select_tools',
+      'xycode: top-level tools[] keeps select_tools',
     );
     assert(
       xyCodeBody?.tools?.some((t) => t.function?.name === 'computer_screenshot') !== true,
-      'kimi: deferred tool stays OUT of top-level tools[]',
+      'xycode: deferred tool stays OUT of top-level tools[]',
     );
     console.log(
-      `[ok] kimi: declaration on wire (role=${String(declaration.role)}), ` +
+      `[ok] xycode: declaration on wire (role=${String(declaration.role)}), ` +
         `top-level tools=[${(xyCodeBody?.tools ?? []).map((t) => t.function?.name ?? '?').join(', ')}]`,
     );
 
@@ -310,7 +310,7 @@ async function probeWireEncoding(): Promise<void> {
       `openai: declaration removed from history (got ${String(plainBody?.messages?.length)} messages)`,
     );
     console.log(
-      '[ok] openai: declaration message dropped — dynamic tools cannot cross a non-kimi wire',
+      '[ok] openai: declaration message dropped — dynamic tools cannot cross a non-xycode wire',
     );
   } finally {
     server.closeAllConnections();
@@ -462,7 +462,7 @@ async function step2UseLoadedTool(
 
 async function probeLiveXYCodeProviders(): Promise<void> {
   const homeDir = process.env['XY_CODE_HOME'] ?? join(homedir(), '.xy-code');
-  console.log(`\n=== part B: live select_tools flow on real kimi providers (${homeDir}) ===`);
+  console.log(`\n=== part B: live select_tools flow on real xycode providers (${homeDir}) ===`);
   const { app } = bootstrap({ homeDir, clientIdentity: EXAMPLE_CLIENT_IDENTITY }, [
     ...logSeed(resolveLoggingConfig({ homeDir, env: process.env })),
   ]);
@@ -476,12 +476,12 @@ async function probeLiveXYCodeProviders(): Promise<void> {
     const targets = models.filter((m) => {
       if (filter !== undefined && !filter.includes(m.model)) return false;
       try {
-        return catalog.get(m.model).providerType === 'kimi';
+        return catalog.get(m.model).providerType === 'xycode';
       } catch {
         return false;
       }
     });
-    assert(targets.length > 0, 'at least one kimi-type model configured');
+    assert(targets.length > 0, 'at least one xycode-type model configured');
 
     const summary: string[] = [];
     for (const m of targets) {
@@ -579,12 +579,12 @@ async function probeTappedContext(): Promise<void> {
     const targets = models.filter((m) => {
       if (filter !== undefined && !filter.includes(m.model)) return false;
       try {
-        return catalog.get(m.model).providerType === 'kimi';
+        return catalog.get(m.model).providerType === 'xycode';
       } catch {
         return false;
       }
     });
-    assert(targets.length > 0, 'at least one kimi-type model configured');
+    assert(targets.length > 0, 'at least one xycode-type model configured');
 
     for (const m of targets) {
       const model = catalog.get(m.model);

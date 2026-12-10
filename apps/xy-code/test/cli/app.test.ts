@@ -12,11 +12,11 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe('kimi app', () => {
+describe('xycode app', () => {
   it.each([undefined, '.', '../project', '/tmp/项目 & a#b%'])('opens a new desktop chat for %s', async (path) => {
-    const program = new Command('kimi');
+    const program = new Command('xycode');
     registerAppCommand(program);
-    await program.parseAsync(['node', 'kimi', 'app', ...(path === undefined ? [] : [path])]);
+    await program.parseAsync(['node', 'xycode', 'app', ...(path === undefined ? [] : [path])]);
     const url = new URL(vi.mocked(openUrl).mock.calls[0]![0]);
     expect(url.protocol).toBe('xy-code:');
     expect(url.host).toBe('open');
@@ -30,9 +30,9 @@ describe('kimi app', () => {
     const write = vi.spyOn(process.stderr, 'write').mockReturnValue(true);
     vi.mocked(openUrl).mockImplementation((_url, onError) => onError?.(new Error('no handler')));
     try {
-      const program = new Command('kimi');
+      const program = new Command('xycode');
       registerAppCommand(program);
-      await program.parseAsync(['node', 'kimi', 'app']);
+      await program.parseAsync(['node', 'xycode', 'app']);
       expect(write).toHaveBeenCalledWith(expect.stringContaining('xycode install-desktop'));
       expect(process.exitCode).toBe(1);
     } finally {

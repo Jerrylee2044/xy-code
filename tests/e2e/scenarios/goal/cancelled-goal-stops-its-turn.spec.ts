@@ -8,7 +8,7 @@ const CANCELLED_REMINDER = 'The user cancelled the current goal.';
 
 scenario(
   'stops the running turn when the user cancels the goal, runs no further turn, and tells the model about the cancellation after a restart',
-  { except: { acp: 'kimi acp does not publish /goal among its commands, and ACP has no request that starts, pauses, resumes or cancels a goal.' } },
+  { except: { acp: 'xycode acp does not publish /goal among its commands, and ACP has no request that starts, pauses, resumes or cancels a goal.' } },
   async ({ product, model }) => {
     const remindersAt = (index: number, prefix: string) =>
       model.requests('main')[index]?.remindersSinceReply.filter((reminder) => reminder.startsWith(prefix));

@@ -197,7 +197,7 @@ describe('clipboard image paste compression', () => {
   });
 
   it('does not persist the original at paste time, even with a known session', async () => {
-    const sessionDir = await mkdtemp(join(tmpdir(), 'kimi-paste-session-'));
+    const sessionDir = await mkdtemp(join(tmpdir(), 'xycode-paste-session-'));
     const big = await solidPng(3600, 1800);
     readClipboardMedia.mockResolvedValue({ kind: 'image', bytes: big, mimeType: 'image/png' });
 
@@ -480,7 +480,7 @@ describe('clipboard video paste upload', () => {
       kind: 'video',
       mimeType: 'video/mp4',
       filename: 'clip.mp4',
-      sourcePath: '/tmp/kimi-paste-vanished-source.mp4',
+      sourcePath: '/tmp/xycode-paste-vanished-source.mp4',
     });
     const uploadFile = uploadFileMock('file-v1');
 

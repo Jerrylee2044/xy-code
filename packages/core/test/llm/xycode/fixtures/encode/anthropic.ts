@@ -2,11 +2,11 @@ import { TEST_MODEL, testModule } from '../../../harness';
 import type { XYCodeAnthropicEncodeFixture } from '../types';
 
 export const xyCodeAnthropicEncodeFixtures = [{
-  name: 'kimi-anthropic-thinking-and-heic',
+  name: 'xycode-anthropic-thinking-and-heic',
   module: testModule({
     model: {
       ...TEST_MODEL,
-      spec: { ...TEST_MODEL.spec, provider: 'kimi', name: 'kimi-for-coding' },
+      spec: { ...TEST_MODEL.spec, provider: 'xycode', name: 'xycode-for-coding' },
       thinking: { effort: 'high', keep: 'all' },
     },
     messages: [{
@@ -16,7 +16,7 @@ export const xyCodeAnthropicEncodeFixtures = [{
   }),
   expected: {
     params: {
-      model: 'kimi-for-coding',
+      model: 'xycode-for-coding',
       max_tokens: 64_000,
       thinking: { type: 'enabled' },
       output_config: { effort: 'high' },

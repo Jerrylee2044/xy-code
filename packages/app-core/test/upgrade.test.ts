@@ -5,9 +5,9 @@ describe('resolveUpgradeRegion', () => {
   it('stores the probed region in the upgrade link', async () => {
     setUpgradeRegion('mainland-cn');
     await resolveUpgradeRegion(async () => 'global');
-    expect(getUpgradeUrl()).toContain('https://www.kimi.ai/code');
+    expect(getUpgradeUrl()).toContain('https://www.xycode.ai/code');
     await resolveUpgradeRegion(async () => 'mainland-cn');
-    expect(getUpgradeUrl()).toContain('https://www.kimi.com/code');
+    expect(getUpgradeUrl()).toContain('https://www.xycode.com/code');
   });
 
   it('defers a superseded probe call to the newest outcome before returning', async () => {
@@ -20,7 +20,7 @@ describe('resolveUpgradeRegion', () => {
 
     releaseFirst('global');
     await first;
-    expect(getUpgradeUrl()).toContain('https://www.kimi.ai/code');
+    expect(getUpgradeUrl()).toContain('https://www.xycode.ai/code');
     setUpgradeRegion('mainland-cn');
   });
 
@@ -40,7 +40,7 @@ describe('resolveUpgradeRegion', () => {
     releaseSecond('mainland-cn');
     releaseFirst('global');
     await Promise.all([first, second]);
-    expect(getUpgradeUrl()).toContain('https://www.kimi.ai/code');
+    expect(getUpgradeUrl()).toContain('https://www.xycode.ai/code');
     setUpgradeRegion('mainland-cn');
   });
 
@@ -51,18 +51,18 @@ describe('resolveUpgradeRegion', () => {
       () => new Promise<'mainland-cn'>((resolve) => { releaseStale = resolve; }),
     );
     await resolveUpgradeRegion(async () => 'global');
-    expect(getUpgradeUrl()).toContain('https://www.kimi.ai/code');
+    expect(getUpgradeUrl()).toContain('https://www.xycode.ai/code');
 
     releaseStale('mainland-cn');
     await stale;
-    expect(getUpgradeUrl()).toContain('https://www.kimi.ai/code');
+    expect(getUpgradeUrl()).toContain('https://www.xycode.ai/code');
   });
 
   it('keeps the cached region when the probe answers null (older daemon)', async () => {
     setUpgradeRegion('mainland-cn');
     await resolveUpgradeRegion(async () => 'global');
     await resolveUpgradeRegion(async () => null);
-    expect(getUpgradeUrl()).toContain('https://www.kimi.ai/code');
+    expect(getUpgradeUrl()).toContain('https://www.xycode.ai/code');
     setUpgradeRegion('mainland-cn');
   });
 
@@ -79,7 +79,7 @@ describe('resolveUpgradeRegion', () => {
       openUpgrade();
       expect(placeholder.location.href).toBe('');
       await vi.advanceTimersByTimeAsync(5_000);
-      expect(placeholder.location.href).toContain('https://www.kimi.com/code');
+      expect(placeholder.location.href).toContain('https://www.xycode.com/code');
     } finally {
       setUpgradeRegionProbe(null);
       (globalThis as { window?: unknown }).window = originalWindow;
@@ -102,7 +102,7 @@ describe('resolveUpgradeRegion', () => {
       expect(opened).toEqual(['']);
       expect(placeholder.location.href).toBe('');
       await new Promise((resolve) => setImmediate(resolve));
-      expect(placeholder.location.href).toContain('https://www.kimi.ai/code');
+      expect(placeholder.location.href).toContain('https://www.xycode.ai/code');
     } finally {
       setUpgradeRegionProbe(null);
       (globalThis as { window?: unknown }).window = originalWindow;

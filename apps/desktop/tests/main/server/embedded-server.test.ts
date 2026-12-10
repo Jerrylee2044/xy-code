@@ -49,7 +49,7 @@ vi.mock('electron', () => ({
 vi.mock('@xy-code/kap-server', () => ({
   startServer: startServerMock,
   createServerLogger: vi.fn(),
-  serverTokenPath: () => '/tmp/kimi-test/server.token',
+  serverTokenPath: () => '/tmp/xycode-test/server.token',
   loadOrCreateServerToken: async () => 'test-token',
 }));
 vi.mock('@xy-code/xy-code-oauth', () => ({
@@ -57,7 +57,7 @@ vi.mock('@xy-code/xy-code-oauth', () => ({
 }));
 vi.mock('@xy-code/xy-code-sdk', () => ({
   installGlobalProxyDispatcher: installProxyMock,
-  resolveXYCodeHome: () => '/tmp/kimi-test',
+  resolveXYCodeHome: () => '/tmp/xycode-test',
 }));
 vi.mock('../../../src/main/browser/browser-host', () => ({
   createDesktopBrowserHost: createDesktopBrowserHostMock,
@@ -304,7 +304,7 @@ describe('startDesktopServer', () => {
 
     await startDesktopServer({});
 
-    expect(createXYCodeDeviceIdMock).toHaveBeenCalledWith('/tmp/kimi-test');
+    expect(createXYCodeDeviceIdMock).toHaveBeenCalledWith('/tmp/xycode-test');
     expect(wireDesktopTelemetryMock).toHaveBeenCalledWith(appCore, {
       deviceId: 'device-new',
     });

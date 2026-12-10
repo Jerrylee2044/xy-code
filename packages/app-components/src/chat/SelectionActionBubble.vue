@@ -62,7 +62,7 @@ function restoreFocus(): void {
   if (fallback && fallback.isConnected) fallback.focus();
 }
 
-const KEEP_SELECTION_HIGHLIGHT = 'kimi-selection-comment-keep';
+const KEEP_SELECTION_HIGHLIGHT = 'xycode-selection-comment-keep';
 
 type HighlightRegistryLike = { set(name: string, highlight: unknown): void; delete(name: string): void };
 

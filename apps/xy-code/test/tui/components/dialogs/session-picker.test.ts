@@ -213,7 +213,7 @@ describe('SessionPickerComponent', () => {
     expect(headerLine).not.toMatch(/Short title\s{8,}/);
   });
 
-  it('prepends [imported] badge before the title for sessions migrated from kimi-cli', () => {
+  it('prepends [imported] badge before the title for sessions migrated from xycode-cli', () => {
     const now = new Date('2026-05-11T12:00:00.000Z').getTime();
     vi.spyOn(Date, 'now').mockReturnValue(now);
 
@@ -224,7 +224,7 @@ describe('SessionPickerComponent', () => {
           title: 'Migrated session',
           work_dir: '/tmp/project',
           updated_at: now - 60 * 1000,
-          metadata: { imported_from_kimi_cli: true },
+          metadata: { imported_from_xycode_cli: true },
         },
         {
           id: 'ses_native',
@@ -288,7 +288,7 @@ describe('SessionPickerComponent', () => {
           last_prompt: 'please redesign the picker UI to be much nicer than before',
           work_dir: '/Users/getlong/Development/cesiumdb',
           updated_at: now - 5 * 60 * 1000,
-          metadata: { imported_from_kimi_cli: true },
+          metadata: { imported_from_xycode_cli: true },
         },
       ],
       loading: false,

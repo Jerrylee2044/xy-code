@@ -825,7 +825,7 @@ describe('useSideChat — multiple targets per session', () => {
       .mockResolvedValue({ closed: true });
 
     fakeStorage.setItem(
-      'kimi-web.side-chat.pending-closes.v1',
+      'xycode-web.side-chat.pending-closes.v1',
       JSON.stringify([{ sessionId: 'sess_other', agentId: 'agent_btw_other' }]),
     );
 
@@ -838,7 +838,7 @@ describe('useSideChat — multiple targets per session', () => {
     await Promise.resolve();
 
     const stored = JSON.parse(
-      fakeStorage.getItem('kimi-web.side-chat.pending-closes.v1') ?? '[]',
+      fakeStorage.getItem('xycode-web.side-chat.pending-closes.v1') ?? '[]',
     );
     expect(stored).toEqual([
       { sessionId: 'sess_other', agentId: 'agent_btw_other' },
@@ -854,7 +854,7 @@ describe('useSideChat — multiple targets per session', () => {
     await Promise.resolve();
     await Promise.resolve();
 
-    expect(fakeStorage.getItem('kimi-web.side-chat.pending-closes.v1')).toBeNull();
+    expect(fakeStorage.getItem('xycode-web.side-chat.pending-closes.v1')).toBeNull();
   });
 });
 

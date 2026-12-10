@@ -1,6 +1,6 @@
 import { readonly, ref } from 'vue';
 
-const KEY_TERMINAL_SCREEN_READER = 'kimi-web.terminal-screen-reader';
+const KEY_TERMINAL_SCREEN_READER = 'xycode-web.terminal-screen-reader';
 
 function loadTerminalScreenReader(): boolean {
   try {

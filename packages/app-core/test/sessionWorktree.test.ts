@@ -24,7 +24,7 @@ function worktree(
 ): AppSessionWorktree {
   return {
     path: '/wt/a',
-    branch: 'kimi/a',
+    branch: 'xycode/a',
     ...overrides,
     setup: {
       status,

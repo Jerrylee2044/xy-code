@@ -73,7 +73,7 @@ describe('server-v2 /api/v1/debug RPC', () => {
   let base: string;
 
   beforeAll(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-rpc-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-rpc-'));
     server = await startServer({ hostIdentity: TEST_HOST_IDENTITY, host: '127.0.0.1', port: 0, homeDir: home, logLevel: 'silent', debugEndpoints: true });
     base = `http://127.0.0.1:${server.port}`;
   });
@@ -722,7 +722,7 @@ describe('server-v2 /api/v1/debug RPC auth', () => {
   const token = 'test-secret-token';
 
   beforeAll(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-rpc-auth-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-rpc-auth-'));
     server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,
       host: '127.0.0.1',
@@ -790,7 +790,7 @@ describe('server-v2 /api/v1/debug RPC (dev-only, whitelist-free)', () => {
   let base: string;
 
   beforeAll(async () => {
-    home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-debug-rpc-'));
+    home = await mkdtemp(join(tmpdir(), 'xycode-server-v2-debug-rpc-'));
     server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,
       host: '127.0.0.1',

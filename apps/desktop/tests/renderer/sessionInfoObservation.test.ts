@@ -72,7 +72,7 @@ describe('SessionInfoPanel observation', () => {
   it('reloads for the worktree directory once the session moves into it', async () => {
     const status = { branch: 'main', ahead: 0, behind: 0, entries: {}, additions: 0, deletions: 0, pullRequest: null };
     const getGitStatusBatch = vi.fn(async (_sessionId: string, query: { roots: string[] }) => ({
-      results: Object.fromEntries(query.roots.map(root => [root, { ...status, branch: root === '/worktrees/s1' ? 'kimi/s1' : 'main' }])),
+      results: Object.fromEntries(query.roots.map(root => [root, { ...status, branch: root === '/worktrees/s1' ? 'xycode/s1' : 'main' }])),
       errors: {},
     }));
     const getPullRequestBatch = vi.fn().mockResolvedValue({ results: {}, errors: {}, statuses: {} });
@@ -96,12 +96,12 @@ describe('SessionInfoPanel observation', () => {
       cwd: '/worktrees/s1',
       worktree: {
         path: '/worktrees/s1',
-        branch: 'kimi/s1',
+        branch: 'xycode/s1',
         base: { ref: 'main', remote: false },
         setup: { status: 'ready' },
       } as AppSession['worktree'],
     }));
-    await vi.waitFor(() => expect(host!.querySelector('.sif-branch')?.textContent).toBe('kimi/s1'));
+    await vi.waitFor(() => expect(host!.querySelector('.sif-branch')?.textContent).toBe('xycode/s1'));
 
     expect(getGitStatusBatch.mock.calls.at(-1)?.slice(0, 2)).toEqual(['s1', { roots: ['/worktrees/s1'], includePullRequest: false, includeUntracked: true }]);
     expect(host.querySelector('.sif')?.getAttribute('data-folder')).toBe('/worktrees/s1');

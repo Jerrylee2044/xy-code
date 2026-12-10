@@ -3,7 +3,7 @@ import { loadBundledFonts } from './loadBundledFonts';
 
 export type FontTarget = 'ui' | 'transcript' | 'code' | 'terminal';
 
-export type FontMode = 'same' | 'system' | 'kimi' | 'custom';
+export type FontMode = 'same' | 'system' | 'xycode' | 'custom';
 
 export interface FontPrefs {
   mode: FontMode;
@@ -20,10 +20,10 @@ export const FONT_SIZE_MIN = 9;
 export const FONT_SIZE_MAX = 32;
 export const FONT_FAMILIES_MAX = 16;
 
-export const DEFAULT_FONT_MODE: FontMode = 'kimi';
+export const DEFAULT_FONT_MODE: FontMode = 'xycode';
 
 export function fontModes(target: FontTarget): FontMode[] {
-  return FONT_FOLLOWS[target] === undefined ? ['kimi', 'system', 'custom'] : ['same', 'kimi', 'system', 'custom'];
+  return FONT_FOLLOWS[target] === undefined ? ['xycode', 'system', 'custom'] : ['same', 'xycode', 'system', 'custom'];
 }
 
 const XY_CODE_FAMILIES: Record<FontTarget, readonly string[]> = {
@@ -41,7 +41,7 @@ export function systemFontKeyword(target: FontTarget): string {
   return target === 'code' || target === 'terminal' ? 'ui-monospace' : 'system-ui';
 }
 
-const KEY_FONT_PREFS = 'kimi-web.fonts';
+const KEY_FONT_PREFS = 'xycode-web.fonts';
 
 function storageGet(key: string): string | null {
   try {
@@ -104,7 +104,7 @@ function sanitizeSize(input: unknown): number | null {
 function sanitizeMode(raw: Record<string, unknown>, families: readonly string[], target?: FontTarget): FontMode {
   const followable = target === undefined || FONT_FOLLOWS[target] !== undefined;
   const mode = raw['mode'];
-  if (mode === 'system' || mode === 'kimi' || mode === 'custom') return mode;
+  if (mode === 'system' || mode === 'xycode' || mode === 'custom') return mode;
   if (mode === 'same') return followable ? 'same' : DEFAULT_FONT_MODE;
   if (followable && target !== undefined && raw['follow'] !== false) return 'same';
   return families.length === 0 ? DEFAULT_FONT_MODE : 'custom';
@@ -121,7 +121,7 @@ export function sanitizeFontPrefs(input: unknown, target?: FontTarget): FontPref
 }
 
 function modeFamilies(target: FontTarget, prefs: FontPrefs): string[] {
-  if (prefs.mode === 'kimi') return xyCodeFontFamilies(target);
+  if (prefs.mode === 'xycode') return xyCodeFontFamilies(target);
   if (prefs.mode === 'custom') return prefs.families;
   return [];
 }

@@ -236,7 +236,7 @@ function requester(opts: {
     aliases: [],
     protocol: opts.protocol ?? 'openai',
     spec: {
-      provider: opts.providerType ?? 'kimi',
+      provider: opts.providerType ?? 'xycode',
       name: 'stub',
       capability: {
         video_in: opts.videoIn ?? true,
@@ -252,7 +252,7 @@ function requester(opts: {
       credentials: opts.credentialProvider,
     },
     providerName: 'p',
-    providerType: opts.providerType ?? 'kimi',
+    providerType: opts.providerType ?? 'xycode',
   };
   const hasFailed = opts.hasFailed;
   const files: LlmFiles = {
@@ -317,7 +317,7 @@ async function generateXYCodeMediaRequest(
   infiniteRetry = false,
 ): Promise<LlmOutcome> {
   const { model } = requester({
-    providerType: 'kimi',
+    providerType: 'xycode',
     baseUrl: 'https://example.test/v1',
     credentialProvider: createStaticCredentialProvider(apiKey),
   });
@@ -418,7 +418,7 @@ function resolver(
 }
 
 describe('AgentMediaResolverService video strategy', () => {
-  it('uploads a kimi-file video once and reuses the cached reference on later steps', async () => {
+  it('uploads a xycode-file video once and reuses the cached reference on later steps', async () => {
     const upload = vi.fn(async (): Promise<VideoURLPart> => msPart('prov-1'));
     const res = resolver(new Map([[FILE_ID, { name: 'clip.mp4', bytes: VIDEO_BYTES }]]));
     const req = requester({ uploadVideo: upload });
@@ -653,7 +653,7 @@ describe('AgentMediaResolverService video strategy', () => {
       client_id: 'client-1',
       device_id: 'device-1',
       scope: 'xy-code',
-      iss: 'kimi-auth',
+      iss: 'xycode-auth',
       type: 'access',
     };
     const tokenA = fakeJwt({ ...base, sub: 'user-1', token_id: 'tok-1', iat: 100, exp: 200 });
@@ -844,13 +844,13 @@ describe('AgentMediaResolverService image strategy', () => {
     const canonical = await plantCanonical(FILE_ID, '.bmp', BMP_BYTES);
     const message = imageMessage(buildDaemonFileUrl(FILE_ID));
 
-    const kimi = await resolveMedia(resolver(files, sessionDir), [message], requester({}));
+    const xycode = await resolveMedia(resolver(files, sessionDir), [message], requester({}));
     const other = await resolveMedia(resolver(files, sessionDir), 
       [message],
       requester({ providerType: 'anthropic', protocol: 'anthropic' }),
     );
 
-    expect(kimi[0]!.content).toEqual([
+    expect(xycode[0]!.content).toEqual([
       { type: 'text', text: `<image path="${canonical}">` },
       {
         type: 'image_url',
@@ -1060,7 +1060,7 @@ describe('AgentMediaResolverService image upload', () => {
     const result = await mcpResultToExecutableOutput({
       isError: false,
       content: [{ type: 'image', mimeType: 'image/png', data: screenshot.toString('base64') }],
-    }, toolName, { attachmentStore: mediaStore, providerType: 'kimi' });
+    }, toolName, { attachmentStore: mediaStore, providerType: 'xycode' });
     const messages: Message[] = [
       { role: 'user', content: [{ type: 'text', text: 'Take a screenshot.' }] },
       { role: 'assistant', content: [], toolCalls: [{ type: 'function', id: 'call_1', name: toolName, arguments: '{}' }] },
@@ -1093,7 +1093,7 @@ describe('AgentMediaResolverService image upload', () => {
       });
     };
     const { model } = requester({
-      providerType: 'kimi',
+      providerType: 'xycode',
       baseUrl: 'https://example.test/v1',
       credentialProvider: createStaticCredentialProvider('YOUR_API_KEY'),
     });
@@ -1909,7 +1909,7 @@ describe('AgentMediaResolverService media labels', () => {
     );
     const url = await store.put({ bytes: PNG_BYTES, filename: 'pasted.png', mimeType: 'image/png' });
     const open = vi.spyOn(store, 'open');
-    const fileId = url.slice('kimi-file://'.length);
+    const fileId = url.slice('xycode-file://'.length);
     const service = resolver(
       new Map([[fileId, { name: 'pasted.png', bytes: PNG_BYTES }]]),
       sessionDir,
@@ -2411,7 +2411,7 @@ describe('AgentMediaResolverService blobref hydration', () => {
     }]);
   });
 
-  it('resolves kimi-file audio references instead of passing them through', async () => {
+  it('resolves xycode-file audio references instead of passing them through', async () => {
     const store = diskMediaStore(sessionDir);
     const reference = await store.put({ bytes: WAV_BYTES, filename: 'clip.wav', mimeType: 'audio/wav' });
     const service = resolver(new Map(), sessionDir, store);

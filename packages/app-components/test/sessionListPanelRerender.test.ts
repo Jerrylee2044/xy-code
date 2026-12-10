@@ -598,14 +598,14 @@ describe('SessionListPanel re-render scope', () => {
     const wsNodeBefore = host.querySelector('.sessions [data-ws-id]')!;
     sectionHeading.querySelector<HTMLElement>('.side-section-title')!.click();
     await nextTick();
-    expect(localStorage.getItem('kimi-web.sessions-section-collapsed')).toBe('true');
+    expect(localStorage.getItem('xycode-web.sessions-section-collapsed')).toBe('true');
     expect(sessionsListNode.classList.contains('sessions--collapsed')).toBe(true);
     expect(sessionsListNode.hasAttribute('inert')).toBe(true);
     expect(host.querySelector('.sessions [data-ws-id]')).toBe(wsNodeBefore);
     expect(sectionHeading.querySelector('.side-section-fold')?.classList.contains('side-section-fold--on')).toBe(true);
     sectionHeading.querySelector<HTMLButtonElement>('.side-section-fold')!.click();
     await nextTick();
-    expect(localStorage.getItem('kimi-web.sessions-section-collapsed')).toBe('false');
+    expect(localStorage.getItem('xycode-web.sessions-section-collapsed')).toBe('false');
     expect(sessionsListNode.classList.contains('sessions--collapsed')).toBe(false);
     expect(sessionsListNode.hasAttribute('inert')).toBe(false);
     expect(host.querySelector('.sessions [data-ws-id]')).toBe(wsNodeBefore);
@@ -634,7 +634,7 @@ describe('SessionListPanel re-render scope', () => {
     showProjectItem!.click();
     await nextTick();
 
-    expect(localStorage.getItem('kimi-web.pinned-session-display-mode')).toBe('workspace');
+    expect(localStorage.getItem('xycode-web.pinned-session-display-mode')).toBe('workspace');
     expect(pinnedRoot.classList.contains('pinned--workspace')).toBe(true);
     expect(pinnedRow().classList.contains('has-sub')).toBe(true);
     expect(pinnedRow().querySelector('.sub.sub--pinned .sub-text')?.textContent).toBe('Workspace 1');
@@ -670,7 +670,7 @@ describe('SessionListPanel re-render scope', () => {
     compactItem!.click();
     await nextTick();
 
-    expect(localStorage.getItem('kimi-web.pinned-session-display-mode')).toBe('compact');
+    expect(localStorage.getItem('xycode-web.pinned-session-display-mode')).toBe('compact');
     expect(pinnedRoot.classList.contains('pinned--workspace')).toBe(false);
     expect(pinnedRow().querySelector('.sub')).toBeNull();
     expect(pinnedRow().querySelector('.compact-pr')?.textContent).toContain('#1279');

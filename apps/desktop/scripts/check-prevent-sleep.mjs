@@ -29,7 +29,7 @@ if (!Number.isFinite(seconds) || seconds <= 0 || !Number.isFinite(threshold) || 
 
 const started = Date.now();
 const stamp = new Date(started).toISOString().replaceAll(':', '-');
-const output = resolve(options.get('--output') ?? join(tmpdir(), `kimi-prevent-sleep-${stamp}.csv`));
+const output = resolve(options.get('--output') ?? join(tmpdir(), `xycode-prevent-sleep-${stamp}.csv`));
 mkdirSync(dirname(output), { recursive: true });
 writeFileSync(output, 'timestamp,elapsed_seconds,gap_seconds,status\n', { flag: 'wx' });
 

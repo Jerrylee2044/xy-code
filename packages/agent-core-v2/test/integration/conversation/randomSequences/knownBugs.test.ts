@@ -16,7 +16,7 @@ import {
 import { KNOWN_BUGS, type KnownBug } from './knownBugs';
 import { runSequence, type SequenceConfig } from './runner';
 
-const PLAIN: SequenceConfig = { provider: 'kimi', images: false, thinking: false, smallWindow: false, toolLoading: false, hooks: false };
+const PLAIN: SequenceConfig = { provider: 'xycode', images: false, thinking: false, smallWindow: false, toolLoading: false, hooks: false };
 const LOADING: SequenceConfig = { ...PLAIN, toolLoading: true };
 const THINKING: SequenceConfig = { ...PLAIN, thinking: true };
 const GOOGLE: SequenceConfig = { ...PLAIN, provider: 'google-genai' };

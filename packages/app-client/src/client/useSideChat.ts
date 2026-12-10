@@ -36,7 +36,7 @@ import { forgetInputHistory } from '../composables/useInputHistory';
 import { defaultPanelStorage, destroyPanelBtwTab } from '../panel/panelPersistence';
 import type { ConversationPool } from '../composables/useConversations';
 
-const PENDING_SIDE_CHAT_CLOSES_STORAGE_KEY = 'kimi-web.side-chat.pending-closes.v1';
+const PENDING_SIDE_CHAT_CLOSES_STORAGE_KEY = 'xycode-web.side-chat.pending-closes.v1';
 
 function loadPersistedPendingCloses(): Array<{ sessionId: string; agentId: string }> {
   try {

@@ -14,7 +14,7 @@
 
 - [#5509](https://github.com/Jerrylee2044/xy-code/pull/5509) [`df01263`](https://github.com/Jerrylee2044/xy-code/commit/df012634965362680ac6169afa315b071d1f4d21) Thanks [@sailist](https://github.com/sailist)! - The tool executor's `validating` hook may now return its decision asynchronously; synchronous validating hooks keep the previous fully synchronous lifecycle timing.
 
-- [#5432](https://github.com/Jerrylee2044/xy-code/pull/5432) [`4d21e4d`](https://github.com/Jerrylee2044/xy-code/commit/4d21e4d4d148c673864c23176a5b5cf544336fc9) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Replace the `loop.drained`/`loop.idle` lifecycle events with an optional `loopEnd` field on `turn.ended`. When a turn ends and the loop settles with no queued follow-up work, `turn.ended` carries `loopEnd: { outcome: 'drained' | 'idle' }` depending on whether background tasks are still running; turns followed immediately by queued, steered, notified, or continued work omit `loopEnd`.
+- [#5432](https://github.com/Jerrylee2044/xy-code/pull/5432) [`4d21e4d`](https://github.com/Jerrylee2044/xy-code/commit/4d21e4d4d148c673864c23176a5b5cf544336fc9) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Replace the `loop.drained`/`loop.idle` lifecycle events with an optional `loopEnd` field on `turn.ended`. When a turn ends and the loop settles with no queued follow-up work, `turn.ended` carries `loopEnd: { outcome: 'drained' | 'idle' }` depending on whether background tasks are still running; turns followed immediately by queued, steered, notified, or continued work omit `loopEnd`.
 
 ### Patch Changes
 
@@ -62,6 +62,6 @@
 
 ### Patch Changes
 
-- [#5173](https://github.com/Jerrylee2044/xy-code/pull/5173) [`7b20daf`](https://github.com/Jerrylee2044/xy-code/commit/7b20daf7ce8c734ad6150c5f56a9c107e0ecb44f) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Generate UUIDs consistently across browser and Node runtimes.
+- [#5173](https://github.com/Jerrylee2044/xy-code/pull/5173) [`7b20daf`](https://github.com/Jerrylee2044/xy-code/commit/7b20daf7ce8c734ad6150c5f56a9c107e0ecb44f) Thanks [@xycode-agent-bot](https://github.com/xycode-agent-bot)! - Generate UUIDs consistently across browser and Node runtimes.
 
 - [#5168](https://github.com/Jerrylee2044/xy-code/pull/5168) [`129b224`](https://github.com/Jerrylee2044/xy-code/commit/129b2247f53edd6172144e10d8c339156be96548) Thanks [@sailist](https://github.com/sailist)! - Prevent AJV diagnostic logs from polluting the TUI input area.

@@ -14,7 +14,7 @@ vi.mock('node:timers/promises', () => ({ setTimeout: (ms: number, _value: unknow
   const timer = setTimeout(() => { options.signal.removeEventListener('abort', abort); resolve(); }, ms);
   options.signal.addEventListener('abort', abort, { once: true });
 }) }));
-const base = { protocol: 'kimi.browser/1.0.0' as const, operation: 'page.wait_for' as const, tabId: 'tab' };
+const base = { protocol: 'xycode.browser/1.0.0' as const, operation: 'page.wait_for' as const, tabId: 'tab' };
 beforeEach(() => { vi.useFakeTimers(); mocks.execute.mockReset(); mocks.url = 'https://example.com/login'; });
 afterEach(() => { vi.useRealTimers(); });
 

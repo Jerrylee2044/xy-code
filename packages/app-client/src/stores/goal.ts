@@ -4,7 +4,7 @@ import type { AppGoal } from '@xy-code/app-core/api';
 import { applyRecordDiff } from '@xy-code/app-core/client';
 import { clientPinia } from './pinia';
 
-export const useGoalStore = defineStore('kimi.goal', () => {
+export const useGoalStore = defineStore('xycode.goal', () => {
   const goalBySession = ref<Record<string, AppGoal>>({});
   const goalVersionBySession = ref<Record<string, number>>({});
 

@@ -21,7 +21,7 @@ function envelope(data: unknown): Response {
 
 const pendingLoginStart = {
   flow_id: 'flow_1',
-  provider: 'kimi',
+  provider: 'xycode',
   status: 'pending',
   verification_uri: 'https://example.com/device',
   verification_uri_complete: 'https://example.com/device?code=ABCD',

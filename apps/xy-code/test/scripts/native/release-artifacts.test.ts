@@ -173,11 +173,11 @@ describe('native release artifacts', () => {
   });
 
   it('keeps the .exe suffix in Windows manifest filenames', async () => {
-    const releaseDir = await mkdtemp(join(tmpdir(), 'kimi-manifest-win32-'));
+    const releaseDir = await mkdtemp(join(tmpdir(), 'xycode-manifest-win32-'));
     try {
       const binaryContent = Buffer.from('fake windows binary');
       const zip = new ZipFile();
-      zip.addBuffer(binaryContent, 'kimi.exe');
+      zip.addBuffer(binaryContent, 'xycode.exe');
       zip.end();
       await pipeline(
         zip.outputStream,
@@ -228,7 +228,7 @@ describe('native release artifacts', () => {
   });
 
   it('fails when no zip sidecars exist', async () => {
-    const releaseDir = await mkdtemp(join(tmpdir(), 'kimi-manifest-empty-'));
+    const releaseDir = await mkdtemp(join(tmpdir(), 'xycode-manifest-empty-'));
     try {
       await expect(
         execFileAsync(process.execPath, [manifestScript, releaseDir, 'v0.5.0']),

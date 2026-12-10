@@ -277,7 +277,7 @@ import { IProviderCatalogService, ProviderCatalogService } from '#/features/prov
 const TEST_HOME_DIR = '/nonexistent';
 
 export const MOCK_PROVIDER = {
-  type: 'kimi',
+  type: 'xycode',
   apiKey: 'test-key',
   baseUrl: 'https://api.example.test/v1',
   model: 'mock-model',

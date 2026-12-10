@@ -30,7 +30,7 @@ type BrowserToolSource = Pick<ToolCall, 'arg' | 'output' | 'resultText'> & { id?
 
 type Translate = (key: string, params?: Record<string, string | number>) => string;
 
-const BROWSER_PROTOCOL = 'kimi.browser/1.0.0';
+const BROWSER_PROTOCOL = 'xycode.browser/1.0.0';
 
 const actions: Record<string, string> = {
   'page.wait_for': 'waitCondition',

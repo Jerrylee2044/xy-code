@@ -8,7 +8,7 @@ import { createXYCodeHostIdentity } from '#/cli/host-identity';
 import { getVersion } from '#/cli/version';
 
 const DEFAULT_PROMPT = 'Reply with a single word: hi';
-const DEFAULT_WORKDIR = '/tmp/kimi-e2e';
+const DEFAULT_WORKDIR = '/tmp/xycode-e2e';
 const TURN_TIMEOUT_MS = 60_000;
 
 const ENABLED = process.env['XY_CODE_E2E_REAL'] === '1';

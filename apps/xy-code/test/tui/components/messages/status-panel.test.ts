@@ -29,7 +29,7 @@ describe('status panel report lines', () => {
       availableModels: {
         k2: {
           provider: 'managed:xy-code',
-          model: 'kimi-k2',
+          model: 'xycode-k2',
           maxContextSize: 10000,
           displayName: 'XYCode K2',
         },
@@ -208,7 +208,7 @@ describe('status panel report lines', () => {
       availableModels: {
         k2: {
           provider: 'managed:xy-code',
-          model: 'kimi-k2',
+          model: 'xycode-k2',
           maxContextSize: 10000,
           displayName: 'XYCode K2',
         },
@@ -362,7 +362,7 @@ describe('status panel report lines', () => {
       availableModels: {
         k2: {
           provider: 'managed:xy-code',
-          model: 'kimi-k2',
+          model: 'xycode-k2',
           maxContextSize: 100_000,
           displayName: 'XYCode K2',
         },
@@ -482,7 +482,7 @@ describe('status panel report lines', () => {
           availableModels: {
             k2: {
               provider: 'managed:xy-code',
-              model: 'kimi-k2',
+              model: 'xycode-k2',
               maxContextSize: 100_000,
               displayName: 'XYCode K2',
             },
@@ -529,7 +529,7 @@ describe('status panel report lines', () => {
       availableModels: {
         k2: {
           provider: 'managed:xy-code',
-          model: 'kimi-k2',
+          model: 'xycode-k2',
           maxContextSize: 100_000,
           displayName: 'XYCode K2',
         },

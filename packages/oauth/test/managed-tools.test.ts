@@ -4,7 +4,7 @@ import { fetchChatTitle, xyCodeToolsUrl } from '../src/managed-tools';
 
 describe('xyCodeToolsUrl', () => {
   it('appends /tools to the default base URL', () => {
-    expect(xyCodeToolsUrl()).toBe('https://api.kimi.com/coding/v1/tools');
+    expect(xyCodeToolsUrl()).toBe('https://api.xycode.com/coding/v1/tools');
   });
 
   it('honours XY_CODE_BASE_URL and trims trailing slashes', () => {

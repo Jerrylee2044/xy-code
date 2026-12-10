@@ -57,7 +57,7 @@ function saveModeMapToStorage(key: string, map: Record<string, boolean>): void {
   }
 }
 
-export const useModeStore = defineStore('kimi.mode', () => {
+export const useModeStore = defineStore('xycode.mode', () => {
   const thinking = ref<ThinkingLevel | undefined>(undefined);
   const draftThinkingExplicit = ref(false);
   const thinkingBySession = ref<Record<string, ThinkingLevel>>({});

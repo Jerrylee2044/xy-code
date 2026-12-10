@@ -128,7 +128,7 @@ describe('Desktop browser tool', () => {
     expect(description).toContain('WAITING_FOR_USER means only the user can continue');
   });
 
-  it('validates and dispatches kimi.browser/1.0.0 requests', async () => {
+  it('validates and dispatches xycode.browser/1.0.0 requests', async () => {
     const result = await callRun({ protocol: BROWSER_AUTOMATION_PROTOCOL, operation: 'browser.get_state' });
     expect(result.isError).toBe(false);
     expect(runBrowserAutomation).toHaveBeenCalledWith(
@@ -173,7 +173,7 @@ describe('Desktop browser tool', () => {
   });
 
   it('rejects a run identity smuggled in the model arguments', async () => {
-    const result = await callRun({ protocol: BROWSER_AUTOMATION_PROTOCOL, operation: 'browser.get_state', __kimiDesktopSubagentRun: { agentId: 'agent-1', generation: 2, turnId: 7 } });
+    const result = await callRun({ protocol: BROWSER_AUTOMATION_PROTOCOL, operation: 'browser.get_state', __xycodeDesktopSubagentRun: { agentId: 'agent-1', generation: 2, turnId: 7 } });
     expect(result.isError).toBe(true);
     expect(runBrowserAutomation).not.toHaveBeenCalled();
   });

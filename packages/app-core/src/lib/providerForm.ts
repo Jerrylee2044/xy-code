@@ -3,7 +3,7 @@ import type { AddProviderInput, AddProviderModelInput, AppCatalogModel, AppProvi
 import { MANAGED_XY_CODE_PROVIDER_ID } from '../api/types';
 
 export const PROVIDER_TYPES = [
-  'kimi',
+  'xycode',
   'openai',
   'openai_responses',
   'anthropic',
@@ -217,5 +217,5 @@ export function buildUpdateProviderInput(
 }
 
 export function isManagedOAuthProvider(provider: { id: string; type: string }): boolean {
-  return provider.id === MANAGED_XY_CODE_PROVIDER_ID && provider.type === 'kimi';
+  return provider.id === MANAGED_XY_CODE_PROVIDER_ID && provider.type === 'xycode';
 }

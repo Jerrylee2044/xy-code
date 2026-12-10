@@ -10,7 +10,7 @@ const DONE = 'The changelog is complete.';
 
 scenario(
   'keeps working on a goal turn after turn, stops the running continuation when paused, goes on after each resume until the agent completes it, and after a restart shows those turns with no goal',
-  { except: { acp: 'kimi acp does not publish /goal among its commands, and ACP has no request that starts, pauses, resumes or cancels a goal.' } },
+  { except: { acp: 'xycode acp does not publish /goal among its commands, and ACP has no request that starts, pauses, resumes or cancels a goal.' } },
   async ({ product, model }) => {
     model.script(
       say('Drafted the changelog.'),

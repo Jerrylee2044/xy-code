@@ -205,7 +205,7 @@ export function formatJsonBootLine(origin: string, token: string): string {
     origin: normalizedOrigin,
     ws_url: wsUrl,
     token,
-    kimi_agent_protocol_version: XY_CODE_AGENT_PROTOCOL_VERSION,
+    xycode_agent_protocol_version: XY_CODE_AGENT_PROTOCOL_VERSION,
   })}\n`;
 }
 

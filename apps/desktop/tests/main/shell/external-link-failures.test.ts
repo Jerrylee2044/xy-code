@@ -80,7 +80,7 @@ describe('external link failures', () => {
       expect(unhandled).not.toHaveBeenCalled();
       expect(openExternal).toHaveBeenCalledWith('https://example.com/docs?token=secret');
       expect(mocks.error).toHaveBeenCalledWith(
-        '[kimi-desktop] external link open failed: https://example.com/docs',
+        '[xycode-desktop] external link open failed: https://example.com/docs',
         failure,
       );
       expect(mocks.showFailureFeedback).toHaveBeenCalledWith(

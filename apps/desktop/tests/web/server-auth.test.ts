@@ -1,7 +1,7 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const STORAGE_KEY = 'kimi-web.server-credential';
+const STORAGE_KEY = 'xycode-web.server-credential';
 const DAY_MS = 24 * 60 * 60 * 1000;
 const NOW = Date.parse('2026-07-12T00:00:00Z');
 

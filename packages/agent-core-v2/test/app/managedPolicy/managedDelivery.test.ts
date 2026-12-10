@@ -89,7 +89,7 @@ describe('managed policy delivery (instructions, hooks, mcp)', () => {
   }
 
   base('appends current managed instructions to main, subagent, and operation requests with a shared cache prefix', async (context) => {
-    const managedDir = makeTempDir('kimi-managed-loop-');
+    const managedDir = makeTempDir('xycode-managed-loop-');
     writeTree(managedDir, {
       'AGENTS.md': 'Org baseline v1.',
       'rules/10-security.md': 'Never exfiltrate secrets.',
@@ -152,7 +152,7 @@ describe('managed policy delivery (instructions, hooks, mcp)', () => {
   });
 
   base('sends updated managed instructions on resume instead of the old snapshot', async (context) => {
-    const managedDir = makeTempDir('kimi-managed-reload-');
+    const managedDir = makeTempDir('xycode-managed-reload-');
     writeTree(managedDir, { 'AGENTS.md': 'Org baseline v1.' });
     const managed = loadManaged(managedDir);
     const persistence = new InMemoryWireRecordPersistence();
@@ -196,7 +196,7 @@ describe('managed policy delivery (instructions, hooks, mcp)', () => {
   });
 
   base('delivers managed plugin system prompts as privileged instructions and refreshes them on resume', async (context) => {
-    const managedDir = makeTempDir('kimi-managed-plugin-loop-');
+    const managedDir = makeTempDir('xycode-managed-plugin-loop-');
     const pluginManifest = (prompt: string) =>
       JSON.stringify({
         name: 'acme-org',
@@ -278,8 +278,8 @@ describe('managed policy delivery (instructions, hooks, mcp)', () => {
   });
 
   it('orders managed hooks ahead of user and plugin hooks and honors policy.hooks filters', async () => {
-    const managedDir = makeTempDir('kimi-managed-hooks-');
-    const outDir = makeTempDir('kimi-managed-hooks-out-');
+    const managedDir = makeTempDir('xycode-managed-hooks-');
+    const outDir = makeTempDir('xycode-managed-hooks-out-');
     const hook = (label: string, file: string): string =>
       `node -e ${JSON.stringify(`require('node:fs').writeFileSync(${JSON.stringify(join(outDir, file))}, 'ok')`)}`;
     writeTree(managedDir, {
@@ -383,8 +383,8 @@ describe('managed policy delivery (instructions, hooks, mcp)', () => {
   });
 
   it('registers managed mcp.json above user and project layers when untrusted and guards management writes and probes', async () => {
-    const managedDir = makeTempDir('kimi-managed-mcp-');
-    const projectDir = makeTempDir('kimi-managed-mcp-proj-');
+    const managedDir = makeTempDir('xycode-managed-mcp-');
+    const projectDir = makeTempDir('xycode-managed-mcp-proj-');
     mkdirSync(join(projectDir, '.git'), { recursive: true });
     writeTree(managedDir, {
       'mcp.json': JSON.stringify({

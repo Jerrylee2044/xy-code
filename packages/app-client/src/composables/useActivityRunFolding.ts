@@ -1,7 +1,7 @@
 
 import { ref } from 'vue';
 
-const KEY_ACTIVITY_RUN_FOLDING = 'kimi-web.activity-run-folding';
+const KEY_ACTIVITY_RUN_FOLDING = 'xycode-web.activity-run-folding';
 
 function storageGet(key: string): string | null {
   try {

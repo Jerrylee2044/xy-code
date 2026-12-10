@@ -27,7 +27,7 @@ function emptyFileTreeSessionState(): FileTreeSessionState {
   };
 }
 
-export const useFilesStore = defineStore('kimi.files', () => {
+export const useFilesStore = defineStore('xycode.files', () => {
   const selectedDiffPath = ref<string | null>(null);
   const fileDiffLines = ref<DiffViewLine[]>([]);
   const fileDiffLoading = ref(false);

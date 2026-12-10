@@ -133,7 +133,7 @@ shopt -s nullglob
 for dmg in "$DIST_DIR"/*.dmg; do
   echo "==> dmg 验证（$(basename "$dmg")，挂载检查内部 app）"
   (
-    MNT="$(mktemp -d /tmp/kimi-dmg-verify.XXXXXX)"
+    MNT="$(mktemp -d /tmp/xycode-dmg-verify.XXXXXX)"
     trap 'hdiutil detach "$MNT" -force >/dev/null 2>&1; rmdir "$MNT" 2>/dev/null || true' EXIT
     hdiutil attach -nobrowse -readonly -mountpoint "$MNT" "$dmg" > /dev/null
     xcrun stapler validate "$MNT/XY Code.app"

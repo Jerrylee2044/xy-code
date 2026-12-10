@@ -46,7 +46,7 @@ function spec(input: {
 
 describe('registry-driven vendor verdicts', () => {
   it('drivesThinkingThroughTraits: trait-driven vendors only, no string branches', () => {
-    expect(drivesThinkingThroughTraits('kimi')).toBe(true);
+    expect(drivesThinkingThroughTraits('xycode')).toBe(true);
     expect(drivesThinkingThroughTraits('openai')).toBe(false);
     expect(drivesThinkingThroughTraits('anthropic')).toBe(false);
     expect(drivesThinkingThroughTraits('never-registered')).toBe(false);
@@ -54,8 +54,8 @@ describe('registry-driven vendor verdicts', () => {
   });
 
   it('requiresStrictThinkingValidation: only the strict-validation thinking driver', () => {
-    expect(requiresStrictThinkingValidation(registry, 'openai', 'kimi')).toBe(true);
-    expect(requiresStrictThinkingValidation(registry, 'anthropic', 'kimi')).toBe(false);
+    expect(requiresStrictThinkingValidation(registry, 'openai', 'xycode')).toBe(true);
+    expect(requiresStrictThinkingValidation(registry, 'anthropic', 'xycode')).toBe(false);
     expect(requiresStrictThinkingValidation(registry, 'openai', 'openai')).toBe(false);
     expect(requiresStrictThinkingValidation(registry, 'openai', undefined)).toBe(false);
     expect(requiresStrictThinkingValidation(registry, 'anthropic', 'anthropic')).toBe(false);
@@ -84,13 +84,13 @@ describe('resolveThinkingEffortForModel', () => {
     expect(defaultThinkingEffortForModel(undefined)).toBe('off');
   });
 
-  it('normalizes unknown efforts back to the model default under kimi semantics', () => {
+  it('normalizes unknown efforts back to the model default under xycode semantics', () => {
     expect(resolveThinkingEffortForModel('extreme', undefined, thinkingModel, true)).toBe('high');
     expect(resolveThinkingEffortForModel('extreme', undefined, thinkingModel, false)).toBe('extreme');
     expect(resolveThinkingEffortForModel('on', undefined, thinkingModel, true)).toBe('high');
   });
 
-  it('keeps always-thinking models on under kimi semantics', () => {
+  it('keeps always-thinking models on under xycode semantics', () => {
     const always = spec({
       capabilities: ['always_thinking'],
       alwaysThinking: true,

@@ -6,14 +6,14 @@ const catalog: AppModel[] = [
   {
     id: 'k2-cheap',
     provider: 'managed:xy-code',
-    model: 'kimi-k2-cheap',
+    model: 'xycode-k2-cheap',
     displayName: 'XYCode K2 Cheap',
     maxContextSize: 100_000,
   },
   {
     id: 'k2',
     provider: 'managed:xy-code',
-    model: 'kimi-k2',
+    model: 'xycode-k2',
     maxContextSize: 250_000,
   },
 ];
@@ -24,11 +24,11 @@ describe('modelDisplayName', () => {
   });
 
   it('falls back to the raw model name when no display name exists', () => {
-    expect(modelDisplayName('k2', catalog)).toBe('kimi-k2');
+    expect(modelDisplayName('k2', catalog)).toBe('xycode-k2');
   });
 
   it('matches on the bare model name when the alias is unknown', () => {
-    expect(modelDisplayName('kimi-k2-cheap', catalog)).toBe('XYCode K2 Cheap');
+    expect(modelDisplayName('xycode-k2-cheap', catalog)).toBe('XYCode K2 Cheap');
   });
 
   it('strips the provider prefix for aliases missing from the catalog', () => {

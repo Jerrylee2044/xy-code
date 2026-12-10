@@ -127,7 +127,7 @@ describe('useXYCodeWebClient worktree session', () => {
     expect(promptStore().heldFirstPromptBySession[SID]).toBeDefined();
 
     getGitStatus.mockClear();
-    const ready = session({ cwd: '/wt/a', worktree: worktree('ready', { path: '/wt/a', branch: 'kimi/a' }) });
+    const ready = session({ cwd: '/wt/a', worktree: worktree('ready', { path: '/wt/a', branch: 'xycode/a' }) });
     handlers!.onEvent(
       { type: 'sessionWorkChanged', sessionId: SID, busy: false, mainTurnActive: false, session: ready },
       { sessionId: SID },

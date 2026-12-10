@@ -18,7 +18,7 @@ describe.skipIf(!enabled)('Windows installer protocol lifecycle', () => {
   let uninstall = '';
 
   beforeAll(() => {
-    directory = mkdtempSync(join(tmpdir(), 'kimi-protocol-'));
+    directory = mkdtempSync(join(tmpdir(), 'xycode-protocol-'));
     install = join(directory, 'install.exe');
     uninstall = join(directory, 'uninstall.exe');
     for (const [output, extra] of [[install, []], [uninstall, ['/DTEST_UNINSTALL']]] as const) {

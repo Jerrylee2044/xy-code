@@ -49,7 +49,7 @@ if (process.platform === 'win32' && process.argv.includes('--restore-lid-sleep-o
       try {
         consumePendingStableImport(app.getPath('userData'), log);
       } catch (error) {
-        log.warn(`[kimi-desktop] stable UI-settings import errored: ${error instanceof Error ? error.message : String(error)}`);
+        log.warn(`[xycode-desktop] stable UI-settings import errored: ${error instanceof Error ? error.message : String(error)}`);
       }
     }
     registerAppSchemes();

@@ -1107,7 +1107,7 @@ export interface AppSkill {
   workspaceDir?: string;
 }
 
-export type AppCapabilityId = 'kimi-cu' | 'kimi-webbridge';
+export type AppCapabilityId = 'xycode-cu' | 'xycode-webbridge';
 
 export type AppCapabilityReadiness = 'not_installed' | 'partial' | 'ready' | 'unsupported';
 

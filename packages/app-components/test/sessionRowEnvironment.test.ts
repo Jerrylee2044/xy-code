@@ -194,11 +194,11 @@ describe('SessionRow pull request tag', () => {
           busy: false,
           archived: false,
           cwd: '/Users/me/project',
-          model: 'kimi',
+          model: 'xycode',
           messageCount: 1,
           worktree: {
             path: '/Users/me/.xy-code/worktrees/wd/secret-wt',
-            branch: 'kimi/secret-branch',
+            branch: 'xycode/secret-branch',
             setup: {
               status: 'ready',
               purpose: 'create',

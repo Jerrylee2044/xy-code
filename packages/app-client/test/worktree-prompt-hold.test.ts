@@ -159,7 +159,7 @@ async function createRig(options: { worktree?: boolean } = {}) {
   const modelProvider = {
     skillsBySession: ref({}),
     loadSkillsForSession: vi.fn(),
-    draftModel: ref<string | null>('kimi-k3'),
+    draftModel: ref<string | null>('xycode-k3'),
     resolveThinkingForPrompt: vi.fn(() => undefined),
     activateSkill: vi.fn(async () => true),
     setSessionModel: vi.fn(async () => true),
@@ -197,7 +197,7 @@ async function createRig(options: { worktree?: boolean } = {}) {
 describe('worktree first-prompt hold', () => {
   beforeEach(() => {
     resetStores();
-    modelsStore().setModels([{ id: 'kimi-k3', provider: 'managed:xy-code', model: 'kimi-k3', maxContextSize: 0 }]);
+    modelsStore().setModels([{ id: 'xycode-k3', provider: 'managed:xy-code', model: 'xycode-k3', maxContextSize: 0 }]);
     modelsStore().setDraftModel(null);
     modelsStore().setDefaultModel(null);
     permissionsStore().$reset();
@@ -504,7 +504,7 @@ describe('worktree first-prompt hold', () => {
     await start(ws);
     await send(ws, 'second');
 
-    await moveTo(ws, worktree('running', { path: '/wt/a', branch: 'kimi/a' }));
+    await moveTo(ws, worktree('running', { path: '/wt/a', branch: 'xycode/a' }));
     expect(sentTexts(api.submitPrompt)).toEqual(['hello']);
 
     expect(await ws.abortCurrentPrompt()).toBe(true);
@@ -516,7 +516,7 @@ describe('worktree first-prompt hold', () => {
 
   it('sends in local mode after a missing worktree is abandoned', async () => {
     const { api, ws } = await createRig({ worktree: false });
-    openExisting(worktree('ready', { path: '/wt/a', branch: 'kimi/a', missing: true }));
+    openExisting(worktree('ready', { path: '/wt/a', branch: 'xycode/a', missing: true }));
     expect(await send(ws, 'blocked')).toBe('rejected');
 
     api.sessionWorktreeAction.mockResolvedValueOnce(session({ cwd: '/workspace', worktree: worktree('local') }));

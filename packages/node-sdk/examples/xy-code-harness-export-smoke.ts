@@ -16,7 +16,7 @@ async function main(): Promise<void> {
 
   const session = await harness.createSession({
     workDir,
-    model: 'xy-code/kimi-for-coding',
+    model: 'xy-code/xycode-for-coding',
   });
   const summary = (await harness.listSessions({ workDir })).find((item) => item.id === session.id);
   if (summary === undefined) {

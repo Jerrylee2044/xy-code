@@ -68,7 +68,7 @@ const flush = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 
 const EXAMPLE_COM_SCOPED_REF = {
   storage: 'file',
   key: resolveXYCodeOAuthKey({ baseUrl: 'https://api.example.com' }),
-  oauthHost: 'https://auth.kimi.com',
+  oauthHost: 'https://auth.xycode.com',
 } as const;
 
 const ENV_SCOPED_REF = {
@@ -83,10 +83,10 @@ const ENV_SCOPED_REF = {
 const OVERSEAS_SCOPED_REF = {
   storage: 'file',
   key: resolveXYCodeOAuthKey({
-    oauthHost: 'https://auth.kimi.ai',
-    baseUrl: 'https://api.kimi.ai/coding/v1',
+    oauthHost: 'https://auth.xycode.ai',
+    baseUrl: 'https://api.xycode.ai/coding/v1',
   }),
-  oauthHost: 'https://auth.kimi.ai',
+  oauthHost: 'https://auth.xycode.ai',
 } as const;
 
 interface FakeToolkit {
@@ -119,7 +119,7 @@ describe('OAuthService', () => {
     providerChangedEmitter = new Emitter<ProvidersChangedEvent>();
     providers = {
       [OAUTH_PROVIDER]: {
-        type: 'kimi',
+        type: 'xycode',
         baseUrl: 'https://api.example.com',
         oauth: { storage: 'file', key: 'oauth/xy-code' },
       },
@@ -242,7 +242,7 @@ describe('OAuthService', () => {
       json: async () => ({
         data: [
           {
-            id: 'kimi-k2',
+            id: 'xycode-k2',
             limit: { context: 131072 },
             reasoning: { type: 'both' },
             display_name: 'XYCode K2',
@@ -256,7 +256,7 @@ describe('OAuthService', () => {
 
   const managedK2Alias: ModelRecord = {
     provider: OAUTH_PROVIDER,
-    model: 'kimi-k2',
+    model: 'xycode-k2',
     maxContextSize: 131072,
     capabilities: ['thinking', 'tool_use'],
     displayName: 'XYCode K2',
@@ -264,7 +264,7 @@ describe('OAuthService', () => {
 
   const managedK25Alias: ModelRecord = {
     provider: OAUTH_PROVIDER,
-    model: 'kimi-k2.5',
+    model: 'xycode-k2.5',
     maxContextSize: 262144,
     capabilities: ['thinking', 'tool_use'],
     displayName: 'XYCode K2.5',
@@ -285,19 +285,19 @@ describe('OAuthService', () => {
         json: async () => ({
           data: [
             {
-              id: 'kimi-k2',
+              id: 'xycode-k2',
               limit: { context: 131072 },
               reasoning: { type: 'both' },
               display_name: 'XYCode K2',
             },
             {
-              id: 'kimi-k2.5',
+              id: 'xycode-k2.5',
               limit: { context: 262144 },
               reasoning: { type: 'both' },
               display_name: 'XYCode K2.5',
             },
             {
-              id: 'kimi-k3',
+              id: 'xycode-k3',
               limit: { context: 1048576 },
               reasoning: { type: 'both' },
               display_name: 'XYCode K3',
@@ -352,7 +352,7 @@ describe('OAuthService', () => {
     expect(providerSet).toHaveBeenCalledWith(
       OAUTH_PROVIDER,
       expect.objectContaining({
-        type: 'kimi',
+        type: 'xycode',
         baseUrl: 'https://api.example.com',
         apiKey: '',
         oauth: EXAMPLE_COM_SCOPED_REF,
@@ -361,7 +361,7 @@ describe('OAuthService', () => {
   });
 
   it('keeps the provider display name a user set when login provisions the managed provider again', async () => {
-    providers[OAUTH_PROVIDER] = { type: 'kimi', baseUrl: 'https://api.example.com', displayName: 'Work XYCode' };
+    providers[OAUTH_PROVIDER] = { type: 'xycode', baseUrl: 'https://api.example.com', displayName: 'Work XYCode' };
     stubManagedModelsFetch();
     toolkit.login.mockImplementation((_provider, options) => {
       options.onDeviceCode(deviceAuth);
@@ -373,12 +373,12 @@ describe('OAuthService', () => {
 
     expect(providerSet).toHaveBeenCalledWith(
       OAUTH_PROVIDER,
-      expect.objectContaining({ type: 'kimi', apiKey: '', displayName: 'Work XYCode' }),
+      expect.objectContaining({ type: 'xycode', apiKey: '', displayName: 'Work XYCode' }),
     );
   });
 
   it('startLogin resolves an env-scoped oauth ref for the managed provider without oauth config', async () => {
-    providers[OAUTH_PROVIDER] = { type: 'kimi', baseUrl: 'https://api.example.com' };
+    providers[OAUTH_PROVIDER] = { type: 'xycode', baseUrl: 'https://api.example.com' };
     stubManagedModelsFetch();
     toolkit.login.mockImplementation((_provider, options) => {
       options.onDeviceCode(deviceAuth);
@@ -398,7 +398,7 @@ describe('OAuthService', () => {
     expect(providerSet).toHaveBeenCalledWith(
       OAUTH_PROVIDER,
       expect.objectContaining({
-        type: 'kimi',
+        type: 'xycode',
         baseUrl: 'https://api.example.com',
         oauth: EXAMPLE_COM_SCOPED_REF,
       }),
@@ -407,8 +407,8 @@ describe('OAuthService', () => {
 
   it('startLogin reuses the configured oauth ref when it matches the login environment', async () => {
     providers[OAUTH_PROVIDER] = {
-      type: 'kimi',
-      baseUrl: 'https://api.kimi.com/coding/v1',
+      type: 'xycode',
+      baseUrl: 'https://api.xycode.com/coding/v1',
       oauth: { storage: 'file', key: 'oauth/xy-code' },
     };
     stubManagedModelsFetch();
@@ -423,7 +423,7 @@ describe('OAuthService', () => {
       OAUTH_PROVIDER,
       expect.objectContaining({
         oauthRef: { storage: 'file', key: 'oauth/xy-code' },
-        baseUrl: 'https://api.kimi.com/coding/v1',
+        baseUrl: 'https://api.xycode.com/coding/v1',
       }),
     );
   });
@@ -451,7 +451,7 @@ describe('OAuthService', () => {
     expect(providerSet).toHaveBeenCalledWith(
       OAUTH_PROVIDER,
       expect.objectContaining({
-        type: 'kimi',
+        type: 'xycode',
         baseUrl: 'https://env-api.example.com/coding/v1',
         oauth: ENV_SCOPED_REF,
       }),
@@ -465,7 +465,7 @@ describe('OAuthService', () => {
       return Promise.resolve({ providerName: OAUTH_PROVIDER, ok: true });
     });
     const home = ix.get(IBootstrapService).homeDir;
-    providers[OAUTH_PROVIDER] = { type: 'kimi' };
+    providers[OAUTH_PROVIDER] = { type: 'xycode' };
     try {
       await mkdir(home, { recursive: true });
       await writeFile(join(home, 'region'), 'global\n', 'utf-8');
@@ -476,16 +476,16 @@ describe('OAuthService', () => {
         OAUTH_PROVIDER,
         expect.objectContaining({
           oauthRef: OVERSEAS_SCOPED_REF,
-          baseUrl: 'https://api.kimi.ai/coding/v1',
-          oauthHost: 'https://auth.kimi.ai',
+          baseUrl: 'https://api.xycode.ai/coding/v1',
+          oauthHost: 'https://auth.xycode.ai',
         }),
       );
       await flush();
       expect(providerSet).toHaveBeenCalledWith(
         OAUTH_PROVIDER,
         expect.objectContaining({
-          type: 'kimi',
-          baseUrl: 'https://api.kimi.ai/coding/v1',
+          type: 'xycode',
+          baseUrl: 'https://api.xycode.ai/coding/v1',
           oauth: OVERSEAS_SCOPED_REF,
         }),
       );
@@ -519,8 +519,8 @@ describe('OAuthService', () => {
     expect(await svc.getRegionAsync()).toBe('mainland-cn');
 
     providers[OAUTH_PROVIDER] = {
-      type: 'kimi',
-      oauth: { storage: 'file', key: OVERSEAS_SCOPED_REF.key, oauthHost: 'https://auth.kimi.ai' },
+      type: 'xycode',
+      oauth: { storage: 'file', key: OVERSEAS_SCOPED_REF.key, oauthHost: 'https://auth.xycode.ai' },
     };
     expect(await svc.getRegionAsync()).toBe('global');
   });
@@ -531,7 +531,7 @@ describe('OAuthService', () => {
       await mkdir(home, { recursive: true });
       await writeFile(join(home, 'region'), 'global\n', 'utf-8');
       vi.stubEnv('XY_CODE_OAUTH_HOST', '');
-      providers[OAUTH_PROVIDER] = { type: 'kimi' };
+      providers[OAUTH_PROVIDER] = { type: 'xycode' };
       expect(await createService().getRegionAsync()).toBe('global');
 
       vi.stubEnv('XY_CODE_REGION_MARKER', 'off');
@@ -548,13 +548,13 @@ describe('OAuthService', () => {
 
   it('getRegion reads the marker from the bootstrapped home, not XY_CODE_HOME', async () => {
     const bootstrapHome = ix.get(IBootstrapService).homeDir;
-    const envHome = await mkdtemp(join(tmpdir(), 'kimi-v2-auth-envhome-'));
+    const envHome = await mkdtemp(join(tmpdir(), 'xycode-v2-auth-envhome-'));
     try {
       await mkdir(bootstrapHome, { recursive: true });
       await writeFile(join(bootstrapHome, 'region'), 'global\n', 'utf-8');
       vi.stubEnv('XY_CODE_HOME', envHome);
       vi.stubEnv('XY_CODE_OAUTH_HOST', '');
-      providers[OAUTH_PROVIDER] = { type: 'kimi' };
+      providers[OAUTH_PROVIDER] = { type: 'xycode' };
       expect(await createService().getRegionAsync()).toBe('global');
     } finally {
       await rm(bootstrapHome, { recursive: true, force: true });
@@ -569,7 +569,7 @@ describe('OAuthService', () => {
       await writeFile(join(home, 'region'), 'global\n', 'utf-8');
       vi.stubEnv('XY_CODE_OAUTH_HOST', '');
       providers[OAUTH_PROVIDER] = {
-        type: 'kimi',
+        type: 'xycode',
         oauth: { storage: 'file', key: 'oauth/xy-code' },
       };
       expect(await createService().getRegionAsync()).toBe('mainland-cn');
@@ -624,13 +624,13 @@ describe('OAuthService', () => {
     expect(providerSet).toHaveBeenCalledWith(
       OAUTH_PROVIDER,
       expect.objectContaining({
-        type: 'kimi',
+        type: 'xycode',
         baseUrl: 'https://api.example.com',
         oauth: EXAMPLE_COM_SCOPED_REF,
       }),
     );
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    expect(configReplace).toHaveBeenCalledWith('defaultModel', 'xy-code/kimi-k2');
+    expect(configReplace).toHaveBeenCalledWith('defaultModel', 'xy-code/xycode-k2');
   });
 
   it('publishes an authenticated identity change after fast-path provisioning', async () => {
@@ -687,7 +687,7 @@ describe('OAuthService', () => {
     expect(providerSet).toHaveBeenCalledWith(
       OAUTH_PROVIDER,
       expect.objectContaining({
-        type: 'kimi',
+        type: 'xycode',
         baseUrl: 'https://api.example.com',
         oauth: EXAMPLE_COM_SCOPED_REF,
       }),
@@ -728,17 +728,17 @@ describe('OAuthService', () => {
     expect(providerSet).toHaveBeenCalledWith(
       OAUTH_PROVIDER,
       expect.objectContaining({
-        type: 'kimi',
+        type: 'xycode',
         oauth: EXAMPLE_COM_SCOPED_REF,
       }),
     );
     expect(configReplace).toHaveBeenCalledWith(
       'models',
       expect.objectContaining({
-        'xy-code/kimi-k2': expect.objectContaining({ model: 'kimi-k2' }),
+        'xy-code/xycode-k2': expect.objectContaining({ model: 'xycode-k2' }),
       }),
     );
-    expect(configReplace).toHaveBeenCalledWith('defaultModel', 'xy-code/kimi-k2');
+    expect(configReplace).toHaveBeenCalledWith('defaultModel', 'xy-code/xycode-k2');
   });
 
   it('keeps an in-flight OAuth flow alive when unrelated providers change', async () => {
@@ -896,9 +896,9 @@ describe('OAuthService', () => {
 
   it('logout removes managed provider models and dangling defaults', async () => {
     models = {
-      'xy-code/kimi-k2': {
+      'xy-code/xycode-k2': {
         provider: OAUTH_PROVIDER,
-        model: 'kimi-k2',
+        model: 'xycode-k2',
         maxContextSize: 131072,
       },
       'custom-default': {
@@ -907,7 +907,7 @@ describe('OAuthService', () => {
         maxContextSize: 8192,
       },
     };
-    defaultModel = 'xy-code/kimi-k2';
+    defaultModel = 'xy-code/xycode-k2';
     thinking = { enabled: true };
     const svc = createService();
 
@@ -1056,7 +1056,7 @@ describe('OAuthService', () => {
       json: async () => ({
         data: [
           {
-            id: 'kimi-k2',
+            id: 'xycode-k2',
             limit: { context: 131072 },
             reasoning: { type: 'both' },
             display_name: 'XYCode K2',
@@ -1080,15 +1080,15 @@ describe('OAuthService', () => {
     ]);
     expect(configReplace).toHaveBeenCalledWith(
       'providers',
-      expect.objectContaining({ [OAUTH_PROVIDER]: expect.objectContaining({ type: 'kimi' }) }),
+      expect.objectContaining({ [OAUTH_PROVIDER]: expect.objectContaining({ type: 'xycode' }) }),
     );
     expect(configReplace).toHaveBeenCalledWith(
       'models',
       expect.objectContaining({
-        'xy-code/kimi-k2': expect.objectContaining({ model: 'kimi-k2' }),
+        'xy-code/xycode-k2': expect.objectContaining({ model: 'xycode-k2' }),
       }),
     );
-    expect(configReplace).toHaveBeenCalledWith('defaultModel', 'xy-code/kimi-k2');
+    expect(configReplace).toHaveBeenCalledWith('defaultModel', 'xy-code/xycode-k2');
     expect(configReplace).toHaveBeenCalledWith('thinking', { enabled: true });
     expect(events).toEqual([
       expect.objectContaining({
@@ -1111,7 +1111,7 @@ describe('OAuthService', () => {
         json: async () => ({
           data: [
             {
-              id: 'kimi-k2',
+              id: 'xycode-k2',
               limit: { context: 131072 },
               reasoning: { type: 'both' },
               display_name: 'XYCode K2',
@@ -1146,7 +1146,7 @@ describe('OAuthService', () => {
       json: async () => ({
         data: [
           {
-            id: 'kimi-k2',
+            id: 'xycode-k2',
             limit: { context: 131072 },
             reasoning: { type: 'both' },
             display_name: 'XYCode K2',
@@ -1166,7 +1166,7 @@ describe('OAuthService', () => {
 
     const first = await svc.refreshOAuthProviderModels();
     expect(first.changed).toHaveLength(1);
-    expect(defaultModel).toBe('xy-code/kimi-k2');
+    expect(defaultModel).toBe('xy-code/xycode-k2');
 
     configReplace.mockClear();
     events.length = 0;
@@ -1184,8 +1184,8 @@ describe('OAuthService', () => {
         removed: 0,
       },
     ]);
-    expect(configReplace).toHaveBeenCalledWith('defaultModel', 'xy-code/kimi-k2');
-    expect(defaultModel).toBe('xy-code/kimi-k2');
+    expect(configReplace).toHaveBeenCalledWith('defaultModel', 'xy-code/xycode-k2');
+    expect(defaultModel).toBe('xy-code/xycode-k2');
     expect(events).toEqual([
       expect.objectContaining({
         type: 'event.model_catalog.changed',
@@ -1199,7 +1199,7 @@ describe('OAuthService', () => {
     const svc = createService();
 
     await svc.refreshOAuthProviderModels();
-    expect(defaultModel).toBe('xy-code/kimi-k2');
+    expect(defaultModel).toBe('xy-code/xycode-k2');
 
     configReplace.mockClear();
     events.length = 0;
@@ -1214,15 +1214,15 @@ describe('OAuthService', () => {
   it('keeps the default model the user selects while a refresh is in flight', async () => {
     const { fetchMock, releaseFetch } = stubGatedManagedModelsFetch();
     models = {
-      'xy-code/kimi-k2': managedK2Alias,
-      'xy-code/kimi-k2.5': managedK25Alias,
+      'xy-code/xycode-k2': managedK2Alias,
+      'xy-code/xycode-k2.5': managedK25Alias,
     };
-    defaultModel = 'xy-code/kimi-k2';
+    defaultModel = 'xy-code/xycode-k2';
     const svc = createService();
 
     const refresh = svc.refreshOAuthProviderModels();
     await vi.waitFor(() => { expect(fetchMock).toHaveBeenCalled(); });
-    await configReplace('defaultModel', 'xy-code/kimi-k2.5');
+    await configReplace('defaultModel', 'xy-code/xycode-k2.5');
     releaseFetch();
     const result = await refresh;
 
@@ -1235,17 +1235,17 @@ describe('OAuthService', () => {
         removed: 0,
       },
     ]);
-    expect(configReplace).toHaveBeenCalledWith('defaultModel', 'xy-code/kimi-k2.5');
-    expect(defaultModel).toBe('xy-code/kimi-k2.5');
+    expect(configReplace).toHaveBeenCalledWith('defaultModel', 'xy-code/xycode-k2.5');
+    expect(defaultModel).toBe('xy-code/xycode-k2.5');
   });
 
   it('writes back the refreshed catalog and default when the user does not intervene mid-flight', async () => {
     const { fetchMock, releaseFetch } = stubGatedManagedModelsFetch();
     models = {
-      'xy-code/kimi-k2': managedK2Alias,
-      'xy-code/kimi-k2.5': managedK25Alias,
+      'xy-code/xycode-k2': managedK2Alias,
+      'xy-code/xycode-k2.5': managedK25Alias,
     };
-    defaultModel = 'xy-code/kimi-k2';
+    defaultModel = 'xy-code/xycode-k2';
     const svc = createService();
 
     const refresh = svc.refreshOAuthProviderModels();
@@ -1265,20 +1265,20 @@ describe('OAuthService', () => {
     expect(configReplace).toHaveBeenCalledWith(
       'models',
       expect.objectContaining({
-        'xy-code/kimi-k3': expect.objectContaining({ model: 'kimi-k3' }),
+        'xy-code/xycode-k3': expect.objectContaining({ model: 'xycode-k3' }),
       }),
     );
-    expect(configReplace).toHaveBeenCalledWith('defaultModel', 'xy-code/kimi-k2');
-    expect(defaultModel).toBe('xy-code/kimi-k2');
+    expect(configReplace).toHaveBeenCalledWith('defaultModel', 'xy-code/xycode-k2');
+    expect(defaultModel).toBe('xy-code/xycode-k2');
   });
 
   it('keeps the thinking selection the user makes while a refresh is in flight', async () => {
     const { fetchMock, releaseFetch } = stubGatedManagedModelsFetch();
     models = {
-      'xy-code/kimi-k2': managedK2Alias,
-      'xy-code/kimi-k2.5': managedK25Alias,
+      'xy-code/xycode-k2': managedK2Alias,
+      'xy-code/xycode-k2.5': managedK25Alias,
     };
-    defaultModel = 'xy-code/kimi-k2';
+    defaultModel = 'xy-code/xycode-k2';
     thinking = { enabled: true };
     const svc = createService();
 
@@ -1324,13 +1324,13 @@ describe('OAuthService', () => {
   it('publishes ModelCatalogChanged after switchManagedWorkspace even when models are unchanged', async () => {
     stubManagedModelsFetch();
     models = {
-      'xy-code/kimi-k2': {
+      'xy-code/xycode-k2': {
         provider: OAUTH_PROVIDER,
-        model: 'kimi-k2',
+        model: 'xycode-k2',
         maxContextSize: 131072,
       },
     };
-    defaultModel = 'xy-code/kimi-k2';
+    defaultModel = 'xy-code/xycode-k2';
     toolkit.getCachedAccessToken.mockResolvedValue('switched-token');
     toolkit.switchWorkspace.mockResolvedValue({
       providerName: OAUTH_PROVIDER,
@@ -1624,8 +1624,8 @@ describe('WebSearchProviderService', () => {
     expect(resolveTokenProvider).not.toHaveBeenCalled();
   });
 
-  it('returns undefined when the managed provider is not an OAuth kimi provider', () => {
-    providers = { [OAUTH_PROVIDER]: { type: 'kimi', apiKey: 'sk-test' } };
+  it('returns undefined when the managed provider is not an OAuth xycode provider', () => {
+    providers = { [OAUTH_PROVIDER]: { type: 'xycode', apiKey: 'sk-test' } };
     expect(createService().getWebSearchProvider()).toBeUndefined();
     expect(resolveTokenProvider).not.toHaveBeenCalled();
   });
@@ -1633,7 +1633,7 @@ describe('WebSearchProviderService', () => {
   it('returns undefined when the oauth service yields no token provider', () => {
     providers = {
       [OAUTH_PROVIDER]: {
-        type: 'kimi',
+        type: 'xycode',
         baseUrl: 'https://api.example.com',
         oauth: { storage: 'file', key: 'oauth/xy-code' },
       },
@@ -1645,7 +1645,7 @@ describe('WebSearchProviderService', () => {
   it('builds a search provider from the managed provider oauth ref', () => {
     providers = {
       [OAUTH_PROVIDER]: {
-        type: 'kimi',
+        type: 'xycode',
         baseUrl: 'https://api.example.com/v1',
         oauth: { storage: 'file', key: 'oauth/xy-code' },
       },
@@ -1660,7 +1660,7 @@ describe('WebSearchProviderService', () => {
   it('searches against /search with the OAuth access token, host identity headers, and custom headers', async () => {
     providers = {
       [OAUTH_PROVIDER]: {
-        type: 'kimi',
+        type: 'xycode',
         baseUrl: 'https://api.example.com/v1/',
         oauth: { storage: 'file', key: 'oauth/xy-code' },
         customHeaders: { 'X-Custom': 'yes' },
@@ -1734,7 +1734,7 @@ describe('WebSearchProviderService', () => {
     };
     providers = {
       [OAUTH_PROVIDER]: {
-        type: 'kimi',
+        type: 'xycode',
         baseUrl: 'https://managed.example.com/v1',
         oauth: { storage: 'file', key: 'oauth/xy-code' },
       },
@@ -1825,7 +1825,7 @@ describe('WebSearchProviderService', () => {
 
     providers = {
       [OAUTH_PROVIDER]: {
-        type: 'kimi',
+        type: 'xycode',
         baseUrl: 'https://api.example.com/v1',
         oauth: { storage: 'file', key: 'oauth/xy-code' },
       },
@@ -1835,8 +1835,8 @@ describe('WebSearchProviderService', () => {
 
   it('prefers active model provider searchUrl over OAuth moonshot_search while honoring explicit non-OAuth overrides', async () => {
     providers = {
-      'registry-kimi': {
-        type: 'kimi',
+      'registry-xycode': {
+        type: 'xycode',
         baseUrl: 'https://registry.example.test/v1',
         apiKey: 'YOUR_API_KEY',
         searchUrl: 'https://registry.example.test/v1/search',
@@ -1848,13 +1848,13 @@ describe('WebSearchProviderService', () => {
         apiKey: 'YOUR_API_KEY',
       },
       [OAUTH_PROVIDER]: {
-        type: 'kimi',
+        type: 'xycode',
         baseUrl: 'https://managed.example.test/v1',
         oauth: { storage: 'file', key: 'oauth/xy-code' },
       },
     };
     models = {
-      'registry-kimi/k3': { provider: 'registry-kimi', model: 'k3', maxContextSize: 131072 },
+      'registry-xycode/k3': { provider: 'registry-xycode', model: 'k3', maxContextSize: 131072 },
       'registry-plain/gpt': { provider: 'registry-plain', model: 'gpt', maxContextSize: 131072 },
     };
     servicesConfig = {
@@ -1872,8 +1872,8 @@ describe('WebSearchProviderService', () => {
     vi.stubGlobal('fetch', fetchMock);
 
     const svc = createService();
-    expect(svc.hasWebSearchProvider('registry-kimi/k3')).toBe(true);
-    await svc.getWebSearchProvider('registry-kimi/k3')!.search('q1');
+    expect(svc.hasWebSearchProvider('registry-xycode/k3')).toBe(true);
+    await svc.getWebSearchProvider('registry-xycode/k3')!.search('q1');
     expect(fetchMock.mock.calls[0]?.[0]).toBe('https://registry.example.test/v1/search');
     expect(
       ((fetchMock.mock.calls[0]?.[1] as RequestInit).headers as Record<string, string>)[
@@ -1895,7 +1895,7 @@ describe('WebSearchProviderService', () => {
         apiKey: 'override-key',
       },
     };
-    await svc.getWebSearchProvider('registry-kimi/k3')!.search('q3');
+    await svc.getWebSearchProvider('registry-xycode/k3')!.search('q3');
     expect(fetchMock.mock.calls[2]?.[0]).toBe('https://override.example.test/search');
   });
 
@@ -1904,13 +1904,13 @@ describe('WebSearchProviderService', () => {
     defaultProvider = 'fallback-provider';
     providers = {
       'fallback-provider': {
-        type: 'kimi',
+        type: 'xycode',
         baseUrl: 'https://fallback.example.test/v1',
         apiKey: 'YOUR_API_KEY',
         searchUrl: 'https://fallback.example.test/v1/search',
       },
       'primary-provider': {
-        type: 'kimi',
+        type: 'xycode',
         baseUrl: 'https://primary.example.test/v1',
         apiKey: 'YOUR_API_KEY',
         searchUrl: 'https://primary.example.test/v1/search',
@@ -2058,15 +2058,15 @@ describe('AuthSummaryService', () => {
     defaultProvider = undefined;
     providers = {
       [OAUTH_PROVIDER]: {
-        type: 'kimi',
+        type: 'xycode',
         oauth: { storage: 'file', key: 'oauth/xy-code' },
       },
       [NON_OAUTH_PROVIDER]: { type: 'openai', apiKey: 'sk-test' },
     };
     models = {
-      kimi: {
+      xycode: {
         provider: OAUTH_PROVIDER,
-        model: 'kimi-k2',
+        model: 'xycode-k2',
         protocol: 'openai',
         maxContextSize: 128000,
       },
@@ -2077,7 +2077,7 @@ describe('AuthSummaryService', () => {
         maxContextSize: 128000,
       },
     };
-    defaultModel = 'kimi';
+    defaultModel = 'xycode';
     oauthStatus = vi.fn();
     getCachedAccessToken = vi.fn().mockResolvedValue(undefined);
     reload = vi.fn().mockResolvedValue(undefined);
@@ -2133,7 +2133,7 @@ describe('AuthSummaryService', () => {
   it('summarize skips providers whose status throws', async () => {
     const OTHER_OAUTH = 'xy-code-anthropic';
     providers[OTHER_OAUTH] = {
-      type: 'kimi',
+      type: 'xycode',
       oauth: { storage: 'file', key: 'oauth/xy-code' },
     };
     oauthStatus.mockImplementation((name: string) => {
@@ -2171,7 +2171,7 @@ describe('AuthSummaryService', () => {
 
     await expect(createSummary().ensureReady()).rejects.toMatchObject({
       code: 'auth.model_not_resolved',
-      details: { model_id: 'kimi', provider_id: OAUTH_PROVIDER },
+      details: { model_id: 'xycode', provider_id: OAUTH_PROVIDER },
     });
     expect(getCachedAccessToken).not.toHaveBeenCalled();
   });
@@ -2212,7 +2212,7 @@ describe('AuthSummaryService', () => {
     providers['bedrock-main'] = { type: 'bedrock', env: { AWS_REGION: 'us-east-1' } };
     models['bedrock'] = {
       provider: 'bedrock-main',
-      model: 'global.moonshotai.kimi-k3.1',
+      model: 'global.moonshotai.xycode-k3.1',
       maxContextSize: 128000,
     };
     await expect(createSummary().ensureReady('openai')).resolves.toBeUndefined();
@@ -2249,7 +2249,7 @@ describe('AuthSummaryService', () => {
 
   it('ensureReady accepts cached oauth tokens', async () => {
     getCachedAccessToken.mockResolvedValue('access-token');
-    await expect(createSummary().ensureReady('kimi')).resolves.toBeUndefined();
+    await expect(createSummary().ensureReady('xycode')).resolves.toBeUndefined();
     expect(getCachedAccessToken).toHaveBeenCalledWith(OAUTH_PROVIDER, {
       storage: 'file',
       key: 'oauth/xy-code',
@@ -2310,7 +2310,7 @@ describe('AuthLegacyService', () => {
 
   it('counts every configured provider, not only oauth ones', async () => {
     providers = {
-      [OAUTH_PROVIDER]: { type: 'kimi', oauth: { storage: 'file', key: 'oauth/xy-code' } },
+      [OAUTH_PROVIDER]: { type: 'xycode', oauth: { storage: 'file', key: 'oauth/xy-code' } },
       [NON_OAUTH_PROVIDER]: { type: 'openai', apiKey: 'sk-test' },
     };
     oauthStatus.mockResolvedValue({ loggedIn: false });
@@ -2319,8 +2319,8 @@ describe('AuthLegacyService', () => {
   });
 
   it('reports models_ready when the default model resolves to a configured provider', async () => {
-    providers = { [NON_OAUTH_PROVIDER]: { type: 'kimi', apiKey: 'sk-test' } };
-    models = { k2: { provider: NON_OAUTH_PROVIDER, model: 'kimi-k2', maxContextSize: 128000 } };
+    providers = { [NON_OAUTH_PROVIDER]: { type: 'xycode', apiKey: 'sk-test' } };
+    models = { k2: { provider: NON_OAUTH_PROVIDER, model: 'xycode-k2', maxContextSize: 128000 } };
     defaultModel = 'k2';
     const summary = await createService().get();
     expect(summary.models_ready).toBe(true);
@@ -2328,8 +2328,8 @@ describe('AuthLegacyService', () => {
   });
 
   it('is not models_ready when a provider exists but no default model is set', async () => {
-    providers = { [NON_OAUTH_PROVIDER]: { type: 'kimi', apiKey: 'sk-test' } };
-    models = { k2: { provider: NON_OAUTH_PROVIDER, model: 'kimi-k2' } };
+    providers = { [NON_OAUTH_PROVIDER]: { type: 'xycode', apiKey: 'sk-test' } };
+    models = { k2: { provider: NON_OAUTH_PROVIDER, model: 'xycode-k2' } };
     const summary = await createService().get();
     expect(summary.providers_count).toBe(1);
     expect(summary.models_ready).toBe(false);
@@ -2337,16 +2337,16 @@ describe('AuthLegacyService', () => {
   });
 
   it('is not models_ready when the default model dangles', async () => {
-    providers = { [NON_OAUTH_PROVIDER]: { type: 'kimi', apiKey: 'sk-test' } };
-    models = { k2: { provider: NON_OAUTH_PROVIDER, model: 'kimi-k2' } };
+    providers = { [NON_OAUTH_PROVIDER]: { type: 'xycode', apiKey: 'sk-test' } };
+    models = { k2: { provider: NON_OAUTH_PROVIDER, model: 'xycode-k2' } };
     defaultModel = 'gone';
     const summary = await createService().get();
     expect(summary.models_ready).toBe(false);
   });
 
   it('is not models_ready when the default model points at a missing provider', async () => {
-    providers = { [NON_OAUTH_PROVIDER]: { type: 'kimi', apiKey: 'sk-test' } };
-    models = { k2: { provider: 'ghost', model: 'kimi-k2' } };
+    providers = { [NON_OAUTH_PROVIDER]: { type: 'xycode', apiKey: 'sk-test' } };
+    models = { k2: { provider: 'ghost', model: 'xycode-k2' } };
     defaultModel = 'k2';
     const summary = await createService().get();
     expect(summary.models_ready).toBe(false);
@@ -2369,7 +2369,7 @@ describe('AuthLegacyService', () => {
 
   it('surfaces managed_provider.unauthenticated when configured without a cached token', async () => {
     providers = {
-      [OAUTH_PROVIDER]: { type: 'kimi', oauth: { storage: 'file', key: 'oauth/xy-code' } },
+      [OAUTH_PROVIDER]: { type: 'xycode', oauth: { storage: 'file', key: 'oauth/xy-code' } },
     };
     oauthStatus.mockResolvedValue({ loggedIn: false });
     const summary = await createService().get();
@@ -2382,9 +2382,9 @@ describe('AuthLegacyService', () => {
 
   it('surfaces managed_provider.authenticated when a cached token exists', async () => {
     providers = {
-      [OAUTH_PROVIDER]: { type: 'kimi', oauth: { storage: 'file', key: 'oauth/xy-code' } },
+      [OAUTH_PROVIDER]: { type: 'xycode', oauth: { storage: 'file', key: 'oauth/xy-code' } },
     };
-    models = { k2: { provider: OAUTH_PROVIDER, model: 'kimi-k2', maxContextSize: 128000 } };
+    models = { k2: { provider: OAUTH_PROVIDER, model: 'xycode-k2', maxContextSize: 128000 } };
     defaultModel = 'k2';
     oauthStatus.mockResolvedValue({ loggedIn: true, provider: OAUTH_PROVIDER });
     const summary = await createService().get();
@@ -2397,7 +2397,7 @@ describe('AuthLegacyService', () => {
 
   it('treats a throwing oauth status as unauthenticated', async () => {
     providers = {
-      [OAUTH_PROVIDER]: { type: 'kimi', oauth: { storage: 'file', key: 'oauth/xy-code' } },
+      [OAUTH_PROVIDER]: { type: 'xycode', oauth: { storage: 'file', key: 'oauth/xy-code' } },
     };
     oauthStatus.mockRejectedValue(new Error('token storage unavailable'));
     await expect(createService().get()).resolves.toMatchObject({
@@ -2425,7 +2425,7 @@ describe('AuthLegacyService', () => {
     await flush();
     expect(settled).toBe(false);
     providers = { [NON_OAUTH_PROVIDER]: { type: 'openai', apiKey: 'sk-test' } };
-    models = { k2: { provider: NON_OAUTH_PROVIDER, model: 'kimi-k2', maxContextSize: 128000 } };
+    models = { k2: { provider: NON_OAUTH_PROVIDER, model: 'xycode-k2', maxContextSize: 128000 } };
     defaultModel = 'k2';
     release();
     await expect(pending).resolves.toMatchObject({ models_ready: true });
@@ -2435,7 +2435,7 @@ describe('AuthLegacyService', () => {
     providers = { [NON_OAUTH_PROVIDER]: { type: 'openai', apiKey: 'sk-test' } };
     const svc = createService();
     await expect(svc.get()).resolves.toMatchObject({ models_ready: false });
-    models = { k2: { provider: NON_OAUTH_PROVIDER, model: 'kimi-k2', maxContextSize: 128000 } };
+    models = { k2: { provider: NON_OAUTH_PROVIDER, model: 'xycode-k2', maxContextSize: 128000 } };
     defaultModel = 'k2';
     await expect(svc.get()).resolves.toMatchObject({ models_ready: true });
     expect(configReload).not.toHaveBeenCalled();

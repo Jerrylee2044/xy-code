@@ -392,8 +392,8 @@ describe('DaemonClient session action helpers', () => {
   it('model catalog helpers call the catalog and action-suffix routes', async () => {
     const log = createCaseLogger('client helper: model catalog');
     const calls: FetchCall[] = [];
-    const model = testModel({ model: 'xy-code/kimi-for-coding' });
-    const provider = testProvider({ id: 'kimi', models: [model.model] });
+    const model = testModel({ model: 'xy-code/xycode-for-coding' });
+    const provider = testProvider({ id: 'xycode', models: [model.model] });
     const client = new DaemonClient({
       baseUrl: 'http://server.example.test',
       fetchImpl: recordingFetchSequence(
@@ -419,15 +419,15 @@ describe('DaemonClient session action helpers', () => {
       model,
     });
     await expect(client.listProviders()).resolves.toEqual({ items: [provider] });
-    await expect(client.getProvider('kimi')).resolves.toEqual(provider);
+    await expect(client.getProvider('xycode')).resolves.toEqual(provider);
 
     log('fetch calls', calls);
     expect(calls.map((call) => [call.init.method, call.url])).toEqual([
       ['GET', 'http://server.example.test/api/v1/auth'],
       ['GET', 'http://server.example.test/api/v1/models'],
-      ['POST', 'http://server.example.test/api/v1/models/xy-code%2Fkimi-for-coding:set_default'],
+      ['POST', 'http://server.example.test/api/v1/models/xy-code%2Fxy-code-for-coding:set_default'],
       ['GET', 'http://server.example.test/api/v1/providers'],
-      ['GET', 'http://server.example.test/api/v1/providers/kimi'],
+      ['GET', 'http://server.example.test/api/v1/providers/xycode'],
     ]);
     expect(parseRecordedJsonBody(calls[2])).toEqual({});
   });
@@ -578,7 +578,7 @@ function testSession(overrides: Partial<Session> = {}): Session {
 
 function testModel(overrides: Partial<ModelCatalogItem> = {}): ModelCatalogItem {
   return {
-    provider: 'kimi',
+    provider: 'xycode',
     model: 'k2',
     display_name: 'XYCode K2',
     max_context_size: 131_072,
@@ -588,8 +588,8 @@ function testModel(overrides: Partial<ModelCatalogItem> = {}): ModelCatalogItem 
 
 function testProvider(overrides: Partial<ProviderCatalogItem> = {}): ProviderCatalogItem {
   return {
-    id: 'kimi',
-    type: 'kimi',
+    id: 'xycode',
+    type: 'xycode',
     base_url: 'https://api.example.test/v1',
     default_model: 'k2',
     has_api_key: true,

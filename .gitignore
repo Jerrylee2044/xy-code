@@ -13,11 +13,11 @@ coverage/
 .playwright-mcp/
 .claude
 .conductor
-.kimi-stash-dir
+.xycode-stash-dir
 plugins/cdn/
 .worktrees/
 .xy-code/local.toml
-.kimi-sandbox/
+.xycode-sandbox/
 .vscode/
 !apps/vscode/.vscode/
 !apps/vscode/.vscode/*.json

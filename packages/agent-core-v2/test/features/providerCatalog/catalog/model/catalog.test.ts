@@ -34,7 +34,7 @@ import { stubAgentIdentity } from '../../../../app/agentIdentity/stubs';
 import { stubBootstrap } from '../../../../app/bootstrap/stubs';
 import { IProviderCatalogService, ProviderCatalogService } from '#/features/providerCatalog/catalog/providerCatalogService';
 
-const HOST_HEADERS = { 'User-Agent': 'kimi-test/1.0', 'X-Msh-Device-Id': 'device-1' };
+const HOST_HEADERS = { 'User-Agent': 'xycode-test/1.0', 'X-Msh-Device-Id': 'device-1' };
 
 function hostHeadersPort(spec: {
   headers: Record<string, string>;
@@ -87,10 +87,10 @@ function createHost(
 
 const xyCodeSections: Record<string, unknown> = {
   providers: {
-    kimi: { type: 'kimi', apiKey: 'sk-test', baseUrl: 'https://api.moonshot.ai/v1' },
+    xycode: { type: 'xycode', apiKey: 'sk-test', baseUrl: 'https://api.moonshot.ai/v1' },
   },
   models: {
-    k1: { provider: 'kimi', model: 'kimi-k2', maxContextSize: 262144 },
+    k1: { provider: 'xycode', model: 'xycode-k2', maxContextSize: 262144 },
   },
 };
 
@@ -103,19 +103,19 @@ beforeEach(() => {
 });
 
 describe('Model assembly (pure data)', () => {
-  it('assembles a kimi model: protocol resolves to the vendor base, never a vendor', () => {
+  it('assembles a xycode model: protocol resolves to the vendor base, never a vendor', () => {
     const { host, catalog } = createHost(xyCodeSections);
     try {
       const model = catalog.get('k1');
       expect(model.id).toBe('k1');
-      expect(model.spec.name).toBe('kimi-k2');
+      expect(model.spec.name).toBe('xycode-k2');
       expect(model.protocol).toBe('openai');
-      expect(model.providerType).toBe('kimi');
-      expect(model.providerName).toBe('kimi');
+      expect(model.providerType).toBe('xycode');
+      expect(model.providerName).toBe('xycode');
       expect(model.endpoint.baseUrl).toBe('https://api.moonshot.ai/v1');
       expect(model.spec.maxContextSize).toBe(262144);
       expect(model.endpoint.headers).toMatchObject({
-        'User-Agent': 'kimi-test/1.0',
+        'User-Agent': 'xycode-test/1.0',
         'X-Msh-Device-Id': 'device-1',
       });
     } finally {
@@ -149,7 +149,7 @@ describe('Model assembly (pure data)', () => {
       const model = catalog.get('gpt');
       expect(model.protocol).toBe('openai');
       expect(model.providerType).toBe('openai');
-      expect(model.endpoint.headers).toEqual({ 'User-Agent': 'kimi-test/1.0' });
+      expect(model.endpoint.headers).toEqual({ 'User-Agent': 'xycode-test/1.0' });
     } finally {
       host.dispose();
     }
@@ -163,8 +163,8 @@ describe('Model assembly (pure data)', () => {
       models: { gpt: { provider: 'openai', model: 'gpt-5', maxContextSize: 128000 } },
     };
     const OFFICIAL = {
-      providers: { kimi: { type: 'kimi', apiKey: 'sk', baseUrl: 'https://api.example.test/v1' } },
-      models: { k2: { provider: 'kimi', model: 'kimi-k2', maxContextSize: 200000 } },
+      providers: { xycode: { type: 'xycode', apiKey: 'sk', baseUrl: 'https://api.example.test/v1' } },
+      models: { k2: { provider: 'xycode', model: 'xycode-k2', maxContextSize: 200000 } },
     };
 
     it('rewrites the User-Agent product token for third-party vendors', () => {
@@ -181,7 +181,7 @@ describe('Model assembly (pure data)', () => {
 
     it('preserves a parenthesized User-Agent suffix while rewriting', () => {
       const { host, catalog } = createHost(THIRD_PARTY, stubModelOAuthTokens(), {
-        headers: { 'User-Agent': 'kimi-test/1.0 (web)' },
+        headers: { 'User-Agent': 'xycode-test/1.0 (web)' },
         identitySlug: 'acme-dev',
       });
       try {
@@ -206,7 +206,7 @@ describe('Model assembly (pure data)', () => {
     it('changes nothing when no identity is configured', () => {
       const { host, catalog } = createHost(THIRD_PARTY);
       try {
-        expect(catalog.get('gpt').endpoint.headers).toEqual({ 'User-Agent': 'kimi-test/1.0' });
+        expect(catalog.get('gpt').endpoint.headers).toEqual({ 'User-Agent': 'xycode-test/1.0' });
       } finally {
         host.dispose();
       }
@@ -226,7 +226,7 @@ describe('Model assembly (pure data)', () => {
 
     it('rewrites the User-Agent for a lowercase host spelling', () => {
       const { host, catalog } = createHost(THIRD_PARTY, stubModelOAuthTokens(), {
-        headers: { 'user-agent': 'kimi-test/1.0' },
+        headers: { 'user-agent': 'xycode-test/1.0' },
         identitySlug: 'acme-dev',
       });
       try {
@@ -237,17 +237,17 @@ describe('Model assembly (pure data)', () => {
     });
   });
 
-  it('keeps an explicit foreign protocol for a kimi model (the trait path)', () => {
+  it('keeps an explicit foreign protocol for a xycode model (the trait path)', () => {
     const { host, catalog } = createHost({
-      providers: { kimi: { type: 'kimi', apiKey: 'sk', baseUrl: 'https://api.example.test/v1' } },
+      providers: { xycode: { type: 'xycode', apiKey: 'sk', baseUrl: 'https://api.example.test/v1' } },
       models: {
-        k2: { provider: 'kimi', protocol: 'anthropic', model: 'kimi-k2', maxContextSize: 200000 },
+        k2: { provider: 'xycode', protocol: 'anthropic', model: 'xycode-k2', maxContextSize: 200000 },
       },
     });
     try {
       const model = catalog.get('k2');
       expect(model.protocol).toBe('anthropic');
-      expect(model.providerType).toBe('kimi');
+      expect(model.providerType).toBe('xycode');
       expect(model.endpoint.baseUrl).toBe('https://api.example.test');
       expect(model.spec.thinking?.supportEfforts).toBeUndefined();
     } finally {
@@ -295,18 +295,18 @@ describe('Model assembly (pure data)', () => {
   it('resolves provider env-bag credentials and endpoints through the registry', async () => {
     const { host, catalog } = createHost({
       providers: {
-        kimi: { type: 'kimi', env: { XY_CODE_API_KEY: 'env-token', XY_CODE_BASE_URL: 'https://kimi-env.example.test/v1' } },
+        xycode: { type: 'xycode', env: { XY_CODE_API_KEY: 'env-token', XY_CODE_BASE_URL: 'https://xycode-env.example.test/v1' } },
         openai: { type: 'openai', env: { OPENAI_API_KEY: 'sk-openai' } },
       },
       models: {
-        k1: { provider: 'kimi', model: 'kimi-k2', maxContextSize: 1000 },
+        k1: { provider: 'xycode', model: 'xycode-k2', maxContextSize: 1000 },
         gpt: { provider: 'openai', protocol: 'openai', model: 'gpt-5', maxContextSize: 1000 },
       },
     });
     try {
-      const kimi = catalog.get('k1');
-      expect(kimi.endpoint.baseUrl).toBe('https://kimi-env.example.test/v1');
-      return expect(await kimi.endpoint.credentials?.resolve()).toEqual({ apiKey: 'env-token' });
+      const xycode = catalog.get('k1');
+      expect(xycode.endpoint.baseUrl).toBe('https://xycode-env.example.test/v1');
+      return expect(await xycode.endpoint.credentials?.resolve()).toEqual({ apiKey: 'env-token' });
     } finally {
       host.dispose();
     }
@@ -408,11 +408,11 @@ describe('Model assembly (pure data)', () => {
   it('falls back to defaultProvider when a model names no provider', () => {
     const { host, catalog } = createHost({
       ...xyCodeSections,
-      defaultProvider: 'kimi',
-      models: { inherited: { model: 'kimi-k2', maxContextSize: 1000 } },
+      defaultProvider: 'xycode',
+      models: { inherited: { model: 'xycode-k2', maxContextSize: 1000 } },
     });
     try {
-      expect(catalog.get('inherited').providerName).toBe('kimi');
+      expect(catalog.get('inherited').providerName).toBe('xycode');
     } finally {
       host.dispose();
     }
@@ -431,7 +431,7 @@ describe('Model assembly (pure data)', () => {
       const model = catalog.get('m');
       expect(model.providerType).toBe('my-vendor');
       expect(model.protocol).toBe('openai');
-      expect(model.endpoint.headers).toEqual({ 'User-Agent': 'kimi-test/1.0' });
+      expect(model.endpoint.headers).toEqual({ 'User-Agent': 'xycode-test/1.0' });
     } finally {
       host.dispose();
     }
@@ -455,7 +455,7 @@ describe('Model assembly (pure data)', () => {
       'noname',
     );
     expectInvalid(
-      { ...xyCodeSections, models: { noctx: { provider: 'kimi', model: 'm' } } },
+      { ...xyCodeSections, models: { noctx: { provider: 'xycode', model: 'm' } } },
       'noctx',
     );
   });
@@ -464,13 +464,13 @@ describe('Model assembly (pure data)', () => {
     const { host, catalog } = createHost({
       ...xyCodeSections,
       models: {
-        k1: { provider: 'kimi', model: 'kimi-k2', aliases: ['k2-latest'], maxContextSize: 1 },
-        k2: { provider: 'kimi', name: 'shared-name', maxContextSize: 1 },
-        k3: { provider: 'kimi', model: 'shared-name', maxContextSize: 1 },
+        k1: { provider: 'xycode', model: 'xycode-k2', aliases: ['k2-latest'], maxContextSize: 1 },
+        k2: { provider: 'xycode', name: 'shared-name', maxContextSize: 1 },
+        k3: { provider: 'xycode', model: 'shared-name', maxContextSize: 1 },
       },
     });
     try {
-      expect(catalog.findByName('kimi-k2')).toEqual(['k1']);
+      expect(catalog.findByName('xycode-k2')).toEqual(['k1']);
       expect(catalog.findByName('k2-latest')).toEqual(['k1']);
       expect(catalog.findByName('shared-name')).toEqual(['k2', 'k3']);
       expect(catalog.findByName('unknown')).toEqual([]);
@@ -484,9 +484,9 @@ describe('Model assembly (pure data)', () => {
     const { host, catalog } = createHost(
       {
         providers: {
-          kimi: { type: 'kimi', oauth: { storage: 'file', key: 'kimi' }, baseUrl: 'https://api.moonshot.ai/v1' },
+          xycode: { type: 'xycode', oauth: { storage: 'file', key: 'xycode' }, baseUrl: 'https://api.moonshot.ai/v1' },
         },
-        models: { k1: { provider: 'kimi', model: 'kimi-k2', maxContextSize: 1 } },
+        models: { k1: { provider: 'xycode', model: 'xycode-k2', maxContextSize: 1 } },
       },
       stubModelOAuthTokens(tokenProvider),
     );
@@ -556,23 +556,23 @@ describe('ProviderCatalogService caching and config-event invalidation', () => {
   it('drops only the changed entries when a watched config section changes', async () => {
     const { host, catalog, models, providers } = createHost({
       providers: {
-        kimi: { type: 'kimi', apiKey: 'sk-test', baseUrl: 'https://api.moonshot.ai/v1' },
+        xycode: { type: 'xycode', apiKey: 'sk-test', baseUrl: 'https://api.moonshot.ai/v1' },
         openai: { type: 'openai', apiKey: 'sk-o', baseUrl: 'https://api.openai.com/v1' },
       },
       models: {
-        k1: { provider: 'kimi', model: 'kimi-k2', maxContextSize: 262144 },
+        k1: { provider: 'xycode', model: 'xycode-k2', maxContextSize: 262144 },
         gpt: { provider: 'openai', model: 'gpt-5', maxContextSize: 128000 },
       },
     });
     try {
       const k1Before = catalog.get('k1');
       const gptBefore = catalog.get('gpt');
-      await models.setModelRecord('k1', { provider: 'kimi', model: 'kimi-k2', maxContextSize: 262144, displayName: 'K2' });
+      await models.setModelRecord('k1', { provider: 'xycode', model: 'xycode-k2', maxContextSize: 262144, displayName: 'K2' });
       expect(catalog.get('k1')).not.toBe(k1Before);
       expect(catalog.get('k1').displayName).toBe('K2');
       expect(catalog.get('gpt')).toBe(gptBefore);
 
-      await providers.setProviderConfig('kimi', { type: 'kimi', apiKey: 'sk-2', baseUrl: 'https://other.example.test/v1' });
+      await providers.setProviderConfig('xycode', { type: 'xycode', apiKey: 'sk-2', baseUrl: 'https://other.example.test/v1' });
       expect(catalog.get('k1').endpoint.baseUrl).toBe('https://other.example.test/v1');
       expect(catalog.get('gpt')).toBe(gptBefore);
     } finally {
@@ -586,7 +586,7 @@ describe('ProviderCatalogService caching and config-event invalidation', () => {
       const before = catalog.get('k1');
 
       silentModelWrite(models, {
-        k1: { provider: 'kimi', model: 'kimi-k2', maxContextSize: 262144, displayName: 'silent' },
+        k1: { provider: 'xycode', model: 'xycode-k2', maxContextSize: 262144, displayName: 'silent' },
       });
       expect(catalog.get('k1')).toBe(before);
 
@@ -604,14 +604,14 @@ describe('headers merge order', () => {
   it('lets provider customHeaders win over the host layer', () => {
     const { host, catalog } = createHost({
       providers: {
-        kimi: {
-          type: 'kimi',
+        xycode: {
+          type: 'xycode',
           apiKey: 'sk',
           baseUrl: 'https://api.moonshot.ai/v1',
           customHeaders: { 'User-Agent': 'custom-ua', 'X-Custom': 'c' },
         },
       },
-      models: { k1: { provider: 'kimi', model: 'kimi-k2', maxContextSize: 1 } },
+      models: { k1: { provider: 'xycode', model: 'xycode-k2', maxContextSize: 1 } },
     });
     try {
       const model: Model = catalog.get('k1');
@@ -719,18 +719,18 @@ describe('direct generate', () => {
 
 const catalogSections: Record<string, unknown> = {
   providers: {
-    kimi: { type: 'kimi', apiKey: 'sk-test', baseUrl: 'https://api.example.test/v1' },
+    xycode: { type: 'xycode', apiKey: 'sk-test', baseUrl: 'https://api.example.test/v1' },
     openai: { type: 'openai' },
   },
   models: {
     k2: {
-      provider: 'kimi',
-      model: 'kimi-k2',
+      provider: 'xycode',
+      model: 'xycode-k2',
       maxContextSize: 131072,
       displayName: 'XYCode K2',
       capabilities: ['thinking'],
     },
-    turbo: { provider: 'kimi', model: 'kimi-turbo', maxContextSize: 32768, displayName: 'XYCode Turbo' },
+    turbo: { provider: 'xycode', model: 'xycode-turbo', maxContextSize: 32768, displayName: 'XYCode Turbo' },
     gpt4o: { provider: 'openai', model: 'gpt-4o', maxContextSize: 128000 },
   },
   defaultModel: 'k2',
@@ -741,8 +741,8 @@ describe('wire projection (pure)', () => {
     const { host, catalog } = createHost(catalogSections);
     try {
       const record = (catalogSections['models'] as Record<string, ModelRecord>)['k2']!;
-      expect(toProtocolModel(catalog.get('k2'), record, 'kimi')).toEqual({
-        provider: 'kimi',
+      expect(toProtocolModel(catalog.get('k2'), record, 'xycode')).toEqual({
+        provider: 'xycode',
         model: 'k2',
         display_name: 'XYCode K2',
         max_context_size: 131072,
@@ -758,14 +758,14 @@ describe('wire projection (pure)', () => {
 
   it('toProtocolModelFallback projects the raw record', () => {
     const record: ModelRecord = {
-      provider: 'kimi',
-      model: 'kimi-k2',
+      provider: 'xycode',
+      model: 'xycode-k2',
       maxContextSize: 131072,
       displayName: 'XYCode K2',
       capabilities: ['thinking'],
     };
-    expect(toProtocolModelFallback('k2', record, 'kimi')).toEqual({
-      provider: 'kimi',
+    expect(toProtocolModelFallback('k2', record, 'xycode')).toEqual({
+      provider: 'xycode',
       model: 'k2',
       display_name: 'XYCode K2',
       max_context_size: 131072,
@@ -857,13 +857,13 @@ describe('ProviderCatalogService enumeration', () => {
     try {
       await expect(catalog.listModels()).resolves.toEqual([
         {
-          provider: 'kimi',
+          provider: 'xycode',
           model: 'k2',
           display_name: 'XYCode K2',
           max_context_size: 131072,
           capabilities: ['thinking'],
         },
-        { provider: 'kimi', model: 'turbo', display_name: 'XYCode Turbo', max_context_size: 32768 },
+        { provider: 'xycode', model: 'turbo', display_name: 'XYCode Turbo', max_context_size: 32768 },
         { provider: 'openai', model: 'gpt4o', display_name: 'gpt-4o', max_context_size: 128000 },
       ]);
     } finally {
@@ -1027,7 +1027,7 @@ describe('ProviderCatalogService enumeration', () => {
   it('does not project fallback efforts for unknown XYCode-managed Anthropic models', async () => {
     const sections = structuredClone(catalogSections);
     (sections['models'] as Record<string, ModelRecord>)['compatible'] = {
-      provider: 'kimi',
+      provider: 'xycode',
       protocol: 'anthropic',
       model: 'compatible-model',
       maxContextSize: 128000,
@@ -1035,7 +1035,7 @@ describe('ProviderCatalogService enumeration', () => {
     const { host, catalog } = createHost(sections);
     try {
       const compatible = (await catalog.listModels()).find((model) => model.model === 'compatible');
-      expect(compatible).toMatchObject({ provider: 'kimi', model: 'compatible' });
+      expect(compatible).toMatchObject({ provider: 'xycode', model: 'compatible' });
       expect(compatible?.capabilities).toBeUndefined();
       expect(compatible?.support_efforts).toBeUndefined();
       expect(compatible?.default_effort).toBeUndefined();
@@ -1092,8 +1092,8 @@ describe('ProviderCatalogService enumeration', () => {
     try {
       await expect(catalog.listProviders()).resolves.toEqual([
         {
-          id: 'kimi',
-          type: 'kimi',
+          id: 'xycode',
+          type: 'xycode',
           base_url: 'https://api.example.test/v1',
           default_model: 'k2',
           has_api_key: true,
@@ -1116,7 +1116,7 @@ describe('ProviderCatalogService enumeration', () => {
   it('detects env-bag credentials through the vendor endpoint declarations', async () => {
     const { host, catalog } = createHost({
       providers: {
-        kimi: { type: 'kimi', env: { XY_CODE_API_KEY: 'kimi-env-key' } },
+        xycode: { type: 'xycode', env: { XY_CODE_API_KEY: 'xycode-env-key' } },
         claude: { type: 'anthropic', env: { ANTHROPIC_API_KEY: 'anthropic-env-key' } },
         empty: { type: 'openai' },
       },
@@ -1125,7 +1125,7 @@ describe('ProviderCatalogService enumeration', () => {
     try {
       const providers = await catalog.listProviders();
       const byId = Object.fromEntries(providers.map((p) => [p.id, p]));
-      expect(byId['kimi']).toMatchObject({ has_api_key: true, status: 'connected' });
+      expect(byId['xycode']).toMatchObject({ has_api_key: true, status: 'connected' });
       expect(byId['claude']).toMatchObject({ has_api_key: true, status: 'connected' });
       expect(byId['empty']).toMatchObject({ has_api_key: false, status: 'unconfigured' });
     } finally {
@@ -1136,7 +1136,7 @@ describe('ProviderCatalogService enumeration', () => {
   it('marks an OAuth provider connected when a cached token exists', async () => {
     const { host, catalog } = createHost(
       {
-        providers: { acme: { type: 'kimi', oauth: { storage: 'file', key: 'oauth/acme' } } },
+        providers: { acme: { type: 'xycode', oauth: { storage: 'file', key: 'oauth/acme' } } },
         models: {},
       },
       stubModelOAuthTokens(undefined, 'cached-token'),
@@ -1152,8 +1152,8 @@ describe('ProviderCatalogService enumeration', () => {
   it('gets a single provider by id and reports provider.not_found for an unknown one', async () => {
     const { host, catalog } = createHost(catalogSections);
     try {
-      await expect(catalog.getProvider('kimi')).resolves.toMatchObject({
-        id: 'kimi',
+      await expect(catalog.getProvider('xycode')).resolves.toMatchObject({
+        id: 'xycode',
         default_model: 'k2',
         models: ['k2', 'turbo'],
       });
@@ -1175,7 +1175,7 @@ describe('ProviderCatalogService setDefaultModel', () => {
       await expect(catalog.setDefaultModel('turbo')).resolves.toEqual({
         default_model: 'turbo',
         model: {
-          provider: 'kimi',
+          provider: 'xycode',
           model: 'turbo',
           display_name: 'XYCode Turbo',
           max_context_size: 32768,

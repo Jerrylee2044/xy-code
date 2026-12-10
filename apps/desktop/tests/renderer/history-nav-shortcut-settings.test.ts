@@ -33,7 +33,7 @@ it('lists back and forward in the desktop app', () => {
   expect(rows.some((row) => row.includes(shortcuts.actions.navigateForward.label))).toBe(true);
 });
 
-it('leaves back and forward to the browser in kimi web', () => {
+it('leaves back and forward to the browser in xycode web', () => {
   const rows = listedActions();
 
   expect(rows.length).toBeGreaterThan(0);

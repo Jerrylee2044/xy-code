@@ -68,14 +68,14 @@ export function rendererUrl(
   nativeTitleBar = false,
 ): string {
   const params = new URLSearchParams({
-    kimi_desktop: '1',
+    xycode_desktop: '1',
     platform: process.platform,
-    kimi_origin: origin,
+    xycode_origin: origin,
   });
-  if (embedded) params.set('kimi_embedded', '1');
-  if (onboarded) params.set('kimi_onboarded', '1');
-  params.set('kimi_vibrancy', vibrancy ? '1' : '0');
-  if (nativeTitleBar) params.set('kimi_native_titlebar', '1');
+  if (embedded) params.set('xycode_embedded', '1');
+  if (onboarded) params.set('xycode_onboarded', '1');
+  params.set('xycode_vibrancy', vibrancy ? '1' : '0');
+  if (nativeTitleBar) params.set('xycode_native_titlebar', '1');
   const hash = token === undefined ? '' : `#token=${encodeURIComponent(token)}`;
   return `${base}?${params.toString()}${hash}`;
 }

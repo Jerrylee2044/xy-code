@@ -113,15 +113,15 @@ export async function startDesktopServer(
         logWindowsBashSelection(environment.shellPath),
         pruneUnusedWindowsBashRuntimes(environment.shellPath),
       ]))
-        .catch((error: unknown) => log.warn(`[kimi-desktop] Could not determine Windows Bash selection: ${error instanceof Error ? error.message : String(error)}`));
+        .catch((error: unknown) => log.warn(`[xycode-desktop] Could not determine Windows Bash selection: ${error instanceof Error ? error.message : String(error)}`));
     }
     dialogCleanup = registerBrowserDialogCleanup(handle.core, forgetSessionBrowserDialogs);
     if (browserTestToken !== undefined) {
       browserTestEndpoint = await startBrowserTestEndpoint(browserHost, browserTestToken);
-      log.info(`[kimi-desktop] Browser test endpoint listening on ${browserTestEndpoint.url}`);
+      log.info(`[xycode-desktop] Browser test endpoint listening on ${browserTestEndpoint.url}`);
     }
     telemetry = await wireDesktopTelemetry(handle.core, { deviceId: host.deviceId });
-    log.info(`[kimi-desktop] embedded server listening on http://${handle.host}:${handle.port}`);
+    log.info(`[xycode-desktop] embedded server listening on http://${handle.host}:${handle.port}`);
     return {
       origin: `http://${handle.host}:${handle.port}`,
       port: handle.port,
@@ -133,7 +133,7 @@ export async function startDesktopServer(
       close,
     };
   } catch (error) {
-    await close().catch(cleanupError => log.error('[kimi-desktop] failed to clean up server initialization', cleanupError));
+    await close().catch(cleanupError => log.error('[xycode-desktop] failed to clean up server initialization', cleanupError));
     throw error;
   }
 }

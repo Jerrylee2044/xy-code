@@ -264,7 +264,7 @@ window.tableCrossing = async () => {
 
 async function toggleBash(where) {
   await resetWidth();
-  tasks.value = Array.from({ length: 5 }, (_, i) => ({ id: `bash-${i}`, name: `cd xy-code && pnpm install > /tmp/kimi-install-${i}.log`, kind: 'bash', state: 'done', timing: '1 分 58 秒', runInBackground: true }));
+  tasks.value = Array.from({ length: 5 }, (_, i) => ({ id: `bash-${i}`, name: `cd xy-code && pnpm install > /tmp/xycode-install-${i}.log`, kind: 'bash', state: 'done', timing: '1 分 58 秒', runInBackground: true }));
   await until(() => document.querySelector('[data-pill="bash"]'), 'bash pill');
   if (where === 'bottom') await attachBottom();
   else await detachTo(0.45);

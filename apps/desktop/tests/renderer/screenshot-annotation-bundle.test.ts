@@ -109,7 +109,7 @@ describe('screenshot annotation bundle', () => {
     Object.defineProperty(event, 'clipboardData', { value: { setData: (type: string, value: string) => data.set(type, value) } });
     transcript.querySelector('.composer-text')!.dispatchEvent(event);
     expect(data.get('text/plain')).toContain('看这里');
-    expect(data.has('application/x-kimi-composer')).toBe(true);
+    expect(data.has('application/x-xycode-composer')).toBe(true);
     editor.focus();
     const paste = new Event('paste', { bubbles: true, cancelable: true });
     Object.defineProperty(paste, 'clipboardData', { value: {

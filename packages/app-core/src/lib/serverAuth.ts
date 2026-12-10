@@ -1,5 +1,5 @@
 
-const STORAGE_KEY = 'kimi-web.server-credential';
+const STORAGE_KEY = 'xycode-web.server-credential';
 const FRAGMENT_PARAM = 'token';
 const CREDENTIAL_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 

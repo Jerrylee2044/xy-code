@@ -945,7 +945,7 @@ describe('XYCodeTUI message flow', () => {
     const { mkdtemp, rm } = await import('node:fs/promises');
     const { tmpdir } = await import('node:os');
     const { join } = await import('pathe');
-    const home = await mkdtemp(join(tmpdir(), 'kimi-skill-history-variants-'));
+    const home = await mkdtemp(join(tmpdir(), 'xycode-skill-history-variants-'));
     vi.stubEnv('XY_CODE_HOME', home);
     const file = getInputHistoryFile(driver.state.appState.workDir);
     const text = '/skill:review';
@@ -987,7 +987,7 @@ describe('XYCodeTUI message flow', () => {
     const { mkdtemp, rm } = await import('node:fs/promises');
     const { tmpdir } = await import('node:os');
     const { join } = await import('pathe');
-    const home = await mkdtemp(join(tmpdir(), 'kimi-skill-input-history-'));
+    const home = await mkdtemp(join(tmpdir(), 'xycode-skill-input-history-'));
     vi.stubEnv('XY_CODE_HOME', home);
     const file = getInputHistoryFile(driver.state.appState.workDir);
     const pathA = '/work/A/review/SKILL.md';
@@ -1069,7 +1069,7 @@ describe('XYCodeTUI message flow', () => {
     const { mkdtemp, rm } = await import('node:fs/promises');
     const { tmpdir } = await import('node:os');
     const { join } = await import('pathe');
-    const home = await mkdtemp(join(tmpdir(), 'kimi-skill-history-dedupe-'));
+    const home = await mkdtemp(join(tmpdir(), 'xycode-skill-history-dedupe-'));
     vi.stubEnv('XY_CODE_HOME', home);
     try {
       driver.restoreInputText('/skill:review alpha', [{ skillName: 'review', path: pathA, start: 0 }]);
@@ -1484,7 +1484,7 @@ describe('XYCodeTUI message flow', () => {
 
   it('applies the relocated work location when a stale reload moves the session into a worktree', async () => {
     let staleReload!: () => Promise<void>;
-    const movedDir = await mkdtemp(join(tmpdir(), 'kimi-stale-wt-'));
+    const movedDir = await mkdtemp(join(tmpdir(), 'xycode-stale-wt-'));
     try {
       const session = makeSession({
         id: 'ses-moved',
@@ -2391,7 +2391,7 @@ describe('XYCodeTUI message flow', () => {
     models: {
       k2: {
         provider: 'managed:xy-code',
-        model: 'kimi-k2',
+        model: 'xycode-k2',
         maxContextSize: 100,
         capabilities: ['thinking'],
         supportEfforts: ['low', 'high', 'max'],
@@ -2446,7 +2446,7 @@ describe('XYCodeTUI message flow', () => {
     driver.state.appState.availableModels = {
       k2: {
         provider: 'custom',
-        model: 'kimi-k2',
+        model: 'xycode-k2',
         displayName: 'K2',
         maxContextSize: 100,
         capabilities: ['thinking'],
@@ -3261,7 +3261,7 @@ command = "vim"
     expect(harness.submitFeedback).not.toHaveBeenCalled();
     const transcript = stripSgr(renderTranscript(driver));
     expect(transcript).toContain("You're not signed in");
-    expect(transcript).toContain('https://www.kimi.com/code');
+    expect(transcript).toContain('https://www.xycode.com/code');
     expect(transcript).toContain('https://github.com/Jerrylee2044/xy-code/issues');
   });
 
@@ -3430,7 +3430,7 @@ command = "vim"
   it('submits feedback through the engine when it reports the channel is ready', async () => {
     const { driver, harness } = await makeDriver(makeSession());
     harness.feedbackAvailability.mockResolvedValueOnce({ kind: 'ready' });
-    driver.state.appState.model = 'registry_kimi/k3';
+    driver.state.appState.model = 'registry_xycode/k3';
     const feedbackDriver = driver as unknown as FeedbackDriver;
     vi.mocked(promptFeedbackInput).mockImplementation(async () => ({ value: 'custom feedback' }));
     vi.mocked(promptFeedbackAttachment).mockImplementation(async () => 'logs');
@@ -3442,9 +3442,9 @@ command = "vim"
     expect(harness.submitFeedback).toHaveBeenCalledWith(
       expect.objectContaining({
         content: 'custom feedback',
-        model: 'registry_kimi/k3',
+        model: 'registry_xycode/k3',
       }),
-      'registry_kimi/k3',
+      'registry_xycode/k3',
     );
     const transcript = stripSgr(renderTranscript(driver));
     expect(transcript).toContain('Feedback ID: 11');
@@ -4457,7 +4457,7 @@ command = "vim"
         }>
       | undefined;
     expect(parts?.[0]).toEqual({ type: 'text', text: 'watch ' });
-    expect(parts?.[1]).toEqual({ type: 'video_url', videoUrl: { url: 'kimi-file://file-v1' } });
+    expect(parts?.[1]).toEqual({ type: 'video_url', videoUrl: { url: 'xycode-file://file-v1' } });
     expect(harness.deleteFile).not.toHaveBeenCalled();
 
     emitTurn(driver, 1);
@@ -4468,7 +4468,7 @@ command = "vim"
     expect(attachment.fileId).toBeUndefined();
   });
 
-  it('queues a pasted video (kimi-file part) while a turn is streaming', async () => {
+  it('queues a pasted video (xycode-file part) while a turn is streaming', async () => {
     const session = makeSession();
     const { driver } = await makeDriver(session);
     const imageStore = (driver as unknown as { imageStore: ImageAttachmentStore }).imageStore;
@@ -4484,7 +4484,7 @@ command = "vim"
     assert.ok(queued !== undefined && isPromptQueuedMessage(queued));
     const parts = queued.parts as Array<{ type: string; text?: string; videoUrl?: { url: string } }>;
     expect(parts?.[0]).toEqual({ type: 'text', text: 'describe ' });
-    expect(parts?.[1]).toEqual({ type: 'video_url', videoUrl: { url: 'kimi-file://file-v1' } });
+    expect(parts?.[1]).toEqual({ type: 'video_url', videoUrl: { url: 'xycode-file://file-v1' } });
     expect(queued.videoAttachmentIds).toEqual([attachment.id]);
 
     driver.sendQueuedMessage(session, queued);
@@ -4508,7 +4508,7 @@ command = "vim"
     driver.sendQueuedMessage(session, {
       text: `describe ${attachment.placeholder}`,
       parts: [
-        { type: 'image_url', imageUrl: { url: 'kimi-file://file-expired' } },
+        { type: 'image_url', imageUrl: { url: 'xycode-file://file-expired' } },
       ],
       imageAttachmentIds: [attachment.id],
     });
@@ -4520,7 +4520,7 @@ command = "vim"
   });
 
   it.each([false, true])('registers pasted originals before dispatch (goal=%s)', async (goalActive) => {
-    const attachFile = vi.fn(async () => 'kimi-file://f_original');
+    const attachFile = vi.fn(async () => 'xycode-file://f_original');
     const { driver, session } = await makeDriver(makeSession({ attachFile }));
     const store = (driver as unknown as { imageStore: ImageAttachmentStore }).imageStore;
     const attachment = store.addImage(new Uint8Array([1]), 'image/png', 1, 1, {
@@ -4532,7 +4532,7 @@ command = "vim"
     await vi.waitFor(() => { expect(dispatch).toHaveBeenCalled(); });
     expect(attachFile).toHaveBeenCalledWith(expect.any(Uint8Array), { name: 'original.png', mimeType: 'image/png' });
     expect(dispatch).toHaveBeenCalledWith(expect.arrayContaining([
-      expect.objectContaining({ type: 'text', text: expect.stringContaining('kimi-file://f_original') }),
+      expect.objectContaining({ type: 'text', text: expect.stringContaining('xycode-file://f_original') }),
     ]), ...(goalActive ? [] : [expect.anything()]));
   });
 
@@ -4549,7 +4549,7 @@ command = "vim"
     await vi.waitFor(() => { expect(attachFile).toHaveBeenCalled(); });
     driver.state.editor.handleInput(goalActive ? '\u001B' : '\u0003');
     await vi.waitFor(() => { expect(driver.state.appState.streamingPhase).toBe('idle'); });
-    finish('kimi-file://f_original');
+    finish('xycode-file://f_original');
     await new Promise((resolve) => setImmediate(resolve));
     expect(session.prompt).not.toHaveBeenCalled();
     expect(session.steer).not.toHaveBeenCalled();
@@ -4611,7 +4611,7 @@ command = "vim"
 
     await vi.waitFor(() => {
       expect(session.prompt).toHaveBeenCalledWith(
-        [{ type: 'image_url', imageUrl: { url: 'kimi-file://file-lazy' } }],
+        [{ type: 'image_url', imageUrl: { url: 'xycode-file://file-lazy' } }],
         { promptId: expect.any(String) },
       );
     });
@@ -4667,7 +4667,7 @@ command = "vim"
       expect(session.prompt).toHaveBeenCalledWith(
         [
           { type: 'text', text: 'describe ' },
-          { type: 'image_url', imageUrl: { url: 'kimi-file://file-late' } },
+          { type: 'image_url', imageUrl: { url: 'xycode-file://file-late' } },
         ],
         { promptId: expect.any(String) },
       );
@@ -4777,8 +4777,8 @@ command = "vim"
     ).mock.calls[0]!;
     expect(parts).toEqual([
       { type: 'text', text: '/skill:review ' },
-      { type: 'image_url', imageUrl: { url: 'kimi-file://file-first' } },
-      { type: 'image_url', imageUrl: { url: 'kimi-file://file-second' } },
+      { type: 'image_url', imageUrl: { url: 'xycode-file://file-first' } },
+      { type: 'image_url', imageUrl: { url: 'xycode-file://file-second' } },
     ]);
   });
 
@@ -4872,7 +4872,7 @@ command = "vim"
       session.promptWithSkills as ReturnType<typeof vi.fn<(input: unknown, skills: unknown) => Promise<void>>>
     ).mock.calls[0]!;
     expect(parts).not.toContainEqual({
-      type: 'video_url', videoUrl: { url: 'kimi-file://file-expiring-video' },
+      type: 'video_url', videoUrl: { url: 'xycode-file://file-expiring-video' },
     });
     const args = (skills as Array<{ args: string }>)[0]!.args;
     const path = args.match(/Attached video file: (.+)$/)?.[1];
@@ -4908,7 +4908,7 @@ command = "vim"
       k2: { model: 'example-model', provider: 'example-provider', maxContextSize: 100 },
     };
     driver.state.appState.availableProviders = {
-      'example-provider': { type: 'kimi', oauth: { key: 'xy-code', storage: 'file' } },
+      'example-provider': { type: 'xycode', oauth: { key: 'xy-code', storage: 'file' } },
     };
     driver.state.appState.contextTokens = 150000;
     const peek = vi.spyOn(cacheHintConfig, 'peekCacheHintConfig').mockReturnValue({
@@ -4946,7 +4946,7 @@ command = "vim"
       ).mock.calls[0]!;
       expect(parts).toContainEqual(kind === 'image'
         ? { type: 'image_url', imageUrl: { url: 'data:image/png;base64,qrs=' } }
-        : { type: 'video_url', videoUrl: { url: 'kimi-file://file-cached-skill' } });
+        : { type: 'video_url', videoUrl: { url: 'xycode-file://file-cached-skill' } });
       expect(skills).toEqual([{ name: 'review', args: expect.stringContaining(`Attached ${kind} file:`) }]);
       const args = (skills as Array<{ args: string }>)[0]!.args;
       expect(args).not.toContain(attachment.placeholder);
@@ -5007,7 +5007,7 @@ command = "vim"
       expect(session.promptWithSkills).toHaveBeenCalledWith(
         [
           { type: 'text', text: `${prefix} ` },
-          { type: 'video_url', videoUrl: { url: 'kimi-file://file-skill-video' } },
+          { type: 'video_url', videoUrl: { url: 'xycode-file://file-skill-video' } },
         ],
         skills,
         { promptId: expect.any(String) },
@@ -5325,7 +5325,7 @@ command = "vim"
       driver.state.editor.handleInput('\r');
       await vi.waitFor(() => { expect(session.promptWithSkills).toHaveBeenCalledTimes(2); });
       expect(promptWithSkills.mock.calls[1]?.[0]).toContainEqual({
-        type: 'video_url', videoUrl: { url: 'kimi-file://file-retry-video' },
+        type: 'video_url', videoUrl: { url: 'xycode-file://file-retry-video' },
       });
       emitTurn(driver, 1);
       await vi.waitFor(() => {
@@ -5362,7 +5362,7 @@ command = "vim"
     await vi.waitFor(() => {
       expect(session.promptWithSkills).toHaveBeenCalledWith([
         { type: 'text', text: 'watch /skill:review ' },
-        { type: 'video_url', videoUrl: { url: 'kimi-file://file-retried-skill' } },
+        { type: 'video_url', videoUrl: { url: 'xycode-file://file-retried-skill' } },
       ], [{ name: 'review' }], { promptId: expect.any(String) });
     });
     emitTurn(driver, 1);
@@ -5695,7 +5695,7 @@ command = "vim"
       driver as unknown as { refreshSkillCommands(s: unknown): Promise<void> }
     ).refreshSkillCommands(session);
     const imageStore = (driver as unknown as { imageStore: ImageAttachmentStore }).imageStore;
-    const missing = imageStore.addVideo('video/quicktime', '/tmp/kimi-missing-source.mov');
+    const missing = imageStore.addVideo('video/quicktime', '/tmp/xycode-missing-source.mov');
     imageStore.completeVideo(missing, { fileId: 'file-ended-turn-skill' });
     const text = `/skill:review look ${missing.placeholder}`;
     driver.state.appState.streamingPhase = 'waiting';
@@ -6278,7 +6278,7 @@ command = "vim"
     ];
     expect(input).toEqual([
       { type: 'text', text: '/skill:review look ' },
-      { type: 'image_url', imageUrl: { url: 'kimi-file://file-skill-media' } },
+      { type: 'image_url', imageUrl: { url: 'xycode-file://file-skill-media' } },
     ]);
     expect(skills[0]?.name).toBe('review');
     expect(skills[0]?.args).toMatch(/^look Attached image file: .+\.png$/);
@@ -7755,7 +7755,7 @@ command = "vim"
     driver.state.queuedMessages.push({
       text: `describe ${attachment.placeholder}`,
       agentId: 'main',
-      parts: [{ type: 'image_url', imageUrl: { url: 'kimi-file://file-expired' } }],
+      parts: [{ type: 'image_url', imageUrl: { url: 'xycode-file://file-expired' } }],
       imageAttachmentIds: [attachment.id],
     });
 
@@ -7764,7 +7764,7 @@ command = "vim"
     expect(session.steer).toHaveBeenCalledTimes(1);
     const steered = JSON.stringify(vi.mocked(session.steer).mock.calls[0]);
     expect(steered).toContain('data:image/png;base64,qrs=');
-    expect(steered).not.toContain('kimi-file://file-expired');
+    expect(steered).not.toContain('xycode-file://file-expired');
   });
 
   it('does not steer the queue for a WaitFor call that never starts waiting', async () => {
@@ -7956,7 +7956,7 @@ command = "vim"
       expect(session.prompt).toHaveBeenCalledTimes(1);
     });
     const parts = vi.mocked(session.prompt).mock.calls[0]?.[0] as Array<{ type: string; videoUrl?: { url: string } }>;
-    expect(parts).toContainEqual({ type: 'video_url', videoUrl: { url: 'kimi-file://file-v1' } });
+    expect(parts).toContainEqual({ type: 'video_url', videoUrl: { url: 'xycode-file://file-v1' } });
     await (driver as unknown as { staging: { drain(): Promise<void> } }).staging.drain();
     expect(harness.deleteFile).not.toHaveBeenCalledWith('file-v1');
     expect(driver.state.queuedMessages).toEqual([]);
@@ -8026,7 +8026,7 @@ command = "vim"
 
       expect(session.steer).toHaveBeenCalledWith([
         { type: 'text', text: 'check ' },
-        { type: 'image_url', imageUrl: { url: 'kimi-file://file-draft' } },
+        { type: 'image_url', imageUrl: { url: 'xycode-file://file-draft' } },
       ]);
       expect(harness.deleteFile).not.toHaveBeenCalled();
       driver.sessionEventHandler.handleEvent(
@@ -8225,7 +8225,7 @@ command = "vim"
         k2: { model: 'example-model', provider: 'example-provider', maxContextSize: 100 },
       };
       driver.state.appState.availableProviders = {
-        'example-provider': { type: 'kimi', oauth: { key: 'xy-code', storage: 'file' } },
+        'example-provider': { type: 'xycode', oauth: { key: 'xy-code', storage: 'file' } },
       };
       driver.state.appState.contextTokens = 150000;
       const peek = vi.spyOn(cacheHintConfig, 'peekCacheHintConfig').mockReturnValue({
@@ -8998,7 +8998,7 @@ command = "vim"
 default_model = "stub"
 
 [providers.stub]
-type = "kimi"
+type = "xycode"
 base_url = "${baseUrl}"
 api_key = "test-key"
 
@@ -9527,7 +9527,7 @@ capabilities = ["image_in", "video_in"]
     assert.ok(requeued !== undefined && isPromptQueuedMessage(requeued));
     expect(requeued.parts).toContainEqual({
       type: 'image_url',
-      imageUrl: { url: 'kimi-file://file-recall' },
+      imageUrl: { url: 'xycode-file://file-recall' },
     });
 
     driver.sendQueuedMessage(session, requeued);
@@ -9558,7 +9558,7 @@ capabilities = ["image_in", "video_in"]
     const queued = driver.state.queuedMessages[0];
     assert.ok(queued !== undefined && isPromptQueuedMessage(queued));
     const parts = queued.parts as Array<{ type: string; videoUrl?: { url: string } }>;
-    expect(parts?.[1]).toEqual({ type: 'video_url', videoUrl: { url: 'kimi-file://file-v1' } });
+    expect(parts?.[1]).toEqual({ type: 'video_url', videoUrl: { url: 'xycode-file://file-v1' } });
     expect(queued.videoAttachmentIds).toEqual([attachment.id]);
   });
 
@@ -9665,7 +9665,7 @@ capabilities = ["image_in", "video_in"]
       driver as unknown as { refreshSkillCommands(s: unknown): Promise<void> }
     ).refreshSkillCommands(session);
     const imageStore = (driver as unknown as { imageStore: ImageAttachmentStore }).imageStore;
-    const missing = imageStore.addVideo('video/quicktime', '/tmp/kimi-missing-source.mov');
+    const missing = imageStore.addVideo('video/quicktime', '/tmp/xycode-missing-source.mov');
     imageStore.completeVideo(missing, { fileId: 'file-missing-source' });
     const text = `/skill:test look ${missing.placeholder}`;
 
@@ -9682,7 +9682,7 @@ capabilities = ["image_in", "video_in"]
     const session = makeSession({ activatePluginCommand });
     const { driver } = await makeDriver(session);
     const imageStore = (driver as unknown as { imageStore: ImageAttachmentStore }).imageStore;
-    const missing = imageStore.addVideo('video/mp4', '/tmp/kimi-missing-source.mp4');
+    const missing = imageStore.addVideo('video/mp4', '/tmp/xycode-missing-source.mp4');
 
     (
       driver as unknown as {
@@ -9700,7 +9700,7 @@ capabilities = ["image_in", "video_in"]
     driver.state.appState.model = 'k2';
     driver.state.appState.streamingPhase = 'waiting';
     const imageStore = (driver as unknown as { imageStore: ImageAttachmentStore }).imageStore;
-    const missing = imageStore.addVideo('video/quicktime', '/tmp/kimi-missing-source.mov');
+    const missing = imageStore.addVideo('video/quicktime', '/tmp/xycode-missing-source.mov');
     driver.state.queuedMessages = [{ text: 'queued note', agentId: 'main' }];
     driver.state.editor.setText(`look ${missing.placeholder}`);
 
@@ -10931,7 +10931,7 @@ capabilities = ["image_in", "video_in"]
     await vi.waitFor(() => {
       expect(session.promptWithSkills).toHaveBeenCalledWith([
         { type: 'text', text: `${prefix} ` },
-        { type: 'image_url', imageUrl: { url: 'kimi-file://file-btw-image' } },
+        { type: 'image_url', imageUrl: { url: 'xycode-file://file-btw-image' } },
       ], skills);
     });
     expect(agentScopes).toEqual(['agent-btw']);
@@ -10994,7 +10994,7 @@ capabilities = ["image_in", "video_in"]
       if (outcome === 'ready') {
         expect(session.promptWithSkills).toHaveBeenCalledExactlyOnceWith([
           { type: 'text', text: '/skill:review inspect ' },
-          { type: 'video_url', videoUrl: { url: 'kimi-file://file-btw-video' } },
+          { type: 'video_url', videoUrl: { url: 'xycode-file://file-btw-video' } },
         ], [{ name: 'review', args: expect.stringContaining('Attached video file:') }]);
         driver.sessionEventHandler.handleEvent({
           type: 'turn.started', sessionId: session.id, agentId: 'agent-btw',
@@ -11154,7 +11154,7 @@ capabilities = ["image_in", "video_in"]
     driver.handleUserInput(`inspect /skill:review ${attachment.placeholder}`);
     await vi.waitFor(() => { expect(attachFile).toHaveBeenCalled(); });
     expect(driver.btwPanelController.cancelRunning()).toBe(true);
-    finish('kimi-file://f_original');
+    finish('xycode-file://f_original');
     await vi.waitFor(() => { expect(getMountedBtwPanel(driver).isRunning()).toBe(false); });
     expect(session.promptWithSkills).not.toHaveBeenCalled();
     await vi.waitFor(() => { expect(harness.deleteFile).toHaveBeenCalledWith('file-btw-original'); });
@@ -12431,7 +12431,7 @@ capabilities = ["image_in", "video_in"]
     expect(transcript).toContain('Error: [compaction.failed]');
     expect(transcript).toContain('If this persists, run `/export-debug-zip`');
     expect(transcript).toContain("Please don't share it publicly");
-    expect(transcript).not.toContain('kimi export');
+    expect(transcript).not.toContain('xycode export');
   });
 
   it('keeps consecutive approvals pending until each is answered', async () => {
@@ -12917,7 +12917,7 @@ capabilities = ["image_in", "video_in"]
     driver.state.appState.availableModels = {
       'k2-cheap': {
         provider: 'managed:xy-code',
-        model: 'kimi-k2-cheap',
+        model: 'xycode-k2-cheap',
         maxContextSize: 100_000,
         displayName: 'XYCode K2 Cheap',
         capabilities: [],
@@ -13708,11 +13708,11 @@ capabilities = ["image_in", "video_in"]
     const session = makeSession();
     const { driver } = await makeDriver(session);
 
-    driver.handleUserInput('/plugins mcp enable kimi-datasource data');
+    driver.handleUserInput('/plugins mcp enable xycode-datasource data');
 
     await vi.waitFor(() => {
       expect(session.setPluginMcpServerEnabled).toHaveBeenCalledWith(
-        'kimi-datasource',
+        'xycode-datasource',
         'data',
         true,
       );
@@ -13737,7 +13737,7 @@ capabilities = ["image_in", "video_in"]
     const session = makeSession();
     const { driver } = await makeDriver(session);
 
-    driver.handleUserInput('/plugins install ./plugins/kimi-datasource');
+    driver.handleUserInput('/plugins install ./plugins/xycode-datasource');
 
     await vi.waitFor(() => {
       expect(driver.state.editorContainer.children[0]).toBeInstanceOf(
@@ -13750,7 +13750,7 @@ capabilities = ["image_in", "video_in"]
 
     await vi.waitFor(() => {
       expect(session.installPlugin).toHaveBeenCalledWith({
-        source: resolve('/tmp/proj-a', './plugins/kimi-datasource'),
+        source: resolve('/tmp/proj-a', './plugins/xycode-datasource'),
       });
     });
   });
@@ -13758,7 +13758,7 @@ capabilities = ["image_in", "video_in"]
   it('shows a quota note after installing a quota-consuming official plugin', async () => {
     const session = makeSession({
       installPlugin: vi.fn(async () => ({
-        id: 'kimi-datasource',
+        id: 'xycode-datasource',
         displayName: 'XYCode Datasource',
         version: '3.3.0',
         enabled: true,
@@ -13768,13 +13768,13 @@ capabilities = ["image_in", "video_in"]
         enabledMcpServerCount: 1,
         hasErrors: false,
         source: 'zip-url',
-        originalSource: 'https://code.kimi.com/xy-code/plugins/official/kimi-datasource.zip',
+        originalSource: 'https://code.xycode.com/xy-code/plugins/official/xycode-datasource.zip',
       })),
     });
     const { driver } = await makeDriver(session);
 
     driver.handleUserInput(
-      '/plugins install https://code.kimi.com/xy-code/plugins/official/kimi-datasource.zip',
+      '/plugins install https://code.xycode.com/xy-code/plugins/official/xycode-datasource.zip',
     );
 
     await vi.waitFor(() => {
@@ -13787,7 +13787,7 @@ capabilities = ["image_in", "video_in"]
   it('does not show the quota note for a same-id fork installed from a local path', async () => {
     const session = makeSession({
       installPlugin: vi.fn(async () => ({
-        id: 'kimi-datasource',
+        id: 'xycode-datasource',
         displayName: 'XYCode Datasource',
         version: '3.3.0',
         enabled: true,
@@ -13801,7 +13801,7 @@ capabilities = ["image_in", "video_in"]
     });
     const { driver } = await makeDriver(session);
 
-    driver.handleUserInput('/plugins install ./plugins/kimi-datasource-fork');
+    driver.handleUserInput('/plugins install ./plugins/xycode-datasource-fork');
 
     await vi.waitFor(() => {
       expect(driver.state.editorContainer.children[0]).toBeInstanceOf(
@@ -13825,7 +13825,7 @@ capabilities = ["image_in", "video_in"]
     const session = makeSession();
     const { driver } = await makeDriver(session);
 
-    driver.handleUserInput('/plugins install ./plugins/kimi-datasource');
+    driver.handleUserInput('/plugins install ./plugins/xycode-datasource');
 
     await vi.waitFor(() => {
       expect(driver.state.editorContainer.children[0]).toBeInstanceOf(
@@ -13849,14 +13849,14 @@ capabilities = ["image_in", "video_in"]
       JSON.stringify({
         plugins: [
           {
-            id: 'kimi-datasource',
+            id: 'xycode-datasource',
             version: '1.0.0',
             sha256sum: 'a'.repeat(64),
             platforms: ['macos', 'windows', 'linux'],
             distribution: { category: 'official' },
             displayName: 'XYCode Datasource',
             description: 'Datasource plugin',
-            source: 'https://code.kimi.com/xy-code/plugins/official/kimi-datasource.zip',
+            source: 'https://code.xycode.com/xy-code/plugins/official/xycode-datasource.zip',
           },
         ],
       }),
@@ -13880,7 +13880,7 @@ capabilities = ["image_in", "video_in"]
 
     await vi.waitFor(() => {
       expect(session.installPlugin).toHaveBeenCalledWith({
-        marketplaceId: 'kimi-datasource',
+        marketplaceId: 'xycode-datasource',
         expectedVersion: '1.0.0',
         expectedSha256: 'a'.repeat(64),
         migrateFrom: undefined,
@@ -13906,13 +13906,13 @@ capabilities = ["image_in", "video_in"]
       JSON.stringify({
         plugins: [
           {
-            id: 'kimi-datasource',
+            id: 'xycode-datasource',
             version: '1.0.0',
             sha256sum: 'a'.repeat(64),
             platforms: ['macos', 'windows', 'linux'],
             distribution: { category: 'official' },
             displayName: 'XYCode Datasource',
-            source: 'https://code.kimi.com/xy-code/plugins/official/kimi-datasource.zip',
+            source: 'https://code.xycode.com/xy-code/plugins/official/xycode-datasource.zip',
           },
         ],
       }),
@@ -14055,7 +14055,7 @@ capabilities = ["image_in", "video_in"]
     const session = makeSession();
     const { driver } = await makeDriver(session);
 
-    driver.handleUserInput('/plugins remove kimi-webbridge');
+    driver.handleUserInput('/plugins remove xycode-webbridge');
 
     await vi.waitFor(() => {
       expect(driver.state.editorContainer.children[0]).toBeInstanceOf(
@@ -14067,7 +14067,7 @@ capabilities = ["image_in", "video_in"]
     confirm.handleInput('\r');
 
     await vi.waitFor(() => {
-      expect(session.removePlugin).toHaveBeenCalledWith('kimi-webbridge');
+      expect(session.removePlugin).toHaveBeenCalledWith('xycode-webbridge');
     });
     expect(session.activateSkill).not.toHaveBeenCalled();
   });
@@ -14082,14 +14082,14 @@ capabilities = ["image_in", "video_in"]
     services.pluginMarketplace({
       plugins: [
         {
-          id: 'kimi-datasource',
+          id: 'xycode-datasource',
           version: '1.0.0',
           sha256sum: 'a'.repeat(64),
           platforms: ['macos', 'windows', 'linux'],
           distribution: { category: 'official' },
           displayName: 'XYCode Datasource',
           description: 'Datasource plugin',
-          source: 'https://code.kimi.com/xy-code/plugins/official/kimi-datasource.zip',
+          source: 'https://code.xycode.com/xy-code/plugins/official/xycode-datasource.zip',
         },
       ],
     });
@@ -14111,7 +14111,7 @@ capabilities = ["image_in", "video_in"]
 
       await vi.waitFor(() => {
         expect(session.installPlugin).toHaveBeenCalledWith({
-          marketplaceId: 'kimi-datasource',
+          marketplaceId: 'xycode-datasource',
           expectedVersion: '1.0.0',
           expectedSha256: 'a'.repeat(64),
           migrateFrom: undefined,
@@ -14214,7 +14214,7 @@ capabilities = ["image_in", "video_in"]
     const session = makeSession({
       listPlugins: vi.fn(async () => [
         {
-          id: 'kimi-datasource',
+          id: 'xycode-datasource',
           displayName: 'XYCode Datasource',
           version: '1.0.0',
           enabled: true,
@@ -14226,7 +14226,7 @@ capabilities = ["image_in", "video_in"]
         },
       ]),
       getPluginInfo: vi.fn(async () => ({
-        id: 'kimi-datasource',
+        id: 'xycode-datasource',
         displayName: 'XYCode Datasource',
         version: '1.0.0',
         enabled: true,
@@ -14236,24 +14236,24 @@ capabilities = ["image_in", "video_in"]
         enabledMcpServerCount: [...serverEnabled.values()].filter(Boolean).length,
         hasErrors: false,
         source: 'local-path',
-        root: '/plugins/kimi-datasource',
+        root: '/plugins/xycode-datasource',
         manifest: undefined,
         mcpServers: [
           {
             name: 'metadata',
-            runtimeName: 'plugin-kimi-datasource-metadata',
+            runtimeName: 'plugin-xycode-datasource-metadata',
             enabled: serverEnabled.get('metadata') === true,
             transport: 'stdio',
             command: 'node',
-            args: ['./bin/kimi-datasource.mjs', 'metadata'],
+            args: ['./bin/xycode-datasource.mjs', 'metadata'],
           },
           {
             name: 'data',
-            runtimeName: 'plugin-kimi-datasource-data',
+            runtimeName: 'plugin-xycode-datasource-data',
             enabled: serverEnabled.get('data') === true,
             transport: 'stdio',
             command: 'node',
-            args: ['./bin/kimi-datasource.mjs', 'data'],
+            args: ['./bin/xycode-datasource.mjs', 'data'],
           },
         ],
         diagnostics: [],
@@ -14283,7 +14283,7 @@ capabilities = ["image_in", "video_in"]
 
     await vi.waitFor(() => {
       expect(session.setPluginMcpServerEnabled).toHaveBeenCalledWith(
-        'kimi-datasource',
+        'xycode-datasource',
         'data',
         false,
       );
@@ -14294,7 +14294,7 @@ capabilities = ["image_in", "video_in"]
     const out = stripSgr(driver.state.editorContainer.children[0]!.render(120).join('\n'));
     expect(out).toContain('❯ data  disabled  run /reload or /new to apply');
     expect(stripSgr(renderTranscript(driver))).not.toContain(
-      'Disabled MCP server data for kimi-datasource. Run /reload or /new to apply.',
+      'Disabled MCP server data for xycode-datasource. Run /reload or /new to apply.',
     );
   });
 
@@ -14354,14 +14354,14 @@ capabilities = ["image_in", "video_in"]
         models: {
           k2: {
             provider: 'managed:xy-code',
-            model: 'kimi-k2',
+            model: 'xycode-k2',
             maxContextSize: 100,
             displayName: 'XYCode K2',
             capabilities: ['thinking'],
           },
           turbo: {
             provider: 'managed:xy-code',
-            model: 'kimi-turbo',
+            model: 'xycode-turbo',
             maxContextSize: 100,
             displayName: 'XYCode Turbo',
             capabilities: ['thinking'],
@@ -14410,14 +14410,14 @@ capabilities = ["image_in", "video_in"]
         models: {
           k2: {
             provider: 'managed:xy-code',
-            model: 'kimi-k2',
+            model: 'xycode-k2',
             maxContextSize: 100,
             displayName: 'XYCode K2',
             capabilities: ['thinking'],
           },
           turbo: {
             provider: 'managed:xy-code',
-            model: 'kimi-turbo',
+            model: 'xycode-turbo',
             maxContextSize: 100,
             displayName: 'XYCode Turbo',
             capabilities: ['thinking'],
@@ -14455,7 +14455,7 @@ capabilities = ["image_in", "video_in"]
           models: {
             k2: {
               provider: 'managed:xy-code',
-              model: 'kimi-k2',
+              model: 'xycode-k2',
               maxContextSize: 100,
               displayName: 'XYCode K2',
               capabilities: ['thinking'],
@@ -14516,7 +14516,7 @@ capabilities = ["image_in", "video_in"]
           models: {
             k2: {
               provider: 'managed:xy-code',
-              model: 'kimi-k2',
+              model: 'xycode-k2',
               maxContextSize: 100,
               displayName: 'XYCode K2',
               capabilities: ['thinking'],
@@ -14584,7 +14584,7 @@ capabilities = ["image_in", "video_in"]
         models: {
           k2: {
             provider: 'managed:xy-code',
-            model: 'kimi-k2',
+            model: 'xycode-k2',
             maxContextSize: 100,
             capabilities: ['thinking'],
             supportEfforts: ['low', 'high', 'ultra'],
@@ -14592,7 +14592,7 @@ capabilities = ["image_in", "video_in"]
           },
           turbo: {
             provider: 'managed:xy-code',
-            model: 'kimi-turbo',
+            model: 'xycode-turbo',
             maxContextSize: 100,
             capabilities: ['thinking'],
             supportEfforts: ['low', 'mid', 'high'],
@@ -14620,7 +14620,7 @@ capabilities = ["image_in", "video_in"]
     });
     expect(driver.state.appState.model).toBe('turbo');
     expect(driver.state.appState.thinkingEffort).toBe('mid');
-    expect(renderTranscript(driver)).toContain('Switched to kimi-turbo with thinking mid.');
+    expect(renderTranscript(driver)).toContain('Switched to xycode-turbo with thinking mid.');
   });
 
   it('persists /model selection even when runtime state is unchanged', async () => {
@@ -14631,7 +14631,7 @@ capabilities = ["image_in", "video_in"]
         models: {
           k2: {
             provider: 'managed:xy-code',
-            model: 'kimi-k2',
+            model: 'xycode-k2',
             maxContextSize: 100,
             displayName: 'XYCode K2',
             capabilities: ['thinking'],
@@ -14679,7 +14679,7 @@ capabilities = ["image_in", "video_in"]
         models: {
           k2: {
             provider: 'managed:xy-code',
-            model: 'kimi-k2',
+            model: 'xycode-k2',
             maxContextSize: 100,
             displayName: 'XYCode K2',
             capabilities: ['thinking'],
@@ -14729,7 +14729,7 @@ capabilities = ["image_in", "video_in"]
         models: {
           k2: {
             provider: 'managed:xy-code',
-            model: 'kimi-k2',
+            model: 'xycode-k2',
             maxContextSize: 100,
             displayName: 'XYCode K2',
             capabilities: ['thinking'],
@@ -14738,7 +14738,7 @@ capabilities = ["image_in", "video_in"]
           },
           turbo: {
             provider: 'managed:xy-code',
-            model: 'kimi-turbo',
+            model: 'xycode-turbo',
             maxContextSize: 100,
             displayName: 'Turbo',
             capabilities: ['thinking'],
@@ -14789,7 +14789,7 @@ capabilities = ["image_in", "video_in"]
         models: {
           k2: {
             provider: 'managed:xy-code',
-            model: 'kimi-k2',
+            model: 'xycode-k2',
             maxContextSize: 100,
             displayName: 'XYCode K2',
             capabilities: ['thinking'],
@@ -14839,7 +14839,7 @@ capabilities = ["image_in", "video_in"]
         models: {
           k2: {
             provider: 'managed:xy-code',
-            model: 'kimi-k2',
+            model: 'xycode-k2',
             maxContextSize: 100,
             displayName: 'XYCode K2',
             capabilities: ['thinking'],
@@ -14922,7 +14922,7 @@ capabilities = ["image_in", "video_in"]
         models: {
           k2: {
             provider: 'managed:xy-code',
-            model: 'kimi-k2',
+            model: 'xycode-k2',
             maxContextSize: 100,
             displayName: 'Old XYCode K2',
             capabilities: ['thinking'],
@@ -14940,7 +14940,7 @@ capabilities = ["image_in", "video_in"]
         availableModels: {
           k2: {
             provider: 'managed:xy-code',
-            model: 'kimi-k2',
+            model: 'xycode-k2',
             maxContextSize: 100,
             displayName: 'Fresh XYCode K2',
             capabilities: ['thinking'],
@@ -14974,7 +14974,7 @@ capabilities = ["image_in", "video_in"]
         models: {
           k2: {
             provider: 'managed:xy-code',
-            model: 'kimi-k2',
+            model: 'xycode-k2',
             maxContextSize: 100,
             displayName: 'XYCode K2',
             capabilities: ['thinking'],
@@ -15016,14 +15016,14 @@ capabilities = ["image_in", "video_in"]
     const selection = runModelSelector(driver as any, {
       alpha: {
         provider: 'managed:xy-code',
-        model: 'kimi-alpha',
+        model: 'xycode-alpha',
         maxContextSize: 100,
         displayName: 'XYCode Alpha',
         capabilities: ['thinking'],
       },
       turbo: {
         provider: 'managed:xy-code',
-        model: 'kimi-turbo',
+        model: 'xycode-turbo',
         maxContextSize: 100,
         displayName: 'XYCode Turbo',
         capabilities: ['thinking'],
@@ -15067,7 +15067,7 @@ capabilities = ["image_in", "video_in"]
     const setTitle = vi.spyOn(driver.state.terminal, 'setTitle').mockImplementation(() => {});
 
     try {
-      process.title = 'kimi-test-runner';
+      process.title = 'xycode-test-runner';
       driver.sessionEventHandler.handleEvent(
         {
           type: 'session.meta.updated',
@@ -15079,7 +15079,7 @@ capabilities = ["image_in", "video_in"]
       );
 
       expect(setTitle).toHaveBeenCalledWith('Implement terminal title');
-      expect(process.title).toBe('kimi-test-runner');
+      expect(process.title).toBe('xycode-test-runner');
     } finally {
       process.title = originalTitle;
     }
@@ -15103,7 +15103,7 @@ capabilities = ["image_in", "video_in"]
     const setTitle = vi.spyOn(driver.state.terminal, 'setTitle').mockImplementation(() => {});
 
     try {
-      process.title = 'kimi-test-runner';
+      process.title = 'xycode-test-runner';
       driver.handleUserInput('/fork ignored args');
 
       await vi.waitFor(() => {
@@ -15123,7 +15123,7 @@ capabilities = ["image_in", "video_in"]
       expect(forked.close).toHaveBeenCalledOnce();
       expect(forked.onEvent).not.toHaveBeenCalled();
       expect(setTitle).not.toHaveBeenCalled();
-      expect(process.title).toBe('kimi-test-runner');
+      expect(process.title).toBe('xycode-test-runner');
       expect(harness.resumeSession).not.toHaveBeenCalled();
     } finally {
       process.title = originalTitle;
@@ -15565,14 +15565,14 @@ describe('/model status displayName override', () => {
         models: {
           k2: {
             provider: 'managed:xy-code',
-            model: 'kimi-k2',
+            model: 'xycode-k2',
             maxContextSize: 100,
             displayName: 'XYCode K2',
             capabilities: ['thinking'],
           },
           turbo: {
             provider: 'managed:xy-code',
-            model: 'kimi-turbo',
+            model: 'xycode-turbo',
             maxContextSize: 100,
             displayName: 'Remote Turbo',
             capabilities: ['thinking'],
@@ -15610,7 +15610,7 @@ describe('/effort support_efforts override', () => {
     const { driver } = await makeDriver(session, {
       getConfig: vi.fn(async () => ({
         providers: {
-          compatible: { type: 'kimi', apiKey: 'test-key' },
+          compatible: { type: 'xycode', apiKey: 'test-key' },
         },
         models: {
           k2: {
@@ -15700,7 +15700,7 @@ describe('/effort support_efforts override', () => {
     const { driver } = await makeDriver(makeSession(), {
       getConfig: vi.fn(async () => ({
         providers: {
-          compatible: { type: 'kimi', apiKey: 'test-key' },
+          compatible: { type: 'xycode', apiKey: 'test-key' },
         },
         models: {
           k2: {
@@ -15753,12 +15753,12 @@ describe('/effort support_efforts override', () => {
     const { driver } = await makeDriver(session, {
       getConfig: vi.fn(async () => ({
         providers: {
-          kimi: { type: 'kimi', apiKey: 'test-key' },
+          xycode: { type: 'xycode', apiKey: 'test-key' },
         },
         models: {
           k2: {
-            provider: 'kimi',
-            model: 'kimi-model',
+            provider: 'xycode',
+            model: 'xycode-model',
             maxContextSize: 100,
             capabilities: ['thinking'],
             supportEfforts: ['low', 'high'],

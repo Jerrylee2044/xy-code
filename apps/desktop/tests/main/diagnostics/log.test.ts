@@ -35,7 +35,7 @@ let stdoutSpy: MockInstance<typeof process.stdout.write>;
 let stderrSpy: MockInstance<typeof process.stderr.write>;
 
 async function freshLogPath(): Promise<string> {
-  const dir = await mkdtemp(join(tmpdir(), 'kimi-desktop-log-'));
+  const dir = await mkdtemp(join(tmpdir(), 'xycode-desktop-log-'));
   return join(dir, 'xy-code-desktop.log');
 }
 
@@ -254,9 +254,9 @@ describe('startup steps and recent lines', () => {
 
 describe('defaultMainLogPath', () => {
   it('lives under <XY_CODE_HOME>/logs', () => {
-    vi.stubEnv('XY_CODE_HOME', '/tmp/kimi-home-test');
-    expect(logsDir()).toBe(join('/tmp/kimi-home-test', 'logs'));
-    expect(defaultMainLogPath()).toBe(join('/tmp/kimi-home-test', 'logs', 'xy-code-desktop.log'));
+    vi.stubEnv('XY_CODE_HOME', '/tmp/xycode-home-test');
+    expect(logsDir()).toBe(join('/tmp/xycode-home-test', 'logs'));
+    expect(defaultMainLogPath()).toBe(join('/tmp/xycode-home-test', 'logs', 'xy-code-desktop.log'));
   });
 });
 
@@ -269,7 +269,7 @@ describe('redactUrlForLog', () => {
 
   it('strips the server token fragment and origin query from renderer URLs', () => {
     const url =
-      'app://renderer/index.html?kimi_desktop=1&kimi_origin=http%3A%2F%2Fuser%3Apass%40127.0.0.1%3A58627#token=secret';
+      'app://renderer/index.html?xycode_desktop=1&xycode_origin=http%3A%2F%2Fuser%3Apass%40127.0.0.1%3A58627#token=secret';
     const out = redactUrlForLog(url);
     expect(out).toBe('app://renderer/index.html');
     expect(out).not.toContain('secret');

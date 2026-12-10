@@ -112,18 +112,18 @@ await test('does not mutate code that starts or stops processes, because a mutan
 
 await test('finds the processes a mutation run leaked: marked with its checkout, but no longer under a marked parent', () => {
   const table = parseProcessTable([
-    '  101     1 node /tmp/kimi-mutation-AbC123/checkout/node_modules/@stryker-mutator/core/bin/stryker.js run',
-    '  102   101 node /tmp/kimi-mutation-AbC123/checkout/node_modules/@stryker-mutator/core/dist/src/child-proxy/child-process-proxy-worker.js',
-    '  103   102 node --import file:///private/tmp/kimi-mutation-AbC123/checkout/packages/kit/src/preload.ts stub-server.mjs',
-    '  104     1 node --import file:///private/tmp/kimi-mutation-AbC123/checkout/packages/kit/src/preload.ts orphan.mjs',
-    '  105  4242 node --import file:///private/tmp/kimi-mutation-AbC123/checkout/packages/kit/src/preload.ts adopted-by-a-subreaper.mjs',
-    '  106     1 node /tmp/kimi-mutation-Other9/checkout/stub.mjs',
+    '  101     1 node /tmp/xycode-mutation-AbC123/checkout/node_modules/@stryker-mutator/core/bin/stryker.js run',
+    '  102   101 node /tmp/xycode-mutation-AbC123/checkout/node_modules/@stryker-mutator/core/dist/src/child-proxy/child-process-proxy-worker.js',
+    '  103   102 node --import file:///private/tmp/xycode-mutation-AbC123/checkout/packages/kit/src/preload.ts stub-server.mjs',
+    '  104     1 node --import file:///private/tmp/xycode-mutation-AbC123/checkout/packages/kit/src/preload.ts orphan.mjs',
+    '  105  4242 node --import file:///private/tmp/xycode-mutation-AbC123/checkout/packages/kit/src/preload.ts adopted-by-a-subreaper.mjs',
+    '  106     1 node /tmp/xycode-mutation-Other9/checkout/stub.mjs',
     '  107     1 node unrelated.js',
     'not a process line',
   ].join('\n'));
   assert.equal(table.length, 7);
-  assert.deepEqual(table[2], { pid: 103, ppid: 102, command: 'node --import file:///private/tmp/kimi-mutation-AbC123/checkout/packages/kit/src/preload.ts stub-server.mjs' });
-  assert.deepEqual(leakedProcesses(table, 'kimi-mutation-AbC123', 101), [104, 105]);
+  assert.deepEqual(table[2], { pid: 103, ppid: 102, command: 'node --import file:///private/tmp/xycode-mutation-AbC123/checkout/packages/kit/src/preload.ts stub-server.mjs' });
+  assert.deepEqual(leakedProcesses(table, 'xycode-mutation-AbC123', 101), [104, 105]);
 });
 
 await test('runs each package in place with its own config and only the related tests', () => {

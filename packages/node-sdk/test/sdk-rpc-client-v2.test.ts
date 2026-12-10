@@ -136,7 +136,7 @@ function stubProcessPlatform(platform: NodeJS.Platform): () => void {
 }
 
 async function makeHarness(): Promise<{ harness: XYCodeHarness; homeDir: string }> {
-  const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
+  const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-'));
   tempDirs.push(homeDir);
   return { harness: createXYCodeHarness({ homeDir, identity: TEST_IDENTITY }), homeDir };
 }
@@ -193,8 +193,8 @@ async function attachFakeBoxEnvironment(client: SDKRpcClientV2, hostInfo: { home
 describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
   describe('session clientKind and visibility', () => {
     async function makeClientKindClient(clientKind?: ClientKind): Promise<{ client: SDKRpcClientV2; homeDir: string; workDir: string }> {
-      const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-surface-home-'));
-      const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-surface-work-'));
+      const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-surface-home-'));
+      const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-surface-work-'));
       tempDirs.push(homeDir, workDir);
       const client = new SDKRpcClientV2({
         homeDir,
@@ -247,8 +247,8 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
     });
 
     it('does not backfill clientKind or visibility when resuming a legacy session from CLI', async () => {
-      const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-surface-home-'));
-      const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-surface-work-'));
+      const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-surface-home-'));
+      const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-surface-work-'));
       tempDirs.push(homeDir, workDir);
       const legacyClient = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY });
       const created = await legacyClient.createSession({ workDir });
@@ -269,8 +269,8 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
     });
 
     it('stamps forks with the forking clientKind and widens the parent project visibility for desktop sessions', async () => {
-      const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-surface-home-'));
-      const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-surface-work-'));
+      const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-surface-home-'));
+      const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-surface-work-'));
       tempDirs.push(homeDir, workDir);
 
       const cliClient = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY, clientKind: 'cli' });
@@ -311,8 +311,8 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
     });
 
     it('filters listSessionsPage by host visibility with lossless pagination while keeping sessionId lookup open', async () => {
-      const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-visibility-home-'));
-      const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-visibility-work-'));
+      const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-visibility-home-'));
+      const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-visibility-work-'));
       tempDirs.push(homeDir, workDir);
 
       const createdByKind = new Map<ClientKind | 'legacy', string>();
@@ -377,9 +377,9 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
     });
 
     it('widens a restricted implicit project to unrestricted when an uninstrumented SDK creates or forks in it', async () => {
-      const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-unrestricted-home-'));
-      const createDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-unrestricted-create-'));
-      const forkDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-unrestricted-fork-'));
+      const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-unrestricted-home-'));
+      const createDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-unrestricted-create-'));
+      const forkDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-unrestricted-fork-'));
       tempDirs.push(homeDir, createDir, forkDir);
 
       const cliClient = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY, clientKind: 'cli' });
@@ -411,7 +411,7 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
 
   it('forwards process-stop authorization through harness and session capability installs', async () => {
     const status = {
-      id: 'kimi-cu' as const,
+      id: 'xycode-cu' as const,
       displayName: 'XYCode Computer Use',
       description: 'Computer operations on Windows',
       supported: true,
@@ -425,12 +425,12 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
     const session = new Session({ id: 'capability-test', workDir: homeDir, rpc: client });
     try {
       for (const api of [harness, session]) {
-        expect(await api.installCapability('kimi-cu')).toMatchObject({
+        expect(await api.installCapability('xycode-cu')).toMatchObject({
           install: { confirmationRequired: 'stop-processes' },
         });
-        expect(install).toHaveBeenLastCalledWith('kimi-cu', undefined);
-        await api.installCapability('kimi-cu', { stopRunningProcesses: true });
-        expect(install).toHaveBeenLastCalledWith('kimi-cu', { stopRunningProcesses: true });
+        expect(install).toHaveBeenLastCalledWith('xycode-cu', undefined);
+        await api.installCapability('xycode-cu', { stopRunningProcesses: true });
+        expect(install).toHaveBeenLastCalledWith('xycode-cu', { stopRunningProcesses: true });
       }
     } finally {
       install.mockRestore();
@@ -440,8 +440,8 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
   });
 
   it('loads explicit agent files for native print sessions', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-print-'));
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-print-work-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-print-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-print-work-'));
     tempDirs.push(homeDir, workDir);
     const agentFile = join(homeDir, 'reviewer.md');
     await writeFile(agentFile, '---\nname: print-reviewer\ndescription: Reviews code.\n---\n\nReview the project.\n');
@@ -466,8 +466,8 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
   });
 
   it('resolves relative agent files, skill dirs and extra dirs from the directory each local or remote session starts in', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
-    const remoteDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-remote-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-'));
+    const remoteDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-remote-'));
     tempDirs.push(homeDir, remoteDir);
     const { main, worktree } = await gitWorktreeLayout();
     const subdir = join(worktree, 'src');
@@ -524,7 +524,7 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
 
   it('exposes the validated environment binding through Session', async () => {
     const { harness } = await makeHarness();
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
     tempDirs.push(workDir);
     const session = await harness.createSession({ id: 'ses_environment', workDir });
     try {
@@ -560,8 +560,8 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
 
   it('keeps an explicit local cwd on the session the next session inherits', async () => {
     const { harness } = await makeHarness();
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-local-cwd-work-'));
-    const sessionDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-local-cwd-session-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-local-cwd-work-'));
+    const sessionDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-local-cwd-session-'));
     tempDirs.push(workDir, sessionDir);
     const session = await harness.createSession({
       id: 'ses_local_cwd',
@@ -600,7 +600,7 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
 
   async function makeEnvironmentHarness(options: { readonly defaultCwd?: string } = {}): Promise<{ harness: XYCodeHarness; client: SDKRpcClientV2; homeDir: string }> {
     vi.stubEnv('XY_CODE_EXPERIMENTAL_FLAG', 'false');
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-'));
     tempDirs.push(homeDir);
     await writeFile(join(homeDir, 'config.toml'), runtimeConfigToml(options.defaultCwd ?? '/remote/work'), 'utf-8');
     const client = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY });
@@ -634,8 +634,8 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
     },
   ])('creates and resumes sessions with $name', async ({ config, readFailure }) => {
     vi.stubEnv('XY_CODE_EXPERIMENTAL_FLAG', 'false');
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-invalid-env-work-'));
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-invalid-env-home-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-invalid-env-work-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-invalid-env-home-'));
     tempDirs.push(workDir, homeDir);
     await writeFile(join(homeDir, 'config.toml'), config, 'utf-8');
     const client = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY });
@@ -666,8 +666,8 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
   });
 
   it('resolves creation defaults without creating a session', async () => {
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-default-work-'));
-    const remoteDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-default-target-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-default-work-'));
+    const remoteDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-default-target-'));
     tempDirs.push(workDir, remoteDir);
     const { harness, client } = await makeEnvironmentHarness({ defaultCwd: remoteDir });
     const provider = await attachFakeBoxEnvironment(client);
@@ -687,8 +687,8 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
   });
 
   it('resolves relative additional directories against the same remote cwd on cold resume', async () => {
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-resume-local-'));
-    const target = await mkdtemp(join(tmpdir(), 'kimi-sdk-resume-target-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-resume-local-'));
+    const target = await mkdtemp(join(tmpdir(), 'xycode-sdk-resume-target-'));
     const remoteDir = join(target, 'project');
     const sharedDir = join(target, 'shared');
     tempDirs.push(workDir, target);
@@ -709,9 +709,9 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
   });
 
   it('keeps remote AGENTS.md change notifications on the session workdir across reloads', async () => {
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-agents-local-'));
-    const remoteDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-agents-remote-'));
-    const remoteHome = await mkdtemp(join(tmpdir(), 'kimi-sdk-agents-home-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-agents-local-'));
+    const remoteDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-agents-remote-'));
+    const remoteHome = await mkdtemp(join(tmpdir(), 'xycode-sdk-agents-home-'));
     tempDirs.push(workDir, remoteDir, remoteHome);
     const remoteAgentsMd = join(remoteDir, 'AGENTS.md');
     const remotePersonalAgentsMd = join(remoteHome, '.agents', 'AGENTS.md');
@@ -754,7 +754,7 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
   });
 
   it('discloses and loads the project MCP servers of the worktree a remote session is launched in', async () => {
-    const remoteDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-mcp-remote-'));
+    const remoteDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-mcp-remote-'));
     tempDirs.push(remoteDir);
     const { main, worktree } = await gitWorktreeLayout();
     const servers = (name: string) => JSON.stringify({ mcpServers: { [name]: { command: 'never-runs' } } });
@@ -789,8 +789,8 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
 
   it('does not tag a remote session launched in a local worktree as a worktree session', async () => {
     vi.stubEnv('XY_CODE_EXPERIMENTAL_FLAG', 'false');
-    const remoteDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-tel-remote-'));
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-tel-remote-home-'));
+    const remoteDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-tel-remote-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-tel-remote-home-'));
     tempDirs.push(remoteDir, homeDir);
     await writeFile(join(homeDir, 'config.toml'), runtimeConfigToml(remoteDir), 'utf-8');
     const { worktree } = await gitWorktreeLayout();
@@ -814,7 +814,7 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
   });
 
   it('keeps a remote session launched in a worktree open when the local.toml of its own directory is broken on reload', async () => {
-    const remoteDir = await realpath(await mkdtemp(join(tmpdir(), 'kimi-sdk-reload-remote-')));
+    const remoteDir = await realpath(await mkdtemp(join(tmpdir(), 'xycode-sdk-reload-remote-')));
     tempDirs.push(remoteDir);
     const { worktree } = await gitWorktreeLayout();
     const { harness, client } = await makeEnvironmentHarness({ defaultCwd: remoteDir });
@@ -834,8 +834,8 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
   });
 
   it('keeps launch-directory project agents out of remote sessions, which read only user agents', async () => {
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-profiles-local-'));
-    const remoteDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-profiles-remote-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-profiles-local-'));
+    const remoteDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-profiles-remote-'));
     tempDirs.push(workDir, remoteDir);
     const agentMd = (name: string): string => `---\nname: ${name}\ndescription: ${name} agent\n---\n\nYou are ${name}.\n`;
     await mkdir(join(workDir, '.xy-code', 'agents'), { recursive: true });
@@ -864,8 +864,8 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
   });
 
   it('persists the creation binding in session meta and fails resume loudly when the environment cannot connect', async () => {
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-meta-work-'));
-    const remoteDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-meta-remote-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-meta-work-'));
+    const remoteDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-meta-remote-'));
     tempDirs.push(workDir, remoteDir);
     const { harness, client, homeDir } = await makeEnvironmentHarness({ defaultCwd: remoteDir });
     const provider = await attachFakeBoxEnvironment(client);
@@ -891,8 +891,8 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
   });
 
   it('resumes an explicit local cwd from session metadata', async () => {
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-local-resume-work-'));
-    const sessionDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-local-resume-cwd-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-local-resume-work-'));
+    const sessionDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-local-resume-cwd-'));
     tempDirs.push(workDir, sessionDir);
     const { harness } = await makeHarness();
     const created = await harness.createSession({
@@ -910,7 +910,7 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
   });
 
   it('resumes and forks a local session whose directory was deleted, and lists both at that directory', async () => {
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-deleted-work-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-deleted-work-'));
     const { harness } = await makeHarness();
     try {
       const created = await harness.createSession({ workDir });
@@ -962,8 +962,8 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
   });
 
   it('still refuses to resume a remote session whose directory is gone', async () => {
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-remote-gone-work-'));
-    const remoteDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-remote-gone-target-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-remote-gone-work-'));
+    const remoteDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-remote-gone-target-'));
     tempDirs.push(workDir);
     const { harness, client } = await makeEnvironmentHarness({ defaultCwd: remoteDir });
     const provider = await attachFakeBoxEnvironment(client);
@@ -982,8 +982,8 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
   });
 
   it('keeps attached originals readable in remote sessions, forks and cold resumes without staging files', async () => {
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-attachment-work-'));
-    const remoteDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-attachment-target-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-attachment-work-'));
+    const remoteDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-attachment-target-'));
     tempDirs.push(workDir, remoteDir);
     const { harness, client, homeDir } = await makeEnvironmentHarness({ defaultCwd: remoteDir });
     const provider = await attachFakeBoxEnvironment(client);
@@ -995,7 +995,7 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
     try {
       const session = await harness.createSession({ workDir, environmentId: 'fake-box' });
       const reference = await session.attachFile(bytes, { name: 'original.png', mimeType: 'image/png' });
-      expect(reference).toMatch(/^kimi-file:\/\/f_attachment_/);
+      expect(reference).toMatch(/^xycode-file:\/\/f_attachment_/);
       expect(await read(session.id, reference)).toEqual(bytes);
       const fork = await harness.forkSession({ id: session.id });
       expect(await read(fork.id, reference)).toEqual(bytes);
@@ -1040,8 +1040,8 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
   }
 
   it('waits for the remote environment provider attach before resuming a remote-bound session', async () => {
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-race-work-'));
-    const remoteDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-race-remote-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-race-work-'));
+    const remoteDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-race-remote-'));
     tempDirs.push(workDir, remoteDir);
     const { harness, client, homeDir } = await makeEnvironmentHarness({ defaultCwd: remoteDir });
     const provider = await attachFakeBoxEnvironment(client);
@@ -1084,7 +1084,7 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
   });
 
   it('reports global MCP authorization without probing when verify is false', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-'));
     tempDirs.push(homeDir);
     const implicitOAuthUrl = 'https://implicit-oauth.example.test/mcp';
     const authorizedUrl = 'https://authorized.example.test/mcp';
@@ -1201,7 +1201,7 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
   });
 
   it('restates engine MCP management Error2s as XYCodeError, undeclared codes as internal', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-'));
     tempDirs.push(homeDir);
     const client = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY });
     try {
@@ -1253,8 +1253,8 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
   });
 
   it('returns prompt identities and delivery state from the v2 steer APIs', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
     tempDirs.push(homeDir, workDir);
     const client = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY });
     try {
@@ -1312,8 +1312,8 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
   });
 
   it('restates engine session-lock Error2s as XYCodeError on the conflict-handled entry points', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
     tempDirs.push(homeDir, workDir);
     const client = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY });
     try {
@@ -1418,8 +1418,8 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
   });
 
   it('reloads a stale session, runs the stale-reload handler, then retries or rethrows', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
     tempDirs.push(homeDir, workDir);
     const client = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY });
     const mainOf = async () => {
@@ -1460,8 +1460,8 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
   });
 
   it('reloads a stale session before starting btw', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
     tempDirs.push(homeDir, workDir);
     const client = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY });
     const other = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY });
@@ -1492,7 +1492,7 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
   });
 
   it('close() awaits the MCP OAuth service shutdown', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-'));
     tempDirs.push(homeDir);
     const client = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY });
     client.engineAccessor.get(IMcpOAuthService);
@@ -1526,14 +1526,14 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
   });
 
   it('close() resolves promptly when the MCP OAuth service was never used', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-'));
     tempDirs.push(homeDir);
     const client = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY });
     await expect(client.close()).resolves.toBeUndefined();
   });
 
   it('seeds the host request headers (User-Agent + X-Msh-*) into the engine', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-'));
     tempDirs.push(homeDir);
     const client = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY });
     try {
@@ -1551,7 +1551,7 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
     hostEnvProbe.failWithMissingShell = true;
     const restorePlatform = stubProcessPlatform('win32');
     try {
-      const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
+      const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-'));
       tempDirs.push(homeDir);
       const harness = createXYCodeHarness({ homeDir, identity: TEST_IDENTITY });
       try {
@@ -1572,7 +1572,7 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
     hostEnvProbe.failWithMissingShell = true;
     const restorePlatform = stubProcessPlatform('darwin');
     try {
-      const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
+      const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-'));
       tempDirs.push(homeDir);
       const harness = createXYCodeHarness({ homeDir, identity: TEST_IDENTITY });
       try {
@@ -1634,12 +1634,12 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
   });
 
   it('emits one complete metadata event when a generated title is applied', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-'));
     tempDirs.push(homeDir);
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
     tempDirs.push(workDir);
-    const kimi = createXYCodeServices({ accessToken: 'test-access-token' });
-    const titleBaseUrl = kimi.baseUrl;
+    const xycode = createXYCodeServices({ accessToken: 'test-access-token' });
+    const titleBaseUrl = xycode.baseUrl;
     const titleOAuthRef = resolveXYCodeOAuthRef({ baseUrl: titleBaseUrl });
     await new FileTokenStorage(join(homeDir, 'credentials')).save(
       resolveXYCodeTokenStorageName({ oauthKey: titleOAuthRef.key }),
@@ -1668,7 +1668,7 @@ model = "stub"
 max_context_size = 1000
 
 [providers."managed:xy-code"]
-type = "kimi"
+type = "xycode"
 base_url = "${titleBaseUrl}"
 
 [providers."managed:xy-code".oauth]
@@ -1677,8 +1677,8 @@ key = "${titleOAuthRef.key}"
 `,
       'utf-8',
     );
-    kimi.title('Generated title');
-    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation(kimi.fetch);
+    xycode.title('Generated title');
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation(xycode.fetch);
     const harness = createXYCodeHarness({ homeDir, identity: TEST_IDENTITY });
 
     try {
@@ -1722,7 +1722,7 @@ key = "${titleOAuthRef.key}"
           patch: { title: 'Generated title', isCustomTitle: false },
         }),
       ]);
-      kimi.verify();
+      xycode.verify();
     } finally {
       await harness.close();
       fetchSpy.mockRestore();
@@ -1730,12 +1730,12 @@ key = "${titleOAuthRef.key}"
   });
 
   it('serializes a temporary title-generation close against a public resume', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-'));
     tempDirs.push(homeDir);
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
     tempDirs.push(workDir);
-    const kimi = createXYCodeServices({ accessToken: 'test-access-token' });
-    const titleBaseUrl = kimi.baseUrl;
+    const xycode = createXYCodeServices({ accessToken: 'test-access-token' });
+    const titleBaseUrl = xycode.baseUrl;
     const titleOAuthRef = resolveXYCodeOAuthRef({ baseUrl: titleBaseUrl });
     await new FileTokenStorage(join(homeDir, 'credentials')).save(
       resolveXYCodeTokenStorageName({ oauthKey: titleOAuthRef.key }),
@@ -1764,7 +1764,7 @@ model = "stub"
 max_context_size = 1000
 
 [providers."managed:xy-code"]
-type = "kimi"
+type = "xycode"
 base_url = "${titleBaseUrl}"
 
 [providers."managed:xy-code".oauth]
@@ -1773,9 +1773,9 @@ key = "${titleOAuthRef.key}"
 `,
       'utf-8',
     );
-    kimi.title('Generated title');
-    const titleRequest = kimi.holdNext('title');
-    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation(kimi.fetch);
+    xycode.title('Generated title');
+    const titleRequest = xycode.holdNext('title');
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation(xycode.fetch);
     const client = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY });
 
     try {
@@ -1832,7 +1832,7 @@ key = "${titleOAuthRef.key}"
           { interval: 50, timeout: 4000 },
         )
         .toBe('Resumed title');
-      kimi.verify();
+      xycode.verify();
     } finally {
       await client.close();
       fetchSpy.mockRestore();
@@ -1841,7 +1841,7 @@ key = "${titleOAuthRef.key}"
 
   it('re-resumes a fresh session facade while the public close is in flight', async () => {
     const { harness } = await makeHarness();
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
     tempDirs.push(workDir);
 
     try {
@@ -1862,7 +1862,7 @@ key = "${titleOAuthRef.key}"
 
   it('rejects one of two concurrent creates with the same explicit session id', async () => {
     const { harness } = await makeHarness();
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
     tempDirs.push(workDir);
 
     try {
@@ -1887,7 +1887,7 @@ key = "${titleOAuthRef.key}"
 
   it('coalesces concurrent public resumes onto one session facade', async () => {
     const { harness } = await makeHarness();
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
     tempDirs.push(workDir);
 
     try {
@@ -1908,7 +1908,7 @@ key = "${titleOAuthRef.key}"
 
   it('does not coalesce resumes with different options onto one facade', async () => {
     const { harness } = await makeHarness();
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
     tempDirs.push(workDir);
 
     try {
@@ -1928,7 +1928,7 @@ key = "${titleOAuthRef.key}"
 
   it('reports the title state in the resumed summary', async () => {
     const { harness } = await makeHarness();
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
     tempDirs.push(workDir);
 
     try {
@@ -1944,8 +1944,8 @@ key = "${titleOAuthRef.key}"
   });
 
   it('resumes an occupied session read-only and keeps prompt writes locked', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-resume-occupied-'));
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-resume-occupied-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
     tempDirs.push(homeDir, workDir);
     const owner = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY });
     const harness = createXYCodeHarness({ homeDir, identity: TEST_IDENTITY });
@@ -1974,8 +1974,8 @@ key = "${titleOAuthRef.key}"
   });
 
   it('resumes an occupied session with background tasks read-only and reloads task notifications once unlocked', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-resume-occupied-task-'));
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-resume-occupied-task-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
     tempDirs.push(homeDir, workDir);
     await writeFile(
       join(homeDir, 'config.toml'),
@@ -2069,8 +2069,8 @@ key = "${titleOAuthRef.key}"
   });
 
   it('resumes persisted wire state and recovers a legacy session with a missing default model', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-resume-fold-'));
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-resume-fold-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
     tempDirs.push(homeDir, workDir);
     const client = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY });
 
@@ -2183,8 +2183,8 @@ key = "${titleOAuthRef.key}"
   });
 
   it('resumes a session whose saved model was removed and lets the caller switch models', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-resume-removed-'));
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-resume-removed-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
     tempDirs.push(homeDir, workDir);
     const client = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY });
 
@@ -2267,8 +2267,8 @@ key = "${titleOAuthRef.key}"
   });
 
   it('rejects a resume whose engine restore fails without an unhandled rejection from the overlapped fold', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-resume-fail-'));
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-resume-fail-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
     tempDirs.push(homeDir, workDir);
     const client = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY });
     const unhandled: unknown[] = [];
@@ -2344,7 +2344,7 @@ key = "${titleOAuthRef.key}"
 
   it('serves listWorkspaceSkills through the engineAccessor escape hatch', async () => {
     const { harness, homeDir } = await makeHarness();
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
     tempDirs.push(workDir);
     await writeSkill(join(homeDir, 'skills', 'demo-user-skill'), 'demo-user-skill');
     await writeSkill(join(workDir, '.xy-code', 'skills', 'demo-project-skill'), 'demo-project-skill');
@@ -2367,8 +2367,8 @@ key = "${titleOAuthRef.key}"
   describe('workspace additional directory discovery', () => {
     it('loads legacy project directories without a session and releases the workspace lease', async () => {
       const { harness } = await makeHarness();
-      const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
-      const extraDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-extra-'));
+      const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
+      const extraDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-extra-'));
       tempDirs.push(workDir, extraDir);
       await mkdir(join(workDir, '.xy-code'), { recursive: true });
       await writeFile(
@@ -2391,9 +2391,9 @@ key = "${titleOAuthRef.key}"
 
     it('loads the implicit project registry directories without a session and skips managed projects', async () => {
       const { harness } = await makeHarness();
-      const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
-      const extraDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-extra-'));
-      const managedDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-managed-'));
+      const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
+      const extraDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-extra-'));
+      const managedDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-managed-'));
       tempDirs.push(workDir, extraDir, managedDir);
       const client = harness['rpc'] as SDKRpcClientV2;
       const workspaces = client.engineAccessor.get(IProjectService);
@@ -2412,7 +2412,7 @@ key = "${titleOAuthRef.key}"
 
     it('answers for a directory that does not exist, without registering it, while the other directory queries reject it', async () => {
       const { harness } = await makeHarness();
-      const home = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-missing-'));
+      const home = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-missing-'));
       tempDirs.push(home);
       const missing = join(home, 'missing');
       const workspaces = (harness['rpc'] as SDKRpcClientV2).engineAccessor.get(IProjectService);
@@ -2435,8 +2435,8 @@ key = "${titleOAuthRef.key}"
 
     it('keeps answering with the registered directories of a project whose directory was deleted', async () => {
       const { harness } = await makeHarness();
-      const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
-      const extraDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-extra-'));
+      const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
+      const extraDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-extra-'));
       tempDirs.push(extraDir);
       const workspaces = (harness['rpc'] as SDKRpcClientV2).engineAccessor.get(IProjectService);
       try {
@@ -2452,8 +2452,8 @@ key = "${titleOAuthRef.key}"
 
     it('waits for workspace directories before returning them', async () => {
       const { harness } = await makeHarness();
-      const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
-      const extraDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-extra-'));
+      const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
+      const extraDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-extra-'));
       tempDirs.push(workDir, extraDir);
       const client = harness['rpc'] as SDKRpcClientV2;
       const manager = client.engineAccessor.get(IProjectInstanceManager);
@@ -2510,7 +2510,7 @@ key = "${titleOAuthRef.key}"
 
   it('serves suggestFiles through the workspace handler fs service', async () => {
     const { harness } = await makeHarness();
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
     tempDirs.push(workDir);
     await mkdir(join(workDir, 'src'), { recursive: true });
     await writeFile(join(workDir, 'src', 'app.ts'), 'app');
@@ -2545,8 +2545,8 @@ key = "${titleOAuthRef.key}"
   });
 
   it('serves suggestFiles from a live remote session working directory', async () => {
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
-    const remoteDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-remote-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
+    const remoteDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-remote-'));
     tempDirs.push(workDir, remoteDir);
     await mkdir(join(workDir, 'src'), { recursive: true });
     await mkdir(join(remoteDir, 'src'), { recursive: true });
@@ -2579,7 +2579,7 @@ key = "${titleOAuthRef.key}"
 
   it('rejects an out-of-range suggestFiles limit before touching the engine', async () => {
     const { harness } = await makeHarness();
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
     tempDirs.push(workDir);
     try {
       for (const limit of [0, -1, 201, 1.5, Number.NaN, Number.POSITIVE_INFINITY]) {
@@ -2611,11 +2611,11 @@ key = "${titleOAuthRef.key}"
   });
 
   it('honors skillDirs (explicit dirs) over default user / project discovery', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-'));
     tempDirs.push(homeDir);
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
     tempDirs.push(workDir);
-    const explicitBase = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-explicit-'));
+    const explicitBase = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-explicit-'));
     tempDirs.push(explicitBase);
     const explicitDir = join(explicitBase, 'skills');
     await writeSkill(join(homeDir, 'skills', 'demo-user-skill'), 'demo-user-skill');
@@ -2648,7 +2648,7 @@ key = "${titleOAuthRef.key}"
   });
 
   it('serves the plugin catalog from the v2 engine on an empty home', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-'));
     tempDirs.push(homeDir);
     const rpc = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY });
     try {
@@ -2661,8 +2661,8 @@ key = "${titleOAuthRef.key}"
   });
 
   it('returns origin and installedAt from a custom plugin install', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
-    const source = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-plugin-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-'));
+    const source = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-plugin-'));
     tempDirs.push(homeDir, source);
     await writeFile(
       join(source, 'xy-code.plugin.json'),
@@ -2690,8 +2690,8 @@ key = "${titleOAuthRef.key}"
   });
 
   it('shows plugin hooks on every event the engine accepts', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
-    const source = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-plugin-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-'));
+    const source = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-plugin-'));
     tempDirs.push(homeDir, source);
     const hooks = [
       { event: 'PreToolUse', command: 'echo pre' },
@@ -2857,7 +2857,7 @@ key = "${titleOAuthRef.key}"
         defaultModel: 'acme/current',
         thinking: { enabled: true },
       });
-      const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+      const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
       tempDirs.push(workDir);
       const session = await harness.createSession({
         id: 'ses_retired_default',
@@ -3024,7 +3024,7 @@ key = "${titleOAuthRef.key}"
 
   it('deleteSession removes a session and rejects a missing id with session_not_found', async () => {
     const { harness, homeDir } = await makeHarness();
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
     tempDirs.push(workDir);
     try {
       const session = await harness.createSession({ workDir });
@@ -3050,8 +3050,8 @@ key = "${titleOAuthRef.key}"
     async ({ enabled, panel }) => {
       vi.stubEnv('XY_CODE_EXPERIMENTAL_FLAG', '0');
       vi.stubEnv('XY_CODE_EXPERIMENTAL_NOTIFY_USER', '');
-      const homeDir = await mkdtemp(join(tmpdir(), 'kimi-notify-home-'));
-      const workDir = await mkdtemp(join(tmpdir(), 'kimi-notify-work-'));
+      const homeDir = await mkdtemp(join(tmpdir(), 'xycode-notify-home-'));
+      const workDir = await mkdtemp(join(tmpdir(), 'xycode-notify-work-'));
       tempDirs.push(homeDir, workDir);
       const client = new SDKRpcClientV2({
         homeDir,
@@ -3205,8 +3205,8 @@ key = "${titleOAuthRef.key}"
   it('isolates [experimental.cli] notify_user and [experimental.desktop] notify_user in shared config.toml', async () => {
     vi.stubEnv('XY_CODE_EXPERIMENTAL_FLAG', '1');
     vi.stubEnv('XY_CODE_EXPERIMENTAL_NOTIFY_USER', '');
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-notify-cli-home-'));
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-notify-cli-work-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-notify-cli-home-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-notify-cli-work-'));
     tempDirs.push(homeDir, workDir);
     const cliClient = new SDKRpcClientV2({
       homeDir,
@@ -3269,10 +3269,10 @@ key = "${titleOAuthRef.key}"
   });
 
   it('reloads workspace dirs without duplicating agent reminders', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
-    const extraDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-extra-'));
-    const failureDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-failure-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
+    const extraDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-extra-'));
+    const failureDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-failure-'));
     tempDirs.push(homeDir, workDir, extraDir, failureDir);
     const client = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY });
     try {
@@ -3406,9 +3406,9 @@ key = "${titleOAuthRef.key}"
   });
 
   it('serves getTodos from the live session todo state', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-'));
     tempDirs.push(homeDir);
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
     tempDirs.push(workDir);
     const client = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY });
     try {
@@ -3453,9 +3453,9 @@ key = "${titleOAuthRef.key}"
 
   it('serves setTowerMode and getStatus towerMode through the agent scope tower service', async () => {
     vi.stubEnv('XY_CODE_EXPERIMENTAL_TOWER', '1');
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-'));
     tempDirs.push(homeDir);
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
     tempDirs.push(workDir);
     const client = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY });
     try {
@@ -3491,9 +3491,9 @@ key = "${titleOAuthRef.key}"
   it('rejects setTowerMode when the tower feature is unavailable', async () => {
     vi.stubEnv('XY_CODE_EXPERIMENTAL_TOWER', '0');
     vi.stubEnv('XY_CODE_EXPERIMENTAL_FLAG', '0');
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-'));
     tempDirs.push(homeDir);
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
     tempDirs.push(workDir);
     const client = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY });
     try {
@@ -3517,7 +3517,7 @@ key = "${titleOAuthRef.key}"
   it('exposes Session tower mode and status APIs on the v2 harness', async () => {
     vi.stubEnv('XY_CODE_EXPERIMENTAL_TOWER', '1');
     const { harness } = await makeHarness();
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
     tempDirs.push(workDir);
     try {
       const session = await harness.createSession({ workDir });
@@ -3544,7 +3544,7 @@ key = "${titleOAuthRef.key}"
   it('serves the initialized tower status as an engine-rendered text summary', async () => {
     vi.stubEnv('XY_CODE_EXPERIMENTAL_TOWER', '1');
     const { harness } = await makeHarness();
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
     tempDirs.push(workDir);
     try {
       const exec = promisify(execFile);
@@ -3602,8 +3602,8 @@ describe('SDKRpcClientV2 explicit MCP upserts', () => {
 
   it('lands an explicit reconnect and an unpersisted add in the session without leaking into sibling sessions or the project view', async () => {
     vi.stubEnv('XY_CODE_TRUST_WORKSPACE', '1');
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
     tempDirs.push(homeDir, workDir);
     await mkdir(join(workDir, '.xy-code'), { recursive: true });
     await writeFile(
@@ -3641,8 +3641,8 @@ describe('SDKRpcClientV2 explicit MCP upserts', () => {
   });
 
   it('keeps rejecting explicit-config upserts for sessions that carry ephemeral servers', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
     tempDirs.push(homeDir, workDir);
     const client = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY });
     try {
@@ -3669,7 +3669,7 @@ describe('SDKRpcClientV2 explicit MCP upserts', () => {
   });
 
   it('guards a persisted add with the project MCP files a session in a subdirectory loads', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-'));
     tempDirs.push(homeDir);
     const { main } = await gitWorktreeLayout();
     const subdir = join(main, 'src');
@@ -3712,7 +3712,7 @@ describe('SDKRpcClientV2 explicit MCP upserts', () => {
 });
 
 async function gitWorktreeLayout(): Promise<GitWorktreeLayout> {
-  const base = await realpath(await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-repo-')));
+  const base = await realpath(await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-repo-')));
   tempDirs.push(base);
   return createGitWorktree({ main: join(base, 'app'), worktree: join(base, 'app-fix') });
 }
@@ -3720,7 +3720,7 @@ async function gitWorktreeLayout(): Promise<GitWorktreeLayout> {
 describe('SDKRpcClientV2 workspace trust', () => {
   it('reports an untrusted workspace with the project MCP servers it gates', async () => {
     const { harness } = await makeHarness();
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
     tempDirs.push(workDir);
     await writeFile(
       join(workDir, '.mcp.json'),
@@ -3789,7 +3789,7 @@ describe('SDKRpcClientV2 workspace trust', () => {
 
   it('reports project servers that override same-named user entries', async () => {
     const { harness, homeDir } = await makeHarness();
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
     tempDirs.push(workDir);
     await writeFile(
       join(homeDir, 'mcp.json'),
@@ -3836,7 +3836,7 @@ describe('SDKRpcClientV2 workspace trust', () => {
 
   it('reports failed configuration and instruction sources while retaining readable instructions', async () => {
     const { harness } = await makeHarness();
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
     tempDirs.push(workDir);
     await writeFile(join(workDir, '.mcp.json'), '{not json', 'utf-8');
     await writeFile(join(workDir, 'AGENTS.md'), '# Project instructions\n', 'utf-8');
@@ -3866,8 +3866,8 @@ describe('SDKRpcClientV2 workspace trust', () => {
 
   it('discloses additional directories and instruction sources of an untrusted workspace', async () => {
     const { harness } = await makeHarness();
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
-    const outsideDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-outside-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
+    const outsideDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-outside-'));
     tempDirs.push(workDir, outsideDir);
     const insideDir = join(workDir, 'sub');
     await mkdir(insideDir, { recursive: true });
@@ -3882,7 +3882,7 @@ describe('SDKRpcClientV2 workspace trust', () => {
     );
     await writeFile(join(outsideDir, 'AGENTS.md'), '# Demo\n', 'utf-8');
     await symlink(join(outsideDir, 'AGENTS.md'), join(workDir, 'AGENTS.md'), 'file');
-    const outsideSkills = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-skills-'));
+    const outsideSkills = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-skills-'));
     tempDirs.push(outsideSkills);
     await mkdir(join(outsideSkills, 'demo-skill'), { recursive: true });
     await writeFile(
@@ -3930,10 +3930,10 @@ describe('SDKRpcClientV2 workspace trust', () => {
   });
 
   it('resolves trust paths against the bound environment', async () => {
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-trust-local-'));
-    const remoteCwd = await mkdtemp(join(tmpdir(), 'kimi-sdk-trust-remote-'));
-    const remoteHome = await mkdtemp(join(tmpdir(), 'kimi-sdk-trust-remote-home-'));
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-trust-home-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-trust-local-'));
+    const remoteCwd = await mkdtemp(join(tmpdir(), 'xycode-sdk-trust-remote-'));
+    const remoteHome = await mkdtemp(join(tmpdir(), 'xycode-sdk-trust-remote-home-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-trust-home-'));
     const remoteAdditionalDir = join(remoteCwd, 'shared');
     const remoteHomeAdditionalDir = join(remoteHome, 'home-shared');
     tempDirs.push(workDir, remoteCwd, remoteHome, homeDir);
@@ -4003,7 +4003,7 @@ describe('SDKRpcClientV2 workspace trust', () => {
   ])('names the project to trust without a disclosure when %s is asked for', async (_label, options) => {
     const { main, worktree } = await gitWorktreeLayout();
     await writeFile(join(main, '.mcp.json'), JSON.stringify({ mcpServers: { server: { command: 'cmd' } } }), 'utf-8');
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-trust-home-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-trust-home-'));
     tempDirs.push(homeDir);
     await writeFile(join(homeDir, 'config.toml'), '[environments.box]\ncommand = "/usr/bin/false"\nargs = []\ndefaultCwd = "/tmp"\n', 'utf8');
     const client = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY });
@@ -4046,8 +4046,8 @@ describe('SDKRpcClientV2 workspace trust', () => {
 
   it('resolves relative session-only dirs without loading their skills', async () => {
     const { harness } = await makeHarness();
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
-    const additionalDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-additional-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
+    const additionalDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-additional-'));
     tempDirs.push(workDir, additionalDir);
     const skillRoot = join(additionalDir, '.xy-code', 'skills');
     await mkdir(join(skillRoot, 'startup-only'), { recursive: true });
@@ -4075,8 +4075,8 @@ describe('SDKRpcClientV2 workspace trust', () => {
 
   it('points to the scanned agent directory for an effective workspace profile', async () => {
     const { harness } = await makeHarness();
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
-    const outsideDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-agent-source-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
+    const outsideDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-agent-source-'));
     tempDirs.push(workDir, outsideDir);
     await mkdir(join(workDir, '.xy-code', 'agents'), { recursive: true });
     await writeFile(
@@ -4138,7 +4138,7 @@ describe('SDKRpcClientV2 workspace trust', () => {
   });
 
   it('asks about a repository whose local.toml lists the trusted directory it was cloned into', async () => {
-    const home = await realpath(await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-')));
+    const home = await realpath(await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-')));
     tempDirs.push(home);
     const repository = await createGitRepository(join(home, 'app'), {
       files: { '.xy-code/local.toml': '[workspace]\nadditional_dir = [".."]\n' },
@@ -4161,7 +4161,7 @@ describe('SDKRpcClientV2 workspace trust', () => {
     const { main, worktree } = await gitWorktreeLayout();
     const subdir = join(main, 'src');
     await mkdir(subdir);
-    const elsewhere = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+    const elsewhere = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
     tempDirs.push(elsewhere);
     const { engineAccessor } = harness['rpc'] as SDKRpcClientV2;
     try {
@@ -4306,7 +4306,7 @@ describe('SDKRpcClientV2 workspace trust', () => {
   it('answers directory queries at the project root from the view the sessions there run in', async () => {
     const { harness } = await makeHarness();
     const { main, worktree } = await gitWorktreeLayout();
-    const sessionOnly = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-extra-'));
+    const sessionOnly = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-extra-'));
     tempDirs.push(sessionOnly);
     try {
       const session = await harness.createSession({ workDir: main });
@@ -4326,8 +4326,8 @@ describe('SDKRpcClientV2 workspace trust', () => {
   it('adds a directory to the session that asked for it when the session runs in a worktree', async () => {
     const { harness } = await makeHarness();
     const { worktree } = await gitWorktreeLayout();
-    const sessionOnly = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-extra-'));
-    const remembered = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-extra-'));
+    const sessionOnly = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-extra-'));
+    const remembered = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-extra-'));
     tempDirs.push(sessionOnly, remembered);
     try {
       const session = await harness.createSession({ workDir: worktree });
@@ -4434,9 +4434,9 @@ describe('SDKRpcClientV2 workspace trust', () => {
     }
   });
 
-  it('trustWorkspace flips the state and persists the marker in the kimi home', async () => {
+  it('trustWorkspace flips the state and persists the marker in the xycode home', async () => {
     const { harness, homeDir } = await makeHarness();
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
     tempDirs.push(workDir);
     try {
       await harness.trustWorkspace(workDir);
@@ -4463,8 +4463,8 @@ describe('SDKRpcClientV2 workspace MCP servers', () => {
 
   async function setup() {
     vi.stubEnv('XY_CODE_TRUST_WORKSPACE', '1');
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-work-'));
     tempDirs.push(homeDir, workDir);
     await writeFile(join(workDir, '.mcp.json'), JSON.stringify({ mcpServers: { project: server } }), 'utf-8');
     const spawn = vi.spyOn(HostProcessService.prototype, 'spawn');
@@ -4614,7 +4614,7 @@ describe('SDKRpcClientV2 MCP servers of a working directory', () => {
   const cwdServer = fakeMcpServer('cwd', { tools: [{ name: 'get_cwd', reply: { text: { cwd: true } } }] });
 
   async function repository(): Promise<GitWorktreeLayout> {
-    const base = await realpath(await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-repo-')));
+    const base = await realpath(await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-repo-')));
     tempDirs.push(base);
     return createGitWorktree({ main: join(base, 'app'), worktree: join(base, 'app-fix') });
   }
@@ -4627,7 +4627,7 @@ describe('SDKRpcClientV2 MCP servers of a working directory', () => {
   }
 
   async function makeClient(config = ''): Promise<SDKRpcClientV2> {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-'));
     tempDirs.push(homeDir);
     await writeFile(join(homeDir, 'config.toml'), config, 'utf-8');
     return new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY });
@@ -4762,7 +4762,7 @@ describe('SDKRpcClientV2 MCP servers of a working directory', () => {
 
 describe('foldAgentWireReplay', () => {
   it('folds a journal into v1 replay records and the tool store', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-fold-'));
+    const dir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-fold-'));
     tempDirs.push(dir);
     const wirePath = join(dir, 'wire.jsonl');
     const toolCalls = [
@@ -4921,7 +4921,7 @@ describe('foldAgentWireReplay', () => {
   });
 
   it('degrades to an empty fold on a missing journal and tolerates a truncated tail', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-fold-'));
+    const dir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-fold-'));
     tempDirs.push(dir);
     const empty = { replay: [], toolStore: {} };
     await expect(foldAgentWireReplay(join(dir, 'missing.jsonl'))).resolves.toEqual(empty);
@@ -4949,7 +4949,7 @@ describe('foldAgentWireReplay', () => {
   });
 
   it('preserves valid history and reports corrupt records in the middle of a journal', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-fold-'));
+    const dir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-fold-'));
     tempDirs.push(dir);
     const wirePath = join(dir, 'corrupt.jsonl');
     await writeFile(
@@ -4982,7 +4982,7 @@ describe('foldAgentWireReplay', () => {
   });
 
   it('replays how each turn ended, whole or limited to the latest turns', async () => {
-    const dir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-fold-'));
+    const dir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-fold-'));
     tempDirs.push(dir);
     const wirePath = join(dir, 'wire.jsonl');
     const refusal = {
@@ -5138,7 +5138,7 @@ describe('foldAgentWireReplay turn limiting', () => {
   }
 
   async function writeWire(records: readonly Record<string, unknown>[]): Promise<string> {
-    const dir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-fold-limit-'));
+    const dir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-fold-limit-'));
     tempDirs.push(dir);
     const wirePath = join(dir, 'wire.jsonl');
     await writeFile(
@@ -5706,9 +5706,9 @@ describe('foldAgentWireReplay turn limiting', () => {
 
 describe('SDKRpcClientV2 engine telemetry', () => {
   it('forwards engine-side events to the host-supplied telemetry client', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-tel-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-tel-'));
     tempDirs.push(homeDir);
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-tel-work-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-tel-work-'));
     tempDirs.push(workDir);
     const records: TelemetryRecord[] = [];
     const harness = createXYCodeHarness({
@@ -5727,9 +5727,9 @@ describe('SDKRpcClientV2 engine telemetry', () => {
   });
 
   it('honors telemetry = false for engine-side events', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-tel-off-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-tel-off-'));
     tempDirs.push(homeDir);
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-tel-off-work-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-tel-off-work-'));
     tempDirs.push(workDir);
     await writeFile(join(homeDir, 'config.toml'), 'telemetry = false\n', 'utf-8');
     const records: TelemetryRecord[] = [];
@@ -5749,9 +5749,9 @@ describe('SDKRpcClientV2 engine telemetry', () => {
   });
 
   it('emits session_started once per open, with the harness schema and enabled experimental flags', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-tel-flags-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-tel-flags-'));
     tempDirs.push(homeDir);
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-tel-flags-work-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-tel-flags-work-'));
     tempDirs.push(workDir);
     await writeFile(
       join(homeDir, 'config.toml'),
@@ -5810,8 +5810,8 @@ describe('SDKRpcClientV2 engine telemetry', () => {
     { name: 'throws', hook: () => { throw new Error('probe failed'); } },
     { name: 'rejects', hook: () => Promise.reject(new Error('probe failed')) },
   ])('opens the session and still reports session_started when the dynamic properties hook $name', async ({ hook }) => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-tel-hook-'));
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-tel-hook-work-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-tel-hook-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-tel-hook-work-'));
     tempDirs.push(homeDir, workDir);
     const records: TelemetryRecord[] = [];
     const client = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY, telemetry: recordingTelemetry(records) });
@@ -5842,9 +5842,9 @@ describe('SDKRpcClientV2 engine telemetry', () => {
   });
 
   it('keeps forwarding the engine session_started to a direct SDKRpcClientV2 consumer', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-tel-direct-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-tel-direct-'));
     tempDirs.push(homeDir);
-    const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-tel-direct-work-'));
+    const workDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-tel-direct-work-'));
     tempDirs.push(workDir);
     const records: TelemetryRecord[] = [];
     const client = new SDKRpcClientV2({
@@ -5900,8 +5900,8 @@ describe('XYCodeHarness worktrees', () => {
   async function makeWorktreeHarness(
     records?: TelemetryRecord[],
   ): Promise<{ harness: XYCodeHarness; homeDir: string; repo: string }> {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-wt-home-'));
-    const repoDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-wt-repo-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-wt-home-'));
+    const repoDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-wt-repo-'));
     tempDirs.push(homeDir, repoDir);
     await git(repoDir, 'init', '-q', '-b', 'main');
     await git(repoDir, 'config', 'user.email', 'test@example.com');
@@ -5926,8 +5926,8 @@ describe('XYCodeHarness worktrees', () => {
   });
 
   it('emits worktree session_started attributes and forwards setup settlement without path leaks', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-wt-tel-home-'));
-    const repoDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-wt-tel-repo-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-wt-tel-home-'));
+    const repoDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-wt-tel-repo-'));
     tempDirs.push(homeDir, repoDir);
     await git(repoDir, 'init', '-q', '-b', 'main');
     await git(repoDir, 'config', 'user.email', 'test@example.com');
@@ -6169,8 +6169,8 @@ describe('XYCodeHarness worktrees', () => {
   });
 
   it('creates and removes a worktree when [experimental] worktree = true remains in config.toml', async () => {
-    const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-wt-cfg-home-'));
-    const repo = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-wt-cfg-repo-'));
+    const homeDir = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-wt-cfg-home-'));
+    const repo = await mkdtemp(join(tmpdir(), 'xycode-sdk-v2-wt-cfg-repo-'));
     tempDirs.push(homeDir, repo);
     await writeFile(join(homeDir, 'config.toml'), '[experimental]\nworktree = true\n');
     await git(repo, 'init', '-q', '-b', 'main');

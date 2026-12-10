@@ -35,7 +35,7 @@ vi.mock('node:fs/promises', async (importOriginal) => {
 let dir: string;
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'kimi-update-install-lock-'));
+  dir = mkdtempSync(join(tmpdir(), 'xycode-update-install-lock-'));
   vi.stubEnv('XY_CODE_HOME', dir);
   fsMocks.linkError = null;
 });

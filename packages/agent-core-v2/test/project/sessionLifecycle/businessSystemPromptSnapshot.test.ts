@@ -33,8 +33,8 @@ describe('business system prompt session snapshot lifecycle', () => {
   let app: Scope | undefined;
 
   beforeEach(async () => {
-    homeDir = await mkdtemp(join(tmpdir(), 'kimi-biz-snapshot-home-'));
-    workDir = await mkdtemp(join(tmpdir(), 'kimi-biz-snapshot-work-'));
+    homeDir = await mkdtemp(join(tmpdir(), 'xycode-biz-snapshot-home-'));
+    workDir = await mkdtemp(join(tmpdir(), 'xycode-biz-snapshot-work-'));
     await writeFile(
       join(homeDir, 'config.toml'),
       [

@@ -27,9 +27,9 @@ describe('DaemonXYCodeWebApi.getConfig secondary_model', () => {
         envelope({
           providers: {},
           secondary_model: {
-            defaultModel: 'kimi/k2',
+            defaultModel: 'xycode/k2',
             defaultEffort: 'high',
-            models: { 'kimi/k2': '' },
+            models: { 'xycode/k2': '' },
           },
         }),
       ),
@@ -38,9 +38,9 @@ describe('DaemonXYCodeWebApi.getConfig secondary_model', () => {
     const config = await makeApi().getConfig();
 
     expect(config.secondaryModel).toEqual({
-      defaultModel: 'kimi/k2',
+      defaultModel: 'xycode/k2',
       defaultEffort: 'high',
-      models: { 'kimi/k2': '' },
+      models: { 'xycode/k2': '' },
     });
   });
 
@@ -56,21 +56,21 @@ describe('DaemonXYCodeWebApi.getConfig secondary_model', () => {
 describe('DaemonXYCodeWebApi.setConfig secondaryModel', () => {
   it('POSTs the secondary_model wire key and maps the echoed config', async () => {
     const fetchMock = vi.fn().mockResolvedValue(
-      envelope({ providers: {}, secondary_model: { defaultModel: 'kimi/k2', defaultEffort: 'high' } }),
+      envelope({ providers: {}, secondary_model: { defaultModel: 'xycode/k2', defaultEffort: 'high' } }),
     );
     vi.stubGlobal('fetch', fetchMock);
 
     const config = await makeApi().setConfig({
-      secondaryModel: { defaultModel: 'kimi/k2', defaultEffort: 'high' },
+      secondaryModel: { defaultModel: 'xycode/k2', defaultEffort: 'high' },
     });
 
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     expect(url).toBe('http://test.local/api/v1/config');
     expect(init.method).toBe('POST');
     expect(JSON.parse(init.body as string)).toEqual({
-      secondary_model: { defaultModel: 'kimi/k2', defaultEffort: 'high' },
+      secondary_model: { defaultModel: 'xycode/k2', defaultEffort: 'high' },
     });
-    expect(config.secondaryModel).toEqual({ defaultModel: 'kimi/k2', defaultEffort: 'high' });
+    expect(config.secondaryModel).toEqual({ defaultModel: 'xycode/k2', defaultEffort: 'high' });
   });
 
   it('POSTs null to clear the secondary model configuration', async () => {

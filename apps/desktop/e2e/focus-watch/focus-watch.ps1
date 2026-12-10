@@ -35,7 +35,7 @@ public static class FocusWatch {
   [DllImport("user32.dll")] static extern bool GetLayeredWindowAttributes(IntPtr hwnd, out uint key, out byte alpha, out uint flags);
   [DllImport("dwmapi.dll")] static extern int DwmGetWindowAttribute(IntPtr hwnd, int attribute, out int value, int size);
 
-  static readonly Regex Offender = new Regex("electron|kimi", RegexOptions.IgnoreCase);
+  static readonly Regex Offender = new Regex("electron|xycode", RegexOptions.IgnoreCase);
   static readonly Dictionary<uint, string> Names = new Dictionary<uint, string>();
 
   static string NameOf(uint pid) {

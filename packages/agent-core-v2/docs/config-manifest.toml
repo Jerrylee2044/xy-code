@@ -357,9 +357,9 @@ merge_all_available_skills = true
 #   scope: core
 #   hooks: custom fromToml · custom toToml · stripEnv
 #   env:
-#     __kimi_env__.api_key <- XY_CODE_MODEL_API_KEY
-#     __kimi_env__.type <- XY_CODE_MODEL_PROVIDER_TYPE
-#     __kimi_env__.base_url <- XY_CODE_MODEL_BASE_URL
+#     __xycode_env__.api_key <- XY_CODE_MODEL_API_KEY
+#     __xycode_env__.type <- XY_CODE_MODEL_PROVIDER_TYPE
+#     __xycode_env__.base_url <- XY_CODE_MODEL_BASE_URL
 # ##########################################################################
 
 [providers]

@@ -47,7 +47,7 @@ describe('hidden exec-server subcommand', () => {
 
   it('routes exec-server --listen stdio to the handler without the main action', () => {
     const { program, calls } = createExecServerProgram();
-    program.parse(['node', 'kimi', 'exec-server', '--listen', 'stdio']);
+    program.parse(['node', 'xycode', 'exec-server', '--listen', 'stdio']);
     expect(calls).toEqual(['stdio']);
   });
 });

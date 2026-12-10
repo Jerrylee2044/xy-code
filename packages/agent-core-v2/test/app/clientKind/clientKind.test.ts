@@ -128,7 +128,7 @@ describe('bootstrap clientKind declaration', () => {
   function declaredClientKind(platform: string, clientKind?: ClientKind): ClientKind | undefined {
     const host = createScopedTestHost(
       bootstrapSeed({
-        homeDir: '/tmp/kimi-home',
+        homeDir: '/tmp/xycode-home',
         clientIdentity: { productName: 'test', version: '0.0.0', platform },
         args: clientKind === undefined ? {} : { clientKind },
       }),

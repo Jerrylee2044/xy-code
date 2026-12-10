@@ -500,13 +500,13 @@ describe('progressive tool disclosure end-to-end', () => {
     await ctx.untilTurnEnd();
 
     ctx.configure({
-      provider: { type: 'kimi', model: 'no-dynamic-tools' },
+      provider: { type: 'xycode', model: 'no-dynamic-tools' },
       modelCapabilities: { ...DISCLOSURE_CAPABILITIES, dynamically_loaded_tools: false },
     });
     model.script(say('after switch'));
     await ctx.rpc.prompt({ input: [{ type: 'text', text: 'continue after the model switch' }] });
     await ctx.untilTurnEnd();
-    ctx.configure({ provider: { type: 'kimi', model: 'mock-model' }, modelCapabilities: DISCLOSURE_CAPABILITIES });
+    ctx.configure({ provider: { type: 'xycode', model: 'mock-model' }, modelCapabilities: DISCLOSURE_CAPABILITIES });
     model.script(say('dynamic again'));
     await ctx.rpc.prompt({ input: [{ type: 'text', text: 'switch back to dynamic tools' }] });
     await ctx.untilTurnEnd();
@@ -526,7 +526,7 @@ describe('progressive tool disclosure end-to-end', () => {
     await ctx.rpc.setPermission({ mode: 'yolo' });
     expect(ctx.get(IAgentStateService).get(toolSelectKey).initial).toEqual(initialTools);
     expect(ctx.get(IAgentToolRegistryService).resolve(MCP_ALPHA)).toBeUndefined();
-    ctx.configure({ provider: { type: 'kimi', model: 'mock-model' }, modelCapabilities: DISCLOSURE_CAPABILITIES });
+    ctx.configure({ provider: { type: 'xycode', model: 'mock-model' }, modelCapabilities: DISCLOSURE_CAPABILITIES });
     model.script(say('after restore'));
     await ctx.rpc.prompt({ input: [{ type: 'text', text: 'continue after restore' }] });
     await ctx.untilTurnEnd();

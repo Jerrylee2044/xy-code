@@ -45,7 +45,7 @@ beforeEach(async () => {
   mocks.version = '1.3.0';
   mocks.appListeners.clear();
   mocks.processListeners.clear();
-  home = await mkdtemp(join(tmpdir(), 'kimi-launch-home-'));
+  home = await mkdtemp(join(tmpdir(), 'xycode-launch-home-'));
   vi.stubEnv('XY_CODE_HOME', home);
   vi.spyOn(process, 'on').mockImplementation(((event: string, listener: () => void) => {
     mocks.processListeners.set(event, listener);

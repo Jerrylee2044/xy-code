@@ -12,8 +12,8 @@ describe('panel width bound', () => {
     ['collapsed', true, 0],
   ])('reserves only the rendered sidebar when it is %s', (_label, collapsed, reserved) => {
     const store = new Map([
-      ['kimi-web.sidebar-width', String(SIDEBAR)],
-      ['kimi-web.sidebar-collapsed', String(collapsed)],
+      ['xycode-web.sidebar-width', String(SIDEBAR)],
+      ['xycode-web.sidebar-collapsed', String(collapsed)],
     ]);
     vi.stubGlobal('localStorage', {
       getItem: (key: string) => store.get(key) ?? null,

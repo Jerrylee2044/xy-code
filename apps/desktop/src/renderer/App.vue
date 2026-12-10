@@ -1326,7 +1326,7 @@ provide(OpenMarkdownImageKey, ({ src, alt, originImg }) =>
   onOpenMedia({ media: { kind: 'image', url: src, name: alt }, originImg }),
 );
 
-const TERMINAL_HEIGHT_KEY = 'kimi-web.terminal-panel-height';
+const TERMINAL_HEIGHT_KEY = 'xycode-web.terminal-panel-height';
 const TERMINAL_DEFAULT_HEIGHT = 260;
 const TERMINAL_MIN = 120;
 const viewportHeight = ref(window.innerHeight);

@@ -4,7 +4,7 @@ import zh from './locales/zh';
 
 export const messages = { en, zh };
 
-const LOCALE_STORAGE_KEY = 'kimi-locale';
+const LOCALE_STORAGE_KEY = 'xycode-locale';
 
 export function detect(): 'en' | 'zh' {
   let stored: string | null = null;

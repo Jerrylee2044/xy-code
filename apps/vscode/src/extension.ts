@@ -14,8 +14,8 @@ import { activateExtensionTelemetry, deactivateExtensionTelemetry } from "./tele
 let outputChannel: vscode.OutputChannel | undefined;
 let provider: XYCodeWebviewProvider | undefined;
 
-const LEGACY_REAUTH_NOTICE_KEY = "kimi.legacyMigration.reauthNotice.v1";
-const LEGACY_WARNING_NOTICE_KEY = "kimi.legacyMigration.warningNotice.v1";
+const LEGACY_REAUTH_NOTICE_KEY = "xycode.legacyMigration.reauthNotice.v1";
+const LEGACY_WARNING_NOTICE_KEY = "xycode.legacyMigration.warningNotice.v1";
 
 export async function activate(context: vscode.ExtensionContext): Promise<void> {
   outputChannel = vscode.window.createOutputChannel("XY Code");
@@ -40,7 +40,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
   }
 
   context.subscriptions.push(
-    vscode.workspace.registerTextDocumentContentProvider("kimi-baseline", {
+    vscode.workspace.registerTextDocumentContentProvider("xycode-baseline", {
       provideTextDocumentContent: async (uri) => {
         const sessionId = new URLSearchParams(uri.query).get("sessionId");
         if (!sessionId || !provider) return "";
@@ -67,7 +67,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
           .catch((error) => logError("Unable to update session permission", error));
       }
     }),
-    vscode.window.registerWebviewViewProvider("kimi.webview", provider, {
+    vscode.window.registerWebviewViewProvider("xycode.webview", provider, {
       webviewOptions: { retainContextWhenHidden: true },
     }),
   );
@@ -76,7 +76,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     targetHome: provider.harness.homeDir,
     workspaceRoot: vscode.workspace.workspaceFolders?.[0]?.uri.fsPath,
     legacyEnvironmentVariables: vscode.workspace
-      .getConfiguration("kimi")
+      .getConfiguration("xycode")
       .get<unknown>("environmentVariables"),
   });
   let migrationInFlight: Promise<void> | undefined;
@@ -89,44 +89,44 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
   };
 
   const commands: Record<string, () => void | Promise<void>> = {
-    "kimi.clearAllState": async () => {
-      await context.globalState.update("kimi.config", undefined);
-      await context.globalState.update("kimi.mcpServers", undefined);
-      await context.workspaceState.update("kimi.mcpEnabled", undefined);
+    "xycode.clearAllState": async () => {
+      await context.globalState.update("xycode.config", undefined);
+      await context.globalState.update("xycode.mcpServers", undefined);
+      await context.workspaceState.update("xycode.mcpEnabled", undefined);
       await vscode.window.showInformationMessage("XY Code: Extension UI state cleared.");
     },
-    "kimi.openInTab": () => {
+    "xycode.openInTab": () => {
       provider?.createPanel();
     },
-    "kimi.openInSideBar": async () => {
-      await vscode.commands.executeCommand("kimi.webview.focus");
+    "xycode.openInSideBar": async () => {
+      await vscode.commands.executeCommand("xycode.webview.focus");
     },
-    "kimi.focusInput": async () => {
-      await vscode.commands.executeCommand("kimi.webview.focus");
+    "xycode.focusInput": async () => {
+      await vscode.commands.executeCommand("xycode.webview.focus");
       provider?.broadcast(Events.FocusInput, {});
     },
-    "kimi.insertMention": async () => {
+    "xycode.insertMention": async () => {
       const editor = vscode.window.activeTextEditor;
       if (!editor) {
         await vscode.window.showWarningMessage("No active editor");
         return;
       }
-      await vscode.commands.executeCommand("kimi.webview.focus");
+      await vscode.commands.executeCommand("xycode.webview.focus");
       if (!(await provider?.insertEditorMention(editor.document.uri, editor.selection))) {
         await vscode.window.showWarningMessage("The active file is outside the selected working directory.");
       }
     },
-    "kimi.newConversation": async () => {
-      await vscode.commands.executeCommand("kimi.webview.focus");
+    "xycode.newConversation": async () => {
+      await vscode.commands.executeCommand("xycode.webview.focus");
       provider?.broadcast(Events.NewConversation, {});
     },
-    "kimi.showLogs": () => outputChannel?.show(),
-    "kimi.resetXYCode": () => provider?.resetAllWebviews(),
-    "kimi.logout": async () => {
-      await vscode.commands.executeCommand("kimi.webview.focus");
+    "xycode.showLogs": () => outputChannel?.show(),
+    "xycode.resetXYCode": () => provider?.resetAllWebviews(),
+    "xycode.logout": async () => {
+      await vscode.commands.executeCommand("xycode.webview.focus");
       await vscode.window.showInformationMessage("Use the logout button in XY Code settings.");
     },
-    "kimi.migrateLegacyData": () => runMigration(true),
+    "xycode.migrateLegacyData": () => runMigration(true),
   };
 
   for (const [id, handler] of Object.entries(commands)) {

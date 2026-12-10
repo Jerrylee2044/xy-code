@@ -10,7 +10,7 @@
 # server binds inside the container only, so this workflow can run alongside the
 # docker-compose.yml server that publishes host port 7878.
 
-ARG BASE_IMAGE=kimi-server:dev
+ARG BASE_IMAGE=xycode-server:dev
 FROM ${BASE_IMAGE}
 
 ENV XY_CODE_HOME=/data/docker-e2e/xy-code-home \

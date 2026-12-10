@@ -108,13 +108,13 @@ export function consumePendingStableImport(
   const marker = consumeImportMarker(userDataDir);
   if (marker === null) return;
   if (isStableAppRunning(run)) {
-    logger.warn('[kimi-desktop] stable UI-settings import skipped: the stable app is running (marker consumed)');
+    logger.warn('[xycode-desktop] stable UI-settings import skipped: the stable app is running (marker consumed)');
     return;
   }
   const outcome = performStableSettingsImport(userDataDir, marker.sourceDir);
   if (outcome.ok) {
-    logger.info(`[kimi-desktop] imported UI settings from the stable app (backup=${outcome.backedUp ? 'leveldb.bak' : 'none'})`);
+    logger.info(`[xycode-desktop] imported UI settings from the stable app (backup=${outcome.backedUp ? 'leveldb.bak' : 'none'})`);
   } else {
-    logger.warn(`[kimi-desktop] stable UI-settings import failed: ${outcome.error ?? 'unknown error'}`);
+    logger.warn(`[xycode-desktop] stable UI-settings import failed: ${outcome.error ?? 'unknown error'}`);
   }
 }

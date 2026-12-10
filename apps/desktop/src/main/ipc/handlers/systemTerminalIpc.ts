@@ -58,11 +58,11 @@ function rendererLogSource(sender: WebContents): string | undefined {
 export function registerSystemTerminalIpc(): void {
   ipcMain.handle(IPC.openExternal, (_event, url: string) => {
     if (!isHttpUrl(url)) {
-      log.error(`[kimi-desktop] openExternal rejected non-http(s) url: ${redactUrlForLog(url)}`);
+      log.error(`[xycode-desktop] openExternal rejected non-http(s) url: ${redactUrlForLog(url)}`);
       throw new Error('openExternal only allows http(s) URLs');
     }
     return shell.openExternal(url).catch((error: unknown) => {
-      log.error(`[kimi-desktop] openExternal failed: ${redactUrlForLog(url)}`, error);
+      log.error(`[xycode-desktop] openExternal failed: ${redactUrlForLog(url)}`, error);
       throw error;
     });
   });

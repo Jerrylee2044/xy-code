@@ -1126,7 +1126,7 @@ describe('session continuation', () => {
     const h = await boot();
     const { warningsStore } = await import('../src/stores/warnings');
     const store = warningsStore();
-    const diagnostic = { message: 'Skipping untrusted managed file /etc/kimi/code/policy.toml' };
+    const diagnostic = { message: 'Skipping untrusted managed file /etc/xycode/code/policy.toml' };
 
     h.event('__global__', {
       type: 'configChanged',

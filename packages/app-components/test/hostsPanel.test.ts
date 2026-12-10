@@ -161,8 +161,8 @@ async function openRowEditor(index = 0): Promise<void> {
 
 describe('HostTestResult', () => {
   it.each([
-    ['executor_not_found', '.etr-install-command', 'curl -fsSL https://code.kimi.com/xy-code/install.sh | bash'],
-    ['executor_outdated', '.etr-update-command', 'kimi upgrade'],
+    ['executor_not_found', '.etr-install-command', 'curl -fsSL https://code.xycode.com/xy-code/install.sh | bash'],
+    ['executor_outdated', '.etr-update-command', 'xycode upgrade'],
   ] as const)('copies the recovery command for %s', async (failure, selector, command) => {
     const writeText = vi.fn(async () => undefined);
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
@@ -259,7 +259,7 @@ describe('HostsPanel', () => {
 
   it('renames a host without testing it, and omits the name when an unnamed host is unchanged', async () => {
     const { save, test } = mountPanel({
-      hosts: [sshHost('devbox', { host: 'old.example.test', remoteBin: '/opt/kimi' }), sshHost('other')],
+      hosts: [sshHost('devbox', { host: 'old.example.test', remoteBin: '/opt/xycode' }), sshHost('other')],
     });
     await openRowEditor();
     saveButton().click();
@@ -276,7 +276,7 @@ describe('HostsPanel', () => {
     await vi.waitFor(() => expect(save).toHaveBeenCalledTimes(2));
 
     expect(test).not.toHaveBeenCalled();
-    expect(save).toHaveBeenLastCalledWith('devbox', { name: 'Build box', host: 'old.example.test', remoteBin: '/opt/kimi' });
+    expect(save).toHaveBeenLastCalledWith('devbox', { name: 'Build box', host: 'old.example.test', remoteBin: '/opt/xycode' });
     await flush();
     expect(host.querySelector('.re-row-name')?.textContent).toContain('Build box');
   });
@@ -878,7 +878,7 @@ describe('HostsPanel connection test steps', () => {
   it('shows the failure itself without a step list', async () => {
     const test = vi.fn<() => Promise<AppHostTestResult>>()
       .mockResolvedValueOnce(failedTest('ssh failed', 'authentication_failed'))
-      .mockResolvedValueOnce(failedTest('kimi: not found', 'executor_not_found'));
+      .mockResolvedValueOnce(failedTest('xycode: not found', 'executor_not_found'));
     mountPanel({ test });
     await openDraft();
 
