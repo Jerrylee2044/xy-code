@@ -206,16 +206,16 @@ await test('a new task skips a complete release but resumes a partial release', 
     ref: 'refs/heads/main',
     sha: 'c',
     greenShas: ['c'],
-    canaryReleases: [{ tag: `@moonshot-ai/xy-code@${CANARY}`, isComplete: true }],
+    canaryReleases: [{ tag: `@xy-code/xy-code@${CANARY}`, isComplete: true }],
   };
   assert.deepEqual(selectCanaryCommit(input), {
     sha: 'c',
     skip: true,
-    reason: `c already has @moonshot-ai/xy-code@${CANARY}`,
+    reason: `c already has @xy-code/xy-code@${CANARY}`,
   });
   assert.deepEqual(selectCanaryCommit({
     ...input,
-    canaryReleases: [{ tag: `@moonshot-ai/xy-code@${CANARY}`, isComplete: false }],
+    canaryReleases: [{ tag: `@xy-code/xy-code@${CANARY}`, isComplete: false }],
   }), {
     sha: 'c',
     skip: false,

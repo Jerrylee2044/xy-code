@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import { createTestLoop as createLoop } from './core/factory';
-import { createUserMessage, extractText, type ToolMessage } from '@moonshot-ai/core/llm/message';
-import type { LoopEmitted } from '@moonshot-ai/core/loop/index';
-import { batch, call, held, say, type Step } from '@moonshot-ai/testkit/model';
+import { createUserMessage, extractText, type ToolMessage } from '@xy-code/core/llm/message';
+import type { LoopEmitted } from '@xy-code/core/loop/index';
+import { batch, call, held, say, type Step } from '@xy-code/testkit/model';
 import { testkitRequester, useTestkitModels } from '../../harness';
 import { textToolContent, type ToolReturn } from '#/tool/executor';
 import { executorFrom } from './core/executor';

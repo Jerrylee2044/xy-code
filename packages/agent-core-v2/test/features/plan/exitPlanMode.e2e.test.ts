@@ -34,7 +34,7 @@ import { IBlobStore } from '#/persistence/interface/blobStore';
 import { IHostEnvironment } from '#/os/interface/hostEnvironment';
 import { IHostFileSystem } from '#/os/interface/hostFileSystem';
 import { MAIN_AGENT_ID } from '#/session/agentLifecycle/agentLifecycle';
-import type { ToolCall } from '@moonshot-ai/core/llm/message';
+import type { ToolCall } from '@xy-code/core/llm/message';
 import { memoryOutputStore } from '#/tool/executor';
 import { renderToolResultForModel } from '#/agent/contextMemory/toolResultRender';
 import type { BeforeExecuteDecision } from '#/agent/toolExecutor/toolHooks';

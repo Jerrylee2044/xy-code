@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Button, Icon, IconButton, Tooltip } from '@moonshot-ai/app-ui';
-import { isMacosDesktop } from '@moonshot-ai/app-core/lib';
-import { useKimiWebClient } from '@moonshot-ai/app-client/client';
-import type { SessionAdminBatchDirection, SessionAdminStatusFilter } from '@moonshot-ai/app-client/client';
+import { Button, Icon, IconButton, Tooltip } from '@xy-code/app-ui';
+import { isMacosDesktop } from '@xy-code/app-core/lib';
+import { useKimiWebClient } from '@xy-code/app-client/client';
+import type { SessionAdminBatchDirection, SessionAdminStatusFilter } from '@xy-code/app-client/client';
 import FilterSelect from './FilterSelect.vue';
 import MultiSelectMenu from './MultiSelectMenu.vue';
 import SessionAdminTable from './SessionAdminTable.vue';

@@ -1,14 +1,14 @@
 import { Command } from 'commander';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { KIMI_REGION_PROFILES, OAuthAccessDeniedError } from '@moonshot-ai/xy-code-oauth';
+import { KIMI_REGION_PROFILES, OAuthAccessDeniedError } from '@xy-code/xy-code-oauth';
 
 const mockLogin = vi.fn();
 const mockGetAccountProfile = vi.fn();
 
-vi.mock('@moonshot-ai/xy-code-sdk', async () => {
-  const actual = await vi.importActual<typeof import('@moonshot-ai/xy-code-sdk')>(
-    '@moonshot-ai/xy-code-sdk',
+vi.mock('@xy-code/xy-code-sdk', async () => {
+  const actual = await vi.importActual<typeof import('@xy-code/xy-code-sdk')>(
+    '@xy-code/xy-code-sdk',
   );
   return {
     ...actual,
@@ -23,9 +23,9 @@ vi.mock('@moonshot-ai/xy-code-sdk', async () => {
   };
 });
 
-vi.mock('@moonshot-ai/kimi-telemetry', async () => {
-  const actual = await vi.importActual<typeof import('@moonshot-ai/kimi-telemetry')>(
-    '@moonshot-ai/kimi-telemetry',
+vi.mock('@xy-code/telemetry', async () => {
+  const actual = await vi.importActual<typeof import('@xy-code/telemetry')>(
+    '@xy-code/telemetry',
   );
   return {
     ...actual,
@@ -40,8 +40,8 @@ vi.mock('#/cli/headless-exit', () => ({
   finalizeHeadlessRun: vi.fn(async () => undefined),
 }));
 
-import { createKimiHarness, type ManagedWorkspace } from '@moonshot-ai/xy-code-sdk';
-import { flushTelemetry, initializeTelemetry } from '@moonshot-ai/kimi-telemetry';
+import { createKimiHarness, type ManagedWorkspace } from '@xy-code/xy-code-sdk';
+import { flushTelemetry, initializeTelemetry } from '@xy-code/telemetry';
 
 import { finalizeHeadlessRun } from '#/cli/headless-exit';
 import { registerLoginCommand } from '#/cli/sub/login';

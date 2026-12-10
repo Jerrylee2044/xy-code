@@ -1,19 +1,19 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, ref, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
+import { createKimiI18n } from '@xy-code/app-i18n';
 import { useSelectionQuoteBubble } from '../../app-client/src/composables/useSelectionQuoteBubble';
 import SelectionActionBubble from '../src/chat/SelectionActionBubble.vue';
 
 const keyMocks = vi.hoisted(() => ({ apple: null as boolean | null, sendWithModifier: false }));
 
-vi.mock('@moonshot-ai/app-core/lib', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/app-core/lib')>();
+vi.mock('@xy-code/app-core/lib', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@xy-code/app-core/lib')>();
   return { ...actual, isApplePlatform: () => keyMocks.apple ?? actual.isApplePlatform() };
 });
 
-vi.mock('@moonshot-ai/app-client/contracts', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/app-client/contracts')>();
+vi.mock('@xy-code/app-client/contracts', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@xy-code/app-client/contracts')>();
   return {
     ...actual,
     resolveComposerBinding: ((name, ctx) =>

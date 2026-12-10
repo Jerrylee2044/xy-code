@@ -24,7 +24,7 @@ for (const pkg of plan.packages) {
     throw new Error(`Release plan no longer matches ${pkg.path}`);
   }
 }
-const cli = plan.packages.find((entry) => entry.name === '@moonshot-ai/xy-code');
+const cli = plan.packages.find((entry) => entry.name === '@xy-code/xy-code');
 if (command === 'check-cli-retry') {
   const tag = process.env.RELEASE_TAG;
   if (!cli || tag !== `${cli.name}@${cli.version}`) throw new Error('CLI tag does not match the release plan');

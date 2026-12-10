@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
-import { say } from '@moonshot-ai/testkit/model';
-import type { LoopEmitted } from '@moonshot-ai/core/loop/index';
+import { say } from '@xy-code/testkit/model';
+import type { LoopEmitted } from '@xy-code/core/loop/index';
 import { appendContext } from '../../agent/contextMemory/stubs';
 import { CoreLoopEvent } from '#/agent/loop/coreLoopEvent';
 import { IAgentScopeContext, makeAgentScopeContext } from '#/agent/scopeContext/scopeContext';

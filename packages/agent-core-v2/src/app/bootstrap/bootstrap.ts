@@ -3,7 +3,7 @@ import { homedir } from 'node:os';
 
 import { join } from 'pathe';
 
-import type { KimiHostIdentity } from '@moonshot-ai/xy-code-oauth';
+import type { KimiHostIdentity } from '@xy-code/xy-code-oauth';
 
 import { SyncDescriptor } from '#/_base/di/descriptors';
 import { createDecorator, type ServiceIdentifier } from '#/_base/di/instantiation';

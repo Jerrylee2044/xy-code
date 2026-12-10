@@ -1,6 +1,6 @@
 import { createDecorator, type ServiceIdentifier } from '#/_base/di/instantiation';
 import { type FlagDefinitionInput, registerFlagDefinition } from '#/app/flag/flagRegistry';
-import type { ResponseFormat } from '@moonshot-ai/core/llm/request';
+import type { ResponseFormat } from '@xy-code/core/llm/request';
 
 export const PROMPT_PREDICTION_FLAG_ID = 'prompt_prediction';
 export const PROMPT_PREDICTION_FLAG_ENV = 'XY_CODE_EXPERIMENTAL_PROMPT_PREDICTION';

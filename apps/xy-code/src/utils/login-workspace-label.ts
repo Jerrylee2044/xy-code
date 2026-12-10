@@ -1,4 +1,4 @@
-import type { ManagedAccountProfile } from '@moonshot-ai/xy-code-sdk';
+import type { ManagedAccountProfile } from '@xy-code/xy-code-sdk';
 
 export function formatManagedLoginSuccessLabel(
   profile:

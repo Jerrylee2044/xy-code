@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, reactive, type App } from 'vue';
 import { afterEach, describe, expect, it } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import type { ConversationStatus } from '@moonshot-ai/app-core/client/types';
+import { createKimiI18n } from '@xy-code/app-i18n';
+import type { ConversationStatus } from '@xy-code/app-core/client/types';
 
 import StatusPanel from '../src/chat/StatusPanel.vue';
 

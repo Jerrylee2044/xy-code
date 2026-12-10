@@ -1,8 +1,8 @@
-# @moonshot-ai/xy-code
+# @xy-code/xy-code
 
 > The Starting Point for Next-Gen Agents
 
-[![npm](https://img.shields.io/npm/v/@moonshot-ai/xy-code)](https://www.npmjs.com/package/@moonshot-ai/xy-code) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)  [![Docs](https://img.shields.io/badge/docs-online-blue)](https://jerrylee2044.github.io/xy-code/en/)
+[![npm](https://img.shields.io/npm/v/@xy-code/xy-code)](https://www.npmjs.com/package/@xy-code/xy-code) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)  [![Docs](https://img.shields.io/badge/docs-online-blue)](https://jerrylee2044.github.io/xy-code/en/)
 
 ## What is XY Code CLI
 
@@ -37,13 +37,13 @@ xycode --version
 If you prefer npm, use Node.js 22.19.0 or later:
 
 ```sh
-npm install -g @moonshot-ai/xy-code
+npm install -g @xy-code/xy-code
 ```
 
 Or with pnpm:
 
 ```sh
-pnpm add -g @moonshot-ai/xy-code
+pnpm add -g @xy-code/xy-code
 ```
 
 For upgrade and uninstall instructions, see the [Getting Started guide](https://jerrylee2044.github.io/xy-code/en/guides/getting-started).

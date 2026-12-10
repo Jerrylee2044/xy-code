@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { computed, inject, nextTick, onUnmounted, provide, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Markdown } from '@moonshot-ai/app-markdown';
-import type { FileData, FilePreviewRequest } from '@moonshot-ai/app-core/client/types';
-import { copyTextToClipboard, pathDirname, resolveRelativePath } from '@moonshot-ai/app-core/lib';
-import { MAX_HIGHLIGHT_CHARS, FILE_PREVIEW_MAX_BYTES } from '@moonshot-ai/app-core/client';
-import { OpenFileLinkKey, ResolveImageKey } from '@moonshot-ai/app-core/contracts';
-import { OpenInServiceKey, OpenWithDefaultAppKey } from '@moonshot-ai/app-client/contracts';
-import { useWarningsStore, workspacesStore } from '@moonshot-ai/app-client/stores';
-import { isOfficeDocumentPath } from '@moonshot-ai/app-core/preview';
-import { Button, Icon, IconButton, Menu, MenuItem, PanelHeader, SegmentedControl, Spinner } from '@moonshot-ai/app-ui';
+import { Markdown } from '@xy-code/app-markdown';
+import type { FileData, FilePreviewRequest } from '@xy-code/app-core/client/types';
+import { copyTextToClipboard, pathDirname, resolveRelativePath } from '@xy-code/app-core/lib';
+import { MAX_HIGHLIGHT_CHARS, FILE_PREVIEW_MAX_BYTES } from '@xy-code/app-core/client';
+import { OpenFileLinkKey, ResolveImageKey } from '@xy-code/app-core/contracts';
+import { OpenInServiceKey, OpenWithDefaultAppKey } from '@xy-code/app-client/contracts';
+import { useWarningsStore, workspacesStore } from '@xy-code/app-client/stores';
+import { isOfficeDocumentPath } from '@xy-code/app-core/preview';
+import { Button, Icon, IconButton, Menu, MenuItem, PanelHeader, SegmentedControl, Spinner } from '@xy-code/app-ui';
 import { stripLeadingSlash } from './lib/displayPath';
 import HighlightedCode from './HighlightedCode.vue';
 import HtmlOpenActions from './HtmlOpenActions.vue';

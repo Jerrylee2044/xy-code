@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Button, Icon, IconButton, Kbd } from '@moonshot-ai/app-ui';
-import { bindingKeyNames, formatShortcutText, hasDesktopBridge, isApplePlatform } from '@moonshot-ai/app-core/lib';
+import { Button, Icon, IconButton, Kbd } from '@xy-code/app-ui';
+import { bindingKeyNames, formatShortcutText, hasDesktopBridge, isApplePlatform } from '@xy-code/app-core/lib';
 import {
   bindingFromEvent,
   findConflict,
@@ -320,7 +320,7 @@ onUnmounted(() => {
   </div>
 </template>
 
-<style scoped src="@moonshot-ai/app-components/settings-common.css"></style>
+<style scoped src="@xy-code/app-components/settings-common.css"></style>
 
 <style scoped>
 .sc-panel {

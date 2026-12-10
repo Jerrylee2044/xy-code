@@ -1,8 +1,8 @@
 ---
-"@moonshot-ai/xy-code-oauth": patch
-"@moonshot-ai/agent-core-v2": patch
-"@moonshot-ai/kap-server": patch
-"@moonshot-ai/xy-code": patch
+"@xy-code/xy-code-oauth": patch
+"@xy-code/agent-core-v2": patch
+"@xy-code/kap-server": patch
+"@xy-code/xy-code": patch
 "xy-code-app": patch
 "xy-code": patch
 ---

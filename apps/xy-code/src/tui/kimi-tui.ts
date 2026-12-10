@@ -3,14 +3,14 @@ import { writeFileSync } from 'node:fs';
 import { unlink } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import type { DeviceAuthorization } from '@moonshot-ai/xy-code-oauth';
+import type { DeviceAuthorization } from '@xy-code/xy-code-oauth';
 import {
   BUSINESS_MEMBERSHIP_REVOKED_MESSAGE,
   ErrorCodes,
   isKimiError,
   log,
   sameDir,
-} from '@moonshot-ai/xy-code-sdk/lite';
+} from '@xy-code/xy-code-sdk/lite';
 import type {
   ApprovalRequest,
   ApprovalResponse,
@@ -30,9 +30,9 @@ import type {
   TurnStartedEvent,
   Unsubscribe,
   WorkspaceTrustInfo,
-} from '@moonshot-ai/xy-code-sdk';
-import { isTelemetryDisabledByEnv } from '@moonshot-ai/kimi-telemetry';
-import type { MigrationPlan } from '@moonshot-ai/migration-legacy';
+} from '@xy-code/xy-code-sdk';
+import { isTelemetryDisabledByEnv } from '@xy-code/telemetry';
+import type { MigrationPlan } from '@xy-code/migration-legacy';
 import {
   deleteAllKittyImages,
   type Component,
@@ -43,7 +43,7 @@ import {
   matchesKey,
   Spacer,
   TuiAltScreen,
-} from '@moonshot-ai/pi-tui';
+} from '@xy-code/pi-tui';
 
 import { resolveAdditionalDirs, resolveLaunchPaths } from '#/cli/launch-paths';
 import type { CLIOptions } from '#/cli/options';

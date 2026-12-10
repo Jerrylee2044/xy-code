@@ -7,7 +7,7 @@ import { ISessionTokenCountingService } from '#/features/tokenCounting/session/s
 import { IAgentLoopService } from '#/agent/loop/loop';
 import { tryAgentContextOf } from '#/agent/scopeContext/scopeContext';
 import { isProviderRateLimitError } from '#/features/providerCatalog/catalog/errors';
-import { type TokenUsage } from '@moonshot-ai/core/llm/usage';
+import { type TokenUsage } from '@xy-code/core/llm/usage';
 import { ITelemetryService } from '#/app/telemetry/telemetry';
 import type { SubagentCreatedEvent } from '#/app/telemetry/events';
 import { Event2, registerEvent2Class } from '#/app/event/event2';

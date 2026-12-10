@@ -3,7 +3,7 @@ import {
   ackPlanPending,
   foldDaemonPlanMode,
   markPlanPending,
-} from '@moonshot-ai/app-core/lib';
+} from '@xy-code/app-core/lib';
 
 describe('planMode pending marks', () => {
   function state() {

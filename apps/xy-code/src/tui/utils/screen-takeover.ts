@@ -1,5 +1,5 @@
-import type { Component, TUI } from '@moonshot-ai/pi-tui';
-import { TuiAltScreen } from '@moonshot-ai/pi-tui';
+import type { Component, TUI } from '@xy-code/pi-tui';
+import { TuiAltScreen } from '@xy-code/pi-tui';
 
 export type ScreenTakeover =
   | { readonly kind: 'children'; readonly children: readonly Component[] }

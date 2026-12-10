@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { OAuthConnectionError, OAuthUnauthorizedError } from '@moonshot-ai/xy-code-oauth';
-import { createKimiServices, serviceError, type KimiServices } from '@moonshot-ai/testkit/services';
+import { OAuthConnectionError, OAuthUnauthorizedError } from '@xy-code/xy-code-oauth';
+import { createKimiServices, serviceError, type KimiServices } from '@xy-code/testkit/services';
 
 import { DisposableStore, type IDisposable } from '#/_base/di/lifecycle';
 import { type IAgentScopeHandle } from '#/_base/di/scope';

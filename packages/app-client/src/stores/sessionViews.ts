@@ -1,6 +1,6 @@
 import { computed, ref } from 'vue';
 import { defineStore } from 'pinia';
-import type { AppSession } from '@moonshot-ai/app-core/api';
+import type { AppSession } from '@xy-code/app-core/api';
 import {
   basename,
   filterListedSessions,
@@ -13,11 +13,11 @@ import {
   saveUnread,
   sessionDisplayStatus,
   sessionEnvironmentTag,
-} from '@moonshot-ai/app-core/lib';
-import type { PinnedEntry, Session, WorkspaceGroup } from '@moonshot-ai/app-core/client/types';
-import { createSessionRowMemo, createWorkspaceGroupMemo } from '@moonshot-ai/app-core/client';
-import { useHostProfile } from '@moonshot-ai/app-core/composables';
-import type { Translator } from '@moonshot-ai/app-core/contracts';
+} from '@xy-code/app-core/lib';
+import type { PinnedEntry, Session, WorkspaceGroup } from '@xy-code/app-core/client/types';
+import { createSessionRowMemo, createWorkspaceGroupMemo } from '@xy-code/app-core/client';
+import { useHostProfile } from '@xy-code/app-core/composables';
+import type { Translator } from '@xy-code/app-core/contracts';
 import { t } from '../client/deps';
 import { clientPinia } from './pinia';
 import { approvalsStore } from './approvals';

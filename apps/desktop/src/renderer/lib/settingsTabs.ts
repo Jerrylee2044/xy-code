@@ -1,4 +1,4 @@
-import type { IconName } from '@moonshot-ai/app-ui/icons';
+import type { IconName } from '@xy-code/app-ui/icons';
 
 export type SettingsTab =
   | 'general'

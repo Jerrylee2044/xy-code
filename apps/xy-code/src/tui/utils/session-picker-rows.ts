@@ -1,4 +1,4 @@
-import type { SessionSummary } from '@moonshot-ai/xy-code-sdk';
+import type { SessionSummary } from '@xy-code/xy-code-sdk';
 
 import type { SessionRow } from '#/tui/components/dialogs/session-picker';
 import type { SessionLocationTag } from '#/tui/utils/session-location';

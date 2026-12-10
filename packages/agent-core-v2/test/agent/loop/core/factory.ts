@@ -1,7 +1,7 @@
-import { createLoopHookRegistry, type LoopHookRegistry } from '@moonshot-ai/core/hook/loop/registry';
-import type { HookRegistration } from '@moonshot-ai/core/hook/registry';
-import type { LoopHooks } from '@moonshot-ai/core/loop/contract/hook';
-import { createLoop, type CreateLoopOptions, type Loop } from '@moonshot-ai/core/loop/index';
+import { createLoopHookRegistry, type LoopHookRegistry } from '@xy-code/core/hook/loop/registry';
+import type { HookRegistration } from '@xy-code/core/hook/registry';
+import type { LoopHooks } from '@xy-code/core/loop/contract/hook';
+import { createLoop, type CreateLoopOptions, type Loop } from '@xy-code/core/loop/index';
 
 type TestLoopOptions = Omit<CreateLoopOptions, 'hook'> & {
   readonly hook?: CreateLoopOptions['hook'];

@@ -2,7 +2,7 @@
 import { createApp, defineComponent, h, nextTick, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('@moonshot-ai/app-markdown', async () => {
+vi.mock('@xy-code/app-markdown', async () => {
   const vue = await import('vue');
   return {
     Markdown: vue.defineComponent({ name: 'Markdown', setup: () => () => vue.h('div') }),
@@ -20,13 +20,13 @@ vi.mock('vue-i18n', async (importActual) => {
   };
 });
 
-import { SwarmTool } from '@moonshot-ai/app-components';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
-import { ResolveSwarmMembersKey } from '@moonshot-ai/app-client/contracts';
-import { panelApiKey, type PanelApi } from '@moonshot-ai/app-client/panel';
-import { useAppearance } from '@moonshot-ai/app-core/composables';
-import type { ToolCall } from '@moonshot-ai/app-core/client/types';
-import type { SwarmMember } from '@moonshot-ai/app-core/client';
+import { SwarmTool } from '@xy-code/app-components';
+import { IconResolverKey } from '@xy-code/app-ui';
+import { ResolveSwarmMembersKey } from '@xy-code/app-client/contracts';
+import { panelApiKey, type PanelApi } from '@xy-code/app-client/panel';
+import { useAppearance } from '@xy-code/app-core/composables';
+import type { ToolCall } from '@xy-code/app-core/client/types';
+import type { SwarmMember } from '@xy-code/app-core/client';
 
 const tool = {
   id: 'call_swarm',

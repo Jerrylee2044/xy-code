@@ -1,5 +1,5 @@
 import type { ContextMessage } from '#/agent/contextMemory/types';
-import type { Message } from '@moonshot-ai/core/llm/message';
+import type { Message } from '@xy-code/core/llm/message';
 import {
   project,
   projectStrict,

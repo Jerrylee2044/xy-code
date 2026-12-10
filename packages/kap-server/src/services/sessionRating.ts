@@ -1,5 +1,5 @@
-import { IBootstrapService, type Scope } from '@moonshot-ai/agent-core-v2';
-import { SESSION_RATING_PREVIEW_ENV, SessionRatingHost } from '@moonshot-ai/xy-code-product/session-rating/node';
+import { IBootstrapService, type Scope } from '@xy-code/agent-core-v2';
+import { SESSION_RATING_PREVIEW_ENV, SessionRatingHost } from '@xy-code/xy-code-product/session-rating/node';
 import type { ServerLogger } from './pinoLoggerService';
 import { isEnvFlagEnabled, isServerTelemetryDisabled } from './telemetry';
 

@@ -1,4 +1,4 @@
-import { hostEntrySchema, type HostEntry } from '@moonshot-ai/agent-core-v2';
+import { hostEntrySchema, type HostEntry } from '@xy-code/agent-core-v2';
 import { z } from 'zod';
 
 const hostWireObjectSchema = z

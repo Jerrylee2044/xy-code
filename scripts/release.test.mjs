@@ -15,7 +15,7 @@ const dirs = [];
 const sha = 'a'.repeat(40);
 const otherSha = 'b'.repeat(40);
 const branch = 'release/test';
-const name = desktop ? 'xy-code-app' : '@moonshot-ai/xy-code';
+const name = desktop ? 'xy-code-app' : '@xy-code/xy-code';
 const path = desktop ? 'apps/desktop' : 'apps/xy-code';
 const tag = desktop ? `xy-code-desktop@1.0.1` : `${name}@1.0.1`;
 
@@ -152,7 +152,7 @@ test('prepares a draft and retries an interrupted release from the same SHA', ()
 });
 
 function addCliToPlan(f) {
-  const cli = { name: '@moonshot-ai/xy-code', path: 'apps/xy-code', version: '2.0.0', private: false };
+  const cli = { name: '@xy-code/xy-code', path: 'apps/xy-code', version: '2.0.0', private: false };
   mkdirSync(join(f.dir, cli.path), { recursive: true });
   writeFileSync(join(f.dir, cli.path, 'package.json'), JSON.stringify(cli));
   const planFile = join(f.dir, '.changeset/release-plan.json');

@@ -1,17 +1,17 @@
 
 import { computed, nextTick, ref, watch } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { AppApprovalRequest, AppQuestionRequest, AppSession, InteractionRespondResult, PromptSubmission, PromptSubmitResult, ThinkingLevel } from '@moonshot-ai/app-core/api';
-import { DaemonApiError } from '@moonshot-ai/app-core/api';
-import { createInitialState } from '@moonshot-ai/app-core/api';
-import { mergeWorkspaces } from '@moonshot-ai/app-core/lib';
-import { foldDaemonThinkingLevel } from '@moonshot-ai/app-core/lib';
-import { loadWorkspaceNameOverridesById, saveWorkspaceNameOverridesById } from '@moonshot-ai/app-core/lib';
-import { insertSessionByRecency } from '@moonshot-ai/app-core/lib';
-import { safeRemove, STORAGE_KEYS } from '@moonshot-ai/app-core/lib';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { createComposerSnapshot, textToDoc } from '@moonshot-ai/app-composer/model';
-import type { Translator } from '@moonshot-ai/app-core/contracts';
+import type { AppApprovalRequest, AppQuestionRequest, AppSession, InteractionRespondResult, PromptSubmission, PromptSubmitResult, ThinkingLevel } from '@xy-code/app-core/api';
+import { DaemonApiError } from '@xy-code/app-core/api';
+import { createInitialState } from '@xy-code/app-core/api';
+import { mergeWorkspaces } from '@xy-code/app-core/lib';
+import { foldDaemonThinkingLevel } from '@xy-code/app-core/lib';
+import { loadWorkspaceNameOverridesById, saveWorkspaceNameOverridesById } from '@xy-code/app-core/lib';
+import { insertSessionByRecency } from '@xy-code/app-core/lib';
+import { safeRemove, STORAGE_KEYS } from '@xy-code/app-core/lib';
+import { createKimiI18n } from '@xy-code/app-i18n';
+import { createComposerSnapshot, textToDoc } from '@xy-code/app-composer/model';
+import type { Translator } from '@xy-code/app-core/contracts';
 import { initClientApi, resetClientApi } from '../src/client/api';
 import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
 import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
@@ -1516,7 +1516,7 @@ describe('useWorkspaceState — createGoal from an empty composer', () => {
   }
 
   it('stores a readable objective for a goal that cites a browser reference', async () => {
-    const { browserReferenceNode, composerSchema, createComposerSnapshot, docToText } = await import('@moonshot-ai/app-composer/model');
+    const { browserReferenceNode, composerSchema, createComposerSnapshot, docToText } = await import('@xy-code/app-composer/model');
     const doc = composerSchema.node('doc', null, [composerSchema.node('paragraph', null, [
       composerSchema.text('Fix '),
       browserReferenceNode({ refId: 'ref-a', label: 'Button: Save' }),
@@ -6150,7 +6150,7 @@ describe('setNotifyUserEnabled', () => {
   });
 
   it('keeps restart-timed tower inactive in experimentalFlags until server restart while updating beta master non-destructively', async () => {
-    const { useContextInspector } = await import('@moonshot-ai/app-core');
+    const { useContextInspector } = await import('@xy-code/app-core');
     useContextInspector().setContextInspectorEnabled(false);
 
     apiMock.getMeta.mockResolvedValueOnce({
@@ -6215,7 +6215,7 @@ describe('setNotifyUserEnabled', () => {
   });
 
   it('migrates legacy localStorage context_inspector, session_mentions, and sidebar_multi_tab into config.toml once without overriding existing configValue', async () => {
-    const { useContextInspector, useSessionMentions, useSidebarTabs } = await import('@moonshot-ai/app-core');
+    const { useContextInspector, useSessionMentions, useSidebarTabs } = await import('@xy-code/app-core');
     localStorage.setItem(STORAGE_KEYS.contextInspector, 'true');
     localStorage.setItem(STORAGE_KEYS.sessionMentions, '1');
     localStorage.setItem(STORAGE_KEYS.sidebarMultiTab, '1');
@@ -6421,7 +6421,7 @@ describe('setNotifyUserEnabled', () => {
   });
 
   it('ignores stale out-of-order refreshServerMeta responses across rapid Lab toggles', async () => {
-    const { useContextInspector } = await import('@moonshot-ai/app-core');
+    const { useContextInspector } = await import('@xy-code/app-core');
     useContextInspector().setContextInspectorEnabled(false);
     configStore().experimentalBeta = {
       profile: 'cli',
@@ -6521,7 +6521,7 @@ describe('setNotifyUserEnabled', () => {
   });
 
   it('retains local toggle state on native desktop when meta omits experimentalFeatures while refusing unprofiled web writes', async () => {
-    const { useContextInspector, useSessionMentions } = await import('@moonshot-ai/app-core');
+    const { useContextInspector, useSessionMentions } = await import('@xy-code/app-core');
     apiMock.setConfig.mockResolvedValue({ providers: {} });
     apiMock.getMeta.mockResolvedValue({
       serverVersion: '0.9.0',
@@ -6562,7 +6562,7 @@ describe('setNotifyUserEnabled', () => {
   });
 
   it('drains a second legacy localStorage key added while the first migration write is in flight without deadlocking', async () => {
-    const { useContextInspector, useSessionMentions } = await import('@moonshot-ai/app-core');
+    const { useContextInspector, useSessionMentions } = await import('@xy-code/app-core');
     localStorage.setItem(STORAGE_KEYS.contextInspector, 'true');
     configStore().resetConfig();
 

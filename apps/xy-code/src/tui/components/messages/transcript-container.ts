@@ -4,7 +4,7 @@ import type {
   TuiMouseDispatchResult,
   TuiMouseEvent,
   TuiMouseEventResult,
-} from '@moonshot-ai/pi-tui';
+} from '@xy-code/pi-tui';
 
 import {
   GutterContainer,

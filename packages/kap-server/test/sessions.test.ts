@@ -5,14 +5,14 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { setTimeout as slowDisk } from 'node:timers/promises';
 import { inflateRawSync } from 'node:zlib';
-import { ISessionMediaStore } from '@moonshot-ai/agent-core-v2/agent/media/sessionMediaStore';
-import { mcpResultToExecutableOutput } from '@moonshot-ai/agent-core-v2/agent/mcp/output';
-import { renderToolResultForModel } from '@moonshot-ai/agent-core-v2/agent/contextMemory/toolResultRender';
-import { IReadTool, ReadInputSchema, type ReadInput } from '@moonshot-ai/agent-core-v2/agent/tools/os/read/read';
+import { ISessionMediaStore } from '@xy-code/agent-core-v2/agent/media/sessionMediaStore';
+import { mcpResultToExecutableOutput } from '@xy-code/agent-core-v2/agent/mcp/output';
+import { renderToolResultForModel } from '@xy-code/agent-core-v2/agent/contextMemory/toolResultRender';
+import { IReadTool, ReadInputSchema, type ReadInput } from '@xy-code/agent-core-v2/agent/tools/os/read/read';
 
-import { bashPathOf, createGitWorktree, deferred, FAKE_MCP_SERVER, fakeMcpServer, removeDirectory, slashPathOf } from '@moonshot-ai/testkit/fixtures';
-import type { KapFrame, KapHarness, KapItem } from '@moonshot-ai/testkit/kap';
-import { startKimiServices } from '@moonshot-ai/testkit/services';
+import { bashPathOf, createGitWorktree, deferred, FAKE_MCP_SERVER, fakeMcpServer, removeDirectory, slashPathOf } from '@xy-code/testkit/fixtures';
+import type { KapFrame, KapHarness, KapItem } from '@xy-code/testkit/kap';
+import { startKimiServices } from '@xy-code/testkit/services';
 import {
   agent,
   bash,
@@ -27,8 +27,8 @@ import {
   type FakeModel,
   type Lane,
   type RequestFacts,
-} from '@moonshot-ai/testkit/model';
-import { kapFixtures, type KapFixtures } from '@moonshot-ai/testkit/vitest';
+} from '@xy-code/testkit/model';
+import { kapFixtures, type KapFixtures } from '@xy-code/testkit/vitest';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, onTestFinished, test as base, vi } from 'vitest';
 
 import {
@@ -76,21 +76,21 @@ import {
   sessionDirOf,
   type ContextMessage,
   type ScopeSeed,
-} from '@moonshot-ai/agent-core-v2';
-import { ISessionLockService } from '@moonshot-ai/agent-core-v2/persistence/interface/sessionLock';
-import { IHostProcessService, type IHostProcess } from '@moonshot-ai/agent-core-v2/os/interface/hostProcess';
-import { FakeEnvironment } from '@moonshot-ai/agent-core-v2/environment/fakeEnvironment';
-import { HostFileSystem } from '@moonshot-ai/agent-core-v2/os/backends/node-local/hostFsService';
-import { HostProcessService } from '@moonshot-ai/agent-core-v2/os/backends/node-local/hostProcessService';
-import { TurnEnded, TurnPrompt, TurnSteer } from '@moonshot-ai/agent-core-v2/agent/loop/turnOps';
-import { ContextAppendMessage } from '@moonshot-ai/agent-core-v2/agent/contextMemory/contextEvents';
-import type { PromptOrigin } from '@moonshot-ai/agent-core-v2/agent/contextMemory/types';
-import { historyEntryFromContext } from '@moonshot-ai/agent-core-v2/agent/loop/history';
+} from '@xy-code/agent-core-v2';
+import { ISessionLockService } from '@xy-code/agent-core-v2/persistence/interface/sessionLock';
+import { IHostProcessService, type IHostProcess } from '@xy-code/agent-core-v2/os/interface/hostProcess';
+import { FakeEnvironment } from '@xy-code/agent-core-v2/environment/fakeEnvironment';
+import { HostFileSystem } from '@xy-code/agent-core-v2/os/backends/node-local/hostFsService';
+import { HostProcessService } from '@xy-code/agent-core-v2/os/backends/node-local/hostProcessService';
+import { TurnEnded, TurnPrompt, TurnSteer } from '@xy-code/agent-core-v2/agent/loop/turnOps';
+import { ContextAppendMessage } from '@xy-code/agent-core-v2/agent/contextMemory/contextEvents';
+import type { PromptOrigin } from '@xy-code/agent-core-v2/agent/contextMemory/types';
+import { historyEntryFromContext } from '@xy-code/agent-core-v2/agent/loop/history';
 import type { ConversationItem, ConversationTurnsPage } from '../src/protocol/conversation';
-import { REMOTE_CONTROL_ACCESS_HEADER } from '@moonshot-ai/remote-control';
-import { EnvironmentSetBinding } from '@moonshot-ai/agent-core-v2/agent/environmentBinding/environmentBindingOps';
-import { sessionWarningsResponseSchema } from '@moonshot-ai/agent-core-v2/app/sessionLegacy/sessionProtocol';
-import { encodeWorkDirKey } from '@moonshot-ai/agent-core-v2/_base/utils/workdir-slug';
+import { REMOTE_CONTROL_ACCESS_HEADER } from '@xy-code/remote-control';
+import { EnvironmentSetBinding } from '@xy-code/agent-core-v2/agent/environmentBinding/environmentBindingOps';
+import { sessionWarningsResponseSchema } from '@xy-code/agent-core-v2/app/sessionLegacy/sessionProtocol';
+import { encodeWorkDirKey } from '@xy-code/agent-core-v2/_base/utils/workdir-slug';
 import { ConversationFeed } from '../src/services/conversation/conversationFeed';
 
 import { type RunningServer, startServer } from '../src/start';
@@ -99,7 +99,7 @@ import { authHeaders } from './helpers/auth';
 import { PRODUCT_DEFAULT_READ_MODEL, settleSessionIndexReadModel } from './helpers/readModel';
 import { ensureMainAgent } from '../src/transport/mainAgent';
 import { readAgentState, readContextState, readGoalState } from '../src/transport/ws/v1/agentState';
-import { IProviderCatalogService } from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
+import { IProviderCatalogService } from '@xy-code/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
 
 function historyEntries(messages: readonly ContextMessage[]) {
   return messages.map(historyEntryFromContext);

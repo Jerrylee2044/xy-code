@@ -2,14 +2,14 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import { slashPathOf } from "@moonshot-ai/testkit/fixtures";
+import { slashPathOf } from "@xy-code/testkit/fixtures";
 
 import {
   createKimiHarness,
   type Event,
   type KimiHarness,
   type Session,
-} from "@moonshot-ai/xy-code-sdk";
+} from "@xy-code/xy-code-sdk";
 import { afterEach, describe, expect, it } from "vitest";
 
 import {
@@ -21,7 +21,7 @@ import {
   startFakeModel,
   type FakeModel,
   type Lane,
-} from "@moonshot-ai/testkit/model";
+} from "@xy-code/testkit/model";
 import { Events } from "../shared/bridge";
 import type { UIStreamEvent } from "../shared/types";
 import { replaySessionToWebviewEvents } from "../src/runtime/replay-adapter";

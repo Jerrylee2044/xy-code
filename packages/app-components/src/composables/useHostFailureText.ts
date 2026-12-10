@@ -1,6 +1,6 @@
 import { useI18n } from 'vue-i18n';
-import type { AppHostConnectFailure } from '@moonshot-ai/app-core/api';
-import { useConfirmDialog } from '@moonshot-ai/app-client/composables';
+import type { AppHostConnectFailure } from '@xy-code/app-core/api';
+import { useConfirmDialog } from '@xy-code/app-client/composables';
 
 export function useHostFailureText(): {
   label: (failure: AppHostConnectFailure | undefined, remoteVersion?: string) => string;

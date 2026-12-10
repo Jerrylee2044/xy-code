@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 
-import { createKimiHarness } from '@moonshot-ai/xy-code-sdk';
+import { createKimiHarness } from '@xy-code/xy-code-sdk';
 
 import { smokeIdentityFromEnv } from './runtime-smoke-helpers';
 

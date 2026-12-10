@@ -11,7 +11,7 @@ import {
   type IHostProcess,
   type IHostProcessService,
   ISessionContext,
-} from '@moonshot-ai/agent-core-v2';
+} from '@xy-code/agent-core-v2';
 
 import { AcpHostFileSystem, IAcpConnection, type IAcpTerminalHandle } from '../acp-fs';
 

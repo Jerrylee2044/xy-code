@@ -10,30 +10,30 @@ import {
   type BackendName,
   type DevBackendState,
 } from '../api/devBackend';
-import { logWarn } from '@moonshot-ai/app-core/lib';
+import { logWarn } from '@xy-code/app-core/lib';
 import {
   openTabAttention,
   canDropWorkspaceFolders,
   extractDroppedFolderPaths,
   looksLikeFolderDrag,
-} from '@moonshot-ai/app-core/lib';
-import { SearchSessionsDialog } from '@moonshot-ai/app-components';
+} from '@xy-code/app-core/lib';
+import { SearchSessionsDialog } from '@xy-code/app-components';
 import UpdateIndicator from './UpdateIndicator.vue';
 import DebugMenu from './DebugMenu.vue';
 import UserMenu from './UserMenu.vue';
 import HistoryNavButtons from './window/HistoryNavButtons.vue';
-import { RcDeviceSwitcher, SessionListPanel, useAnchoredMenu } from '@moonshot-ai/app-components';
-import { hasCustomTitleBar, hasDesktopBridge, isLinuxDesktop, isMacosDesktop } from '@moonshot-ai/app-core/lib';
+import { RcDeviceSwitcher, SessionListPanel, useAnchoredMenu } from '@xy-code/app-components';
+import { hasCustomTitleBar, hasDesktopBridge, isLinuxDesktop, isMacosDesktop } from '@xy-code/app-core/lib';
 import type { WorkspaceView } from '../types';
 import { useVibrancy } from '../composables/useVibrancy';
-import { useSessionMentions, useSidebarTabs } from '@moonshot-ai/app-core/composables';
+import { useSessionMentions, useSidebarTabs } from '@xy-code/app-core/composables';
 import { resolvedBindingKeys, shortcutTooltip } from '../composables/useShortcuts';
 import { canOpenDirectoryInNative, openDirectoryInNative } from '../lib/nativeOpenIn';
-import { useKimiWebClient } from '@moonshot-ai/app-client/client';
-import { sessionViewsStore, sessionsStore, workspacesStore } from '@moonshot-ai/app-client/stores';
-import { track } from '@moonshot-ai/app-client/contracts';
+import { useKimiWebClient } from '@xy-code/app-client/client';
+import { sessionViewsStore, sessionsStore, workspacesStore } from '@xy-code/app-client/stores';
+import { track } from '@xy-code/app-client/contracts';
 import type { SessionCreatedSource } from '../../shared/track-events';
-import { Icon, IconButton, Kbd, Menu, MenuItem, Pill, SegmentedControl } from '@moonshot-ai/app-ui';
+import { Icon, IconButton, Kbd, Menu, MenuItem, Pill, SegmentedControl } from '@xy-code/app-ui';
 
 const { t } = useI18n();
 
@@ -844,6 +844,6 @@ function onLogoClick(): void {
 }
 </style>
 
-<style scoped src="@moonshot-ai/app-components/sidebar-row-button.css"></style>
+<style scoped src="@xy-code/app-components/sidebar-row-button.css"></style>
 
-<style scoped src="@moonshot-ai/app-components/drop-card.css"></style>
+<style scoped src="@xy-code/app-components/drop-card.css"></style>

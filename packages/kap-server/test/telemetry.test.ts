@@ -15,9 +15,9 @@ import {
   type Scope,
   type ScopeSeed,
   TelemetryService,
-} from '@moonshot-ai/agent-core-v2';
-import { readKimiDeviceId } from '@moonshot-ai/xy-code-oauth';
-import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
+} from '@xy-code/agent-core-v2';
+import { readKimiDeviceId } from '@xy-code/xy-code-oauth';
+import { removeDirectory } from '@xy-code/testkit/fixtures';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { initializeServerTelemetry, shutdownServerTelemetry } from '../src/services/telemetry';

@@ -90,7 +90,7 @@ import {
   type BrowserDownloadItem,
   type BrowserPreferencesPatch,
 } from '../../../shared/browser-data';
-import type { BrowserPanelSession } from '@moonshot-ai/app-core/browser-panel-state';
+import type { BrowserPanelSession } from '@xy-code/app-core/browser-panel-state';
 import { asBrowserPanelSessions } from '../../../shared/browser-panel-state';
 import {
   isBrowserUiRequest,

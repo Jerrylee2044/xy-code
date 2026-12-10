@@ -2,15 +2,15 @@ import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import type { ClientCapabilities, SessionNotification } from '@agentclientprotocol/sdk';
-import { mergeKimiConfig, writeKimiConfig, type KimiConfig } from '@moonshot-ai/testkit/fixtures';
-import { agent, fakeModelConfig, finishWith, held, httpError, read, say } from '@moonshot-ai/testkit/model';
+import { mergeKimiConfig, writeKimiConfig, type KimiConfig } from '@xy-code/testkit/fixtures';
+import { agent, fakeModelConfig, finishWith, held, httpError, read, say } from '@xy-code/testkit/model';
 import {
   homeFixtures,
   modelFixtures,
   useNetworkGuard,
   type HomeFixtures,
   type ModelFixtures,
-} from '@moonshot-ai/testkit/vitest';
+} from '@xy-code/testkit/vitest';
 import { describe, expect, test as base, vi } from 'vitest';
 
 import { retryingToSessionUpdate } from '../src/events-map';

@@ -6,13 +6,13 @@ export default defineConfig({
   resolve: {
     alias: [
       {
-        find: '@moonshot-ai/xy-code-oauth/provider-credential',
+        find: '@xy-code/xy-code-oauth/provider-credential',
         replacement: fileURLToPath(
           new URL('../oauth/src/provider-credential.ts', import.meta.url),
         ),
       },
       {
-        find: '@moonshot-ai/xy-code-oauth',
+        find: '@xy-code/xy-code-oauth',
         replacement: fileURLToPath(new URL('../oauth/src/index.ts', import.meta.url)),
       },
     ],

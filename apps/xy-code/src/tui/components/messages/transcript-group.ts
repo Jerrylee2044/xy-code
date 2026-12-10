@@ -4,7 +4,7 @@ import {
   type Component,
   type TuiMouseEvent,
   type TuiMouseEventResult,
-} from '@moonshot-ai/pi-tui';
+} from '@xy-code/pi-tui';
 import chalk from 'chalk';
 
 import { currentTheme } from '#/tui/theme';

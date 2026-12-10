@@ -3,15 +3,15 @@ import { mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { PassThrough, Readable } from 'node:stream';
-import { removeDirectory, slashPathOf } from '@moonshot-ai/testkit/fixtures';
+import { removeDirectory, slashPathOf } from '@xy-code/testkit/fixtures';
 import { Jimp } from 'jimp';
 
 import type { ToolCall } from '#human/message';
 import type { ToolInputDisplay } from '#/tool/toolInputDisplay';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { setClock } from '@moonshot-ai/core/utils/clock';
-import { setNow } from '@moonshot-ai/core/utils/now';
+import { setClock } from '@xy-code/core/utils/clock';
+import { setNow } from '@xy-code/core/utils/now';
 
 import { SyncDescriptor } from '#/_base/di/descriptors';
 import { DisposableStore } from '#/_base/di/lifecycle';

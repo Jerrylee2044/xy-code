@@ -4,8 +4,8 @@ import type {
   QuestionRequest,
   SessionApprovalRequest as ApprovalRequest,
   SessionApprovalResponse as ApprovalResponse,
-} from '@moonshot-ai/agent-core-v2';
-import type { IDisposable, SessionHandle } from '@moonshot-ai/klient';
+} from '@xy-code/agent-core-v2';
+import type { IDisposable, SessionHandle } from '@xy-code/klient';
 
 import type { AcpClient } from './acp-client';
 

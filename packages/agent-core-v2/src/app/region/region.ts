@@ -1,4 +1,4 @@
-import type { KimiRegion, KimiRegionResolution } from '@moonshot-ai/xy-code-oauth';
+import type { KimiRegion, KimiRegionResolution } from '@xy-code/xy-code-oauth';
 
 import { createDecorator, type ServiceIdentifier } from '#/_base/di/instantiation';
 

@@ -6,13 +6,13 @@ import {
   setServerHostProfile,
   setSessionMentions,
   setSidebarTabs,
-} from '@moonshot-ai/app-core/composables';
+} from '@xy-code/app-core/composables';
 import type {
   AppConfig,
   ExperimentalProfile,
   ServerExperimentalBeta,
   ServerExperimentalFeature,
-} from '@moonshot-ai/app-core/api';
+} from '@xy-code/app-core/api';
 import {
   STORAGE_KEYS,
   hasDesktopBridge,
@@ -20,7 +20,7 @@ import {
   safeGetString,
   safeRemove,
   safeSetString,
-} from '@moonshot-ai/app-core/lib';
+} from '@xy-code/app-core/lib';
 import type { OperationFailureReporter } from '../contracts';
 import { clientPinia } from './pinia';
 import { modelsStore } from './models';

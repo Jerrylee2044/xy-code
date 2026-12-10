@@ -1,4 +1,4 @@
-import { ConfigChanged, IConfigRegistry, IConfigService, IEventService, type Scope } from '@moonshot-ai/agent-core-v2';
+import { ConfigChanged, IConfigRegistry, IConfigService, IEventService, type Scope } from '@xy-code/agent-core-v2';
 
 import { toConfigResponse } from '../../routes/config';
 

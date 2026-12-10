@@ -1,4 +1,4 @@
-import type { BackgroundTaskInfo, BackgroundTaskStatus } from '@moonshot-ai/xy-code-sdk';
+import type { BackgroundTaskInfo, BackgroundTaskStatus } from '@xy-code/xy-code-sdk';
 import { describe, expect, it } from 'vitest';
 
 import { formatBackgroundTaskTranscript } from '@/tui/utils/background-task-status';

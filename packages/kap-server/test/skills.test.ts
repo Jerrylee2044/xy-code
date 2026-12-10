@@ -14,12 +14,12 @@ import {
   MAIN_AGENT_ID,
   closeSessionById,
   getLiveSessionById,
-} from '@moonshot-ai/agent-core-v2';
+} from '@xy-code/agent-core-v2';
 import {
   activateSkillResultSchema,
   listSkillsResponseSchema,
 } from '../src/protocol/rest-skill';
-import { createGitWorktree, removeDirectory, slashPathOf } from '@moonshot-ai/testkit/fixtures';
+import { createGitWorktree, removeDirectory, slashPathOf } from '@xy-code/testkit/fixtures';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { type RunningServer, startServer } from '../src/start';

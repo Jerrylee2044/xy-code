@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach } from 'vitest';
-import { estimateTokensForMessages } from '@moonshot-ai/agent-core-v2/features/tokenCounting/session/tokens';
-import { buildCompactionContinuationText } from '@moonshot-ai/agent-core-v2/agent/contextMemory/compactionHandoff';
+import { estimateTokensForMessages } from '@xy-code/agent-core-v2/features/tokenCounting/session/tokens';
+import { buildCompactionContinuationText } from '@xy-code/agent-core-v2/agent/contextMemory/compactionHandoff';
 import { buildSessionFixture } from '../fixtures/build';
 import { projectContext } from '../../src/lib/context-projector';
 import { readAgentWire } from '../../src/lib/wire-reader';

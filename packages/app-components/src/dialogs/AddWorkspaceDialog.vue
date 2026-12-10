@@ -9,10 +9,10 @@ import {
   isDaemonApiError,
   type FsBrowseEntry,
   type FsBrowseResult,
-} from '@moonshot-ai/app-core/api';
-import { basename, isWindowsPath, isWorkspacePathInput, parseWorkspacePathInput } from '@moonshot-ai/app-core/lib';
-import { Banner, Button, Checkbox, Dialog, Icon, IconButton, Input, Spinner, Tooltip, useImeComposition } from '@moonshot-ai/app-ui';
-import { hostsStore } from '@moonshot-ai/app-client/stores';
+} from '@xy-code/app-core/api';
+import { basename, isWindowsPath, isWorkspacePathInput, parseWorkspacePathInput } from '@xy-code/app-core/lib';
+import { Banner, Button, Checkbox, Dialog, Icon, IconButton, Input, Spinner, Tooltip, useImeComposition } from '@xy-code/app-ui';
+import { hostsStore } from '@xy-code/app-client/stores';
 
 const { t } = useI18n();
 

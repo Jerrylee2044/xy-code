@@ -7,7 +7,7 @@ import {
   kimiCdnContentUrl,
   kimiRegionProfile,
   resolveKimiRegion,
-} from '@moonshot-ai/xy-code-oauth';
+} from '@xy-code/xy-code-oauth';
 
 import { Error2 } from '#/errors';
 

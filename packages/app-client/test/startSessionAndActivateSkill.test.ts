@@ -2,8 +2,8 @@
 import { computed, ref } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 
-import type { AppSession } from '@moonshot-ai/app-core/api';
-import { DaemonApiError } from '@moonshot-ai/app-core/api';
+import type { AppSession } from '@xy-code/app-core/api';
+import { DaemonApiError } from '@xy-code/app-core/api';
 import { initClientApi, resetClientApi } from '../src/client/api';
 import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
 import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
@@ -14,7 +14,7 @@ import { permissionsStore } from '../src/stores/permissions';
 import { sessionsStore } from '../src/stores/sessions';
 import { promptStore } from '../src/stores/prompt';
 import { workspacesStore } from '../src/stores/workspaces';
-import { ackThinkingPending, foldDaemonThinkingLevel } from '@moonshot-ai/app-core/lib';
+import { ackThinkingPending, foldDaemonThinkingLevel } from '@xy-code/app-core/lib';
 
 
 function resetStores(): void {

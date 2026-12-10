@@ -1,4 +1,4 @@
-import { log } from '@moonshot-ai/xy-code-sdk/lite';
+import { log } from '@xy-code/xy-code-sdk/lite';
 
 import {
   readUpdateInstallLockVersion,

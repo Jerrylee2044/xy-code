@@ -6,9 +6,9 @@ import { createServices, type ServiceRegistration, type TestInstantiationService
 import { OrderedHookSlot } from '#/hooks';
 import { IEventBus } from '#/app/event/eventBus';
 import type { Event2, Event2Class } from '#/app/event/event2';
-import type { LlmRequest, ModelCapability } from '@moonshot-ai/core/llm/request';
+import type { LlmRequest, ModelCapability } from '@xy-code/core/llm/request';
 import { fromLlmModelSpec, type ModelCapability as LegacyModelCapability } from '#/features/providerCatalog/catalog/capability';
-import type { Message, ToolCall, ToolDescription as Tool } from '@moonshot-ai/core/llm/message';
+import type { Message, ToolCall, ToolDescription as Tool } from '@xy-code/core/llm/message';
 import { IAgentMcpService } from '#/agent/mcp/mcp';
 import { ContextSpliced } from '#/agent/contextMemory/contextEvents';
 import type { ContextMessage } from '#/agent/contextMemory/types';
@@ -58,7 +58,7 @@ import {
   toolSelectKey,
 } from '#/features/toolSelect/toolSelectOps';
 import { SelectToolsTool } from '#/features/toolSelect/tools/select-tools/selectToolsTool';
-import { kimiOpenAIProtocol } from '@moonshot-ai/core/llm/builtin/provider/kimi/protocol';
+import { kimiOpenAIProtocol } from '@xy-code/core/llm/builtin/provider/kimi/protocol';
 import { ITelemetryService } from '#/app/telemetry/telemetry';
 import { IWireService } from '#/wire/wire';
 import { IEventDispatcher } from '#/state/eventDispatcher';

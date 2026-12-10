@@ -27,20 +27,20 @@ import {
   type ISessionMediaStore,
   type ITelemetryService,
   type PromptFileAttachment,
-} from '@moonshot-ai/agent-core-v2';
-import { sniffMediaFromMagic } from '@moonshot-ai/agent-core-v2/agent/media/file-type';
+} from '@xy-code/agent-core-v2';
+import { sniffMediaFromMagic } from '@xy-code/agent-core-v2/agent/media/file-type';
 import {
   toCorePart,
   type ContentPart as LegacyContentPart,
-} from '@moonshot-ai/agent-core-v2/human/message';
-import type { ContentPart } from '@moonshot-ai/core/llm/message';
+} from '@xy-code/agent-core-v2/human/message';
+import type { ContentPart } from '@xy-code/core/llm/message';
 import {
   IMAGE_MIME_BY_SUFFIX,
   VIDEO_MIME_BY_SUFFIX,
-} from '@moonshot-ai/agent-core-v2/agent/media/mediaRef';
-import { isSensitiveFile } from '@moonshot-ai/agent-core-v2/tool/path-access';
-import type { IHostFileSystem } from '@moonshot-ai/agent-core-v2/os/interface/hostFileSystem';
-import type { Environment, EnvironmentLease, EnvironmentPath } from '@moonshot-ai/agent-core-v2/environment/environment';
+} from '@xy-code/agent-core-v2/agent/media/mediaRef';
+import { isSensitiveFile } from '@xy-code/agent-core-v2/tool/path-access';
+import type { IHostFileSystem } from '@xy-code/agent-core-v2/os/interface/hostFileSystem';
+import type { Environment, EnvironmentLease, EnvironmentPath } from '@xy-code/agent-core-v2/environment/environment';
 
 import type { PromptSubmission } from '../protocol/rest-prompt';
 

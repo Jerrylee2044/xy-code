@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 
-import { createGitWorktree, slashPathOf, type GitWorktreeLayout } from '@moonshot-ai/testkit/fixtures';
+import { createGitWorktree, slashPathOf, type GitWorktreeLayout } from '@xy-code/testkit/fixtures';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
@@ -15,7 +15,7 @@ import {
   ISessionManager,
   IProjectService,
   SESSION_INDEX_STORE_FILE,
-} from '@moonshot-ai/agent-core-v2';
+} from '@xy-code/agent-core-v2';
 
 import { createKimiHarness, SDKRpcClientV2 } from '#/index';
 import type { KimiError } from '#/index';

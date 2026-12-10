@@ -5,7 +5,7 @@ import type {
   ExportSessionResult,
   SessionSummary,
   ShellEnvironment,
-} from '@moonshot-ai/xy-code-sdk';
+} from '@xy-code/xy-code-sdk';
 import type { Command } from 'commander';
 
 import { detectInstallSource } from '#/cli/update/source';

@@ -24,9 +24,9 @@ import {
   runGit,
   type TestHome,
   until,
-} from '@moonshot-ai/testkit/fixtures';
-import { fakeModelConfig, historyFeatures, startFakeModel, type FakeModel, type FakeProviderOptions } from '@moonshot-ai/testkit/model';
-import { startKimiServices, type KimiServices } from '@moonshot-ai/testkit/services';
+} from '@xy-code/testkit/fixtures';
+import { fakeModelConfig, historyFeatures, startFakeModel, type FakeModel, type FakeProviderOptions } from '@xy-code/testkit/model';
+import { startKimiServices, type KimiServices } from '@xy-code/testkit/services';
 import { expect, test as base, type TestInfo } from '@playwright/test';
 
 import { startAcp } from '../surfaces/acp';
@@ -70,7 +70,7 @@ import {
 
 export { expect };
 
-export { solidPng } from '@moonshot-ai/testkit/fixtures';
+export { solidPng } from '@xy-code/testkit/fixtures';
 export { offersPluginSkill, publishPlugin, type MarketplacePlugin } from './plugins';
 export { BROWSER_PERMISSION, browse, browserTab, browserElement, browserDialog, lastBrowserText, openBrowserPage, showsBrowserPage, uploadBrowserFile } from './browser';
 

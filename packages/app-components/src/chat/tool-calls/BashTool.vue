@@ -2,12 +2,12 @@
 import { useHistoryState } from '../historyState';
 import { computed, inject, onBeforeUnmount, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Icon, IconButton, Tooltip } from '@moonshot-ai/app-ui';
-import type { ToolCall } from '@moonshot-ai/app-core/client/types';
-import { ResolveDetachableTaskKey } from '@moonshot-ai/app-client/contracts';
+import { Icon, IconButton, Tooltip } from '@xy-code/app-ui';
+import type { ToolCall } from '@xy-code/app-core/client/types';
+import { ResolveDetachableTaskKey } from '@xy-code/app-client/contracts';
 import { argFallbackText, parseArgRecord, str } from './toolArgs';
-import { createCodeScrollbars } from '@moonshot-ai/app-markdown/lib/codeScrollbars';
-import '@moonshot-ai/app-markdown/codeScrollbars.css';
+import { createCodeScrollbars } from '@xy-code/app-markdown/lib/codeScrollbars';
+import '@xy-code/app-markdown/codeScrollbars.css';
 import ToolDisclosure from './ToolDisclosure.vue';
 import ToolPanel from './ToolPanel.vue';
 import OutputPanel from './OutputPanel.vue';

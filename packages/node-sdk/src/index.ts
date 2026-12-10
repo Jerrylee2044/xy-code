@@ -1,4 +1,4 @@
-import '@moonshot-ai/agent-core-v2';
+import '@xy-code/agent-core-v2';
 
 export * from '#/lite';
 

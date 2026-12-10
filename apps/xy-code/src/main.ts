@@ -1,4 +1,4 @@
-import { isSshAskpassEnvironment, runSshAskpass } from '@moonshot-ai/xy-code-sdk/ssh-askpass';
+import { isSshAskpassEnvironment, runSshAskpass } from '@xy-code/xy-code-sdk/ssh-askpass';
 
 import { isExecServerArgv, runExecServerCommand } from './cli/exec-server';
 

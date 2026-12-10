@@ -1,5 +1,5 @@
-import type { ContentPart } from '@moonshot-ai/core/llm/message';
-import { ONE_PIXEL_PNG_BASE64 } from '@moonshot-ai/testkit/fixtures';
+import type { ContentPart } from '@xy-code/core/llm/message';
+import { ONE_PIXEL_PNG_BASE64 } from '@xy-code/testkit/fixtures';
 
 import type { ExecutableTool, ExecutableToolResult } from '#/tool/toolContract';
 

@@ -1,4 +1,4 @@
-import type { Session } from '@moonshot-ai/xy-code-sdk';
+import type { Session } from '@xy-code/xy-code-sdk';
 
 import type { SlashCommandHost } from '../commands/dispatch';
 import { ChoicePickerComponent } from '../components/dialogs/choice-picker';

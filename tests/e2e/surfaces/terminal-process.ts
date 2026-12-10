@@ -10,8 +10,8 @@ import {
   TIMEOUTS,
   until,
   type FetchStub,
-} from '@moonshot-ai/testkit/fixtures';
-import { VirtualTerminal } from '@moonshot-ai/pi-tui/testing';
+} from '@xy-code/testkit/fixtures';
+import { VirtualTerminal } from '@xy-code/pi-tui/testing';
 import type { IPty } from 'node-pty';
 
 const INTERRUPT = '\x03';

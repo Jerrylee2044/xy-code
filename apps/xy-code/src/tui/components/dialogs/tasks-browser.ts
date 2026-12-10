@@ -11,12 +11,12 @@ import {
   type TuiMouseEventResult,
   visibleWidth,
   VStack,
-} from '@moonshot-ai/pi-tui';
+} from '@xy-code/pi-tui';
 import type {
   BackgroundTaskInfo,
   BackgroundTaskStatus,
   ModelAlias,
-} from '@moonshot-ai/xy-code-sdk';
+} from '@xy-code/xy-code-sdk';
 
 import {
   createInteractiveChildView,

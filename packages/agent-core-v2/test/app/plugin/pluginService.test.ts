@@ -3,8 +3,8 @@ import { mkdir, mkdtemp, readdir, readFile, realpath, rm, writeFile } from 'node
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { XY_CODE_PROVIDER_NAME } from '@moonshot-ai/xy-code-oauth';
-import { zipDirectory } from '@moonshot-ai/testkit/fixtures';
+import { XY_CODE_PROVIDER_NAME } from '@xy-code/xy-code-oauth';
+import { zipDirectory } from '@xy-code/testkit/fixtures';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {

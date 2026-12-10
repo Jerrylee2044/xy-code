@@ -4,7 +4,7 @@ import {
   loadBuiltInCatalog,
   type Catalog,
   type FetchCatalogOptions,
-} from '@moonshot-ai/xy-code-sdk/lite';
+} from '@xy-code/xy-code-sdk/lite';
 
 import { BUILT_IN_CATALOG_JSON } from '#/built-in-catalog';
 

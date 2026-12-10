@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, reactive, ref, type App, type Ref } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
+import { createKimiI18n } from '@xy-code/app-i18n';
 
 const fakes = vi.hoisted(() => ({
   client: null as unknown as {
@@ -30,23 +30,23 @@ const fakes = vi.hoisted(() => ({
   staleness: null as unknown as Record<string, unknown>,
 }));
 
-vi.mock('@moonshot-ai/app-client/client', () => ({
+vi.mock('@xy-code/app-client/client', () => ({
   useKimiWebClient: () => fakes.client,
 }));
 
-vi.mock('@moonshot-ai/app-client/stores', () => ({
+vi.mock('@xy-code/app-client/stores', () => ({
   filesStore: () => fakes.files,
   workspacesStore: () => fakes.workspaces,
 }));
 
-vi.mock('@moonshot-ai/app-client/contracts', () => ({ track: vi.fn() }));
-vi.mock('@moonshot-ai/app-client/composables', () => ({
+vi.mock('@xy-code/app-client/contracts', () => ({ track: vi.fn() }));
+vi.mock('@xy-code/app-client/composables', () => ({
   useFilePreview: (options: unknown) => {
     fakes.previewOptions = options as { client: { getFsHome: (hostId?: string) => Promise<{ home: string; recentRoots: string[] }> } };
     return fakes.preview;
   },
 }));
-vi.mock('@moonshot-ai/app-ui', () => ({
+vi.mock('@xy-code/app-ui', () => ({
   EmptyState: { render: () => null },
   Icon: { render: () => null },
   IconButton: { render: () => null },

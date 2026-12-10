@@ -7,7 +7,7 @@ import type {
 import type {
   SessionApprovalRequest as ApprovalRequest,
   SessionApprovalResponse as ApprovalResponse,
-} from '@moonshot-ai/agent-core-v2';
+} from '@xy-code/agent-core-v2';
 
 import { displayBlockToAcpContent } from './convert';
 import { acpToolCallId, toolCallLocations } from './events-map';

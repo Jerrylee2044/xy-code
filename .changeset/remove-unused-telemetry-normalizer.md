@@ -1,5 +1,5 @@
 ---
-"@moonshot-ai/kimi-telemetry": patch
+"@xy-code/telemetry": patch
 ---
 
 Remove the unused git remote URL normalizer.

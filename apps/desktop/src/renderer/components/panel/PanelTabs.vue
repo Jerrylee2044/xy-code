@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed, nextTick, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useConfirmDialog, useIsMobile, usePanelSlide, useWarningActions } from '@moonshot-ai/app-client/composables';
-import { useKimiWebClient } from '@moonshot-ai/app-client/client';
-import type { useFilePreview, usePanelTabs } from '@moonshot-ai/app-client/composables';
-import type { FilePreviewRequest } from '@moonshot-ai/app-core/client';
-import { hasDesktopBridge } from '@moonshot-ai/app-core/lib';
-import { ResizeHandle, useFileStaleness } from '@moonshot-ai/app-components';
-import { Icon, Kbd } from '@moonshot-ai/app-ui';
+import { useConfirmDialog, useIsMobile, usePanelSlide, useWarningActions } from '@xy-code/app-client/composables';
+import { useKimiWebClient } from '@xy-code/app-client/client';
+import type { useFilePreview, usePanelTabs } from '@xy-code/app-client/composables';
+import type { FilePreviewRequest } from '@xy-code/app-core/client';
+import { hasDesktopBridge } from '@xy-code/app-core/lib';
+import { ResizeHandle, useFileStaleness } from '@xy-code/app-components';
+import { Icon, Kbd } from '@xy-code/app-ui';
 import { useNativeTerminal } from '../../composables/useNativeTerminal';
 import { createTerminalCloseGuard } from '../../lib/terminalCloseGuard';
 import { focusAfterTabClose } from './tabCloseFocus';
@@ -20,10 +20,10 @@ import type {
   PanelLauncherType,
   TermTabPayload,
   TurnDiffTabPayload,
-} from '@moonshot-ai/app-client/panel';
-import { isTraceEnabled } from '@moonshot-ai/app-client/trace';
-import { createSideChatCloseGuard, panelCloseTargets, type PanelCloseAction } from '@moonshot-ai/app-client/panel';
-import type { SelectionActionPayload } from '@moonshot-ai/app-client/lib';
+} from '@xy-code/app-client/panel';
+import { isTraceEnabled } from '@xy-code/app-client/trace';
+import { createSideChatCloseGuard, panelCloseTargets, type PanelCloseAction } from '@xy-code/app-client/panel';
+import type { SelectionActionPayload } from '@xy-code/app-client/lib';
 import { panelComponents } from './panelComponents';
 import { panelTabProps, type PanelAdapterCtx } from './panelAdapters';
 import type { OpenMediaRequest } from '../../types';

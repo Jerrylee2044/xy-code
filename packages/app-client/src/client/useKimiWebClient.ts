@@ -1,13 +1,13 @@
 
 import { computed, h, reactive, ref, watch, watchEffect, type Component } from 'vue';
-import { formatDuration as formatTaskDuration } from '@moonshot-ai/app-core/lib';
+import { formatDuration as formatTaskDuration } from '@xy-code/app-core/lib';
 import { getClientApi } from './api';
 import { t } from './deps';
 import { notifySessionDeleted, notifySessionDestroyed, notifyWorkspaceDestroyed } from './sessionLifecycle';
 import { traceClientEvent, traceKeyEvent } from '../lib/trace';
 import { dismissToastByKey, nextToastKey, onToast, toast, toastReplaceRevision } from './toast';
 import { planAdminBatchToast, undoBatchDirectionOf, type AdminBatchToastPlan } from './adminBatchToast';
-import type { ToastOptions } from '@moonshot-ai/app-ui';
+import type { ToastOptions } from '@xy-code/app-ui';
 import { consumeDraftPromotionOnSessionChange, getDraftPromotion } from './draftPromotion';
 import {
   DaemonApiError,
@@ -19,27 +19,27 @@ import {
   type ManagedWorkspace,
   type ManagedWorkspaceTarget,
   type SessionWorktreeRetryInput,
-} from '@moonshot-ai/app-core/api';
+} from '@xy-code/app-core/api';
 import {
   type WorkspaceSortMode,
-} from '@moonshot-ai/app-core/lib';
-import type { ConnectIssue } from '@moonshot-ai/app-core/lib';
+} from '@xy-code/app-core/lib';
+import type { ConnectIssue } from '@xy-code/app-core/lib';
 import { notifyPluginsShelfEvent, openArchivedSettings, openModelPicker, track } from '../contracts';
-import { basename, filterListedSessions, isDesktop, logWarn, workspaceRootKey } from '@moonshot-ai/app-core/lib';
-import { insertSessionByRecency, sessionDisplayStatus } from '@moonshot-ai/app-core/lib';
+import { basename, filterListedSessions, isDesktop, logWarn, workspaceRootKey } from '@xy-code/app-core/lib';
+import { insertSessionByRecency, sessionDisplayStatus } from '@xy-code/app-core/lib';
 import {
   classifySessionEnvironment,
   sessionEnvironmentTag,
   sessionWorktreeBlocksSend,
   sessionWorktreeHoldsPrompts,
   type SessionEnvironmentKind,
-} from '@moonshot-ai/app-core/lib';
-import { buildApprovalBlock } from '@moonshot-ai/app-core/client';
-import { ackThinkingPending, foldDaemonThinkingLevel, thinkingLevelToConfig, thinkingLevelToPersist } from '@moonshot-ai/app-core/lib';
-import { permissionModeFromConfig } from '@moonshot-ai/app-core/lib';
+} from '@xy-code/app-core/lib';
+import { buildApprovalBlock } from '@xy-code/app-core/client';
+import { ackThinkingPending, foldDaemonThinkingLevel, thinkingLevelToConfig, thinkingLevelToPersist } from '@xy-code/app-core/lib';
+import { permissionModeFromConfig } from '@xy-code/app-core/lib';
 import { clearTurnFileHistorySession } from './turnFileHistory';
-import { ackSwarmPending, foldDaemonSwarmMode } from '@moonshot-ai/app-core/lib';
-import { ackTowerPending, foldDaemonTowerMode } from '@moonshot-ai/app-core/lib';
+import { ackSwarmPending, foldDaemonSwarmMode } from '@xy-code/app-core/lib';
+import { ackTowerPending, foldDaemonTowerMode } from '@xy-code/app-core/lib';
 import {
   effectiveThinkingLevel,
   matchEffortSwitchRule,
@@ -49,11 +49,11 @@ import {
   upstreamModelIdFromConfigModels,
   type ModelSwitchAction,
   type ModelSwitchRule,
-} from '@moonshot-ai/app-core/lib';
-import { detect as detectKimiLocale } from '@moonshot-ai/app-i18n';
+} from '@xy-code/app-core/lib';
+import { detect as detectKimiLocale } from '@xy-code/app-i18n';
 import { modelSwitchConfirmStore } from '../stores/modelSwitchConfirm';
 import { effortSwitchStore } from '../stores/effortSwitch';
-import { ackPlanPending, foldDaemonPlanMode } from '@moonshot-ai/app-core/lib';
+import { ackPlanPending, foldDaemonPlanMode } from '@xy-code/app-core/lib';
 import {
   composerSessionScope,
   draftSnapshotStorageKey,
@@ -66,17 +66,17 @@ import {
   saveOnboarded,
   STORAGE_KEYS,
   UI_PREFERENCE_KEYS,
-} from '@moonshot-ai/app-core/lib';
-import { liveComposerEditorFor } from '@moonshot-ai/app-composer/runtime';
+} from '@xy-code/app-core/lib';
+import { liveComposerEditorFor } from '@xy-code/app-composer/runtime';
 import { createPromptPrediction } from './promptPrediction';
-import { sessionTasksToAppTasks, subagentDisplayName } from '@moonshot-ai/app-core/client';
+import { sessionTasksToAppTasks, subagentDisplayName } from '@xy-code/app-core/client';
 import {
   conversationTurnError,
   conversationTurnRetry,
   createConversationProjector,
   pendingPromptTurn,
   sessionPlansOf,
-} from '@moonshot-ai/app-core/client';
+} from '@xy-code/app-core/client';
 import {
   findPromptMessage,
   turnResult,
@@ -87,9 +87,9 @@ import {
   type ConversationNotice,
   type ConversationTurn,
   type ConversationTurnHeader,
-} from '@moonshot-ai/app-core/conversation';
-import { useAppearance, useHostProfile, useSessionMentions, useSidebarTabs } from '@moonshot-ai/app-core/composables';
-import type { AppNoticeDetail } from '@moonshot-ai/app-core/contracts';
+} from '@xy-code/app-core/conversation';
+import { useAppearance, useHostProfile, useSessionMentions, useSidebarTabs } from '@xy-code/app-core/composables';
+import type { AppNoticeDetail } from '@xy-code/app-core/contracts';
 import { shouldNotifyCompletion } from '../composables/useNotification';
 import { notificationsStore } from '../stores/notifications';
 import { promptAttachmentToTurnAttachment } from './attachmentsToContent';
@@ -189,7 +189,7 @@ import type {
   ManagedUserInfo,
   ReadRequestOptions,
   ThinkingLevel,
-} from '@moonshot-ai/app-core/api';
+} from '@xy-code/app-core/api';
 import {
   createInitialState,
   reduceAppEvent,
@@ -199,10 +199,10 @@ import {
   shallowEqualArray,
   type CompactionStatus,
   type KimiClientState,
-} from '@moonshot-ai/app-core/api';
+} from '@xy-code/app-core/api';
 
-import { buildSwarmGroups, countSwarmMembers, swarmMembersByToolCall } from '@moonshot-ai/app-core/client';
-import type { SwarmGroup, SwarmMember } from '@moonshot-ai/app-core/client';
+import { buildSwarmGroups, countSwarmMembers, swarmMembersByToolCall } from '@xy-code/app-core/client';
+import type { SwarmGroup, SwarmMember } from '@xy-code/app-core/client';
 import type {
   ActivityState,
   ActivationBadges,
@@ -221,9 +221,9 @@ import type {
   Workspace,
   WorkspaceGroup,
   WorkspaceView,
-} from '@moonshot-ai/app-core/client/types';
+} from '@xy-code/app-core/client/types';
 
-export type { ColorScheme, FontScale } from '@moonshot-ai/app-core/composables';
+export type { ColorScheme, FontScale } from '@xy-code/app-core/composables';
 
 safeRemove(STORAGE_KEYS.codeFont);
 safeRemove(STORAGE_KEYS.accent);

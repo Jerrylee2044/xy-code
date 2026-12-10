@@ -10,10 +10,10 @@ import {
   quotaUsageRows,
   usagePercent,
   usageSeverity,
-} from '@moonshot-ai/app-core/lib';
+} from '@xy-code/app-core/lib';
 import { track } from '../../lib/track';
-import { PlanUpgradeCard } from '@moonshot-ai/app-components';
-import { Button, Spinner, Tooltip } from '@moonshot-ai/app-ui';
+import { PlanUpgradeCard } from '@xy-code/app-components';
+import { Button, Spinner, Tooltip } from '@xy-code/app-ui';
 
 const props = defineProps<{
   onFetchUsage: () => Promise<ManagedQuotaResult>;
@@ -177,9 +177,9 @@ function resetHint(resetAt: string | undefined): string {
   </template>
 </template>
 
-<style scoped src="@moonshot-ai/app-components/settings-common.css"></style>
+<style scoped src="@xy-code/app-components/settings-common.css"></style>
 
-<style scoped src="@moonshot-ai/app-components/plan-usage.css"></style>
+<style scoped src="@xy-code/app-components/plan-usage.css"></style>
 
 <style scoped>
 .pu-state {

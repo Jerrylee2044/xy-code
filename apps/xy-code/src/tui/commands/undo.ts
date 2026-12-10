@@ -1,6 +1,6 @@
-import type { Component } from '@moonshot-ai/pi-tui';
-import type { ContextMessage } from '@moonshot-ai/xy-code-sdk';
-import { isKimiError } from '@moonshot-ai/xy-code-sdk/lite';
+import type { Component } from '@xy-code/pi-tui';
+import type { ContextMessage } from '@xy-code/xy-code-sdk';
+import { isKimiError } from '@xy-code/xy-code-sdk/lite';
 
 import { WelcomeComponent } from '../components/chrome/welcome';
 import { CompactionComponent } from '../components/dialogs/compaction';

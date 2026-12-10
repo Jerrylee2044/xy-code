@@ -1,6 +1,6 @@
 import type { ComputedRef, InjectionKey } from 'vue';
-import type { ChatTurn, ToolCall } from '@moonshot-ai/app-core/client/types';
-import { normalizeToolName, parseCronCreateResult, parseCronDeleteResult, parseCronListResult, type CronJobFields } from '@moonshot-ai/app-core/lib';
+import type { ChatTurn, ToolCall } from '@xy-code/app-core/client/types';
+import { normalizeToolName, parseCronCreateResult, parseCronDeleteResult, parseCronListResult, type CronJobFields } from '@xy-code/app-core/lib';
 
 export const CronToolContextKey: InjectionKey<ComputedRef<ReadonlyMap<string, CronJobFields>>> = Symbol('CronToolContext');
 

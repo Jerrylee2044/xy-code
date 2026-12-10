@@ -5,7 +5,7 @@ import {
   TuiAltScreen,
   VStack,
   type TUI,
-} from '@moonshot-ai/pi-tui';
+} from '@xy-code/pi-tui';
 
 import { TranscriptContainer } from '#/tui/components/messages/transcript-container';
 import { TranscriptView } from '#/tui/components/messages/transcript-view';

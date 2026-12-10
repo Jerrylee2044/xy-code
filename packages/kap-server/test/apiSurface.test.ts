@@ -3,8 +3,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { contractDigest, expectContractGolden } from '@moonshot-ai/testkit/contract';
-import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
+import { contractDigest, expectContractGolden } from '@xy-code/testkit/contract';
+import { removeDirectory } from '@xy-code/testkit/fixtures';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { HOST_API_LEVEL, startServer, type RunningServer } from '../src';

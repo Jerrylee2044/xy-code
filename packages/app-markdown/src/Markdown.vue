@@ -1,4 +1,4 @@
-<!-- @moonshot-ai/app-markdown — Markdown.vue -->
+<!-- @xy-code/app-markdown — Markdown.vue -->
 <script lang="ts">
 import { setCustomComponents } from 'markstream-vue';
 import MarkdownImage from './MarkdownImage.vue';
@@ -8,13 +8,13 @@ setCustomComponents('kimi-markdown', { image: MarkdownImage });
 
 <script setup lang="ts">
 import { computed, inject, nextTick, onBeforeUnmount, onMounted, provide, reactive, ref, shallowRef, watch } from 'vue';
-import { useKimiI18n } from '@moonshot-ai/app-i18n';
+import { useKimiI18n } from '@xy-code/app-i18n';
 import { MarkdownRender, enableKatex, enableMermaid, languageMap } from 'markstream-vue';
 import { ensureMarkdownWorkers } from './lib/markdownWorkers';
-import { useIsDark } from '@moonshot-ai/app-core/composables';
-import { HistoryStateKey, OpenFileLinkKey, OpenLocalHtmlFileKey, OpenSessionLinkKey, OpenSidebarBrowserUrlKey, PinScrollKey, ResolveImageKey } from '@moonshot-ai/app-core/contracts';
-import { classifyMentionHref, decodeSessionMention, decodeSkillMention, mentionActionLine, mentionActionPath, mentionActionSuffix, unescapeLinkDest, unescapeRenderedLinkText } from '@moonshot-ai/app-composer/model';
-import { mentionHrefToPath, mentionIconSvg, truncateMentionName } from '@moonshot-ai/app-composer/features/mention';
+import { useIsDark } from '@xy-code/app-core/composables';
+import { HistoryStateKey, OpenFileLinkKey, OpenLocalHtmlFileKey, OpenSessionLinkKey, OpenSidebarBrowserUrlKey, PinScrollKey, ResolveImageKey } from '@xy-code/app-core/contracts';
+import { classifyMentionHref, decodeSessionMention, decodeSkillMention, mentionActionLine, mentionActionPath, mentionActionSuffix, unescapeLinkDest, unescapeRenderedLinkText } from '@xy-code/app-composer/model';
+import { mentionHrefToPath, mentionIconSvg, truncateMentionName } from '@xy-code/app-composer/features/mention';
 import { collectFilePathAliases, findFilePathLinks, isRelativeLinkCandidate, type FilePathResolution } from './lib/filePathLinks';
 import { splitFrontmatter } from './lib/frontmatter';
 import Frontmatter from './Frontmatter.vue';
@@ -46,7 +46,7 @@ import {
 import { destroyTableSelections, ensureTableSelection, pruneTableSelections, tableSelectionText, type TableSelectionLabels } from './lib/tableSelection';
 import { streamingLinkAction } from './lib/streamingLinkGuard';
 import { localFilePreviewPath, localHtmlFileUrl } from './lib/localHtmlLinks';
-import { Icon, IconButton, SegmentedControl, Tooltip } from '@moonshot-ai/app-ui';
+import { Icon, IconButton, SegmentedControl, Tooltip } from '@xy-code/app-ui';
 import 'markstream-vue/index.px.css';
 import './codeScrollbars.css';
 import 'katex/dist/katex.min.css';

@@ -2,7 +2,7 @@ import { mkdir, readdir, rename } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { resolveServerInstancesDir } from '@moonshot-ai/kap-server';
+import { resolveServerInstancesDir } from '@xy-code/kap-server';
 import {
   createTestHome,
   kimiCliCommand,
@@ -11,7 +11,7 @@ import {
   TestProcess,
   TIMEOUTS,
   until,
-} from '@moonshot-ai/testkit/fixtures';
+} from '@xy-code/testkit/fixtures';
 import { describe, expect, it } from 'vitest';
 
 const useSignalPreload = process.platform === 'win32';

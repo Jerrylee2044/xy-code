@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export const PACKAGE_NAME = '@moonshot-ai/xy-code';
+export const PACKAGE_NAME = '@xy-code/xy-code';
 const TAG_PREFIX = `${PACKAGE_NAME}@`;
 const CLI_PACKAGE_JSON = new URL('../apps/xy-code/package.json', import.meta.url);
 const BASE_RE = /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/;

@@ -18,11 +18,11 @@ import {
   ITelemetryService,
   type Scope,
   type Project,
-} from '@moonshot-ai/agent-core-v2';
-import { Event } from '@moonshot-ai/agent-core-v2/_base/event';
-import { IGitService } from '@moonshot-ai/agent-core-v2/app/git/git';
-import { encodeWorkDirKey, sameDir } from '@moonshot-ai/agent-core-v2/_base/utils/workdir-slug';
-import { isNonDirectory } from '@moonshot-ai/agent-core-v2/app/project/implicitProject';
+} from '@xy-code/agent-core-v2';
+import { Event } from '@xy-code/agent-core-v2/_base/event';
+import { IGitService } from '@xy-code/agent-core-v2/app/git/git';
+import { encodeWorkDirKey, sameDir } from '@xy-code/agent-core-v2/_base/utils/workdir-slug';
+import { isNonDirectory } from '@xy-code/agent-core-v2/app/project/implicitProject';
 import {
   fsDiffRequestSchema,
   fsGitStatusRequestSchema,
@@ -42,8 +42,8 @@ import {
   fsSuggestRequestSchema,
   fsSuggestResponseSchema,
   type FsSuggestRequest,
-} from '@moonshot-ai/agent-core-v2/project/projectFs/fs';
-import type { EnvironmentCapability, EnvironmentLease } from '@moonshot-ai/agent-core-v2/environment/environment';
+} from '@xy-code/agent-core-v2/project/projectFs/fs';
+import type { EnvironmentCapability, EnvironmentLease } from '@xy-code/agent-core-v2/environment/environment';
 import { z } from 'zod';
 
 import { errEnvelope, okEnvelope } from '../envelope';

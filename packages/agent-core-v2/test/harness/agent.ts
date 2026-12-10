@@ -116,15 +116,15 @@ import { IEventDispatcher } from '#/state/eventDispatcher';
 import { EventDispatcherService } from '#/state/eventDispatcherService';
 import { EVENT2_REGISTRY, event2FromRecord } from '#/app/event/event2';
 import { summarizeSkill, type SkillCatalog } from '#/features/skill/catalog/types';
-import { type ModelCapability, type ThinkingEffort } from '@moonshot-ai/core/llm/request';
+import { type ModelCapability, type ThinkingEffort } from '@xy-code/core/llm/request';
 import {
   isToolCall,
   isToolCallPart,
   type ContentPart,
   type Message as KosongMessage,
   type ToolDescription as KosongTool,
-} from '@moonshot-ai/core/llm/message';
-import { type TokenUsage } from '@moonshot-ai/core/llm/usage';
+} from '@xy-code/core/llm/message';
+import { type TokenUsage } from '@xy-code/core/llm/usage';
 import { type AgentModelDefinition } from '#/state/agentModel';
 import { type AgentModelInstanceOf } from '#/agent/agentContext/agentSpace';
 import { IAgentTodoService } from '#/features/todo/todoService';
@@ -1558,7 +1558,7 @@ export class AgentTestContext {
         return result;
       }) as IAgentLoopService['sendNow'];
       const remind = loop.remind.bind(loop);
-      loop.remind = (...entries: readonly import('@moonshot-ai/core/llm/message').Message[]) => {
+      loop.remind = (...entries: readonly import('@xy-code/core/llm/message').Message[]) => {
         remind(...entries);
         void Promise.resolve().then(restoreAfterWrites);
       };

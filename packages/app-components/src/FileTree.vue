@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, inject, onBeforeUnmount, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { FsEntry } from '@moonshot-ai/app-core/api';
-import { copyTextToClipboard, fileTypeIcon, isWindowsPath } from '@moonshot-ai/app-core/lib';
-import { RevealInFolderKey, InsertPathMentionKey } from '@moonshot-ai/app-client/contracts';
-import { useWarningsStore, workspacesStore } from '@moonshot-ai/app-client/stores';
-import { Button, Icon, IconButton, Menu, MenuItem, Spinner } from '@moonshot-ai/app-ui';
+import type { FsEntry } from '@xy-code/app-core/api';
+import { copyTextToClipboard, fileTypeIcon, isWindowsPath } from '@xy-code/app-core/lib';
+import { RevealInFolderKey, InsertPathMentionKey } from '@xy-code/app-client/contracts';
+import { useWarningsStore, workspacesStore } from '@xy-code/app-client/stores';
+import { Button, Icon, IconButton, Menu, MenuItem, Spinner } from '@xy-code/app-ui';
 import { useAnchoredMenu } from './composables/useAnchoredMenu';
 import { openFileContextMenu } from './chat/fileContextMenu';
 import { absoluteFilePath } from './lib/displayPath';

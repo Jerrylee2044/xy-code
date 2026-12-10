@@ -1,6 +1,6 @@
 import { watch } from 'vue';
-import { isDaemonApiError, type AppSession, type FsEntry, type KimiWebApi, type ReadRequestOptions } from '@moonshot-ai/app-core/api';
-import { isAbsoluteLocalPath, logWarn, pathRelativeTo, workspaceRootKey } from '@moonshot-ai/app-core/lib';
+import { isDaemonApiError, type AppSession, type FsEntry, type KimiWebApi, type ReadRequestOptions } from '@xy-code/app-core/api';
+import { isAbsoluteLocalPath, logWarn, pathRelativeTo, workspaceRootKey } from '@xy-code/app-core/lib';
 import { getClientApi, getDeviceApi } from '../client/api';
 import { filesStore, type FileTreeWorkspaceScope } from '../stores/files';
 import { sessionsStore } from '../stores/sessions';

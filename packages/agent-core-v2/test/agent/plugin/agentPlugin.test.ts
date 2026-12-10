@@ -1,4 +1,4 @@
-import { say } from '@moonshot-ai/testkit/model';
+import { say } from '@xy-code/testkit/model';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { SyncDescriptor } from '#/_base/di/descriptors';

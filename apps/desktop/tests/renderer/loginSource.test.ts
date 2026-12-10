@@ -4,8 +4,8 @@ const { isDesktopMock } = vi.hoisted(() => ({
   isDesktopMock: { value: false },
 }));
 
-vi.mock('@moonshot-ai/app-core/lib', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@moonshot-ai/app-core/lib')>()),
+vi.mock('@xy-code/app-core/lib', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@xy-code/app-core/lib')>()),
   get isDesktop() {
     return isDesktopMock.value;
   },

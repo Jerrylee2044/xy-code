@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { XY_CODE_PROVIDER_NAME, OAuthUnauthorizedError } from '@moonshot-ai/xy-code-oauth';
-import { createKimiServices } from '@moonshot-ai/testkit/services';
+import { XY_CODE_PROVIDER_NAME, OAuthUnauthorizedError } from '@xy-code/xy-code-oauth';
+import { createKimiServices } from '@xy-code/testkit/services';
 
 import { DisposableStore } from '#/_base/di/lifecycle';
 import { createServices, type TestInstantiationService } from '#/_base/di/test';

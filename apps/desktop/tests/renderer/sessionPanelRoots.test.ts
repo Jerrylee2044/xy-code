@@ -1,14 +1,14 @@
 // @vitest-environment jsdom
 import { computed, createApp, h, nextTick, ref, type App } from 'vue';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { useSidebarTabs } from '@moonshot-ai/app-core/composables';
-import type { AppSession, AppWorkspace } from '@moonshot-ai/app-core/api';
-import type { ConversationStatus } from '@moonshot-ai/app-core/client/types';
-import type { PanelTab } from '@moonshot-ai/app-client/composables';
-import { panelApiKey } from '@moonshot-ai/app-client/panel';
-import { ModelDisplayKey, noopProductTracker, setProductTracker, SubagentEffortKey } from '@moonshot-ai/app-client/contracts';
-import { filesStore, sessionsStore, workspacesStore } from '@moonshot-ai/app-client/stores';
+import { createKimiI18n } from '@xy-code/app-i18n';
+import { useSidebarTabs } from '@xy-code/app-core/composables';
+import type { AppSession, AppWorkspace } from '@xy-code/app-core/api';
+import type { ConversationStatus } from '@xy-code/app-core/client/types';
+import type { PanelTab } from '@xy-code/app-client/composables';
+import { panelApiKey } from '@xy-code/app-client/panel';
+import { ModelDisplayKey, noopProductTracker, setProductTracker, SubagentEffortKey } from '@xy-code/app-client/contracts';
+import { filesStore, sessionsStore, workspacesStore } from '@xy-code/app-client/stores';
 import { initClientApi, resetClientApi } from '../../../../packages/app-client/src/client/api';
 import { createFakeKimiWebApi } from '../../../../packages/app-client/src/testing/fakeKimiWebApi';
 import ChatHeader from '../../src/renderer/components/chat/ChatHeader.vue';
@@ -20,7 +20,7 @@ const mocks = vi.hoisted(() => ({
   terminalToggle: null as unknown as ReturnType<typeof vi.fn>,
 }));
 
-vi.mock('@moonshot-ai/app-client/client', () => ({
+vi.mock('@xy-code/app-client/client', () => ({
   sessionObservationOptions: () => ({}),
   turnFileChangesFetcher: () => async () => [],
   useKimiWebClient: () => mocks.client,
@@ -31,8 +31,8 @@ vi.mock('../../src/renderer/lib/browserOverlayMenu', () => ({
 vi.mock('../../src/renderer/composables/useNativeTerminal', () => ({
   useNativeTerminal: () => ({ available: true, open: ref(false), toggle: mocks.terminalToggle }),
 }));
-vi.mock('@moonshot-ai/app-components', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@moonshot-ai/app-components')>()),
+vi.mock('@xy-code/app-components', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@xy-code/app-components')>()),
   ChatPane: { render: () => null },
   Composer: { render: () => null },
   ConversationToc: { render: () => null },
@@ -46,8 +46,8 @@ vi.mock('@moonshot-ai/app-components', async (importOriginal) => ({
   WorkspaceRecentSessions: { render: () => null },
   WorkspaceTrustDialog: { render: () => null },
 }));
-vi.mock('@moonshot-ai/app-client/composables', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@moonshot-ai/app-client/composables')>()),
+vi.mock('@xy-code/app-client/composables', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@xy-code/app-client/composables')>()),
   useComposerAutoFocus: vi.fn(),
   useEscInterrupt: () => ({ armed: ref(false), reset: vi.fn() }),
   useWorkspaceTrust: () => ({
@@ -61,8 +61,8 @@ vi.mock('@moonshot-ai/app-client/composables', async (importOriginal) => ({
     gateSubmitForTrust: () => true,
   }),
 }));
-vi.mock('@moonshot-ai/app-ui', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@moonshot-ai/app-ui')>()),
+vi.mock('@xy-code/app-ui', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@xy-code/app-ui')>()),
   Icon: { render: () => null },
   IconButton: {
     render(this: { $slots: { default?: () => ReturnType<typeof h>[] } }) {

@@ -25,10 +25,10 @@ import {
   closeSessionById,
   getLiveSessionById,
   resumeSessionById,
-} from '@moonshot-ai/agent-core-v2';
+} from '@xy-code/agent-core-v2';
 import {
   environmentBindingKey,
-} from '@moonshot-ai/agent-core-v2/agent/environmentBinding/environmentBindingOps';
+} from '@xy-code/agent-core-v2/agent/environmentBinding/environmentBindingOps';
 import {
   chmod,
   mkdir,
@@ -45,12 +45,12 @@ import { tmpdir } from 'node:os';
 import { dirname, join, sep } from 'node:path';
 import { deflateSync } from 'node:zlib';
 
-import type { PromptOrigin } from '@moonshot-ai/agent-core-v2/agent/contextMemory/types';
-import { replaceFile } from '@moonshot-ai/core/utils/fs';
-import { HostFileSystem } from '@moonshot-ai/agent-core-v2/os/backends/node-local/hostFsService';
-import { HostProcessService } from '@moonshot-ai/agent-core-v2/os/backends/node-local/hostProcessService';
-import { FakeEnvironment } from '@moonshot-ai/agent-core-v2/environment/fakeEnvironment';
-import { normalize, removeDirectory } from '@moonshot-ai/testkit/fixtures';
+import type { PromptOrigin } from '@xy-code/agent-core-v2/agent/contextMemory/types';
+import { replaceFile } from '@xy-code/core/utils/fs';
+import { HostFileSystem } from '@xy-code/agent-core-v2/os/backends/node-local/hostFsService';
+import { HostProcessService } from '@xy-code/agent-core-v2/os/backends/node-local/hostProcessService';
+import { FakeEnvironment } from '@xy-code/agent-core-v2/environment/fakeEnvironment';
+import { normalize, removeDirectory } from '@xy-code/testkit/fixtures';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { type RunningServer, startServer } from '../src/start';

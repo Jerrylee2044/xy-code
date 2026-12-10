@@ -1,7 +1,7 @@
 import type {
   ExperimentalFeatureState,
   ExperimentalFlagMap,
-} from '@moonshot-ai/xy-code-sdk';
+} from '@xy-code/xy-code-sdk';
 
 export function experimentalFeatureMap(
   features: readonly (Pick<ExperimentalFeatureState, 'id' | 'enabled'> &

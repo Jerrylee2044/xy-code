@@ -1,4 +1,4 @@
-import { Text, truncateToWidth, visibleWidth, type Component, type TUI } from '@moonshot-ai/pi-tui';
+import { Text, truncateToWidth, visibleWidth, type Component, type TUI } from '@xy-code/pi-tui';
 
 import { renderHeaderContent } from '#/tui/components/messages/truncated-header-line';
 import {

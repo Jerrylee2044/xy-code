@@ -5,7 +5,7 @@ import {
   kimiRegionProfile,
   resolveXYCodeRuntimeAuth,
   type BearerTokenProvider,
-} from '@moonshot-ai/xy-code-oauth';
+} from '@xy-code/xy-code-oauth';
 
 import { ScopeActivation, registerScopedService } from '#/_base/di/scope';
 import { createDecorator, type ServiceIdentifier } from '#/_base/di/instantiation';

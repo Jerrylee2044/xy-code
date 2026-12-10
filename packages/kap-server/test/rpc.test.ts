@@ -18,7 +18,7 @@ import {
   IProjectInstanceManager,
   IProjectService,
   getLiveSessionById,
-} from '@moonshot-ai/agent-core-v2';
+} from '@xy-code/agent-core-v2';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -28,11 +28,11 @@ import type {
   ServiceIdentifier,
   SessionProjectAssociationSnapshot,
   ProjectInstanceSnapshot,
-} from '@moonshot-ai/agent-core-v2';
-import { FakeEnvironment } from '@moonshot-ai/agent-core-v2/environment/fakeEnvironment';
-import { HostFileSystem } from '@moonshot-ai/agent-core-v2/os/backends/node-local/hostFsService';
-import { HostProcessService } from '@moonshot-ai/agent-core-v2/os/backends/node-local/hostProcessService';
-import { removeDirectory, slashPathOf } from '@moonshot-ai/testkit/fixtures';
+} from '@xy-code/agent-core-v2';
+import { FakeEnvironment } from '@xy-code/agent-core-v2/environment/fakeEnvironment';
+import { HostFileSystem } from '@xy-code/agent-core-v2/os/backends/node-local/hostFsService';
+import { HostProcessService } from '@xy-code/agent-core-v2/os/backends/node-local/hostProcessService';
+import { removeDirectory, slashPathOf } from '@xy-code/testkit/fixtures';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { type RunningServer, startServer } from '../src/start';

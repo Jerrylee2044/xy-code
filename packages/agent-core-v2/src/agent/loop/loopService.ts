@@ -34,7 +34,7 @@ import {
   IManagedPolicyService,
   withManagedInstructions,
 } from '#/app/managedPolicy/managedPolicy';
-import { credentialRecovery } from '@moonshot-ai/core/llm/policy/credentials';
+import { credentialRecovery } from '@xy-code/core/llm/policy/credentials';
 import { IAgentToolExecutorService } from '#/agent/toolExecutor/toolExecutor';
 import { agentTaskInfo } from '#/agent/task/handler';
 import { IAgentTaskHistoryService } from '#/agent/task/taskService';
@@ -43,7 +43,7 @@ import { TaskStarted, TaskTerminated } from '#/agent/task/taskOps';
 import { TERMINAL_STATUSES } from '#/agent/task/types';
 import { IAgentTaskOutputService, taskNotificationId } from '#/agent/task/taskOutput';
 import { restoreTaskCompletions } from '#/agent/task/completionRestore';
-import { completionMessage as coreCompletionMessage, type ToolCompletionInput } from '@moonshot-ai/core/loop/tool/outcome';
+import { completionMessage as coreCompletionMessage, type ToolCompletionInput } from '@xy-code/core/loop/tool/outcome';
 import { IConfigService } from '#/app/config/config';
 import { DEFAULT_MCP_STARTUP_WAIT_MS, MCP_SECTION, type McpSection } from '#/app/mcpConfig/configSection';
 import {
@@ -53,7 +53,7 @@ import {
   type SystemMessage,
   type ToolDescription as Tool,
   type UserMessage,
-} from '@moonshot-ai/core/llm/message';
+} from '@xy-code/core/llm/message';
 import { BugIndicatingError, ErrorCodes, Error2, isError2 } from '#/errors';
 import { OrderedHookSlot } from '#/hooks';
 import { ContextSpliced } from '#/agent/contextMemory/contextEvents';
@@ -79,14 +79,14 @@ import type {
   LlmRequest,
   LlmRequestModel,
   ThinkingEffort,
-} from '@moonshot-ai/core/llm/request';
+} from '@xy-code/core/llm/request';
 import type { ModelCapability } from '#/features/providerCatalog/catalog/capability';
 import {
   requesterContents,
   type InitializedLlmRequester,
   type InitializedLlmRequestPart,
-} from '@moonshot-ai/core/llm/requester';
-import { createLlmRequesterExecution } from '@moonshot-ai/core/llm/policy/policy';
+} from '@xy-code/core/llm/requester';
+import { createLlmRequesterExecution } from '@xy-code/core/llm/policy/policy';
 import { withCompactionUsageBudget } from '#/agent/fullCompaction/compactionBudget';
 import { resolveMaxOutputTokens } from '#/features/providerCatalog/catalog/model/completion-budget';
 import type { ModelOverrides } from '#/features/providerCatalog/catalog/model/model.types';
@@ -155,8 +155,8 @@ import {
   type MessageAppendingEvent,
   type QuiesceAndCloseOptions,
   type TurnStartingEvent,
-} from '@moonshot-ai/core/loop/index';
-import { createLoopHookRegistry } from '@moonshot-ai/core/hook/loop/registry';
+} from '@xy-code/core/loop/index';
+import { createLoopHookRegistry } from '@xy-code/core/hook/loop/registry';
 import { CoreLoopEvent } from './coreLoopEvent';
 import { LoopJournal } from './journal';
 import { AgentPromptProjection } from './promptProjection';

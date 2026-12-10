@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
+import { createKimiI18n } from '@xy-code/app-i18n';
 import SecondaryModelPicker from '../src/settings/SecondaryModelPicker.vue';
 
 type Selection = { model: string | null; effort?: string };

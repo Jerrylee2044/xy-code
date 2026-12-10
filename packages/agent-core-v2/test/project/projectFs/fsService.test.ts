@@ -4,7 +4,7 @@ import { isAbsolute, join, relative, resolve } from 'node:path/posix';
 import { dirname, win32 } from 'node:path';
 import { Readable, Writable } from 'node:stream';
 
-import { slashPathOf } from '@moonshot-ai/testkit/fixtures';
+import { slashPathOf } from '@xy-code/testkit/fixtures';
 import { create as createTar } from 'tar';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LifecycleScope } from '#/app/scopes';

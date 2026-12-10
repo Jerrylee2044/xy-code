@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import type { createKimiDeviceId as createKimiDeviceIdFn } from '@moonshot-ai/xy-code-oauth';
+import type { createKimiDeviceId as createKimiDeviceIdFn } from '@xy-code/xy-code-oauth';
 import { normalize } from 'pathe';
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 
@@ -85,8 +85,8 @@ const mocks = vi.hoisted(() => {
   };
 });
 
-vi.mock('@moonshot-ai/xy-code-sdk', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/xy-code-sdk')>();
+vi.mock('@xy-code/xy-code-sdk', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@xy-code/xy-code-sdk')>();
   const makeHarnessStub = (args: unknown[]) => {
     const options = args[0] as { readonly homeDir?: string } | undefined;
     const homeDir = options?.homeDir ?? '/tmp/xy-code-test-home';
@@ -118,8 +118,8 @@ vi.mock('@moonshot-ai/xy-code-sdk', async (importOriginal) => {
   };
 });
 
-vi.mock('@moonshot-ai/xy-code-sdk/lite', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/xy-code-sdk/lite')>();
+vi.mock('@xy-code/xy-code-sdk/lite', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@xy-code/xy-code-sdk/lite')>();
   return {
     ...actual,
     resolveKimiHome: mocks.resolveKimiHome,
@@ -127,9 +127,9 @@ vi.mock('@moonshot-ai/xy-code-sdk/lite', async (importOriginal) => {
   };
 });
 
-vi.mock('@moonshot-ai/xy-code-oauth', async () => {
-  const actual = await vi.importActual<typeof import('@moonshot-ai/xy-code-oauth')>(
-    '@moonshot-ai/xy-code-oauth',
+vi.mock('@xy-code/xy-code-oauth', async () => {
+  const actual = await vi.importActual<typeof import('@xy-code/xy-code-oauth')>(
+    '@xy-code/xy-code-oauth',
   );
   return {
     ...actual,
@@ -138,7 +138,7 @@ vi.mock('@moonshot-ai/xy-code-oauth', async () => {
   };
 });
 
-vi.mock('@moonshot-ai/kimi-telemetry', () => ({
+vi.mock('@xy-code/telemetry', () => ({
   initializeTelemetry: mocks.initializeTelemetry,
   setCrashPhase: mocks.setCrashPhase,
   flushTelemetry: mocks.flushTelemetry,

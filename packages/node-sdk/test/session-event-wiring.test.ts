@@ -13,8 +13,8 @@ import {
   MAIN_AGENT_ID,
   makeAgentScopeContext,
   type ISessionScopeHandle,
-} from '@moonshot-ai/agent-core-v2';
-import { IProviderCatalogService } from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
+} from '@xy-code/agent-core-v2';
+import { IProviderCatalogService } from '@xy-code/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
 
 import { readStatusModelContext, SessionEventWiring, type SessionEventSink } from '#/v2/session-wiring';
 

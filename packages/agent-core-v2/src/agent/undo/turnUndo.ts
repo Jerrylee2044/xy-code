@@ -1,5 +1,5 @@
-import type { ContentPart } from '@moonshot-ai/core/llm/message';
-import type { TurnTrigger } from '@moonshot-ai/core/loop/contract/inbox';
+import type { ContentPart } from '@xy-code/core/llm/message';
+import type { TurnTrigger } from '@xy-code/core/loop/contract/inbox';
 import {
   ContextAppendLoopEvent,
   ContextApplyCompaction,

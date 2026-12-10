@@ -2,7 +2,7 @@
 import { createApp, h, nextTick, type App } from 'vue';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('@moonshot-ai/app-markdown', async () => {
+vi.mock('@xy-code/app-markdown', async () => {
   const vue = await import('vue');
   return {
     Markdown: vue.defineComponent({
@@ -13,9 +13,9 @@ vi.mock('@moonshot-ai/app-markdown', async () => {
   };
 });
 
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
-import type { UIQuestion } from '@moonshot-ai/app-core/client/types';
+import { createKimiI18n } from '@xy-code/app-i18n';
+import { IconResolverKey } from '@xy-code/app-ui';
+import type { UIQuestion } from '@xy-code/app-core/client/types';
 import QuestionCard from '../src/chat/QuestionCard.vue';
 
 let app: App | null = null;

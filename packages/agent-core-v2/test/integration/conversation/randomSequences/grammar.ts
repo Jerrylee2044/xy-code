@@ -1,7 +1,7 @@
 import { randomBytes } from 'node:crypto';
 
 import * as fc from 'fast-check';
-import { batch, call, disconnect, held, say, streamError, think, thinkSigned, type Hold, type ModelRequest, type ReplyStep, type ScriptedStep } from '@moonshot-ai/testkit/model';
+import { batch, call, disconnect, held, say, streamError, think, thinkSigned, type Hold, type ModelRequest, type ReplyStep, type ScriptedStep } from '@xy-code/testkit/model';
 
 import { IAgentLoopService } from '#/agent/loop/loop';
 import { IAgentPlanService } from '#/features/plan/plan';

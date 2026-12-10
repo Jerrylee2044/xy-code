@@ -1,5 +1,5 @@
-import { calculateContextTokens, estimateUsedContextTokens } from '@moonshot-ai/core/llm/context-usage';
-import type { LlmRequest } from '@moonshot-ai/core/llm/request';
+import { calculateContextTokens, estimateUsedContextTokens } from '@xy-code/core/llm/context-usage';
+import type { LlmRequest } from '@xy-code/core/llm/request';
 
 export function withCompactionUsageBudget(request: LlmRequest): LlmRequest {
   if (request.attributes?.kind !== 'compaction' || request.attributes.logFields?.['droppedCount'] !== 0) {

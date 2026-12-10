@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { isoDateTimeSchema } from '@moonshot-ai/agent-core-v2/_base/utils/isoDateTime';
+import { isoDateTimeSchema } from '@xy-code/agent-core-v2/_base/utils/isoDateTime';
 
 export const conversationStatusSchema = z.enum(['running', 'ended']);
 export type ConversationStatus = z.infer<typeof conversationStatusSchema>;

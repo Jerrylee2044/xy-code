@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { copyTextToClipboard, hasDesktopBridge, resolveOAuthLoginCards } from '@moonshot-ai/app-core/lib';
-import type { OAuthLoginCardSpec, OAuthRegionSupport } from '@moonshot-ai/app-core/lib';
+import { copyTextToClipboard, hasDesktopBridge, resolveOAuthLoginCards } from '@xy-code/app-core/lib';
+import type { OAuthLoginCardSpec, OAuthRegionSupport } from '@xy-code/app-core/lib';
 import {
   useOAuthLoginFlow,
   type OAuthLoginFlowCallbacks,
   type OAuthRegion,
-} from '@moonshot-ai/app-client/composables';
+} from '@xy-code/app-client/composables';
 import { withDesktopLoginSource } from '../../lib/loginSource';
-import { createDesktopAuthWake, createDesktopOAuthAutoOpen, createWebAuthWake, createWebOAuthAutoOpen, isHttpUrl } from '@moonshot-ai/app-client/lib';
-import { ActionCard, AuthStateIcon, Button, Dialog, Icon, Spinner } from '@moonshot-ai/app-ui';
+import { createDesktopAuthWake, createDesktopOAuthAutoOpen, createWebAuthWake, createWebOAuthAutoOpen, isHttpUrl } from '@xy-code/app-client/lib';
+import { ActionCard, AuthStateIcon, Button, Dialog, Icon, Spinner } from '@xy-code/app-ui';
 import BrandLogo from '../onboarding/BrandLogo.vue';
 
 const { t } = useI18n();

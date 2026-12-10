@@ -6,7 +6,7 @@ import {
   type KimiConfig,
   type OAuthRef,
 } from '#/config/index';
-import { timeoutOutcome } from '@moonshot-ai/agent-core-v2/_base/utils/promise';
+import { timeoutOutcome } from '@xy-code/agent-core-v2/_base/utils/promise';
 import {
   applyManagedXYCodeConfig,
   applyManagedXYCodeLogoutConfig,
@@ -34,7 +34,7 @@ import {
   type ManagedWorkspacesResult,
   type OAuthRefreshOutcome,
   type WorkspaceTarget,
-} from '@moonshot-ai/xy-code-oauth';
+} from '@xy-code/xy-code-oauth';
 
 import { mapOAuthTokenError } from '#/oauth-error';
 import type { TelemetryClient } from '#/telemetry';

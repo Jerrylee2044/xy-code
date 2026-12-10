@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { createApp, defineComponent, h, nextTick, type App } from 'vue';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
+import { createKimiI18n } from '@xy-code/app-i18n';
+import { IconResolverKey } from '@xy-code/app-ui';
 import WorkspaceTrustDialog from '../src/chat/WorkspaceTrustDialog.vue';
 
 let app: App | undefined;

@@ -38,7 +38,7 @@ export function changesetProblems(config, files) {
       }
       if (ignored.has(name)) {
         problems.push(
-          `${file}: ${name} is in ${CONFIG_FILE} "ignore", so changeset version never consumes this file; write the entry for the affected product (@moonshot-ai/xy-code, xy-code-app or xy-code) instead`,
+          `${file}: ${name} is in ${CONFIG_FILE} "ignore", so changeset version never consumes this file; write the entry for the affected product (@xy-code/xy-code, xy-code-app or xy-code) instead`,
         );
       }
     }

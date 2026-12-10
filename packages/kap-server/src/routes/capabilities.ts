@@ -4,7 +4,7 @@ import {
   isError2,
   type CapabilityStatus,
   type Scope,
-} from '@moonshot-ai/agent-core-v2';
+} from '@xy-code/agent-core-v2';
 import { z } from 'zod';
 
 import { errEnvelope, okEnvelope } from '../envelope';

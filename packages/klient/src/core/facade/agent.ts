@@ -1,36 +1,36 @@
-import type { IAgentCommandService } from '@moonshot-ai/agent-core-v2/agent/command/agentCommand';
-import type { IAgentMcpService } from '@moonshot-ai/agent-core-v2/agent/mcp/mcp';
-import type { IAgentEnvironmentBindingService } from '@moonshot-ai/agent-core-v2/agent/environmentBinding/environmentBinding';
+import type { IAgentCommandService } from '@xy-code/agent-core-v2/agent/command/agentCommand';
+import type { IAgentMcpService } from '@xy-code/agent-core-v2/agent/mcp/mcp';
+import type { IAgentEnvironmentBindingService } from '@xy-code/agent-core-v2/agent/environmentBinding/environmentBinding';
 
-import type { ISessionTokenCountingService } from '@moonshot-ai/agent-core-v2/features/tokenCounting/session/sessionTokenCounting';
-import type { IAgentPlanService } from '@moonshot-ai/agent-core-v2/features/plan/plan';
-import type { IAgentLoopService } from '@moonshot-ai/agent-core-v2/agent/loop/loop';
-import type { IAgentShellCommandService } from '@moonshot-ai/agent-core-v2/agent/shellCommand/shellCommand';
-import type { IAgentSkillService } from '@moonshot-ai/agent-core-v2/features/skill/skillService';
-import type { IAgentTaskService } from '@moonshot-ai/agent-core-v2/agent/task/task';
-import type { ISessionUsageService } from '@moonshot-ai/agent-core-v2/features/usage/session/sessionUsage';
+import type { ISessionTokenCountingService } from '@xy-code/agent-core-v2/features/tokenCounting/session/sessionTokenCounting';
+import type { IAgentPlanService } from '@xy-code/agent-core-v2/features/plan/plan';
+import type { IAgentLoopService } from '@xy-code/agent-core-v2/agent/loop/loop';
+import type { IAgentShellCommandService } from '@xy-code/agent-core-v2/agent/shellCommand/shellCommand';
+import type { IAgentSkillService } from '@xy-code/agent-core-v2/features/skill/skillService';
+import type { IAgentTaskService } from '@xy-code/agent-core-v2/agent/task/task';
+import type { ISessionUsageService } from '@xy-code/agent-core-v2/features/usage/session/sessionUsage';
 import {
   fromCoreMessage,
   type ContentPart,
-} from '@moonshot-ai/agent-core-v2/human/message';
+} from '@xy-code/agent-core-v2/human/message';
 import {
   fromLlmMessage,
   type Message as LegacyMessage,
-} from '@moonshot-ai/agent-core-v2/wire/message';
+} from '@xy-code/agent-core-v2/wire/message';
 import type {
   ContextMessage as CoreContextMessage,
   ContextMessageTiming,
   PromptOrigin,
-} from '@moonshot-ai/agent-core-v2/agent/contextMemory/types';
-import type { ToolInputDisplay } from '@moonshot-ai/agent-core-v2/tool/toolInputDisplay';
-import type { TokenUsage } from '@moonshot-ai/core/llm/usage';
-import type { PermissionMode } from '@moonshot-ai/agent-core-v2/agent/permissionPolicy/types';
+} from '@xy-code/agent-core-v2/agent/contextMemory/types';
+import type { ToolInputDisplay } from '@xy-code/agent-core-v2/tool/toolInputDisplay';
+import type { TokenUsage } from '@xy-code/core/llm/usage';
+import type { PermissionMode } from '@xy-code/agent-core-v2/agent/permissionPolicy/types';
 
 import type { ScopeRef } from '../channel.js';
 import type { ScopedCaller } from './session.js';
 
-export type PromptLaunchResult = import('@moonshot-ai/agent-core-v2/agent/loop/loop').PromptLaunchResult | undefined;
-export type SteerResult = import('@moonshot-ai/agent-core-v2/agent/loop/loop').SteerResult;
+export type PromptLaunchResult = import('@xy-code/agent-core-v2/agent/loop/loop').PromptLaunchResult | undefined;
+export type SteerResult = import('@xy-code/agent-core-v2/agent/loop/loop').SteerResult;
 export type AgentSteerEntry = {
   readonly role: 'user';
   readonly content: readonly ContentPart[];

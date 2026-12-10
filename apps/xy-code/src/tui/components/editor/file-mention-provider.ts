@@ -11,8 +11,8 @@ import {
   type AutocompleteProvider,
   type AutocompleteSuggestions,
   type SlashCommand,
-} from '@moonshot-ai/pi-tui';
-import type { SkillSummary } from '@moonshot-ai/xy-code-sdk';
+} from '@xy-code/pi-tui';
+import type { SkillSummary } from '@xy-code/xy-code-sdk';
 
 import { findInlineSkillTokens } from '../../utils/inline-skill-tokens';
 import { skillSourceLabel } from '../../commands/skills';

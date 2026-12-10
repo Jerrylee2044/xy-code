@@ -3,8 +3,8 @@ import {
   isKimiError,
   type BackgroundTaskInfo,
   type KimiHarness,
-} from '@moonshot-ai/xy-code-sdk/lite';
-import type { Component, Focusable } from '@moonshot-ai/pi-tui';
+} from '@xy-code/xy-code-sdk/lite';
+import type { Component, Focusable } from '@xy-code/pi-tui';
 
 import {
   createLeaveWorktreePrompt,

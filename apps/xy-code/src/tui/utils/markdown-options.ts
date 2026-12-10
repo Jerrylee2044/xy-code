@@ -1,4 +1,4 @@
-import type { MarkdownOptions } from '@moonshot-ai/pi-tui';
+import type { MarkdownOptions } from '@xy-code/pi-tui';
 
 let renderLatex = true;
 

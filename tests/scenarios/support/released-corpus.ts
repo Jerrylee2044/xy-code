@@ -3,10 +3,10 @@ import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { until, type TestHome } from '@moonshot-ai/testkit/fixtures';
-import type { ViewMessage } from '@moonshot-ai/testkit/model';
+import { until, type TestHome } from '@xy-code/testkit/fixtures';
+import type { ViewMessage } from '@xy-code/testkit/model';
 
-export const RELEASED_PACKAGE = '@moonshot-ai/xy-code';
+export const RELEASED_PACKAGE = '@xy-code/xy-code';
 export const RELEASED_PROMPT = 'Remember this greeting.';
 export const RELEASED_ANSWER = 'Hello from the released writer.';
 export const RELEASED_WORKSPACE = 'old-workspace';

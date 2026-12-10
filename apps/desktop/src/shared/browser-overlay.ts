@@ -4,7 +4,7 @@ import { asBrowserFavicon } from './browser';
 import { asBrowserBounds, BrowserBoundsSchema } from './browser-bounds';
 import { parseBrowserAnnotationDetails, type BrowserAnnotationDetails } from './browser-annotation-details';
 import { BrowserRequestIdSchema } from './browser-schema';
-import type { QuickModelMenuAction, QuickModelMenuPayload } from '@moonshot-ai/app-core/quick-model-menu';
+import type { QuickModelMenuAction, QuickModelMenuPayload } from '@xy-code/app-core/quick-model-menu';
 import { asQuickModelMenuPayload } from './browser-overlay-model';
 
 export const BROWSER_OVERLAY_GUTTER = 12;

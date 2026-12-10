@@ -4,12 +4,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const clipboard = vi.hoisted(() => ({ copy: vi.fn<(text: string) => Promise<boolean>>() }));
 
-vi.mock('@moonshot-ai/app-core/lib', async (importOriginal) => ({
+vi.mock('@xy-code/app-core/lib', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   copyTextToClipboard: (text: string) => clipboard.copy(text),
 }));
 
-vi.mock('@moonshot-ai/app-markdown', async () => {
+vi.mock('@xy-code/app-markdown', async () => {
   const vue = await import('vue');
   return {
     Markdown: vue.defineComponent({
@@ -22,7 +22,7 @@ vi.mock('@moonshot-ai/app-markdown', async () => {
   };
 });
 
-vi.mock('@moonshot-ai/app-composer/transcript', async () => {
+vi.mock('@xy-code/app-composer/transcript', async () => {
   const vue = await import('vue');
   return {
     ComposerText: vue.defineComponent({
@@ -35,7 +35,7 @@ vi.mock('@moonshot-ai/app-composer/transcript', async () => {
   };
 });
 
-vi.mock('@moonshot-ai/app-client/client', async () => {
+vi.mock('@xy-code/app-client/client', async () => {
   const vue = await import('vue');
   return {
     useKimiWebClient: () => ({
@@ -51,13 +51,13 @@ vi.mock('@moonshot-ai/app-client/client', async () => {
   };
 });
 
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
-import { sessionWorktree } from '@moonshot-ai/app-client/testing';
-import type { AppSessionWorktree } from '@moonshot-ai/app-core/api';
-import type { ChatTurn, QueuedPromptView } from '@moonshot-ai/app-core/client/types';
-import { createComposerSnapshot, textToDoc, type ComposerDocumentSnapshot } from '@moonshot-ai/app-composer/model';
-import { useConfirmDialog, useTranscriptScroll, useTurnFolding, type TranscriptScroll } from '@moonshot-ai/app-client/composables';
+import { createKimiI18n } from '@xy-code/app-i18n';
+import { IconResolverKey } from '@xy-code/app-ui';
+import { sessionWorktree } from '@xy-code/app-client/testing';
+import type { AppSessionWorktree } from '@xy-code/app-core/api';
+import type { ChatTurn, QueuedPromptView } from '@xy-code/app-core/client/types';
+import { createComposerSnapshot, textToDoc, type ComposerDocumentSnapshot } from '@xy-code/app-composer/model';
+import { useConfirmDialog, useTranscriptScroll, useTurnFolding, type TranscriptScroll } from '@xy-code/app-client/composables';
 import ChatPane from '../src/chat/ChatPane.vue';
 import { resetInMemorySettledSteerTurnIds } from '../src/chat/steerContinuationState';
 import { forgetCreateRuns } from '../src/worktree/createBlockMemory';

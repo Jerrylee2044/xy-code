@@ -1,19 +1,19 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, h, nextTick, ref, type App } from 'vue';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { buildWholeFileDiffLines, type ChatTurn } from '@moonshot-ai/app-core/client';
-import { FetchTurnFileContentKey, ModelDisplayKey, SubagentEffortKey } from '@moonshot-ai/app-client/contracts';
-import { panelApiKey } from '@moonshot-ai/app-client/panel';
-import { usePanelTabs } from '@moonshot-ai/app-client/composables';
-import { sessionsStore, workspacesStore } from '@moonshot-ai/app-client/stores';
+import { createKimiI18n } from '@xy-code/app-i18n';
+import { buildWholeFileDiffLines, type ChatTurn } from '@xy-code/app-core/client';
+import { FetchTurnFileContentKey, ModelDisplayKey, SubagentEffortKey } from '@xy-code/app-client/contracts';
+import { panelApiKey } from '@xy-code/app-client/panel';
+import { usePanelTabs } from '@xy-code/app-client/composables';
+import { sessionsStore, workspacesStore } from '@xy-code/app-client/stores';
 
 const mocks = vi.hoisted(() => ({
   client: null as unknown,
   agentMounts: 0,
 }));
 
-vi.mock('@moonshot-ai/app-client/client', () => ({
+vi.mock('@xy-code/app-client/client', () => ({
   sessionObservationOptions: () => ({}),
   turnFileChangesFetcher: () => async () => [],
   useKimiWebClient: () => mocks.client,
@@ -42,14 +42,14 @@ vi.mock('../../src/renderer/components/panel/PanelTabBar.vue', () => ({
   default: { render: () => h('div', { class: 'panel-tab-bar' }) },
 }));
 
-vi.mock('@moonshot-ai/app-markdown', () => ({
+vi.mock('@xy-code/app-markdown', () => ({
   Markdown: { render: () => null },
 }));
 
-vi.mock('@moonshot-ai/app-components', async (importOriginal) => {
+vi.mock('@xy-code/app-components', async (importOriginal) => {
   const { h, onMounted, ref } = await import('vue');
   return {
-  ...(await importOriginal<typeof import('@moonshot-ai/app-components')>()),
+  ...(await importOriginal<typeof import('@xy-code/app-components')>()),
   AgentPanel: {
     setup() {
       onMounted(() => { mocks.agentMounts += 1; });
@@ -71,8 +71,8 @@ vi.mock('@moonshot-ai/app-components', async (importOriginal) => {
   };
 });
 
-vi.mock('@moonshot-ai/app-client/composables', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@moonshot-ai/app-client/composables')>()),
+vi.mock('@xy-code/app-client/composables', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@xy-code/app-client/composables')>()),
   useComposerAutoFocus: vi.fn(),
   useEscInterrupt: () => ({ armed: ref(false), press: vi.fn(), reset: vi.fn() }),
   useWorkspaceTrust: () => ({

@@ -1,5 +1,5 @@
-import type { Component, Focusable } from '@moonshot-ai/pi-tui';
-import type { KimiHarness, Session } from '@moonshot-ai/xy-code-sdk';
+import type { Component, Focusable } from '@xy-code/pi-tui';
+import type { KimiHarness, Session } from '@xy-code/xy-code-sdk';
 
 import { getCacheHintConfig, peekCacheHintConfig } from '#/utils/cache-hint-config';
 import { currentTuiConfig } from '../commands/config';

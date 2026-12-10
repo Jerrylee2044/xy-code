@@ -19,14 +19,14 @@ export default defineConfig({
   sourcemap: false,
   plugins: [rawTextPlugin()],
   alias: {
-    '@moonshot-ai/xy-code-sdk': resolve(root, '../../packages/node-sdk/src/index.ts'),
-    '@moonshot-ai/kimi-telemetry': resolve(root, '../../packages/telemetry/src/index.ts'),
-    '@moonshot-ai/migration-legacy': resolve(root, '../../packages/migration-legacy/src/index.ts'),
-    '@moonshot-ai/xy-code-oauth/provider-credential': resolve(
+    '@xy-code/xy-code-sdk': resolve(root, '../../packages/node-sdk/src/index.ts'),
+    '@xy-code/telemetry': resolve(root, '../../packages/telemetry/src/index.ts'),
+    '@xy-code/migration-legacy': resolve(root, '../../packages/migration-legacy/src/index.ts'),
+    '@xy-code/xy-code-oauth/provider-credential': resolve(
       root,
       '../../packages/oauth/src/provider-credential.ts',
     ),
-    '@moonshot-ai/xy-code-oauth': resolve(root, '../../packages/oauth/src/index.ts'),
+    '@xy-code/xy-code-oauth': resolve(root, '../../packages/oauth/src/index.ts'),
   },
   define: {
     __EXTENSION_VERSION__: JSON.stringify(pkg.version),
@@ -41,7 +41,7 @@ export default defineConfig({
   },
   deps: {
     onlyBundle: false,
-    alwaysBundle: [/^@moonshot-ai\//, 'immer', 'uuid', 'zod'],
+    alwaysBundle: [/^@xy-code\//, 'immer', 'uuid', 'zod'],
     neverBundle: ['vscode'],
   },
   outputOptions: {

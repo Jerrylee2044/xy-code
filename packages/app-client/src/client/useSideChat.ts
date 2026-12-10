@@ -7,17 +7,17 @@ import {
   type AppMessageContent,
   type KimiWebApi,
   type ThinkingLevel,
-} from '@moonshot-ai/app-core/api';
+} from '@xy-code/app-core/api';
 import {
   conversationTurnError,
   createConversationProjector,
   pendingPromptTurn,
   type ConversationProjector,
-} from '@moonshot-ai/app-core/client';
-import { findPromptMessage, type ConversationTurn } from '@moonshot-ai/app-core/conversation';
-import { sessionWorktreeBlocksSend, sessionWorktreeHoldsPrompts } from '@moonshot-ai/app-core/lib';
-import type { ChatTurn } from '@moonshot-ai/app-core/client/types';
-import type { PermissionMode } from '@moonshot-ai/app-core/client/types';
+} from '@xy-code/app-core/client';
+import { findPromptMessage, type ConversationTurn } from '@xy-code/app-core/conversation';
+import { sessionWorktreeBlocksSend, sessionWorktreeHoldsPrompts } from '@xy-code/app-core/lib';
+import type { ChatTurn } from '@xy-code/app-core/client/types';
+import type { PermissionMode } from '@xy-code/app-core/client/types';
 import { permissionsStore } from '../stores/permissions';
 import { agentStatesStore } from '../stores/agentStates';
 import { buildPromptContent, buildPromptMetadata } from '../lib/browserReferenceSubmission';

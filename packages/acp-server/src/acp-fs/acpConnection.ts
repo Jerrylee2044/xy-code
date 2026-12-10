@@ -4,7 +4,7 @@ import {
   registerScopedService,
   ScopeActivation,
   type ServiceIdentifier,
-} from '@moonshot-ai/agent-core-v2';
+} from '@xy-code/agent-core-v2';
 
 export interface IAcpFsClient {
   readTextFile(params: {

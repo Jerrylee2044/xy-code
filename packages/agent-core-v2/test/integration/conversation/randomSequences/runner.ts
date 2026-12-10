@@ -2,8 +2,8 @@ import { rm } from 'node:fs/promises';
 import { PassThrough, Readable } from 'node:stream';
 
 import * as fc from 'fast-check';
-import type { ContentPart, ToolDescription } from '@moonshot-ai/core/llm/message';
-import { ONE_PIXEL_PNG_BASE64, startFakeMcpHttpServer, type FakeMcpHttpServer, type FakeMcpTool } from '@moonshot-ai/testkit/fixtures';
+import type { ContentPart, ToolDescription } from '@xy-code/core/llm/message';
+import { ONE_PIXEL_PNG_BASE64, startFakeMcpHttpServer, type FakeMcpHttpServer, type FakeMcpTool } from '@xy-code/testkit/fixtures';
 import {
   createFakeModel,
   httpError,
@@ -19,7 +19,7 @@ import {
   type ModelRequest,
   type RequestFacts,
   type Step,
-} from '@moonshot-ai/testkit/model';
+} from '@xy-code/testkit/model';
 
 import { stubSkill } from '../../../features/skill/catalog/stubs';
 import { vi } from 'vitest';

@@ -1,57 +1,57 @@
-import type { ServiceIdentifier } from '@moonshot-ai/agent-core-v2/_base/di/instantiation';
-import type { IAgentScopeHandle } from '@moonshot-ai/agent-core-v2/_base/di/scope';
-import { IProjectInstanceManager } from '@moonshot-ai/agent-core-v2/project/projectInstance/projectInstanceManager';
-import { ISessionManager } from '@moonshot-ai/agent-core-v2/app/sessionManager/sessionManager';
-import { getLiveSessionById } from '@moonshot-ai/agent-core-v2/app/sessionManager/sessionLookup';
+import type { ServiceIdentifier } from '@xy-code/agent-core-v2/_base/di/instantiation';
+import type { IAgentScopeHandle } from '@xy-code/agent-core-v2/_base/di/scope';
+import { IProjectInstanceManager } from '@xy-code/agent-core-v2/project/projectInstance/projectInstanceManager';
+import { ISessionManager } from '@xy-code/agent-core-v2/app/sessionManager/sessionManager';
+import { getLiveSessionById } from '@xy-code/agent-core-v2/app/sessionManager/sessionLookup';
 import {
   IAgentLifecycleService,
   MAIN_AGENT_ID,
-} from '@moonshot-ai/agent-core-v2/session/agentLifecycle/agentLifecycle';
-import { ensureMainAgent } from '@moonshot-ai/agent-core-v2/session/agentLifecycle/mainAgent';
-import { getOrRestoreAgent } from '@moonshot-ai/agent-core-v2/session/agentLifecycle/getOrRestoreAgent';
-import { agentContextOf } from '@moonshot-ai/agent-core-v2/agent/scopeContext/scopeContext';
+} from '@xy-code/agent-core-v2/session/agentLifecycle/agentLifecycle';
+import { ensureMainAgent } from '@xy-code/agent-core-v2/session/agentLifecycle/mainAgent';
+import { getOrRestoreAgent } from '@xy-code/agent-core-v2/session/agentLifecycle/getOrRestoreAgent';
+import { agentContextOf } from '@xy-code/agent-core-v2/agent/scopeContext/scopeContext';
 import {
   INTERACTION_TAG_AGENT_ID,
   INTERACTION_TAG_SESSION_ID,
   type Interaction,
   type InteractionKind,
   type InteractionRequest,
-} from '@moonshot-ai/agent-core-v2/human/interaction/interaction';
-import { interactions } from '@moonshot-ai/agent-core-v2/human/interaction/facade';
-import { IAgentLoopService, type LoopNotifyMessage, type PromptPayload } from '@moonshot-ai/agent-core-v2/agent/loop/loop';
-import { CoreLoopEvent, lastUserMessage } from '@moonshot-ai/agent-core-v2/agent/loop/coreLoopEvent';
-import { subscribeLegacyTurnEvents } from '@moonshot-ai/agent-core-v2/agent/loop/legacyTurnEventProjector';
-import type { LlmRequestContent, LlmRequestModel, LlmRequestProfile } from '@moonshot-ai/core/llm/request';
-import type { InitializedLlmRequestPart } from '@moonshot-ai/core/llm/requester';
-import { streamLlmRequest } from '@moonshot-ai/core/llm/stream';
-import { credentialRecovery } from '@moonshot-ai/core/llm/policy/credentials';
+} from '@xy-code/agent-core-v2/human/interaction/interaction';
+import { interactions } from '@xy-code/agent-core-v2/human/interaction/facade';
+import { IAgentLoopService, type LoopNotifyMessage, type PromptPayload } from '@xy-code/agent-core-v2/agent/loop/loop';
+import { CoreLoopEvent, lastUserMessage } from '@xy-code/agent-core-v2/agent/loop/coreLoopEvent';
+import { subscribeLegacyTurnEvents } from '@xy-code/agent-core-v2/agent/loop/legacyTurnEventProjector';
+import type { LlmRequestContent, LlmRequestModel, LlmRequestProfile } from '@xy-code/core/llm/request';
+import type { InitializedLlmRequestPart } from '@xy-code/core/llm/requester';
+import { streamLlmRequest } from '@xy-code/core/llm/stream';
+import { credentialRecovery } from '@xy-code/core/llm/policy/credentials';
 import {
   fromCoreToolOutput,
   toCorePart,
   type ContentPart as LegacyContentPart,
-} from '@moonshot-ai/agent-core-v2/human/message';
-import type { SkillActivationOrigin } from '@moonshot-ai/agent-core-v2/agent/contextMemory/types';
-import { ITelemetryService } from '@moonshot-ai/agent-core-v2/app/telemetry/telemetry';
+} from '@xy-code/agent-core-v2/human/message';
+import type { SkillActivationOrigin } from '@xy-code/agent-core-v2/agent/contextMemory/types';
+import { ITelemetryService } from '@xy-code/agent-core-v2/app/telemetry/telemetry';
 import type {
   PromptWithSkillsInput,
   SkillActivationInput,
-} from '@moonshot-ai/agent-core-v2/features/skill/skill';
-import { IAgentSkillService } from '@moonshot-ai/agent-core-v2/features/skill/skillService';
-import { IEventBus } from '@moonshot-ai/agent-core-v2/app/event/eventBus';
+} from '@xy-code/agent-core-v2/features/skill/skill';
+import { IAgentSkillService } from '@xy-code/agent-core-v2/features/skill/skillService';
+import { IEventBus } from '@xy-code/agent-core-v2/app/event/eventBus';
 import type {
   FileMeta,
   GetResult,
   SaveOptions,
-} from '@moonshot-ai/agent-core-v2/app/file/fileService';
-import { FileErrors } from '@moonshot-ai/agent-core-v2/app/file/fileService';
-import { Error2, ErrorCodes } from '@moonshot-ai/agent-core-v2/errors';
+} from '@xy-code/agent-core-v2/app/file/fileService';
+import { FileErrors } from '@xy-code/agent-core-v2/app/file/fileService';
+import { Error2, ErrorCodes } from '@xy-code/agent-core-v2/errors';
 
 import { Readable } from 'node:stream';
 
 import type { EventSourceRef, IDisposable, ScopeRef } from '../../core/channel.js';
 import { RPCError } from '../../core/errors.js';
 import { IEventService, serviceTokens } from './serviceRegistry.js';
-import { IProviderCatalogService } from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
+import { IProviderCatalogService } from '@xy-code/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
 
 const providerCatalogRoutes: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   modelService: {

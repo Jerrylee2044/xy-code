@@ -1,4 +1,4 @@
-import type { ExperimentalFeatureState } from '@moonshot-ai/xy-code-sdk';
+import type { ExperimentalFeatureState } from '@xy-code/xy-code-sdk';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { SlashCommandHost } from '#/tui/commands';

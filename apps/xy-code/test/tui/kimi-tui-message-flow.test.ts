@@ -12,7 +12,7 @@ import {
   setKittyProtocolActive,
   type Component,
   type TuiMouseEvent,
-} from '@moonshot-ai/pi-tui';
+} from '@xy-code/pi-tui';
 import {
   BUSINESS_MEMBERSHIP_REVOKED_MESSAGE,
   createKimiHarness,
@@ -23,9 +23,9 @@ import {
   type Event,
   type GoalSnapshot,
   type Session,
-} from '@moonshot-ai/xy-code-sdk';
-import { call, startFakeModel } from '@moonshot-ai/testkit/model';
-import { useKimiServices } from '@moonshot-ai/testkit/vitest';
+} from '@xy-code/xy-code-sdk';
+import { call, startFakeModel } from '@xy-code/testkit/model';
+import { useKimiServices } from '@xy-code/testkit/vitest';
 import chalk from 'chalk';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -5859,7 +5859,7 @@ command = "vim"
     try {
       let resolveSteer!: () => void;
       const session = makeSession({
-        steer: vi.fn(() => new Promise<import('@moonshot-ai/xy-code-sdk').PromptSubmissionResult>((resolve) => {
+        steer: vi.fn(() => new Promise<import('@xy-code/xy-code-sdk').PromptSubmissionResult>((resolve) => {
           resolveSteer = () => resolve({
             promptId: 'prompt-transformed',
             createdAt: '2026-01-01T00:00:00.000Z',
@@ -14095,7 +14095,7 @@ capabilities = ["image_in", "video_in"]
   });
 
   it('installs default marketplace entries through plain install', async () => {
-    const { KimiOAuthToolkit } = await import('@moonshot-ai/xy-code-oauth');
+    const { KimiOAuthToolkit } = await import('@xy-code/xy-code-oauth');
     const tokenProvider = vi.spyOn(KimiOAuthToolkit.prototype, 'tokenProvider').mockReturnValue({
       getAccessToken: async () => 'managed-token',
     });

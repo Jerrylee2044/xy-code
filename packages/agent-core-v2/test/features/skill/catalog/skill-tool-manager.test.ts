@@ -2,8 +2,8 @@ import { mkdtemp, mkdir, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'pathe';
 
-import { call, reply, say } from '@moonshot-ai/testkit/model';
-import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
+import { call, reply, say } from '@xy-code/testkit/model';
+import { removeDirectory } from '@xy-code/testkit/fixtures';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { IAgentLoopService } from '#/agent/loop/loop';

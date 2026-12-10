@@ -1,14 +1,14 @@
-import { IEnvironmentService } from '@moonshot-ai/agent-core-v2/app/environment/environment';
-import { IHostEnvironment } from '@moonshot-ai/agent-core-v2/os/interface/hostEnvironment';
-import { windowsBashRuntimeSeed } from '@moonshot-ai/agent-core-v2/os/backends/node-local/hostServices';
+import { IEnvironmentService } from '@xy-code/agent-core-v2/app/environment/environment';
+import { IHostEnvironment } from '@xy-code/agent-core-v2/os/interface/hostEnvironment';
+import { windowsBashRuntimeSeed } from '@xy-code/agent-core-v2/os/backends/node-local/hostServices';
 import {
   startServer,
   createServerLogger,
-} from '@moonshot-ai/kap-server';
+} from '@xy-code/kap-server';
 import {
   installGlobalProxyDispatcher,
   resolveKimiHome,
-} from '@moonshot-ai/xy-code-sdk';
+} from '@xy-code/xy-code-sdk';
 
 import {
   DESKTOP_CLIENT_KIND,

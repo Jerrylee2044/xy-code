@@ -1,5 +1,5 @@
-import type { LlmRequest } from '@moonshot-ai/core/llm/request';
-import type { LlmRequester } from '@moonshot-ai/core/llm/requester';
+import type { LlmRequest } from '@xy-code/core/llm/request';
+import type { LlmRequester } from '@xy-code/core/llm/requester';
 import type { Model } from '#/features/providerCatalog/catalog/model/catalog';
 import type { Protocol } from '#/features/providerCatalog/catalog/protocol/protocol';
 import { getProviderDefinition } from '#/features/providerCatalog/catalog/provider/provider-definition';

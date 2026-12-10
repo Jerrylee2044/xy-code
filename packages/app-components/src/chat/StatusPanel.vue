@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { ConversationStatus, PermissionMode } from '@moonshot-ai/app-core/client/types';
-import type { ThinkingLevel } from '@moonshot-ai/app-core/api';
+import type { ConversationStatus, PermissionMode } from '@xy-code/app-core/client/types';
+import type { ThinkingLevel } from '@xy-code/app-core/api';
 import {
   commitLevel,
   effortLabel,
@@ -10,8 +10,8 @@ import {
   modelThinkingAvailability,
   segmentsFor,
   type ModelThinkingInfo,
-} from '@moonshot-ai/app-core/lib';
-import { Dialog, SegmentedControl } from '@moonshot-ai/app-ui';
+} from '@xy-code/app-core/lib';
+import { Dialog, SegmentedControl } from '@xy-code/app-ui';
 
 const { t } = useI18n();
 

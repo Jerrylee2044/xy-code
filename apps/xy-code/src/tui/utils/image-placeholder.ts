@@ -3,13 +3,13 @@ import { copyFileSync, mkdirSync, readFileSync, readdirSync, statSync, unlinkSyn
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import type { PromptPart, Session } from '@moonshot-ai/xy-code-sdk';
+import type { PromptPart, Session } from '@xy-code/xy-code-sdk';
 import {
   buildDaemonFileUrl,
   buildImageCompressionCaption,
   buildMediaPathTag,
   sessionMediaOriginalsDir,
-} from '@moonshot-ai/xy-code-sdk/lite';
+} from '@xy-code/xy-code-sdk/lite';
 
 import { getCacheDir } from '#/utils/paths';
 

@@ -1,5 +1,5 @@
 ---
-'@moonshot-ai/xy-code': patch
+'@xy-code/xy-code': patch
 ---
 
 Fix project changes occasionally failing on Windows when the CLI and the desktop app update projects at the same time.

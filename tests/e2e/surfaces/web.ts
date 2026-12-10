@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
-import { kimiCliCommand, repoPath, TIMEOUTS, until, type TestHome } from '@moonshot-ai/testkit/fixtures';
+import { kimiCliCommand, repoPath, TIMEOUTS, until, type TestHome } from '@xy-code/testkit/fixtures';
 import { chromium, test, type BrowserContext, type Page } from '@playwright/test';
 
 import { StartupFailure, type Diagnostic, type KimiAccount, type ReopenState, type SurfaceDriver, type SurfaceLaunch, type WindowSize } from '../support/verbs';

@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, inject, nextTick, onMounted, onUnmounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { OpenInServiceKey, type OpenInAppEntry } from '@moonshot-ai/app-client/contracts';
+import { OpenInServiceKey, type OpenInAppEntry } from '@xy-code/app-client/contracts';
 import { resolvePreferredOpenInTarget, useDefaultOpenInTarget } from '../lib/openInTarget';
-import { copyTextToClipboard, nativePath } from '@moonshot-ai/app-core/lib';
-import { Icon, Menu, MenuItem, Tooltip } from '@moonshot-ai/app-ui';
+import { copyTextToClipboard, nativePath } from '@xy-code/app-core/lib';
+import { Icon, Menu, MenuItem, Tooltip } from '@xy-code/app-ui';
 
 const { t } = useI18n();
 

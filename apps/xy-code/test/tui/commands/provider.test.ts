@@ -2,7 +2,7 @@ import {
   BUSINESS_MEMBERSHIP_REVOKED_MESSAGE,
   type ModelAlias,
   type RefreshProviderModelsResponse,
-} from '@moonshot-ai/xy-code-sdk/lite';
+} from '@xy-code/xy-code-sdk/lite';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { SlashCommandHost } from '#/tui/commands';

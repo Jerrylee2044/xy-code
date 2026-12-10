@@ -1,4 +1,4 @@
-import { IProjectService, IWorktreeService, visibilityClientKind, type Scope } from '@moonshot-ai/agent-core-v2';
+import { IProjectService, IWorktreeService, visibilityClientKind, type Scope } from '@xy-code/agent-core-v2';
 import { z } from 'zod';
 
 import { errEnvelope, okEnvelope } from '../envelope';

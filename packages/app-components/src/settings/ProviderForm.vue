@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, reactive, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { AppProvider } from '@moonshot-ai/app-core/api';
-import { useKimiWebClient } from '@moonshot-ai/app-client/client';
+import type { AppProvider } from '@xy-code/app-core/api';
+import { useKimiWebClient } from '@xy-code/app-client/client';
 import {
   adaptBaseUrlForType,
   buildAddProviderInput,
@@ -26,8 +26,8 @@ import {
   validateProviderForm,
   type ProviderFormState,
   type ProviderPreset,
-} from '@moonshot-ai/app-core/lib';
-import { Badge, Banner, Button, Icon, IconButton, Input, Select, Spinner } from '@moonshot-ai/app-ui';
+} from '@xy-code/app-core/lib';
+import { Badge, Banner, Button, Icon, IconButton, Input, Select, Spinner } from '@xy-code/app-ui';
 import ProviderBrandIcon from './ProviderBrandIcon.vue';
 import ProviderIdField from './ProviderIdField.vue';
 import ProviderModelTable from './ProviderModelTable.vue';

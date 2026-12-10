@@ -11,8 +11,8 @@ import {
   resolveForcedThinkingEffort,
   resolveThinkingEffortForModel,
   resolveThinkingKeep,
-} from '@moonshot-ai/core/llm/thinking';
-import type { LlmModelSpec } from '@moonshot-ai/core/llm/request';
+} from '@xy-code/core/llm/thinking';
+import type { LlmModelSpec } from '@xy-code/core/llm/request';
 import { ProviderCatalogService } from '#/features/providerCatalog/catalog/providerCatalogService';
 
 const registry = new ProviderCatalogService();

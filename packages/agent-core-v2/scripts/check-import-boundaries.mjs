@@ -22,7 +22,7 @@ const REMOTE_ROOT = join(SRC_ROOT, 'remote');
 const REMOTE_DECLARATION_ROOT = join(SRC_ROOT, 'remote/declaration');
 const REMOTE_CLIENT_ROOT = join(SRC_ROOT, 'remote/client');
 
-const SELF_PACKAGE_PREFIX = '@moonshot-ai/agent-core-v2/';
+const SELF_PACKAGE_PREFIX = '@xy-code/agent-core-v2/';
 const KOSONG_PATH_RE = /(?:^|\/)kosong(?:\/|$)/;
 const PIPELINE_DIR_RE = /\/llm\/builtin\/(?:protocol|provider)(?:\/|$)/;
 const PIPELINE_INTERNAL_MODULE_RE =
@@ -128,8 +128,8 @@ function humanSubpathOf(specifier) {
   if (specifier.startsWith(`${SELF_PACKAGE_PREFIX}human/`)) {
     return specifier.slice(`${SELF_PACKAGE_PREFIX}human/`.length);
   }
-  if (specifier.startsWith('@moonshot-ai/core/llm/builtin/')) {
-    return specifier.slice('@moonshot-ai/core/'.length);
+  if (specifier.startsWith('@xy-code/core/llm/builtin/')) {
+    return specifier.slice('@xy-code/core/'.length);
   }
   return undefined;
 }

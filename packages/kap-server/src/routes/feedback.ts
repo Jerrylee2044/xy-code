@@ -5,8 +5,8 @@ import { join } from 'node:path';
 import { Transform } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 
-import { type ExportSessionStats, type FeedbackAttachmentUploadEvent, IFileService, ISessionExportService, ITelemetryService, isError2, type Scope } from '@moonshot-ai/agent-core-v2';
-import type { KimiHostIdentity } from '@moonshot-ai/xy-code-oauth';
+import { type ExportSessionStats, type FeedbackAttachmentUploadEvent, IFileService, ISessionExportService, ITelemetryService, isError2, type Scope } from '@xy-code/agent-core-v2';
+import type { KimiHostIdentity } from '@xy-code/xy-code-oauth';
 import type { FastifyReply, FastifyRequest, RouteHandlerMethod } from 'fastify';
 
 import { requestLog } from '../lib/requestLog';

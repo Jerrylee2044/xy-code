@@ -1,6 +1,6 @@
 import { getClientApi } from './api';
 import { toRaw, type ComputedRef } from 'vue';
-import { isDaemonApiError, isSessionOccupiedError, WORKTREE_UNSUPPORTED_CODE } from '@moonshot-ai/app-core/api';
+import { isDaemonApiError, isSessionOccupiedError, WORKTREE_UNSUPPORTED_CODE } from '@xy-code/app-core/api';
 import type {
   AppMessage,
   AppMessageContent,
@@ -9,7 +9,7 @@ import type {
   AppWorktreeHeldPrompt,
   SessionWorktreeAction,
   SessionWorktreeRetryInput,
-} from '@moonshot-ai/app-core/api';
+} from '@xy-code/app-core/api';
 import {
   defaultSkillPath,
   isSessionWorktreeSettingUp,
@@ -19,9 +19,9 @@ import {
   sessionWorktreeBlocksSend,
   sessionWorktreeHoldsPrompts,
   skillIdentity,
-} from '@moonshot-ai/app-core/lib';
-import type { SessionUrlMode } from '@moonshot-ai/app-core/lib';
-import { offsetAttachmentLinkIndices } from '@moonshot-ai/app-composer/model';
+} from '@xy-code/app-core/lib';
+import type { SessionUrlMode } from '@xy-code/app-core/lib';
+import { offsetAttachmentLinkIndices } from '@xy-code/app-composer/model';
 import { buildPromptContent, buildPromptMetadata, promptFromSentContent } from '../lib/browserReferenceSubmission';
 import { prepareMergedPromptSnapshots } from '../lib/composerMessageSnapshot';
 import { hasUnresolvedSessionReferences, resolveSessionReferences } from '../lib/sessionReferences';
@@ -49,7 +49,7 @@ import { workspacesStore } from '../stores/workspaces';
 import { useWarningActions } from '../composables/useWarningActions';
 import type { UseModelProviderState, PersistSessionProfilePatch } from './useModelProviderState';
 import type { UseSideChat, SideChatTarget } from './useSideChat';
-import type { ActivityState } from '@moonshot-ai/app-core/client/types';
+import type { ActivityState } from '@xy-code/app-core/client/types';
 import type {
   ExtendedState,
   PromptAttachment,

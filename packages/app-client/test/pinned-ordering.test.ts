@@ -11,13 +11,13 @@ beforeEach(() => {
   });
 });
 
-import type { AppSession, AppWorkspace, KimiEventConnection, KimiEventHandlers } from '@moonshot-ai/app-core/api';
+import type { AppSession, AppWorkspace, KimiEventConnection, KimiEventHandlers } from '@xy-code/app-core/api';
 import {
   loadPinnedOrder,
   loadPinnedSessions,
   loadPinnedWorkspaces,
   STORAGE_KEYS,
-} from '@moonshot-ai/app-core/lib';
+} from '@xy-code/app-core/lib';
 import { initClientApi, resetClientApi } from '../src/client/api';
 import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
 import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
@@ -223,7 +223,7 @@ describe('usePinnedOrdering — facade lifecycle integration', () => {
     initFreshClientApi(createFakeKimiWebApi(clientApiMock as never));
     setFreshKimiClientDeps({ t: (key) => key });
     const { useKimiWebClient, connectEventsIfNeeded } = await import('../src/client/useKimiWebClient');
-    const { loadPinnedOrder: loadFreshPinnedOrder, loadPinnedWorkspaces: loadFreshPinnedWorkspaces } = await import('@moonshot-ai/app-core/lib');
+    const { loadPinnedOrder: loadFreshPinnedOrder, loadPinnedWorkspaces: loadFreshPinnedWorkspaces } = await import('@xy-code/app-core/lib');
     const { usePinnedOrdering: useFreshPinnedOrdering } = await import('../src/composables/usePinnedOrdering');
     const { sessionsStore: freshSessionsStore } = await import('../src/stores/sessions');
     const { workspacesStore: freshWorkspacesStore } = await import('../src/stores/workspaces');

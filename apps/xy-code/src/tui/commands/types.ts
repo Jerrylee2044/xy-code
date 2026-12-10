@@ -1,5 +1,5 @@
-import type { AutocompleteItem, SlashCommand, TuiMode } from '@moonshot-ai/pi-tui';
-import type { SkillSummary } from '@moonshot-ai/xy-code-sdk';
+import type { AutocompleteItem, SlashCommand, TuiMode } from '@xy-code/pi-tui';
+import type { SkillSummary } from '@xy-code/xy-code-sdk';
 
 export type SlashCommandAvailability = 'always' | 'idle-only';
 

@@ -4,8 +4,8 @@ import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 
-import type { PluginSummary } from '@moonshot-ai/xy-code-sdk';
-import { startKimiServices } from '@moonshot-ai/testkit/services';
+import type { PluginSummary } from '@xy-code/xy-code-sdk';
+import { startKimiServices } from '@xy-code/testkit/services';
 
 import { xyCodePluginMarketplaceUrl } from '#/constant/app';
 import {

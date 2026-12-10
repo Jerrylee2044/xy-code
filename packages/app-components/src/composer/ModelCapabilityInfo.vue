@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { AppModel } from '@moonshot-ai/app-core/api';
-import { modelCapabilityItems } from '@moonshot-ai/app-client/lib';
-import { Icon } from '@moonshot-ai/app-ui';
+import type { AppModel } from '@xy-code/app-core/api';
+import { modelCapabilityItems } from '@xy-code/app-client/lib';
+import { Icon } from '@xy-code/app-ui';
 import { modelCapabilityText } from './modelMenuShared';
 import './model-menu-caption.css';
 

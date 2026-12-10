@@ -6,18 +6,18 @@ import { EXAMPLE_CLIENT_IDENTITY } from './identity.js';
 
 import type { AddressInfo } from 'node:net';
 
-import { bootstrap, logSeed, resolveLoggingConfig } from '@moonshot-ai/agent-core-v2';
-import { IConfigService } from '@moonshot-ai/agent-core-v2/app/config/config';
-import { renderLoadableToolsAnnouncement } from '@moonshot-ai/agent-core-v2/features/toolSelect/dynamicTools';
-import type { Message, ToolDescription as Tool } from '@moonshot-ai/core/llm/message';
-import { createStaticCredentialProvider } from '@moonshot-ai/agent-core-v2/human/credentials/credentials';
-import type { Model } from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/model/catalog';
-import type { LlmRequestContent, LlmRequestModel, LlmRequestProfile } from '@moonshot-ai/core/llm/request';
-import type { InitializedLlmRequestPart } from '@moonshot-ai/core/llm/requester';
-import type { LlmRunEvent } from '@moonshot-ai/core/llm/response';
-import { streamLlmRequest } from '@moonshot-ai/core/llm/stream';
-import { credentialRecovery } from '@moonshot-ai/core/llm/policy/credentials';
-import { IProviderCatalogService, ProviderCatalogService } from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
+import { bootstrap, logSeed, resolveLoggingConfig } from '@xy-code/agent-core-v2';
+import { IConfigService } from '@xy-code/agent-core-v2/app/config/config';
+import { renderLoadableToolsAnnouncement } from '@xy-code/agent-core-v2/features/toolSelect/dynamicTools';
+import type { Message, ToolDescription as Tool } from '@xy-code/core/llm/message';
+import { createStaticCredentialProvider } from '@xy-code/agent-core-v2/human/credentials/credentials';
+import type { Model } from '@xy-code/agent-core-v2/features/providerCatalog/catalog/model/catalog';
+import type { LlmRequestContent, LlmRequestModel, LlmRequestProfile } from '@xy-code/core/llm/request';
+import type { InitializedLlmRequestPart } from '@xy-code/core/llm/requester';
+import type { LlmRunEvent } from '@xy-code/core/llm/response';
+import { streamLlmRequest } from '@xy-code/core/llm/stream';
+import { credentialRecovery } from '@xy-code/core/llm/policy/credentials';
+import { IProviderCatalogService, ProviderCatalogService } from '@xy-code/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
 
 type RequestInput = LlmRequestProfile & LlmRequestContent & Pick<LlmRequestModel, 'responseFormat'>;
 

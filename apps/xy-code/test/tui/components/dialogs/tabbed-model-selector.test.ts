@@ -1,6 +1,6 @@
-import type { ModelAlias } from '@moonshot-ai/xy-code-sdk';
-import { ScrollView, Text, TuiAltScreen, VStack } from '@moonshot-ai/pi-tui';
-import { VirtualTerminal } from '@moonshot-ai/pi-tui/testing';
+import type { ModelAlias } from '@xy-code/xy-code-sdk';
+import { ScrollView, Text, TuiAltScreen, VStack } from '@xy-code/pi-tui';
+import { VirtualTerminal } from '@xy-code/pi-tui/testing';
 import chalk from 'chalk';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 

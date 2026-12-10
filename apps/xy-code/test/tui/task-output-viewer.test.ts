@@ -1,6 +1,6 @@
-import { TuiAltScreen, type Terminal } from '@moonshot-ai/pi-tui';
-import { VirtualTerminal } from '@moonshot-ai/pi-tui/testing';
-import type { BackgroundTaskInfo } from '@moonshot-ai/xy-code-sdk';
+import { TuiAltScreen, type Terminal } from '@xy-code/pi-tui';
+import { VirtualTerminal } from '@xy-code/pi-tui/testing';
+import type { BackgroundTaskInfo } from '@xy-code/xy-code-sdk';
 import chalk from 'chalk';
 import { describe, expect, it, vi } from 'vitest';
 

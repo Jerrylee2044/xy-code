@@ -1,4 +1,4 @@
-import type { Event } from '@moonshot-ai/xy-code-sdk';
+import type { Event } from '@xy-code/xy-code-sdk';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { AgentSwarmProgressComponent } from '#/tui/components/messages/agent-swarm-progress';

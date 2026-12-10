@@ -1,4 +1,4 @@
-import type { PromptPart } from '@moonshot-ai/xy-code-sdk';
+import type { PromptPart } from '@xy-code/xy-code-sdk';
 
 import type { SteerInputItem } from '../types';
 

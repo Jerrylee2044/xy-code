@@ -1,7 +1,7 @@
-import { ISessionIndex, ISessionIndexMirror } from '@moonshot-ai/agent-core-v2/app/sessionIndex/sessionIndex';
-import { drainSessionIndexMirror } from '@moonshot-ai/agent-core-v2/app/sessionIndex/sessionIndexMirrorService';
-import { PERSISTENCE_MINIDB_READMODEL_ENV } from '@moonshot-ai/agent-core-v2/persistence/configSection';
-import { drainSessionMetadataWrites } from '@moonshot-ai/agent-core-v2/session/sessionMetadata/sessionMetadataService';
+import { ISessionIndex, ISessionIndexMirror } from '@xy-code/agent-core-v2/app/sessionIndex/sessionIndex';
+import { drainSessionIndexMirror } from '@xy-code/agent-core-v2/app/sessionIndex/sessionIndexMirrorService';
+import { PERSISTENCE_MINIDB_READMODEL_ENV } from '@xy-code/agent-core-v2/persistence/configSection';
+import { drainSessionMetadataWrites } from '@xy-code/agent-core-v2/session/sessionMetadata/sessionMetadataService';
 import { expect, vi } from 'vitest';
 
 import type { RunningServer } from '../../src/start';

@@ -1,4 +1,4 @@
-import { TIMEOUTS } from '@moonshot-ai/testkit/fixtures';
+import { TIMEOUTS } from '@xy-code/testkit/fixtures';
 import { defineConfig } from '@playwright/test';
 
 import type { SurfaceOptions } from './support/scenario';

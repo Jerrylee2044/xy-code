@@ -1,4 +1,4 @@
-import type { ModelAlias, ThinkingEffort } from '@moonshot-ai/xy-code-sdk';
+import type { ModelAlias, ThinkingEffort } from '@xy-code/xy-code-sdk';
 
 import { DEFAULT_OAUTH_PROVIDER_NAME } from '#/constant/app';
 

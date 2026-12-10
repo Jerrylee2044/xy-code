@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { isManagedXYCodeBaseUrl } from '@moonshot-ai/xy-code-oauth';
+import { isManagedXYCodeBaseUrl } from '@xy-code/xy-code-oauth';
 
 import { ILogService, type LogContext } from '#/_base/log/log';
 import { isAbortError } from '#/_base/utils/abort';
@@ -11,12 +11,12 @@ import { cacheProbeUsage } from '#/features/usage/agent/cacheProbe';
 import { ITelemetryService } from '#/app/telemetry/telemetry';
 import type { ApiErrorEvent, CacheBreakDetectedEvent } from '#/app/telemetry/events';
 import { unwrapErrorCause } from '#/errors';
-import { countMediaParts } from '@moonshot-ai/core/llm/builtin/policy/media-degrade';
-import type { Message, ToolDescription as Tool } from '@moonshot-ai/core/llm/message';
-import type { LlmRequest, ThinkingEffort } from '@moonshot-ai/core/llm/request';
-import type { LlmRecoveryRecord } from '@moonshot-ai/core/llm/policy/recovery';
-import { llmErrorRequestId, type LlmOutcome, type LlmRunEvent, type LlmTiming } from '@moonshot-ai/core/llm/response';
-import { emptyUsage, grandTotal, inputTotal, type TokenUsage } from '@moonshot-ai/core/llm/usage';
+import { countMediaParts } from '@xy-code/core/llm/builtin/policy/media-degrade';
+import type { Message, ToolDescription as Tool } from '@xy-code/core/llm/message';
+import type { LlmRequest, ThinkingEffort } from '@xy-code/core/llm/request';
+import type { LlmRecoveryRecord } from '@xy-code/core/llm/policy/recovery';
+import { llmErrorRequestId, type LlmOutcome, type LlmRunEvent, type LlmTiming } from '@xy-code/core/llm/response';
+import { emptyUsage, grandTotal, inputTotal, type TokenUsage } from '@xy-code/core/llm/usage';
 import {
   APIStatusError,
   classifyApiError,
@@ -33,7 +33,7 @@ import { summarizeProjectionRepairs, type ProjectionAnomaly } from './projection
 import { hasStrictStructureRecovery } from './projectionPolicy';
 import { llmRequestTraceKey, LlmToolsSnapshot, llmToolsSnapshotPayload } from './llmRequestOps';
 import type { AgentLLMRequestLogFields, AgentLLMRequestSource } from '#/features/usage/agent/usage';
-import type { LoopLlmRunObservation, LoopLlmRunObserver, LoopRequestRuntime } from '@moonshot-ai/core/loop/index';
+import type { LoopLlmRunObservation, LoopLlmRunObserver, LoopRequestRuntime } from '@xy-code/core/loop/index';
 import { requestModelOf, type RequestModel } from '#/features/providerCatalog/catalog/requester';
 import {
   agentLLMRequestLogFields,

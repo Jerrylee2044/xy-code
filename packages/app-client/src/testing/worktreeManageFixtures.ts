@@ -5,7 +5,7 @@ import type {
   RemoveWorktreeResult,
   WorktreeInspection,
   WorktreeList,
-} from '@moonshot-ai/app-core/api';
+} from '@xy-code/app-core/api';
 import type { WorktreeRemovalItem } from '../stores/worktrees';
 
 export function worktreeManageApi() {

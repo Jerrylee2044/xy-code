@@ -1,6 +1,6 @@
 import { stripVTControlCharacters } from 'node:util';
 
-import { visibleWidth, type TuiMouseEvent } from '@moonshot-ai/pi-tui';
+import { visibleWidth, type TuiMouseEvent } from '@xy-code/pi-tui';
 import chalk from 'chalk';
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
 

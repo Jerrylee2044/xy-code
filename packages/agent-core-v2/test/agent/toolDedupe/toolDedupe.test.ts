@@ -1,4 +1,4 @@
-import { call, say, type FakeModel, type ReplyStep } from '@moonshot-ai/testkit/model';
+import { call, say, type FakeModel, type ReplyStep } from '@xy-code/testkit/model';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DisposableStore } from '#/_base/di/lifecycle';
@@ -6,7 +6,7 @@ import { createServices, type TestInstantiationService } from '#/_base/di/test';
 import { IBootstrapService } from '#/app/bootstrap/bootstrap';
 import { IEventBus } from '#/app/event/eventBus';
 import { type ToolCall } from '#human/message';
-import { emptyUsage } from '@moonshot-ai/core/llm/usage';
+import { emptyUsage } from '@xy-code/core/llm/usage';
 import { ITelemetryService } from '#/app/telemetry/telemetry';
 import { ISessionContext } from '#/session/sessionContext/sessionContext';
 import type { IHostProcessService } from '#/os/interface/hostProcess';

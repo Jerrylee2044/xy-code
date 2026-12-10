@@ -7,8 +7,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as timerPromisesSetTimeout } from 'node:timers/promises';
 
-import { closeSessionById, IOAuthService, ISessionExportService, ITelemetryService, MAIN_AGENT_ID, sessionDirOf } from '@moonshot-ai/agent-core-v2';
-import { createPacProxyDispatcher } from '@moonshot-ai/agent-core-v2/_base/utils/proxy';
+import { closeSessionById, IOAuthService, ISessionExportService, ITelemetryService, MAIN_AGENT_ID, sessionDirOf } from '@xy-code/agent-core-v2';
+import { createPacProxyDispatcher } from '@xy-code/agent-core-v2/_base/utils/proxy';
 import {
   FEEDBACK_COMPLETE_TIMEOUT_MS,
   FEEDBACK_PRESIGN_TIMEOUT_MS,
@@ -18,10 +18,10 @@ import {
   OAuthUnauthorizedError,
   resolveXYCodeOAuthRef,
   resolveKimiTokenStorageName,
-} from '@moonshot-ai/xy-code-oauth';
-import { installNetworkGuard } from '@moonshot-ai/testkit/fixtures';
-import { agent, createFakeModel, held, say, type ReplyStep } from '@moonshot-ai/testkit/model';
-import { createKimiServices, startHttpProxy, startKimiServices } from '@moonshot-ai/testkit/services';
+} from '@xy-code/xy-code-oauth';
+import { installNetworkGuard } from '@xy-code/testkit/fixtures';
+import { agent, createFakeModel, held, say, type ReplyStep } from '@xy-code/testkit/model';
+import { createKimiServices, startHttpProxy, startKimiServices } from '@xy-code/testkit/services';
 import { afterAll, afterEach, assert, beforeAll, beforeEach, describe, expect, it, onTestFinished, type TestContext, vi } from 'vitest';
 
 import { ErrorCode } from '../src/protocol/error-codes';

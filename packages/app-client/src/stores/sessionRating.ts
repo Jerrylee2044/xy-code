@@ -5,7 +5,7 @@ import type {
   AppSessionRatingReport,
   AppSessionRatingResponse,
   AppSessionRatingView,
-} from '@moonshot-ai/app-core/api';
+} from '@xy-code/app-core/api';
 import type { SessionRatingBinding } from '../contracts';
 import { approvalsStore } from './approvals';
 import { connectionStore } from './connection';

@@ -1,4 +1,4 @@
-import { UI_PREFERENCE_KEY_PATTERN } from '@moonshot-ai/xy-code-product/ui-preferences';
+import { UI_PREFERENCE_KEY_PATTERN } from '@xy-code/xy-code-product/ui-preferences';
 import { z } from 'zod';
 
 const MAX_OPS_PER_PATCH = 200;

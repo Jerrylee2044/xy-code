@@ -2,11 +2,11 @@ import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { startServer, type RunningServer } from '@moonshot-ai/kap-server';
-import { slashPathOf, writeKimiConfig } from '@moonshot-ai/testkit/fixtures';
-import { KapClient, type KapSocket } from '@moonshot-ai/testkit/kap';
-import { fakeModelConfig, say } from '@moonshot-ai/testkit/model';
-import { homeFixtures, modelFixtures } from '@moonshot-ai/testkit/vitest';
+import { startServer, type RunningServer } from '@xy-code/kap-server';
+import { slashPathOf, writeKimiConfig } from '@xy-code/testkit/fixtures';
+import { KapClient, type KapSocket } from '@xy-code/testkit/kap';
+import { fakeModelConfig, say } from '@xy-code/testkit/model';
+import { homeFixtures, modelFixtures } from '@xy-code/testkit/vitest';
 import { expect, test as base } from 'vitest';
 
 const test = base.extend({ ...modelFixtures(), ...homeFixtures() });

@@ -1,5 +1,5 @@
 {
-  "name": "@moonshot-ai/app-i18n",
+  "name": "@xy-code/app-i18n",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -17,7 +17,7 @@
     "vue": "^3.5.35"
   },
   "devDependencies": {
-    "@moonshot-ai/testkit": "workspace:^",
+    "@xy-code/testkit": "workspace:^",
     "typescript": "6.0.2",
     "vitest": "4.1.4",
     "vue": "^3.5.35",

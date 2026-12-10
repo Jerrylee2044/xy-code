@@ -1,6 +1,6 @@
-import { isManagedXYCodeBaseUrl } from '@moonshot-ai/xy-code-oauth';
-import type { KimiConfig, KimiConfigPatch, ModelAlias } from '@moonshot-ai/xy-code-sdk';
-import type { TelemetryProperties } from '@moonshot-ai/kimi-telemetry';
+import { isManagedXYCodeBaseUrl } from '@xy-code/xy-code-oauth';
+import type { KimiConfig, KimiConfigPatch, ModelAlias } from '@xy-code/xy-code-sdk';
+import type { TelemetryProperties } from '@xy-code/telemetry';
 
 import { getRecommendedEffortStateFile } from '#/utils/paths';
 import type { RecommendedEffortConfig } from '#/utils/recommended-effort-config';

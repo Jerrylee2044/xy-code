@@ -4,7 +4,7 @@ import {
   detectMigration,
   shouldSuppressMigration,
   type MigrationPlan,
-} from '@moonshot-ai/migration-legacy';
+} from '@xy-code/migration-legacy';
 
 export interface DetectPendingInput {
   readonly sourceHome: string;

@@ -4,8 +4,8 @@ import { join } from 'node:path';
 
 import { app } from 'electron';
 import type { MainWindow } from '../window/window-registry';
-import { resolveKimiHome } from '@moonshot-ai/xy-code-sdk';
-import { serverTokenPath } from '@moonshot-ai/kap-server';
+import { resolveKimiHome } from '@xy-code/xy-code-sdk';
+import { serverTokenPath } from '@xy-code/kap-server';
 
 import { startDesktopServer, type DesktopServerHandle } from './embedded-server';
 import { desktopServerSecret, setEmbeddedServerOrigin } from './server-auth';

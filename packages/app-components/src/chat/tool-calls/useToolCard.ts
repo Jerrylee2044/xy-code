@@ -1,8 +1,8 @@
 import { computed, inject, watch, type ComputedRef } from 'vue';
-import type { ToolCall, ToolStatus } from '@moonshot-ai/app-core/client/types';
-import type { Translator } from '@moonshot-ai/app-core/contracts';
-import { panelApiKey } from '@moonshot-ai/app-client/panel';
-import { normalizeToolName } from '@moonshot-ai/app-core/lib';
+import type { ToolCall, ToolStatus } from '@xy-code/app-core/client/types';
+import type { Translator } from '@xy-code/app-core/contracts';
+import { panelApiKey } from '@xy-code/app-client/panel';
+import { normalizeToolName } from '@xy-code/app-core/lib';
 import { useHistoryState } from '../historyState';
 import { toolLabel, toolSummary } from '../../lib/toolMeta';
 import { argFallbackText, parseArgRecord } from './toolArgs';

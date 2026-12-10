@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
-import type { FileMeta } from '@moonshot-ai/agent-core-v2/app/file/fileService';
+import type { FileMeta } from '@xy-code/agent-core-v2/app/file/fileService';
 import type {
   ModelCatalogItem,
   ProviderCatalogItem,
-} from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/model/catalog';
-import { ErrorCode } from '@moonshot-ai/kap-server/protocol/error-codes';
-import type { ConversationTurn } from '@moonshot-ai/kap-server/protocol/conversation';
-import type { Session } from '@moonshot-ai/kap-server/protocol/session';
+} from '@xy-code/agent-core-v2/features/providerCatalog/catalog/model/catalog';
+import { ErrorCode } from '@xy-code/kap-server/protocol/error-codes';
+import type { ConversationTurn } from '@xy-code/kap-server/protocol/conversation';
+import type { Session } from '@xy-code/kap-server/protocol/session';
 
 import { DaemonClient, EnvelopeError } from '../harness/index.js';
 import { fetchWithReport } from '../harness/report.js';

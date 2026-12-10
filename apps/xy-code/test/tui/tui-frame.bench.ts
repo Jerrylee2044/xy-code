@@ -1,5 +1,5 @@
-import type { Component, Terminal } from '@moonshot-ai/pi-tui';
-import { TuiMainScreen } from '@moonshot-ai/pi-tui';
+import type { Component, Terminal } from '@xy-code/pi-tui';
+import { TuiMainScreen } from '@xy-code/pi-tui';
 import { bench, describe } from 'vitest';
 
 const WIDTH = 120;

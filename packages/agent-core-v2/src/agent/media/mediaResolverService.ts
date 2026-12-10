@@ -24,11 +24,11 @@ import {
   type MediaPart,
   type MediaPlaceholderReason,
   type Message,
-} from '@moonshot-ai/core/llm/message';
-import { inlineMediaOf, mediaFileIdOf, mediaUrlOf } from '@moonshot-ai/core/llm/protocol/kit/media';
-import { MediaUploadFailedError, type LlmRequest } from '@moonshot-ai/core/llm/request';
+} from '@xy-code/core/llm/message';
+import { inlineMediaOf, mediaFileIdOf, mediaUrlOf } from '@xy-code/core/llm/protocol/kit/media';
+import { MediaUploadFailedError, type LlmRequest } from '@xy-code/core/llm/request';
 import { requestModelOf, type RequestModel } from '#/features/providerCatalog/catalog/requester';
-import { runWithCredentialRecovery } from '@moonshot-ai/core/llm/policy/credentials';
+import { runWithCredentialRecovery } from '@xy-code/core/llm/policy/credentials';
 import {
   imageUploaderFor,
   mediaAcceptsMime,

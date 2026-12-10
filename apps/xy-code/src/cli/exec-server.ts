@@ -23,7 +23,7 @@ export async function runExecServerCommand(listen: string): Promise<number> {
     return 2;
   }
   try {
-    const { runExecServer } = await import('@moonshot-ai/xy-code-sdk/exec-server');
+    const { runExecServer } = await import('@xy-code/xy-code-sdk/exec-server');
     return await runExecServer({ version: getVersion() });
   } catch (error) {
     process.stderr.write(

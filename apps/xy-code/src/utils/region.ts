@@ -2,7 +2,7 @@ import {
   loadRuntimeConfigSafe,
   resolveConfigPath,
   resolveKimiHome,
-} from '@moonshot-ai/xy-code-sdk/lite';
+} from '@xy-code/xy-code-sdk/lite';
 import {
   createKimiRegionResolver,
   XY_CODE_OAUTH_KEY,
@@ -14,7 +14,7 @@ import {
   type KimiRegionProfile,
   type KimiRegionResolution,
   type KimiRegionResolver,
-} from '@moonshot-ai/xy-code-oauth';
+} from '@xy-code/xy-code-oauth';
 
 const MANAGED_XY_CODE_PROVIDER_KEY = 'managed:xy-code';
 

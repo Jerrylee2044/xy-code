@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { deferred } from '@moonshot-ai/testkit/fixtures';
+import { deferred } from '@xy-code/testkit/fixtures';
 
 import { IAgentLoopService } from '#/agent/loop/loop';
 import { subscribeLegacyTurnEvents } from '#/agent/loop/legacyTurnEventProjector';
@@ -9,7 +9,7 @@ import { PromptCompleted, PromptStarted, PromptSubmitted } from '#/agent/prompt/
 import { InMemorySkillCatalog } from '#/features/skill/catalog/registry';
 import { ISessionMetadata } from '#/session/sessionMetadata/sessionMetadata';
 
-import { call, reply, say } from '@moonshot-ai/testkit/model';
+import { call, reply, say } from '@xy-code/testkit/model';
 
 import { stubSkill } from './catalog/stubs';
 import {

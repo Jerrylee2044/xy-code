@@ -14,12 +14,12 @@ import {
   type ManagedWorkspace,
   type WorktreeListing,
   type WorktreeRemovalCheck,
-} from '@moonshot-ai/xy-code-sdk/lite';
-import { fetchOpenPlatformModels } from '@moonshot-ai/xy-code-oauth';
-import type { MigrationPlan } from '@moonshot-ai/migration-legacy';
-import type { Component, Focusable, ProgramStatus } from '@moonshot-ai/pi-tui';
-import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
-import { useKimiServices } from '@moonshot-ai/testkit/vitest';
+} from '@xy-code/xy-code-sdk/lite';
+import { fetchOpenPlatformModels } from '@xy-code/xy-code-oauth';
+import type { MigrationPlan } from '@xy-code/migration-legacy';
+import type { Component, Focusable, ProgramStatus } from '@xy-code/pi-tui';
+import { removeDirectory } from '@xy-code/testkit/fixtures';
+import { useKimiServices } from '@xy-code/testkit/vitest';
 import { beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 
 import { BannerProvider } from '#/tui/banner/banner-provider';
@@ -62,8 +62,8 @@ import {
 
 import { decodeOsc7577Writes } from '../helpers/osc7577';
 
-vi.mock('@moonshot-ai/xy-code-oauth', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/xy-code-oauth')>();
+vi.mock('@xy-code/xy-code-oauth', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@xy-code/xy-code-oauth')>();
   return { ...actual, fetchOpenPlatformModels: vi.fn() };
 });
 vi.mock('#/tui/commands/prompts', async (importOriginal) => {

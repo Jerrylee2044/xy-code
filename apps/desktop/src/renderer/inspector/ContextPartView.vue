@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Badge, Icon, IconButton } from '@moonshot-ai/app-ui';
-import { copyTextToClipboard, formatTokens } from '@moonshot-ai/app-core/lib';
-import type { SessionContextItemPart } from '@moonshot-ai/app-core/api';
+import { Badge, Icon, IconButton } from '@xy-code/app-ui';
+import { copyTextToClipboard, formatTokens } from '@xy-code/app-core/lib';
+import type { SessionContextItemPart } from '@xy-code/app-core/api';
 import JsonTree from './JsonTree.vue';
 import { contextPartText } from './contextCopy';
 

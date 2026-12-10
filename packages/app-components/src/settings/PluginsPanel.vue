@@ -9,14 +9,14 @@ import {
   Input,
   SegmentedControl,
   Spinner,
-} from '@moonshot-ai/app-ui';
+} from '@xy-code/app-ui';
 import {
   CUSTOM_INSTALL_ROW_ID,
   usePlugins,
   type PluginViewModel,
-} from '@moonshot-ai/app-client/composables';
-import { connectEventsIfNeeded } from '@moonshot-ai/app-client/client';
-import { hostsStore } from '@moonshot-ai/app-client/stores';
+} from '@xy-code/app-client/composables';
+import { connectEventsIfNeeded } from '@xy-code/app-client/client';
+import { hostsStore } from '@xy-code/app-client/stores';
 import PluginDetails from './PluginDetails.vue';
 import PluginRow from './PluginRow.vue';
 import WebBridgeGuideDialog from './WebBridgeGuideDialog.vue';

@@ -1,4 +1,4 @@
-import { agent, bash, batch, held, say } from '@moonshot-ai/testkit/model';
+import { agent, bash, batch, held, say } from '@xy-code/testkit/model';
 
 import { expect, scenario } from '../../support/scenario';
 

@@ -1,4 +1,4 @@
-import { IOAuthService, type Scope } from '@moonshot-ai/agent-core-v2';
+import { IOAuthService, type Scope } from '@xy-code/agent-core-v2';
 import {
   managedUsageResultSchema,
   managedUserInfoResultSchema,
@@ -9,16 +9,16 @@ import {
   oauthManagedWorkspacesResultSchema,
   oauthRegionResultSchema,
   oauthWorkspaceSwitchResponseSchema,
-} from '@moonshot-ai/agent-core-v2/features/auth/oauthProtocol';
+} from '@xy-code/agent-core-v2/features/auth/oauthProtocol';
 import {
   isBusinessMembershipRevokedCode,
   XY_CODE_PROVIDER_NAME,
-} from '@moonshot-ai/xy-code-oauth';
+} from '@xy-code/xy-code-oauth';
 import {
   inspectRemoteControlLock,
   type RemoteControlDeviceClient,
   type RemoteControlManager,
-} from '@moonshot-ai/remote-control';
+} from '@xy-code/remote-control';
 import { z } from 'zod';
 
 import { errEnvelope, okEnvelope } from '../envelope';

@@ -3,8 +3,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { RequestError } from '@agentclientprotocol/sdk';
-import { isHostFsNotDirectory, isHostFsNotFound } from '@moonshot-ai/agent-core-v2/os/interface/hostFsErrors';
-import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
+import { isHostFsNotDirectory, isHostFsNotFound } from '@xy-code/agent-core-v2/os/interface/hostFsErrors';
+import { removeDirectory } from '@xy-code/testkit/fixtures';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { AcpHostFileSystem } from '../src/acp-fs/acpFsService';

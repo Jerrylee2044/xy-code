@@ -22,10 +22,10 @@ async function engineRegistrationOrder(load: () => Promise<unknown>) {
   await load();
   const [{ EVENT2_REGISTRY }, { getConfigSectionContributions }, { getScopedServiceDescriptors }, { listProviderDefinitions }] =
     await Promise.all([
-      import('@moonshot-ai/agent-core-v2/app/event/event2'),
-      import('@moonshot-ai/agent-core-v2/app/config/configSectionContributions'),
-      import('@moonshot-ai/agent-core-v2/_base/di/scope'),
-      import('@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/provider/provider-definition'),
+      import('@xy-code/agent-core-v2/app/event/event2'),
+      import('@xy-code/agent-core-v2/app/config/configSectionContributions'),
+      import('@xy-code/agent-core-v2/_base/di/scope'),
+      import('@xy-code/agent-core-v2/features/providerCatalog/catalog/provider/provider-definition'),
     ]);
   return {
     events: [...EVENT2_REGISTRY.keys()],
@@ -38,7 +38,7 @@ async function engineRegistrationOrder(load: () => Promise<unknown>) {
 }
 
 it('loads the engine root before its own modules, so the engine registers in the same order as when the root is loaded alone', async () => {
-  const rootAlone = await engineRegistrationOrder(() => import('@moonshot-ai/agent-core-v2'));
+  const rootAlone = await engineRegistrationOrder(() => import('@xy-code/agent-core-v2'));
   const mainEntry = await engineRegistrationOrder(() => import('#/index'));
   expect(rootAlone.events.length).toBeGreaterThan(0);
   expect(mainEntry).toEqual(rootAlone);

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Icon } from '@moonshot-ai/app-ui';
-import { openHostSettings } from '@moonshot-ai/app-client/composables';
-import { hostsStore } from '@moonshot-ai/app-client/stores';
+import { Icon } from '@xy-code/app-ui';
+import { openHostSettings } from '@xy-code/app-client/composables';
+import { hostsStore } from '@xy-code/app-client/stores';
 import { useHostFailureText } from './composables/useHostFailureText';
 
 const props = defineProps<{ hostId?: string }>();

@@ -1,4 +1,4 @@
-import type { Session } from '@moonshot-ai/xy-code-sdk';
+import type { Session } from '@xy-code/xy-code-sdk';
 
 import { TOWER_TEARDOWN_PROMPT } from '../constant/kimi-tui';
 import { formatErrorMessage } from '../utils/event-payload';

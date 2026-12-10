@@ -1,14 +1,14 @@
-import { IInstantiationService } from '@moonshot-ai/agent-core-v2/_base/di/instantiation';
-import { Service } from '@moonshot-ai/agent-core-v2/_base/di/service';
-import { Emitter, type Event } from '@moonshot-ai/agent-core-v2/_base/event';
-import type { ContextMessage } from '@moonshot-ai/agent-core-v2/agent/contextMemory/types';
-import { IAgentLoopService } from '@moonshot-ai/agent-core-v2/agent/loop/loop';
-import { SELECT_TOOLS_TOOL_NAME } from '@moonshot-ai/agent-core-v2/features/toolSelect/toolSelect';
-import { ISessionEventBus } from '@moonshot-ai/agent-core-v2/app/event/eventBus';
-import { ISessionManager } from '@moonshot-ai/agent-core-v2/app/sessionManager/sessionManager';
-import { IAgentLifecycleService } from '@moonshot-ai/agent-core-v2/session/agentLifecycle/agentLifecycle';
-import { ISessionContext } from '@moonshot-ai/agent-core-v2/session/sessionContext/sessionContext';
-import { SubagentSpawned } from '@moonshot-ai/agent-core-v2/session/subagent/mirrorAgentRun';
+import { IInstantiationService } from '@xy-code/agent-core-v2/_base/di/instantiation';
+import { Service } from '@xy-code/agent-core-v2/_base/di/service';
+import { Emitter, type Event } from '@xy-code/agent-core-v2/_base/event';
+import type { ContextMessage } from '@xy-code/agent-core-v2/agent/contextMemory/types';
+import { IAgentLoopService } from '@xy-code/agent-core-v2/agent/loop/loop';
+import { SELECT_TOOLS_TOOL_NAME } from '@xy-code/agent-core-v2/features/toolSelect/toolSelect';
+import { ISessionEventBus } from '@xy-code/agent-core-v2/app/event/eventBus';
+import { ISessionManager } from '@xy-code/agent-core-v2/app/sessionManager/sessionManager';
+import { IAgentLifecycleService } from '@xy-code/agent-core-v2/session/agentLifecycle/agentLifecycle';
+import { ISessionContext } from '@xy-code/agent-core-v2/session/sessionContext/sessionContext';
+import { SubagentSpawned } from '@xy-code/agent-core-v2/session/subagent/mirrorAgentRun';
 
 import { IHostBrowser, type ISessionHostBrowserService } from './browser-host-contract';
 

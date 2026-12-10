@@ -3,7 +3,7 @@ import type {
   ContextMessage,
   PromptOrigin,
   ToolCall,
-} from "@moonshot-ai/xy-code-sdk";
+} from "@xy-code/xy-code-sdk";
 
 import { withoutUserPromptSubmitHookParts } from "./hook-parts";
 

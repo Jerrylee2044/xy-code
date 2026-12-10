@@ -2,7 +2,7 @@ import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
-import { getFeatureRecipes } from '@moonshot-ai/agent-core-v2/features/featureRegistry';
+import { getFeatureRecipes } from '@xy-code/agent-core-v2/features/featureRegistry';
 import { Command } from 'commander';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

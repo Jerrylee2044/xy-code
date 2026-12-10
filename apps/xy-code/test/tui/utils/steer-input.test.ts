@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import type { PromptPart } from '@moonshot-ai/xy-code-sdk';
+import type { PromptPart } from '@xy-code/xy-code-sdk';
 
 import type { SteerInputItem } from '#/tui/types';
 import { steerEventParts, steerMatchTexts, takeDeliveredSteerBatches } from '#/tui/utils/steer-delivery';

@@ -6,7 +6,7 @@ import {
   resolveKimiTokenStorageName,
   type KimiRemoteControlAuth,
   type TokenInfo,
-} from '@moonshot-ai/xy-code-oauth';
+} from '@xy-code/xy-code-oauth';
 
 import { resolveRemoteControlRelayOrigin } from './remote-control';
 

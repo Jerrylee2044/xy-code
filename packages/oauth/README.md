@@ -1,4 +1,4 @@
-# @moonshot-ai/xy-code-oauth
+# @xy-code/xy-code-oauth
 
 OAuth toolkit for XY Code managed authentication.
 

@@ -1,11 +1,11 @@
-import { matchSingleMediaPathTag, parseDaemonFileUrl, type PromptOrigin } from '@moonshot-ai/agent-core-v2';
-import type { LoopRecordedEvent } from '@moonshot-ai/agent-core-v2/agent/contextMemory/loopEventFold';
+import { matchSingleMediaPathTag, parseDaemonFileUrl, type PromptOrigin } from '@xy-code/agent-core-v2';
+import type { LoopRecordedEvent } from '@xy-code/agent-core-v2/agent/contextMemory/loopEventFold';
 import {
   isMediaPart,
   mediaKindOfPart,
   type ContentPart,
   type MediaPart,
-} from '@moonshot-ai/core/llm/message';
+} from '@xy-code/core/llm/message';
 
 import type {
   AgentRef,

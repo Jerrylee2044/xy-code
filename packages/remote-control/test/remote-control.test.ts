@@ -8,15 +8,15 @@ import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { gunzipSync } from 'node:zlib';
 
-import { currentProcessLiveness } from '@moonshot-ai/agent-core-v2/_base/utils/processLiveness';
+import { currentProcessLiveness } from '@xy-code/agent-core-v2/_base/utils/processLiveness';
 import {
   FileTokenStorage,
   XY_CODE_PROVIDER_NAME,
   resolveXYCodeOAuthRef,
   resolveKimiTokenStorageName,
   type TokenInfo,
-} from '@moonshot-ai/xy-code-oauth';
-import { startHttpProxy } from '@moonshot-ai/testkit/services';
+} from '@xy-code/xy-code-oauth';
+import { startHttpProxy } from '@xy-code/testkit/services';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { WebSocketServer, type RawData, type WebSocket } from 'ws';
 

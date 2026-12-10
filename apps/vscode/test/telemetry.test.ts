@@ -56,7 +56,7 @@ vi.mock("vscode", () => ({
   },
 }));
 
-vi.mock("@moonshot-ai/kimi-telemetry", () => ({
+vi.mock("@xy-code/telemetry", () => ({
   initializeTelemetry: host.initializeTelemetry,
   setTelemetryEnabled: host.setTelemetryEnabled,
   shouldEnableTelemetry: host.shouldEnableTelemetry,
@@ -65,7 +65,7 @@ vi.mock("@moonshot-ai/kimi-telemetry", () => ({
   installCrashHandlers: host.installCrashHandlers,
 }));
 
-vi.mock("@moonshot-ai/xy-code-oauth", () => ({
+vi.mock("@xy-code/xy-code-oauth", () => ({
   createKimiDeviceId: host.createKimiDeviceId,
   XY_CODE_PROVIDER_NAME: "managed:xy-code",
   KIMI_REGION_PROFILES: {
@@ -75,7 +75,7 @@ vi.mock("@moonshot-ai/xy-code-oauth", () => ({
   createKimiRegionResolver: host.createKimiRegionResolver,
 }));
 
-vi.mock("@moonshot-ai/xy-code-sdk", () => ({
+vi.mock("@xy-code/xy-code-sdk", () => ({
   KimiAuthFacade: class {
     getCachedAccessToken = host.getCachedAccessToken;
   },

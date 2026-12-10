@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, useId, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { NewSessionEnvironment } from '@moonshot-ai/app-core/lib';
-import { toastWithManage, useIsMobile, useNewSessionEnvironment } from '@moonshot-ai/app-client/composables';
-import { track } from '@moonshot-ai/app-client/contracts';
-import { formatWorktreeSize } from '@moonshot-ai/app-client/lib';
-import { worktreesStore } from '@moonshot-ai/app-client/stores';
-import { Icon, MenuItem, Spinner, menuNavigationIndex } from '@moonshot-ai/app-ui';
+import type { NewSessionEnvironment } from '@xy-code/app-core/lib';
+import { toastWithManage, useIsMobile, useNewSessionEnvironment } from '@xy-code/app-client/composables';
+import { track } from '@xy-code/app-client/contracts';
+import { formatWorktreeSize } from '@xy-code/app-client/lib';
+import { worktreesStore } from '@xy-code/app-client/stores';
+import { Icon, MenuItem, Spinner, menuNavigationIndex } from '@xy-code/app-ui';
 import CreatePicker from './CreatePicker.vue';
 
 const props = defineProps<{

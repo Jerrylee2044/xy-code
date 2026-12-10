@@ -5,7 +5,7 @@ import { browserReferenceTooltip } from '../features/browser-reference/tooltip';
 import { attachmentIconSvg, attachmentKindIconSvg } from '../features/attachment/pill';
 import { truncateMentionName } from '../features/mention/pill';
 import { dismissComposerNodeSelection, updateComposerPastedText, watchAttachmentEntries, watchComposerSelections } from '../runtime/editorRegistry';
-import { copyTextToClipboard, ensurePointerTracking, isSyntheticPointerMove, lastPointerPosition } from '@moonshot-ai/app-core/lib';
+import { copyTextToClipboard, ensurePointerTracking, isSyntheticPointerMove, lastPointerPosition } from '@xy-code/app-core/lib';
 import { getAttachmentTooltipResolver, type AttachmentTooltipInfo } from '../features/attachment/tooltipResolver';
 import {
   consumeSelectedMediaEscape,

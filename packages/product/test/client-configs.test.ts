@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { KimiRegion } from '@moonshot-ai/xy-code-oauth';
+import type { KimiRegion } from '@xy-code/xy-code-oauth';
 import { z } from 'zod';
 
 import { ClientConfigClient } from '#/client-configs/node/client-configs';

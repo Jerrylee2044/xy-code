@@ -1,4 +1,4 @@
-import type { KimiConfig, KimiConfigPatch } from '@moonshot-ai/xy-code-sdk';
+import type { KimiConfig, KimiConfigPatch } from '@xy-code/xy-code-sdk';
 
 export interface SurveySettingMigrationDeps {
   readonly legacyValue: boolean | undefined;

@@ -1,4 +1,4 @@
-# @moonshot-ai/app-composer
+# @xy-code/app-composer
 
 ## 0.0.1
 

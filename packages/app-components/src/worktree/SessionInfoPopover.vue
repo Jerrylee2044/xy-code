@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Button, Icon, Menu } from '@moonshot-ai/app-ui';
-import { copyTextToClipboard } from '@moonshot-ai/app-core/lib';
+import { Button, Icon, Menu } from '@xy-code/app-ui';
+import { copyTextToClipboard } from '@xy-code/app-core/lib';
 import { useAnchoredMenu } from '../composables/useAnchoredMenu';
 import WorktreeOutput from './WorktreeOutput.vue';
 

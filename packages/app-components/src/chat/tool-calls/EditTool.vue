@@ -2,11 +2,11 @@
 import { useHistoryState } from '../historyState';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Icon, Tooltip } from '@moonshot-ai/app-ui';
-import type { DiffViewLine } from '@moonshot-ai/app-core/client/types';
-import { diffStats } from '@moonshot-ai/app-core/client';
-import { buildEditDiffLines, buildWriteContent } from '@moonshot-ai/app-core/client';
-import { basename } from '@moonshot-ai/app-core/lib';
+import { Icon, Tooltip } from '@xy-code/app-ui';
+import type { DiffViewLine } from '@xy-code/app-core/client/types';
+import { diffStats } from '@xy-code/app-core/client';
+import { buildEditDiffLines, buildWriteContent } from '@xy-code/app-core/client';
+import { basename } from '@xy-code/app-core/lib';
 import { argFallbackText, argFilePath, parseArgRecord, pathDirname } from './toolArgs';
 import ToolDisclosure from './ToolDisclosure.vue';
 import ToolPanel from './ToolPanel.vue';

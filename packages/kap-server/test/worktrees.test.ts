@@ -16,10 +16,10 @@ import {
   closeSessionById,
   getLiveSessionById,
   patchSessionMetadata,
-} from '@moonshot-ai/agent-core-v2';
+} from '@xy-code/agent-core-v2';
 import { afterAll, beforeAll, describe, expect, it, onTestFinished, vi } from 'vitest';
-import { gitOutput, slashPathOf, startHangingGitRemote, type HangingGitRemote } from '@moonshot-ai/testkit/fixtures';
-import { REMOTE_CONTROL_ACCESS_HEADER } from '@moonshot-ai/remote-control';
+import { gitOutput, slashPathOf, startHangingGitRemote, type HangingGitRemote } from '@xy-code/testkit/fixtures';
+import { REMOTE_CONTROL_ACCESS_HEADER } from '@xy-code/remote-control';
 
 import { ErrorCode } from '../src/protocol/error-codes';
 import type { Session } from '../src/protocol/session';

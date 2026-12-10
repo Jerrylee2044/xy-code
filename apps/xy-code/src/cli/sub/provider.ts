@@ -11,7 +11,7 @@ import {
   type CatalogProviderEntry,
   type KimiConfig,
   type KimiHarness,
-} from '@moonshot-ai/xy-code-sdk';
+} from '@xy-code/xy-code-sdk';
 import type { Command } from 'commander';
 
 import { createXYCodeHostIdentity, createXYCodeUserAgent } from '#/cli/host-identity';

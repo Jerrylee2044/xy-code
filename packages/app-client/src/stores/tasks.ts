@@ -1,7 +1,7 @@
 import { ref } from 'vue';
 import { defineStore } from 'pinia';
-import type { SessionTask } from '@moonshot-ai/app-core/api';
-import { shallowEqualRecord } from '@moonshot-ai/app-core/api';
+import type { SessionTask } from '@xy-code/app-core/api';
+import { shallowEqualRecord } from '@xy-code/app-core/api';
 import { clientPinia } from './pinia';
 
 const NO_TASKS: readonly SessionTask[] = Object.freeze([]);

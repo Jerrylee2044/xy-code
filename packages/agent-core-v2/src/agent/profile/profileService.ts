@@ -4,16 +4,16 @@ import { IInstantiationService } from '#/_base/di/instantiation';
 import { LifecycleScope } from '#/app/scopes';
 import { ScopeActivation, registerScopedService } from '#/_base/di/scope';
 import { defineState } from '#/state/state';
-import type { LlmSampling, ThinkingEffort } from '@moonshot-ai/core/llm/request';
+import type { LlmSampling, ThinkingEffort } from '@xy-code/core/llm/request';
 import { fromLlmModelSpec, UNKNOWN_CAPABILITY, type ModelCapability } from '#/features/providerCatalog/catalog/capability';
-import type { InitializedLlmRequestPart } from '@moonshot-ai/core/llm/requester';
+import type { InitializedLlmRequestPart } from '@xy-code/core/llm/requester';
 import {
   modelSupportsThinkingEffort,
   normalizeRequestedThinkingEffort,
   resolveForcedThinkingEffort,
   resolveThinkingEffortForModel,
   resolveThinkingKeep,
-} from '@moonshot-ai/core/llm/thinking';
+} from '@xy-code/core/llm/thinking';
 import { type Model } from '#/features/providerCatalog/catalog/model/catalog';
 import { type ModelOverrides } from '#/features/providerCatalog/catalog/model/model.types';
 import {

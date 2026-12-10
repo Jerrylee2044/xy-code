@@ -5,9 +5,9 @@ import { registerArchivedSettingsOpener, registerModelPickerOpener } from '../co
 import { workspacesStore } from '../stores/workspaces';
 import { useIsMobile } from './useIsMobile';
 import { registerWorktreeSettingsOpener } from './useWorktreeManageDialogs';
-import { openDialogCount } from '@moonshot-ai/app-ui';
-import { resolveUpgradeRegion } from '@moonshot-ai/app-core/lib';
-import type { AttachmentEntry } from '@moonshot-ai/app-composer/features/attachment';
+import { openDialogCount } from '@xy-code/app-ui';
+import { resolveUpgradeRegion } from '@xy-code/app-core/lib';
+import type { AttachmentEntry } from '@xy-code/app-composer/features/attachment';
 import { hostsStore } from '../stores/hosts';
 import { uiPreferencesStore } from '../stores/uiPreferences';
 

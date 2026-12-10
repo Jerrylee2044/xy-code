@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { nextTick, reactive } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Session } from '@moonshot-ai/app-core/client/types';
-import { OpenSidebarBrowserUrlKey } from '@moonshot-ai/app-core/contracts';
-import { clientPinia, sessionsStore } from '@moonshot-ai/app-client/stores';
-import { noopProductTracker, setProductTracker } from '@moonshot-ai/app-client/contracts';
+import type { Session } from '@xy-code/app-core/client/types';
+import { OpenSidebarBrowserUrlKey } from '@xy-code/app-core/contracts';
+import { clientPinia, sessionsStore } from '@xy-code/app-client/stores';
+import { noopProductTracker, setProductTracker } from '@xy-code/app-client/contracts';
 import SessionRow from '../src/SessionRow.vue';
 import { cleanup, msg, render, screen, within, type Rendered } from './helpers/dom';
 

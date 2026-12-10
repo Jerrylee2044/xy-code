@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Button, Checkbox, Dialog, Icon, Spinner } from '@moonshot-ai/app-ui';
+import { Button, Checkbox, Dialog, Icon, Spinner } from '@xy-code/app-ui';
 import type { ConfirmDialogCancelSource, ConfirmDialogRow } from './confirmDialogRow';
 
 const props = withDefaults(defineProps<{

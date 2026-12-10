@@ -1,16 +1,16 @@
 import { parse as parseToml } from 'smol-toml';
 import { z } from 'zod';
 
-import '@moonshot-ai/agent-core-v2/app/config/allSections';
-import type { AnyEnvBindings, EnvBinding } from '@moonshot-ai/agent-core-v2/app/config/config';
-import { ConfigRegistry } from '@moonshot-ai/agent-core-v2/app/config/configService';
-import { collectKeyDeprecations } from '@moonshot-ai/agent-core-v2/app/config/deprecations';
+import '@xy-code/agent-core-v2/app/config/allSections';
+import type { AnyEnvBindings, EnvBinding } from '@xy-code/agent-core-v2/app/config/config';
+import { ConfigRegistry } from '@xy-code/agent-core-v2/app/config/configService';
+import { collectKeyDeprecations } from '@xy-code/agent-core-v2/app/config/deprecations';
 import {
   camelToSnake,
   describeTomlSyntaxError,
   isPlainObject,
   transformTomlData,
-} from '@moonshot-ai/agent-core-v2/app/config/toml';
+} from '@xy-code/agent-core-v2/app/config/toml';
 
 const SCHEMALESS_DOMAINS: ReadonlySet<string> = new Set([
   'defaultModel',

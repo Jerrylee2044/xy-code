@@ -61,7 +61,7 @@ const mocks = vi.hoisted(() => {
 vi.mock('electron', () => ({ app: { get isPackaged() { return mocks.packaged; } }, WebContentsView: mocks.FakeWebContentsView }));
 vi.mock('../../../src/main/diagnostics/log', () => ({ log: { error: mocks.logError } }));
 vi.mock('../../../src/main/app/protocol', () => ({ rendererDevBase: mocks.devBase }));
-vi.mock('@moonshot-ai/app-ui', async () => {
+vi.mock('@xy-code/app-ui', async () => {
   const { ref } = await import('vue');
   return { openDialogCount: ref(0), registerExternalMenuSurface: () => () => {} };
 });

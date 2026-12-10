@@ -14,7 +14,7 @@ import { toInputJsonSchema } from '#/tool/input-schema';
 import { matchesGlobRuleSubject } from '#/tool/rule-match';
 import { IAgentToolExecutorService } from '#/agent/toolExecutor/toolExecutor';
 import { resolveAgentTaskConfig } from '#/agent/task/configSection';
-import type { ModelCapability } from '@moonshot-ai/core/llm/request';
+import type { ModelCapability } from '@xy-code/core/llm/request';
 import {
   isToolActive as evaluateToolActive,
   resolveActiveToolNames,
@@ -82,7 +82,7 @@ import {
   USER_INTERRUPTED_SUBAGENT_MESSAGE,
   type SubagentToolInput,
 } from './agent';
-import type { TokenUsage } from '@moonshot-ai/core/llm/usage';
+import type { TokenUsage } from '@xy-code/core/llm/usage';
 
 export const PARTIAL_OUTPUT_NOTICE =
   '[partial output] The subagent did not finish this run. Below is the text it wrote before it ended; it is incomplete and unverified.';

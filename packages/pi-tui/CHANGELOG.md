@@ -1,4 +1,4 @@
-# @moonshot-ai/pi-tui
+# @xy-code/pi-tui
 
 ## 0.88.0
 

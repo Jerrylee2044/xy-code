@@ -1,5 +1,5 @@
 {
-  "name": "@moonshot-ai/app-client",
+  "name": "@xy-code/app-client",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -16,10 +16,10 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "@moonshot-ai/app-composer": "workspace:^",
-    "@moonshot-ai/app-core": "workspace:^",
-    "@moonshot-ai/app-i18n": "workspace:^",
-    "@moonshot-ai/app-ui": "workspace:^",
+    "@xy-code/app-composer": "workspace:^",
+    "@xy-code/app-core": "workspace:^",
+    "@xy-code/app-i18n": "workspace:^",
+    "@xy-code/app-ui": "workspace:^",
     "photoswipe": "^5.4.4",
     "pinia": "4.0.3",
     "uuid": "14.0.1",
@@ -29,8 +29,8 @@
     "vue": "^3.5.35"
   },
   "devDependencies": {
-    "@moonshot-ai/testkit": "workspace:^",
-    "@moonshot-ai/vite-preset": "workspace:*",
+    "@xy-code/testkit": "workspace:^",
+    "@xy-code/vite-preset": "workspace:*",
     "typescript": "6.0.2",
     "unplugin-icons": "^23.0.0",
     "vitest": "4.1.4",

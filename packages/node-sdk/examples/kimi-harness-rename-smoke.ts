@@ -2,8 +2,8 @@ import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { createKimiHarness } from '@moonshot-ai/xy-code-sdk';
-import type { Event } from '@moonshot-ai/xy-code-sdk';
+import { createKimiHarness } from '@xy-code/xy-code-sdk';
+import type { Event } from '@xy-code/xy-code-sdk';
 
 import { smokeIdentityFromEnv } from './runtime-smoke-helpers';
 

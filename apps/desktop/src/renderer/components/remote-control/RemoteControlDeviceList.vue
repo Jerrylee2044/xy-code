@@ -2,9 +2,9 @@
 import { nextTick, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import type { RcDevice } from '@moonshot-ai/app-core/lib';
-import { useAnchoredMenu } from '@moonshot-ai/app-components';
-import { Button, Icon, IconButton, Input, Menu, MenuItem, Spinner, StatusDot } from '@moonshot-ai/app-ui';
+import type { RcDevice } from '@xy-code/app-core/lib';
+import { useAnchoredMenu } from '@xy-code/app-components';
+import { Button, Icon, IconButton, Input, Menu, MenuItem, Spinner, StatusDot } from '@xy-code/app-ui';
 
 import { track } from '../../lib/track';
 

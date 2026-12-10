@@ -1,5 +1,5 @@
-import { Container, Text, Spacer } from '@moonshot-ai/pi-tui';
-import type { TUI } from '@moonshot-ai/pi-tui';
+import { Container, Text, Spacer } from '@xy-code/pi-tui';
+import type { TUI } from '@xy-code/pi-tui';
 
 import { STATUS_BULLET } from '#/tui/constant/symbols';
 import { currentTheme } from '#/tui/theme';

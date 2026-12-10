@@ -1,5 +1,5 @@
-import type { TurnOutcome } from '@moonshot-ai/core/loop/index';
-import { held, say, todoList } from '@moonshot-ai/testkit/model';
+import type { TurnOutcome } from '@xy-code/core/loop/index';
+import { held, say, todoList } from '@xy-code/testkit/model';
 import { afterEach, beforeEach, describe, expect, it, test as base, vi } from 'vitest';
 
 import { CoreLoopEvent } from '#/agent/loop/coreLoopEvent';

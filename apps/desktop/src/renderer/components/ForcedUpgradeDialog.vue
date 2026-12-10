@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Button, Dialog } from '@moonshot-ai/app-ui';
-import { Markdown } from '@moonshot-ai/app-markdown';
-import { useUpdateStatus } from '@moonshot-ai/app-client/composables';
-import { configStore } from '@moonshot-ai/app-client/stores';
+import { Button, Dialog } from '@xy-code/app-ui';
+import { Markdown } from '@xy-code/app-markdown';
+import { useUpdateStatus } from '@xy-code/app-client/composables';
+import { configStore } from '@xy-code/app-client/stores';
 import { createForcedUpgradeController, resolveForcedUpgradeChannel } from '../lib/forcedUpgrade';
 import { getKimiWebApi } from '../api';
 

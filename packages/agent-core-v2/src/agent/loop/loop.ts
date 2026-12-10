@@ -3,12 +3,12 @@ import type { IDisposable } from '#/_base/di/lifecycle';
 import { Error2, isError2, type Error2Options } from '#/_base/errors/errors';
 import type { ContextMessage } from '#/agent/contextMemory/types';
 import type { AgentTaskInfo } from '#/agent/task/types';
-import type { FinishReason, LlmTiming } from '@moonshot-ai/core/llm/response';
-import type { ContentPart, Message, TextPart, ToolCall, ToolDescription as Tool, UserMessage } from '@moonshot-ai/core/llm/message';
-import type { TokenUsage } from '@moonshot-ai/core/llm/usage';
+import type { FinishReason, LlmTiming } from '@xy-code/core/llm/response';
+import type { ContentPart, Message, TextPart, ToolCall, ToolDescription as Tool, UserMessage } from '@xy-code/core/llm/message';
+import type { TokenUsage } from '@xy-code/core/llm/usage';
 import type { Hooks } from '#/hooks';
-import type { LlmRequestModel } from '@moonshot-ai/core/llm/request';
-import type { FullLoopLlmRequester } from '@moonshot-ai/core/loop/request';
+import type { LlmRequestModel } from '@xy-code/core/llm/request';
+import type { FullLoopLlmRequester } from '@xy-code/core/loop/request';
 import type {
   BindAgentInput,
   EffectiveProfileReader,
@@ -20,11 +20,11 @@ import type {
   ApplyProfileOptions,
 } from '#/agent/profile/profile';
 import { LoopErrors } from './errors';
-import type { ToolCompletionFactory } from '@moonshot-ai/core/loop/tool/outcome';
-import type { ToolCallOutcome } from '@moonshot-ai/core/loop/contract/outcome';
-import type { LoopHooks } from '@moonshot-ai/core/loop/contract/hook';
-import type { LoopHold, LoopHoldKind, QuiesceAndCloseOptions } from '@moonshot-ai/core/loop/contract/hold';
-import type { Loop } from '@moonshot-ai/core/loop/create-loop';
+import type { ToolCompletionFactory } from '@xy-code/core/loop/tool/outcome';
+import type { ToolCallOutcome } from '@xy-code/core/loop/contract/outcome';
+import type { LoopHooks } from '@xy-code/core/loop/contract/hook';
+import type { LoopHold, LoopHoldKind, QuiesceAndCloseOptions } from '@xy-code/core/loop/contract/hold';
+import type { Loop } from '@xy-code/core/loop/create-loop';
 export interface AgentActivityRetrySnapshot {
   readonly failedAttempt: number;
   readonly nextAttempt: number;

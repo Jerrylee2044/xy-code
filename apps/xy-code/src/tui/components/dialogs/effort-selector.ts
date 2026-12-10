@@ -7,9 +7,9 @@ import {
   type Focusable,
   type TuiMouseEvent,
   type TuiMouseEventResult,
-} from '@moonshot-ai/pi-tui';
+} from '@xy-code/pi-tui';
 
-import type { ThinkingEffort } from '@moonshot-ai/xy-code-sdk';
+import type { ThinkingEffort } from '@xy-code/xy-code-sdk';
 
 import { finishDialogLines } from '#/tui/components/chrome/dock-section';
 import { currentTheme } from '#/tui/theme';

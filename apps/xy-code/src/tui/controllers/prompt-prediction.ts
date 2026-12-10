@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 
-import { Key, matchesKey } from '@moonshot-ai/pi-tui';
-import type { Session, TurnEndedEvent } from '@moonshot-ai/xy-code-sdk';
+import { Key, matchesKey } from '@xy-code/pi-tui';
+import type { Session, TurnEndedEvent } from '@xy-code/xy-code-sdk';
 
 import { isExperimentalFlagEnabled } from '../commands/experimental-flags';
 import type { TUIState } from '../tui-state';

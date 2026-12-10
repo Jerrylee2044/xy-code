@@ -1,6 +1,6 @@
 # kap-server Agent 指南
 
-`@moonshot-ai/kap-server` 通过 REST（`/api/v1`）和 WebSocket（`/api/v1/ws`）提供 Kimi Agent Protocol（KAP `1.0.0`）。主要的外部调用方包括通过普通 HTTP 实时管理 XY Code 的 AI agent（使用 `:wait`、`/interactions`、`/turns`、`/prompts`、`/steer`），以及轻量机器人和自定义界面。第一方桌面端和 Web 端也使用这个协议。
+`@xy-code/kap-server` 通过 REST（`/api/v1`）和 WebSocket（`/api/v1/ws`）提供 Kimi Agent Protocol（KAP `1.0.0`）。主要的外部调用方包括通过普通 HTTP 实时管理 XY Code 的 AI agent（使用 `:wait`、`/interactions`、`/turns`、`/prompts`、`/steer`），以及轻量机器人和自定义界面。第一方桌面端和 Web 端也使用这个协议。
 
 ## 核心会话兼容性与宿主管理接口
 

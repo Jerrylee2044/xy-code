@@ -1,4 +1,4 @@
-import { BUSINESS_MEMBERSHIP_REVOKED_MESSAGE } from '@moonshot-ai/xy-code-sdk/lite';
+import { BUSINESS_MEMBERSHIP_REVOKED_MESSAGE } from '@xy-code/xy-code-sdk/lite';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { SlashCommandHost } from '#/tui/commands/dispatch';

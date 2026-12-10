@@ -1,4 +1,4 @@
-import type { PermissionMode } from '@moonshot-ai/xy-code-sdk';
+import type { PermissionMode } from '@xy-code/xy-code-sdk';
 
 export const PERMISSION_MODE_DISPLAY_NAMES: Readonly<Record<PermissionMode, string>> = {
   manual: 'Always Ask',

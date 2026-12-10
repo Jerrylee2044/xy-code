@@ -1,4 +1,4 @@
-import { visibleWidth, type TuiMouseEvent, type TuiMouseEventType } from '@moonshot-ai/pi-tui';
+import { visibleWidth, type TuiMouseEvent, type TuiMouseEventType } from '@xy-code/pi-tui';
 import chalk from 'chalk';
 import { describe, expect, it, vi } from 'vitest';
 

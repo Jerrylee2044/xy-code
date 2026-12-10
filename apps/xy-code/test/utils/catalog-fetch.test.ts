@@ -1,4 +1,4 @@
-import { DEFAULT_CATALOG_URL, CatalogFetchError } from '@moonshot-ai/xy-code-sdk/lite';
+import { DEFAULT_CATALOG_URL, CatalogFetchError } from '@xy-code/xy-code-sdk/lite';
 import { describe, expect, it, vi } from 'vitest';
 
 import { fetchCatalogOrBuiltIn } from '#/utils/catalog-fetch';

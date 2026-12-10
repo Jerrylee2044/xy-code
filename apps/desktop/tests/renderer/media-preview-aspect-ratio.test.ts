@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { conversationToTurns, type ToolMedia } from '@moonshot-ai/app-core/client';
-import type { ConversationTurn } from '@moonshot-ai/app-core/conversation';
-import { openImagePreview } from '@moonshot-ai/app-client/lib';
+import { conversationToTurns, type ToolMedia } from '@xy-code/app-core/client';
+import type { ConversationTurn } from '@xy-code/app-core/conversation';
+import { openImagePreview } from '@xy-code/app-client/lib';
 
 interface FakePhotoSwipeInstance {
   options: {

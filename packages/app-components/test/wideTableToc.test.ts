@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { createApp, defineComponent, effectScope, h, nextTick, ref, type App, type EffectScope } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { TABLE_WIDE_CLASS } from '@moonshot-ai/app-markdown/lib/tableWide';
+import { createKimiI18n } from '@xy-code/app-i18n';
+import { TABLE_WIDE_CLASS } from '@xy-code/app-markdown/lib/tableWide';
 import ConversationToc, { type ConversationTocItem } from '../src/chat/ConversationToc.vue';
 import { isWideTableLayoutActive, useWideTableToc } from '../src/chat/useWideTableToc';
 

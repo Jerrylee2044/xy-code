@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { AppModel } from '@moonshot-ai/app-core/api';
-import type { QuickModelMenuPayload } from '@moonshot-ai/app-core/quick-model-menu';
-import { commitLevel, effectiveThinkingLevel, effortLabel, modelThinkingAvailability, providerDisplayName, segmentsFor } from '@moonshot-ai/app-core/lib';
-import { modelsStore } from '@moonshot-ai/app-client/stores';
-import { MOBILE_RECENT_MODELS_MENU_LIMIT, modelCapabilityItems, searchModelsForMenu } from '@moonshot-ai/app-client/lib';
-import { Icon, openDialogCount, useImeComposition } from '@moonshot-ai/app-ui';
+import type { AppModel } from '@xy-code/app-core/api';
+import type { QuickModelMenuPayload } from '@xy-code/app-core/quick-model-menu';
+import { commitLevel, effectiveThinkingLevel, effortLabel, modelThinkingAvailability, providerDisplayName, segmentsFor } from '@xy-code/app-core/lib';
+import { modelsStore } from '@xy-code/app-client/stores';
+import { MOBILE_RECENT_MODELS_MENU_LIMIT, modelCapabilityItems, searchModelsForMenu } from '@xy-code/app-client/lib';
+import { Icon, openDialogCount, useImeComposition } from '@xy-code/app-ui';
 import BottomSheet from '../dialogs/BottomSheet.vue';
 import ModelMenuScrollThumb from './ModelMenuScrollThumb.vue';
 import { SEARCH_MENU_MAX_ITEMS } from './modelMenuLayout';

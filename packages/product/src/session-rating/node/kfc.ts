@@ -1,4 +1,4 @@
-import { isManagedXYCodeBaseUrl } from '@moonshot-ai/xy-code-oauth';
+import { isManagedXYCodeBaseUrl } from '@xy-code/xy-code-oauth';
 
 export interface RatingModelRoute {
   readonly modelId: string | undefined;

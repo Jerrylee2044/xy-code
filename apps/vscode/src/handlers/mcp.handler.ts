@@ -3,7 +3,7 @@ import type {
   McpManagedServerInfo,
   McpServerConfig as SdkMcpServerConfig,
   McpTestResult,
-} from "@moonshot-ai/xy-code-sdk";
+} from "@xy-code/xy-code-sdk";
 
 import { Events, Methods } from "../../shared/bridge";
 import {

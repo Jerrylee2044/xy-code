@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import type { KimiConfig } from '@moonshot-ai/xy-code-sdk';
+import type { KimiConfig } from '@xy-code/xy-code-sdk';
 import { describe, expect, it, vi } from 'vitest';
 
 import { applySurveyPreferenceChoice } from '#/tui/commands/config';

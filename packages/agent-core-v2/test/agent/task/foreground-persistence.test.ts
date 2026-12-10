@@ -4,7 +4,7 @@ import { join } from 'pathe';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { say, type FakeModel } from '@moonshot-ai/testkit/model';
+import { say, type FakeModel } from '@xy-code/testkit/model';
 
 import { IAgentTaskService, type AgentTaskInfo } from '#/agent/task/task';
 import { IAgentLoopService } from '#/agent/loop/loop';

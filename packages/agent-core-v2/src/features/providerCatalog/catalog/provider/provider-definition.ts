@@ -3,7 +3,7 @@ import {
   resolveEndpointDeclaration,
   type LlmEndpointDeclaration,
   type ResolvedLlmEndpointDeclaration,
-} from '@moonshot-ai/core/llm/endpoint';
+} from '@xy-code/core/llm/endpoint';
 import {
   anthropicEndpoint,
   bedrockEndpoint,
@@ -11,19 +11,19 @@ import {
   kimiEndpoint,
   openAIEndpoint,
   vertexEndpoint,
-} from '@moonshot-ai/core/llm/builtin/provider/endpoints';
+} from '@xy-code/core/llm/builtin/provider/endpoints';
 import {
   anthropicRequester,
   googleGenAIRequester,
   googleVertexRequester,
   openAIRequester,
   openAIResponsesRequester,
-} from '@moonshot-ai/core/llm/builtin/provider/index';
-import { bedrockAnthropicRequester } from '@moonshot-ai/core/llm/builtin/provider/bedrock/anthropic';
-import { bedrockModelCapability } from '@moonshot-ai/core/llm/builtin/provider/bedrock/routing';
-import { kimiRequesters } from '@moonshot-ai/core/llm/builtin/provider/kimi/index';
-import type { ModelCapability } from '@moonshot-ai/core/llm/request';
-import type { LlmRequester } from '@moonshot-ai/core/llm/requester';
+} from '@xy-code/core/llm/builtin/provider/index';
+import { bedrockAnthropicRequester } from '@xy-code/core/llm/builtin/provider/bedrock/anthropic';
+import { bedrockModelCapability } from '@xy-code/core/llm/builtin/provider/bedrock/routing';
+import { kimiRequesters } from '@xy-code/core/llm/builtin/provider/kimi/index';
+import type { ModelCapability } from '@xy-code/core/llm/request';
+import type { LlmRequester } from '@xy-code/core/llm/requester';
 
 import type { Protocol } from '#/features/providerCatalog/catalog/protocol/protocol';
 import type { ModelSource } from './provider';

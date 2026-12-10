@@ -6,7 +6,7 @@ import {
   type TuiMouseDispatchResult,
   type TuiMouseEvent,
   type TuiMouseEventResult,
-} from '@moonshot-ai/pi-tui';
+} from '@xy-code/pi-tui';
 
 import { CHROME_GUTTER } from '#/tui/constant/rendering';
 import { currentTheme } from '#/tui/theme';

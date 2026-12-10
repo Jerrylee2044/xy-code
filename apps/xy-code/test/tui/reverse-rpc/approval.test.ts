@@ -1,4 +1,4 @@
-import type { ApprovalRequest } from '@moonshot-ai/xy-code-sdk';
+import type { ApprovalRequest } from '@xy-code/xy-code-sdk';
 import { describe, expect, it, vi } from 'vitest';
 
 import { ApprovalController } from '#/tui/reverse-rpc/approval/controller';

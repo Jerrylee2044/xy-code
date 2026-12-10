@@ -1,5 +1,5 @@
 ---
-"@moonshot-ai/xy-code": patch
+"@xy-code/xy-code": patch
 "xy-code-app": patch
 "xy-code": patch
 ---

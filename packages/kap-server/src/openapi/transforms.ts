@@ -3,7 +3,7 @@ import {
   fsDiffResponseSchema,
   fsGitStatusRequestSchema,
   fsGitStatusResponseSchema,
-} from '@moonshot-ai/agent-core-v2/app/git/git';
+} from '@xy-code/agent-core-v2/app/git/git';
 import {
   fsGrepRequestSchema,
   fsGrepResponseSchema,
@@ -21,7 +21,7 @@ import {
   fsStatManyResponseSchema,
   fsStatRequestSchema,
   fsStatResponseSchema,
-} from '@moonshot-ai/agent-core-v2/project/projectFs/fs';
+} from '@xy-code/agent-core-v2/project/projectFs/fs';
 import { z } from 'zod';
 
 import { buildErrorEnvelopeSchema, buildSuccessEnvelopeSchema } from '../middleware/defineRoute';

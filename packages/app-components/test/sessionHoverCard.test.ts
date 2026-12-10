@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { nextTick } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Session } from '@moonshot-ai/app-core/client/types';
-import { OpenSidebarBrowserUrlKey } from '@moonshot-ai/app-core/contracts';
+import type { Session } from '@xy-code/app-core/client/types';
+import { OpenSidebarBrowserUrlKey } from '@xy-code/app-core/contracts';
 
 const stores = vi.hoisted(() => ({
   sessions: [] as Array<Record<string, unknown>>,
@@ -16,7 +16,7 @@ const stores = vi.hoisted(() => ({
   refresh: vi.fn(),
 }));
 
-vi.mock('@moonshot-ai/app-client/stores', () => ({
+vi.mock('@xy-code/app-client/stores', () => ({
   sessionsStore: () => ({ sessions: stores.sessions }),
   workspacesStore: () => ({
     fsHome: stores.fsHome,
@@ -33,7 +33,7 @@ vi.mock('@moonshot-ai/app-client/stores', () => ({
 
 import SessionHoverCard from '../src/worktree/SessionHoverCard.vue';
 import hoverCardSource from '../src/worktree/SessionHoverCard.vue?raw';
-import { noopProductTracker, setProductTracker } from '@moonshot-ai/app-client/contracts';
+import { noopProductTracker, setProductTracker } from '@xy-code/app-client/contracts';
 import { cleanup, render, textOf, translator, within } from './helpers/dom';
 
 const WORKTREE = '/Users/me/.xy-code/worktrees/cursor-worktree-entry-test';

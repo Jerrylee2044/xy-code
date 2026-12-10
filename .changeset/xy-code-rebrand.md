@@ -1,14 +1,14 @@
 ---
-'@moonshot-ai/xy-code': minor
-'@moonshot-ai/xy-code-sdk': minor
-'@moonshot-ai/xy-code-oauth': minor
-'@moonshot-ai/xy-code-product': minor
-'@moonshot-ai/agent-core-v2': minor
-'@moonshot-ai/acp-server': minor
-'@moonshot-ai/core': minor
-'@moonshot-ai/kap-server': minor
-'@moonshot-ai/migration-legacy': minor
-'@moonshot-ai/remote-control': minor
+'@xy-code/xy-code': minor
+'@xy-code/xy-code-sdk': minor
+'@xy-code/xy-code-oauth': minor
+'@xy-code/xy-code-product': minor
+'@xy-code/agent-core-v2': minor
+'@xy-code/acp-server': minor
+'@xy-code/core': minor
+'@xy-code/kap-server': minor
+'@xy-code/migration-legacy': minor
+'@xy-code/remote-control': minor
 'xy-code-app': minor
 'xy-code': minor
 ---

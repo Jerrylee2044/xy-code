@@ -42,10 +42,10 @@ import type {
   SessionHandle,
   SessionRestoreOptions,
   SessionSummary,
-} from '@moonshot-ai/klient';
-import { ErrorCodes, isError2, type IEventBus, type VisibilityClientKind } from '@moonshot-ai/agent-core-v2';
-import { sameDir } from '@moonshot-ai/agent-core-v2/_base/utils/workdir-slug';
-import { RPCError } from '@moonshot-ai/klient';
+} from '@xy-code/klient';
+import { ErrorCodes, isError2, type IEventBus, type VisibilityClientKind } from '@xy-code/agent-core-v2';
+import { sameDir } from '@xy-code/agent-core-v2/_base/utils/workdir-slug';
+import { RPCError } from '@xy-code/klient';
 
 import type { AcpClient } from './acp-client';
 import type { IAcpConnection } from './acp-fs';

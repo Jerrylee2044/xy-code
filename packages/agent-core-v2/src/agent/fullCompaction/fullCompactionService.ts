@@ -10,7 +10,7 @@ import { contextFromHistoryEntry, historyFromContextPreservingToolNotes } from '
 import type { ContextMessage } from '#/agent/contextMemory/types';
 import { ISessionTokenCountingService } from '#/features/tokenCounting/session/sessionTokenCounting';
 import type { LLMRequestTrace } from '#/agent/loop/requestObservation';
-import { llmErrorName, llmErrorRequestId, type LlmOutcome } from '@moonshot-ai/core/llm/response';
+import { llmErrorName, llmErrorRequestId, type LlmOutcome } from '@xy-code/core/llm/response';
 import { retryBackoffDelay, sleepForRetry } from '#/_base/utils/retry';
 import { IAgentLoopService, type LoopErrorContext } from '#/agent/loop/loop';
 import { onCoreTurnLifecycle } from '#/agent/loop/coreLoopEvent';
@@ -36,8 +36,8 @@ import {
   isLlmErrorMessage,
   isRetryableGenerateError,
 } from '#/features/providerCatalog/catalog/errors';
-import { createUserMessage, type Message } from '@moonshot-ai/core/llm/message';
-import { emptyUsage, grandTotal, inputTotal, type TokenUsage } from '@moonshot-ai/core/llm/usage';
+import { createUserMessage, type Message } from '@xy-code/core/llm/message';
+import { emptyUsage, grandTotal, inputTotal, type TokenUsage } from '@xy-code/core/llm/usage';
 import { IEventBus } from '#/app/event/eventBus';
 import type { CompactionFailedEvent, CompactionFinishedEvent } from '#/app/telemetry/events';
 import { ITelemetryService } from '#/app/telemetry/telemetry';

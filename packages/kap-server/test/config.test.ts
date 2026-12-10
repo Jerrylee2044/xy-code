@@ -18,8 +18,8 @@ import {
   type ConfigSectionChangedEvent,
   type Event2,
   type Scope,
-} from '@moonshot-ai/agent-core-v2';
-import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
+} from '@xy-code/agent-core-v2';
+import { removeDirectory } from '@xy-code/testkit/fixtures';
 import { configResponseSchema, type ConfigResponse } from '../src/protocol/rest-config';
 import { ErrorCode } from '../src/protocol/error-codes';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';

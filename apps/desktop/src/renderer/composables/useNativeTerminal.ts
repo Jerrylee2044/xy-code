@@ -6,8 +6,8 @@ import {
 } from '../../shared/terminal-activity';
 
 import { computed, reactive, ref, type ComputedRef, type Ref } from 'vue';
-import { reorderedPanelTabs } from '@moonshot-ai/app-client/lib';
-import { hostsStore, workspacesStore } from '@moonshot-ai/app-client/stores';
+import { reorderedPanelTabs } from '@xy-code/app-client/lib';
+import { hostsStore, workspacesStore } from '@xy-code/app-client/stores';
 import { markTerminalInstanceMoving } from './terminalInstances';
 
 export type { NativeTerminalBridge, NativeTerminalSshTarget };

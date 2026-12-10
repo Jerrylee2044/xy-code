@@ -1,4 +1,4 @@
-import { effectiveModelAlias, type ModelAlias, type ThinkingEffort } from '@moonshot-ai/xy-code-sdk/lite';
+import { effectiveModelAlias, type ModelAlias, type ThinkingEffort } from '@xy-code/xy-code-sdk/lite';
 import {
   Key,
   matchesKey,
@@ -8,7 +8,7 @@ import {
   type Focusable,
   type TuiMouseEvent,
   type TuiMouseEventResult,
-} from '@moonshot-ai/pi-tui';
+} from '@xy-code/pi-tui';
 
 import { DEFAULT_OAUTH_PROVIDER_NAME, PRODUCT_NAME } from '#/constant/app';
 import {

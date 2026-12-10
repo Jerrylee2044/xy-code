@@ -1,4 +1,4 @@
-import type { ModelAlias } from '@moonshot-ai/xy-code-sdk';
+import type { ModelAlias } from '@xy-code/xy-code-sdk';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { SlashCommandHost } from '#/tui/commands';

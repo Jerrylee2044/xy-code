@@ -1,4 +1,4 @@
-import { createKimiHarness, type KimiHarness } from '@moonshot-ai/xy-code-sdk';
+import { createKimiHarness, type KimiHarness } from '@xy-code/xy-code-sdk';
 
 const workDir = process.argv[2]!;
 const homeDir = process.argv[3]!;

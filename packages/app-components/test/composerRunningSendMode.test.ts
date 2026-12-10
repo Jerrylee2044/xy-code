@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, ref, type App } from 'vue';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createFakeKimiWebApi } from '@moonshot-ai/app-client/testing';
+import { createFakeKimiWebApi } from '@xy-code/app-client/testing';
 
 const clientState = vi.hoisted(() => ({
   activeSessionId: null as null | { value: string | null },
@@ -12,7 +12,7 @@ const clientState = vi.hoisted(() => ({
   searchFiles: null as null | ((query: string) => Promise<unknown[]>),
 }));
 
-vi.mock('@moonshot-ai/app-client/client', async (importOriginal) => {
+vi.mock('@xy-code/app-client/client', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   const vue = await import('vue');
   clientState.activeSessionId = vue.ref<string | null>('sess-1');
@@ -66,8 +66,8 @@ vi.mock('@moonshot-ai/app-client/client', async (importOriginal) => {
   };
 });
 
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { createComposerSnapshot, textToDoc } from '@moonshot-ai/app-composer/model';
+import { createKimiI18n } from '@xy-code/app-i18n';
+import { createComposerSnapshot, textToDoc } from '@xy-code/app-composer/model';
 
 let app: App | undefined;
 let host: HTMLDivElement;
@@ -115,11 +115,11 @@ afterEach(() => {
 });
 
 async function mountFreshComposer(locale: 'zh' | 'en' = 'zh') {
-  const { initClientApi } = await import('@moonshot-ai/app-client/client');
+  const { initClientApi } = await import('@xy-code/app-client/client');
   initClientApi(createFakeKimiWebApi());
   const [{ default: Composer }, { useAppDialogs, useRunningSendMode }] = await Promise.all([
     import('../src/composer/Composer.vue'),
-    import('@moonshot-ai/app-client/composables'),
+    import('@xy-code/app-client/composables'),
   ]);
   let composerRef!: InstanceType<typeof Composer>;
   let dialogs!: ReturnType<typeof useAppDialogs>;
@@ -388,7 +388,7 @@ describe('Composer running send mode and first-time steer tip', () => {
   });
 
   it('shows the host model setup pill and gates submit when the ready SSH host has no models', async () => {
-    const { hostsStore } = await import('@moonshot-ai/app-client/stores');
+    const { hostsStore } = await import('@xy-code/app-client/stores');
     const { setDraft, submits, dialogs } = await mountFreshComposer('en');
     hostsStore().loaded = true;
     hostsStore().byId = { devbox: { id: 'devbox', host: 'dev.example.test', name: 'Build box', status: 'ready' } };

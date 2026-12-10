@@ -24,7 +24,7 @@ function mockFetch(response: {
 
 const MANIFEST_BODY = JSON.stringify({
   version: VERSION,
-  tag: `@moonshot-ai/xy-code@${VERSION}`,
+  tag: `@xy-code/xy-code@${VERSION}`,
   platforms: {
     'win32-x64': {
       filename: `xy-code-win32-x64.zip`,

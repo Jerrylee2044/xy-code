@@ -3,22 +3,22 @@ import {
   collectFilePathAliases,
   findFilePathLinks,
   parseFilePathLinkCandidate,
-} from '@moonshot-ai/app-markdown/lib/filePathLinks';
-import { parseDiff } from '@moonshot-ai/app-core/client';
-import { buildDiffLines, buildWholeFileDiffLines, buildVerbatimDiffLines, splitLines } from '@moonshot-ai/app-core/client';
-import { buildEditDiffLines, buildWriteContent, toolFilePath } from '@moonshot-ai/app-core/client';
-import { parseReadOutput } from '@moonshot-ai/app-core/lib';
-import { codeLanguageFromPath } from '@moonshot-ai/app-core/lib';
-import { createCoalescedAsyncRunner } from '@moonshot-ai/app-core/lib';
-import { normalizeToolName, toolSummary } from '@moonshot-ai/app-components';
-import { collapsePrompt } from '@moonshot-ai/app-core/lib';
+} from '@xy-code/app-markdown/lib/filePathLinks';
+import { parseDiff } from '@xy-code/app-core/client';
+import { buildDiffLines, buildWholeFileDiffLines, buildVerbatimDiffLines, splitLines } from '@xy-code/app-core/client';
+import { buildEditDiffLines, buildWriteContent, toolFilePath } from '@xy-code/app-core/client';
+import { parseReadOutput } from '@xy-code/app-core/lib';
+import { codeLanguageFromPath } from '@xy-code/app-core/lib';
+import { createCoalescedAsyncRunner } from '@xy-code/app-core/lib';
+import { normalizeToolName, toolSummary } from '@xy-code/app-components';
+import { collapsePrompt } from '@xy-code/app-core/lib';
 import {
   currentValidatedWorkspacePath,
   isWorkspacePathInput,
   joinWorkspacePathCandidate,
   parseWorkspacePathInput,
-} from '@moonshot-ai/app-core/lib';
-import { normalizeRelativePath, pathRelativeTo } from '@moonshot-ai/app-core/lib';
+} from '@xy-code/app-core/lib';
+import { normalizeRelativePath, pathRelativeTo } from '@xy-code/app-core/lib';
 import {
   commitLevel,
   defaultThinkingLevelFor,
@@ -28,16 +28,16 @@ import {
   segmentsFor,
   thinkingLevelFromConfig,
   thinkingLevelToConfig,
-} from '@moonshot-ai/app-core/lib';
+} from '@xy-code/app-core/lib';
 import type { AppModel } from '../../src/renderer/api/types';
-import { resolveToolRenderer } from '@moonshot-ai/app-components';
-import { AgentTool } from '@moonshot-ai/app-components';
-import { BashTool } from '@moonshot-ai/app-components';
-import { CronTool } from '@moonshot-ai/app-components';
-import { EditTool } from '@moonshot-ai/app-components';
-import { GenericTool } from '@moonshot-ai/app-components';
-import { ReadTool } from '@moonshot-ai/app-components';
-import { SelectToolsTool } from '@moonshot-ai/app-components';
+import { resolveToolRenderer } from '@xy-code/app-components';
+import { AgentTool } from '@xy-code/app-components';
+import { BashTool } from '@xy-code/app-components';
+import { CronTool } from '@xy-code/app-components';
+import { EditTool } from '@xy-code/app-components';
+import { GenericTool } from '@xy-code/app-components';
+import { ReadTool } from '@xy-code/app-components';
+import { SelectToolsTool } from '@xy-code/app-components';
 import type { ToolCall } from '../../src/renderer/types';
 import {
   clearTrace,
@@ -51,7 +51,7 @@ import {
   traceRestRequest,
   traceToJsonl,
   traceWsIn,
-} from '@moonshot-ai/app-client/trace';
+} from '@xy-code/app-client/trace';
 
 describe('bounded Web trace', () => {
   beforeEach(() => {

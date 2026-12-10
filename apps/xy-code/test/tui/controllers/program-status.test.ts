@@ -1,9 +1,9 @@
-import type { ProgramStatus } from '@moonshot-ai/pi-tui';
+import type { ProgramStatus } from '@xy-code/pi-tui';
 import type {
   AgentBackgroundTaskInfo,
   TurnEndedEvent,
   TurnStartedEvent,
-} from '@moonshot-ai/xy-code-sdk';
+} from '@xy-code/xy-code-sdk';
 import { describe, expect, it, vi } from 'vitest';
 
 import {

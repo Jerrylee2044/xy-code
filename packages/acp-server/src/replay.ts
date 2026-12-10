@@ -20,11 +20,11 @@
  */
 
 import type { SessionNotification } from '@agentclientprotocol/sdk';
-import { isRealUserInput, type ContextMessage } from '@moonshot-ai/agent-core-v2';
-import { isUserPromptSubmitHookPart } from '@moonshot-ai/agent-core-v2/agent/contextMemory/hookParts';
-import type { ToolInputDisplay } from '@moonshot-ai/agent-core-v2/tool/toolInputDisplay';
-import type { ContentPart, ToolCall } from '@moonshot-ai/core/llm/message';
-import { stripBundledSkillBlocks } from '@moonshot-ai/core/llm/origin';
+import { isRealUserInput, type ContextMessage } from '@xy-code/agent-core-v2';
+import { isUserPromptSubmitHookPart } from '@xy-code/agent-core-v2/agent/contextMemory/hookParts';
+import type { ToolInputDisplay } from '@xy-code/agent-core-v2/tool/toolInputDisplay';
+import type { ContentPart, ToolCall } from '@xy-code/core/llm/message';
+import { stripBundledSkillBlocks } from '@xy-code/core/llm/origin';
 
 import {
   assistantDeltaToSessionUpdate,

@@ -1,6 +1,6 @@
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
-import type { TuiMouseEvent } from '@moonshot-ai/pi-tui';
-import type { WorkspaceTrustInfo } from '@moonshot-ai/xy-code-sdk';
+import type { TuiMouseEvent } from '@xy-code/pi-tui';
+import type { WorkspaceTrustInfo } from '@xy-code/xy-code-sdk';
 import { TrustPromptComponent } from '#/tui/components/dialogs/trust-prompt';
 
 const projectRoot = '/tmp/example-project';

@@ -8,7 +8,7 @@ import type {
   KimiEventHandlers,
   KimiWebApi,
   PromptSubmission,
-} from '@moonshot-ai/app-core/api';
+} from '@xy-code/app-core/api';
 import { initClientApi, resetClientApi } from '../src/client/api';
 import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
 import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
@@ -1214,7 +1214,7 @@ describe('useKimiWebClient session work reconnect baseline', () => {
 
     try {
       const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
-      const { STORAGE_KEYS } = await import('@moonshot-ai/app-core/lib');
+      const { STORAGE_KEYS } = await import('@xy-code/app-core/lib');
       const client = useKimiWebClient();
       await client.load();
       await client.selectSession(target.id);

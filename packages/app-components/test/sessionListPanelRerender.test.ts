@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { createApp, defineComponent, h, nextTick, reactive, ref, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
-import type { Session, WorkspaceGroup as WorkspaceGroupView } from '@moonshot-ai/app-core/client/types';
-import { loadCollapsedWorkspaces, loadSidebarViewMode, saveCollapsedWorkspaces, saveSidebarViewMode } from '@moonshot-ai/app-core/lib';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
+import type { Session, WorkspaceGroup as WorkspaceGroupView } from '@xy-code/app-core/client/types';
+import { loadCollapsedWorkspaces, loadSidebarViewMode, saveCollapsedWorkspaces, saveSidebarViewMode } from '@xy-code/app-core/lib';
+import { createKimiI18n } from '@xy-code/app-i18n';
+import { IconResolverKey } from '@xy-code/app-ui';
 
 const fakes = vi.hoisted(() => ({
   views: null as unknown as {
@@ -26,14 +26,14 @@ const fakes = vi.hoisted(() => ({
   client: null as unknown as Record<string, unknown>,
 }));
 
-vi.mock('@moonshot-ai/app-client/stores', () => ({
+vi.mock('@xy-code/app-client/stores', () => ({
   sessionViewsStore: () => fakes.views,
   sessionsStore: () => fakes.sessions,
   workspacesStore: () => fakes.workspaces,
   hostsStore: () => ({ displayState: () => 'local', unavailable: () => false, blocked: () => false }),
 }));
 
-vi.mock('@moonshot-ai/app-client/client', () => ({
+vi.mock('@xy-code/app-client/client', () => ({
   SESSIONS_EXPAND_BATCH: 20,
   useKimiWebClient: () => fakes.client,
 }));

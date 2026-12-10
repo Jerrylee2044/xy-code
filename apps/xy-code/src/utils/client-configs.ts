@@ -1,6 +1,6 @@
 import { join } from 'node:path';
 
-import { ClientConfigClient } from '@moonshot-ai/xy-code-product/client-configs/node';
+import { ClientConfigClient } from '@xy-code/xy-code-product/client-configs/node';
 
 import { getCacheDir } from '#/utils/paths';
 import { currentKimiRegion } from '#/utils/region';

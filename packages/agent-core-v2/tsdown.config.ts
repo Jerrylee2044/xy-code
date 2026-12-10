@@ -11,8 +11,8 @@ export default defineConfig({
   plugins: [rawTextPlugin()],
   deps: {
     neverBundle: [
-      '@moonshot-ai/xy-code-oauth',
-      '@moonshot-ai/kimi-telemetry',
+      '@xy-code/xy-code-oauth',
+      '@xy-code/telemetry',
     ],
   },
 });

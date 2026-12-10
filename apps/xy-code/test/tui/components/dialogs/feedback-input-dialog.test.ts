@@ -1,7 +1,7 @@
 import { join } from 'node:path';
 import { stripVTControlCharacters } from 'node:util';
 
-import { visibleWidth, type Component, type Focusable, type TUI } from '@moonshot-ai/pi-tui';
+import { visibleWidth, type Component, type Focusable, type TUI } from '@xy-code/pi-tui';
 import chalk from 'chalk';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 

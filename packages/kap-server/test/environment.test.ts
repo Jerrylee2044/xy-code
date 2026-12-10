@@ -8,10 +8,10 @@ import {
   closeSessionById,
   ISessionIndex,
   IProjectInstanceManager,
-} from '@moonshot-ai/agent-core-v2';
-import { fakeMcpServer, removeDirectory, slashPathOf, until } from '@moonshot-ai/testkit/fixtures';
-import { say } from '@moonshot-ai/testkit/model';
-import { kapFixtures, type KapFixtures } from '@moonshot-ai/testkit/vitest';
+} from '@xy-code/agent-core-v2';
+import { fakeMcpServer, removeDirectory, slashPathOf, until } from '@xy-code/testkit/fixtures';
+import { say } from '@xy-code/testkit/model';
+import { kapFixtures, type KapFixtures } from '@xy-code/testkit/vitest';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, test as base, vi } from 'vitest';
 
 import { type RunningServer, startServer } from '../src/start';
@@ -61,7 +61,7 @@ function resolveTsxCli(): string {
 }
 
 function resolveExecServerFixture(): string {
-  const packageJson = require.resolve('@moonshot-ai/agent-core-v2/package.json');
+  const packageJson = require.resolve('@xy-code/agent-core-v2/package.json');
   return join(dirname(packageJson), 'test', 'remote', 'fixtures', 'exec-server-child.ts');
 }
 

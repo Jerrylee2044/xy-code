@@ -17,7 +17,7 @@ import {
   modelSupportsThinking,
   modelSupportsThinkingEffort,
   normalizeRequestedThinkingEffort,
-} from '@moonshot-ai/core/llm/thinking';
+} from '@xy-code/core/llm/thinking';
 import type { ThinkingConfig } from '#/features/providerCatalog/catalog/model/thinking';
 import type { IProviderCatalogService } from '#/features/providerCatalog/catalog/providerCatalogService';
 

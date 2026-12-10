@@ -4,10 +4,10 @@ import { useI18n } from 'vue-i18n';
 import type { ConversationStatus, PermissionMode } from '../../types';
 import type { AppModel, ManagedUserInfo, ManagedWorkspace, ThinkingLevel } from '../../api/types';
 import { showWorkspaceSwitchFailureToast } from '../../lib/workspaceSwitchToast';
-import type { ColorScheme, FontScale } from '@moonshot-ai/app-client/client';
-import { toast, useKimiWebClient } from '@moonshot-ai/app-client/client';
-import { effortSwitchStore } from '@moonshot-ai/app-client/stores';
-import { useActivityRunFolding, useConfirmDialog, useInlineSlashTrigger, usePasteImageAutoMention, useRunningSendMode, useTurnFolding, type RunningSendMode, type SettingsHighlightKey } from '@moonshot-ai/app-client/composables';
+import type { ColorScheme, FontScale } from '@xy-code/app-client/client';
+import { toast, useKimiWebClient } from '@xy-code/app-client/client';
+import { effortSwitchStore } from '@xy-code/app-client/stores';
+import { useActivityRunFolding, useConfirmDialog, useInlineSlashTrigger, usePasteImageAutoMention, useRunningSendMode, useTurnFolding, type RunningSendMode, type SettingsHighlightKey } from '@xy-code/app-client/composables';
 import { track } from '../../lib/track';
 import {
   commitLevel,
@@ -17,12 +17,12 @@ import {
   managedWorkspaceDisplayName,
   modelThinkingAvailability,
   segmentsFor,
-} from '@moonshot-ai/app-core/lib';
-import { BottomSheet, BrowserTabTitleSetting, FontSettingsPage, FontSettingsRow, ProvidersPanel, useSettingsSubpage } from '@moonshot-ai/app-components';
-import type { FontTarget } from '@moonshot-ai/app-core/composables';
+} from '@xy-code/app-core/lib';
+import { BottomSheet, BrowserTabTitleSetting, FontSettingsPage, FontSettingsRow, ProvidersPanel, useSettingsSubpage } from '@xy-code/app-components';
+import type { FontTarget } from '@xy-code/app-core/composables';
 import LanguageSwitcher from '../settings/LanguageSwitcher.vue';
-import { formatTokens } from '@moonshot-ai/app-core/lib';
-import { Avatar, Button, Icon, SegmentedControl, Spinner, Switch } from '@moonshot-ai/app-ui';
+import { formatTokens } from '@xy-code/app-core/lib';
+import { Avatar, Button, Icon, SegmentedControl, Spinner, Switch } from '@xy-code/app-ui';
 
 const { t } = useI18n();
 

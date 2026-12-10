@@ -3,8 +3,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { RequestError, type NewSessionResponse, type RequestPermissionRequest } from '@agentclientprotocol/sdk';
-import { CoreLoopEvent, getLiveSessionById, IAgentLifecycleService, IEventBus, type Interaction } from '@moonshot-ai/agent-core-v2';
-import { ToolUpdated } from '@moonshot-ai/agent-core-v2/agent/toolExecutor/toolExecutorEvents';
+import { CoreLoopEvent, getLiveSessionById, IAgentLifecycleService, IEventBus, type Interaction } from '@xy-code/agent-core-v2';
+import { ToolUpdated } from '@xy-code/agent-core-v2/agent/toolExecutor/toolExecutorEvents';
 import {
   askUserQuestion,
   call,
@@ -16,8 +16,8 @@ import {
   say,
   write,
   type FakeModel,
-} from '@moonshot-ai/testkit/model';
-import { removeDirectory, slashPathOf, writeKimiConfig, type KimiConfig } from '@moonshot-ai/testkit/fixtures';
+} from '@xy-code/testkit/model';
+import { removeDirectory, slashPathOf, writeKimiConfig, type KimiConfig } from '@xy-code/testkit/fixtures';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { AcpInteractionBridge } from '../src/interaction-bridge';

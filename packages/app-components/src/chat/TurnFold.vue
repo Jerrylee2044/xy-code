@@ -1,19 +1,19 @@
 <script setup lang="ts">
 import { computed, inject, nextTick, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Icon } from '@moonshot-ai/app-ui';
-import { HistoryStateKey, PinScrollKey } from '@moonshot-ai/app-core/contracts';
+import { Icon } from '@xy-code/app-ui';
+import { HistoryStateKey, PinScrollKey } from '@xy-code/app-core/contracts';
 import BlockList from './BlockList.vue';
-import { Markdown } from '@moonshot-ai/app-markdown';
+import { Markdown } from '@xy-code/app-markdown';
 import ThinkingBlock from './ThinkingBlock.vue';
 import RequestDebugRow from './RequestDebugRow.vue';
 import ActivityRun from './ActivityRun.vue';
 import ToolCall from './ToolCall.vue';
 import NotificationCard from './NotificationCard.vue';
-import { formatDuration } from '@moonshot-ai/app-core/lib';
+import { formatDuration } from '@xy-code/app-core/lib';
 import { renderBlockKey, turnWorkMs, type AssistantRenderBlock } from '../chatTurnRendering';
-import { panelApiKey } from '@moonshot-ai/app-client/panel';
-import type { OpenMediaRequest } from '@moonshot-ai/app-core/client/types';
+import { panelApiKey } from '@xy-code/app-client/panel';
+import type { OpenMediaRequest } from '@xy-code/app-core/client/types';
 
 const props = withDefaults(
   defineProps<{

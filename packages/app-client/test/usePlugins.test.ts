@@ -21,7 +21,7 @@ const apiMock = {
 initClientApi(createFakeKimiWebApi(apiMock as never));
 setKimiClientDeps({ t: (key) => key });
 
-import { DaemonApiError, DaemonNetworkError, type AppCapabilityStatus } from '@moonshot-ai/app-core/api';
+import { DaemonApiError, DaemonNetworkError, type AppCapabilityStatus } from '@xy-code/app-core/api';
 import {
   usePlugins,
   __resetPluginsForTests,

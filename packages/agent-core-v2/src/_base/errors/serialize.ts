@@ -2,7 +2,7 @@ import {
   llmErrorName as coreLlmErrorName,
   llmStatusErrorMessage,
   type LlmErrorMessage as CoreLlmErrorMessage,
-} from '@moonshot-ai/core/llm/response';
+} from '@xy-code/core/llm/response';
 import { CoreErrors, errorInfo, isErrorCode } from './codes';
 import type { ErrorCode } from '#/errors';
 import { Error2 } from './errors';

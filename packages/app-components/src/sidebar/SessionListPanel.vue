@@ -2,7 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, onUpdated, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import '../lib/anchored-menu.css';
-import type { PinnedEntry, WorkspaceView } from '@moonshot-ai/app-core/client/types';
+import type { PinnedEntry, WorkspaceView } from '@xy-code/app-core/client/types';
 import {
   copyTextToClipboard,
   followUiPreferences,
@@ -22,13 +22,13 @@ import {
   type PinnedInsertTarget,
   type SidebarViewMode,
   type WorkspaceSortMode,
-} from '@moonshot-ai/app-core/lib';
-import { useSidebarTabs, useAppearance } from '@moonshot-ai/app-core/composables';
-import { SESSIONS_EXPAND_BATCH, useKimiWebClient } from '@moonshot-ai/app-client/client';
-import { hostsStore, sessionViewsStore, sessionsStore, workspacesStore } from '@moonshot-ai/app-client/stores';
+} from '@xy-code/app-core/lib';
+import { useSidebarTabs, useAppearance } from '@xy-code/app-core/composables';
+import { SESSIONS_EXPAND_BATCH, useKimiWebClient } from '@xy-code/app-client/client';
+import { hostsStore, sessionViewsStore, sessionsStore, workspacesStore } from '@xy-code/app-client/stores';
 import WorkspaceIcon from '../WorkspaceIcon.vue';
-import { track } from '@moonshot-ai/app-client/contracts';
-import { Icon, IconButton, Menu, MenuItem, Tooltip, useOverlayScrollbar } from '@moonshot-ai/app-ui';
+import { track } from '@xy-code/app-client/contracts';
+import { Icon, IconButton, Menu, MenuItem, Tooltip, useOverlayScrollbar } from '@xy-code/app-ui';
 import PinnedSessionList from '../PinnedSessionList.vue';
 import SessionRow from '../SessionRow.vue';
 import WorkspaceGroup from '../WorkspaceGroup.vue';

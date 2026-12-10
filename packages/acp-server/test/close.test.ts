@@ -13,9 +13,9 @@ import {
   IAgentToolRegistryService,
   IEnvironmentService,
   ISessionManager,
-} from '@moonshot-ai/agent-core-v2';
-import { removeDirectory, writeKimiConfig } from '@moonshot-ai/testkit/fixtures';
-import { call, createFakeModel, fakeModelConfig, say, type FakeModel } from '@moonshot-ai/testkit/model';
+} from '@xy-code/agent-core-v2';
+import { removeDirectory, writeKimiConfig } from '@xy-code/testkit/fixtures';
+import { call, createFakeModel, fakeModelConfig, say, type FakeModel } from '@xy-code/testkit/model';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { fakeEnvironment } from '../../agent-core-v2/test/environment/stubs';

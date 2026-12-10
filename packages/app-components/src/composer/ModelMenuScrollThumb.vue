@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { UseOverlayScrollbar } from '@moonshot-ai/app-ui';
+import type { UseOverlayScrollbar } from '@xy-code/app-ui';
 
 defineProps<{
   scrollbar: Pick<

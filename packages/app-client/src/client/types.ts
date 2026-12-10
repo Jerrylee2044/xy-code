@@ -5,10 +5,10 @@ import type {
   GitStatusEntry,
   KimiClientState,
   ThinkingLevel,
-} from '@moonshot-ai/app-core/api';
-import type { ComposerDocumentSnapshot } from '@moonshot-ai/app-composer/model';
+} from '@xy-code/app-core/api';
+import type { ComposerDocumentSnapshot } from '@xy-code/app-composer/model';
 
-export type { GitStatusEntry } from '@moonshot-ai/app-core/api';
+export type { GitStatusEntry } from '@xy-code/app-core/api';
 
 export type PromptAttachment = {
   clientId?: string;

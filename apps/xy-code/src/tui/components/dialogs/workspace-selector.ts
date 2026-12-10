@@ -1,5 +1,5 @@
-import { formatBusinessWorkspaceName } from '@moonshot-ai/xy-code-oauth';
-import type { ManagedWorkspace } from '@moonshot-ai/xy-code-sdk';
+import { formatBusinessWorkspaceName } from '@xy-code/xy-code-oauth';
+import type { ManagedWorkspace } from '@xy-code/xy-code-sdk';
 import {
   Key,
   matchesKey,
@@ -10,7 +10,7 @@ import {
   type Focusable,
   type TuiMouseEvent,
   type TuiMouseEventResult,
-} from '@moonshot-ai/pi-tui';
+} from '@xy-code/pi-tui';
 
 import { CURRENT_MARK, SELECT_POINTER } from '#/tui/constant/symbols';
 import { currentTheme } from '#/tui/theme';

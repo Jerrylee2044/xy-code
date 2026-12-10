@@ -1,10 +1,10 @@
 import { createApp, h, nextTick } from 'vue';
 import { createPinia } from 'pinia';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
-import { getIcon } from '@moonshot-ai/app-ui/icons';
-import { useActivityRunFolding, useTurnFolding } from '@moonshot-ai/app-client/composables';
-import { ChatPane } from '@moonshot-ai/app-components';
+import { createKimiI18n } from '@xy-code/app-i18n';
+import { IconResolverKey } from '@xy-code/app-ui';
+import { getIcon } from '@xy-code/app-ui/icons';
+import { useActivityRunFolding, useTurnFolding } from '@xy-code/app-client/composables';
+import { ChatPane } from '@xy-code/app-components';
 
 export async function verifySpacing() {
   const folding = useTurnFolding();

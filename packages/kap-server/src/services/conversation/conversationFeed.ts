@@ -20,21 +20,21 @@ import {
   type DurableAgentRuntimeParticipant,
   type IAgentScopeHandle,
   type IDisposable,
-} from '@moonshot-ai/agent-core-v2';
+} from '@xy-code/agent-core-v2';
 import {
   ContextAppendLoopEvent,
   ContextAppendMessage,
   ContextApplyCompaction,
   ContextClear,
   ContextUndo,
-} from '@moonshot-ai/agent-core-v2/agent/contextMemory/contextEvents';
-import { TurnCancel, TurnEnded, TurnPrompt, TurnSteer } from '@moonshot-ai/agent-core-v2/agent/loop/turnOps';
-import { AgentErrorEvent } from '@moonshot-ai/agent-core-v2/agent/mcp/mcpEvents';
-import { WarningIssued } from '@moonshot-ai/agent-core-v2/agent/profile/profileOps';
-import { TaskStarted } from '@moonshot-ai/agent-core-v2/agent/task/taskOps';
-import { ToolUpdated } from '@moonshot-ai/agent-core-v2/agent/toolExecutor/toolExecutorEvents';
-import { isMediaPart, type StreamedMessagePart } from '@moonshot-ai/core/llm/message';
-import type { LoopEmitted } from '@moonshot-ai/core/loop/index';
+} from '@xy-code/agent-core-v2/agent/contextMemory/contextEvents';
+import { TurnCancel, TurnEnded, TurnPrompt, TurnSteer } from '@xy-code/agent-core-v2/agent/loop/turnOps';
+import { AgentErrorEvent } from '@xy-code/agent-core-v2/agent/mcp/mcpEvents';
+import { WarningIssued } from '@xy-code/agent-core-v2/agent/profile/profileOps';
+import { TaskStarted } from '@xy-code/agent-core-v2/agent/task/taskOps';
+import { ToolUpdated } from '@xy-code/agent-core-v2/agent/toolExecutor/toolExecutorEvents';
+import { isMediaPart, type StreamedMessagePart } from '@xy-code/core/llm/message';
+import type { LoopEmitted } from '@xy-code/core/loop/index';
 
 import type {
   AssistantMessageItem,

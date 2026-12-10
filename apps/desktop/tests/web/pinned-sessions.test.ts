@@ -3,7 +3,7 @@ import {
   partitionByPinned,
   pinSessionId,
   unpinSessionId,
-} from '@moonshot-ai/app-core/lib';
+} from '@xy-code/app-core/lib';
 
 describe('pinSessionId', () => {
   it('appends a new pin to the list', () => {

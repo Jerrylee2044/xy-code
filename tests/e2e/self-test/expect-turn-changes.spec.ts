@@ -1,4 +1,4 @@
-import { edit, say, write } from '@moonshot-ai/testkit/model';
+import { edit, say, write } from '@xy-code/testkit/model';
 
 import { expect, selfTest } from '../support/scenario';
 

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
-import { kimiRendererViteConfig } from '@moonshot-ai/vite-preset';
+import { kimiRendererViteConfig } from '@xy-code/vite-preset';
 
 const root = fileURLToPath(new URL('./src/renderer', import.meta.url));
 const outDir = fileURLToPath(new URL('./web-dist', import.meta.url));
@@ -9,7 +9,7 @@ const webPort = Number(process.env.WEB_PORT) || 5175;
 const serverTarget = process.env.KIMI_SERVER_URL || 'http://127.0.0.1:58627';
 
 const iconsDir = fileURLToPath(
-  new URL('./src/icons/kimi', import.meta.resolve('@moonshot-ai/app-ui/package.json')),
+  new URL('./src/icons/kimi', import.meta.resolve('@xy-code/app-ui/package.json')),
 );
 
 function rcDevicesStubPlugin(): Plugin {

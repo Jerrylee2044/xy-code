@@ -1,12 +1,12 @@
 import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { removeDirectory, slashPathOf } from "@moonshot-ai/testkit/fixtures";
+import { removeDirectory, slashPathOf } from "@xy-code/testkit/fixtures";
 
 import {
   createKimiHarness,
   type KimiHarness,
-} from "@moonshot-ai/xy-code-sdk";
+} from "@xy-code/xy-code-sdk";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("vscode", () => ({
@@ -28,7 +28,7 @@ import {
   startFakeModel,
   type FakeModel,
   type Lane,
-} from "@moonshot-ai/testkit/model";
+} from "@xy-code/testkit/model";
 import { Events, Methods } from "../shared/bridge";
 import {
   MCP_SECRET_MASK,

@@ -8,9 +8,9 @@ import {
   toolSummary as toolSummaryBase,
   type ToolArgField,
   type ToolChipInput,
-} from '@moonshot-ai/app-core/lib';
-import type { Translator } from '@moonshot-ai/app-core/contracts';
-import { iconSvg, type IconName } from '@moonshot-ai/app-ui/icons';
+} from '@xy-code/app-core/lib';
+import type { Translator } from '@xy-code/app-core/contracts';
+import { iconSvg, type IconName } from '@xy-code/app-ui/icons';
 
 export { normalizeToolName };
 export type { ToolArgField, ToolChipInput };

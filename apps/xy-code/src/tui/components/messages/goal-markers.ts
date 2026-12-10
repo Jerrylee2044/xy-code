@@ -1,5 +1,5 @@
-import { truncateToWidth, type Component } from '@moonshot-ai/pi-tui';
-import type { GoalChange } from '@moonshot-ai/xy-code-sdk';
+import { truncateToWidth, type Component } from '@xy-code/pi-tui';
+import type { GoalChange } from '@xy-code/xy-code-sdk';
 
 import { STATUS_BULLET } from '#/tui/constant/symbols';
 import { currentTheme } from '#/tui/theme';

@@ -3,22 +3,22 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, h, nextTick, reactive, type App } from 'vue';
-import { useContextInspector } from '@moonshot-ai/app-core/composables';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { Icon, IconResolverKey } from '@moonshot-ai/app-ui';
-import { getIcon, type IconName } from '@moonshot-ai/app-ui/icons';
-import { panelApiKey, type PanelApi } from '@moonshot-ai/app-client/panel';
-import { noopProductTracker, setProductTracker } from '@moonshot-ai/app-client/contracts';
-import type { SessionContextInfoState, SessionFolderInfoRow } from '@moonshot-ai/app-client/stores';
-import { appSession, sessionWorktree } from '@moonshot-ai/app-client/testing';
-import type { AppSession, AppSessionWorktree, AppWorktreeSetup, GitStatusEntry } from '@moonshot-ai/app-core/api';
-import type { SessionWorktreeDisplay } from '@moonshot-ai/app-components/support';
+import { useContextInspector } from '@xy-code/app-core/composables';
+import { createKimiI18n } from '@xy-code/app-i18n';
+import { Icon, IconResolverKey } from '@xy-code/app-ui';
+import { getIcon, type IconName } from '@xy-code/app-ui/icons';
+import { panelApiKey, type PanelApi } from '@xy-code/app-client/panel';
+import { noopProductTracker, setProductTracker } from '@xy-code/app-client/contracts';
+import type { SessionContextInfoState, SessionFolderInfoRow } from '@xy-code/app-client/stores';
+import { appSession, sessionWorktree } from '@xy-code/app-client/testing';
+import type { AppSession, AppSessionWorktree, AppWorktreeSetup, GitStatusEntry } from '@xy-code/app-core/api';
+import type { SessionWorktreeDisplay } from '@xy-code/app-components/support';
 
 import SessionInfoContext from '../../src/renderer/components/chat/SessionInfoContext.vue';
 import SessionInfoFolder from '../../src/renderer/components/chat/SessionInfoFolder.vue';
 import SessionInfoPanel from '../../src/renderer/components/chat/SessionInfoPanel.vue';
-import { ActivityNotice } from '@moonshot-ai/app-components';
-import { resolveCompactPhase } from '@moonshot-ai/app-components/support';
+import { ActivityNotice } from '@xy-code/app-components';
+import { resolveCompactPhase } from '@xy-code/app-components/support';
 import sessionInfoFolderSource from '../../src/renderer/components/chat/SessionInfoFolder.vue?raw';
 import sessionInfoPanelSource from '../../src/renderer/components/chat/SessionInfoPanel.vue?raw';
 import sessionInfoTabsSource from '../../src/renderer/components/chat/SessionInfoTabs.vue?raw';
@@ -54,13 +54,13 @@ const sessionState = vi.hoisted(() => ({
   workspaceIdForSession: (session: { workspaceId?: string }) => session.workspaceId ?? '',
 }));
 
-vi.mock('@moonshot-ai/app-client/stores', () => ({
+vi.mock('@xy-code/app-client/stores', () => ({
   sessionsStore: () => sessionState,
   workspacesStore: () => sessionState,
 }));
 
-vi.mock('@moonshot-ai/app-client/composables', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@moonshot-ai/app-client/composables')>()),
+vi.mock('@xy-code/app-client/composables', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@xy-code/app-client/composables')>()),
   useSessionInfo: () => store,
 }));
 

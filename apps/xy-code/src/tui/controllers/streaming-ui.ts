@@ -1,5 +1,5 @@
-import type { Session } from '@moonshot-ai/xy-code-sdk';
-import type { Component } from '@moonshot-ai/pi-tui';
+import type { Session } from '@xy-code/xy-code-sdk';
+import type { Component } from '@xy-code/pi-tui';
 
 import { AgentGroupComponent } from '../components/messages/agent-group';
 import { AssistantMessageComponent } from '../components/messages/assistant-message';

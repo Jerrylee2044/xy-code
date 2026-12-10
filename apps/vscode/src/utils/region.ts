@@ -6,8 +6,8 @@ import {
   type KimiRegionAuthRead,
   type KimiRegionResolution,
   type KimiRegionResolver,
-} from "@moonshot-ai/xy-code-oauth";
-import { loadRuntimeConfigSafe, resolveConfigPath } from "@moonshot-ai/xy-code-sdk";
+} from "@xy-code/xy-code-oauth";
+import { loadRuntimeConfigSafe, resolveConfigPath } from "@xy-code/xy-code-sdk";
 
 export interface ExtensionRegionOptions {
   readonly homeDir: string;

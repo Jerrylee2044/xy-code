@@ -94,24 +94,24 @@ export type { AgentEventPayloads } from './contract/agent/events.js';
 export type {
   SessionListQuery,
   SessionSummary,
-} from '@moonshot-ai/agent-core-v2/app/sessionIndex/sessionIndex';
-export type { Page } from '@moonshot-ai/agent-core-v2/persistence/interface/queryStore';
+} from '@xy-code/agent-core-v2/app/sessionIndex/sessionIndex';
+export type { Page } from '@xy-code/agent-core-v2/persistence/interface/queryStore';
 export type {
   Project as Workspace,
   ProjectUpdate as WorkspaceUpdate,
-} from '@moonshot-ai/agent-core-v2/app/project/project';
+} from '@xy-code/agent-core-v2/app/project/project';
 export type {
   ConfigDiagnostic,
   ConfigInspectValue,
-} from '@moonshot-ai/agent-core-v2/app/config/config';
-export type { ProviderConfig } from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/provider/provider';
-export type { AuthStatus } from '@moonshot-ai/agent-core-v2/features/auth/auth';
-export type { ExperimentalFeatureState } from '@moonshot-ai/agent-core-v2/app/flag/flag';
+} from '@xy-code/agent-core-v2/app/config/config';
+export type { ProviderConfig } from '@xy-code/agent-core-v2/features/providerCatalog/catalog/provider/provider';
+export type { AuthStatus } from '@xy-code/agent-core-v2/features/auth/auth';
+export type { ExperimentalFeatureState } from '@xy-code/agent-core-v2/app/flag/flag';
 export type {
   FsBrowseResponse,
   FsHomeResponse,
-} from '@moonshot-ai/agent-core-v2/app/hostFolderBrowser/hostFolderBrowser';
-export type { FileMeta } from '@moonshot-ai/agent-core-v2/app/file/fileService';
+} from '@xy-code/agent-core-v2/app/hostFolderBrowser/hostFolderBrowser';
+export type { FileMeta } from '@xy-code/agent-core-v2/app/file/fileService';
 export type {
   PluginCommandDef,
   PluginInfo,
@@ -119,27 +119,27 @@ export type {
   PluginSummary,
   PluginUpdateStatus,
   ReloadSummary,
-} from '@moonshot-ai/agent-core-v2/app/plugin/types';
-export type { InstallPluginInput } from '@moonshot-ai/agent-core-v2/app/plugin/plugin';
+} from '@xy-code/agent-core-v2/app/plugin/types';
+export type { InstallPluginInput } from '@xy-code/agent-core-v2/app/plugin/plugin';
 export type {
   AgentMeta,
   SessionMeta,
   SessionMetaPatch,
-} from '@moonshot-ai/agent-core-v2/session/sessionMetadata/sessionMetadata';
-export type { SessionSnapshot } from '@moonshot-ai/agent-core-v2/session/sessionSnapshot/sessionSnapshot';
+} from '@xy-code/agent-core-v2/session/sessionMetadata/sessionMetadata';
+export type { SessionSnapshot } from '@xy-code/agent-core-v2/session/sessionSnapshot/sessionSnapshot';
 export type {
   ApprovalRequest,
   ApprovalResponse,
-} from '@moonshot-ai/agent-core-v2/features/interaction/approval';
+} from '@xy-code/agent-core-v2/features/interaction/approval';
 export type {
   QuestionRequest,
   QuestionResult,
-} from '@moonshot-ai/agent-core-v2/features/interaction/question';
+} from '@xy-code/agent-core-v2/features/interaction/question';
 export type {
   Interaction,
   InteractionKind,
-} from '@moonshot-ai/agent-core-v2/human/interaction/interaction';
-export type { SkillSummary } from '@moonshot-ai/agent-core-v2/features/skill/catalog/types';
+} from '@xy-code/agent-core-v2/human/interaction/interaction';
+export type { SkillSummary } from '@xy-code/agent-core-v2/features/skill/catalog/types';
 export type {
   GlobalMcpServerConfig,
   McpManagedServer,
@@ -150,6 +150,6 @@ export type {
   McpServerLocator,
   McpServerTestResult,
   McpServerTestTarget,
-} from '@moonshot-ai/agent-core-v2/app/mcpManagement/mcpManagement';
-export type { ContentPart } from '@moonshot-ai/agent-core-v2/human/message';
-export type { PermissionMode } from '@moonshot-ai/agent-core-v2/agent/permissionPolicy/types';
+} from '@xy-code/agent-core-v2/app/mcpManagement/mcpManagement';
+export type { ContentPart } from '@xy-code/agent-core-v2/human/message';
+export type { PermissionMode } from '@xy-code/agent-core-v2/agent/permissionPolicy/types';

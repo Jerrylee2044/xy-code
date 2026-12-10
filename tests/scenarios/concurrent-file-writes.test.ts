@@ -1,8 +1,8 @@
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { KapProcess } from '@moonshot-ai/testkit/kap';
-import { homeFixtures, type HomeFixtures } from '@moonshot-ai/testkit/vitest';
+import { KapProcess } from '@xy-code/testkit/kap';
+import { homeFixtures, type HomeFixtures } from '@xy-code/testkit/vitest';
 import { expect, test as base } from 'vitest';
 
 const test = base.extend<HomeFixtures>(homeFixtures());

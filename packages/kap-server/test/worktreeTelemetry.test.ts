@@ -7,8 +7,8 @@ import {
   ITelemetryService,
   IWorktreeService,
   type TelemetryAppenderRecord,
-} from '@moonshot-ai/agent-core-v2';
-import { gitOutput, normalize } from '@moonshot-ai/testkit/fixtures';
+} from '@xy-code/agent-core-v2';
+import { gitOutput, normalize } from '@xy-code/testkit/fixtures';
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
 
 import { ErrorCode } from '../src/protocol/error-codes';

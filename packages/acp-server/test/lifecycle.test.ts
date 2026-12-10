@@ -18,12 +18,12 @@ import {
   IProjectInstanceManager,
   ITelemetryService,
   SyncDescriptor,
-} from '@moonshot-ai/agent-core-v2';
-import { createFakeModel, fakeModelConfig, say, type FakeModel } from '@moonshot-ai/testkit/model';
+} from '@xy-code/agent-core-v2';
+import { createFakeModel, fakeModelConfig, say, type FakeModel } from '@xy-code/testkit/model';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import type { SessionSummary } from '@moonshot-ai/klient';
-import { createGitWorktree, fakeMcpServer, removeDirectory, slashPathOf, writeKimiConfig } from '@moonshot-ai/testkit/fixtures';
+import type { SessionSummary } from '@xy-code/klient';
+import { createGitWorktree, fakeMcpServer, removeDirectory, slashPathOf, writeKimiConfig } from '@xy-code/testkit/fixtures';
 
 import { filterSessionSummariesByCwd } from '../src/server';
 import { createTestClient, type TestClient } from './_helpers/acpClient';

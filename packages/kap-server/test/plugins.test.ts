@@ -3,15 +3,15 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-import { IPluginMarketplaceService, IPluginService } from '@moonshot-ai/agent-core-v2';
+import { IPluginMarketplaceService, IPluginService } from '@xy-code/agent-core-v2';
 import {
   XY_CODE_PROVIDER_NAME,
   KIMI_REGION_PROFILES,
   KimiOAuthToolkit,
   OAuthUnauthorizedError,
   resolveXYCodeOAuthRef,
-} from '@moonshot-ai/xy-code-oauth';
-import { removeDirectory, zipArchive } from '@moonshot-ai/testkit/fixtures';
+} from '@xy-code/xy-code-oauth';
+import { removeDirectory, zipArchive } from '@xy-code/testkit/fixtures';
 import {
   serviceError,
   startKimiServices,
@@ -19,7 +19,7 @@ import {
   type KimiServices,
   type PublishedPluginArchive,
   type ServiceRequest,
-} from '@moonshot-ai/testkit/services';
+} from '@xy-code/testkit/services';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { WebSocket } from 'ws';
 

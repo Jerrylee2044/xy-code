@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useAppearance, type ColorScheme } from '@moonshot-ai/app-core/composables';
-import { Button } from '@moonshot-ai/app-ui';
+import { useAppearance, type ColorScheme } from '@xy-code/app-core/composables';
+import { Button } from '@xy-code/app-ui';
 import { availableLocales, setLocale, type LocaleCode } from '../../i18n';
 import { track } from '../../lib/track';
 import BrandLogo from './BrandLogo.vue';

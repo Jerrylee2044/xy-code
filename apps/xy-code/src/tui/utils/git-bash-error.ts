@@ -1,4 +1,4 @@
-import { ErrorCodes } from '@moonshot-ai/xy-code-sdk/lite';
+import { ErrorCodes } from '@xy-code/xy-code-sdk/lite';
 
 export function isGitBashMissingError(error: unknown): boolean {
   return (

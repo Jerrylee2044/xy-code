@@ -6,7 +6,7 @@ import {
   IOAuthService,
   type IOAuthService as IOAuthServiceType,
   type ScopeSeed,
-} from '@moonshot-ai/agent-core-v2';
+} from '@xy-code/agent-core-v2';
 import {
   managedUsageResultSchema,
   managedUserInfoResultSchema,
@@ -16,7 +16,7 @@ import {
   type ManagedUserInfoResult,
   type OAuthManagedWorkspacesResult,
   type OAuthWorkspaceSwitchResponse,
-} from '@moonshot-ai/agent-core-v2/features/auth/oauthProtocol';
+} from '@xy-code/agent-core-v2/features/auth/oauthProtocol';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { type RunningServer, startServer } from '../src/start';

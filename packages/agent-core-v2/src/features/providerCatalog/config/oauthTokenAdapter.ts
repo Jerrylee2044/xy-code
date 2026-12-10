@@ -1,4 +1,4 @@
-import { BusinessMembershipRevokedError } from '@moonshot-ai/xy-code-oauth';
+import { BusinessMembershipRevokedError } from '@xy-code/xy-code-oauth';
 
 import { Error2 } from '#/_base/errors/errors';
 import type { ErrorCode } from '#/errors';

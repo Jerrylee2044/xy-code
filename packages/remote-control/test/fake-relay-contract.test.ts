@@ -4,14 +4,14 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { FileTokenStorage, XY_CODE_PROVIDER_NAME, resolveKimiTokenStorageName } from '@moonshot-ai/xy-code-oauth';
+import { FileTokenStorage, XY_CODE_PROVIDER_NAME, resolveKimiTokenStorageName } from '@xy-code/xy-code-oauth';
 import {
   registrationRejected,
   serviceError,
   startRemoteControlRelay,
   type RelayDevice,
   type RemoteControlRelay,
-} from '@moonshot-ai/testkit/services';
+} from '@xy-code/testkit/services';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { RemoteControlDeviceClient } from '../src/device-client';

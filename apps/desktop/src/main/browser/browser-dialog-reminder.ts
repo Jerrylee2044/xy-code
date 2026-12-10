@@ -1,5 +1,5 @@
-import type { IDisposable, Scope } from '@moonshot-ai/agent-core-v2';
-import { ISessionManager } from '@moonshot-ai/agent-core-v2/app/sessionManager/sessionManager';
+import type { IDisposable, Scope } from '@xy-code/agent-core-v2';
+import { ISessionManager } from '@xy-code/agent-core-v2/app/sessionManager/sessionManager';
 import type { BrowserDialogRecord, BrowserPendingDialog } from '../../shared/browser-dialogs';
 import type { BrowserDialogReminder } from './browser-automation';
 

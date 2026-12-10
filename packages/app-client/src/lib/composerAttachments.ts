@@ -4,10 +4,10 @@ import {
   newAttId,
   nextAttachmentMediaOrdinal,
   normalizeAttachmentPath,
-} from '@moonshot-ai/app-composer/features/attachment';
-import type { AttachmentEntry } from '@moonshot-ai/app-composer/features/attachment';
-import type { TurnAttachment } from '@moonshot-ai/app-core/client';
-import { isModelSupportedImageMime } from '@moonshot-ai/app-core/lib';
+} from '@xy-code/app-composer/features/attachment';
+import type { AttachmentEntry } from '@xy-code/app-composer/features/attachment';
+import type { TurnAttachment } from '@xy-code/app-core/client';
+import { isModelSupportedImageMime } from '@xy-code/app-core/lib';
 import type { PromptAttachment } from '../client/types';
 
 export interface FileAttachmentPlan {

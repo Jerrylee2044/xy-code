@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import type { ThemedToken } from 'shiki';
-import { useIsDark } from '@moonshot-ai/app-core/composables';
-import { codeLanguageFromPath, logWarn } from '@moonshot-ai/app-core/lib';
-import { splitLines } from '@moonshot-ai/app-core/client';
-import type { DiffFullTexts } from '@moonshot-ai/app-core/client';
-import type { DiffViewLine } from '@moonshot-ai/app-core/client/types';
+import { useIsDark } from '@xy-code/app-core/composables';
+import { codeLanguageFromPath, logWarn } from '@xy-code/app-core/lib';
+import { splitLines } from '@xy-code/app-core/client';
+import type { DiffFullTexts } from '@xy-code/app-core/client';
+import type { DiffViewLine } from '@xy-code/app-core/client/types';
 
 const props = withDefaults(
   defineProps<{

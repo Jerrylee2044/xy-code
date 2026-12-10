@@ -1,6 +1,6 @@
 import { onMounted, ref, watch } from 'vue';
-import { getClientApi, useKimiWebClient } from '@moonshot-ai/app-client/client';
-import type { ConversationStats } from '@moonshot-ai/app-core/conversation';
+import { getClientApi, useKimiWebClient } from '@xy-code/app-client/client';
+import type { ConversationStats } from '@xy-code/app-core/conversation';
 
 export function useSessionServerStats(sessionId: () => string | undefined) {
   const client = useKimiWebClient();

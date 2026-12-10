@@ -6,7 +6,7 @@ import {
   stripRcDevicePrefix,
   withRcQuery,
   type SessionUrlMode,
-} from '@moonshot-ai/app-core/lib';
+} from '@xy-code/app-core/lib';
 import { v4 as randomUUID } from 'uuid';
 import { createRouter, createWebHistory, parseQuery, type RouteLocationNormalized, type Router } from 'vue-router';
 import { filesStore } from '../stores/files';

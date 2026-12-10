@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { AppMessage } from '@moonshot-ai/app-core/api';
+import type { AppMessage } from '@xy-code/app-core/api';
 import type { PromptEnvelope } from '../src/client/types';
 import { sessionsStore } from '../src/stores/sessions';
 import { chainSteer, promptStore } from '../src/stores/prompt';

@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { AppProvider } from '@moonshot-ai/app-core/api';
-import { MANAGED_XY_CODE_PROVIDER_ID } from '@moonshot-ai/app-core/api';
-import { providerDisplayName, providerModelRows } from '@moonshot-ai/app-core/lib';
-import { useKimiWebClient } from '@moonshot-ai/app-client/client';
-import { Badge, Button, Icon, Spinner } from '@moonshot-ai/app-ui';
+import type { AppProvider } from '@xy-code/app-core/api';
+import { MANAGED_XY_CODE_PROVIDER_ID } from '@xy-code/app-core/api';
+import { providerDisplayName, providerModelRows } from '@xy-code/app-core/lib';
+import { useKimiWebClient } from '@xy-code/app-client/client';
+import { Badge, Button, Icon, Spinner } from '@xy-code/app-ui';
 import AddProviderPage from './AddProviderPage.vue';
 import ProviderBrandIcon from './ProviderBrandIcon.vue';
 import ProviderForm from './ProviderForm.vue';

@@ -1,6 +1,6 @@
 
-import type { Translator } from '@moonshot-ai/app-core/contracts';
-import type { ConversationContinuation } from '@moonshot-ai/app-core/conversation';
+import type { Translator } from '@xy-code/app-core/contracts';
+import type { ConversationContinuation } from '@xy-code/app-core/conversation';
 
 export function shouldNotifyCompletion(
   status: 'idle' | 'aborted',

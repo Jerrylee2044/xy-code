@@ -1,4 +1,4 @@
-import { resetCapabilitiesCache, setCapabilities, visibleWidth } from '@moonshot-ai/pi-tui';
+import { resetCapabilitiesCache, setCapabilities, visibleWidth } from '@xy-code/pi-tui';
 import chalk from 'chalk';
 import { afterEach, describe, expect, it } from 'vitest';
 

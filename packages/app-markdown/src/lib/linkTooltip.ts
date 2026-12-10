@@ -1,9 +1,9 @@
 
 import { effectScope, watch } from 'vue';
-import { anyMenuOpen, ensurePointerTracking, installImeCompositionLatch, isImeKeyEvent, isSyntheticPointerMove, openDialogCount, openSheetCount } from '@moonshot-ai/app-ui';
-import { lastPointerPosition } from '@moonshot-ai/app-core/lib';
-import { isPointInTooltipHoverRegion } from '@moonshot-ai/app-composer/transcript';
-import { iconSvg } from '@moonshot-ai/app-ui/icons';
+import { anyMenuOpen, ensurePointerTracking, installImeCompositionLatch, isImeKeyEvent, isSyntheticPointerMove, openDialogCount, openSheetCount } from '@xy-code/app-ui';
+import { lastPointerPosition } from '@xy-code/app-core/lib';
+import { isPointInTooltipHoverRegion } from '@xy-code/app-composer/transcript';
+import { iconSvg } from '@xy-code/app-ui/icons';
 import { linkUrlParts } from './linkUrl';
 
 export interface LinkTooltipHost {

@@ -1,13 +1,13 @@
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
-import { resolveKimiHome } from '@moonshot-ai/xy-code-sdk/lite';
+import { resolveKimiHome } from '@xy-code/xy-code-sdk/lite';
 import {
   runMigration,
   type MigrationPlan,
   type MigrationReport,
   type MigrationScope,
-} from '@moonshot-ai/migration-legacy';
+} from '@xy-code/migration-legacy';
 
 import { detectPendingMigration } from './detect-pending';
 import { resolveLegacySourceHome, sameLegacyPath } from './legacy-source';

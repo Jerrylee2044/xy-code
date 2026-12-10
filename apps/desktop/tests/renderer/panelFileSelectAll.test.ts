@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
 import { computed, createApp, h, nextTick, ref, type App, type ComponentPublicInstance } from 'vue';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { useSidebarTabs } from '@moonshot-ai/app-core/composables';
-import { ModelDisplayKey, noopProductTracker, setProductTracker, SubagentEffortKey } from '@moonshot-ai/app-client/contracts';
-import { panelApiKey } from '@moonshot-ai/app-client/panel';
-import { AgentPanel, DiffView, FilePreview } from '@moonshot-ai/app-components';
-import { saveDiffViewMode } from '@moonshot-ai/app-core/lib';
-import type { FileData } from '@moonshot-ai/app-core/client/types';
+import { createKimiI18n } from '@xy-code/app-i18n';
+import { useSidebarTabs } from '@xy-code/app-core/composables';
+import { ModelDisplayKey, noopProductTracker, setProductTracker, SubagentEffortKey } from '@xy-code/app-client/contracts';
+import { panelApiKey } from '@xy-code/app-client/panel';
+import { AgentPanel, DiffView, FilePreview } from '@xy-code/app-components';
+import { saveDiffViewMode } from '@xy-code/app-core/lib';
+import type { FileData } from '@xy-code/app-core/client/types';
 import ConversationPane from '../../src/renderer/components/chat/ConversationPane.vue';
 import appSource from '../../src/renderer/App.vue?raw';
 import filePreviewSource from '../../../../packages/app-components/src/FilePreview.vue?raw';
@@ -33,7 +33,7 @@ function setApplePlatform(value: boolean): void {
   });
 }
 
-vi.mock('@moonshot-ai/app-client/client', () => ({
+vi.mock('@xy-code/app-client/client', () => ({
   sessionObservationOptions: () => ({}),
   turnFileChangesFetcher: () => async () => [],
   useKimiWebClient: () => mocks.client,
@@ -51,12 +51,12 @@ vi.mock('../../src/renderer/components/chat/ChatDock.vue', () => ({
   default: { render: () => h('div', { class: 'chat-dock' }) },
 }));
 
-vi.mock('@moonshot-ai/app-markdown', () => ({
+vi.mock('@xy-code/app-markdown', () => ({
   Markdown: { template: '<div />' },
 }));
 
-vi.mock('@moonshot-ai/app-components', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@moonshot-ai/app-components')>()),
+vi.mock('@xy-code/app-components', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@xy-code/app-components')>()),
   ChatPane: {
     render: () => h('div', { class: 'chat' }, [h('p', { class: 'msg' }, 'CHAT_TRANSCRIPT_SENTINEL')]),
   },
@@ -67,8 +67,8 @@ vi.mock('@moonshot-ai/app-components', async (importOriginal) => ({
   WorkspaceTrustDialog: { render: () => null },
 }));
 
-vi.mock('@moonshot-ai/app-client/composables', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@moonshot-ai/app-client/composables')>()),
+vi.mock('@xy-code/app-client/composables', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@xy-code/app-client/composables')>()),
   useComposerAutoFocus: vi.fn(),
   useEscInterrupt: () => ({ armed: ref(false), reset: vi.fn() }),
   useWorkspaceTrust: () => ({

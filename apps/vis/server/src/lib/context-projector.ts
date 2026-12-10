@@ -1,12 +1,12 @@
 import {
   buildContextCompactionShape,
-} from '@moonshot-ai/agent-core-v2/agent/contextMemory/compactionHandoff';
-import { readContextCompactionShapeInput } from '@moonshot-ai/agent-core-v2/agent/contextMemory/contextOps';
-import { cutTurnUndo } from '@moonshot-ai/agent-core-v2/agent/undo/turnUndo';
-import type { WireRecord } from '@moonshot-ai/agent-core-v2/wire/record';
-import { createLoopEventFold } from '@moonshot-ai/agent-core-v2/agent/contextMemory/loopEventFold';
-import { renderToolResultForModel } from '@moonshot-ai/agent-core-v2/agent/contextMemory/toolResultRender';
-import type { ContentPart } from '@moonshot-ai/core/llm/message';
+} from '@xy-code/agent-core-v2/agent/contextMemory/compactionHandoff';
+import { readContextCompactionShapeInput } from '@xy-code/agent-core-v2/agent/contextMemory/contextOps';
+import { cutTurnUndo } from '@xy-code/agent-core-v2/agent/undo/turnUndo';
+import type { WireRecord } from '@xy-code/agent-core-v2/wire/record';
+import { createLoopEventFold } from '@xy-code/agent-core-v2/agent/contextMemory/loopEventFold';
+import { renderToolResultForModel } from '@xy-code/agent-core-v2/agent/contextMemory/toolResultRender';
+import type { ContentPart } from '@xy-code/core/llm/message';
 import type {
   ContextMessage,
   PermissionMode,

@@ -1,7 +1,7 @@
 import { spawn } from 'node:child_process';
 
-import { log, type Logger } from '@moonshot-ai/xy-code-sdk/lite';
-import type { TelemetryProperties } from '@moonshot-ai/kimi-telemetry';
+import { log, type Logger } from '@xy-code/xy-code-sdk/lite';
+import type { TelemetryProperties } from '@xy-code/telemetry';
 
 import {
   CLI_COMMAND_NAME,

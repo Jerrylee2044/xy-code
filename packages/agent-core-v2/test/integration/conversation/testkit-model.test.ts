@@ -2,9 +2,9 @@ import { readFile } from 'node:fs/promises';
 import { delimiter, join } from 'node:path';
 import { PassThrough, Readable } from 'node:stream';
 
-import { createTestHome, deferred, fakeMcpServer, readMcpCalls, readMcpStarts } from '@moonshot-ai/testkit/fixtures';
-import { call, createFakeModel, held, reply, say, withUsage } from '@moonshot-ai/testkit/model';
-import { verifyModelOnce } from '@moonshot-ai/testkit/vitest';
+import { createTestHome, deferred, fakeMcpServer, readMcpCalls, readMcpStarts } from '@xy-code/testkit/fixtures';
+import { call, createFakeModel, held, reply, say, withUsage } from '@xy-code/testkit/model';
+import { verifyModelOnce } from '@xy-code/testkit/vitest';
 import { expect, test as base, vi } from 'vitest';
 
 import { IAgentUserToolService } from '#/agent/userTool/userTool';

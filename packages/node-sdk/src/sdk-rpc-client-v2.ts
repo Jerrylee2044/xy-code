@@ -131,25 +131,25 @@
 import { readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { Readable } from 'node:stream';
-import { ISessionMediaStore } from '@moonshot-ai/agent-core-v2/agent/media/sessionMediaStore';
-import { buildDaemonFileUrl } from '@moonshot-ai/agent-core-v2/agent/media/mediaRef';
+import { ISessionMediaStore } from '@xy-code/agent-core-v2/agent/media/sessionMediaStore';
+import { buildDaemonFileUrl } from '@xy-code/agent-core-v2/agent/media/mediaRef';
 import { join } from 'node:path';
 
-import { workDirToPin } from '@moonshot-ai/agent-core-v2/session/workspaceContext/workspaceRoots';
-import { ContextClear } from '@moonshot-ai/agent-core-v2/agent/contextMemory/contextEvents';
-import { IEventDispatcher } from '@moonshot-ai/agent-core-v2/state/eventDispatcher';
-import { historyEntryFromContext } from '@moonshot-ai/agent-core-v2/agent/loop/history';
-import { agentTaskInfo } from '@moonshot-ai/agent-core-v2/agent/task/handler';
-import type { PromptPredictionCancelReason } from '@moonshot-ai/agent-core-v2/features/promptPrediction/promptPrediction';
-import { ITowerRateLimitService } from '@moonshot-ai/agent-core-v2/features/tower/towerRateLimit';
-import { readTowerStatusSummary } from '@moonshot-ai/agent-core-v2/features/tower/sandbox/ops/statusReader';
-import { loadMcpServers } from '@moonshot-ai/agent-core-v2/app/mcpConfig/configLoader';
-import { IGitService } from '@moonshot-ai/agent-core-v2/app/git/git';
-import { IWorktreeService } from '@moonshot-ai/agent-core-v2/features/worktree/app/worktree';
-import { fsSuggestRequestSchema } from '@moonshot-ai/agent-core-v2/project/projectFs/fs';
-import { ILogService } from '@moonshot-ai/agent-core-v2/_base/log/log';
-import { IAppendLogStore } from '@moonshot-ai/agent-core-v2/persistence/interface/appendLogStore';
-import { ISessionLockService } from '@moonshot-ai/agent-core-v2/persistence/interface/sessionLock';
+import { workDirToPin } from '@xy-code/agent-core-v2/session/workspaceContext/workspaceRoots';
+import { ContextClear } from '@xy-code/agent-core-v2/agent/contextMemory/contextEvents';
+import { IEventDispatcher } from '@xy-code/agent-core-v2/state/eventDispatcher';
+import { historyEntryFromContext } from '@xy-code/agent-core-v2/agent/loop/history';
+import { agentTaskInfo } from '@xy-code/agent-core-v2/agent/task/handler';
+import type { PromptPredictionCancelReason } from '@xy-code/agent-core-v2/features/promptPrediction/promptPrediction';
+import { ITowerRateLimitService } from '@xy-code/agent-core-v2/features/tower/towerRateLimit';
+import { readTowerStatusSummary } from '@xy-code/agent-core-v2/features/tower/sandbox/ops/statusReader';
+import { loadMcpServers } from '@xy-code/agent-core-v2/app/mcpConfig/configLoader';
+import { IGitService } from '@xy-code/agent-core-v2/app/git/git';
+import { IWorktreeService } from '@xy-code/agent-core-v2/features/worktree/app/worktree';
+import { fsSuggestRequestSchema } from '@xy-code/agent-core-v2/project/projectFs/fs';
+import { ILogService } from '@xy-code/agent-core-v2/_base/log/log';
+import { IAppendLogStore } from '@xy-code/agent-core-v2/persistence/interface/appendLogStore';
+import { ISessionLockService } from '@xy-code/agent-core-v2/persistence/interface/sessionLock';
 import {
   bootstrap,
   DEFAULT_AGENT_PROFILE_NAME,
@@ -257,7 +257,7 @@ import {
   type ProjectInstance,
   type ProjectInstanceLease,
   type ClientKind,
-} from '@moonshot-ai/agent-core-v2';
+} from '@xy-code/agent-core-v2';
 import {
   RPCError,
   type AgentHandle,
@@ -266,13 +266,13 @@ import {
   type ImportCustomRegistryResult,
   type RefreshProviderModelsOptions,
   type RefreshProviderModelsResponse,
-} from '@moonshot-ai/klient';
+} from '@xy-code/klient';
 import { RegistryImportError } from '#/catalog';
-import { createKlient } from '@moonshot-ai/klient/memory';
-import { assertKimiHostIdentity, createKimiDefaultHeaders } from '@moonshot-ai/xy-code-oauth';
-import { RemoteEnvironmentProviderFactory } from '@moonshot-ai/agent-core-v2/remote';
+import { createKlient } from '@xy-code/klient/memory';
+import { assertKimiHostIdentity, createKimiDefaultHeaders } from '@xy-code/xy-code-oauth';
+import { RemoteEnvironmentProviderFactory } from '@xy-code/agent-core-v2/remote';
 
-import type { FeedbackSubmitInput } from '@moonshot-ai/agent-core-v2/features/feedback/feedback';
+import type { FeedbackSubmitInput } from '@xy-code/agent-core-v2/features/feedback/feedback';
 import { KimiAuthFacade, type KimiAuthIdentityChange } from '#/auth';
 import { engineAuthConfigStore } from '#/v2/auth-config-store';
 import { ensureConfigFile, HookDefSchema } from '#/config/index';
@@ -404,7 +404,7 @@ import type {
   WorktreeListing,
   WorktreeRemovalCheck,
 } from '#/worktree';
-import { IProviderCatalogService } from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
+import { IProviderCatalogService } from '@xy-code/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
 
 export interface SDKRpcClientV2Options {
   readonly homeDir?: string;

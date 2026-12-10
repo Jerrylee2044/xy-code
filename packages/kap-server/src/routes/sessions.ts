@@ -44,21 +44,21 @@ import {
   type ISessionScopeHandle,
   type Scope,
   type SessionSummary,
-} from '@moonshot-ai/agent-core-v2';
+} from '@xy-code/agent-core-v2';
 import type { ServerResponse } from 'node:http';
-import { sameDir } from '@moonshot-ai/agent-core-v2/_base/utils/workdir-slug';
-import { ISessionLockService } from '@moonshot-ai/agent-core-v2/persistence/interface/sessionLock';
-import { IAtomicDocumentStore } from '@moonshot-ai/agent-core-v2/persistence/interface/atomicDocumentStore';
-import { ISessionRunGate } from '@moonshot-ai/agent-core-v2/session/sessionActivity/sessionRunGate';
-import { historyEntryFromContext } from '@moonshot-ai/agent-core-v2/agent/loop/history';
-import { wrapSystemReminder } from '@moonshot-ai/agent-core-v2/features/reminder/systemReminder';
+import { sameDir } from '@xy-code/agent-core-v2/_base/utils/workdir-slug';
+import { ISessionLockService } from '@xy-code/agent-core-v2/persistence/interface/sessionLock';
+import { IAtomicDocumentStore } from '@xy-code/agent-core-v2/persistence/interface/atomicDocumentStore';
+import { ISessionRunGate } from '@xy-code/agent-core-v2/session/sessionActivity/sessionRunGate';
+import { historyEntryFromContext } from '@xy-code/agent-core-v2/agent/loop/history';
+import { wrapSystemReminder } from '@xy-code/agent-core-v2/features/reminder/systemReminder';
 import {
   legacySessionMetaScopeOf,
   sessionScopeOf,
   projectPersistenceScope,
-} from '@moonshot-ai/agent-core-v2/project/sessionLifecycle/internal/addressing';
-import { SessionMetaUpdated } from '@moonshot-ai/agent-core-v2/session/sessionMetadata/sessionMetaEvents';
-import { sessionWorkDir } from '@moonshot-ai/agent-core-v2/session/workspaceContext/workspaceRoots';
+} from '@xy-code/agent-core-v2/project/sessionLifecycle/internal/addressing';
+import { SessionMetaUpdated } from '@xy-code/agent-core-v2/session/sessionMetadata/sessionMetaEvents';
+import { sessionWorkDir } from '@xy-code/agent-core-v2/session/workspaceContext/workspaceRoots';
 import { ErrorCode } from '../protocol/error-codes';
 import { listPendingInteractions } from '../protocol/interaction-wire';
 import type { PendingInteraction } from '../protocol/interaction';

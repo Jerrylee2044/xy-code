@@ -10,8 +10,8 @@ import {
   OAuthError,
   OAuthUnauthorizedError,
   RetryableRefreshError,
-} from '@moonshot-ai/xy-code-oauth';
-import { errorFromLlmMessage } from '@moonshot-ai/agent-core-v2';
+} from '@xy-code/xy-code-oauth';
+import { errorFromLlmMessage } from '@xy-code/agent-core-v2';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ErrorCodes, KimiError, KimiForCodingProvider } from '#/index';

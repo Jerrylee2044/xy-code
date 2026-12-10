@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, reactive, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import type { Session } from '@moonshot-ai/app-core/client/types';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { clientPinia, sessionViewsStore } from '@moonshot-ai/app-client/stores';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
+import type { Session } from '@xy-code/app-core/client/types';
+import { createKimiI18n } from '@xy-code/app-i18n';
+import { clientPinia, sessionViewsStore } from '@xy-code/app-client/stores';
+import { IconResolverKey } from '@xy-code/app-ui';
 import SessionRow from '../src/SessionRow.vue';
 
 let app: App | null = null;

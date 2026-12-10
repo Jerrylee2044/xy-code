@@ -9,9 +9,9 @@ import {
   ISessionManager,
   type IAgentScopeHandle,
   type ISessionScopeHandle,
-} from '@moonshot-ai/agent-core-v2';
-import { startServer } from '@moonshot-ai/kap-server';
-import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
+} from '@xy-code/agent-core-v2';
+import { startServer } from '@xy-code/kap-server';
+import { removeDirectory } from '@xy-code/testkit/fixtures';
 import { HOST_BROWSER_DIALOGS_REMINDER_VARIANT } from '../../../src/main/browser/browser-agent-service';
 import { HostBrowserFeature } from '../../../src/main/browser/browser-feature';
 import { IHostBrowser } from '../../../src/main/browser/browser-host-contract';

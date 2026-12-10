@@ -1,4 +1,4 @@
-import type { PluginInfo, PluginSummary } from '@moonshot-ai/xy-code-sdk';
+import type { PluginInfo, PluginSummary } from '@xy-code/xy-code-sdk';
 
 import { currentTheme } from '#/tui/theme';
 import {

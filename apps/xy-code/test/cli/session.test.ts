@@ -6,7 +6,7 @@ import {
   registerSessionCommand,
   type SessionListDeps,
 } from '#/cli/sub/session';
-import type { ListSessionsOptions, SessionSummary } from '@moonshot-ai/xy-code-sdk';
+import type { ListSessionsOptions, SessionSummary } from '@xy-code/xy-code-sdk';
 
 function summary(overrides: Partial<SessionSummary> = {}): SessionSummary {
   return {

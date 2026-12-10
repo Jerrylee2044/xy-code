@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { DaemonApiError, DaemonNetworkError } from '@moonshot-ai/app-core/api';
+import { DaemonApiError, DaemonNetworkError } from '@xy-code/app-core/api';
 import {
   loadSidebarViewMode,
   savePinnedSessions,
   STORAGE_KEYS,
   UI_PREFERENCE_KEYS,
   uiPreferences,
-} from '@moonshot-ai/app-core/lib';
+} from '@xy-code/app-core/lib';
 import { initClientApi, resetClientApi } from '../src/client/api';
 import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
 import { sessionsStore } from '../src/stores/sessions';

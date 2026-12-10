@@ -69,9 +69,9 @@
 - [#5754](https://github.com/Jerrylee2044/xy-code/pull/5754) [`e88cccc`](https://github.com/Jerrylee2044/xy-code/commit/e88ccccfd8db7eed5c096b0fb2627e26c6195f99) Thanks [@sailist](https://github.com/sailist)! - Reopening long sessions with background task history uses less memory and no longer runs out of heap from repeatedly loading the full session log.
 
 - Updated dependencies [[`262d0ce`](https://github.com/Jerrylee2044/xy-code/commit/262d0ce45f485fe0ecdb3c1a92f4e5bdbbf3e864), [`83fa756`](https://github.com/Jerrylee2044/xy-code/commit/83fa7566e55579a8b2978390fcbbe86aa62bbcac), [`a731006`](https://github.com/Jerrylee2044/xy-code/commit/a731006e0204ffb2aafd5eb5b4f24996fbaaa3d8), [`7ed0981`](https://github.com/Jerrylee2044/xy-code/commit/7ed09816db7ae7c7887badbed9206d68592c1650), [`ca5a5c2`](https://github.com/Jerrylee2044/xy-code/commit/ca5a5c217fa8d971ce7039f565303fffcaacb055), [`ca5a5c2`](https://github.com/Jerrylee2044/xy-code/commit/ca5a5c217fa8d971ce7039f565303fffcaacb055), [`6c6021b`](https://github.com/Jerrylee2044/xy-code/commit/6c6021b89e556277b9456ab92f8c52e85143178a), [`a271189`](https://github.com/Jerrylee2044/xy-code/commit/a27118918d9d170bf7b003d5a5dc058a0518d5e8), [`8b154cb`](https://github.com/Jerrylee2044/xy-code/commit/8b154cb6b06f007eb41cf072f0e6c853db3d6858), [`25b3431`](https://github.com/Jerrylee2044/xy-code/commit/25b343109e15acaadcbc3df2457f6071ad2a3264), [`357a311`](https://github.com/Jerrylee2044/xy-code/commit/357a3118c5cebea4991fa4c6beb4d6db251499e5), [`f3beb18`](https://github.com/Jerrylee2044/xy-code/commit/f3beb188c18664088d223e33b1d5c13e48954546), [`c6dec96`](https://github.com/Jerrylee2044/xy-code/commit/c6dec96ae1713925ba8d02b09f1ecdb21c9d2cab), [`31b168d`](https://github.com/Jerrylee2044/xy-code/commit/31b168d300f0a6386391e793154d2fe2d8d8609d), [`31b168d`](https://github.com/Jerrylee2044/xy-code/commit/31b168d300f0a6386391e793154d2fe2d8d8609d), [`5f7f90a`](https://github.com/Jerrylee2044/xy-code/commit/5f7f90a98fe2e5d9ce21f1eabcb96699f26c7b93), [`e6b16c4`](https://github.com/Jerrylee2044/xy-code/commit/e6b16c44d53d8573c8c624d4e67d0bf02f74d75d), [`e6b16c4`](https://github.com/Jerrylee2044/xy-code/commit/e6b16c44d53d8573c8c624d4e67d0bf02f74d75d), [`da8bdbb`](https://github.com/Jerrylee2044/xy-code/commit/da8bdbb8a5ed87ec011ecac1e36803477a92a2da), [`6173962`](https://github.com/Jerrylee2044/xy-code/commit/617396220423ccb1a3ef538567725f47be7075da), [`46beafd`](https://github.com/Jerrylee2044/xy-code/commit/46beafd3da53441749d6d0ceadebad7f75b320e8), [`1f2f714`](https://github.com/Jerrylee2044/xy-code/commit/1f2f71446afd323119650e99b5466aaa29bc0ebb), [`8286e8f`](https://github.com/Jerrylee2044/xy-code/commit/8286e8f626bf56d5d56adec1e76f8a1cfb698b73), [`9304e3b`](https://github.com/Jerrylee2044/xy-code/commit/9304e3b26dc67cecbcdccc5c6af584f26713cf4c)]:
-  - @moonshot-ai/kimi-code-sdk@0.25.0
-  - @moonshot-ai/kimi-code-oauth@0.6.0
-  - @moonshot-ai/migration-legacy@0.1.20
+  - @xy-code/xy-code-sdk@0.25.0
+  - @xy-code/xy-code-oauth@0.6.0
+  - @xy-code/migration-legacy@0.1.20
 
 ## 0.10.0
 
@@ -90,8 +90,8 @@
 - [#5414](https://github.com/Jerrylee2044/xy-code/pull/5414) [`132c4e8`](https://github.com/Jerrylee2044/xy-code/commit/132c4e88b1d316a7d9a9b2f20df4d59a88061dc7) Thanks [@liruifengv](https://github.com/liruifengv)! - Automatically reclaim session locks recorded under a different hostname. Shared state directories no longer protect live holders across machines or containers.
 
 - Updated dependencies [[`132c4e8`](https://github.com/Jerrylee2044/xy-code/commit/132c4e88b1d316a7d9a9b2f20df4d59a88061dc7), [`132c4e8`](https://github.com/Jerrylee2044/xy-code/commit/132c4e88b1d316a7d9a9b2f20df4d59a88061dc7), [`132c4e8`](https://github.com/Jerrylee2044/xy-code/commit/132c4e88b1d316a7d9a9b2f20df4d59a88061dc7), [`132c4e8`](https://github.com/Jerrylee2044/xy-code/commit/132c4e88b1d316a7d9a9b2f20df4d59a88061dc7), [`132c4e8`](https://github.com/Jerrylee2044/xy-code/commit/132c4e88b1d316a7d9a9b2f20df4d59a88061dc7), [`132c4e8`](https://github.com/Jerrylee2044/xy-code/commit/132c4e88b1d316a7d9a9b2f20df4d59a88061dc7), [`132c4e8`](https://github.com/Jerrylee2044/xy-code/commit/132c4e88b1d316a7d9a9b2f20df4d59a88061dc7)]:
-  - @moonshot-ai/migration-legacy@0.1.19
-  - @moonshot-ai/kimi-code-sdk@0.24.0
+  - @xy-code/migration-legacy@0.1.19
+  - @xy-code/xy-code-sdk@0.24.0
 
 ## 0.9.0
 
@@ -102,15 +102,15 @@
 ### Patch Changes
 
 - Updated dependencies [[`8019337`](https://github.com/Jerrylee2044/xy-code/commit/80193374ebb47973a97d21d0b4ce4c27128eee82)]:
-  - @moonshot-ai/kimi-code-sdk@0.23.0
-  - @moonshot-ai/migration-legacy@0.1.18
+  - @xy-code/xy-code-sdk@0.23.0
+  - @xy-code/migration-legacy@0.1.18
 
 ## 0.8.4
 
 ### Patch Changes
 
 - Updated dependencies [[`b3c6e0a`](https://github.com/Jerrylee2044/xy-code/commit/b3c6e0a75a3b1716a360a75eed7194be9b97c176)]:
-  - @moonshot-ai/kimi-code-sdk@0.22.0
+  - @xy-code/xy-code-sdk@0.22.0
 
 ## 0.8.3
 
@@ -119,16 +119,16 @@
 - [#4186](https://github.com/Jerrylee2044/xy-code/pull/4186) [`0341173`](https://github.com/Jerrylee2044/xy-code/commit/034117338c382efb8a7f8d13b4020e1c407fa692) Thanks [@gaoyuan1223m](https://github.com/gaoyuan1223m)! - Add Back navigation to the VS Code question prompt so users can return to earlier questions without losing answers.
 
 - Updated dependencies [[`c1459a6`](https://github.com/Jerrylee2044/xy-code/commit/c1459a61845056832b85a0a220ee11a2bc5132f8), [`9f0693b`](https://github.com/Jerrylee2044/xy-code/commit/9f0693becb63a329cbf764325688448e76f40922)]:
-  - @moonshot-ai/kimi-code-sdk@0.21.1
-  - @moonshot-ai/kimi-code-oauth@0.5.0
+  - @xy-code/xy-code-sdk@0.21.1
+  - @xy-code/xy-code-oauth@0.5.0
 
 ## 0.8.2
 
 ### Patch Changes
 
 - Updated dependencies [[`cbd7540`](https://github.com/Jerrylee2044/xy-code/commit/cbd754049a114ee36d1b27675c82819e4963c692), [`e5b4b88`](https://github.com/Jerrylee2044/xy-code/commit/e5b4b88ba93d5a27aa9a36cf847eed4f1aa39c48)]:
-  - @moonshot-ai/kimi-code-sdk@0.21.0
-  - @moonshot-ai/migration-legacy@0.1.17
+  - @xy-code/xy-code-sdk@0.21.0
+  - @xy-code/migration-legacy@0.1.17
 
 ## 0.8.1
 
@@ -145,7 +145,7 @@
 ### Patch Changes
 
 - Updated dependencies [[`bbcdde0`](https://github.com/Jerrylee2044/xy-code/commit/bbcdde0b13a06fbadedca680ef565a5b01cb6c61)]:
-  - @moonshot-ai/kimi-telemetry@0.2.0
+  - @xy-code/telemetry@0.2.0
 
 ## 0.7.5
 
@@ -158,7 +158,7 @@
 - [#3453](https://github.com/Jerrylee2044/xy-code/pull/3453) [`411572e`](https://github.com/Jerrylee2044/xy-code/commit/411572e166edee8581ba9c5a7f1bbf6c8b405606) Thanks [@Grapedge](https://github.com/Grapedge)! - Fix the @ and / suggestion lists jittering when the mouse rests at the scroll edge.
 
 - Updated dependencies [[`411572e`](https://github.com/Jerrylee2044/xy-code/commit/411572e166edee8581ba9c5a7f1bbf6c8b405606)]:
-  - @moonshot-ai/kimi-code-sdk@0.20.0
+  - @xy-code/xy-code-sdk@0.20.0
 
 ## 0.7.4
 
@@ -177,7 +177,7 @@
 - [#3276](https://github.com/Jerrylee2044/xy-code/pull/3276) [`f34b2ec`](https://github.com/Jerrylee2044/xy-code/commit/f34b2ecfb01dc194aaa3f209a00772991caad3f3) Thanks [@Grapedge](https://github.com/Grapedge)! - Fix streamed replies occasionally showing every character twice and tool calls appearing in duplicate.
 
 - Updated dependencies [[`75550c5`](https://github.com/Jerrylee2044/xy-code/commit/75550c5686cb867c0cb34bc515997d5e6305fc94), [`d723cc4`](https://github.com/Jerrylee2044/xy-code/commit/d723cc47ee43e5ca3c3c4ec2473f205d44acede2)]:
-  - @moonshot-ai/kimi-code-sdk@0.19.2
+  - @xy-code/xy-code-sdk@0.19.2
 
 ## 0.7.2
 
@@ -186,7 +186,7 @@
 - [#3079](https://github.com/Jerrylee2044/xy-code/pull/3079) [`35befdc`](https://github.com/Jerrylee2044/xy-code/commit/35befdcef2be344d931ea20063cb64113350dc4b) Thanks [@gaoyuan1223m](https://github.com/gaoyuan1223m)! - Fix multi-select questions jumping to the next question after only one answer is selected.
 
 - Updated dependencies [[`3d77620`](https://github.com/Jerrylee2044/xy-code/commit/3d7762003a4a35cbeb8571d471c6898a006152e6)]:
-  - @moonshot-ai/kimi-code-sdk@0.19.1
+  - @xy-code/xy-code-sdk@0.19.1
 
 ## 0.7.1
 
@@ -195,7 +195,7 @@
 - [#3026](https://github.com/Jerrylee2044/xy-code/pull/3026) [`13857f3`](https://github.com/Jerrylee2044/xy-code/commit/13857f383200881aa77dc972a8963ba421eeb2b6) Thanks [@bj456736](https://github.com/bj456736)! - Show plugin- and file-declared MCP servers as read-only entries in the MCP servers panel.
 
 - Updated dependencies [[`d833a1a`](https://github.com/Jerrylee2044/xy-code/commit/d833a1a893c4d69d96af542f40557442992085e0), [`61591bc`](https://github.com/Jerrylee2044/xy-code/commit/61591bce09f4467aa1664cb8ecb6aa6904b7accd), [`d833a1a`](https://github.com/Jerrylee2044/xy-code/commit/d833a1a893c4d69d96af542f40557442992085e0), [`13857f3`](https://github.com/Jerrylee2044/xy-code/commit/13857f383200881aa77dc972a8963ba421eeb2b6)]:
-  - @moonshot-ai/kimi-code-sdk@0.19.0
+  - @xy-code/xy-code-sdk@0.19.0
 
 ## 0.7.0
 
@@ -206,21 +206,21 @@
 ### Patch Changes
 
 - Updated dependencies [[`6be2697`](https://github.com/Jerrylee2044/xy-code/commit/6be26978b123bacf1c5ebce52bbeb6f7b7ff0629), [`7475c2e`](https://github.com/Jerrylee2044/xy-code/commit/7475c2e2e3dd86ac0b8a8d51d4f1d233ed7df797), [`7475c2e`](https://github.com/Jerrylee2044/xy-code/commit/7475c2e2e3dd86ac0b8a8d51d4f1d233ed7df797), [`7475c2e`](https://github.com/Jerrylee2044/xy-code/commit/7475c2e2e3dd86ac0b8a8d51d4f1d233ed7df797)]:
-  - @moonshot-ai/kimi-code-sdk@0.18.0
+  - @xy-code/xy-code-sdk@0.18.0
 
 ## 0.6.9
 
 ### Patch Changes
 
 - Updated dependencies [[`c9bfe8b`](https://github.com/Jerrylee2044/xy-code/commit/c9bfe8b2c8314ba4ef8806fb3b92ac654c1d1860), [`c212ae9`](https://github.com/Jerrylee2044/xy-code/commit/c212ae9715371c0d7939c15e664acbe0d7cf7fc3)]:
-  - @moonshot-ai/kimi-code-sdk@0.17.0
+  - @xy-code/xy-code-sdk@0.17.0
 
 ## 0.6.8
 
 ### Patch Changes
 
 - Updated dependencies [[`437a1b8`](https://github.com/Jerrylee2044/xy-code/commit/437a1b8ba1b7e0f6662bdadc669564fdc58c3f5a), [`0b2e803`](https://github.com/Jerrylee2044/xy-code/commit/0b2e803d5e71afaab45212bb2ee6117ecbf8bbc9), [`3c9e3b2`](https://github.com/Jerrylee2044/xy-code/commit/3c9e3b297cf5286c761159c1b4d642c478fd394d)]:
-  - @moonshot-ai/kimi-code-sdk@0.16.0
+  - @xy-code/xy-code-sdk@0.16.0
 
 ## 0.6.7
 
@@ -236,7 +236,7 @@
 - [#2402](https://github.com/Jerrylee2044/xy-code/pull/2402) [`0f3b106`](https://github.com/Jerrylee2044/xy-code/commit/0f3b106c4260ad626f66bc5c457a535d3163f2bc) Thanks [@wbxl2000](https://github.com/wbxl2000)! - Reword the sign-in waiting message from "Waiting for authorization" to "Waiting for authentication".
 
 - Updated dependencies [[`40172c7`](https://github.com/Jerrylee2044/xy-code/commit/40172c7ca96ca981b043b793588dd32e898979fa)]:
-  - @moonshot-ai/kimi-code-sdk@0.15.0
+  - @xy-code/xy-code-sdk@0.15.0
 
 ## 0.6.5
 
@@ -244,7 +244,7 @@
 
 - [#1994](https://github.com/Jerrylee2044/xy-code/pull/1994) [`beeb964`](https://github.com/Jerrylee2044/xy-code/commit/beeb964393c8f9a38c2b1e2273e4415fc434b16d) Thanks [@RealKai42](https://github.com/RealKai42)! - Reduce webview streaming re-render churn: settled assistant messages no longer re-render on every streaming delta, and local images over 10MB are no longer inlined into the webview DOM.
 - Updated dependencies [[`ec88d35`](https://github.com/Jerrylee2044/xy-code/commit/ec88d352e8f4dc5e8ffd1212f016138458f69893), [`b5efba7`](https://github.com/Jerrylee2044/xy-code/commit/b5efba7abcaf4041f81ec520097a61e6546e8c50), [`ce0e3ce`](https://github.com/Jerrylee2044/xy-code/commit/ce0e3ceb04223bdaad8e8931bad46eff561055b6), [`e458323`](https://github.com/Jerrylee2044/xy-code/commit/e45832398d0d9cad98dbad1cbf1e5b103a20aace)]:
-  - @moonshot-ai/kimi-code-sdk@0.14.0
+  - @xy-code/xy-code-sdk@0.14.0
 
 ## 0.6.4
 

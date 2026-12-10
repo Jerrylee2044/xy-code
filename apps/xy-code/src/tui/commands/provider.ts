@@ -11,7 +11,7 @@ import {
   type ModelAlias,
   type RefreshProviderModelsResponse,
   type ThinkingEffort,
-} from '@moonshot-ai/xy-code-sdk/lite';
+} from '@xy-code/xy-code-sdk/lite';
 
 import { createXYCodeUserAgent } from '#/cli/host-identity';
 import { fetchCatalogOrBuiltIn } from '#/utils/catalog-fetch';

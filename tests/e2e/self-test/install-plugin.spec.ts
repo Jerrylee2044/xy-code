@@ -1,4 +1,4 @@
-import { held, say } from '@moonshot-ai/testkit/model';
+import { held, say } from '@xy-code/testkit/model';
 
 import { expect, offersPluginSkill, publishPlugin, selfTest, type MarketplacePlugin } from '../support/scenario';
 

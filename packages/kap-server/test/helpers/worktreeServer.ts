@@ -9,11 +9,11 @@ import {
   SessionMetadata,
   getLiveSessionById,
   patchSessionMetadata,
-} from '@moonshot-ai/agent-core-v2';
+} from '@xy-code/agent-core-v2';
 import { afterAll, afterEach, beforeAll, expect, onTestFinished, vi } from 'vitest';
 import { WebSocket, type RawData } from 'ws';
 
-import { createGitRepositoryTemplate, gitOutput, removeDirectory, type GitRepositoryTemplate } from '@moonshot-ai/testkit/fixtures';
+import { createGitRepositoryTemplate, gitOutput, removeDirectory, type GitRepositoryTemplate } from '@xy-code/testkit/fixtures';
 
 import type { Session } from '../../src/protocol/session';
 import {

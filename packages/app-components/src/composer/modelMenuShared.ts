@@ -1,6 +1,6 @@
-import type { AppModel } from '@moonshot-ai/app-core/api';
-import { modelThinkingAvailability, segmentsFor } from '@moonshot-ai/app-core/lib';
-import type { ModelSearchTextRange, modelCapabilityItems } from '@moonshot-ai/app-client/lib';
+import type { AppModel } from '@xy-code/app-core/api';
+import { modelThinkingAvailability, segmentsFor } from '@xy-code/app-core/lib';
+import type { ModelSearchTextRange, modelCapabilityItems } from '@xy-code/app-client/lib';
 
 type Translate = (key: string, params?: Record<string, unknown>) => string;
 

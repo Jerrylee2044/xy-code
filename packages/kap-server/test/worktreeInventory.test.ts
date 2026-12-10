@@ -2,9 +2,9 @@ import { existsSync } from 'node:fs';
 import { chmod, mkdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { IProjectService, ISessionManager, IWorktreeService } from '@moonshot-ai/agent-core-v2';
+import { IProjectService, ISessionManager, IWorktreeService } from '@xy-code/agent-core-v2';
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
-import { gitOutput, slashPathOf } from '@moonshot-ai/testkit/fixtures';
+import { gitOutput, slashPathOf } from '@xy-code/testkit/fixtures';
 
 import { ErrorCode } from '../src/protocol/error-codes';
 import type { Session } from '../src/protocol/session';

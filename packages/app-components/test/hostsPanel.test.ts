@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
-import type { AppHost, AppHostDefinition, AppHostTestResult, AppSshConfigHosts } from '@moonshot-ai/app-core/api';
-import { useConfirmDialog } from '@moonshot-ai/app-client/composables';
-import { hostsStore, type HostAccount } from '@moonshot-ai/app-client/stores';
+import { createKimiI18n } from '@xy-code/app-i18n';
+import { IconResolverKey } from '@xy-code/app-ui';
+import type { AppHost, AppHostDefinition, AppHostTestResult, AppSshConfigHosts } from '@xy-code/app-core/api';
+import { useConfirmDialog } from '@xy-code/app-client/composables';
+import { hostsStore, type HostAccount } from '@xy-code/app-client/stores';
 import HostsPanel from '../src/settings/HostsPanel.vue';
 import HostTestResult from '../src/settings/HostTestResult.vue';
 

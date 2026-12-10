@@ -1,10 +1,10 @@
-import { Spacer } from '@moonshot-ai/pi-tui';
+import { Spacer } from '@xy-code/pi-tui';
 import type {
   Event,
   KimiHarness,
   Session,
   TurnEndedEvent,
-} from '@moonshot-ai/xy-code-sdk';
+} from '@xy-code/xy-code-sdk';
 
 import { NO_ACTIVE_SESSION_MESSAGE } from '../constant/kimi-tui';
 import { BtwPanelComponent } from '../components/panes/btw-panel';

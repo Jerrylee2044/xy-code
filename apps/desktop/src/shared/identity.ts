@@ -1,4 +1,4 @@
-import type { ClientKind } from '@moonshot-ai/xy-code-sdk';
+import type { ClientKind } from '@xy-code/xy-code-sdk';
 
 export const DESKTOP_PRODUCT_NAME = 'xy-code-desktop';
 

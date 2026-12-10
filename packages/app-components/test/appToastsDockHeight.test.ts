@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { createApp, h, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { warningsStore } from '@moonshot-ai/app-client/stores';
-import { dockHeightPx } from '@moonshot-ai/app-client/lib';
+import { createKimiI18n } from '@xy-code/app-i18n';
+import { warningsStore } from '@xy-code/app-client/stores';
+import { dockHeightPx } from '@xy-code/app-client/lib';
 import AppToasts from '../src/AppToasts.vue';
 
 let app: App | null = null;

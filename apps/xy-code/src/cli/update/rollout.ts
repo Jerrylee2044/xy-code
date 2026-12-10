@@ -2,8 +2,8 @@ import { createHash, randomUUID } from 'node:crypto';
 import { appendFile, mkdir, stat, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 
-import { readKimiDeviceId } from '@moonshot-ai/xy-code-oauth';
-import { resolveKimiHome } from '@moonshot-ai/xy-code-sdk/lite';
+import { readKimiDeviceId } from '@xy-code/xy-code-oauth';
+import { resolveKimiHome } from '@xy-code/xy-code-sdk/lite';
 
 import { getUpdateRolloutLogFile } from '#/utils/paths';
 

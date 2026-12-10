@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, type App, type Component } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
-import { setKimiClientDeps, resetKimiClientDeps, initClientApi, resetClientApi } from '@moonshot-ai/app-client/client';
-import { createFakeKimiWebApi } from '@moonshot-ai/app-client/testing';
-import { useAppDialogs } from '@moonshot-ai/app-client/composables';
-import { hostsStore, workspacesStore } from '@moonshot-ai/app-client/stores';
+import { createKimiI18n } from '@xy-code/app-i18n';
+import { IconResolverKey } from '@xy-code/app-ui';
+import { setKimiClientDeps, resetKimiClientDeps, initClientApi, resetClientApi } from '@xy-code/app-client/client';
+import { createFakeKimiWebApi } from '@xy-code/app-client/testing';
+import { useAppDialogs } from '@xy-code/app-client/composables';
+import { hostsStore, workspacesStore } from '@xy-code/app-client/stores';
 import HostNotice from '../src/HostNotice.vue';
 import WorkspaceIcon from '../src/WorkspaceIcon.vue';
 import WorkspaceMenu from '../src/sidebar/WorkspaceMenu.vue';

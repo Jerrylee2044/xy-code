@@ -7,8 +7,8 @@ import type {
   ToolMessageAttributes,
   UserMessage,
   UserMessageAttributes,
-} from '@moonshot-ai/core/llm/message';
-import { emptyUsage } from '@moonshot-ai/core/llm/usage';
+} from '@xy-code/core/llm/message';
+import { emptyUsage } from '@xy-code/core/llm/usage';
 
 export const EMPTY_LOOP_PROMPT: UserMessage = { role: 'user', content: [] };
 

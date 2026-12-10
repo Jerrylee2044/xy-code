@@ -4,8 +4,8 @@ import {
   resolveKapClientKind,
   type ClientKind,
   type Scope,
-} from '@moonshot-ai/agent-core-v2';
-import { REMOTE_CONTROL_ACCESS_HEADER } from '@moonshot-ai/remote-control';
+} from '@xy-code/agent-core-v2';
+import { REMOTE_CONTROL_ACCESS_HEADER } from '@xy-code/remote-control';
 
 export const CALLER_CLIENT_KIND_HEADER = 'x-kimi-caller-client-kind';
 

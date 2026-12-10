@@ -1,12 +1,12 @@
 import { createControlledPromise } from '@antfu/utils';
-import { batch, call, finishWith, held, httpError, reply, say, streamError, think, withUsage, type ReplyStep } from '@moonshot-ai/testkit/model';
+import { batch, call, finishWith, held, httpError, reply, say, streamError, think, withUsage, type ReplyStep } from '@xy-code/testkit/model';
 import { afterEach, beforeEach, describe, expect, it, test as base, vi } from 'vitest';
 
 import { abortError } from '#/_base/utils/abort';
 
-import type { ContentPart, Message, ToolCall } from '@moonshot-ai/core/llm/message';
-import type { LoopEmitted } from '@moonshot-ai/core/loop/index';
-import { emptyUsage } from '@moonshot-ai/core/llm/usage';
+import type { ContentPart, Message, ToolCall } from '@xy-code/core/llm/message';
+import type { LoopEmitted } from '@xy-code/core/loop/index';
+import { emptyUsage } from '@xy-code/core/llm/usage';
 import type { LoopRecordedEvent } from '#/agent/contextMemory/loopEventFold';
 import { IAgentLoopService, isMaxStepsExceededError } from '#/agent/loop/loop';
 import { ErrorCodes, isError2 } from '#/errors';

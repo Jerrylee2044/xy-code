@@ -1,4 +1,4 @@
-# @moonshot-ai/kimi-telemetry
+# @xy-code/telemetry
 
 ## 0.2.0
 

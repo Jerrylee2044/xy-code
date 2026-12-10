@@ -1,4 +1,4 @@
-import type { Message } from '@moonshot-ai/core/llm/message';
+import type { Message } from '@xy-code/core/llm/message';
 import type { ProfileModelContext } from '#/agent/profile/profile';
 import type { CompactionSource } from './types';
 import { estimateTokensForMessage } from '#/features/tokenCounting/session/tokens';

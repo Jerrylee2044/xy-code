@@ -7,9 +7,9 @@ import chalk, { Chalk } from 'chalk';
 import { Command } from 'commander';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { resetCapabilitiesCache, setCapabilities } from '@moonshot-ai/pi-tui';
+import { resetCapabilitiesCache, setCapabilities } from '@xy-code/pi-tui';
 
-import { HOST_API_LEVEL, HOST_PROTOCOL_VERSION } from '@moonshot-ai/kap-server';
+import { HOST_API_LEVEL, HOST_PROTOCOL_VERSION } from '@xy-code/kap-server';
 
 import { registerWebCommand } from '#/cli/sub/web';
 import {

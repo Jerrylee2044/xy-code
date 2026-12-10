@@ -1,6 +1,6 @@
 import { inject, type InjectionKey, type Ref } from 'vue';
-import type { NativeMenuItem } from '@moonshot-ai/app-core/native-menu';
-import type { QuickModelMenuAction, QuickModelMenuPayload } from '@moonshot-ai/app-core/quick-model-menu';
+import type { NativeMenuItem } from '@xy-code/app-core/native-menu';
+import type { QuickModelMenuAction, QuickModelMenuPayload } from '@xy-code/app-core/quick-model-menu';
 
 export interface ComposerNativeMenu {
   available: boolean;

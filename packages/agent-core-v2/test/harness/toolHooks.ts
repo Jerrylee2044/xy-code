@@ -1,4 +1,4 @@
-import { createToolExecutorHookRegistry } from '@moonshot-ai/core/hook';
+import { createToolExecutorHookRegistry } from '@xy-code/core/hook';
 import type { ToolExecutorHook } from '#/tool/executor';
 
 export function toolExecutorHook<TContext, TPrepared>(

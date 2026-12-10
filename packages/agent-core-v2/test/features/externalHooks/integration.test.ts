@@ -2,9 +2,9 @@ import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { nodeShellCommand } from '@moonshot-ai/testkit/fixtures';
+import { nodeShellCommand } from '@xy-code/testkit/fixtures';
 import { describe, expect, it, test as base, vi } from 'vitest';
-import { call, finishWith, held, reply, say } from '@moonshot-ai/testkit/model';
+import { call, finishWith, held, reply, say } from '@xy-code/testkit/model';
 
 import { SyncDescriptor } from '#/_base/di/descriptors';
 import { DisposableStore } from '#/_base/di/lifecycle';
@@ -15,7 +15,7 @@ import {
   type TestInstantiationService,
 } from '#/_base/di/test';
 import { AsyncEmitter, Emitter, Event, type IWaitUntil } from '#/_base/event';
-import { emptyUsage } from '@moonshot-ai/core/llm/usage';
+import { emptyUsage } from '@xy-code/core/llm/usage';
 import { appendContext, stubContextMemory } from '../../agent/contextMemory/stubs';
 import type { ContextMessage, PromptOrigin } from '#/agent/contextMemory/types';
 import { HOOKS_SECTION } from '#/features/externalHooks/configSection';
@@ -32,7 +32,7 @@ import {
   IAgentScopeContext,
   makeAgentScopeContext,
 } from '#/agent/scopeContext/scopeContext';
-import type { TurnOutcome } from '@moonshot-ai/core/loop/index';
+import type { TurnOutcome } from '@xy-code/core/loop/index';
 import { CoreLoopEvent } from '#/agent/loop/coreLoopEvent';
 import { IAgentLoopService, type AfterStepContext } from '#/agent/loop/loop';
 import { IAgentPermissionGate } from '#/agent/permissionGate/permissionGate';

@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { DiffViewLine } from '@moonshot-ai/app-core/client/types';
-import type { DiffFullTexts } from '@moonshot-ai/app-core/client';
-import { loadDiffViewMode, saveDiffViewMode, type DiffViewMode } from '@moonshot-ai/app-core/lib';
+import type { DiffViewLine } from '@xy-code/app-core/client/types';
+import type { DiffFullTexts } from '@xy-code/app-core/client';
+import { loadDiffViewMode, saveDiffViewMode, type DiffViewMode } from '@xy-code/app-core/lib';
 import HighlightedCode from '../HighlightedCode.vue';
 import FileTreeRootSelect from '../FileTreeRootSelect.vue';
 import { openFileContextMenu } from './fileContextMenu';
-import { Button, Icon, IconButton, PanelHeader, ScrollArea, SegmentedControl, Spinner, Tooltip } from '@moonshot-ai/app-ui';
+import { Button, Icon, IconButton, PanelHeader, ScrollArea, SegmentedControl, Spinner, Tooltip } from '@xy-code/app-ui';
 
 const { t } = useI18n();
 

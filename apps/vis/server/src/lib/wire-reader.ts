@@ -8,9 +8,9 @@ import {
   migrateWireRecord,
   resolveWireMigrations,
   type WireMigration,
-} from '@moonshot-ai/agent-core-v2/wire/migration/migration';
-import { extractLegacyPlanRevisionKey, type WireRecord } from '@moonshot-ai/agent-core-v2/wire/record';
-import { fromPersistentWireRecord } from '@moonshot-ai/agent-core-v2/wire/wireService';
+} from '@xy-code/agent-core-v2/wire/migration/migration';
+import { extractLegacyPlanRevisionKey, type WireRecord } from '@xy-code/agent-core-v2/wire/record';
+import { fromPersistentWireRecord } from '@xy-code/agent-core-v2/wire/wireService';
 
 import type { AgentRecord, WireEntry } from './agent-record-types';
 

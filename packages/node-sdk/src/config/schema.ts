@@ -1,17 +1,17 @@
-import { LoopControlSchema } from '@moonshot-ai/agent-core-v2/agent/loop/loopControlConfig';
-import { PermissionConfigSchema } from '@moonshot-ai/agent-core-v2/agent/permissionRules/permissionConfig';
+import { LoopControlSchema } from '@xy-code/agent-core-v2/agent/loop/loopControlConfig';
+import { PermissionConfigSchema } from '@xy-code/agent-core-v2/agent/permissionRules/permissionConfig';
 import {
   PermissionRuleDecisionSchema,
   PermissionRuleSchema,
   PermissionRuleScopeSchema,
-} from '@moonshot-ai/agent-core-v2/agent/permissionRules/permissionRuleSchema';
+} from '@xy-code/agent-core-v2/agent/permissionRules/permissionRuleSchema';
 import {
   ExperimentalBucketSchema as CoreExperimentalBucketSchema,
   ExperimentalConfigSchema as CoreExperimentalConfigSchema,
-} from '@moonshot-ai/agent-core-v2/app/flag/experimentalConfig';
-import { HookDefSchema } from '@moonshot-ai/agent-core-v2/features/externalHooks/hookConfig';
-import { ProtocolSchema } from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/protocol/protocol';
-import { EnvironmentsSectionSchema } from '@moonshot-ai/agent-core-v2/remote/declaration/remoteEnvironmentDeclaration';
+} from '@xy-code/agent-core-v2/app/flag/experimentalConfig';
+import { HookDefSchema } from '@xy-code/agent-core-v2/features/externalHooks/hookConfig';
+import { ProtocolSchema } from '@xy-code/agent-core-v2/features/providerCatalog/catalog/protocol/protocol';
+import { EnvironmentsSectionSchema } from '@xy-code/agent-core-v2/remote/declaration/remoteEnvironmentDeclaration';
 import { z } from 'zod';
 
 import { ErrorCodes, KimiError } from '#/errors';

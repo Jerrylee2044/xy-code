@@ -1,4 +1,4 @@
-import type { McpServerInfo, McpServerStatusEvent } from '@moonshot-ai/xy-code-sdk';
+import type { McpServerInfo, McpServerStatusEvent } from '@xy-code/xy-code-sdk';
 
 export type McpServerStatusSnapshot = McpServerInfo | McpServerStatusEvent['server'];
 

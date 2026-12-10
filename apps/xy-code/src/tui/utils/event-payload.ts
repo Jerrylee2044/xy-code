@@ -1,4 +1,4 @@
-import { isKimiError } from '@moonshot-ai/xy-code-sdk/lite';
+import { isKimiError } from '@xy-code/xy-code-sdk/lite';
 
 import {
   STREAMING_ARGS_FIELD_RE,

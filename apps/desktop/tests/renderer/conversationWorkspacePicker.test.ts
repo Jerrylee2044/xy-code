@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, h, nextTick, ref, type App } from 'vue';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
-import type { AppHost, AppWorkspace, WorkspaceGitBranches } from '@moonshot-ai/app-core/api';
-import type { WorkspaceView } from '@moonshot-ai/app-core/client/types';
-import { ModelDisplayKey, SubagentEffortKey } from '@moonshot-ai/app-client/contracts';
-import { hostsStore, workspacesStore } from '@moonshot-ai/app-client/stores';
-import { useNewSessionEnvironment } from '@moonshot-ai/app-client/composables';
+import { createKimiI18n } from '@xy-code/app-i18n';
+import { IconResolverKey } from '@xy-code/app-ui';
+import type { AppHost, AppWorkspace, WorkspaceGitBranches } from '@xy-code/app-core/api';
+import type { WorkspaceView } from '@xy-code/app-core/client/types';
+import { ModelDisplayKey, SubagentEffortKey } from '@xy-code/app-client/contracts';
+import { hostsStore, workspacesStore } from '@xy-code/app-client/stores';
+import { useNewSessionEnvironment } from '@xy-code/app-client/composables';
 import { initClientApi } from '../../../../packages/app-client/src/client/api';
 import { createFakeKimiWebApi } from '../../../../packages/app-client/src/testing/fakeKimiWebApi';
 
@@ -17,7 +17,7 @@ const mockVisibleWorkspace = ref<WorkspaceView | null>(null);
 const mockEnvironment = ref<'local' | 'worktree' | 'settingUp' | 'invalid'>('local');
 const mockTrustReadPending = ref(false);
 
-vi.mock('@moonshot-ai/app-client/client', () => ({
+vi.mock('@xy-code/app-client/client', () => ({
   sessionObservationOptions: () => ({}),
   turnFileChangesFetcher: () => async () => [],
   useKimiWebClient: () => ({
@@ -58,8 +58,8 @@ vi.mock('@moonshot-ai/app-client/client', () => ({
   }),
 }));
 
-vi.mock('@moonshot-ai/app-client/composables', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/app-client/composables')>();
+vi.mock('@xy-code/app-client/composables', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@xy-code/app-client/composables')>();
   return {
     ...actual,
     useComposerAutoFocus: vi.fn(),
@@ -76,12 +76,12 @@ vi.mock('@moonshot-ai/app-client/composables', async (importOriginal) => {
   };
 });
 
-vi.mock('@moonshot-ai/app-markdown', () => ({
+vi.mock('@xy-code/app-markdown', () => ({
   Markdown: { render: () => null },
 }));
 
-vi.mock('@moonshot-ai/app-components', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/app-components')>();
+vi.mock('@xy-code/app-components', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@xy-code/app-components')>();
   const stub = { render: () => null };
   return {
     ...actual,

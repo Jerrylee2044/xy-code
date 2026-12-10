@@ -5,10 +5,10 @@ import type { FitAddon as FitAddonType } from '@xterm/addon-fit';
 import type { Terminal as XTerm, ITheme } from '@xterm/xterm';
 import { computed, nextTick, onDeactivated, onMounted, onUnmounted, ref, toRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useIsDark, useFontPrefs, effectiveFontPrefs, quoteFontFamily } from '@moonshot-ai/app-core/composables';
-import { copyTextToClipboard } from '@moonshot-ai/app-core/lib';
-import { SelectionActionBubble } from '@moonshot-ai/app-components';
-import type { SelectionActionPayload } from '@moonshot-ai/app-client/lib';
+import { useIsDark, useFontPrefs, effectiveFontPrefs, quoteFontFamily } from '@xy-code/app-core/composables';
+import { copyTextToClipboard } from '@xy-code/app-core/lib';
+import { SelectionActionBubble } from '@xy-code/app-components';
+import type { SelectionActionPayload } from '@xy-code/app-client/lib';
 import { useNativeTerminal } from '../../composables/useNativeTerminal';
 import {
   adoptTerminalInstance,

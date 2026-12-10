@@ -3,8 +3,8 @@ import { readdir, readFile, rename, rmdir, stat, unlink, utimes } from 'node:fs/
 import { constants as osConstants } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 
-import { log } from '@moonshot-ai/xy-code-sdk/lite';
-import { takeProgramResumeToken } from '@moonshot-ai/pi-tui';
+import { log } from '@xy-code/xy-code-sdk/lite';
+import { takeProgramResumeToken } from '@xy-code/pi-tui';
 
 import {
   XY_CODE_NATIVE_STAGED_STATE_FILE_NAME,

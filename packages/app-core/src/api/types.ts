@@ -3,7 +3,7 @@ import type { ToolMedia } from '../client/types';
 import type { AppNoticeCopyLink, AppNoticeDetail, AppNoticePosition } from '../contracts';
 import type { ConversationFrame, ConversationTurnsPage } from '../conversation/types';
 import type { RcDeviceList } from '../lib/rcDevicesApi';
-import type { UiPreferenceOperation } from '@moonshot-ai/xy-code-product/ui-preferences';
+import type { UiPreferenceOperation } from '@xy-code/xy-code-product/ui-preferences';
 
 export interface AppUiPreferences {
   readonly revision: number;

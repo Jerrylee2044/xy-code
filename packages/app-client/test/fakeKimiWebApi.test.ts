@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { AppWorkspace, KimiWebApi } from '@moonshot-ai/app-core/api';
+import type { AppWorkspace, KimiWebApi } from '@xy-code/app-core/api';
 
 import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
 

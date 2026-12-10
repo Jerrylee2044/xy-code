@@ -5,7 +5,7 @@ import {
   type ModelAlias,
   type ProviderType,
   type ThinkingEffort,
-} from "@moonshot-ai/xy-code-sdk";
+} from "@xy-code/xy-code-sdk";
 
 import { Methods } from "../../shared/bridge";
 import type {

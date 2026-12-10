@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { formatStepMs } from '@moonshot-ai/app-core/lib';
-import { Badge, SegmentedControl } from '@moonshot-ai/app-ui';
-import { formatTraceTime, type HttpExchange } from '@moonshot-ai/app-client/trace';
+import { formatStepMs } from '@xy-code/app-core/lib';
+import { Badge, SegmentedControl } from '@xy-code/app-ui';
+import { formatTraceTime, type HttpExchange } from '@xy-code/app-client/trace';
 import InspectorJson from './InspectorJson.vue';
 
 const props = defineProps<{

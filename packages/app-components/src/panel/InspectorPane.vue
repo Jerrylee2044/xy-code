@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { copyTextToClipboard } from '@moonshot-ai/app-core/lib';
-import { IconButton, Icon, Input, Pill, Select, StatusDot, Tooltip } from '@moonshot-ai/app-ui';
+import { copyTextToClipboard } from '@xy-code/app-core/lib';
+import { IconButton, Icon, Input, Pill, Select, StatusDot, Tooltip } from '@xy-code/app-ui';
 import {
   clearTrace,
   downloadTraceLog,
@@ -14,7 +14,7 @@ import {
   traceVersion,
   type HttpExchange,
   type TraceEntry,
-} from '@moonshot-ai/app-client/trace';
+} from '@xy-code/app-client/trace';
 import InspectorHttpDetail from './InspectorHttpDetail.vue';
 import InspectorJson from './InspectorJson.vue';
 

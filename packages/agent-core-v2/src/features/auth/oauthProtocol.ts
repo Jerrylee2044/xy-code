@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 import { isoDateTimeSchema } from '#/_base/utils/isoDateTime';
-import { kimiRegionSchema } from '@moonshot-ai/xy-code-oauth';
+import { kimiRegionSchema } from '@xy-code/xy-code-oauth';
 
 export const oauthFlowStatusEnum = z.enum([
   'pending',
@@ -159,4 +159,4 @@ export {
   type ManagedUsageResult,
   managedUserInfoResultSchema,
   type ManagedUserInfoResult,
-} from '@moonshot-ai/xy-code-oauth';
+} from '@xy-code/xy-code-oauth';

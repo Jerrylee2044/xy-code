@@ -10,21 +10,21 @@ import {
   XY_CODE_PROVIDER_NAME,
   resolveKimiTokenStorageName,
   type TokenInfo,
-} from '@moonshot-ai/xy-code-oauth';
+} from '@xy-code/xy-code-oauth';
 import {
   acquireRemoteControlLock,
   remoteControlLockPath,
   RemoteControlAlreadyRunningError,
   type RemoteControlDeviceClient,
   type RemoteControlManager,
-} from '@moonshot-ai/remote-control';
-import { IOAuthService, type ITelemetryService, type Scope } from '@moonshot-ai/agent-core-v2';
+} from '@xy-code/remote-control';
+import { IOAuthService, type ITelemetryService, type Scope } from '@xy-code/agent-core-v2';
 import {
   serviceError,
   startRemoteControlRelay,
   type RelayDevice,
-} from '@moonshot-ai/testkit/services';
-import { holdTimeout } from '@moonshot-ai/testkit/vitest/timers';
+} from '@xy-code/testkit/services';
+import { holdTimeout } from '@xy-code/testkit/vitest/timers';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { ErrorCode } from '../src/protocol/error-codes';

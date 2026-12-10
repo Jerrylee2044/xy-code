@@ -1,4 +1,4 @@
-import type { LlmRequestModel } from '@moonshot-ai/core/llm/request';
+import type { LlmRequestModel } from '@xy-code/core/llm/request';
 
 export function resolveCompletionBudget(args: {
   readonly maxOutputSize?: number;

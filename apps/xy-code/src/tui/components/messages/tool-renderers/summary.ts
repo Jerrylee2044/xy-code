@@ -1,5 +1,5 @@
-import type { Component } from '@moonshot-ai/pi-tui';
-import { Text } from '@moonshot-ai/pi-tui';
+import type { Component } from '@xy-code/pi-tui';
+import { Text } from '@xy-code/pi-tui';
 
 import { OUTCOME_GLANCE_SAMPLES, OUTCOME_ROW_INDENT } from '#/tui/constant/rendering';
 import { currentTheme } from '#/tui/theme';

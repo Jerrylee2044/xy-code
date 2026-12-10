@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-import { slashPathOf } from '@moonshot-ai/testkit/fixtures';
+import { slashPathOf } from '@xy-code/testkit/fixtures';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { mkdirSync, promises as fsp, realpathSync } from 'node:fs';

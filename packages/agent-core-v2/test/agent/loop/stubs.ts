@@ -1,8 +1,8 @@
 import { toDisposable } from '#/_base/di/lifecycle';
 import type { IAgentLoopService, LoopErrorHandler, LoopErrorHandlerRegistrationOptions, LoopNotify, LoopNotifyMessage, PromptPayload, PromptSnapshot, PromptWaitMode, Turn, TurnResult } from '#/agent/loop/loop';
-import type { LoopHooks } from '@moonshot-ai/core/loop/contract/hook';
+import type { LoopHooks } from '@xy-code/core/loop/contract/hook';
 import { ToolExecutor } from '#/tool/executor';
-import type { Message, UserMessage } from '@moonshot-ai/core/llm/message';
+import type { Message, UserMessage } from '@xy-code/core/llm/message';
 import { contextFromHistoryEntry, historyEntryFromContext } from '#/agent/loop/history';
 import { UNKNOWN_CAPABILITY, type ModelCapability } from '#/features/providerCatalog/catalog/capability';
 

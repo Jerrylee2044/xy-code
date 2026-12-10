@@ -1,14 +1,14 @@
-import { call, httpError, networkError, say, withResponseId, withUsage, type ViewMessage } from '@moonshot-ai/testkit/model';
+import { call, httpError, networkError, say, withResponseId, withUsage, type ViewMessage } from '@xy-code/testkit/model';
 import type {
   Message,
   StreamedMessagePart,
   ToolDescription as Tool,
-} from '@moonshot-ai/core/llm/message';
-import { emptyUsage } from '@moonshot-ai/core/llm/usage';
+} from '@xy-code/core/llm/message';
+import { emptyUsage } from '@xy-code/core/llm/usage';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { AgentLLMRequestSource } from '#/features/usage/agent/usage';
-import type { LlmOutcome, LlmRunEvent } from '@moonshot-ai/core/llm/response';
+import type { LlmOutcome, LlmRunEvent } from '@xy-code/core/llm/response';
 import { errorFromLlmMessage } from '#/features/providerCatalog/catalog/errors';
 import { IAgentLoopService } from '#/agent/loop/loop';
 import { subscribeLegacyTurnEvents } from '#/agent/loop/legacyTurnEventProjector';

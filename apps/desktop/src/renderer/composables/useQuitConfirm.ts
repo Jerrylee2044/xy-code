@@ -1,5 +1,5 @@
-import type { ConfirmCheckbox, ConfirmCheckboxResult, ConfirmOptions } from '@moonshot-ai/app-client/composables';
-import type { Translator } from '@moonshot-ai/app-core/contracts';
+import type { ConfirmCheckbox, ConfirmCheckboxResult, ConfirmOptions } from '@xy-code/app-client/composables';
+import type { Translator } from '@xy-code/app-core/contracts';
 import { updateRestartMessage, type QuitBlockReason, type QuitConfirmDetails } from '../../shared/quit-confirm';
 
 type QuitConfirmChoice = 'quit' | 'cancel' | 'unavailable';

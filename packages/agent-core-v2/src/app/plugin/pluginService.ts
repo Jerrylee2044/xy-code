@@ -1,4 +1,4 @@
-import { XY_CODE_PROVIDER_NAME } from '@moonshot-ai/xy-code-oauth';
+import { XY_CODE_PROVIDER_NAME } from '@xy-code/xy-code-oauth';
 
 import { ScopeActivation, registerScopedService } from '#/_base/di/scope';
 import { Service } from '#/_base/di/service';

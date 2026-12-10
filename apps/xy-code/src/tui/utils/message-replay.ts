@@ -8,8 +8,8 @@ import type {
   ResumedAgentState,
   ToolCall,
   ToolInputDisplay,
-} from '@moonshot-ai/xy-code-sdk';
-import { limitAgentReplayByTurns } from '@moonshot-ai/xy-code-sdk/lite';
+} from '@xy-code/xy-code-sdk';
+import { limitAgentReplayByTurns } from '@xy-code/xy-code-sdk/lite';
 
 import type {
   AppState,

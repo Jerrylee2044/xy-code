@@ -1,4 +1,4 @@
-import type { PluginSummary } from '@moonshot-ai/xy-code-sdk';
+import type { PluginSummary } from '@xy-code/xy-code-sdk';
 
 import { xyCodePluginMarketplaceUrl } from '#/constant/app';
 import {

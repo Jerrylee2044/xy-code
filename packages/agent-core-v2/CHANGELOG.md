@@ -1,4 +1,4 @@
-# @moonshot-ai/agent-core-v2
+# @xy-code/agent-core-v2
 
 ## 0.7.1
 
@@ -11,7 +11,7 @@
 - [#6078](https://github.com/Jerrylee2044/xy-code/pull/6078) [`2d03874`](https://github.com/Jerrylee2044/xy-code/commit/2d03874886918d11d2e08533485e2428a80b8b26) Thanks [@sailist](https://github.com/sailist)! - Normalize tool parameter schemas at registration by adding a missing top-level `type: 'object'` and empty `properties` when absent, so external tools with empty or untyped parameter schemas no longer fail strict provider validation.
 
 - Updated dependencies [[`b2f47b8`](https://github.com/Jerrylee2044/xy-code/commit/b2f47b810f34881ba036776bfe984ee42565dc5d), [`4de5b72`](https://github.com/Jerrylee2044/xy-code/commit/4de5b7224b233e3a7419fabfbbc336c3bed30d39)]:
-  - @moonshot-ai/core@0.3.1
+  - @xy-code/core@0.3.1
 
 ## 0.7.0
 
@@ -172,8 +172,8 @@
 - [#5754](https://github.com/Jerrylee2044/xy-code/pull/5754) [`e88cccc`](https://github.com/Jerrylee2044/xy-code/commit/e88ccccfd8db7eed5c096b0fb2627e26c6195f99) Thanks [@sailist](https://github.com/sailist)! - Restore background task history and completion notifications from a streamed metadata pass that retains only branch switches and task records, shared across one restore generation, instead of materializing the full wire log three extra times.
 
 - Updated dependencies [[`42dc696`](https://github.com/Jerrylee2044/xy-code/commit/42dc696f084a984c800d08bf1fe889f9d3a7d082), [`4d833db`](https://github.com/Jerrylee2044/xy-code/commit/4d833dbe5d75f6ab208d4fb904280051ba6f8696), [`df01263`](https://github.com/Jerrylee2044/xy-code/commit/df012634965362680ac6169afa315b071d1f4d21), [`f3beb18`](https://github.com/Jerrylee2044/xy-code/commit/f3beb188c18664088d223e33b1d5c13e48954546), [`7ed0981`](https://github.com/Jerrylee2044/xy-code/commit/7ed09816db7ae7c7887badbed9206d68592c1650), [`6c6021b`](https://github.com/Jerrylee2044/xy-code/commit/6c6021b89e556277b9456ab92f8c52e85143178a), [`13b273f`](https://github.com/Jerrylee2044/xy-code/commit/13b273f487c2bbab214c77e1274a6846d7c7c8d0), [`f3beb18`](https://github.com/Jerrylee2044/xy-code/commit/f3beb188c18664088d223e33b1d5c13e48954546), [`31b168d`](https://github.com/Jerrylee2044/xy-code/commit/31b168d300f0a6386391e793154d2fe2d8d8609d), [`6214c0a`](https://github.com/Jerrylee2044/xy-code/commit/6214c0afa366225f4b0bf27a60688c7b977b7963), [`63ed5a8`](https://github.com/Jerrylee2044/xy-code/commit/63ed5a898fce429f14a74a36b372c0142c4039f7), [`4d21e4d`](https://github.com/Jerrylee2044/xy-code/commit/4d21e4d4d148c673864c23176a5b5cf544336fc9)]:
-  - @moonshot-ai/core@0.3.0
-  - @moonshot-ai/kimi-code-oauth@0.6.0
+  - @xy-code/core@0.3.0
+  - @xy-code/xy-code-oauth@0.6.0
 
 ## 0.6.3
 
@@ -182,7 +182,7 @@
 - [#5516](https://github.com/Jerrylee2044/xy-code/pull/5516) [`0a9c794`](https://github.com/Jerrylee2044/xy-code/commit/0a9c794c0dadf383b9f19955280be8d6c7e26421) Thanks [@sailist](https://github.com/sailist)! - Emit native tool unload messages only for dynamic tools whose schemas were declared by earlier system messages in the same request and have not been unloaded since, without rewriting persisted history.
 
 - Updated dependencies [[`4849d86`](https://github.com/Jerrylee2044/xy-code/commit/4849d86dcf1adddacef67b3fd539a0f22c44c246)]:
-  - @moonshot-ai/core@0.2.1
+  - @xy-code/core@0.2.1
 
 ## 0.6.2
 
@@ -231,7 +231,7 @@
 - [#5414](https://github.com/Jerrylee2044/xy-code/pull/5414) [`132c4e8`](https://github.com/Jerrylee2044/xy-code/commit/132c4e88b1d316a7d9a9b2f20df4d59a88061dc7) Thanks [@liruifengv](https://github.com/liruifengv)! - Unify how history is obtained within the agent scope.
 
 - Updated dependencies [[`132c4e8`](https://github.com/Jerrylee2044/xy-code/commit/132c4e88b1d316a7d9a9b2f20df4d59a88061dc7), [`132c4e8`](https://github.com/Jerrylee2044/xy-code/commit/132c4e88b1d316a7d9a9b2f20df4d59a88061dc7), [`132c4e8`](https://github.com/Jerrylee2044/xy-code/commit/132c4e88b1d316a7d9a9b2f20df4d59a88061dc7), [`132c4e8`](https://github.com/Jerrylee2044/xy-code/commit/132c4e88b1d316a7d9a9b2f20df4d59a88061dc7), [`132c4e8`](https://github.com/Jerrylee2044/xy-code/commit/132c4e88b1d316a7d9a9b2f20df4d59a88061dc7), [`132c4e8`](https://github.com/Jerrylee2044/xy-code/commit/132c4e88b1d316a7d9a9b2f20df4d59a88061dc7), [`132c4e8`](https://github.com/Jerrylee2044/xy-code/commit/132c4e88b1d316a7d9a9b2f20df4d59a88061dc7), [`132c4e8`](https://github.com/Jerrylee2044/xy-code/commit/132c4e88b1d316a7d9a9b2f20df4d59a88061dc7)]:
-  - @moonshot-ai/core@0.2.0
+  - @xy-code/core@0.2.0
 
 ## 0.6.1
 
@@ -242,7 +242,7 @@
 - [#5300](https://github.com/Jerrylee2044/xy-code/pull/5300) [`fce3af9`](https://github.com/Jerrylee2044/xy-code/commit/fce3af9e694a5a572699546ebe8e28ccf004ed88) Thanks [@Grapedge](https://github.com/Grapedge)! - Record model attribution for reply feedback and support cancellable multipart feedback uploads.
 
 - Updated dependencies [[`fce3af9`](https://github.com/Jerrylee2044/xy-code/commit/fce3af9e694a5a572699546ebe8e28ccf004ed88)]:
-  - @moonshot-ai/kimi-code-oauth@0.5.1
+  - @xy-code/xy-code-oauth@0.5.1
 
 ## 0.6.0
 
@@ -261,7 +261,7 @@
 ### Patch Changes
 
 - Updated dependencies [[`9f0693b`](https://github.com/Jerrylee2044/xy-code/commit/9f0693becb63a329cbf764325688448e76f40922)]:
-  - @moonshot-ai/kimi-code-oauth@0.5.0
+  - @xy-code/xy-code-oauth@0.5.0
 
 ## 0.5.0
 
@@ -302,7 +302,7 @@
 - [#2911](https://github.com/Jerrylee2044/xy-code/pull/2911) [`249d8fa`](https://github.com/Jerrylee2044/xy-code/commit/249d8faa3447427665185a900926d048213d2ac7) Thanks [@7Sageer](https://github.com/7Sageer)! - Normalize provider tool call ids at the LLM ingestion boundary (`ToolCallIdNormalizer` in `llmRequester`): self-hosted endpoints may renumber ids per response, and a repeated id corrupted every downstream keying — dropped tool results in context rebuild, `duplicate_tool_call_dropped` in the strict projector, merged transcript frames, misrouted approvals. The first occurrence passes through unchanged; later ones are rewritten to a readable `<id>__<n>` suffix, kept consistent between streamed deltas and the finalized message, logged for provenance, and rolled back when the attempt fails so projection retries re-stream under the same ids. Interaction ids are additionally minted engine-side (`approval_<uuid>` / `question_<uuid>` / `user_tool_<uuid>`) instead of deriving from the provider toolCallId.
 
 - Updated dependencies [[`6be2697`](https://github.com/Jerrylee2044/xy-code/commit/6be26978b123bacf1c5ebce52bbeb6f7b7ff0629), [`4a93f70`](https://github.com/Jerrylee2044/xy-code/commit/4a93f70aa2cf5f70a88b4f8eeb2e409aab2c8f59)]:
-  - @moonshot-ai/kimi-code-oauth@0.4.0
+  - @xy-code/xy-code-oauth@0.4.0
 
 ## 0.3.2
 
@@ -325,7 +325,7 @@
 ### Patch Changes
 
 - Updated dependencies [[`40172c7`](https://github.com/Jerrylee2044/xy-code/commit/40172c7ca96ca981b043b793588dd32e898979fa)]:
-  - @moonshot-ai/kimi-code-oauth@0.3.0
+  - @xy-code/xy-code-oauth@0.3.0
 
 ## 0.2.0
 
@@ -354,7 +354,7 @@
 - [#1735](https://github.com/Jerrylee2044/xy-code/pull/1735) [`ce0e3ce`](https://github.com/Jerrylee2044/xy-code/commit/ce0e3ceb04223bdaad8e8931bad46eff561055b6) Thanks [@7Sageer](https://github.com/7Sageer)! - Warn when a tool allow/deny list entry can never match any tool, for example a misspelled name (v2 engine only).
 
 - Updated dependencies [[`ce0e3ce`](https://github.com/Jerrylee2044/xy-code/commit/ce0e3ceb04223bdaad8e8931bad46eff561055b6), [`ce0e3ce`](https://github.com/Jerrylee2044/xy-code/commit/ce0e3ceb04223bdaad8e8931bad46eff561055b6), [`a3699dd`](https://github.com/Jerrylee2044/xy-code/commit/a3699dd6aa7b41efd3129a117007d195282379fd)]:
-  - @moonshot-ai/protocol@0.5.0
+  - @xy-code/protocol@0.5.0
 
 ## 0.1.2
 
@@ -367,7 +367,7 @@
 ### Patch Changes
 
 - Updated dependencies [[`44f3341`](https://github.com/Jerrylee2044/xy-code/commit/44f334191989183d21920f6867c405581347c748), [`44f3341`](https://github.com/Jerrylee2044/xy-code/commit/44f334191989183d21920f6867c405581347c748), [`44f3341`](https://github.com/Jerrylee2044/xy-code/commit/44f334191989183d21920f6867c405581347c748), [`44f3341`](https://github.com/Jerrylee2044/xy-code/commit/44f334191989183d21920f6867c405581347c748)]:
-  - @moonshot-ai/minidb@0.2.0
+  - @xy-code/minidb@0.2.0
 
 ## 0.1.0
 
@@ -428,4 +428,4 @@
 - [#1441](https://github.com/Jerrylee2044/xy-code/pull/1441) [`ceb158d`](https://github.com/Jerrylee2044/xy-code/commit/ceb158dc54586f254819edbc83c27e21dca1ecf6) Thanks [@sailist](https://github.com/sailist)! - Report `video_upload` telemetry for ReadMediaFile video uploads — outcome, byte size, mime type, duration, and model/protocol tags; a failing telemetry sink never affects the upload.
 
 - Updated dependencies [[`ceb158d`](https://github.com/Jerrylee2044/xy-code/commit/ceb158dc54586f254819edbc83c27e21dca1ecf6), [`0303b82`](https://github.com/Jerrylee2044/xy-code/commit/0303b82c3e691836163ecf906febfb6324c81d74)]:
-  - @moonshot-ai/protocol@0.4.0
+  - @xy-code/protocol@0.4.0

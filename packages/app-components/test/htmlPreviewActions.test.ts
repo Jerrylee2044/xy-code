@@ -1,19 +1,19 @@
 // @vitest-environment jsdom
 import { createApp, h, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { FetchTurnFileContentKey, OpenWithDefaultAppKey } from '@moonshot-ai/app-client/contracts';
-import { OpenHtmlFileInPanelKey } from '@moonshot-ai/app-core/contracts';
-import type { FileData, TurnFileChange } from '@moonshot-ai/app-core/client/types';
+import { createKimiI18n } from '@xy-code/app-i18n';
+import { FetchTurnFileContentKey, OpenWithDefaultAppKey } from '@xy-code/app-client/contracts';
+import { OpenHtmlFileInPanelKey } from '@xy-code/app-core/contracts';
+import type { FileData, TurnFileChange } from '@xy-code/app-core/client/types';
 import FilePreview from '../src/FilePreview.vue';
 import TurnDiffPanel from '../src/chat/TurnDiffPanel.vue';
 
-vi.mock('@moonshot-ai/app-markdown', () => ({
+vi.mock('@xy-code/app-markdown', () => ({
   Markdown: { template: '<div />' },
 }));
 
 const workspaceLocation = vi.hoisted(() => ({ local: { value: true } }));
-vi.mock('@moonshot-ai/app-client/stores', () => ({
+vi.mock('@xy-code/app-client/stores', () => ({
   useWarningsStore: () => ({ pushWarning: () => {} }),
   workspacesStore: () => ({ isLocalWorkspace: workspaceLocation.local.value }),
 }));

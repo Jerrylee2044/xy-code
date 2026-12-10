@@ -5,7 +5,7 @@ import type { Writable } from 'node:stream';
 import { join } from 'pathe';
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { deferred } from '@moonshot-ai/testkit/fixtures';
+import { deferred } from '@xy-code/testkit/fixtures';
 
 import { IAgentTaskService, type AgentTaskInfo } from '#/agent/task/task';
 import { AgentTaskService } from '#/agent/task/taskService';

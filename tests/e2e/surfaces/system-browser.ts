@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { delimiter, join } from 'node:path';
 
-import { powerShellBrowserStandIn, systemBrowserEnv } from '@moonshot-ai/testkit/fixtures';
+import { powerShellBrowserStandIn, systemBrowserEnv } from '@xy-code/testkit/fixtures';
 
 const SHELL_OPENERS: Readonly<Partial<Record<NodeJS.Platform, string>>> = { darwin: 'open', linux: 'xdg-open' };
 

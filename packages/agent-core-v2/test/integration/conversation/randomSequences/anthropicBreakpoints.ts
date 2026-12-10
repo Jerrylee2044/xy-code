@@ -1,4 +1,4 @@
-import type { FakeModel, PromptCacheEntry } from '@moonshot-ai/testkit/model';
+import type { FakeModel, PromptCacheEntry } from '@xy-code/testkit/model';
 
 export const LOOKBACK_BLOCKS = 20;
 

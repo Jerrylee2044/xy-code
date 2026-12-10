@@ -3,10 +3,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   resetKimiClientDeps,
   setKimiClientDeps, initClientApi, resetClientApi,
-} from '@moonshot-ai/app-client/client';
-import { createFakeKimiWebApi, createWorkspaceRig } from '@moonshot-ai/app-client/testing';
-import type { AppSession, SessionsPage } from '@moonshot-ai/app-core/api';
-import { sessionListStore, sessionsStore, setSessionListHooks } from '@moonshot-ai/app-client/stores';
+} from '@xy-code/app-client/client';
+import { createFakeKimiWebApi, createWorkspaceRig } from '@xy-code/app-client/testing';
+import type { AppSession, SessionsPage } from '@xy-code/app-core/api';
+import { sessionListStore, sessionsStore, setSessionListHooks } from '@xy-code/app-client/stores';
 
 
 beforeEach(() => {

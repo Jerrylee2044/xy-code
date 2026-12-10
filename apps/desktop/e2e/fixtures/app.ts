@@ -15,8 +15,8 @@ import {
   readNetworkViolations,
   removeDirectory,
   testEnv,
-} from '@moonshot-ai/testkit/fixtures';
-import { startFakeModel, type FakeModel } from '@moonshot-ai/testkit/model';
+} from '@xy-code/testkit/fixtures';
+import { startFakeModel, type FakeModel } from '@xy-code/testkit/model';
 
 import { connectBrowserAgent, type BrowserAgent } from './agent';
 import { startStubModel, stubModelConfig, type ModelRequest, type PermissionMode, type StubModel } from './model';

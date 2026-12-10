@@ -3,7 +3,7 @@ import type {
   ProcessTaskInfo,
   QuestionTaskInfo,
   SubagentTaskInfo,
-} from '@moonshot-ai/agent-core-v2/agent/task/types';
+} from '@xy-code/agent-core-v2/agent/task/types';
 
 export type BackgroundTaskStatus = AgentTaskStatus;
 

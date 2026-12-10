@@ -4,7 +4,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { delimiter, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-import { VirtualTerminal } from '@moonshot-ai/pi-tui/testing';
+import { VirtualTerminal } from '@xy-code/pi-tui/testing';
 import {
   killProcessTree,
   kimiCliCommand,
@@ -14,8 +14,8 @@ import {
   TIMEOUTS,
   until,
   WaitTimeoutError,
-} from '@moonshot-ai/testkit/fixtures';
-import { FAKE_PROVIDER_DEFAULTS } from '@moonshot-ai/testkit/model';
+} from '@xy-code/testkit/fixtures';
+import { FAKE_PROVIDER_DEFAULTS } from '@xy-code/testkit/model';
 import type { IPty } from 'node-pty';
 
 import {

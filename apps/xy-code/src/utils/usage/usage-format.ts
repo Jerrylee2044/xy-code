@@ -1,4 +1,4 @@
-import { type ManagedQuota, type ManagedQuotaEntry } from '@moonshot-ai/xy-code-oauth';
+import { type ManagedQuota, type ManagedQuotaEntry } from '@xy-code/xy-code-oauth';
 
 export function formatTokenCount(n: number): string {
   if (!Number.isFinite(n) || n < 0) return '0';

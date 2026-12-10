@@ -14,7 +14,7 @@
 
 ## 项目地图
 
-- `apps/xy-code`：CLI / TUI 应用，TUI 主路径通过 `@moonshot-ai/xy-code-sdk` 使用核心能力。
+- `apps/xy-code`：CLI / TUI 应用，TUI 主路径通过 `@xy-code/xy-code-sdk` 使用核心能力。
 - `apps/desktop`：Electron 桌面应用，与浏览器 Web UI 共用 `apps/desktop/src/renderer`；Web 产物在 CLI 构建时同步，见 `apps/xy-code/AGENTS.md`。
 - `apps/vis`、`apps/vis/server`、`apps/vis/web`：会话和回放的可视化调试工具。
 - `apps/vscode`：VS Code 扩展。
@@ -25,9 +25,9 @@
 - `packages/oauth`：Kimi OAuth 和托管认证工具。
 - `packages/telemetry`：共享的客户端遥测基础设施。
 - `packages/session-import`：把外部会话转换成一条用户消息的独立 Node.js 模块，不依赖引擎或 UI；调用方提供目标会话的附件目录和上下文预算。
-- `packages/kap-server`：XY Code 服务端，基于 `@moonshot-ai/agent-core-v2`，通过 REST（`/api/v1`）和 WebSocket（`/api/v1/ws`）对外提供 Kimi Agent Protocol（KAP），详见 `packages/kap-server/AGENTS.md` 和 `packages/kap-server/docs/kap.md`。内部反射 RPC 接口 `/api/v1/debug/*` 只在打开 `--debug-endpoints` 且服务绑定回环地址时启用，并要求 bearer 认证。
+- `packages/kap-server`：XY Code 服务端，基于 `@xy-code/agent-core-v2`，通过 REST（`/api/v1`）和 WebSocket（`/api/v1/ws`）对外提供 Kimi Agent Protocol（KAP），详见 `packages/kap-server/AGENTS.md` 和 `packages/kap-server/docs/kap.md`。内部反射 RPC 接口 `/api/v1/debug/*` 只在打开 `--debug-endpoints` 且服务绑定回环地址时启用，并要求 bearer 认证。
 - `packages/remote-control`：Kimi Remote Control 隧道客户端，把本机注册到中继并转发本地服务的流量，带全机范围的单实例锁；由 kap-server（`/api/v1/remote-control` 开关）和 CLI（`kimi web --remote-control`）使用。
-- `packages/klient`：客户端 SDK，以契约驱动的 agent-core-v2 门面，按子路径（`@moonshot-ai/klient/ipc|memory`）选择传输方式；e2e 测试套件也放在这里。
+- `packages/klient`：客户端 SDK，以契约驱动的 agent-core-v2 门面，按子路径（`@xy-code/klient/ipc|memory`）选择传输方式；e2e 测试套件也放在这里。
 - `packages/tree-sitter-bash`：纯 TypeScript 的 bash 解析器，只负责解析，不做安全判断；调用方必须把中止或 `hasError` 的语法树当作「无法分析」并降级处理，和 tree-sitter-bash 原版的差异见该包 README 的「Known differences from tree-sitter-bash」一节。
 - `packages/app-core`：桌面端和 Web 端共用的 KAP 客户端与会话逻辑。
 - `packages/app-client`：渲染端的状态、面板与 Vue 组合式函数。
@@ -54,7 +54,7 @@
 | lint 和仓库检查 | `pnpm lint` | 必须以 0 退出。它会运行注释检查、oxlint、agent-core-v2 的导入边界检查，以及 `scripts/checks/` 里的守卫、棘轮和说明文件检查。如果报错出现在你没碰过的代码里，先运行 `pnpm install` 再试：安装的依赖比 lockfile 旧时，类型感知规则会报出并不存在的错误 |
 | 单个项目的类型检查 | `pnpm exec tsc -p <目录>/tsconfig.json --noEmit` | CI 单独检查 CLI 和各包，`packages/app-*` 随桌面端由 `pnpm --filter xy-code-app run typecheck` 检查。`pnpm typecheck` 会先构建各库 |
 | 受影响的测试 | `pnpm exec vitest run --reporter=agent <文件或目录>` | 只输出失败。不要默认跑全量 |
-| pi-tui | `pnpm --filter @moonshot-ai/pi-tui test` | 用的是 `node --test` |
+| pi-tui | `pnpm --filter @xy-code/pi-tui test` | 用的是 `node --test` |
 
 - 修 bug 和做功能都按 [`tests/AGENTS.md`](tests/AGENTS.md)「测试放哪层」选层，并写进 PR 的 Tests 一节：修 bug 交修复前会失败的回归守卫，做功能交一条走正常路径的验收测试。选跨过实现代码、在依赖方看得到的边界上观察的最低一层；模块公开接口能复现时就测该接口，对引擎来说就是会话 RPC。`tests/e2e` 只放每个面各自实现的部分和宿主的接线，同一行为的其他触发方式放在能复现的最低一层。
 - 常规 PR 测试运行在 Linux；改到桌面端等路径时，`.github/workflows/desktop-ci.yml` 还在 Windows 上跑一组专项用例。Vitest 全量单测每晚随 E2E 夜跑在 main 上用 Windows 跑一遍，没通过就和 E2E 的失败发在同一张飞书卡片上。要在 Windows 上核对自己的分支，就手动触发 desktop-ci：`gh workflow run desktop-ci.yml --ref <分支> -f tests="<文件或目录>"`，不填 `tests` 时按 `shards` 分片跑全量。改动涉及路径、子进程、shell 或终端输入时，在 PR 里写明在哪些平台核对过、怎么核对的。
@@ -73,7 +73,7 @@
   - `pnpm-workspace.yaml` 用通配符（`packages/*`、`apps/*`），大多数包会自动加入；`flake.nix` 完全是手写的，遗漏都出在这里。
   - `flake.nix` 的 `workspacePaths` 漏了路径，Nix 构建的 `src` 文件集会静默丢掉这些文件。
   - `flake.nix` 的 `workspaceNames` 漏了名字，`pnpmConfigHook` 会失败，因为这个工作区的依赖不会被拉取。
-- `scripts/check-nix-workspace.mjs` 只校验 `@moonshot-ai/xy-code` 的传递依赖闭包。即使检查通过，也要手动核对闭包外的包。
+- `scripts/check-nix-workspace.mjs` 只校验 `@xy-code/xy-code` 的传递依赖闭包。即使检查通过，也要手动核对闭包外的包。
 
 ## 通用编码规则
 

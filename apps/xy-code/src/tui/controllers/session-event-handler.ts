@@ -1,4 +1,4 @@
-import type { Component, Focusable } from '@moonshot-ai/pi-tui';
+import type { Component, Focusable } from '@xy-code/pi-tui';
 import type {
   AgentStatusUpdatedEvent,
   AssistantDeltaEvent,
@@ -31,7 +31,7 @@ import type {
   TurnStepStartedEvent,
   TurnStepStreamResetEvent,
   WarningEvent,
-} from '@moonshot-ai/xy-code-sdk';
+} from '@xy-code/xy-code-sdk';
 
 import { MoonLoader } from '../components/chrome/moon-loader';
 import { buildGoalMarker } from '../components/messages/goal-markers';
@@ -43,7 +43,7 @@ import {
 import {
   BUSINESS_MEMBERSHIP_REVOKED_MESSAGE,
   isBusinessMembershipRevokedCode,
-} from '@moonshot-ai/xy-code-sdk/lite';
+} from '@xy-code/xy-code-sdk/lite';
 
 import {
   OAUTH_LOGIN_REQUIRED_CODE,

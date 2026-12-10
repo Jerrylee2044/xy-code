@@ -1,9 +1,9 @@
 import * as posixPath from 'node:path/posix';
 import { Readable } from 'node:stream';
 
-import type { ModelCapability, LlmFiles } from '@moonshot-ai/core/llm/request';
-import type { ContentPart } from '@moonshot-ai/core/llm/message';
-import { mediaUrlOf } from '@moonshot-ai/core/llm/protocol/kit/media';
+import type { ModelCapability, LlmFiles } from '@xy-code/core/llm/request';
+import type { ContentPart } from '@xy-code/core/llm/message';
+import { mediaUrlOf } from '@xy-code/core/llm/protocol/kit/media';
 import { Jimp } from 'jimp';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 

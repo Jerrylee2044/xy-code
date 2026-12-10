@@ -2,7 +2,7 @@ import {
   BUDGET_THINKING_EFFORTS,
   matchKnownAnthropicModelProfile,
   matchUnknownClaudeProfile,
-} from '@moonshot-ai/core/llm/builtin/protocol/anthropic/legalize';
+} from '@xy-code/core/llm/builtin/protocol/anthropic/legalize';
 
 import type { ModelAlias, ProviderType } from './schema';
 

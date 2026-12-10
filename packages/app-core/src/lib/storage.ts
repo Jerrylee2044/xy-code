@@ -1,5 +1,5 @@
 
-import { UI_PREFERENCE_KEYS, type UiPreferenceKey } from '@moonshot-ai/xy-code-product/ui-preferences';
+import { UI_PREFERENCE_KEYS, type UiPreferenceKey } from '@xy-code/xy-code-product/ui-preferences';
 
 import type { WorkspaceSortMode } from './workspaceOrder';
 import { workspaceRootKey } from './rootKey';

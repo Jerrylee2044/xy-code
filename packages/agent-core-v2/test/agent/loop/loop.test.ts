@@ -1,15 +1,15 @@
 import { getMaxListeners } from 'node:events';
 import { Readable } from 'node:stream';
 
-import { createUserMessage } from '@moonshot-ai/core/llm/message';
-import type { LlmRequest } from '@moonshot-ai/core/llm/request';
-import type { LlmOutcome, LlmRunEvent } from '@moonshot-ai/core/llm/response';
-import { contentsOf } from '@moonshot-ai/core/llm/requester';
-import type { Loop, LoopEmitted } from '@moonshot-ai/core/loop/index';
+import { createUserMessage } from '@xy-code/core/llm/message';
+import type { LlmRequest } from '@xy-code/core/llm/request';
+import type { LlmOutcome, LlmRunEvent } from '@xy-code/core/llm/response';
+import { contentsOf } from '@xy-code/core/llm/requester';
+import type { Loop, LoopEmitted } from '@xy-code/core/loop/index';
 import { CoreLoopEvent, lastUserMessage, onCoreTurnLifecycle } from '#/agent/loop/coreLoopEvent';
 import { subscribeLegacyTurnEvents, type ProjectedTurnEvent } from '#/agent/loop/legacyTurnEventProjector';
-import type { LlmPolicy } from '@moonshot-ai/core/llm/policy/policy';
-import type { LlmRecovery, LlmRecoveryRecord } from '@moonshot-ai/core/llm/policy/recovery';
+import type { LlmPolicy } from '@xy-code/core/llm/policy/policy';
+import type { LlmRecovery, LlmRecoveryRecord } from '@xy-code/core/llm/policy/recovery';
 import {
   call,
   disconnect,
@@ -26,7 +26,7 @@ import {
   type ModelRequest,
   type ReplyStep,
   type StepFactory,
-} from '@moonshot-ai/testkit/model';
+} from '@xy-code/testkit/model';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { IDisposable } from '#/_base/di/lifecycle';

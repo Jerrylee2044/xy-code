@@ -5,15 +5,15 @@ import {
   type CatalogModel,
   type ModelAlias,
   type ThinkingEffort,
-} from '@moonshot-ai/xy-code-sdk/lite';
+} from '@xy-code/xy-code-sdk/lite';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-import { capabilitiesForModel } from '@moonshot-ai/xy-code-oauth';
+import { capabilitiesForModel } from '@xy-code/xy-code-oauth';
 import type {
   ManagedXYCodeModelInfo,
   OpenPlatformDefinition,
-} from '@moonshot-ai/xy-code-oauth';
+} from '@xy-code/xy-code-oauth';
 
 import { ApiKeyInputDialogComponent, type ApiKeyInputResult } from '../components/dialogs/api-key-input-dialog';
 import {

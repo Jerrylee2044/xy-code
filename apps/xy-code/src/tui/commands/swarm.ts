@@ -1,4 +1,4 @@
-import type { PermissionMode } from '@moonshot-ai/xy-code-sdk';
+import type { PermissionMode } from '@xy-code/xy-code-sdk';
 
 import {
   SwarmStartPermissionPromptComponent,

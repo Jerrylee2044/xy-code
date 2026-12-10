@@ -7,8 +7,8 @@ import {
   MAIN_AGENT_ID,
   type IAgentScopeHandle,
   type UsageStatus,
-} from '@moonshot-ai/agent-core-v2';
-import { IProviderCatalogService } from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
+} from '@xy-code/agent-core-v2';
+import { IProviderCatalogService } from '@xy-code/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
 
 export interface LegacyStatusSnapshot {
   readonly usage?: UsageStatus;

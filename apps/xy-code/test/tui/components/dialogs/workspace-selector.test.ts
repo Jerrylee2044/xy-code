@@ -1,5 +1,5 @@
-import type { ManagedWorkspace } from '@moonshot-ai/xy-code-sdk';
-import type { TuiMouseEvent } from '@moonshot-ai/pi-tui';
+import type { ManagedWorkspace } from '@xy-code/xy-code-sdk';
+import type { TuiMouseEvent } from '@xy-code/pi-tui';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { WorkspaceSelectorComponent } from '#/tui/components/dialogs/workspace-selector';

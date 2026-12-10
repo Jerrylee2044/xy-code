@@ -1,4 +1,4 @@
-import { OPEN_PLATFORMS } from '@moonshot-ai/xy-code-oauth';
+import { OPEN_PLATFORMS } from '@xy-code/xy-code-oauth';
 
 import { XY_CODE_GLOBAL_PLATFORM_VALUE } from '#/utils/region';
 

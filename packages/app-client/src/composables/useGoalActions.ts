@@ -1,5 +1,5 @@
-import { GOAL_OBJECTIVE_MAX_LENGTH, isDaemonApiError } from '@moonshot-ai/app-core/api';
-import type { Translator } from '@moonshot-ai/app-core/contracts';
+import { GOAL_OBJECTIVE_MAX_LENGTH, isDaemonApiError } from '@xy-code/app-core/api';
+import type { Translator } from '@xy-code/app-core/contracts';
 import { getClientApi } from '../client/api';
 import type { PromptEnvelope, PromptEnvelopeContent } from '../client/types';
 import { composerDisplayText } from '../lib/browserReferenceSubmission';

@@ -1,46 +1,46 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useKimiWebClient } from '@moonshot-ai/app-client/client';
+import { useKimiWebClient } from '@xy-code/app-client/client';
 import type { AppSession } from '../../api/types';
 import { serverEndpointLabel } from '../../api/config';
-import { useDialogFocus } from '@moonshot-ai/app-components';
-import { useConfirmDialog } from '@moonshot-ai/app-client/composables';
+import { useDialogFocus } from '@xy-code/app-components';
+import { useConfirmDialog } from '@xy-code/app-client/composables';
 import LanguageSwitcher from './LanguageSwitcher.vue';
 import DeepSeekAccountCard from './DeepSeekAccountCard.vue';
-import { BrowserTabTitleSetting, FontSettingsPage, FontSettingsRow, GlobalAgentsMdSetting, useSettingsSubpage } from '@moonshot-ai/app-components';
-import type { FontTarget } from '@moonshot-ai/app-core/composables';
+import { BrowserTabTitleSetting, FontSettingsPage, FontSettingsRow, GlobalAgentsMdSetting, useSettingsSubpage } from '@xy-code/app-components';
+import type { FontTarget } from '@xy-code/app-core/composables';
 import ShortcutsPanel from './ShortcutsPanel.vue';
 import type { ShortcutActionId } from '../../../shared/action-ids';
-import { usePlugins } from '@moonshot-ai/app-client/composables';
-import { PluginsPanel, ProvidersPanel, HostsPanel, WorktreesPanel } from '@moonshot-ai/app-components';
+import { usePlugins } from '@xy-code/app-client/composables';
+import { PluginsPanel, ProvidersPanel, HostsPanel, WorktreesPanel } from '@xy-code/app-components';
 import { canOpenInNative, listNativeOpenInApps, openInAppIcon, openTextFileInNative } from '../../lib/nativeOpenIn';
 import { canPickWorkspaceDirectory, pickNativeFile } from '../../lib/nativeWorkspacePicker';
-import { saveDefaultOpenInTarget, useDefaultOpenInTarget } from '@moonshot-ai/app-components';
+import { saveDefaultOpenInTarget, useDefaultOpenInTarget } from '@xy-code/app-components';
 import { canSetDockIconChoice, useDockIconChoice, type DockIconChoice } from '../../lib/dockIconChoice';
 import {
   buildSecondaryModelPatch,
   logWarn,
   nativePath,
   workspaceRootKey,
-} from '@moonshot-ai/app-core/lib';
+} from '@xy-code/app-core/lib';
 import { track } from '../../lib/track';
 import DockIconPicker from './DockIconPicker.vue';
 import BrowserSettingsTab from '../browser/BrowserSettingsTab.vue';
-import { copyTextToClipboard, hasDesktopBridge, isLinuxDesktop, isMacosDesktop, prefersNativeTitleBar, providerDisplayName } from '@moonshot-ai/app-core/lib';
-import { useContextInspector, useSessionMentions, useSidebarTabs } from '@moonshot-ai/app-core/composables';
-import { configStore, hostsStore, workspacesStore, modelsStore } from '@moonshot-ai/app-client/stores';
-import { useActivityRunFolding, useInlineSlashTrigger, usePasteImageAutoMention, useRunningSendMode, useTurnFolding, type RunningSendMode, type SettingsHighlightKey } from '@moonshot-ai/app-client';
+import { copyTextToClipboard, hasDesktopBridge, isLinuxDesktop, isMacosDesktop, prefersNativeTitleBar, providerDisplayName } from '@xy-code/app-core/lib';
+import { useContextInspector, useSessionMentions, useSidebarTabs } from '@xy-code/app-core/composables';
+import { configStore, hostsStore, workspacesStore, modelsStore } from '@xy-code/app-client/stores';
+import { useActivityRunFolding, useInlineSlashTrigger, usePasteImageAutoMention, useRunningSendMode, useTurnFolding, type RunningSendMode, type SettingsHighlightKey } from '@xy-code/app-client';
 import { useVibrancy } from '../../composables/useVibrancy';
 import { usePreventSystemSleep } from '../../composables/usePreventSystemSleep';
 import { useTerminalScreenReader } from '../../composables/useTerminalScreenReader';
 import { isSleepPreventionMode } from '../../../shared/prevent-sleep';
-import { downloadTraceLog, isTraceEnabled, setTraceEnabled } from '@moonshot-ai/app-client/trace';
-import { useUpdateStatus, type UpdateCheckResult } from '@moonshot-ai/app-client/composables';
-import type { ColorScheme, FontScale } from '@moonshot-ai/app-client/client';
+import { downloadTraceLog, isTraceEnabled, setTraceEnabled } from '@xy-code/app-client/trace';
+import { useUpdateStatus, type UpdateCheckResult } from '@xy-code/app-client/composables';
+import type { ColorScheme, FontScale } from '@xy-code/app-client/client';
 import type { AppConfig, AppModel, ManagedQuotaResult, ManagedUserInfo } from '../../api/types';
-import { SecondaryModelPicker } from '@moonshot-ai/app-components';
-import { Button, Dialog, Icon, IconButton, SegmentedControl, Select, Switch, Tooltip } from '@moonshot-ai/app-ui';
+import { SecondaryModelPicker } from '@xy-code/app-components';
+import { Button, Dialog, Icon, IconButton, SegmentedControl, Select, Switch, Tooltip } from '@xy-code/app-ui';
 import type { BrowserSettingsSection } from '../../../shared/browser-data';
 import {
   visibleSettingsTabs,
@@ -1609,7 +1609,7 @@ defineExpose({ confirmDiscard });
   </Dialog>
 </template>
 
-<style scoped src="@moonshot-ai/app-components/settings-common.css"></style>
+<style scoped src="@xy-code/app-components/settings-common.css"></style>
 
 <style scoped>
 .sd {

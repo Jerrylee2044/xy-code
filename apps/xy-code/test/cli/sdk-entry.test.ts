@@ -1,11 +1,11 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 
-import * as lite from '@moonshot-ai/xy-code-sdk/lite';
+import * as lite from '@xy-code/xy-code-sdk/lite';
 import { expect, it } from 'vitest';
 
 const srcRoot = resolve(import.meta.dirname, '..', '..', 'src');
-const MAIN_ENTRY_STATEMENT = /^(import|export)\s+(type\s+)?([^;]*?)\s+from\s+'@moonshot-ai\/xy-code-sdk';/gm;
+const MAIN_ENTRY_STATEMENT = /^(import|export)\s+(type\s+)?([^;]*?)\s+from\s+'@xy-code\/xy-code-sdk';/gm;
 
 function sourceFiles(directory: string): string[] {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {

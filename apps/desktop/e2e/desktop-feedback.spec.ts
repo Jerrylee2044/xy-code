@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { held, say } from '@moonshot-ai/testkit/model';
+import { held, say } from '@xy-code/testkit/model';
 
 import { expect, testWithProvider, type DesktopApp } from './fixtures/app';
 import { captureClipboardWrites } from './fixtures/clipboard';

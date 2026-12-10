@@ -4,7 +4,7 @@ import { resolve, join } from "node:path";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const FLAKE_NIX = join(ROOT, "flake.nix");
-const START_PKG = "@moonshot-ai/xy-code";
+const START_PKG = "@xy-code/xy-code";
 
 function getWorkspaceGlobs() {
   const yamlPath = join(ROOT, "pnpm-workspace.yaml");

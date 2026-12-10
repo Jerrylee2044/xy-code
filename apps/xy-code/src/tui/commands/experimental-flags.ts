@@ -1,4 +1,4 @@
-import type { ExperimentalFeatureState, ExperimentalFlagMap } from '@moonshot-ai/xy-code-sdk';
+import type { ExperimentalFeatureState, ExperimentalFlagMap } from '@xy-code/xy-code-sdk';
 
 import { experimentalFeatureMap } from '#/utils/experimental-features';
 

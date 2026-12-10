@@ -1,9 +1,9 @@
 import PhotoSwipe, { type Bounds } from 'photoswipe';
 import 'photoswipe/style.css';
 import './mediaPreview.css';
-import { openDialogCount } from '@moonshot-ai/app-ui';
-import type { KimiWebApi } from '@moonshot-ai/app-core/api';
-import type { ToolMedia } from '@moonshot-ai/app-core/client';
+import { openDialogCount } from '@xy-code/app-ui';
+import type { KimiWebApi } from '@xy-code/app-core/api';
+import type { ToolMedia } from '@xy-code/app-core/client';
 
 export interface ImagePreviewLabels {
   prev?: string;

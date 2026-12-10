@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { TIMEOUTS } from '@moonshot-ai/testkit/fixtures';
+import { TIMEOUTS } from '@xy-code/testkit/fixtures';
 import type { BrowserContext, Page } from '@playwright/test';
 
 import type { ApprovalExpectation, ApproveOptions, CustomProvider, Diagnostic, FeedbackOptions, Frame, GitChanges, GoalAction, GoalState, KimiAccount, PermissionMode, PlanModeState, ReopenState, ReplyFeedback, ReplyRating, SessionBadge, SurfaceDriver, TaskExpectation, TodoItem, ToolExpectation, TurnChanges } from '../support/verbs';

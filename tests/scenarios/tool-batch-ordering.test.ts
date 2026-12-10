@@ -4,8 +4,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 
-import type { KapFrame, KapSocket } from '@moonshot-ai/testkit/kap';
-import { bash, edit, read, reply, say, write } from '@moonshot-ai/testkit/model';
+import type { KapFrame, KapSocket } from '@xy-code/testkit/kap';
+import { bash, edit, read, reply, say, write } from '@xy-code/testkit/model';
 import { describe, expect, test as base } from 'vitest';
 
 import { scenarioFixtures, type ScenarioFixtures } from './support/scenario';

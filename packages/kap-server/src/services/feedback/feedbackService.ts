@@ -12,20 +12,20 @@ import {
   MAIN_AGENT_ID,
   type FeedbackAttachmentUploadEvent,
   type Scope,
-} from '@moonshot-ai/agent-core-v2';
-import { IProviderCatalogService } from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
+} from '@xy-code/agent-core-v2';
+import { IProviderCatalogService } from '@xy-code/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
 import {
   createProxyDispatcher,
   isProxyConfigured,
   onDispatcherProxyUsed,
   onGlobalProxyUsed,
-} from '@moonshot-ai/agent-core-v2/_base/utils/proxy';
+} from '@xy-code/agent-core-v2/_base/utils/proxy';
 import {
   uploadArchive,
   UploadPartHttpError,
   UploadPartMissingEtagError,
   UploadPartTimeoutError,
-} from '@moonshot-ai/agent-core-v2/features/feedback/upload';
+} from '@xy-code/agent-core-v2/features/feedback/upload';
 import {
   FEEDBACK_COMPLETE_TIMEOUT_MS,
   FEEDBACK_PRESIGN_TIMEOUT_MS,
@@ -42,7 +42,7 @@ import {
   type FetchSubmitFeedbackError,
   type ManagedKimiOAuthRef,
   type SubmitFeedbackBody,
-} from '@moonshot-ai/xy-code-oauth';
+} from '@xy-code/xy-code-oauth';
 import type { z } from 'zod';
 
 import { ErrorCode, type ErrorCode as FeedbackErrorCode } from '../../protocol/error-codes';

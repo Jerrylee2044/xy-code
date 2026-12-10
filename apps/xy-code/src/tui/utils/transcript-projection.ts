@@ -1,4 +1,4 @@
-import type { Component } from '@moonshot-ai/pi-tui';
+import type { Component } from '@xy-code/pi-tui';
 
 import { DENSITY, transcriptGroupingActive, type TranscriptPresentationOptions } from '#/tui/config';
 import type { LogicalTranscriptItem, TranscriptItem } from '#/tui/utils/transcript-items';

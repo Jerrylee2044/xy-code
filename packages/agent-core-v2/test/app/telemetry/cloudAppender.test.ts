@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { resolveKimiRegionDetailed } from '@moonshot-ai/xy-code-oauth';
+import { resolveKimiRegionDetailed } from '@xy-code/xy-code-oauth';
 
 import {
   resetUnexpectedErrorHandler,

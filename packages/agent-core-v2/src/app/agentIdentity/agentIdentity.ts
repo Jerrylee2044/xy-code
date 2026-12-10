@@ -1,4 +1,4 @@
-import { replaceUserAgentProduct } from '@moonshot-ai/xy-code-oauth';
+import { replaceUserAgentProduct } from '@xy-code/xy-code-oauth';
 
 import { createDecorator, type ServiceIdentifier } from '#/_base/di/instantiation';
 

@@ -7,8 +7,8 @@ import {
   type Focusable,
   type TuiMouseEvent,
   type TuiMouseEventResult,
-} from '@moonshot-ai/pi-tui';
-import type { WorkspaceTrustInfo } from '@moonshot-ai/xy-code-sdk';
+} from '@xy-code/pi-tui';
+import type { WorkspaceTrustInfo } from '@xy-code/xy-code-sdk';
 
 import { SELECT_POINTER } from '#/tui/constant/symbols';
 import { currentTheme, type ColorToken } from '#/tui/theme';

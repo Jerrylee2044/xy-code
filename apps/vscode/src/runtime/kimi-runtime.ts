@@ -1,7 +1,7 @@
 import {
   activeBusinessWorkspaceName,
   type ManagedAccountProfile,
-} from "@moonshot-ai/xy-code-oauth";
+} from "@xy-code/xy-code-oauth";
 import {
   createKimiHarness,
   type ClientKind,
@@ -9,8 +9,8 @@ import {
   type Session,
   type SessionSummary,
   type ThinkingEffort,
-} from "@moonshot-ai/xy-code-sdk";
-import { flushTelemetry, setTelemetryContext, track, withTelemetryContext } from "@moonshot-ai/kimi-telemetry";
+} from "@xy-code/xy-code-sdk";
+import { flushTelemetry, setTelemetryContext, track, withTelemetryContext } from "@xy-code/telemetry";
 
 import { Events } from "../../shared/bridge";
 import { formatBusinessMembershipRevokedMessage } from "../../shared/errors";

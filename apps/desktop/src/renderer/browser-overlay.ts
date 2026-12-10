@@ -1,9 +1,9 @@
 import { createApp } from 'vue';
-import { useAppearance, useFontPrefs } from '@moonshot-ai/app-core';
-import { STORAGE_KEYS } from '@moonshot-ai/app-core/lib';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
-import { createKimiI18n, detect } from '@moonshot-ai/app-i18n';
-import { getIcon, type IconName } from '@moonshot-ai/app-ui/icons';
+import { useAppearance, useFontPrefs } from '@xy-code/app-core';
+import { STORAGE_KEYS } from '@xy-code/app-core/lib';
+import { IconResolverKey } from '@xy-code/app-ui';
+import { createKimiI18n, detect } from '@xy-code/app-i18n';
+import { getIcon, type IconName } from '@xy-code/app-ui/icons';
 import BrowserOverlayMenu from './components/browser-overlay/BrowserOverlayMenu.vue';
 import './style.css';
 

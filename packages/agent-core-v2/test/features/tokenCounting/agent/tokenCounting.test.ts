@@ -1,4 +1,4 @@
-import { call, say, withUsage, type UsageSpec } from '@moonshot-ai/testkit/model';
+import { call, say, withUsage, type UsageSpec } from '@xy-code/testkit/model';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import {
@@ -6,7 +6,7 @@ import {
   IAgentToolRegistryService,
   type ExecutableTool,
 } from '#/index';
-import type { TurnOutcome } from '@moonshot-ai/core/loop/index';
+import type { TurnOutcome } from '@xy-code/core/loop/index';
 
 import { appendContext, compactContext } from '../../../agent/contextMemory/stubs';
 import { CoreLoopEvent } from '#/agent/loop/coreLoopEvent';
@@ -24,7 +24,7 @@ import {
 } from '#/features/tokenCounting/agent/tokenCountingOps';
 import { TokenCountingAgentModelDefinition } from '#/features/tokenCounting/session/tokenCountingAgentModel';
 import { estimateTokensForMessages } from '#/features/tokenCounting/session/tokens';
-import { grandTotal, type TokenUsage } from '@moonshot-ai/core/llm/usage';
+import { grandTotal, type TokenUsage } from '@xy-code/core/llm/usage';
 import { IWireService } from '#/wire/wire';
 
 import {

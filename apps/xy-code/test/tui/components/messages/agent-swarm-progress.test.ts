@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { visibleWidth } from '@moonshot-ai/pi-tui';
+import { visibleWidth } from '@xy-code/pi-tui';
 import chalk from 'chalk';
 
 import {

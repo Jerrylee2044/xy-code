@@ -9,14 +9,14 @@ import {
   MenuItem,
   Switch,
   menuNavigationIndex,
-} from '@moonshot-ai/app-ui';
+} from '@xy-code/app-ui';
 import {
   pluginRowShowsInstall,
   usePlugins,
   useMcpAuthorization,
   type PluginRowAction,
   type PluginViewModel,
-} from '@moonshot-ai/app-client/composables';
+} from '@xy-code/app-client/composables';
 import { useAnchoredMenu } from '../composables/useAnchoredMenu';
 import ConfirmDialog from '../dialogs/ConfirmDialog.vue';
 

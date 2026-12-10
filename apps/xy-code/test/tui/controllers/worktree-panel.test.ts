@@ -1,6 +1,6 @@
-import type { KimiWorktree, WorktreeListing, WorktreeRemovalCheck } from '@moonshot-ai/xy-code-sdk';
-import { ErrorCodes, KimiError } from '@moonshot-ai/xy-code-sdk/lite';
-import type { Component, Focusable } from '@moonshot-ai/pi-tui';
+import type { KimiWorktree, WorktreeListing, WorktreeRemovalCheck } from '@xy-code/xy-code-sdk';
+import { ErrorCodes, KimiError } from '@xy-code/xy-code-sdk/lite';
+import type { Component, Focusable } from '@xy-code/pi-tui';
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
 
 import { WorktreePanelController, type WorktreePanelHost } from '#/tui/controllers/worktree-panel';

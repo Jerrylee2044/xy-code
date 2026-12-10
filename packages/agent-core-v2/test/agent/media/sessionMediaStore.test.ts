@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promis
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Readable } from 'node:stream';
-import { slashPathOf } from '@moonshot-ai/testkit/fixtures';
+import { slashPathOf } from '@xy-code/testkit/fixtures';
 import { Jimp } from 'jimp';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -14,11 +14,11 @@ import { SessionMediaStoreService } from '#/agent/media/sessionMediaStoreService
 import { mcpResultToExecutableOutput } from '#/agent/mcp/output';
 import { detectFileType, sniffImageDimensions } from '#/agent/media/file-type';
 import { renderToolResultForModel } from '#/agent/contextMemory/toolResultRender';
-import { lowerMessage as lowerOpenAI } from '@moonshot-ai/core/llm/builtin/protocol/openai/lower';
-import { lowerMessage as lowerAnthropic } from '@moonshot-ai/core/llm/builtin/protocol/anthropic/lower';
-import { providerImagePolicy } from '@moonshot-ai/core/llm/protocol/kit/media';
-import type { Message, ToolMessage } from '@moonshot-ai/core/llm/message';
-import { degradeLeadingMediaParts } from '@moonshot-ai/core/llm/builtin/policy/media-degrade';
+import { lowerMessage as lowerOpenAI } from '@xy-code/core/llm/builtin/protocol/openai/lower';
+import { lowerMessage as lowerAnthropic } from '@xy-code/core/llm/builtin/protocol/anthropic/lower';
+import { providerImagePolicy } from '@xy-code/core/llm/protocol/kit/media';
+import type { Message, ToolMessage } from '@xy-code/core/llm/message';
+import { degradeLeadingMediaParts } from '@xy-code/core/llm/builtin/policy/media-degrade';
 import { parseDaemonFileUrl } from '#/agent/media/mediaRef';
 import { JsonAtomicDocumentStore } from '#/persistence/backends/node-fs/atomicDocumentStore';
 import { FileStorageService } from '#/persistence/backends/node-fs/fileStorageService';

@@ -1,6 +1,6 @@
 import type { ComputedRef } from 'vue';
-import type { AppSession } from '@moonshot-ai/app-core/api';
-import type { ActivityState } from '@moonshot-ai/app-core/client/types';
+import type { AppSession } from '@xy-code/app-core/api';
+import type { ActivityState } from '@xy-code/app-core/client/types';
 import { t } from '../client/deps';
 import { getDraftPromotion } from '../client/draftPromotion';
 import { createWorkspaceBoot } from '../client/boot';

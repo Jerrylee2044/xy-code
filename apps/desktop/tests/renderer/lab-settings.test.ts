@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createFakeKimiWebApi } from '@moonshot-ai/app-client/testing';
+import { createFakeKimiWebApi } from '@xy-code/app-client/testing';
 import { createApp, defineComponent, h, nextTick, type App } from 'vue';
-import { STORAGE_KEYS } from '@moonshot-ai/app-core/lib';
-import { useConfirmDialog } from '@moonshot-ai/app-client/composables';
-import { ConfirmDialogHost } from '@moonshot-ai/app-components';
+import { STORAGE_KEYS } from '@xy-code/app-core/lib';
+import { useConfirmDialog } from '@xy-code/app-client/composables';
+import { ConfirmDialogHost } from '@xy-code/app-components';
 
-vi.mock('@moonshot-ai/app-markdown', () => ({
+vi.mock('@xy-code/app-markdown', () => ({
   Markdown: defineComponent({ render: () => h('div') }),
   HistoryImageCacheKey: Symbol('HistoryImageCache'),
   createHistoryImageCache: () => ({}),
@@ -20,9 +20,9 @@ afterEach(async () => {
   app = null;
   document.body.innerHTML = '';
   localStorage.clear();
-  const { configStore } = await import('@moonshot-ai/app-client/stores');
+  const { configStore } = await import('@xy-code/app-client/stores');
   configStore().resetConfig();
-  const { resetClientApi, resetKimiClientDeps } = await import('@moonshot-ai/app-client/client');
+  const { resetClientApi, resetKimiClientDeps } = await import('@xy-code/app-client/client');
   resetClientApi();
   resetKimiClientDeps();
 });
@@ -40,11 +40,11 @@ describe('SettingsDialog Lab two-tier layout', () => {
     const setConfig = vi.fn().mockResolvedValue({ providers: {} });
     const getMeta = vi.fn().mockResolvedValue(null);
 
-    const { IconResolverKey } = await import('@moonshot-ai/app-ui');
-    const { KimiI18nKey } = await import('@moonshot-ai/app-i18n');
-    const { initClientApi, setKimiClientDeps } = await import('@moonshot-ai/app-client/client');
-    const { useContextInspector, useSidebarTabs } = await import('@moonshot-ai/app-core/composables');
-    const { clientPinia, configStore } = await import('@moonshot-ai/app-client/stores');
+    const { IconResolverKey } = await import('@xy-code/app-ui');
+    const { KimiI18nKey } = await import('@xy-code/app-i18n');
+    const { initClientApi, setKimiClientDeps } = await import('@xy-code/app-client/client');
+    const { useContextInspector, useSidebarTabs } = await import('@xy-code/app-core/composables');
+    const { clientPinia, configStore } = await import('@xy-code/app-client/stores');
     const { default: i18n } = await import('../../src/renderer/i18n');
     const { default: SettingsDialog } = await import(
       '../../src/renderer/components/settings/SettingsDialog.vue'

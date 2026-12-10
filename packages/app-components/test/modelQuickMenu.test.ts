@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, reactive, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { AppModel } from '@moonshot-ai/app-core/api';
-import type { QuickModelMenuAction, QuickModelMenuPayload } from '@moonshot-ai/app-core/quick-model-menu';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
-import { getIcon, type IconName } from '@moonshot-ai/app-ui/icons';
+import type { AppModel } from '@xy-code/app-core/api';
+import type { QuickModelMenuAction, QuickModelMenuPayload } from '@xy-code/app-core/quick-model-menu';
+import { createKimiI18n } from '@xy-code/app-i18n';
+import { IconResolverKey } from '@xy-code/app-ui';
+import { getIcon, type IconName } from '@xy-code/app-ui/icons';
 import ModelQuickMenu from '../src/composer/ModelQuickMenu.vue';
 
 const kimiModels: AppModel[] = [

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { SelectionActionPayload } from '@moonshot-ai/app-client/lib';
+import type { SelectionActionPayload } from '@xy-code/app-client/lib';
 import TerminalView from './TerminalView.vue';
 
 defineOptions({ name: 'PanelTermTab' });

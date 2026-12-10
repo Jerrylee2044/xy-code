@@ -3,7 +3,7 @@ import {
   SELECTION_QUOTE_ENABLED,
   type SelectionActionPayload,
   type SelectionQuoteAnchor,
-} from '@moonshot-ai/app-client/lib';
+} from '@xy-code/app-client/lib';
 
 export interface XtermSelectionSource {
   getSelection(): string;

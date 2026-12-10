@@ -1,7 +1,7 @@
 import { stripVTControlCharacters } from 'node:util';
 
-import { ErrorCodes, KimiError, type WorktreeRemovalCheck } from '@moonshot-ai/xy-code-sdk/lite';
-import type { Component, Focusable } from '@moonshot-ai/pi-tui';
+import { ErrorCodes, KimiError, type WorktreeRemovalCheck } from '@xy-code/xy-code-sdk/lite';
+import type { Component, Focusable } from '@xy-code/pi-tui';
 import { beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 
 import {

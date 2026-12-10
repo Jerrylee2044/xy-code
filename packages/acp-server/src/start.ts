@@ -26,9 +26,9 @@ import {
   type Scope,
   type ScopeSeed,
   sessionMediaOriginalsDir,
-} from '@moonshot-ai/agent-core-v2';
-import type { Klient } from '@moonshot-ai/klient';
-import { createKlient } from '@moonshot-ai/klient/memory';
+} from '@xy-code/agent-core-v2';
+import type { Klient } from '@xy-code/klient';
+import { createKlient } from '@xy-code/klient/memory';
 
 import { acpClientFromContext } from './acp-client';
 import { IAcpConnection } from './acp-fs';

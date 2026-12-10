@@ -1,4 +1,4 @@
-import type { ToolDescription as KosongTool } from '@moonshot-ai/core/llm/message';
+import type { ToolDescription as KosongTool } from '@xy-code/core/llm/message';
 import type { ITelemetryService } from '#/app/telemetry/telemetry';
 import { Error2, ErrorCodes, toErrorMessage } from '#/errors';
 import { isAbortError } from '#/_base/utils/abort';

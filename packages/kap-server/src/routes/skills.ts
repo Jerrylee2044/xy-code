@@ -35,9 +35,9 @@ import {
   type ExtraSkillDirsConfig,
   type MergeAllAvailableSkillsConfig,
   IAgentLoopService,
-} from '@moonshot-ai/agent-core-v2';
+} from '@xy-code/agent-core-v2';
 import { join } from 'node:path';
-import type { ContentPart } from '@moonshot-ai/core/llm/message';
+import type { ContentPart } from '@xy-code/core/llm/message';
 import { z } from 'zod';
 
 import { errEnvelope, okEnvelope } from '../envelope';

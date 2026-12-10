@@ -1,7 +1,7 @@
 import {
   createKimiDeviceId,
   XY_CODE_PROVIDER_NAME,
-} from '@moonshot-ai/xy-code-oauth';
+} from '@xy-code/xy-code-oauth';
 import {
   KimiAuthFacade,
   loadRuntimeConfigSafe,
@@ -10,7 +10,7 @@ import {
   resolveKimiHome,
   type KimiConfig,
   type TelemetryClient,
-} from '@moonshot-ai/xy-code-sdk/lite';
+} from '@xy-code/xy-code-sdk/lite';
 
 import type { PromptHarness } from './prompt-session';
 import {
@@ -19,7 +19,7 @@ import {
   setTelemetryContext,
   track,
   withTelemetryContext,
-} from '@moonshot-ai/kimi-telemetry';
+} from '@xy-code/telemetry';
 
 import { CLI_USER_AGENT_PRODUCT, WEB_UI_MODE } from '#/constant/app';
 import {

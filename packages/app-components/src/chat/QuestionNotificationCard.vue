@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Icon } from '@moonshot-ai/app-ui';
-import { notificationStatus } from '@moonshot-ai/app-core/client';
-import type { TaskNotification } from '@moonshot-ai/app-core/client/types';
+import { Icon } from '@xy-code/app-ui';
+import { notificationStatus } from '@xy-code/app-core/client';
+import type { TaskNotification } from '@xy-code/app-core/client/types';
 import AskAnswerReceipt from './AskAnswerReceipt.vue';
 import ToolDisclosure from './tool-calls/ToolDisclosure.vue';
 import { useHistoryState } from './historyState';

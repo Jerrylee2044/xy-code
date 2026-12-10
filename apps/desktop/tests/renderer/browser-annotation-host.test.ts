@@ -1,14 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { ComposerEditorApi } from '@moonshot-ai/app-composer/runtime';
-import type { BrowserReferenceComposerTarget } from '@moonshot-ai/app-components';
-import type { BrowserCapture } from '@moonshot-ai/app-core/browser-reference';
+import type { ComposerEditorApi } from '@xy-code/app-composer/runtime';
+import type { BrowserReferenceComposerTarget } from '@xy-code/app-components';
+import type { BrowserCapture } from '@xy-code/app-core/browser-reference';
 
 const dialogs = vi.hoisted(() => ({
   handlers: null as null | { onConfirm(value?: string): void; onAuxiliary(value?: string): void; onCancel(): void },
   show: vi.fn(), dispose: vi.fn(), release: vi.fn(),
 }));
 
-vi.mock('@moonshot-ai/app-ui', () => ({ registerExternalMenuSurface: () => dialogs.release }));
+vi.mock('@xy-code/app-ui', () => ({ registerExternalMenuSurface: () => dialogs.release }));
 vi.mock('../../src/renderer/lib/browserOverlayDialog', () => ({ registerBrowserOverlayDialog: (handlers: NonNullable<typeof dialogs.handlers>) => { dialogs.handlers = handlers; return { available: true, show: dialogs.show, dispose: dialogs.dispose }; } }));
 
 import { createBrowserAnnotationHost } from '../../src/renderer/lib/browserAnnotationHost';

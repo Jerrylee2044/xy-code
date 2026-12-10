@@ -1,11 +1,11 @@
-import { flushTelemetry, setTelemetryContext, track, withTelemetryContext } from '@moonshot-ai/kimi-telemetry';
+import { flushTelemetry, setTelemetryContext, track, withTelemetryContext } from '@xy-code/telemetry';
 import {
   createKimiHarness,
   type KimiHarness,
   type ListSessionsOptions,
   type SessionSummary,
   type TelemetryClient,
-} from '@moonshot-ai/xy-code-sdk';
+} from '@xy-code/xy-code-sdk';
 import type { Command } from 'commander';
 
 import { createCliTelemetryBootstrap } from '#/cli/telemetry';

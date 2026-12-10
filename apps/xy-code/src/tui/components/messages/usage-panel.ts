@@ -1,7 +1,7 @@
-import type { Component } from '@moonshot-ai/pi-tui';
-import { truncateToWidth, visibleWidth } from '@moonshot-ai/pi-tui';
-import { formatDuration } from '@moonshot-ai/xy-code-oauth';
-import type { SessionUsage, TokenUsage } from '@moonshot-ai/xy-code-sdk';
+import type { Component } from '@xy-code/pi-tui';
+import { truncateToWidth, visibleWidth } from '@xy-code/pi-tui';
+import { formatDuration } from '@xy-code/xy-code-oauth';
+import type { SessionUsage, TokenUsage } from '@xy-code/xy-code-sdk';
 
 import {
   formatTokenCount,

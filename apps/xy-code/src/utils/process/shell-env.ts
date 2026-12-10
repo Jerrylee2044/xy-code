@@ -1,4 +1,4 @@
-import type { ShellEnvironment } from '@moonshot-ai/xy-code-sdk';
+import type { ShellEnvironment } from '@xy-code/xy-code-sdk';
 
 function detectMultiplexer(): string | undefined {
   if (process.env['TMUX']) return 'tmux';

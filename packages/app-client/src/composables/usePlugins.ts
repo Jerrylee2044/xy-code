@@ -1,14 +1,14 @@
 import { getClientApi } from '../client/api';
 import { computed, reactive, toValue, type MaybeRefOrGetter } from 'vue';
-import { DaemonNetworkError, isDaemonApiError, isDaemonNetworkError } from '@moonshot-ai/app-core/api';
-import { isMacosDesktop } from '@moonshot-ai/app-core/lib';
+import { DaemonNetworkError, isDaemonApiError, isDaemonNetworkError } from '@xy-code/app-core/api';
+import { isMacosDesktop } from '@xy-code/app-core/lib';
 import type {
   AppCapabilityInstallProgress,
   AppCapabilityStatus,
   AppPluginCapabilities,
   AppPluginMarketplaceEntry,
   AppPluginSummary,
-} from '@moonshot-ai/app-core/api';
+} from '@xy-code/app-core/api';
 
 export type PluginRowAction = 'install' | 'remove' | 'toggle';
 

@@ -1,41 +1,41 @@
 import './uiPreferencesBoot';
 import { createApp } from 'vue';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
-import { KimiI18nKey, type KimiI18nApi } from '@moonshot-ai/app-i18n';
+import { IconResolverKey } from '@xy-code/app-ui';
+import { KimiI18nKey, type KimiI18nApi } from '@xy-code/app-i18n';
 import App from './App.vue';
 import BrandLogo from './components/onboarding/BrandLogo.vue';
-import { FontPreviewBrandKey } from '@moonshot-ai/app-components';
+import { FontPreviewBrandKey } from '@xy-code/app-components';
 import i18n from './i18n';
-import { initClientApi, setKimiClientDeps, setSessionLifecycleHandlers } from '@moonshot-ai/app-client/client';
-import { createKimiToast } from '@moonshot-ai/app-client/client';
-import { AppToasts } from '@moonshot-ai/app-components';
-import { clientPinia } from '@moonshot-ai/app-client/stores';
+import { initClientApi, setKimiClientDeps, setSessionLifecycleHandlers } from '@xy-code/app-client/client';
+import { createKimiToast } from '@xy-code/app-client/client';
+import { AppToasts } from '@xy-code/app-components';
+import { clientPinia } from '@xy-code/app-client/stores';
 import { initVibrancy } from './composables/useVibrancy';
-import { useFontPrefs } from '@moonshot-ai/app-core/composables';
-import { isDesktop, hasCustomTitleBar, isMacosDesktop, isWindowsDesktop } from '@moonshot-ai/app-core/lib';
-import { destroyPanelSessionSnapshot, panelDraftContextKey, forkPanelBrowserTabs } from '@moonshot-ai/app-client/composables';
+import { useFontPrefs } from '@xy-code/app-core/composables';
+import { isDesktop, hasCustomTitleBar, isMacosDesktop, isWindowsDesktop } from '@xy-code/app-core/lib';
+import { destroyPanelSessionSnapshot, panelDraftContextKey, forkPanelBrowserTabs } from '@xy-code/app-client/composables';
 import { getNativeBrowserBridge } from './lib/nativeBrowser';
 import { copyBrowserReceipts, deleteBrowserReceipts } from './lib/browserReceipts';
 import { createBrowserId } from '../shared/browser';
 import { clonedBrowserTabPayload } from './lib/browserTabClone';
-import { getIcon, type IconName } from '@moonshot-ai/app-ui/icons';
+import { getIcon, type IconName } from '@xy-code/app-ui/icons';
 import {
   configureTrace,
   installClientErrorCapture,
   reportRendererException,
-} from '@moonshot-ai/app-client/trace';
+} from '@xy-code/app-client/trace';
 import { isBenignWindowError, reportRendererError } from './debug/rendererErrors';
 import {
   setPluginsShelfEventHandler,
   setProductTracker,
   setSessionIntentConsumer,
-} from '@moonshot-ai/app-client/contracts';
+} from '@xy-code/app-client/contracts';
 import { productTracker } from './lib/track';
-import { setComposerKeymapResolver } from '@moonshot-ai/app-client/contracts';
+import { setComposerKeymapResolver } from '@xy-code/app-client/contracts';
 import { desktopComposerKeymapResolver } from './lib/composerKeymap';
 import { getKimiWebApi as getDaemonApi } from './api';
 import { nativeTerminalDraftKey, useNativeTerminal } from './composables/useNativeTerminal';
-import { handlePluginsShelfEvent } from '@moonshot-ai/app-client/composables';
+import { handlePluginsShelfEvent } from '@xy-code/app-client/composables';
 import { consumeSessionIntent } from './lib/session-intent';
 import { reportStartupMilestone } from './lib/startupMilestones';
 import './style.css';

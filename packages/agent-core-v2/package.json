@@ -1,5 +1,5 @@
 {
-  "name": "@moonshot-ai/agent-core-v2",
+  "name": "@xy-code/agent-core-v2",
   "version": "0.7.1",
   "private": true,
   "description": "The unified agent engine for XY Code (v2 — DI Scope architecture)",
@@ -69,9 +69,9 @@
     "@google/genai": "^1.49.0",
     "@jsquash/webp": "^1.5.0",
     "@modelcontextprotocol/sdk": "^1.29.0",
-    "@moonshot-ai/core": "workspace:^",
-    "@moonshot-ai/tree-sitter-bash": "workspace:^",
-    "@moonshot-ai/xy-code-oauth": "workspace:^",
+    "@xy-code/core": "workspace:^",
+    "@xy-code/tree-sitter-bash": "workspace:^",
+    "@xy-code/xy-code-oauth": "workspace:^",
     "@mozilla/readability": "^0.6.0",
     "@noble/hashes": "^2.0.0",
     "ajv": "^8.18.0",
@@ -102,7 +102,7 @@
     "zod": "^4.3.6"
   },
   "devDependencies": {
-    "@moonshot-ai/testkit": "workspace:^",
+    "@xy-code/testkit": "workspace:^",
     "@types/cross-spawn": "^6.0.6",
     "@types/js-yaml": "^4.0.9",
     "@types/picomatch": "^4.0.3",

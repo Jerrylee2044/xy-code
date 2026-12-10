@@ -1,5 +1,5 @@
-import type { ModelCapability } from '@moonshot-ai/core/llm/request';
-import { call, reply, say } from '@moonshot-ai/testkit/model';
+import type { ModelCapability } from '@xy-code/core/llm/request';
+import { call, reply, say } from '@xy-code/testkit/model';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { IAgentLoopService } from '#/agent/loop/loop';

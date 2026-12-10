@@ -1,10 +1,10 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { TIMEOUTS, until, writeKimiConfig } from '@moonshot-ai/testkit/fixtures';
-import { KapProcess } from '@moonshot-ai/testkit/kap';
-import { fakeModelConfig, say } from '@moonshot-ai/testkit/model';
-import { homeFixtures, modelFixtures, type HomeFixtures, type ModelFixtures } from '@moonshot-ai/testkit/vitest';
+import { TIMEOUTS, until, writeKimiConfig } from '@xy-code/testkit/fixtures';
+import { KapProcess } from '@xy-code/testkit/kap';
+import { fakeModelConfig, say } from '@xy-code/testkit/model';
+import { homeFixtures, modelFixtures, type HomeFixtures, type ModelFixtures } from '@xy-code/testkit/vitest';
 import { expect, test as base } from 'vitest';
 
 import { DaemonEventSocket } from '../../src/api/daemon/ws';

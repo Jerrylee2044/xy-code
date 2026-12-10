@@ -1,4 +1,4 @@
-import { type Message } from '@moonshot-ai/core/llm/message';
+import { type Message } from '@xy-code/core/llm/message';
 import { describe, expect, it } from 'vitest';
 
 import { estimateTokensForMessages } from '#/features/tokenCounting/session/tokens';

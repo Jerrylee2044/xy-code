@@ -1,5 +1,5 @@
 import * as vscode from "vscode";
-import type { KimiHarness } from "@moonshot-ai/xy-code-sdk";
+import type { KimiHarness } from "@xy-code/xy-code-sdk";
 
 export async function updateLoginContext(harness: KimiHarness): Promise<boolean> {
   const status = await harness.auth.status();

@@ -1,4 +1,4 @@
-import type { LoopToolContext, LoopToolExecutor } from '@moonshot-ai/core/loop/create-loop';
+import type { LoopToolContext, LoopToolExecutor } from '@xy-code/core/loop/create-loop';
 import {
   textToolContent,
   ToolExecutor,

@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, defineComponent, effectScope, h, nextTick, provide, ref, shallowRef, type App, type EffectScope } from 'vue';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { DaemonNetworkError } from '@moonshot-ai/app-core/api';
+import { createKimiI18n } from '@xy-code/app-i18n';
+import { DaemonNetworkError } from '@xy-code/app-core/api';
 
 import TurnFeedbackActions from '../../src/renderer/components/feedback/TurnFeedbackActions.vue';
 import TurnFeedbackPopover from '../../src/renderer/components/feedback/TurnFeedbackPopover.vue';
@@ -21,8 +21,8 @@ const { api, getClientConfig, track } = vi.hoisted(() => ({
 }));
 vi.mock('../../src/renderer/api', () => ({ getKimiWebApi: () => api }));
 vi.mock('../../src/renderer/lib/track', () => ({ track }));
-vi.mock('@moonshot-ai/app-client/client', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/app-client/client')>();
+vi.mock('@xy-code/app-client/client', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@xy-code/app-client/client')>();
   return {
     ...actual,
     getDeviceApi: (hostId?: string) => ({

@@ -11,7 +11,7 @@ import type {
   TokenUsage,
   ToolInputDisplay,
   WorkLocation,
-} from '@moonshot-ai/xy-code-sdk';
+} from '@xy-code/xy-code-sdk';
 
 export type { WorkLocation };
 

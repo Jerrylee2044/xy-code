@@ -1,6 +1,6 @@
 # Released conversation fixture
 
-The npm distribution of @moonshot-ai/xy-code 2.6.3 wrote this session. The package integrity in manifest.json comes from its registry entry. The release tag is @moonshot-ai/xy-code@2.6.3 at b0de2fbd2de04d87689225aafd3912e5d193b62d.
+The npm distribution of @xy-code/xy-code 2.6.3 wrote this session. The package integrity in manifest.json comes from its registry entry. The release tag is @xy-code/xy-code@2.6.3 at b0de2fbd2de04d87689225aafd3912e5d193b62d.
 
 Capture used Node 24, an empty temporary workspace and HOME, a separate XY_CODE_HOME and a loopback OpenAI-compatible testkit provider. The CLI was invoked through its published dist/main.mjs with `-p 'Remember this greeting.'` and answered `Hello from the released writer.` in a single completed turn. Only the project registry, session index, session state and main agent wire were retained. No config, API keys, device data or logs are needed.
 

@@ -3,11 +3,11 @@ import { getClientApi } from '../client/api';
 import { computed, ref, watch } from 'vue';
 import { defineStore } from 'pinia';
 import { v4 as uuidv4 } from 'uuid';
-import type { AppSession, AppWorkspace } from '@moonshot-ai/app-core/api';
-import { shallowEqualArray } from '@moonshot-ai/app-core/api';
-import type { WorkspaceView } from '@moonshot-ai/app-core/client/types';
-import { createRowMemo, errorInfo } from '@moonshot-ai/app-core/client';
-import { useHostProfile } from '@moonshot-ai/app-core/composables';
+import type { AppSession, AppWorkspace } from '@xy-code/app-core/api';
+import { shallowEqualArray } from '@xy-code/app-core/api';
+import type { WorkspaceView } from '@xy-code/app-core/client/types';
+import { createRowMemo, errorInfo } from '@xy-code/app-core/client';
+import { useHostProfile } from '@xy-code/app-core/composables';
 import {
   buildWorkspaceRecencyKeys,
   currentActivityKeys,
@@ -45,7 +45,7 @@ import {
   workspaceRootKey,
   type PanelRoots,
   type WorkspaceSortMode,
-} from '@moonshot-ai/app-core/lib';
+} from '@xy-code/app-core/lib';
 import { track } from '../contracts';
 import { sessionsStore } from './sessions';
 import { hostsStore } from './hosts';

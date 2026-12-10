@@ -1,5 +1,5 @@
-import { IConfigRegistry, IConfigService, type Scope } from '@moonshot-ai/agent-core-v2';
-import { applySectionToToml } from '@moonshot-ai/agent-core-v2/app/config/toml';
+import { IConfigRegistry, IConfigService, type Scope } from '@xy-code/agent-core-v2';
+import { applySectionToToml } from '@xy-code/agent-core-v2/app/config/toml';
 
 import { errEnvelope, okEnvelope } from '../envelope';
 import { requestLog } from '../lib/requestLog';

@@ -106,7 +106,7 @@ async function collectAssetRoot({
 
 export async function collectWebAssets({ appRoot, target }) {
   const buildCommand =
-    'pnpm --filter @moonshot-ai/kimi-web run build && pnpm --filter @moonshot-ai/xy-code run build';
+    'pnpm --filter @xy-code/kimi-web run build && pnpm --filter @xy-code/xy-code run build';
   return collectAssetRoot({
     appRoot,
     target,

@@ -3,7 +3,7 @@ import {
   XY_CODE_PROVIDER_NAME,
   xyCodeBaseUrl,
   type BearerTokenProvider,
-} from '@moonshot-ai/xy-code-oauth';
+} from '@xy-code/xy-code-oauth';
 import { Error2 } from '#/_base/errors/errors';
 import { IOAuthService } from '#/features/auth/auth';
 import { IAgentIdentity } from '#/app/agentIdentity/agentIdentity';

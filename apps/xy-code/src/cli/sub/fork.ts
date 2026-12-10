@@ -1,6 +1,6 @@
 import { createInterface } from 'node:readline/promises';
 
-import type { SessionSummary } from '@moonshot-ai/xy-code-sdk';
+import type { SessionSummary } from '@xy-code/xy-code-sdk';
 import type { Command } from 'commander';
 
 import { cliProcessDeps, createCliCommandHarness } from './command-harness';

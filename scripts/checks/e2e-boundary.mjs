@@ -14,8 +14,8 @@ const E2E_ROOT = 'tests/e2e/';
 const SOURCE_FILE = /\.(?:[cm]?[jt]s|[jt]sx)$/;
 const SCENARIO_ROOTS = ['tests/e2e/scenarios/', 'tests/e2e/self-test/'];
 const SCENARIO_SUPPORT = ['tests/e2e/support/scenario', 'tests/e2e/support/scenario.ts'];
-const TESTKIT_MODEL = '@moonshot-ai/testkit/model';
-const TESTKIT_FIXTURES = '@moonshot-ai/testkit/fixtures';
+const TESTKIT_MODEL = '@xy-code/testkit/model';
+const TESTKIT_FIXTURES = '@xy-code/testkit/fixtures';
 const PLAYWRIGHT = '@playwright/test';
 const KIMI_NAME = /(?:XY_CODE(?:_[A-Z0-9_]+)?|KIMI_[A-Z0-9_]+)/g;
 const TABLE_RULE = 'exceptions';
@@ -34,8 +34,8 @@ const ALLOWED_EVERYWHERE = new Set([
 
 const ALLOWED_ONLY_IN = {
   '@agentclientprotocol/sdk': ['tests/e2e/surfaces/acp.ts'],
-  '@moonshot-ai/pi-tui/testing': ['tests/e2e/surfaces/tui.ts', 'tests/e2e/surfaces/terminal-process.ts'],
-  '@moonshot-ai/testkit/services': ['tests/e2e/support/scenario.ts'],
+  '@xy-code/pi-tui/testing': ['tests/e2e/surfaces/tui.ts', 'tests/e2e/surfaces/terminal-process.ts'],
+  '@xy-code/testkit/services': ['tests/e2e/support/scenario.ts'],
   'node-pty': ['tests/e2e/surfaces/tui.ts', 'tests/e2e/surfaces/terminal-process.ts'],
   'node:child_process': ['tests/e2e/surfaces/acp.ts'],
 };

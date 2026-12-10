@@ -7,11 +7,11 @@ import {
   withLatestVersions,
   type PluginMarketplace,
   type PluginMarketplaceEntry,
-} from '@moonshot-ai/xy-code-sdk/lite';
+} from '@xy-code/xy-code-sdk/lite';
 import {
   XY_CODE_PROVIDER_NAME,
   KimiOAuthToolkit,
-} from '@moonshot-ai/xy-code-oauth';
+} from '@xy-code/xy-code-oauth';
 
 import {
   XY_CODE_PLUGIN_MARKETPLACE_URL_ENV,
@@ -29,7 +29,7 @@ export {
   type PluginMarketplaceEntry,
   type PluginMarketplaceTier,
   type MarketplaceUpdateStatus,
-} from '@moonshot-ai/xy-code-sdk/lite';
+} from '@xy-code/xy-code-sdk/lite';
 
 export interface LoadPluginMarketplaceOptions {
   readonly workDir: string;

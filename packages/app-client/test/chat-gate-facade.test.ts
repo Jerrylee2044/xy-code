@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { AppSession, KimiEventHandlers } from '@moonshot-ai/app-core/api';
-import { DaemonApiError } from '@moonshot-ai/app-core/api';
+import type { AppSession, KimiEventHandlers } from '@xy-code/app-core/api';
+import { DaemonApiError } from '@xy-code/app-core/api';
 import { initClientApi, resetClientApi } from '../src/client/api';
 import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
 import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
-import { browserReferenceNode, composerSchema, createComposerSnapshot, docToText } from '@moonshot-ai/app-composer/model';
-import type { BrowserCapture } from '@moonshot-ai/app-core/browser-reference';
+import { browserReferenceNode, composerSchema, createComposerSnapshot, docToText } from '@xy-code/app-composer/model';
+import type { BrowserCapture } from '@xy-code/app-core/browser-reference';
 
 const clientApiMock: Record<string, unknown> = {};
 
@@ -58,7 +58,7 @@ async function freshFacade() {
   const { authStore } = await import('../src/stores/auth');
   const { modelsStore } = await import('../src/stores/models');
   const { sessionsStore } = await import('../src/stores/sessions');
-  const { DaemonApiError, DaemonNetworkError } = await import('@moonshot-ai/app-core/api');
+  const { DaemonApiError, DaemonNetworkError } = await import('@xy-code/app-core/api');
   return {
     client: useKimiWebClient(),
     auth: authStore(),

@@ -31,12 +31,12 @@ import {
   type StepStoppingVerdict,
   type TerminalTurnOutcome,
   type TurnTrigger,
-} from '@moonshot-ai/core/loop/index';
+} from '@xy-code/core/loop/index';
 import { apiRequestId, type LLMRequestTrace } from '#/agent/loop/requestObservation';
-import type { FinishReason, LlmTiming } from '@moonshot-ai/core/llm/response';
-import type { ThinkingEffort } from '@moonshot-ai/core/llm/request';
-import { emptyUsage, mergeUsagePatch, type TokenUsage } from '@moonshot-ai/core/llm/usage';
-import type { AssistantMessage, Message, UserMessage } from '@moonshot-ai/core/llm/message';
+import type { FinishReason, LlmTiming } from '@xy-code/core/llm/response';
+import type { ThinkingEffort } from '@xy-code/core/llm/request';
+import { emptyUsage, mergeUsagePatch, type TokenUsage } from '@xy-code/core/llm/usage';
+import type { AssistantMessage, Message, UserMessage } from '@xy-code/core/llm/message';
 import type { ContextMessage } from '#/agent/contextMemory/types';
 import { ContextSpliced } from '#/agent/contextMemory/contextEvents';
 import { contextFromHistoryEntry, EMPTY_LOOP_PROMPT } from './history';

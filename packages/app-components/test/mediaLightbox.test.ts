@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, type App } from 'vue';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import type { ToolMedia } from '@moonshot-ai/app-core/client/types';
+import type { ToolMedia } from '@xy-code/app-core/client/types';
 
 const workspaceLocation = vi.hoisted(() => ({ local: { value: true } }));
 const preview = vi.hoisted(() => ({
@@ -9,7 +9,7 @@ const preview = vi.hoisted(() => ({
   contextMenu: null as null | ((pos: { x: number; y: number }) => void),
 }));
 
-vi.mock('@moonshot-ai/app-client/lib', async (importOriginal) => ({
+vi.mock('@xy-code/app-client/lib', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   openImagePreview: (options: { images: unknown; index: unknown; onImageContextMenu: (pos: { x: number; y: number }) => void }) => {
     preview.open({ images: options.images, index: options.index });
@@ -17,15 +17,15 @@ vi.mock('@moonshot-ai/app-client/lib', async (importOriginal) => ({
     return { close: () => {}, currentIndex: () => 0, currentSrc: () => null };
   },
 }));
-vi.mock('@moonshot-ai/app-client/stores', () => ({
+vi.mock('@xy-code/app-client/stores', () => ({
   useWarningsStore: () => ({ push: () => {} }),
   workspacesStore: () => ({ isLocalWorkspace: workspaceLocation.local.value }),
 }));
 
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { initClientApi, resetClientApi } from '@moonshot-ai/app-client/client';
-import { createFakeKimiWebApi } from '@moonshot-ai/app-client/testing';
-import { OpenWithDefaultAppKey, RevealInFolderKey } from '@moonshot-ai/app-client/contracts';
+import { createKimiI18n } from '@xy-code/app-i18n';
+import { initClientApi, resetClientApi } from '@xy-code/app-client/client';
+import { createFakeKimiWebApi } from '@xy-code/app-client/testing';
+import { OpenWithDefaultAppKey, RevealInFolderKey } from '@xy-code/app-client/contracts';
 import MediaLightbox from '../src/chat/MediaLightbox.vue';
 
 let app: App | null = null;

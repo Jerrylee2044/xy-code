@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
-import { CLIENT_KINDS, VISIBILITY_CLIENT_KINDS } from '@moonshot-ai/agent-core-v2';
-import { isoDateTimeSchema } from '@moonshot-ai/agent-core-v2/_base/utils/isoDateTime';
+import { CLIENT_KINDS, VISIBILITY_CLIENT_KINDS } from '@xy-code/agent-core-v2';
+import { isoDateTimeSchema } from '@xy-code/agent-core-v2/_base/utils/isoDateTime';
 
 export const clientKindSchema = z.enum(CLIENT_KINDS);
 

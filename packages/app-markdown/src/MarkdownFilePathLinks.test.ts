@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, shallowRef, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { OpenSessionLinkKey, ResolveImageKey, type ResolveOpenSessionLink } from '@moonshot-ai/app-core/contracts';
+import { createKimiI18n } from '@xy-code/app-i18n';
+import { OpenSessionLinkKey, ResolveImageKey, type ResolveOpenSessionLink } from '@xy-code/app-core/contracts';
 import Markdown from './Markdown.vue';
 
 vi.mock('markstream-vue', async (importOriginal) => ({

@@ -5,13 +5,13 @@ import {
   truncateToWidth,
   visibleWidth,
   type Focusable,
-} from '@moonshot-ai/pi-tui';
+} from '@xy-code/pi-tui';
 import {
   BETA_MASTER_CONFIG_KEY,
   MASTER_ENV,
   type BetaMasterSwitchState,
   type ExperimentalFeatureState,
-} from '@moonshot-ai/xy-code-sdk/lite';
+} from '@xy-code/xy-code-sdk/lite';
 
 import { SELECT_POINTER } from '#/tui/constant/symbols';
 import { currentTheme } from '#/tui/theme';

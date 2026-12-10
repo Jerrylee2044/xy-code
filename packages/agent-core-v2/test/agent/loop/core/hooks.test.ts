@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { createUserMessage, extractText, type ToolCall, type ToolMessage } from '@moonshot-ai/core/llm/message';
-import { batch, call, held, say, type Step } from '@moonshot-ai/testkit/model';
+import { createUserMessage, extractText, type ToolCall, type ToolMessage } from '@xy-code/core/llm/message';
+import { batch, call, held, say, type Step } from '@xy-code/testkit/model';
 import type {
   Loop,
   LoopEmitted,
@@ -9,11 +9,11 @@ import type {
   StepStartingEvent,
   ToolBatchStartingEvent,
   TurnHooks,
-} from '@moonshot-ai/core/loop/index';
-import { createTurnHookRegistry } from '@moonshot-ai/core/loop/index';
+} from '@xy-code/core/loop/index';
+import { createTurnHookRegistry } from '@xy-code/core/loop/index';
 import { testkitRequester, useTestkitModels } from '../../../harness';
 import { createTestLoop as createLoop, loopHookRegistry } from './factory';
-import type { LoopToolContext } from '@moonshot-ai/core/loop/create-loop';
+import type { LoopToolContext } from '@xy-code/core/loop/create-loop';
 import type { ToolExecuteContext, ToolExecutorHook, ToolReturn } from '#/tool/executor';
 import { executorFrom, successfulExecutor } from './executor';
 

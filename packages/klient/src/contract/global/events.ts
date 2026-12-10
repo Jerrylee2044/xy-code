@@ -1,10 +1,10 @@
 import { z } from 'zod';
 
-import type { ConfigChangedEvent, ConfigDiagnostic } from '@moonshot-ai/agent-core-v2/app/config/config';
-import type { ModelsChangedEvent } from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/model/model';
-import type { ProvidersChangedEvent } from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/provider/provider';
-import type { ReloadSummary } from '@moonshot-ai/agent-core-v2/app/plugin/types';
-import type { IProviderDiscoveryService } from '@moonshot-ai/agent-core-v2/features/providerCatalog/config/discovery';
+import type { ConfigChangedEvent, ConfigDiagnostic } from '@xy-code/agent-core-v2/app/config/config';
+import type { ModelsChangedEvent } from '@xy-code/agent-core-v2/features/providerCatalog/catalog/model/model';
+import type { ProvidersChangedEvent } from '@xy-code/agent-core-v2/features/providerCatalog/catalog/provider/provider';
+import type { ReloadSummary } from '@xy-code/agent-core-v2/app/plugin/types';
+import type { IProviderDiscoveryService } from '@xy-code/agent-core-v2/features/providerCatalog/config/discovery';
 
 import { stringDeltaSchema } from '../helpers.js';
 import { configDiagnosticSchema } from './config.js';

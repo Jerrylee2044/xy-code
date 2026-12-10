@@ -1,5 +1,5 @@
 import { Type } from 'typebox';
-import type { QuickModelMenuPayload } from '@moonshot-ai/app-core/quick-model-menu';
+import type { QuickModelMenuPayload } from '@xy-code/app-core/quick-model-menu';
 import { defineBrowserValidator } from './browser-validator';
 
 const QuickModel = Type.Object({

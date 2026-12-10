@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, inject, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Icon } from '@moonshot-ai/app-ui';
-import { ContextSummaryBody, type CompactPhase } from '@moonshot-ai/app-components/support';
-import { panelApiKey } from '@moonshot-ai/app-client/panel';
-import type { SessionContextInfoState } from '@moonshot-ai/app-client/stores';
-import { formatTokens } from '@moonshot-ai/app-core/lib';
+import { Icon } from '@xy-code/app-ui';
+import { ContextSummaryBody, type CompactPhase } from '@xy-code/app-components/support';
+import { panelApiKey } from '@xy-code/app-client/panel';
+import type { SessionContextInfoState } from '@xy-code/app-client/stores';
+import { formatTokens } from '@xy-code/app-core/lib';
 
 const props = withDefaults(defineProps<{
   state?: SessionContextInfoState;

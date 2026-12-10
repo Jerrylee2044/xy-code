@@ -1,12 +1,12 @@
 import { createHash } from 'node:crypto';
 
-import type { ProgramStatus } from '@moonshot-ai/pi-tui';
+import type { ProgramStatus } from '@xy-code/pi-tui';
 import type {
   AgentBackgroundTaskInfo,
   BackgroundTaskInfo,
   TurnEndedEvent,
   TurnStartedEvent,
-} from '@moonshot-ai/xy-code-sdk';
+} from '@xy-code/xy-code-sdk';
 
 import { PRODUCT_NAME } from '../constant/kimi-tui';
 import type { AppState } from '../types';

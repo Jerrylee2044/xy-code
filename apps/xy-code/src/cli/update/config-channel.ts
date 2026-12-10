@@ -1,4 +1,4 @@
-import { createKimiHarness, resolveKimiHome } from '@moonshot-ai/xy-code-sdk';
+import { createKimiHarness, resolveKimiHome } from '@xy-code/xy-code-sdk';
 
 import { createXYCodeHostIdentity } from '#/cli/host-identity';
 

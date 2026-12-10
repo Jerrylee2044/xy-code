@@ -4,8 +4,8 @@ import {
   isDaemonTimeoutError,
   KIMI_AUTH_REJECTED_CODE,
   KIMI_AUTH_REQUIRED_CODE,
-} from '@moonshot-ai/app-core/api';
-import { ErrorCode } from '@moonshot-ai/kap-server/protocol/error-codes';
+} from '@xy-code/app-core/api';
+import { ErrorCode } from '@xy-code/kap-server/protocol/error-codes';
 import { track } from './track';
 
 export interface FeedbackClientFailure {

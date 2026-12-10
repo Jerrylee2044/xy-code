@@ -6,8 +6,8 @@ import {
   type Focusable,
   type TuiMouseEvent,
   type TuiMouseEventResult,
-} from '@moonshot-ai/pi-tui';
-import type { KimiWorktree } from '@moonshot-ai/xy-code-sdk';
+} from '@xy-code/pi-tui';
+import type { KimiWorktree } from '@xy-code/xy-code-sdk';
 
 import { WORKTREE_SHORT_SHA_LENGTH } from '#/constant/worktree';
 import {

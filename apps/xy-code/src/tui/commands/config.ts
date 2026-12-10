@@ -8,8 +8,8 @@ import {
   type PermissionMode,
   type Session,
   type ThinkingEffort,
-} from '@moonshot-ai/xy-code-sdk/lite';
-import { isKittyProtocolActive, TuiAltScreen } from '@moonshot-ai/pi-tui';
+} from '@xy-code/xy-code-sdk/lite';
+import { isKittyProtocolActive, TuiAltScreen } from '@xy-code/pi-tui';
 
 import { EditorSelectorComponent } from '../components/dialogs/editor-selector';
 import { EffortSelectorComponent } from '../components/dialogs/effort-selector';

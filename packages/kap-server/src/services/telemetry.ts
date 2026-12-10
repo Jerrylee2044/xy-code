@@ -7,8 +7,8 @@ import {
   IOAuthToolkit,
   ITelemetryService,
   type Scope,
-} from '@moonshot-ai/agent-core-v2';
-import { createKimiDeviceId } from '@moonshot-ai/xy-code-oauth';
+} from '@xy-code/agent-core-v2';
+import { createKimiDeviceId } from '@xy-code/xy-code-oauth';
 
 const SERVER_TELEMETRY_APP_NAME = 'xy-code-cli';
 const SERVER_TELEMETRY_UI_MODE = 'web';

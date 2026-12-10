@@ -6,8 +6,8 @@ import {
   isLinuxDesktop,
   isMacosDesktop,
   isWindowsDesktop,
-} from '@moonshot-ai/app-core/lib';
-import { Avatar, Badge, Icon, IconButton } from '@moonshot-ai/app-ui';
+} from '@xy-code/app-core/lib';
+import { Avatar, Badge, Icon, IconButton } from '@xy-code/app-ui';
 import XYCodeWordmark from '../XYCodeWordmark.vue';
 import KimiMascotPeek from '../KimiMascotPeek.vue';
 import { FontPreviewBrandKey, fontPreviewChrome, type FontPreviewChrome } from './fontPreviewChrome';

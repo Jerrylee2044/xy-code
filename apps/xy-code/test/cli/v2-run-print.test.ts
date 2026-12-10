@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { slashPathOf } from '@moonshot-ai/testkit/fixtures';
+import { slashPathOf } from '@xy-code/testkit/fixtures';
 import { normalize } from 'pathe';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -49,7 +49,7 @@ import {
   resolveKimiHome,
   type BootstrapInput,
   type Event2,
-} from '@moonshot-ai/agent-core-v2';
+} from '@xy-code/agent-core-v2';
 
 import {
   KimiError,
@@ -57,13 +57,13 @@ import {
   type CreatedWorktree,
   type WorkspaceTrustInfo,
   type WorkspaceTrustMcpServerInfo,
-} from '@moonshot-ai/xy-code-sdk';
+} from '@xy-code/xy-code-sdk';
 
 import { CLI_SHUTDOWN_TIMEOUT_MS, CLI_USER_AGENT_PRODUCT } from '#/constant/app';
 
 import { runV2Print } from '../../src/cli/v2/run-v2-print';
 import { resetKimiRegionCache } from '../../src/utils/region';
-import { IProviderCatalogService } from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
+import { IProviderCatalogService } from '@xy-code/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
 
 const mocks = vi.hoisted(() => ({
   bootstrap: vi.fn(),
@@ -78,8 +78,8 @@ const mocks = vi.hoisted(() => ({
   shutdownTelemetry: vi.fn(async () => {}),
 }));
 
-vi.mock('@moonshot-ai/agent-core-v2', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/agent-core-v2')>();
+vi.mock('@xy-code/agent-core-v2', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@xy-code/agent-core-v2')>();
   return {
     ...actual,
     bootstrap: mocks.bootstrap,
@@ -87,9 +87,9 @@ vi.mock('@moonshot-ai/agent-core-v2', async (importOriginal) => {
   };
 });
 
-vi.mock('@moonshot-ai/xy-code-oauth', async () => {
-  const actual = await vi.importActual<typeof import('@moonshot-ai/xy-code-oauth')>(
-    '@moonshot-ai/xy-code-oauth',
+vi.mock('@xy-code/xy-code-oauth', async () => {
+  const actual = await vi.importActual<typeof import('@xy-code/xy-code-oauth')>(
+    '@xy-code/xy-code-oauth',
   );
   return {
     ...actual,
@@ -98,16 +98,16 @@ vi.mock('@moonshot-ai/xy-code-oauth', async () => {
   };
 });
 
-vi.mock('@moonshot-ai/xy-code-sdk/lite', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/xy-code-sdk/lite')>();
+vi.mock('@xy-code/xy-code-sdk/lite', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@xy-code/xy-code-sdk/lite')>();
   return {
     ...actual,
     resolveKimiHome: mocks.resolveKimiHome,
   };
 });
 
-vi.mock('@moonshot-ai/kimi-telemetry', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/kimi-telemetry')>();
+vi.mock('@xy-code/telemetry', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@xy-code/telemetry')>();
   return {
     ...actual,
     initializeTelemetry: mocks.initializeTelemetry,

@@ -1,14 +1,14 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, type App, type Ref } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { AppSkill } from '@moonshot-ai/app-core/api';
+import type { AppSkill } from '@xy-code/app-core/api';
 
 const clientState = vi.hoisted(() => ({
   activeSessionId: null as null | Ref<string | null>,
   skills: null as null | Ref<AppSkill[]>,
 }));
 
-vi.mock('@moonshot-ai/app-client/client', async (importOriginal) => {
+vi.mock('@xy-code/app-client/client', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   const vue = await import('vue');
   clientState.activeSessionId = vue.ref<string | null>('sess-inline');
@@ -58,11 +58,11 @@ vi.mock('@moonshot-ai/app-client/client', async (importOriginal) => {
   };
 });
 
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { initClientApi, resetClientApi } from '@moonshot-ai/app-client/client';
-import { createFakeKimiWebApi } from '@moonshot-ai/app-client/testing';
-import { useInlineSlashTrigger } from '@moonshot-ai/app-client/composables';
-import { liveComposerEditorFor, runComposerMenuEdit, type ComposerEditorApi } from '@moonshot-ai/app-composer/runtime';
+import { createKimiI18n } from '@xy-code/app-i18n';
+import { initClientApi, resetClientApi } from '@xy-code/app-client/client';
+import { createFakeKimiWebApi } from '@xy-code/app-client/testing';
+import { useInlineSlashTrigger } from '@xy-code/app-client/composables';
+import { liveComposerEditorFor, runComposerMenuEdit, type ComposerEditorApi } from '@xy-code/app-composer/runtime';
 import Composer from '../src/composer/Composer.vue';
 
 const SKILLS: AppSkill[] = [

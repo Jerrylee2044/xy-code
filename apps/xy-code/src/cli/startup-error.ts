@@ -1,4 +1,4 @@
-import { KIMI_ERROR_INFO, isKimiError } from '@moonshot-ai/xy-code-sdk/lite';
+import { KIMI_ERROR_INFO, isKimiError } from '@xy-code/xy-code-sdk/lite';
 import { chalkStderr } from 'chalk';
 
 import { STARTUP_ERROR_COLOR } from '#/constant/startup-error';

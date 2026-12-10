@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { MANAGED_XY_CODE_PROVIDER_ID } from '@moonshot-ai/app-core/api';
-import { matchProviderPreset, matchProviderPresetByBaseUrl } from '@moonshot-ai/app-core/lib';
-import { useKimiWebClient } from '@moonshot-ai/app-client/client';
+import { MANAGED_XY_CODE_PROVIDER_ID } from '@xy-code/app-core/api';
+import { matchProviderPreset, matchProviderPresetByBaseUrl } from '@xy-code/app-core/lib';
+import { useKimiWebClient } from '@xy-code/app-client/client';
 import kimiSvg from '@lobehub/icons-static-svg/icons/kimi.svg?raw';
 import zaiSvg from '@lobehub/icons-static-svg/icons/zai.svg?raw';
 import zhipuSvg from '@lobehub/icons-static-svg/icons/zhipu.svg?raw';

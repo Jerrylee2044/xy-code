@@ -8,8 +8,8 @@ import {
   startServer,
   type IAuthTokenService,
   type ServerLogger,
-} from '@moonshot-ai/kap-server';
-import { shutdownTelemetry, track } from '@moonshot-ai/kimi-telemetry';
+} from '@xy-code/kap-server';
+import { shutdownTelemetry, track } from '@xy-code/telemetry';
 import chalk from 'chalk';
 import { type Command, Option } from 'commander';
 

@@ -4,20 +4,20 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { Service } from '@moonshot-ai/agent-core-v2/_base/di/service';
-import { CommandContribution } from '@moonshot-ai/agent-core-v2/agent/command/commandContribution';
-import { ToolResultEvent } from '@moonshot-ai/agent-core-v2/agent/toolExecutor/toolExecutorEvents';
-import { IBootstrapService } from '@moonshot-ai/agent-core-v2/app/bootstrap/bootstrap';
-import { IEventBus, ISessionEventBus } from '@moonshot-ai/agent-core-v2/app/event/eventBus';
-import type { EventBusService } from '@moonshot-ai/agent-core-v2/app/event/eventBusService';
-import { IFeatureManager } from '@moonshot-ai/agent-core-v2/app/feature/featureManager';
-import { getLiveSessionById } from '@moonshot-ai/agent-core-v2/app/sessionManager/sessionLookup';
-import { ITelemetryService } from '@moonshot-ai/agent-core-v2/app/telemetry/telemetry';
-import { IAgentLoopService } from '@moonshot-ai/agent-core-v2/agent/loop/loop';
-import { IAgentLifecycleService } from '@moonshot-ai/agent-core-v2/session/agentLifecycle/agentLifecycle';
-import { IWireService } from '@moonshot-ai/agent-core-v2/wire/wire';
-import { streamLlmRequest } from '@moonshot-ai/core/llm/stream';
-import { deferred, slashPathOf } from '@moonshot-ai/testkit/fixtures';
+import { Service } from '@xy-code/agent-core-v2/_base/di/service';
+import { CommandContribution } from '@xy-code/agent-core-v2/agent/command/commandContribution';
+import { ToolResultEvent } from '@xy-code/agent-core-v2/agent/toolExecutor/toolExecutorEvents';
+import { IBootstrapService } from '@xy-code/agent-core-v2/app/bootstrap/bootstrap';
+import { IEventBus, ISessionEventBus } from '@xy-code/agent-core-v2/app/event/eventBus';
+import type { EventBusService } from '@xy-code/agent-core-v2/app/event/eventBusService';
+import { IFeatureManager } from '@xy-code/agent-core-v2/app/feature/featureManager';
+import { getLiveSessionById } from '@xy-code/agent-core-v2/app/sessionManager/sessionLookup';
+import { ITelemetryService } from '@xy-code/agent-core-v2/app/telemetry/telemetry';
+import { IAgentLoopService } from '@xy-code/agent-core-v2/agent/loop/loop';
+import { IAgentLifecycleService } from '@xy-code/agent-core-v2/session/agentLifecycle/agentLifecycle';
+import { IWireService } from '@xy-code/agent-core-v2/wire/wire';
+import { streamLlmRequest } from '@xy-code/core/llm/stream';
+import { deferred, slashPathOf } from '@xy-code/testkit/fixtures';
 import {
   bash,
   call,
@@ -28,16 +28,16 @@ import {
   think,
   type FakeModel,
   type ScriptedStep,
-} from '@moonshot-ai/testkit/model';
+} from '@xy-code/testkit/model';
 import {
   resetModelsDevUpstreamForTest,
   setModelsDevUpstreamForTest,
-} from '@moonshot-ai/agent-core-v2/features/providerCatalog/config/modelsDevUpstream';
+} from '@xy-code/agent-core-v2/features/providerCatalog/config/modelsDevUpstream';
 
 import type { Klient } from '../../src/index.js';
 import type { KlientChannel } from '../../src/core/channel.js';
 import type { TestEngine } from './engine.js';
-import { IProviderCatalogService } from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
+import { IProviderCatalogService } from '@xy-code/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
 
 export interface KlientConformanceTarget {
   readonly klient: Klient;

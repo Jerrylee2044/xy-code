@@ -1,4 +1,4 @@
-import type { ApprovalResponse } from '@moonshot-ai/xy-code-sdk';
+import type { ApprovalResponse } from '@xy-code/xy-code-sdk';
 
 import { ReverseRpcController } from '#/tui/reverse-rpc/base-controller';
 import type { ApprovalPanelData } from '#/tui/reverse-rpc/types';

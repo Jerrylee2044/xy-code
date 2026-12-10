@@ -1,4 +1,4 @@
-import { isDaemonApiError, MANAGED_XY_CODE_PROVIDER_ID } from '@moonshot-ai/app-core/api';
+import { isDaemonApiError, MANAGED_XY_CODE_PROVIDER_ID } from '@xy-code/app-core/api';
 
 export type ChatGateVerdict = 'ok' | 'login' | 'upgrade' | 'pick-model' | 'configure-model';
 

@@ -186,7 +186,7 @@ function viewingHints(name: string, surface: Surface | undefined, shard: Shard |
   ];
   const trace = surface === undefined ? undefined : TRACE_ATTACHMENTS[surface];
   if (trace !== undefined) {
-    hints.push(`失败的用例另有 Playwright trace，在附件 \`${trace}\` 里：下载后在仓库里运行 \`pnpm --filter @moonshot-ai/e2e exec playwright show-trace <下载的 zip>\` 打开。`);
+    hints.push(`失败的用例另有 Playwright trace，在附件 \`${trace}\` 里：下载后在仓库里运行 \`pnpm --filter @xy-code/e2e exec playwright show-trace <下载的 zip>\` 打开。`);
   }
   return hints;
 }

@@ -2,18 +2,18 @@ import { Error2 } from '#/_base/errors/errors';
 import {
   credentialConflictMessage,
   declaredProviderCredential,
-} from '@moonshot-ai/xy-code-oauth/provider-credential';
+} from '@xy-code/xy-code-oauth/provider-credential';
 import {
   BUDGET_THINKING_EFFORTS,
   matchKnownAnthropicModelProfile,
   matchUnknownClaudeProfile,
-} from '@moonshot-ai/core/llm/builtin/protocol/anthropic/legalize';
+} from '@xy-code/core/llm/builtin/protocol/anthropic/legalize';
 import {
   bedrockWireProtocolOf,
   inferBedrockProtocol,
   resolveBedrockBaseUrl,
   stripBedrockInferenceProfilePrefix,
-} from '@moonshot-ai/core/llm/builtin/provider/bedrock/routing';
+} from '@xy-code/core/llm/builtin/provider/bedrock/routing';
 
 import { CONFIG_INVALID_ERROR_CODE } from '#/features/providerCatalog/catalog/errors';
 import { ProtocolSchema, type Protocol } from '#/features/providerCatalog/catalog/protocol/protocol';

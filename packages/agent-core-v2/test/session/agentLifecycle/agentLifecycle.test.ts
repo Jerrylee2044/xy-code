@@ -112,7 +112,7 @@ import { IWireService } from '#/wire/wire';
 import { IAgentToolExecutorService } from '#/agent/toolExecutor/toolExecutor';
 import { IAgentLoopService } from '#/agent/loop/loop';
 import { contextFromHistoryEntry } from '#/agent/loop/history';
-import type { Message } from '@moonshot-ai/core/llm/message';
+import type { Message } from '@xy-code/core/llm/message';
 import { IAgentFullCompactionService } from '#/agent/fullCompaction/fullCompaction';
 import { ITelemetryService } from '#/app/telemetry/telemetry';
 import { IHostEnvironment } from '#/os/interface/hostEnvironment';

@@ -30,12 +30,12 @@ packages/agent-core-v2/src/
 
 ## Entries
 
-- `@moonshot-ai/agent-core-v2/remote` — client side: protocol + bridge + `RemoteSession` + `RemoteEnvironmentProviderFactory`.
-- `@moonshot-ai/agent-core-v2/remote/server` — the executor side: `runExecServer` (light entry), `StdioHost`.
-- `@moonshot-ai/agent-core-v2/remote/askpass` — the SSH askpass helper side: env contract and `runSshAskpass` (light entry). The listener half is `remote/client/sshAskpass`; hosts opt into the password retry with `sshPassword: { prompt, askpassCommand }`, where `askpassCommand` re-enters a process whose entry dispatches to `runSshAskpass` when `isSshAskpassEnvironment()` holds.
+- `@xy-code/agent-core-v2/remote` — client side: protocol + bridge + `RemoteSession` + `RemoteEnvironmentProviderFactory`.
+- `@xy-code/agent-core-v2/remote/server` — the executor side: `runExecServer` (light entry), `StdioHost`.
+- `@xy-code/agent-core-v2/remote/askpass` — the SSH askpass helper side: env contract and `runSshAskpass` (light entry). The listener half is `remote/client/sshAskpass`; hosts opt into the password retry with `sshPassword: { prompt, askpassCommand }`, where `askpassCommand` re-enters a process whose entry dispatches to `runSshAskpass` when `isSshAskpassEnvironment()` holds.
 
 The CLI consumes only the server entry: argv pre-dispatch
-(`kimi exec-server --listen stdio`) then `await import('@moonshot-ai/xy-code-sdk/exec-server')`
+(`kimi exec-server --listen stdio`) then `await import('@xy-code/xy-code-sdk/exec-server')`
 (a light SDK subpath re-exporting this entry) and `runExecServer({ version })`.
 The fs/process handlers are protocol adapters over the same node-local
 `HostFileSystem` / `HostProcessService` implementations the local environment

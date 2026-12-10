@@ -5,8 +5,8 @@ import { homedir } from 'node:os';
 import { basename, dirname, join, relative, sep } from 'node:path';
 import { parseArgs } from 'node:util';
 
-import { createTestHome, kimiCliEnv, kimiServiceStubs, TestProcess, TIMEOUTS, until, writeKimiConfig, type TestHome } from '@moonshot-ai/testkit/fixtures';
-import { KapProcess } from '@moonshot-ai/testkit/kap';
+import { createTestHome, kimiCliEnv, kimiServiceStubs, TestProcess, TIMEOUTS, until, writeKimiConfig, type TestHome } from '@xy-code/testkit/fixtures';
+import { KapProcess } from '@xy-code/testkit/kap';
 import {
   agent,
   batch,
@@ -22,7 +22,7 @@ import {
   write,
   type FakeModel,
   type ModelRequest,
-} from '@moonshot-ai/testkit/model';
+} from '@xy-code/testkit/model';
 
 import {
   contextOf,

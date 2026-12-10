@@ -1,5 +1,5 @@
-import { errorCode, errorStatusCode } from '@moonshot-ai/core/llm/protocol/errors';
-import type { LlmCredentialProvider } from '@moonshot-ai/core/llm/request';
+import { errorCode, errorStatusCode } from '@xy-code/core/llm/protocol/errors';
+import type { LlmCredentialProvider } from '@xy-code/core/llm/request';
 
 export interface AccessTokenResolver {
   (options?: { readonly force?: boolean }): Promise<string | undefined>;

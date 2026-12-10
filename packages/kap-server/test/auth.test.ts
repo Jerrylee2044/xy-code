@@ -2,9 +2,9 @@ import { mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { IConfigService } from '@moonshot-ai/agent-core-v2';
-import { authSummarySchema, type AuthSummary } from '@moonshot-ai/agent-core-v2/features/auth/authLegacy';
-import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
+import { IConfigService } from '@xy-code/agent-core-v2';
+import { authSummarySchema, type AuthSummary } from '@xy-code/agent-core-v2/features/auth/authLegacy';
+import { removeDirectory } from '@xy-code/testkit/fixtures';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { type RunningServer, startServer } from '../src/start';

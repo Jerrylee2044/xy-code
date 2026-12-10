@@ -1,8 +1,8 @@
 import { ref } from 'vue';
 import { defineStore } from 'pinia';
 import { v4 as randomUUID } from 'uuid';
-import { isDaemonApiError, isDaemonNetworkError, type AppUiPreferences } from '@moonshot-ai/app-core/api';
-import { legacyUiPreferenceValues, uiPreferences, type UiPreferencesMode } from '@moonshot-ai/app-core/lib';
+import { isDaemonApiError, isDaemonNetworkError, type AppUiPreferences } from '@xy-code/app-core/api';
+import { legacyUiPreferenceValues, uiPreferences, type UiPreferencesMode } from '@xy-code/app-core/lib';
 import { getClientApi } from '../client/api';
 import type { OperationFailureReporter } from '../contracts';
 import { clientPinia } from './pinia';

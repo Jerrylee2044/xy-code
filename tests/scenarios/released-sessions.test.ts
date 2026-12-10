@@ -1,9 +1,9 @@
 import { isDeepStrictEqual } from 'node:util';
 
-import { kimiCliCommand, kimiCliEnv, kimiServiceStubs, TestProcess, writeKimiConfig, type TestHome } from '@moonshot-ai/testkit/fixtures';
-import { KapProcess, type KapTurn } from '@moonshot-ai/testkit/kap';
-import { fakeModelConfig, say, type FakeModel } from '@moonshot-ai/testkit/model';
-import { homeFixtures, modelFixtures, type HomeFixtures, type ModelFixtures } from '@moonshot-ai/testkit/vitest';
+import { kimiCliCommand, kimiCliEnv, kimiServiceStubs, TestProcess, writeKimiConfig, type TestHome } from '@xy-code/testkit/fixtures';
+import { KapProcess, type KapTurn } from '@xy-code/testkit/kap';
+import { fakeModelConfig, say, type FakeModel } from '@xy-code/testkit/model';
+import { homeFixtures, modelFixtures, type HomeFixtures, type ModelFixtures } from '@xy-code/testkit/vitest';
 import { expect, onTestFinished, test as base } from 'vitest';
 
 import {

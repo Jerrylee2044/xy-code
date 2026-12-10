@@ -1,37 +1,37 @@
 import type {
   SessionListQuery,
   SessionSummary,
-} from '@moonshot-ai/agent-core-v2/app/sessionIndex/sessionIndex';
-import type { SessionMeta } from '@moonshot-ai/agent-core-v2/session/sessionMetadata/sessionMetadata';
-import type { ClientKind } from '@moonshot-ai/agent-core-v2/app/clientKind/clientKind';
-import type { Page } from '@moonshot-ai/agent-core-v2/persistence/interface/queryStore';
+} from '@xy-code/agent-core-v2/app/sessionIndex/sessionIndex';
+import type { SessionMeta } from '@xy-code/agent-core-v2/session/sessionMetadata/sessionMetadata';
+import type { ClientKind } from '@xy-code/agent-core-v2/app/clientKind/clientKind';
+import type { Page } from '@xy-code/agent-core-v2/persistence/interface/queryStore';
 import type {
   Project,
   ProjectUpdate,
-} from '@moonshot-ai/agent-core-v2/app/project/project';
+} from '@xy-code/agent-core-v2/app/project/project';
 import type {
   ConfigDiagnostic,
   ConfigInspectValue,
   ConfigTarget,
-} from '@moonshot-ai/agent-core-v2/app/config/config';
-import type { ProviderConfig } from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/provider/provider';
+} from '@xy-code/agent-core-v2/app/config/config';
+import type { ProviderConfig } from '@xy-code/agent-core-v2/features/providerCatalog/catalog/provider/provider';
 import type {
   AuthStatus,
   IOAuthService,
   OAuthLoginOptions,
-} from '@moonshot-ai/agent-core-v2/features/auth/auth';
+} from '@xy-code/agent-core-v2/features/auth/auth';
 import type {
   BetaMasterSwitchState,
   ExperimentalFeatureState,
-} from '@moonshot-ai/agent-core-v2/app/flag/flag';
+} from '@xy-code/agent-core-v2/app/flag/flag';
 import type {
   FsBrowseResponse,
   FsHomeResponse,
-} from '@moonshot-ai/agent-core-v2/app/hostFolderBrowser/hostFolderBrowser';
-import type { FileMeta } from '@moonshot-ai/agent-core-v2/app/file/fileService';
-import type { ModelRecord } from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/model/model';
-import type { IProviderDiscoveryService } from '@moonshot-ai/agent-core-v2/features/providerCatalog/config/discovery';
-import type { IModelsDevImportService } from '@moonshot-ai/agent-core-v2/features/providerCatalog/config/modelsDevImport';
+} from '@xy-code/agent-core-v2/app/hostFolderBrowser/hostFolderBrowser';
+import type { FileMeta } from '@xy-code/agent-core-v2/app/file/fileService';
+import type { ModelRecord } from '@xy-code/agent-core-v2/features/providerCatalog/catalog/model/model';
+import type { IProviderDiscoveryService } from '@xy-code/agent-core-v2/features/providerCatalog/config/discovery';
+import type { IModelsDevImportService } from '@xy-code/agent-core-v2/features/providerCatalog/config/modelsDevImport';
 
 import type { McpServerConfig } from '../../contract/mcp.js';
 import type { CallOptions } from '../channel.js';
@@ -44,7 +44,7 @@ import type {
   McpServerLocator,
   McpServerTestResult,
   McpServerTestTarget,
-} from '@moonshot-ai/agent-core-v2/app/mcpManagement/mcpManagement';
+} from '@xy-code/agent-core-v2/app/mcpManagement/mcpManagement';
 import type { AnonymousProviderInput, GenerateEvent, GenerateInput, GenerateParams, ProviderInput } from './kosong-types.js';
 import type {
   PluginCommandDef,
@@ -52,10 +52,10 @@ import type {
   PluginSummary,
   PluginUpdateStatus,
   ReloadSummary,
-} from '@moonshot-ai/agent-core-v2/app/plugin/types';
-import type { CapabilityInstallOptions, CapabilityStatus } from '@moonshot-ai/agent-core-v2/app/capability/types';
-import type { InstallPluginInput } from '@moonshot-ai/agent-core-v2/app/plugin/plugin';
-import { IProviderCatalogService } from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
+} from '@xy-code/agent-core-v2/app/plugin/types';
+import type { CapabilityInstallOptions, CapabilityStatus } from '@xy-code/agent-core-v2/app/capability/types';
+import type { InstallPluginInput } from '@xy-code/agent-core-v2/app/plugin/plugin';
+import { IProviderCatalogService } from '@xy-code/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
 
 export type Caller = (
   service: string,

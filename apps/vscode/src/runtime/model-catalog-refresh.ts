@@ -1,4 +1,4 @@
-import type { KimiHarness } from "@moonshot-ai/xy-code-sdk";
+import type { KimiHarness } from "@xy-code/xy-code-sdk";
 
 const DEFAULT_REFRESH_INTERVAL_MS = 6 * 60 * 60 * 1000;
 const MAX_INTERVAL_MS = 2_147_483_647;

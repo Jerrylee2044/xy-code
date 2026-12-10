@@ -1,5 +1,5 @@
 {
-  "writer": "@moonshot-ai/xy-code@2.8.1",
+  "writer": "@xy-code/xy-code@2.8.1",
   "integrity": "sha512-v64td7IvZp4Kd7LTNDs/KvTT/4QERkLNp2qZpJhYDOyb6ZwQDQgleo3qvTKbAg7nkWZjWx/ZNLhuhe2A+WLZqw==",
   "sessionId": "session_37558ba1-ab19-4309-83f3-32bc5bfe701b",
   "recipe": "rich",

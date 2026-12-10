@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useKimiWebClient } from '@moonshot-ai/app-client/client';
-import { formatTokens } from '@moonshot-ai/app-core/lib';
-import { Icon } from '@moonshot-ai/app-ui';
+import { useKimiWebClient } from '@xy-code/app-client/client';
+import { formatTokens } from '@xy-code/app-core/lib';
+import { Icon } from '@xy-code/app-ui';
 import { useSessionServerStats } from '../../composables/useSessionServerStats';
 
 const props = defineProps<{ sessionId?: string }>();

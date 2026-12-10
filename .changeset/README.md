@@ -10,19 +10,19 @@ Current publishable packages:
 
 | Package | Directory | Description |
 | --- | --- | --- |
-| `@moonshot-ai/xy-code` | `apps/xy-code` | CLI / TUI application — provides the `kimi` command after install |
-| `@moonshot-ai/xy-code-sdk` | `packages/node-sdk` | Public TypeScript SDK |
+| `@xy-code/xy-code` | `apps/xy-code` | CLI / TUI application — provides the `kimi` command after install |
+| `@xy-code/xy-code-sdk` | `packages/node-sdk` | Public TypeScript SDK |
 
 All other workspace packages are private internal packages, are not published to npm, and are excluded via `ignore` in `.changeset/config.json`:
 
-- `@moonshot-ai/xy-code-oauth`
-- `@moonshot-ai/kimi-telemetry`
-- `@moonshot-ai/migration-legacy`
-- `@moonshot-ai/vis`
-- `@moonshot-ai/vis-server`
-- `@moonshot-ai/vis-web`
+- `@xy-code/xy-code-oauth`
+- `@xy-code/telemetry`
+- `@xy-code/migration-legacy`
+- `@xy-code/vis`
+- `@xy-code/vis-server`
+- `@xy-code/vis-web`
 
-Version impact from internal dependencies must be judged manually. The published artifacts for CLI and SDK bundle internal workspace packages into the artifact itself; runtime `dependencies` of published packages must not include any `@moonshot-ai/*` internal workspace packages.
+Version impact from internal dependencies must be judged manually. The published artifacts for CLI and SDK bundle internal workspace packages into the artifact itself; runtime `dependencies` of published packages must not include any `@xy-code/*` internal workspace packages.
 
 The repository's `.changeset/config.json` sets `updateInternalDependencies: "patch"`. Because internal packages are not published, you still need to manually select all affected publishable packages in the changeset — do not rely solely on automatic dependency bumps to express user-visible changes.
 
@@ -30,12 +30,12 @@ Example scenarios:
 
 | Change | Changeset selection |
 | --- | --- |
-| Only modifies TUI behavior in `@moonshot-ai/xy-code` | Add `patch` / `minor` / `major` to `@moonshot-ai/xy-code` |
+| Only modifies TUI behavior in `@xy-code/xy-code` | Add `patch` / `minor` / `major` to `@xy-code/xy-code` |
 | Only modifies internal packages, no user-visible change in SDK / CLI | Usually no changeset needed |
-| Internal package fix changes the CLI user experience | Add a changeset to `@moonshot-ai/xy-code` describing the user-visible fix |
-| Internal package adds a new capability exposed by the SDK | Add a changeset to `@moonshot-ai/xy-code-sdk` |
-| SDK behavior change affects CLI user experience | Add changesets to both `@moonshot-ai/xy-code-sdk` and `@moonshot-ai/xy-code` |
-| Provider abstraction change affects SDK / CLI | Add changesets to the affected `@moonshot-ai/xy-code-sdk` and/or `@moonshot-ai/xy-code` |
+| Internal package fix changes the CLI user experience | Add a changeset to `@xy-code/xy-code` describing the user-visible fix |
+| Internal package adds a new capability exposed by the SDK | Add a changeset to `@xy-code/xy-code-sdk` |
+| SDK behavior change affects CLI user experience | Add changesets to both `@xy-code/xy-code-sdk` and `@xy-code/xy-code` |
+| Provider abstraction change affects SDK / CLI | Add changesets to the affected `@xy-code/xy-code-sdk` and/or `@xy-code/xy-code` |
 | Test-only, internal refactor, docs, or private debug tooling changes | Usually no changeset needed |
 
 ## Prerequisite: NPM Trusted Publishing (OIDC)
@@ -44,7 +44,7 @@ This repository uses npm's **Trusted Publishing** (OIDC-based) for publishing �
 
 ### Configuration steps
 
-1. Open each publishable package's page on the npm website, e.g. `https://www.npmjs.com/package/@moonshot-ai/xy-code`.
+1. Open each publishable package's page on the npm website, e.g. `https://www.npmjs.com/package/@xy-code/xy-code`.
 2. Go to **Settings** -> **Publishing access**.
 3. Find **Automate publishing with GitHub Actions** or **Add trusted publisher**.
 4. Click **Add a new trusted publisher**.
@@ -143,9 +143,9 @@ The root-level `pnpm run publish` first runs typecheck, lint, sherif, test, buil
 - Every PR that affects publishable-package behavior or public API should include a corresponding changeset.
 - Changeset files must be committed to the repository — release PRs are only triggered after they're merged.
 - Release PRs require human review and approval. They do not publish before merge; merging the approved PR authorizes the release workflow, which publishes after its direct unit-test gate passes.
-- Do not add release changesets for private internal packages; only select `@moonshot-ai/xy-code` and `@moonshot-ai/xy-code-sdk`.
-- If a change in an underlying internal package alters user-visible behavior or public API of a publishable package, add a changeset to the affected publishable package. For example, when a bug fixed in `@moonshot-ai/agent-core-v2` resolves an issue CLI users encounter, add a changeset to `@moonshot-ai/xy-code` describing the user-visible fix.
-- `@moonshot-ai/xy-code` is the official CLI package name; after a global install it provides the `kimi` command.
+- Do not add release changesets for private internal packages; only select `@xy-code/xy-code` and `@xy-code/xy-code-sdk`.
+- If a change in an underlying internal package alters user-visible behavior or public API of a publishable package, add a changeset to the affected publishable package. For example, when a bug fixed in `@xy-code/agent-core-v2` resolves an issue CLI users encounter, add a changeset to `@xy-code/xy-code` describing the user-visible fix.
+- `@xy-code/xy-code` is the official CLI package name; after a global install it provides the `kimi` command.
 - Make sure each publishable package on npm has a Trusted Publisher configured.
 
 ## References

@@ -1,4 +1,4 @@
-import { edit, held, say, unitsOf } from '@moonshot-ai/testkit/model';
+import { edit, held, say, unitsOf } from '@xy-code/testkit/model';
 
 import { expect, scenario } from '../../support/scenario';
 

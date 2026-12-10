@@ -182,7 +182,7 @@ export function startAutoUpdater(deps: StartAutoUpdaterDeps): UpdateController |
   const resolveDeviceId = (): string | Promise<string> => {
     if (deps.resolveDeviceId !== undefined) return deps.resolveDeviceId();
     return Promise.all([
-      import('@moonshot-ai/xy-code-sdk'),
+      import('@xy-code/xy-code-sdk'),
       import('../app/identity'),
     ]).then(([{ resolveKimiHome }, { resolveDesktopHostIdentity }]) => resolveDesktopHostIdentity(resolveKimiHome()).deviceId);
   };

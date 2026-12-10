@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { stripVTControlCharacters } from 'node:util';
 
-import { deferred, nodeShellCommand } from '@moonshot-ai/testkit/fixtures';
+import { deferred, nodeShellCommand } from '@xy-code/testkit/fixtures';
 import chalk from 'chalk';
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 
@@ -12,7 +12,7 @@ import { ALL_TIPS, TRANSCRIPT_GROUPING_TIP } from '#/tui/constant/tips';
 import { BRAILLE_SPINNER_FRAMES, BRAILLE_SPINNER_INTERVAL_MS } from '#/tui/constant/rendering';
 import { setRainbowDance, type RainbowDanceController } from '#/tui/easter-eggs/dance';
 import { currentTheme, darkColors, lightColors } from '#/tui/theme';
-import type { ModelAlias } from '@moonshot-ai/xy-code-sdk';
+import type { ModelAlias } from '@xy-code/xy-code-sdk';
 import type { AppState } from '#/tui/types';
 
 const gitStatusMocks = vi.hoisted(() => ({

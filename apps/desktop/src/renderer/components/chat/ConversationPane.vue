@@ -1,59 +1,59 @@
 <script setup lang="ts">
-import { parseComposerSnapshot, type ComposerDocumentSnapshot } from '@moonshot-ai/app-composer/model';
+import { parseComposerSnapshot, type ComposerDocumentSnapshot } from '@xy-code/app-composer/model';
 import { computed, inject, nextTick, onMounted, onUnmounted, provide, ref, watch, type ComponentPublicInstance } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { ChatTurn, ConversationStatus, OpenMediaRequest, QueuedPromptView, TaskItem, TurnAttachment, UIQuestion } from '../../types';
 import type { QuestionResponse } from '../../api/types';
-import { useSidebarTabs } from '@moonshot-ai/app-core/composables';
-import { ChatPane, JumpToBottomPill } from '@moonshot-ai/app-components';
-import { HostNotice, resolveCompactPhase, WorkspaceIcon } from '@moonshot-ai/app-components/support';
-import { hostsStore } from '@moonshot-ai/app-client/stores';
-import { isWideTableLayoutActive, useWideTableToc } from '@moonshot-ai/app-components';
-import { ErrorBoundary } from '@moonshot-ai/app-components';
+import { useSidebarTabs } from '@xy-code/app-core/composables';
+import { ChatPane, JumpToBottomPill } from '@xy-code/app-components';
+import { HostNotice, resolveCompactPhase, WorkspaceIcon } from '@xy-code/app-components/support';
+import { hostsStore } from '@xy-code/app-client/stores';
+import { isWideTableLayoutActive, useWideTableToc } from '@xy-code/app-components';
+import { ErrorBoundary } from '@xy-code/app-components';
 import ChatHeader from './ChatHeader.vue';
 import ViewToggles from './ViewToggles.vue';
-import { Composer } from '@moonshot-ai/app-components';
-import { WorkspaceTrustDialog } from '@moonshot-ai/app-components';
+import { Composer } from '@xy-code/app-components';
+import { WorkspaceTrustDialog } from '@xy-code/app-components';
 import ChatDock from './ChatDock.vue';
 import SessionInfoPanel from './SessionInfoPanel.vue';
 import { useSessionInfoLayout } from '../../composables/useSessionInfoLayout';
 import { toHtmlEl, useTranscriptScrollBinding } from '../../composables/useTranscriptScroll';
 import { useTranscriptStabilityProbe } from '../../composables/useTranscriptStabilityProbe';
 import WorkspaceHome from './WorkspaceHome.vue';
-import { WorkspaceRecentSessions } from '@moonshot-ai/app-components';
-import { ConversationToc, type ConversationTocItem } from '@moonshot-ai/app-components';
+import { WorkspaceRecentSessions } from '@xy-code/app-components';
+import { ConversationToc, type ConversationTocItem } from '@xy-code/app-components';
 import TranscriptSearch from './TranscriptSearch.vue';
-import { XYCodeWordmark, KimiMascotPeek } from '@moonshot-ai/app-components';
-import { CreateEnvironmentPicker, CreateSourceBranchPicker } from '@moonshot-ai/app-components';
-import { Icon, Menu, MenuItem, MenuSearch, menuNavigationIndex, Spinner, Tooltip, useImeComposition } from '@moonshot-ai/app-ui';
-import { filterWorkspaces } from '@moonshot-ai/app-core/lib';
-import { safeRemove, STORAGE_KEYS } from '@moonshot-ai/app-core/lib';
-import { isMacosDesktop } from '@moonshot-ai/app-core/lib';
+import { XYCodeWordmark, KimiMascotPeek } from '@xy-code/app-components';
+import { CreateEnvironmentPicker, CreateSourceBranchPicker } from '@xy-code/app-components';
+import { Icon, Menu, MenuItem, MenuSearch, menuNavigationIndex, Spinner, Tooltip, useImeComposition } from '@xy-code/app-ui';
+import { filterWorkspaces } from '@xy-code/app-core/lib';
+import { safeRemove, STORAGE_KEYS } from '@xy-code/app-core/lib';
+import { isMacosDesktop } from '@xy-code/app-core/lib';
 import { osGlobalFailures, resolvedBindingKeys } from '../../composables/useShortcuts';
 import { OpenShortcutSettingsKey } from '../../lib/shortcutSettings';
-import { closestRegion, isEditableTarget, isSelectAllKeyEvent, selectContentsOf } from '@moonshot-ai/app-core/lib';
-import { isFindKeyEvent } from '@moonshot-ai/app-core/lib';
-import { reviveQuoteBlockLinks } from '@moonshot-ai/app-composer/model';
-import type { AttachmentEntry } from '@moonshot-ai/app-composer/features/attachment';
-import { FetchTurnFileChangesKey, ModelDisplayKey, ResolveAgentModelKey, ResolveAgentTaskIdKey, ResolveAgentTaskStateKey, ResolveDetachableTaskKey, SubagentEffortKey } from '@moonshot-ai/app-client/contracts';
-import { sessionObservationOptions, toast, turnFileChangesFetcher } from '@moonshot-ai/app-client/client';
+import { closestRegion, isEditableTarget, isSelectAllKeyEvent, selectContentsOf } from '@xy-code/app-core/lib';
+import { isFindKeyEvent } from '@xy-code/app-core/lib';
+import { reviveQuoteBlockLinks } from '@xy-code/app-composer/model';
+import type { AttachmentEntry } from '@xy-code/app-composer/features/attachment';
+import { FetchTurnFileChangesKey, ModelDisplayKey, ResolveAgentModelKey, ResolveAgentTaskIdKey, ResolveAgentTaskStateKey, ResolveDetachableTaskKey, SubagentEffortKey } from '@xy-code/app-client/contracts';
+import { sessionObservationOptions, toast, turnFileChangesFetcher } from '@xy-code/app-client/client';
 import { track } from '../../lib/track';
-import { useComposerAutoFocus, useEscInterrupt, useWorkspaceTrust } from '@moonshot-ai/app-client/composables';
-import { useKimiWebClient } from '@moonshot-ai/app-client/client';
-import { workspacesStore, sessionRuntimeStore } from '@moonshot-ai/app-client/stores';
-import { useAppDialogs } from '@moonshot-ai/app-client/composables';
-import type { SelectionActionPayload } from '@moonshot-ai/app-client/lib';
-import type { PanelTab } from '@moonshot-ai/app-client/composables';
-import type { PanelLauncherType } from '@moonshot-ai/app-client/panel';
+import { useComposerAutoFocus, useEscInterrupt, useWorkspaceTrust } from '@xy-code/app-client/composables';
+import { useKimiWebClient } from '@xy-code/app-client/client';
+import { workspacesStore, sessionRuntimeStore } from '@xy-code/app-client/stores';
+import { useAppDialogs } from '@xy-code/app-client/composables';
+import type { SelectionActionPayload } from '@xy-code/app-client/lib';
+import type { PanelTab } from '@xy-code/app-client/composables';
+import type { PanelLauncherType } from '@xy-code/app-client/panel';
 import type { PanelLauncherItem } from '../../lib/panelLauncher';
-import { turnHasOutput, turnTocTitle } from '@moonshot-ai/app-components';
+import { turnHasOutput, turnTocTitle } from '@xy-code/app-components';
 import type {
   ComposerCommandPayload,
   ComposerSteerPayload,
   ComposerSubmitPayload,
   TurnFileChange,
-} from '@moonshot-ai/app-components';
-import type { SlashCommand } from '@moonshot-ai/app-core/lib';
+} from '@xy-code/app-components';
+import type { SlashCommand } from '@xy-code/app-core/lib';
 import { feedbackTurnTarget } from '../../composables/useDesktopFeedback';
 import TurnFeedbackActions from '../feedback/TurnFeedbackActions.vue';
 import TurnFeedbackStatus from '../feedback/TurnFeedbackStatus.vue';
@@ -1154,7 +1154,7 @@ defineExpose({ loadComposerForEdit, insertComposerQuote, insertComposerPathMenti
   </section>
 </template>
 
-<style scoped src="@moonshot-ai/app-components/chip-trigger.css"></style>
+<style scoped src="@xy-code/app-components/chip-trigger.css"></style>
 <style scoped>
 .con {
   --read-max: 760px;

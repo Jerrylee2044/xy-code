@@ -3,7 +3,7 @@ import {
   XY_CODE_PROVIDER_NAME,
   type KimiRegion,
   type KimiRegionResolution,
-} from '@moonshot-ai/xy-code-oauth';
+} from '@xy-code/xy-code-oauth';
 
 import { Disposable } from '#/_base/di/lifecycle';
 import { ScopeActivation, registerScopedService } from '#/_base/di/scope';

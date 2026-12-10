@@ -1,6 +1,6 @@
 import { VideoUploadUnsupportedError } from '#/features/providerCatalog/catalog/errors';
-import { errorStatusCode } from '@moonshot-ai/core/llm/protocol/errors';
-import type { VideoURLPart } from '@moonshot-ai/core/llm/message';
+import { errorStatusCode } from '@xy-code/core/llm/protocol/errors';
+import type { VideoURLPart } from '@xy-code/core/llm/message';
 import type { Protocol } from '#/features/providerCatalog/catalog/protocol/protocol';
 import { ProtocolErrors } from '#/features/providerCatalog/catalog/protocol/errors';
 

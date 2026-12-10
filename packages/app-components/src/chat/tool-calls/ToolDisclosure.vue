@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, inject, nextTick, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Icon, StatusDot, Tooltip } from '@moonshot-ai/app-ui';
-import { track } from '@moonshot-ai/app-client/contracts';
-import { PinScrollKey } from '@moonshot-ai/app-core/contracts';
+import { Icon, StatusDot, Tooltip } from '@xy-code/app-ui';
+import { track } from '@xy-code/app-client/contracts';
+import { PinScrollKey } from '@xy-code/app-core/contracts';
 
 const props = withDefaults(
   defineProps<{

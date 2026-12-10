@@ -2,21 +2,21 @@ import { existsSync, readFileSync } from 'node:fs';
 import { mkdir, open } from 'node:fs/promises';
 import { dirname } from 'node:path';
 
-import { loopControlToToml } from '@moonshot-ai/agent-core-v2/agent/loop/loopControlConfig';
+import { loopControlToToml } from '@xy-code/agent-core-v2/agent/loop/loopControlConfig';
 import {
   permissionFromToml,
   permissionToToml,
-} from '@moonshot-ai/agent-core-v2/agent/permissionRules/permissionConfig';
+} from '@xy-code/agent-core-v2/agent/permissionRules/permissionConfig';
 import {
   experimentalFromToml,
   experimentalToToml as coreExperimentalToToml,
-} from '@moonshot-ai/agent-core-v2/app/flag/experimentalConfig';
-import { cloneRecord, cloneTomlData } from '@moonshot-ai/agent-core-v2/app/config/toml';
+} from '@xy-code/agent-core-v2/app/flag/experimentalConfig';
+import { cloneRecord, cloneTomlData } from '@xy-code/agent-core-v2/app/config/toml';
 import {
   type DomainUpdate,
   planConfigWriteback,
-} from '@moonshot-ai/agent-core-v2/app/config/tomlWriteback';
-import { hooksFromToml, hooksToToml } from '@moonshot-ai/agent-core-v2/features/externalHooks/hookConfig';
+} from '@xy-code/agent-core-v2/app/config/tomlWriteback';
+import { hooksFromToml, hooksToToml } from '@xy-code/agent-core-v2/features/externalHooks/hookConfig';
 import { parse as parseToml, stringify as stringifyToml, TomlError } from 'smol-toml';
 
 import { ErrorCodes, KimiError } from '#/errors';

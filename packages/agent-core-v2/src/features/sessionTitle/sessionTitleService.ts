@@ -5,7 +5,7 @@ import {
   xyCodeToolsUrl,
   parseXYCodeCustomHeaders,
   resolveXYCodeRuntimeAuth,
-} from '@moonshot-ai/xy-code-oauth';
+} from '@xy-code/xy-code-oauth';
 
 import type { SessionTitleGenerationFinishedEvent } from '#/app/telemetry/events';
 import { ITelemetryService } from '#/app/telemetry/telemetry';

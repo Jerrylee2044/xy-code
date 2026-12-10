@@ -4,9 +4,9 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createApp, defineComponent, h, inject, nextTick, onMounted, reactive, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { HistoryStateKey } from '@moonshot-ai/app-core/contracts';
-import { useTranscriptScroll, type TranscriptScroll } from '@moonshot-ai/app-client/composables';
+import { createKimiI18n } from '@xy-code/app-i18n';
+import { HistoryStateKey } from '@xy-code/app-core/contracts';
+import { useTranscriptScroll, type TranscriptScroll } from '@xy-code/app-client/composables';
 import TranscriptList from '../src/chat/TranscriptList.vue';
 
 const VIEWPORT = 300;

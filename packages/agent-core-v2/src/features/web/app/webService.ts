@@ -1,7 +1,7 @@
 import {
   XY_CODE_PROVIDER_NAME,
   xyCodeBaseUrl,
-} from '@moonshot-ai/xy-code-oauth';
+} from '@xy-code/xy-code-oauth';
 import { IOAuthService } from '#/features/auth/auth';
 import { SERVICES_SECTION, type ServicesConfig } from '#/features/web/config/configSection';
 import { IAgentIdentity } from '#/app/agentIdentity/agentIdentity';

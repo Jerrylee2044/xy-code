@@ -3,7 +3,7 @@ import type {
   CatalogModelOverrides,
   CatalogProviderInfo,
 } from '#human/provider-catalog/catalog';
-import type { ModelCapability } from '@moonshot-ai/core/llm/request';
+import type { ModelCapability } from '@xy-code/core/llm/request';
 
 import type { ProviderConfig } from '../provider/provider';
 

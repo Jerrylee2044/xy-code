@@ -1,9 +1,9 @@
-import type { TurnStartedEvent } from '@moonshot-ai/xy-code-sdk';
+import type { TurnStartedEvent } from '@xy-code/xy-code-sdk';
 import {
   DEFAULT_SURVEY_POPUP_PAYLOAD,
   SurveyPopupConfigFeed,
   type SurveyPopupPayload,
-} from '@moonshot-ai/xy-code-product/session-rating/node';
+} from '@xy-code/xy-code-product/session-rating/node';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { GutterContainer } from '#/tui/components/chrome/gutter-container';

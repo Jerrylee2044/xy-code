@@ -1,7 +1,7 @@
-import { createServerLogger, startServer, type RunningServer } from '@moonshot-ai/kap-server';
-import type { KimiConfig, McpServerEntry } from '@moonshot-ai/testkit/fixtures';
-import type { FakeModelOptions, FakeProviderType } from '@moonshot-ai/testkit/model';
-import { kapFixtures, type KapFixtureDefinitions, type KapFixtures } from '@moonshot-ai/testkit/vitest';
+import { createServerLogger, startServer, type RunningServer } from '@xy-code/kap-server';
+import type { KimiConfig, McpServerEntry } from '@xy-code/testkit/fixtures';
+import type { FakeModelOptions, FakeProviderType } from '@xy-code/testkit/model';
+import { kapFixtures, type KapFixtureDefinitions, type KapFixtures } from '@xy-code/testkit/vitest';
 
 export type ScenarioFixtures = KapFixtures<RunningServer>;
 

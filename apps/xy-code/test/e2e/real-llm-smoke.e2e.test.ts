@@ -1,7 +1,7 @@
 import { mkdirSync } from 'node:fs';
 import process from 'node:process';
 
-import { createKimiHarness, type Event } from '@moonshot-ai/xy-code-sdk';
+import { createKimiHarness, type Event } from '@xy-code/xy-code-sdk';
 import { describe, expect, test } from 'vitest';
 
 import { createXYCodeHostIdentity } from '#/cli/host-identity';

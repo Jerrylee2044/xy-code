@@ -18,7 +18,7 @@ const mocks = vi.hoisted(() => ({
   getCachedAccessToken: vi.fn(async () => 'tok'),
 }));
 
-vi.mock('@moonshot-ai/kimi-telemetry', () => ({
+vi.mock('@xy-code/telemetry', () => ({
   initializeTelemetry: mocks.initializeTelemetry,
   flushTelemetry: vi.fn(async () => {}),
   setTelemetryContext: vi.fn(),
@@ -26,8 +26,8 @@ vi.mock('@moonshot-ai/kimi-telemetry', () => ({
   withTelemetryContext: vi.fn(),
 }));
 
-vi.mock('@moonshot-ai/xy-code-oauth', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/xy-code-oauth')>();
+vi.mock('@xy-code/xy-code-oauth', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@xy-code/xy-code-oauth')>();
   return {
     ...actual,
     createKimiDeviceId: mocks.createKimiDeviceId,
@@ -35,8 +35,8 @@ vi.mock('@moonshot-ai/xy-code-oauth', async (importOriginal) => {
   };
 });
 
-vi.mock('@moonshot-ai/xy-code-sdk/lite', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/xy-code-sdk/lite')>();
+vi.mock('@xy-code/xy-code-sdk/lite', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@xy-code/xy-code-sdk/lite')>();
   return {
     ...actual,
     resolveKimiHome: mocks.resolveKimiHome,

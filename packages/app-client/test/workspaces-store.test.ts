@@ -12,8 +12,8 @@ beforeEach(() => {
   });
 });
 
-import type { AppSession, AppWorkspace } from '@moonshot-ai/app-core/api';
-import { DaemonApiError } from '@moonshot-ai/app-core/api';
+import type { AppSession, AppWorkspace } from '@xy-code/app-core/api';
+import { DaemonApiError } from '@xy-code/app-core/api';
 import {
   loadActiveWorkspace,
   loadHiddenWorkspaceIds,
@@ -23,8 +23,8 @@ import {
   loadWorkspaceRecencyFloor,
   loadWorkspaceSort,
   STORAGE_KEYS,
-} from '@moonshot-ai/app-core/lib';
-import { setServerHostProfile } from '@moonshot-ai/app-core/composables';
+} from '@xy-code/app-core/lib';
+import { setServerHostProfile } from '@xy-code/app-core/composables';
 import { initClientApi, resetClientApi } from '../src/client/api';
 import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
 import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';

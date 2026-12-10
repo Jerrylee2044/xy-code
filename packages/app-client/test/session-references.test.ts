@@ -10,9 +10,9 @@ beforeEach(() => {
   });
 });
 
-import { setServerHostProfile, useSessionMentions } from '@moonshot-ai/app-core/composables';
-import type { AppSession } from '@moonshot-ai/app-core/api';
-import { serializeMention } from '@moonshot-ai/app-composer/model';
+import { setServerHostProfile, useSessionMentions } from '@xy-code/app-core/composables';
+import type { AppSession } from '@xy-code/app-core/api';
+import { serializeMention } from '@xy-code/app-composer/model';
 import { initClientApi, resetClientApi } from '../src/client/api';
 import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
 import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';

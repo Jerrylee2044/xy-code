@@ -10,7 +10,7 @@ import {
   visibleWidth,
   type SelectItem,
   type TUI,
-} from '@moonshot-ai/pi-tui';
+} from '@xy-code/pi-tui';
 
 import type { SubmitKey } from '#/tui/config';
 import { currentTheme } from '#/tui/theme';

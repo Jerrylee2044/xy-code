@@ -1,11 +1,11 @@
-import type { HostUiCapability, ContentPart, ClientKind } from '@moonshot-ai/agent-core-v2';
+import type { HostUiCapability, ContentPart, ClientKind } from '@xy-code/agent-core-v2';
 import type {
   ExportSessionManifest,
   ShellEnvironment,
-} from '@moonshot-ai/agent-core-v2/features/sessionExport/sessionExport';
-import type { EnvironmentStatus as SessionEnvironmentStatus } from '@moonshot-ai/agent-core-v2/environment/environment';
-import type { RemoteEnvironmentEntry } from '@moonshot-ai/agent-core-v2/remote/declaration/remoteEnvironmentDeclaration';
-import type { KimiHostIdentity, OAuthRefreshOutcome } from '@moonshot-ai/xy-code-oauth';
+} from '@xy-code/agent-core-v2/features/sessionExport/sessionExport';
+import type { EnvironmentStatus as SessionEnvironmentStatus } from '@xy-code/agent-core-v2/environment/environment';
+import type { RemoteEnvironmentEntry } from '@xy-code/agent-core-v2/remote/declaration/remoteEnvironmentDeclaration';
+import type { KimiHostIdentity, OAuthRefreshOutcome } from '@xy-code/xy-code-oauth';
 
 import type { ResumeSessionResult } from '#/replay';
 import type { PermissionMode } from '#/permission';
@@ -19,11 +19,11 @@ export type JsonPrimitive = string | number | boolean | null;
 export type JsonValue = JsonPrimitive | JsonValue[] | { readonly [key: string]: JsonValue };
 export type JsonObject = { readonly [key: string]: JsonValue };
 
-export type { ImportCustomRegistryOptions, ImportCustomRegistryResult } from '@moonshot-ai/klient';
+export type { ImportCustomRegistryOptions, ImportCustomRegistryResult } from '@xy-code/klient';
 export type {
   RefreshProviderModelsOptions,
   RefreshProviderModelsResponse,
-} from '@moonshot-ai/klient';
+} from '@xy-code/klient';
 
 export type Unsubscribe = () => void;
 
@@ -32,8 +32,8 @@ export interface AgentEnvironmentBinding {
   readonly cwd?: string;
 }
 
-export type { EnvironmentStatus as SessionEnvironmentStatus } from '@moonshot-ai/agent-core-v2/environment/environment';
-export type { ClientKind, VisibilityClientKind } from '@moonshot-ai/agent-core-v2';
+export type { EnvironmentStatus as SessionEnvironmentStatus } from '@xy-code/agent-core-v2/environment/environment';
+export type { ClientKind, VisibilityClientKind } from '@xy-code/agent-core-v2';
 
 export type SessionEnvironmentType = 'local' | 'ssh' | 'docker' | 'command';
 
@@ -56,7 +56,7 @@ export interface SessionEnvironmentsInfo {
 
 export type { RemoteEnvironmentEntry };
 
-export type { CapabilityInstallOptions, CapabilityStatus } from '@moonshot-ai/agent-core-v2/app/capability/types';
+export type { CapabilityInstallOptions, CapabilityStatus } from '@xy-code/agent-core-v2/app/capability/types';
 
 export type {
   AgentReplayRecord,
@@ -104,7 +104,7 @@ export type {
   ExperimentalFeatureState,
   ExperimentalFlagMap,
   ExperimentalFlagSource,
-} from '@moonshot-ai/agent-core-v2/app/flag/flag';
+} from '@xy-code/agent-core-v2/app/flag/flag';
 export type {
   GoalBudgetLimits,
   GoalBudgetReport,
@@ -113,7 +113,7 @@ export type {
   GoalSnapshot,
   GoalStatus,
   GoalToolResult,
-} from '@moonshot-ai/agent-core-v2/features/goal/types';
+} from '@xy-code/agent-core-v2/features/goal/types';
 export type {
   PluginCommandDef,
   PluginGithubMetadata,
@@ -124,7 +124,7 @@ export type {
   PluginSource,
   PluginSummary,
   ReloadSummary,
-} from '@moonshot-ai/agent-core-v2/app/plugin/types';
+} from '@xy-code/agent-core-v2/app/plugin/types';
 export type {
   MarketplaceLocation,
   MarketplaceUpdateStatus,
@@ -138,14 +138,14 @@ export type {
   PluginMarketplacePlatform,
   PluginMarketplaceTier,
   ReadPluginMarketplaceOptions,
-} from '@moonshot-ai/agent-core-v2/app/plugin/marketplace';
-export type { InstallPluginInput } from '@moonshot-ai/agent-core-v2/app/plugin/plugin';
-export type { SkillSummary } from '@moonshot-ai/agent-core-v2/features/skill/catalog/types';
+} from '@xy-code/agent-core-v2/app/plugin/marketplace';
+export type { InstallPluginInput } from '@xy-code/agent-core-v2/app/plugin/plugin';
+export type { SkillSummary } from '@xy-code/agent-core-v2/features/skill/catalog/types';
 export type { ToolInfo } from '#/tool';
 export type {
   ExportSessionManifest,
   ShellEnvironment,
-} from '@moonshot-ai/agent-core-v2/features/sessionExport/sessionExport';
+} from '@xy-code/agent-core-v2/features/sessionExport/sessionExport';
 
 export interface CronTaskSnapshot {
   readonly id: string;
@@ -163,8 +163,8 @@ export interface GetCronTasksResult {
 export type { KimiHostIdentity, OAuthRefreshOutcome };
 export type { HostUiCapability };
 export type { TelemetryClient, TelemetryContextPatch, TelemetryProperties };
-export type { ContentPart, Role, ThinkingEffort, ToolCall } from '@moonshot-ai/agent-core-v2';
-export type { AgentCommandInfo } from '@moonshot-ai/agent-core-v2/agent/command/agentCommand';
+export type { ContentPart, Role, ThinkingEffort, ToolCall } from '@xy-code/agent-core-v2';
+export type { AgentCommandInfo } from '@xy-code/agent-core-v2/agent/command/agentCommand';
 
 export type { PermissionMode };
 
@@ -281,10 +281,10 @@ export interface GitStatusSummary {
 }
 
 /** Pull request of the current branch, as reported by `gh`. */
-export type { FsPullRequest as GitPullRequest } from '@moonshot-ai/agent-core-v2/app/git/git';
+export type { FsPullRequest as GitPullRequest } from '@xy-code/agent-core-v2/app/git/git';
 
 /** Metadata of one upload in the engine's daemon file store. */
-export type { FileMeta } from '@moonshot-ai/agent-core-v2/app/file/fileService';
+export type { FileMeta } from '@xy-code/agent-core-v2/app/file/fileService';
 
 /** Input for `uploadFile`: the upload's display name and MIME type. */
 export interface UploadFileOptions {

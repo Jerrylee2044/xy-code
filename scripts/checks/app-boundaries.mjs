@@ -187,7 +187,7 @@ export function countBoundaries({ files, readText, resolveTarget }) {
       const target = resolveTarget(specifier, file);
       if (target === undefined) continue;
       const { targetFile, targetPkg } = target;
-      if (fromPkg === 'app-ui' && targetPkg === 'app-core' && specifier.startsWith('@moonshot-ai/app-core/api')) {
+      if (fromPkg === 'app-ui' && targetPkg === 'app-core' && specifier.startsWith('@xy-code/app-core/api')) {
         add('upward-package-import', file);
       }
       if (targetPkg !== undefined && targetPkg !== fromPkg && UPWARD_FORBIDDEN[fromPkg]?.test(targetPkg)) {
@@ -244,7 +244,7 @@ function resolveOnDisk(root, base) {
 export function createDiskResolver(root, packages = APP_PACKAGES) {
   const entries = packages.map((pkg) => {
     const manifest = JSON.parse(readFileSync(join(root, 'packages', pkg, 'package.json'), 'utf8'));
-    return [`@moonshot-ai/${pkg}`, pkg, manifest.exports ?? {}];
+    return [`@xy-code/${pkg}`, pkg, manifest.exports ?? {}];
   });
   return (specifier, fromFile) => {
     if (specifier.startsWith('.')) {

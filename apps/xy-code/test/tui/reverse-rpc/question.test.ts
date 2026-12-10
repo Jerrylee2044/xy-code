@@ -1,4 +1,4 @@
-import type { QuestionRequest } from '@moonshot-ai/xy-code-sdk';
+import type { QuestionRequest } from '@xy-code/xy-code-sdk';
 import { describe, expect, it, vi } from 'vitest';
 
 import { QuestionController } from '#/tui/reverse-rpc/question/controller';

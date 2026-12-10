@@ -1,5 +1,5 @@
-import { TIMEOUTS } from '@moonshot-ai/testkit/fixtures';
-import { call, type FakeModel, type ModelRequest, type ReplyStep, type Step, type StepFactory } from '@moonshot-ai/testkit/model';
+import { TIMEOUTS } from '@xy-code/testkit/fixtures';
+import { call, type FakeModel, type ModelRequest, type ReplyStep, type Step, type StepFactory } from '@xy-code/testkit/model';
 
 export const BROWSER_PERMISSION = { extra: { permission: { allow: [{ pattern: 'mcp__desktop_browser__run' }] } } };
 

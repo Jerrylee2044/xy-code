@@ -9,21 +9,21 @@ import {
   InteractionResolvedEvent,
   makeAgentScopeContext,
   type IAgentScopeHandle,
-} from '@moonshot-ai/agent-core-v2';
-import type { CollectionView } from '@moonshot-ai/agent-core-v2/_base/di/collection';
-import { ContextAppendLoopEvent, ContextAppendMessage, ContextClear, ContextUndo } from '@moonshot-ai/agent-core-v2/agent/contextMemory/contextEvents';
-import type { LoopRecordedEvent } from '@moonshot-ai/agent-core-v2/agent/contextMemory/loopEventFold';
-import { TurnEnded, TurnPrompt } from '@moonshot-ai/agent-core-v2/agent/loop/turnOps';
-import { TaskStarted } from '@moonshot-ai/agent-core-v2/agent/task/taskOps';
-import type { AgentTaskInfo } from '@moonshot-ai/agent-core-v2/agent/task/types';
-import { AgentStateService } from '@moonshot-ai/agent-core-v2/agent/state/agentStateService';
-import { ToolUpdated } from '@moonshot-ai/agent-core-v2/agent/toolExecutor/toolExecutorEvents';
-import { EventBusService } from '@moonshot-ai/agent-core-v2/app/event/eventBusService';
-import type { ContentPart, StreamedMessagePart } from '@moonshot-ai/core/llm/message';
-import type { LoopEmitted } from '@moonshot-ai/core/loop/index';
-import { EventDispatcherService } from '@moonshot-ai/agent-core-v2/state/eventDispatcherService';
-import type { WireRecord } from '@moonshot-ai/agent-core-v2/wire/record';
-import type { IWireService } from '@moonshot-ai/agent-core-v2/wire/wire';
+} from '@xy-code/agent-core-v2';
+import type { CollectionView } from '@xy-code/agent-core-v2/_base/di/collection';
+import { ContextAppendLoopEvent, ContextAppendMessage, ContextClear, ContextUndo } from '@xy-code/agent-core-v2/agent/contextMemory/contextEvents';
+import type { LoopRecordedEvent } from '@xy-code/agent-core-v2/agent/contextMemory/loopEventFold';
+import { TurnEnded, TurnPrompt } from '@xy-code/agent-core-v2/agent/loop/turnOps';
+import { TaskStarted } from '@xy-code/agent-core-v2/agent/task/taskOps';
+import type { AgentTaskInfo } from '@xy-code/agent-core-v2/agent/task/types';
+import { AgentStateService } from '@xy-code/agent-core-v2/agent/state/agentStateService';
+import { ToolUpdated } from '@xy-code/agent-core-v2/agent/toolExecutor/toolExecutorEvents';
+import { EventBusService } from '@xy-code/agent-core-v2/app/event/eventBusService';
+import type { ContentPart, StreamedMessagePart } from '@xy-code/core/llm/message';
+import type { LoopEmitted } from '@xy-code/core/loop/index';
+import { EventDispatcherService } from '@xy-code/agent-core-v2/state/eventDispatcherService';
+import type { WireRecord } from '@xy-code/agent-core-v2/wire/record';
+import type { IWireService } from '@xy-code/agent-core-v2/wire/wire';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { ConversationItem, ConversationTurn } from '../../src/protocol/conversation';

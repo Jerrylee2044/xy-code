@@ -1,5 +1,5 @@
 {
-  "name": "@moonshot-ai/app-composer",
+  "name": "@xy-code/app-composer",
   "version": "0.0.1",
   "private": true,
   "type": "module",
@@ -15,7 +15,7 @@
     "./transcript": "./src/transcript/index.ts"
   },
   "dependencies": {
-    "@moonshot-ai/app-core": "workspace:^",
+    "@xy-code/app-core": "workspace:^",
     "immer": "^11.1.0",
     "micromark": "^4.0.2",
     "prosemirror-commands": "^1.7.2",
@@ -31,9 +31,9 @@
     "vue": "^3.5.35"
   },
   "devDependencies": {
-    "@moonshot-ai/app-ui": "workspace:*",
-    "@moonshot-ai/testkit": "workspace:^",
-    "@moonshot-ai/vite-preset": "workspace:*",
+    "@xy-code/app-ui": "workspace:*",
+    "@xy-code/testkit": "workspace:^",
+    "@xy-code/vite-preset": "workspace:*",
     "linkedom": "^0.18.12",
     "typescript": "6.0.2",
     "vitest": "4.1.4",

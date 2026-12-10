@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
-import { emptyModelRow, type ModelRow } from '@moonshot-ai/app-core/lib';
-import { Button, Icon, IconButton, Input } from '@moonshot-ai/app-ui';
+import { emptyModelRow, type ModelRow } from '@xy-code/app-core/lib';
+import { Button, Icon, IconButton, Input } from '@xy-code/app-ui';
 
 withDefaults(
   defineProps<{

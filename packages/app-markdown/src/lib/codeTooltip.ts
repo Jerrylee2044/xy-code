@@ -1,6 +1,6 @@
 
 import { effectScope, watch } from 'vue';
-import { anyMenuOpen, ensurePointerTracking, isSyntheticPointerMove } from '@moonshot-ai/app-ui';
+import { anyMenuOpen, ensurePointerTracking, isSyntheticPointerMove } from '@xy-code/app-ui';
 
 export const CODE_TIP_ATTR = 'data-md-tip';
 

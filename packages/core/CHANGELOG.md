@@ -1,4 +1,4 @@
-# @moonshot-ai/core
+# @xy-code/core
 
 ## 0.3.1
 

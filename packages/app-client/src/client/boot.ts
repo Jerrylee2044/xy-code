@@ -1,8 +1,8 @@
 import { getClientApi } from './api';
 import { ref } from 'vue';
-import type { ReadRequestOptions } from '@moonshot-ai/app-core/api';
-import type { BootStage } from '@moonshot-ai/app-core/lib';
-import { isSessionAdminLocation, logError, logInfo, logWarn, readSessionIdFromLocation } from '@moonshot-ai/app-core/lib';
+import type { ReadRequestOptions } from '@xy-code/app-core/api';
+import type { BootStage } from '@xy-code/app-core/lib';
+import { isSessionAdminLocation, logError, logInfo, logWarn, readSessionIdFromLocation } from '@xy-code/app-core/lib';
 import { traceKeyEvent } from '../lib/trace';
 import { authStore, type AuthCheckResult } from '../stores/auth';
 import { configStore } from '../stores/config';
@@ -20,7 +20,7 @@ import type { ExtendedState } from './types';
 import type { UseSessionSelection } from './sessionSelection';
 import { routeLocation } from './sessionRoute';
 import { resetObservationScopes } from './observationScope';
-import { followUiPreferences, loadPinnedSessions, UI_PREFERENCE_KEYS } from '@moonshot-ai/app-core/lib';
+import { followUiPreferences, loadPinnedSessions, UI_PREFERENCE_KEYS } from '@xy-code/app-core/lib';
 
 const FIRST_LOAD_AUTH_RETRY_MS = 2000;
 const BOOT_STEP_PENDING_LOG_MS = 10_000;

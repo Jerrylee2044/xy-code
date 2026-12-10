@@ -9,7 +9,7 @@ import {
   type ApprovalRequest,
   type ApprovalResponse,
   type Interaction,
-} from '@moonshot-ai/agent-core-v2';
+} from '@xy-code/agent-core-v2';
 
 import type { InteractionOutcome, PendingInteraction } from './interaction';
 import { toWireQuestion } from './question-wire';

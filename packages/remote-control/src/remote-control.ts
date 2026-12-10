@@ -15,13 +15,13 @@ import {
   makeNoProxyMatcher,
   resolveHttpProxyUrls,
   resolveNoProxy,
-} from '@moonshot-ai/agent-core-v2/_base/utils/proxy';
+} from '@xy-code/agent-core-v2/_base/utils/proxy';
 import {
   createKimiDeviceId,
   FileTokenStorage,
   resolveKimiRemoteControlAuth,
   resolveKimiTokenStorageName,
-} from '@moonshot-ai/xy-code-oauth';
+} from '@xy-code/xy-code-oauth';
 import { HttpsProxyAgent } from 'https-proxy-agent';
 import { WebSocket, type RawData } from 'ws';
 

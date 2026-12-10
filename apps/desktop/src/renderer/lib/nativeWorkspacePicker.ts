@@ -1,4 +1,4 @@
-import { hasDesktopBridge } from '@moonshot-ai/app-core/lib';
+import { hasDesktopBridge } from '@xy-code/app-core/lib';
 
 interface DesktopOpenDialogResult {
   canceled: boolean;

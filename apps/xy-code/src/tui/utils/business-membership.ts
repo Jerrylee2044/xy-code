@@ -2,12 +2,12 @@ import {
   activeBusinessWorkspaceName,
   BusinessMembershipRevokedError,
   OAuthWorkspaceSwitchError,
-} from '@moonshot-ai/xy-code-oauth';
+} from '@xy-code/xy-code-oauth';
 import {
   BUSINESS_MEMBERSHIP_REVOKED_MESSAGE,
   isBusinessMembershipRevokedCode,
   type ManagedAccountProfile,
-} from '@moonshot-ai/xy-code-sdk/lite';
+} from '@xy-code/xy-code-sdk/lite';
 
 import type { ManagedWorkspaceSummary } from '../types';
 

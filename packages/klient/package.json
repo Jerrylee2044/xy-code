@@ -1,5 +1,5 @@
 {
-  "name": "@moonshot-ai/klient",
+  "name": "@xy-code/klient",
   "version": "0.2.0",
   "private": true,
   "description": "XY Code client SDK — contract-driven facade over agent-core-v2, routable over ipc or in-memory transports.",
@@ -42,13 +42,13 @@
     "docker:e2e": "bash scripts/run-docker-e2e.sh"
   },
   "dependencies": {
-    "@moonshot-ai/agent-core-v2": "workspace:^",
-    "@moonshot-ai/core": "workspace:^",
+    "@xy-code/agent-core-v2": "workspace:^",
+    "@xy-code/core": "workspace:^",
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@moonshot-ai/kap-server": "workspace:^",
-    "@moonshot-ai/testkit": "workspace:^",
+    "@xy-code/kap-server": "workspace:^",
+    "@xy-code/testkit": "workspace:^",
     "@types/ws": "^8.18.0",
     "ulid": "^3.0.1",
     "ws": "^8.18.0"

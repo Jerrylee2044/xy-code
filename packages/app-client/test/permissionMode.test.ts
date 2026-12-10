@@ -18,7 +18,7 @@ import {
   savePermissionBySession,
   saveStickyPermissionAt,
   STORAGE_KEYS,
-} from '@moonshot-ai/app-core/lib';
+} from '@xy-code/app-core/lib';
 
 describe('permissionModeFromConfig', () => {
   it('passes through every known mode', () => {

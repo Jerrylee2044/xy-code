@@ -2,11 +2,11 @@ import { describe, it, expect, vi, afterEach, beforeEach, onTestFinished } from 
 import { createServer } from 'node:http';
 import type { AddressInfo, Socket } from 'node:net';
 import { text } from 'node:stream/consumers';
-import { InstantiationService } from '@moonshot-ai/agent-core-v2/_base/di/instantiationService';
-import { ServiceCollection } from '@moonshot-ai/agent-core-v2/_base/di/serviceCollection';
-import { IHostEnvironment } from '@moonshot-ai/agent-core-v2/os/interface/hostEnvironment';
-import { IHostProcessService } from '@moonshot-ai/agent-core-v2/os/interface/hostProcess';
-import { startHttpProxy } from '@moonshot-ai/testkit/services';
+import { InstantiationService } from '@xy-code/agent-core-v2/_base/di/instantiationService';
+import { ServiceCollection } from '@xy-code/agent-core-v2/_base/di/serviceCollection';
+import { IHostEnvironment } from '@xy-code/agent-core-v2/os/interface/hostEnvironment';
+import { IHostProcessService } from '@xy-code/agent-core-v2/os/interface/hostProcess';
+import { startHttpProxy } from '@xy-code/testkit/services';
 
 const {
   startServerMock,
@@ -46,16 +46,16 @@ vi.mock('electron', () => ({
   app: { getVersion: vi.fn(() => '1.2.3') },
   session: { defaultSession: { resolveProxy: resolveProxyMock } },
 }));
-vi.mock('@moonshot-ai/kap-server', () => ({
+vi.mock('@xy-code/kap-server', () => ({
   startServer: startServerMock,
   createServerLogger: vi.fn(),
   serverTokenPath: () => '/tmp/kimi-test/server.token',
   loadOrCreateServerToken: async () => 'test-token',
 }));
-vi.mock('@moonshot-ai/xy-code-oauth', () => ({
+vi.mock('@xy-code/xy-code-oauth', () => ({
   createKimiDeviceId: createKimiDeviceIdMock,
 }));
-vi.mock('@moonshot-ai/xy-code-sdk', () => ({
+vi.mock('@xy-code/xy-code-sdk', () => ({
   installGlobalProxyDispatcher: installProxyMock,
   resolveKimiHome: () => '/tmp/kimi-test',
 }));
@@ -261,7 +261,7 @@ describe('startDesktopServer', () => {
     startServerMock.mockResolvedValue({ host: '127.0.0.1', port: 54321, core: core(), close: vi.fn() });
 
     const handle = await startDesktopServer({});
-    const { seeds, env } = startServerMock.mock.calls[0]![0] as Parameters<typeof import('@moonshot-ai/kap-server').startServer>[0];
+    const { seeds, env } = startServerMock.mock.calls[0]![0] as Parameters<typeof import('@xy-code/kap-server').startServer>[0];
     expect(seeds).toBeDefined();
     const services = new InstantiationService(new ServiceCollection(...(seeds ?? [])), true);
     try {

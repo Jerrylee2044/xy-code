@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import type { ClientConfigFetchOptions } from '@moonshot-ai/xy-code-product/client-configs/node';
+import type { ClientConfigFetchOptions } from '@xy-code/xy-code-product/client-configs/node';
 
 import { clientConfigs } from '#/utils/client-configs';
 

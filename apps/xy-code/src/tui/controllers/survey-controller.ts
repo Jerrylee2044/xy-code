@@ -1,4 +1,4 @@
-import type { TurnStartedEvent } from '@moonshot-ai/xy-code-sdk';
+import type { TurnStartedEvent } from '@xy-code/xy-code-sdk';
 import {
   cloudSurveyPopupConfigFeed,
   mountSessionRating,
@@ -9,10 +9,10 @@ import {
   SessionRatingLedger,
   type ResumedAgentSeed,
   type SessionRatingMount,
-} from '@moonshot-ai/xy-code-product/session-rating/node';
-import type { RatingOffer, RatingResponse } from '@moonshot-ai/xy-code-product/session-rating';
-import { isTelemetryDisabledByEnv } from '@moonshot-ai/kimi-telemetry';
-import { Key, matchesKey, Spacer } from '@moonshot-ai/pi-tui';
+} from '@xy-code/xy-code-product/session-rating/node';
+import type { RatingOffer, RatingResponse } from '@xy-code/xy-code-product/session-rating';
+import { isTelemetryDisabledByEnv } from '@xy-code/telemetry';
+import { Key, matchesKey, Spacer } from '@xy-code/pi-tui';
 
 import { clientConfigs } from '#/utils/client-configs';
 import { getDataDir } from '#/utils/paths';

@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { afterEach, expect, it, vi } from 'vitest';
 import { createApp, defineComponent, h, nextTick, type App } from 'vue';
-import { resetClientApi, resetKimiClientDeps } from '@moonshot-ai/app-client/client';
-import { createFakeKimiWebApi } from '@moonshot-ai/app-client/testing';
+import { resetClientApi, resetKimiClientDeps } from '@xy-code/app-client/client';
+import { createFakeKimiWebApi } from '@xy-code/app-client/testing';
 
-vi.mock('@moonshot-ai/app-markdown', () => ({
+vi.mock('@xy-code/app-markdown', () => ({
   Markdown: defineComponent({ render: () => h('div') }),
   HistoryImageCacheKey: Symbol('HistoryImageCache'),
   createHistoryImageCache: () => ({}),
@@ -24,10 +24,10 @@ async function flush(): Promise<void> {
 }
 
 it('grows the real Settings dialog to fit a font page and handles Escape from its focused back button', async () => {
-  const { IconResolverKey } = await import('@moonshot-ai/app-ui');
-  const { KimiI18nKey } = await import('@moonshot-ai/app-i18n');
-  const { initClientApi, setKimiClientDeps } = await import('@moonshot-ai/app-client/client');
-  const { clientPinia } = await import('@moonshot-ai/app-client/stores');
+  const { IconResolverKey } = await import('@xy-code/app-ui');
+  const { KimiI18nKey } = await import('@xy-code/app-i18n');
+  const { initClientApi, setKimiClientDeps } = await import('@xy-code/app-client/client');
+  const { clientPinia } = await import('@xy-code/app-client/stores');
   const { default: i18n } = await import('../../src/renderer/i18n');
   const { default: SettingsDialog } = await import('../../src/renderer/components/settings/SettingsDialog.vue');
   initClientApi(createFakeKimiWebApi());
@@ -85,11 +85,11 @@ it('opens Agent & Sessions on initialTab="agent", scrolls to and highlights runn
     configurable: true,
     value: scrollIntoView,
   });
-  const { IconResolverKey } = await import('@moonshot-ai/app-ui');
-  const { KimiI18nKey } = await import('@moonshot-ai/app-i18n');
-  const { initClientApi, setKimiClientDeps } = await import('@moonshot-ai/app-client/client');
-  const { useRunningSendMode } = await import('@moonshot-ai/app-client');
-  const { clientPinia } = await import('@moonshot-ai/app-client/stores');
+  const { IconResolverKey } = await import('@xy-code/app-ui');
+  const { KimiI18nKey } = await import('@xy-code/app-i18n');
+  const { initClientApi, setKimiClientDeps } = await import('@xy-code/app-client/client');
+  const { useRunningSendMode } = await import('@xy-code/app-client');
+  const { clientPinia } = await import('@xy-code/app-client/stores');
   const { default: i18n } = await import('../../src/renderer/i18n');
   const { default: SettingsDialog } = await import('../../src/renderer/components/settings/SettingsDialog.vue');
   initClientApi(createFakeKimiWebApi());
@@ -149,11 +149,11 @@ it('exposes confirmDiscard so external shortcut or menu toggles respect unsaved 
     observe(): void {}
     disconnect(): void {}
   });
-  const { IconResolverKey } = await import('@moonshot-ai/app-ui');
-  const { KimiI18nKey } = await import('@moonshot-ai/app-i18n');
-  const { initClientApi, setKimiClientDeps } = await import('@moonshot-ai/app-client/client');
-  const { useConfirmDialog } = await import('@moonshot-ai/app-client/composables');
-  const { clientPinia } = await import('@moonshot-ai/app-client/stores');
+  const { IconResolverKey } = await import('@xy-code/app-ui');
+  const { KimiI18nKey } = await import('@xy-code/app-i18n');
+  const { initClientApi, setKimiClientDeps } = await import('@xy-code/app-client/client');
+  const { useConfirmDialog } = await import('@xy-code/app-client/composables');
+  const { clientPinia } = await import('@xy-code/app-client/stores');
   const { default: i18n } = await import('../../src/renderer/i18n');
   const { default: SettingsDialog } = await import('../../src/renderer/components/settings/SettingsDialog.vue');
   initClientApi(createFakeKimiWebApi({
@@ -209,10 +209,10 @@ it('exposes confirmDiscard so external shortcut or menu toggles respect unsaved 
 }, 60_000);
 
 it('groups and filters archived sessions by project under its name, and by session directory when the project is not listed', async () => {
-  const { IconResolverKey } = await import('@moonshot-ai/app-ui');
-  const { KimiI18nKey } = await import('@moonshot-ai/app-i18n');
-  const { initClientApi, setKimiClientDeps } = await import('@moonshot-ai/app-client/client');
-  const { clientPinia, workspacesStore } = await import('@moonshot-ai/app-client/stores');
+  const { IconResolverKey } = await import('@xy-code/app-ui');
+  const { KimiI18nKey } = await import('@xy-code/app-i18n');
+  const { initClientApi, setKimiClientDeps } = await import('@xy-code/app-client/client');
+  const { clientPinia, workspacesStore } = await import('@xy-code/app-client/stores');
   const { default: i18n } = await import('../../src/renderer/i18n');
   const { default: SettingsDialog } = await import('../../src/renderer/components/settings/SettingsDialog.vue');
   const archived = (title: string, workspaceId: string, cwd: string) => ({
@@ -270,10 +270,10 @@ it('groups and filters archived sessions by project under its name, and by sessi
 }, 60_000);
 
 it('shows each archived project path beside its name so two projects named alike stay apart', async () => {
-  const { IconResolverKey } = await import('@moonshot-ai/app-ui');
-  const { KimiI18nKey } = await import('@moonshot-ai/app-i18n');
-  const { initClientApi, setKimiClientDeps } = await import('@moonshot-ai/app-client/client');
-  const { clientPinia, workspacesStore } = await import('@moonshot-ai/app-client/stores');
+  const { IconResolverKey } = await import('@xy-code/app-ui');
+  const { KimiI18nKey } = await import('@xy-code/app-i18n');
+  const { initClientApi, setKimiClientDeps } = await import('@xy-code/app-client/client');
+  const { clientPinia, workspacesStore } = await import('@xy-code/app-client/stores');
   const { default: i18n } = await import('../../src/renderer/i18n');
   const { default: SettingsDialog } = await import('../../src/renderer/components/settings/SettingsDialog.vue');
   const archived = (title: string, workspaceId: string, cwd: string) => ({

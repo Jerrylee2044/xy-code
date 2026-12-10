@@ -1,4 +1,4 @@
-import type { TurnEndedEvent, TurnStartedEvent } from '@moonshot-ai/xy-code-sdk';
+import type { TurnEndedEvent, TurnStartedEvent } from '@xy-code/xy-code-sdk';
 
 import { MAIN_AGENT_ID } from '../constant/kimi-tui';
 

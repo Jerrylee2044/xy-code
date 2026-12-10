@@ -19,16 +19,16 @@ import {
   SubagentSpawned,
   type CompactionResult,
   type TelemetryAppenderRecord,
-} from '@moonshot-ai/agent-core-v2';
-import { ContextAppendMessage } from '@moonshot-ai/agent-core-v2/agent/contextMemory/contextEvents';
-import { CoreLoopEvent } from '@moonshot-ai/agent-core-v2/agent/loop/coreLoopEvent';
-import { TurnEnded, TurnPrompt } from '@moonshot-ai/agent-core-v2/agent/loop/turnOps';
+} from '@xy-code/agent-core-v2';
+import { ContextAppendMessage } from '@xy-code/agent-core-v2/agent/contextMemory/contextEvents';
+import { CoreLoopEvent } from '@xy-code/agent-core-v2/agent/loop/coreLoopEvent';
+import { TurnEnded, TurnPrompt } from '@xy-code/agent-core-v2/agent/loop/turnOps';
 import {
   ToolCallStarted,
   ToolResultEvent,
-} from '@moonshot-ai/agent-core-v2/agent/toolExecutor/toolExecutorEvents';
-import { startKimiServices, type KimiServices } from '@moonshot-ai/testkit/services';
-import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
+} from '@xy-code/agent-core-v2/agent/toolExecutor/toolExecutorEvents';
+import { startKimiServices, type KimiServices } from '@xy-code/testkit/services';
+import { removeDirectory } from '@xy-code/testkit/fixtures';
 import type { SessionRatingResult } from '../src/protocol/rest-session-rating';
 import { pino } from 'pino';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';

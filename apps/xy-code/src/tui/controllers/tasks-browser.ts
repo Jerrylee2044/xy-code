@@ -1,5 +1,5 @@
-import type { AgentBackgroundTaskInfo, BackgroundTaskInfo, Session } from '@moonshot-ai/xy-code-sdk';
-import type { ProcessTerminal, TUI } from '@moonshot-ai/pi-tui';
+import type { AgentBackgroundTaskInfo, BackgroundTaskInfo, Session } from '@xy-code/xy-code-sdk';
+import type { ProcessTerminal, TUI } from '@xy-code/pi-tui';
 
 import {
   AgentActivityViewer,

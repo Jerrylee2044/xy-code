@@ -1,4 +1,4 @@
-import type { ContentPart, ContextMessage, PromptOrigin, ToolCall } from '@moonshot-ai/xy-code-sdk';
+import type { ContentPart, ContextMessage, PromptOrigin, ToolCall } from '@xy-code/xy-code-sdk';
 
 import { isUserPromptSubmitHookPart, withoutUserPromptSubmitHookParts } from './message-replay';
 

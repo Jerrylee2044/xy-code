@@ -8,9 +8,9 @@ import { startServer } from '../src/start';
 import { fakeModelCatalog } from './helpers/fakeModelCatalog';
 import { fixedTokenAuth } from './helpers/fixedAuth';
 import { TEST_HOST_IDENTITY } from './helpers/hostIdentity';
-import { PERSISTENCE_MINIDB_READMODEL_ENV } from '@moonshot-ai/agent-core-v2/persistence/configSection';
-import { IProviderCatalogService } from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
-import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
+import { PERSISTENCE_MINIDB_READMODEL_ENV } from '@xy-code/agent-core-v2/persistence/configSection';
+import { IProviderCatalogService } from '@xy-code/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
+import { removeDirectory } from '@xy-code/testkit/fixtures';
 
 export const SHARED_SERVER_TOKEN = 'test-token';
 

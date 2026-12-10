@@ -2,7 +2,7 @@ import { execFile } from 'node:child_process';
 import { join } from 'node:path';
 
 import { FSWatcher } from 'chokidar';
-import type { GitPullRequest, GitStatusSummary } from '@moonshot-ai/xy-code-sdk';
+import type { GitPullRequest, GitStatusSummary } from '@xy-code/xy-code-sdk';
 
 import { resolveCommandPath } from '#/utils/process/resolve-command';
 

@@ -1,5 +1,5 @@
 
-import { isDesktop } from '@moonshot-ai/app-core/lib';
+import { isDesktop } from '@xy-code/app-core/lib';
 
 const DESKTOP_LOGIN_SOURCE = 'xy_code_desktop';
 

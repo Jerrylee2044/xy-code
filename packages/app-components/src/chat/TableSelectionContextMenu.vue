@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { nextTick, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useWarningsStore } from '@moonshot-ai/app-client/stores';
-import { copyTextToClipboard } from '@moonshot-ai/app-core/lib';
-import { selectEntireTable, tableSelectionText, type TableCopyFormat } from '@moonshot-ai/app-markdown';
-import { Icon, Menu, MenuItem, menuNavigationIndex } from '@moonshot-ai/app-ui';
+import { useWarningsStore } from '@xy-code/app-client/stores';
+import { copyTextToClipboard } from '@xy-code/app-core/lib';
+import { selectEntireTable, tableSelectionText, type TableCopyFormat } from '@xy-code/app-markdown';
+import { Icon, Menu, MenuItem, menuNavigationIndex } from '@xy-code/app-ui';
 import { useAnchoredMenu } from '../composables/useAnchoredMenu';
 
 withDefaults(defineProps<{ allowQuote?: boolean }>(), { allowQuote: true });

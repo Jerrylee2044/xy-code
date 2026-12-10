@@ -1,1 +1,1 @@
-export { runExecServer } from '@moonshot-ai/agent-core-v2/remote/server';
+export { runExecServer } from '@xy-code/agent-core-v2/remote/server';

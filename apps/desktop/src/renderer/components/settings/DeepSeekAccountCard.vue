@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Button, Icon, SegmentedControl, Spinner } from '@moonshot-ai/app-ui';
+import { Button, Icon, SegmentedControl, Spinner } from '@xy-code/app-ui';
 import type {
   DeepSeekAccountActionResult,
   DeepSeekAccountDetails,

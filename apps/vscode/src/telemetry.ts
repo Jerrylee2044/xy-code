@@ -4,21 +4,21 @@ import {
   createKimiDeviceId,
   XY_CODE_PROVIDER_NAME,
   KIMI_REGION_PROFILES,
-} from "@moonshot-ai/xy-code-oauth";
+} from "@xy-code/xy-code-oauth";
 import {
   KimiAuthFacade,
   loadRuntimeConfigSafe,
   resolveConfigPath,
   resolveKimiHome,
   type KimiConfig,
-} from "@moonshot-ai/xy-code-sdk";
+} from "@xy-code/xy-code-sdk";
 import {
   initializeTelemetry,
   setTelemetryEnabled,
   shouldEnableTelemetry,
   shutdownTelemetry,
   track,
-} from "@moonshot-ai/kimi-telemetry";
+} from "@xy-code/telemetry";
 
 import { resolveExtensionRegion } from "./utils/region";
 

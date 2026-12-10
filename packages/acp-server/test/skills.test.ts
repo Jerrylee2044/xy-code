@@ -2,11 +2,11 @@ import { mkdir, mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { removeDirectory, writeKimiConfig } from '@moonshot-ai/testkit/fixtures';
-import { createFakeModel, fakeModelConfig, say, type FakeModel } from '@moonshot-ai/testkit/model';
+import { removeDirectory, writeKimiConfig } from '@xy-code/testkit/fixtures';
+import { createFakeModel, fakeModelConfig, say, type FakeModel } from '@xy-code/testkit/model';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import type { SkillSummary } from '@moonshot-ai/agent-core-v2';
+import type { SkillSummary } from '@xy-code/agent-core-v2';
 
 import { ACP_BUILTIN_SLASH_COMMANDS } from '../src/builtin-commands';
 import { buildAcpSkillSlashCommands } from '../src/slash';

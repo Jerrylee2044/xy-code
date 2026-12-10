@@ -1,5 +1,5 @@
 {
-  "name": "@moonshot-ai/core",
+  "name": "@xy-code/core",
   "version": "0.3.1",
   "private": true,
   "description": "Loop, llm, tool, and store runtime without DI.",
@@ -55,7 +55,7 @@
   },
   "devDependencies": {
     "@copilotkit/aimock": "1.47.0",
-    "@moonshot-ai/testkit": "workspace:^",
+    "@xy-code/testkit": "workspace:^",
     "pino": "^9.5.0"
   }
 }

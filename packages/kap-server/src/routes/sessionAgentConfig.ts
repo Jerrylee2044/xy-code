@@ -14,12 +14,12 @@ import {
   type ISessionScopeHandle,
   type PermissionMode,
   type Scope,
-} from '@moonshot-ai/agent-core-v2';
-import type { SessionAgentConfigPartial } from '@moonshot-ai/agent-core-v2/app/sessionLegacy/sessionProtocol';
+} from '@xy-code/agent-core-v2';
+import type { SessionAgentConfigPartial } from '@xy-code/agent-core-v2/app/sessionLegacy/sessionProtocol';
 
 import { ErrorCode } from '../protocol/error-codes';
 import { ensureMainAgent } from '../transport/mainAgent';
-import { IProviderCatalogService } from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
+import { IProviderCatalogService } from '@xy-code/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
 
 export const agentConfigErrors = {
   [ErrorCode.AUTH_MODEL_NOT_RESOLVED]: {},

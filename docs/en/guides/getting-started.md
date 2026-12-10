@@ -47,11 +47,11 @@ node --version
 ::: code-group
 
 ```sh [npm]
-npm install -g @moonshot-ai/xy-code
+npm install -g @xy-code/xy-code
 ```
 
 ```sh [pnpm]
-pnpm add -g @moonshot-ai/xy-code
+pnpm add -g @xy-code/xy-code
 ```
 
 :::
@@ -157,13 +157,13 @@ xycode --version
 **Upgrade**: run `xycode upgrade` — the CLI checks for the latest version and presents update options. Choose `Install update now` to upgrade based on your current install source. You can also upgrade directly via the package manager:
 
 ```sh
-npm install -g @moonshot-ai/xy-code@latest
+npm install -g @xy-code/xy-code@latest
 ```
 
 **Uninstall**: if you installed via the script, delete the `xycode` executable. If you installed via npm:
 
 ```sh
-npm uninstall -g @moonshot-ai/xy-code
+npm uninstall -g @xy-code/xy-code
 ```
 
 ## Next steps

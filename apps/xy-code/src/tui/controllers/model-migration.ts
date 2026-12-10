@@ -2,7 +2,7 @@ import type {
   ModelAlias,
   RefreshProviderModelsResponse,
   ThinkingEffort,
-} from '@moonshot-ai/xy-code-sdk';
+} from '@xy-code/xy-code-sdk';
 
 import { ChoicePickerComponent } from '../components/dialogs/choice-picker';
 import {

@@ -1,8 +1,8 @@
 import { freeze, isDraft, original } from 'immer';
 
-import type { FinishReason } from '@moonshot-ai/core/llm/response';
-import { createToolMessage, type ContentPart, type PassthroughFields, type ToolCall } from '@moonshot-ai/core/llm/message';
-import type { TokenUsage } from '@moonshot-ai/core/llm/usage';
+import type { FinishReason } from '@xy-code/core/llm/response';
+import { createToolMessage, type ContentPart, type PassthroughFields, type ToolCall } from '@xy-code/core/llm/message';
+import type { TokenUsage } from '@xy-code/core/llm/usage';
 import type { ToolInputDisplay } from '#/tool/toolInputDisplay';
 
 import type { ContextMessage, ContextMessageTiming } from './types';

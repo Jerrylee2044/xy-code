@@ -1,6 +1,6 @@
-import type { IDisposable } from '@moonshot-ai/agent-core-v2';
+import type { IDisposable } from '@xy-code/agent-core-v2';
 import type { IHostBrowser } from './browser-host-contract';
-import { Emitter } from '@moonshot-ai/agent-core-v2/_base/event';
+import { Emitter } from '@xy-code/agent-core-v2/_base/event';
 import type { BrowserSubagentRun } from '../../shared/browser-run';
 import {
   DESKTOP_BROWSER_CONTROL_OFF_REASON,

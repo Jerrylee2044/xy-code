@@ -1,10 +1,10 @@
 import { resolve } from 'node:path';
-import { IBootstrapService, IConfigService, ITelemetryService, type Scope } from '@moonshot-ai/agent-core-v2';
-import { FiberState } from '@moonshot-ai/agent-core-v2/_base/di/fiber';
-import { IFeatureManager } from '@moonshot-ai/agent-core-v2/app/feature/featureManager';
-import { IFlagService } from '@moonshot-ai/agent-core-v2/app/flag/flag';
-import type { KimiHostIdentity } from '@moonshot-ai/xy-code-oauth';
-import type { SessionRatingHost } from '@moonshot-ai/xy-code-product/session-rating/node';
+import { IBootstrapService, IConfigService, ITelemetryService, type Scope } from '@xy-code/agent-core-v2';
+import { FiberState } from '@xy-code/agent-core-v2/_base/di/fiber';
+import { IFeatureManager } from '@xy-code/agent-core-v2/app/feature/featureManager';
+import { IFlagService } from '@xy-code/agent-core-v2/app/flag/flag';
+import type { KimiHostIdentity } from '@xy-code/xy-code-oauth';
+import type { SessionRatingHost } from '@xy-code/xy-code-product/session-rating/node';
 import { ulid } from 'ulid';
 
 import { okEnvelope } from '../envelope';

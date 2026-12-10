@@ -1,4 +1,4 @@
-import { createKimiHarness, type Event, type Session } from '@moonshot-ai/xy-code-sdk';
+import { createKimiHarness, type Event, type Session } from '@xy-code/xy-code-sdk';
 
 import { smokeIdentityFromEnv } from './runtime-smoke-helpers';
 

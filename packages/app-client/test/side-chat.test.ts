@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createInitialState, DaemonApiError, SERVER_AUTH_UNAUTHORIZED_CODE } from '@moonshot-ai/app-core/api';
-import type { KimiEventConnection, KimiWebApi, PromptSubmission, PromptSubmitResult } from '@moonshot-ai/app-core/api';
-import type { ConversationItem, ConversationTurn, ToolCallItem, UserMessageItem } from '@moonshot-ai/app-core/conversation';
+import { createInitialState, DaemonApiError, SERVER_AUTH_UNAUTHORIZED_CODE } from '@xy-code/app-core/api';
+import type { KimiEventConnection, KimiWebApi, PromptSubmission, PromptSubmitResult } from '@xy-code/app-core/api';
+import type { ConversationItem, ConversationTurn, ToolCallItem, UserMessageItem } from '@xy-code/app-core/conversation';
 import { useSideChat, type UseSideChatDeps } from '../src/client/useSideChat';
 import { createSideChatCloseGuard } from '../src/panel/sideChatCloseGuard';
 import { createConversationPool } from '../src/composables/useConversations';

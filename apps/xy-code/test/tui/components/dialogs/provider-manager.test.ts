@@ -1,4 +1,4 @@
-import type { ProviderConfig } from '@moonshot-ai/xy-code-sdk';
+import type { ProviderConfig } from '@xy-code/xy-code-sdk';
 import chalk from 'chalk';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 

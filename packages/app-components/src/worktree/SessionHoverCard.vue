@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { Session } from '@moonshot-ai/app-core/client/types';
-import { basename, summarizeGitStatus } from '@moonshot-ai/app-core/lib';
-import { sessionInfoStore, sessionsStore, workspacesStore } from '@moonshot-ai/app-client/stores';
-import { track } from '@moonshot-ai/app-client/contracts';
-import { Badge, Icon, Menu } from '@moonshot-ai/app-ui';
+import type { Session } from '@xy-code/app-core/client/types';
+import { basename, summarizeGitStatus } from '@xy-code/app-core/lib';
+import { sessionInfoStore, sessionsStore, workspacesStore } from '@xy-code/app-client/stores';
+import { track } from '@xy-code/app-client/contracts';
+import { Badge, Icon, Menu } from '@xy-code/app-ui';
 import SessionPullRequestState from './SessionPullRequestState.vue';
 import SessionWorktreeIcon from './SessionWorktreeIcon.vue';
 import { pullRequestIcon, sessionWorktreeDisplay, shortenHomePath } from './sessionDirectoryDisplay';

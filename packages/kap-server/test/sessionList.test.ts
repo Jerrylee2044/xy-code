@@ -17,17 +17,17 @@ import {
   sessionDirOf,
   type Event2,
   type SessionSummary,
-} from '@moonshot-ai/agent-core-v2';
+} from '@xy-code/agent-core-v2';
 import {
   type FsGitStatusResponse,
   type FsPullRequest,
   IGitService,
-} from '@moonshot-ai/agent-core-v2/app/git/git';
-import { FakeEnvironment } from '@moonshot-ai/agent-core-v2/environment/fakeEnvironment';
-import { HostFileSystem } from '@moonshot-ai/agent-core-v2/os/backends/node-local/hostFsService';
-import { HostProcessService } from '@moonshot-ai/agent-core-v2/os/backends/node-local/hostProcessService';
-import { removeDirectory, slashPathOf } from '@moonshot-ai/testkit/fixtures';
-import { holdTimeout } from '@moonshot-ai/testkit/vitest/timers';
+} from '@xy-code/agent-core-v2/app/git/git';
+import { FakeEnvironment } from '@xy-code/agent-core-v2/environment/fakeEnvironment';
+import { HostFileSystem } from '@xy-code/agent-core-v2/os/backends/node-local/hostFsService';
+import { HostProcessService } from '@xy-code/agent-core-v2/os/backends/node-local/hostProcessService';
+import { removeDirectory, slashPathOf } from '@xy-code/testkit/fixtures';
+import { holdTimeout } from '@xy-code/testkit/vitest/timers';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { Session } from '../src/protocol/session';

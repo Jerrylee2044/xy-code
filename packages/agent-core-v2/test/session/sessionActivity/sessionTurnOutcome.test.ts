@@ -1,4 +1,4 @@
-import { finishWith, held, say } from '@moonshot-ai/testkit/model';
+import { finishWith, held, say } from '@xy-code/testkit/model';
 import { describe, expect, test as base } from 'vitest';
 
 import { abortError } from '#/_base/utils/abort';

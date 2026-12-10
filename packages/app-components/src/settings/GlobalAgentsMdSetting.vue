@@ -2,10 +2,10 @@
 import './settings-row-label.css';
 import { computed, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { toast, useKimiWebClient } from '@moonshot-ai/app-client/client';
-import { resolveLocalPath } from '@moonshot-ai/app-core/lib';
-import { useConfirmDialog } from '@moonshot-ai/app-client/composables';
-import { Button, Icon, Spinner, Textarea } from '@moonshot-ai/app-ui';
+import { toast, useKimiWebClient } from '@xy-code/app-client/client';
+import { resolveLocalPath } from '@xy-code/app-core/lib';
+import { useConfirmDialog } from '@xy-code/app-client/composables';
+import { Button, Icon, Spinner, Textarea } from '@xy-code/app-ui';
 import SettingsSubpage from './SettingsSubpage.vue';
 import { useSettingsSubpage } from './useSettingsSubpage';
 

@@ -1,5 +1,5 @@
 import { onScopeDispose, ref, type Ref } from 'vue';
-import { TABLE_WIDE_CLASS, tableWidthTransitionMs } from '@moonshot-ai/app-markdown/lib/tableWide';
+import { TABLE_WIDE_CLASS, tableWidthTransitionMs } from '@xy-code/app-markdown/lib/tableWide';
 
 export interface WideTableToc {
   tocHidden: Ref<boolean>;

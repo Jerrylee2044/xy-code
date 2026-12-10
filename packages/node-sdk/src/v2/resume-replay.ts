@@ -8,11 +8,11 @@ import {
   type AgentReplayRecord as V2AgentReplayRecord,
   type ContextMessage as V2ContextMessage,
   type WireRecord,
-} from '@moonshot-ai/agent-core-v2';
-import { fromCoreMessage } from '@moonshot-ai/agent-core-v2/human/message';
-import { fromPersistentWireRecord } from '@moonshot-ai/agent-core-v2/wire/wireService';
+} from '@xy-code/agent-core-v2';
+import { fromCoreMessage } from '@xy-code/agent-core-v2/human/message';
+import { fromPersistentWireRecord } from '@xy-code/agent-core-v2/wire/wireService';
 
-import { SurveyTurnCounter } from '@moonshot-ai/xy-code-product/session-rating/node';
+import { SurveyTurnCounter } from '@xy-code/xy-code-product/session-rating/node';
 
 import type { ContextMessage } from '#/context';
 import {

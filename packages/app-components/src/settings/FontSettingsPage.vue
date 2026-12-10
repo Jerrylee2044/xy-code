@@ -16,11 +16,11 @@ import {
   useLocalFonts,
   type FontMode,
   type FontTarget,
-} from '@moonshot-ai/app-core/composables';
-import { bundledFontsOfKind, getBundledFont, isDesktop, isWindowsDesktop } from '@moonshot-ai/app-core/lib';
-import { movedOrder } from '@moonshot-ai/app-client/lib';
-import { useFontMetadata, useWrapReorderDrag } from '@moonshot-ai/app-client/composables';
-import { track } from '@moonshot-ai/app-client/contracts';
+} from '@xy-code/app-core/composables';
+import { bundledFontsOfKind, getBundledFont, isDesktop, isWindowsDesktop } from '@xy-code/app-core/lib';
+import { movedOrder } from '@xy-code/app-client/lib';
+import { useFontMetadata, useWrapReorderDrag } from '@xy-code/app-client/composables';
+import { track } from '@xy-code/app-client/contracts';
 import {
   Badge,
   Icon,
@@ -32,7 +32,7 @@ import {
   NumberInput,
   RadioCardGroup,
   Spinner,
-} from '@moonshot-ai/app-ui';
+} from '@xy-code/app-ui';
 import FontOptionPreview from './FontOptionPreview.vue';
 import SettingsSubpage from './SettingsSubpage.vue';
 import {

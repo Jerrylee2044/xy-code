@@ -2,8 +2,8 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { XY_CODE_PROVIDER_NAME } from '@moonshot-ai/xy-code-oauth';
-import { createKimiServices, type KimiServices } from '@moonshot-ai/testkit/services';
+import { XY_CODE_PROVIDER_NAME } from '@xy-code/xy-code-oauth';
+import { createKimiServices, type KimiServices } from '@xy-code/testkit/services';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { FeedbackService } from '#/features/feedback/feedbackService';

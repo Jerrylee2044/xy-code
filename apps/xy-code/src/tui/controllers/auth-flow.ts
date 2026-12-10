@@ -8,8 +8,8 @@ import type {
   Session,
   ThinkingEffort,
   WorkspaceTarget,
-} from '@moonshot-ai/xy-code-sdk';
-import { formatBusinessWorkspaceName } from '@moonshot-ai/xy-code-oauth';
+} from '@xy-code/xy-code-sdk';
+import { formatBusinessWorkspaceName } from '@xy-code/xy-code-oauth';
 
 import {
   confirmThenPerformModelSwitch,

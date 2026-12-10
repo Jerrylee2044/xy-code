@@ -1,6 +1,6 @@
 import { onBeforeUnmount, onMounted, ref, watch, type Ref } from 'vue';
-import { getClientApi } from '@moonshot-ai/app-client/client';
-import { createVideoThumbnail } from '@moonshot-ai/app-client/lib';
+import { getClientApi } from '@xy-code/app-client/client';
+import { createVideoThumbnail } from '@xy-code/app-client/lib';
 
 const MAX_PREVIEW_BYTES = 2 * 1024 * 1024;
 export function useVideoRailPreview(

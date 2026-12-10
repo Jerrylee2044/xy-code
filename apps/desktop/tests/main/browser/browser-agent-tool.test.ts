@@ -17,12 +17,12 @@ import {
   IAgentToolSelectService,
   ISessionManager,
   ISessionMcpHandle,
-} from '@moonshot-ai/agent-core-v2';
-import { startServer } from '@moonshot-ai/kap-server';
-import { removeDirectory, startFakeMcpHttpServer } from '@moonshot-ai/testkit/fixtures';
-import { historyEntryFromContext } from '@moonshot-ai/agent-core-v2/agent/loop/history';
-import { ISessionEventBus } from '@moonshot-ai/agent-core-v2/app/event/eventBus';
-import { CoreLoopEvent } from '@moonshot-ai/agent-core-v2/agent/loop/coreLoopEvent';
+} from '@xy-code/agent-core-v2';
+import { startServer } from '@xy-code/kap-server';
+import { removeDirectory, startFakeMcpHttpServer } from '@xy-code/testkit/fixtures';
+import { historyEntryFromContext } from '@xy-code/agent-core-v2/agent/loop/history';
+import { ISessionEventBus } from '@xy-code/agent-core-v2/app/event/eventBus';
+import { CoreLoopEvent } from '@xy-code/agent-core-v2/agent/loop/coreLoopEvent';
 import {
   DESKTOP_BROWSER_DIRECT_REMINDER,
   DESKTOP_BROWSER_DISABLED_REMINDER,

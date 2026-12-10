@@ -2,8 +2,8 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { KIMI_REGION_PROFILES } from '@moonshot-ai/xy-code-oauth';
-import { serviceError, startKimiServices, type KimiServices } from '@moonshot-ai/testkit/services';
+import { KIMI_REGION_PROFILES } from '@xy-code/xy-code-oauth';
+import { serviceError, startKimiServices, type KimiServices } from '@xy-code/testkit/services';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {

@@ -1,6 +1,6 @@
 import { onTestFinished, describe, expect, it, vi } from 'vitest';
-import type { TUI } from '@moonshot-ai/pi-tui';
-import type { Session, TurnEndedEvent } from '@moonshot-ai/xy-code-sdk';
+import type { TUI } from '@xy-code/pi-tui';
+import type { Session, TurnEndedEvent } from '@xy-code/xy-code-sdk';
 
 import { CustomEditor } from '#/tui/components/editor/custom-editor';
 import { setExperimentalFeatures } from '#/tui/commands/experimental-flags';

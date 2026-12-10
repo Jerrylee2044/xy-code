@@ -1,4 +1,4 @@
-import { createToolMessage } from '@moonshot-ai/core/llm/message';
+import { createToolMessage } from '@xy-code/core/llm/message';
 
 import type { ContextMessage } from './types';
 

@@ -104,7 +104,7 @@ async function isExecutableFile(filePath, platform) {
   }
 }
 
-const PACKAGE_NAME_MARKERS = ['@moonshot-ai/xy-code', '@moonshot-ai\\xy-code'];
+const PACKAGE_NAME_MARKERS = ['@xy-code/xy-code', '@moonshot-ai\\xy-code'];
 
 async function shimReferencesOwnPackage(shimPath) {
   try {

@@ -15,9 +15,9 @@ import {
   type TokenCountingState,
 } from '../agent/tokenCountingOps';
 import { AgentStatusUpdated } from '#/features/usage/agent/usageEvents';
-import type { ContentPart, Message, ToolMessage } from '@moonshot-ai/core/llm/message';
+import type { ContentPart, Message, ToolMessage } from '@xy-code/core/llm/message';
 import { estimateTokensForMessages } from './tokens';
-import { grandTotal, type TokenUsage } from '@moonshot-ai/core/llm/usage';
+import { grandTotal, type TokenUsage } from '@xy-code/core/llm/usage';
 import { AgentModel, defineAgentModel, type AgentModelContext } from '#/state/agentModel';
 
 import type { TokenCountingRebaseInput } from './sessionTokenCounting';

@@ -8,7 +8,7 @@ import type {
   Session,
   SessionSummary,
   TelemetryProperties,
-} from '@moonshot-ai/xy-code-sdk';
+} from '@xy-code/xy-code-sdk';
 
 export interface PromptHarness {
   readonly homeDir: string;

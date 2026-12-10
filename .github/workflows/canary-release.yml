@@ -103,8 +103,8 @@ jobs:
         run: node scripts/canary-release.mjs guard
       - name: Publish to npm (canary dist-tag)
         run: |
-          if npm view "@moonshot-ai/xy-code@$CANARY_VERSION" version >/dev/null 2>&1; then
-            echo "@moonshot-ai/xy-code@$CANARY_VERSION is already on npm"
+          if npm view "@xy-code/xy-code@$CANARY_VERSION" version >/dev/null 2>&1; then
+            echo "@xy-code/xy-code@$CANARY_VERSION is already on npm"
             exit 0
           fi
           npm install -g npm@11

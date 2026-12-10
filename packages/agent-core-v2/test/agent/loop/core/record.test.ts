@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { createUserMessage, extractText } from '@moonshot-ai/core/llm/message';
-import { batch, call, httpError, say, type Step } from '@moonshot-ai/testkit/model';
-import type { LoopToolExecutor } from '@moonshot-ai/core/loop/create-loop';
+import { createUserMessage, extractText } from '@xy-code/core/llm/message';
+import { batch, call, httpError, say, type Step } from '@xy-code/testkit/model';
+import type { LoopToolExecutor } from '@xy-code/core/loop/create-loop';
 import {
   loopProjection,
   toLoopRecord,
@@ -10,7 +10,7 @@ import {
   type LoopEmitted,
   type FullLoopLlmRequester,
   type LoopRecord,
-} from '@moonshot-ai/core/loop/index';
+} from '@xy-code/core/loop/index';
 import { testkitRequester, useTestkitModels } from '../../../harness';
 import { createTestLoop as createLoop } from './factory';
 import { textToolContent, type ToolReturn } from '#/tool/executor';

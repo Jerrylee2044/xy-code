@@ -1,4 +1,4 @@
-import { getLiveServerInstance, rotateServerToken } from '@moonshot-ai/kap-server';
+import { getLiveServerInstance, rotateServerToken } from '@xy-code/kap-server';
 import chalk from 'chalk';
 import type { Command } from 'commander';
 

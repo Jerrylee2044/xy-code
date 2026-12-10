@@ -1,4 +1,4 @@
-# @moonshot-ai/kimi-telemetry
+# @xy-code/telemetry
 
 Shared telemetry infrastructure for XY Code.
 

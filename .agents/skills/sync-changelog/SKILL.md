@@ -7,7 +7,7 @@ description: Use after a release succeeds — sync apps/xy-code/CHANGELOG.md int
 
 ## Overview
 
-`xy-code` uses changesets for versioning. Each package gets its own `CHANGELOG.md`. Three products are user-facing — the CLI (`@moonshot-ai/xy-code`, `apps/xy-code`), desktop (`xy-code-app`, `apps/desktop`), and the VS Code extension (`xy-code`, `apps/vscode`) — and each has its own changelog outlet:
+`xy-code` uses changesets for versioning. Each package gets its own `CHANGELOG.md`. Three products are user-facing — the CLI (`@xy-code/xy-code`, `apps/xy-code`), desktop (`xy-code-app`, `apps/desktop`), and the VS Code extension (`xy-code`, `apps/vscode`) — and each has its own changelog outlet:
 
 - **CLI**: `apps/xy-code/CHANGELOG.md` syncs into the documentation-site changelogs (`docs/en/release-notes/changelog.md` and `docs/zh/release-notes/changelog.md`) — **Flow A** below. Internal package changelogs (`packages/*/CHANGELOG.md`) never enter the documentation site.
 - **Desktop**: the update dialog shows bilingual release notes from `release-notes/<version>/changelog.{en,zh}.md` at the repo root, curated from `apps/desktop/CHANGELOG.md` — **Flow B** below. The CDN upload at publish time is handled by the release flow (the CDN publish script lives in the ops repo).
@@ -41,7 +41,7 @@ Core rule: the English docs changelog is the source of truth, and Chinese is tra
 
 Before editing, confirm:
 
-- The released version exists on npm (`npm view @moonshot-ai/xy-code versions --json`) or has a matching GitHub Release tag.
+- The released version exists on npm (`npm view @xy-code/xy-code versions --json`) or has a matching GitHub Release tag.
 - The top of `apps/xy-code/CHANGELOG.md` is that new version.
 
 If any condition is not true, stop and confirm with the user.
@@ -105,7 +105,7 @@ Changesets may add a `Thanks ...!` credit, but it must be removed every time. Ke
 
 Remove:
 
-- The upstream H1 `# @moonshot-ai/xy-code` because the docs page already has `# Changelog`.
+- The upstream H1 `# @xy-code/xy-code` because the docs page already has `# Changelog`.
 - Changesets subheadings such as `### Patch Changes`, `### Minor Changes`, and `### Major Changes`.
 - PR links such as `[#317](...)`.
 - Commit hash links such as ``[`2f51db4`](...)``.
@@ -113,7 +113,7 @@ Remove:
 
 After stripping, each entry is `- <body text>`.
 
-Drop SDK-only and provider-internal detail. This changelog serves `@moonshot-ai/xy-code` CLI and web users. Within an entry, keep only what CLI/web users can perceive, and remove sentences that document internals instead of user-visible behavior. Apply this on both the English and Chinese pages:
+Drop SDK-only and provider-internal detail. This changelog serves `@xy-code/xy-code` CLI and web users. Within an entry, keep only what CLI/web users can perceive, and remove sentences that document internals instead of user-visible behavior. Apply this on both the English and Chinese pages:
 
 - Drop sentences about how the SDK maps a capability, builds model aliases, or exposes a flag through an API such as `getExperimentalFeatures()` — that belongs in the SDK changelog, not here.
 - Drop provider / wire-format implementation mechanics (XML markers like `<tools_added>`, protocol field explanations, "the wire protocol is unchanged", cache-hit mechanics) unless they are the behavior a user perceives.
@@ -219,7 +219,7 @@ Every version heading must carry its release date in parentheses:
 Take the date from the version's published GitHub Release tag, not from when you run the sync:
 
 ```bash
-git log -1 --format=%cs "@moonshot-ai/xy-code@<version>"
+git log -1 --format=%cs "@xy-code/xy-code@<version>"
 ```
 
 Use the half-width parenthesis form ` (YYYY-MM-DD)` on the English page. Never invent or guess a date; if the tag is missing, stop and confirm with the user.

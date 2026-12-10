@@ -1,6 +1,6 @@
-import { contentsOf } from '@moonshot-ai/core/llm/requester';
-import type { Loop } from '@moonshot-ai/core/loop/index';
-import { say } from '@moonshot-ai/testkit/model';
+import { contentsOf } from '@xy-code/core/llm/requester';
+import type { Loop } from '@xy-code/core/loop/index';
+import { say } from '@xy-code/testkit/model';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { IConfigService } from '#/app/config/config';

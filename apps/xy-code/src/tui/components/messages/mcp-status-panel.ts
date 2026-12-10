@@ -1,4 +1,4 @@
-import type { McpServerInfo } from '@moonshot-ai/xy-code-sdk';
+import type { McpServerInfo } from '@xy-code/xy-code-sdk';
 
 import { currentTheme } from '#/tui/theme';
 

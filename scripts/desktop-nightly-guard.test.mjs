@@ -140,7 +140,7 @@ await test('mixed CLI and Desktop version PR skips nightly', () => {
       { filename: '.changeset/release-plan.json' },
     ] },
     contents: desktopFixtures(pr, [
-      { name: '@moonshot-ai/xy-code', path: 'apps/xy-code', version: '2.6.3', private: false },
+      { name: '@xy-code/xy-code', path: 'apps/xy-code', version: '2.6.3', private: false },
       { name: 'xy-code-app', path: 'apps/desktop', version: '1.4.1', private: true },
     ]),
   });

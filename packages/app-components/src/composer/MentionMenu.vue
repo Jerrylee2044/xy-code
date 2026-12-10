@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { attachmentKindIconSvg } from '@moonshot-ai/app-composer/features/attachment';
-import { fileMentionIconSvg, mentionIconSvg, mentionMatchSpans, type MentionMatchSpan } from '@moonshot-ai/app-composer/features/mention';
-import type { MentionItem } from '@moonshot-ai/app-client/composables';
-import { iconSvg } from '@moonshot-ai/app-ui/icons';
-import type { FileItem } from '@moonshot-ai/app-core/client/types';
-import { formatSkillSourceLabel, skillIdentity, skillSourceKind } from '@moonshot-ai/app-core/lib';
+import { attachmentKindIconSvg } from '@xy-code/app-composer/features/attachment';
+import { fileMentionIconSvg, mentionIconSvg, mentionMatchSpans, type MentionMatchSpan } from '@xy-code/app-composer/features/mention';
+import type { MentionItem } from '@xy-code/app-client/composables';
+import { iconSvg } from '@xy-code/app-ui/icons';
+import type { FileItem } from '@xy-code/app-core/client/types';
+import { formatSkillSourceLabel, skillIdentity, skillSourceKind } from '@xy-code/app-core/lib';
 import AuthMedia from '../chat/AuthMedia.vue';
 import VideoRailPreview from '../chat/VideoRailPreview.vue';
 import ComposerMenuHints from './ComposerMenuHints.vue';

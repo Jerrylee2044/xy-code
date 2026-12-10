@@ -1,7 +1,7 @@
 import { useI18n } from 'vue-i18n';
-import { fontFamilyKind, type FontTarget, type LocalFontsState } from '@moonshot-ai/app-core/composables';
-import { fontMetadataText, getBundledFont } from '@moonshot-ai/app-core/lib';
-import { useFontMetadata } from '@moonshot-ai/app-client/composables';
+import { fontFamilyKind, type FontTarget, type LocalFontsState } from '@xy-code/app-core/composables';
+import { fontMetadataText, getBundledFont } from '@xy-code/app-core/lib';
+import { useFontMetadata } from '@xy-code/app-client/composables';
 
 export const FONT_TITLE_KEYS: Record<FontTarget, string> = {
   ui: 'settings.uiFont',

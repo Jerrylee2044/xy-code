@@ -1,16 +1,16 @@
 import { execFileSync, spawnSync } from 'node:child_process';
-import { Error2, ErrorCodes, IEnvironmentService, ISessionManager, IProjectInstanceManager, ProjectFsService, getLiveSessionById } from '@moonshot-ai/agent-core-v2';
-import { encodeWorkDirKey } from '@moonshot-ai/agent-core-v2/_base/utils/workdir-slug';
-import { IProjectPermissionRulesService } from '@moonshot-ai/agent-core-v2/agent/permissionRules/projectPermissionRules';
-import { IProjectPersistence } from '@moonshot-ai/agent-core-v2/app/project/projectPersistence';
+import { Error2, ErrorCodes, IEnvironmentService, ISessionManager, IProjectInstanceManager, ProjectFsService, getLiveSessionById } from '@xy-code/agent-core-v2';
+import { encodeWorkDirKey } from '@xy-code/agent-core-v2/_base/utils/workdir-slug';
+import { IProjectPermissionRulesService } from '@xy-code/agent-core-v2/agent/permissionRules/projectPermissionRules';
+import { IProjectPersistence } from '@xy-code/agent-core-v2/app/project/projectPersistence';
 import { chmod, mkdir, mkdtemp, readdir, readFile, realpath, rm, symlink, writeFile } from 'node:fs/promises';
 import { homedir, tmpdir } from 'node:os';
 import { delimiter, join, sep } from 'node:path';
-import { HostFileSystem } from '@moonshot-ai/agent-core-v2/os/backends/node-local/hostFsService';
-import { HostProcessService } from '@moonshot-ai/agent-core-v2/os/backends/node-local/hostProcessService';
-import { FakeEnvironment } from '@moonshot-ai/agent-core-v2/environment/fakeEnvironment';
-import type { EnvironmentCapability } from '@moonshot-ai/agent-core-v2/environment/environment';
-import { createGitRepository, createGitWorktree, removeDirectory, slashPathOf } from '@moonshot-ai/testkit/fixtures';
+import { HostFileSystem } from '@xy-code/agent-core-v2/os/backends/node-local/hostFsService';
+import { HostProcessService } from '@xy-code/agent-core-v2/os/backends/node-local/hostProcessService';
+import { FakeEnvironment } from '@xy-code/agent-core-v2/environment/fakeEnvironment';
+import type { EnvironmentCapability } from '@xy-code/agent-core-v2/environment/environment';
+import { createGitRepository, createGitWorktree, removeDirectory, slashPathOf } from '@xy-code/testkit/fixtures';
 import { ErrorCode } from '../src/protocol/error-codes';
 import { sendMappedError } from '../src/routes/fs';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
@@ -20,7 +20,7 @@ import { TEST_HOST_IDENTITY } from './helpers/hostIdentity';
 import { authHeaders } from './helpers/auth';
 import { fakeModelCatalog } from './helpers/fakeModelCatalog';
 import { settleSessionIndexReadModel } from './helpers/readModel';
-import { IProviderCatalogService } from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
+import { IProviderCatalogService } from '@xy-code/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
 
 interface Envelope<T> {
   code: number;

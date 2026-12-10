@@ -1,15 +1,15 @@
 import { z } from 'zod';
 
-import { isoDateTimeSchema } from '@moonshot-ai/agent-core-v2/_base/utils/isoDateTime';
+import { isoDateTimeSchema } from '@xy-code/agent-core-v2/_base/utils/isoDateTime';
 import { messageContentSchema } from './message';
 import { creationOnlyProfileSchema } from './session';
 import {
   promptPermissionModeSchema,
   promptThinkingSchema,
-} from '@moonshot-ai/agent-core-v2/app/sessionLegacy/sessionProtocol';
+} from '@xy-code/agent-core-v2/app/sessionLegacy/sessionProtocol';
 
 export { promptPermissionModeSchema, promptThinkingSchema };
-export type { PromptPermissionMode, PromptThinking } from '@moonshot-ai/agent-core-v2/app/sessionLegacy/sessionProtocol';
+export type { PromptPermissionMode, PromptThinking } from '@xy-code/agent-core-v2/app/sessionLegacy/sessionProtocol';
 
 export const promptSkillActivationSchema = z.object({
   name: z.string().min(1),

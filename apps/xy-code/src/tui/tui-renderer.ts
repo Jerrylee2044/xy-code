@@ -14,7 +14,7 @@ import {
   type TuiMainScreenRenderState,
   type TuiMode,
   type WheelScrollLines,
-} from '@moonshot-ai/pi-tui';
+} from '@xy-code/pi-tui';
 
 import { clipboard } from '#/utils/clipboard/clipboard-native';
 import { copyTextToClipboard } from '#/utils/clipboard/clipboard-text';

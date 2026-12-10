@@ -1,8 +1,8 @@
 import { realpathSync } from 'node:fs';
 import { join } from 'node:path';
 
-import type { TestHome } from '@moonshot-ai/testkit/fixtures';
-import type { FakeModel, TodoItem } from '@moonshot-ai/testkit/model';
+import type { TestHome } from '@xy-code/testkit/fixtures';
+import type { FakeModel, TodoItem } from '@xy-code/testkit/model';
 
 export const SURFACES = ['tui', 'acp', 'desktop', 'web'] as const;
 

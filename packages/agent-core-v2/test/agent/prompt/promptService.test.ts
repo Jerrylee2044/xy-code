@@ -18,8 +18,8 @@ import {
   PromptSteered,
   PromptSubmitted,
 } from '#/agent/prompt/promptEvents';
-import type { ContentPart } from '@moonshot-ai/core/llm/message';
-import { call, held, reply, say, unitsOf } from '@moonshot-ai/testkit/model';
+import type { ContentPart } from '@xy-code/core/llm/message';
+import { call, held, reply, say, unitsOf } from '@xy-code/testkit/model';
 
 import {
   appService,

@@ -1,4 +1,4 @@
-import type { QuestionAnswerMethod } from '@moonshot-ai/xy-code-sdk';
+import type { QuestionAnswerMethod } from '@xy-code/xy-code-sdk';
 
 export interface BriefDisplayBlock {
   type: 'brief';

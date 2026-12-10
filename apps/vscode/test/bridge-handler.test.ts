@@ -11,8 +11,8 @@ import {
   BUSINESS_WORKSPACE_DISABLED_MESSAGE,
   BusinessMembershipRevokedError,
   OAuthWorkspaceSwitchError,
-} from "@moonshot-ai/xy-code-oauth";
-import { KimiError, type Event } from "@moonshot-ai/xy-code-sdk";
+} from "@xy-code/xy-code-oauth";
+import { KimiError, type Event } from "@xy-code/xy-code-sdk";
 import { Events, Methods } from "../shared/bridge";
 import { BUSINESS_MEMBERSHIP_REVOKED_MESSAGE } from "../shared/errors";
 import { BridgeHandler } from "../src/bridge-handler";
@@ -93,16 +93,16 @@ vi.mock("vscode", () => ({
   window: { showWarningMessage: host.showWarningMessage },
 }));
 
-vi.mock("@moonshot-ai/kimi-telemetry", async (importOriginal) => {
-  const original = await importOriginal<typeof import("@moonshot-ai/kimi-telemetry")>();
+vi.mock("@xy-code/telemetry", async (importOriginal) => {
+  const original = await importOriginal<typeof import("@xy-code/telemetry")>();
   return {
     ...original,
     track: host.track,
   };
 });
 
-vi.mock("@moonshot-ai/xy-code-sdk", async (importOriginal) => {
-  const original = await importOriginal<typeof import("@moonshot-ai/xy-code-sdk")>();
+vi.mock("@xy-code/xy-code-sdk", async (importOriginal) => {
+  const original = await importOriginal<typeof import("@xy-code/xy-code-sdk")>();
   return {
     ...original,
     createKimiHarness: () => host.createKimiHarness(),
@@ -705,7 +705,7 @@ describe("Webview config saves (thinking effort persistence parity with the TUI)
 });
 
 describe("Enterprise workspace RPC and membership revocation", () => {
-  it("keeps shared BUSINESS_MEMBERSHIP_REVOKED_MESSAGE identical to @moonshot-ai/xy-code-oauth", () => {
+  it("keeps shared BUSINESS_MEMBERSHIP_REVOKED_MESSAGE identical to @xy-code/xy-code-oauth", () => {
     expect(BUSINESS_MEMBERSHIP_REVOKED_MESSAGE).toBe(OAUTH_REVOKED_MESSAGE);
   });
 

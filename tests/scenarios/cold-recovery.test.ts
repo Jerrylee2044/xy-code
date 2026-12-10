@@ -2,10 +2,10 @@ import { existsSync } from 'node:fs';
 import { mkdir, readdir, readFile, realpath, rename, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { bashPathOf, createTestHome, slashPathOf, until, writeKimiConfig, type TestHome } from '@moonshot-ai/testkit/fixtures';
-import { KapProcess, type KapSocket, type KapTurn } from '@moonshot-ai/testkit/kap';
-import { bash, fakeModelConfig, held, say, type FakeModel } from '@moonshot-ai/testkit/model';
-import { modelFixtures, type ModelFixtures } from '@moonshot-ai/testkit/vitest';
+import { bashPathOf, createTestHome, slashPathOf, until, writeKimiConfig, type TestHome } from '@xy-code/testkit/fixtures';
+import { KapProcess, type KapSocket, type KapTurn } from '@xy-code/testkit/kap';
+import { bash, fakeModelConfig, held, say, type FakeModel } from '@xy-code/testkit/model';
+import { modelFixtures, type ModelFixtures } from '@xy-code/testkit/vitest';
 import { expect, test as base } from 'vitest';
 
 import { corpusProblems, installCorpus, recipeOf, releasedCorpora, RELEASED_ANSWER, RELEASED_PROMPT, untilTurnEndedOnDisk, type ReleasedCorpus } from './support/released-corpus';

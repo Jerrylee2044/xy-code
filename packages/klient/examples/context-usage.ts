@@ -5,8 +5,8 @@ import { join } from 'node:path';
 import { EXAMPLE_CLIENT_IDENTITY } from './identity.js';
 
 
-import { bootstrap, grandTotal, logSeed, resolveLoggingConfig } from '@moonshot-ai/agent-core-v2';
-import { createKlient } from '@moonshot-ai/klient/memory';
+import { bootstrap, grandTotal, logSeed, resolveLoggingConfig } from '@xy-code/agent-core-v2';
+import { createKlient } from '@xy-code/klient/memory';
 
 const SEEDED_MODEL_ID = 'klient-example-model';
 

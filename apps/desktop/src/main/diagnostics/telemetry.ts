@@ -9,10 +9,10 @@ import {
   ITelemetryService,
   type Scope,
   type TelemetryProperties,
-} from '@moonshot-ai/agent-core-v2';
-import { ISessionIndex } from '@moonshot-ai/agent-core-v2/app/sessionIndex/sessionIndex';
-import { IProjectService } from '@moonshot-ai/agent-core-v2/app/project/project';
-import { resolveKimiHome } from '@moonshot-ai/xy-code-sdk';
+} from '@xy-code/agent-core-v2';
+import { ISessionIndex } from '@xy-code/agent-core-v2/app/sessionIndex/sessionIndex';
+import { IProjectService } from '@xy-code/agent-core-v2/app/project/project';
+import { resolveKimiHome } from '@xy-code/xy-code-sdk';
 
 import { DESKTOP_PRODUCT_NAME, DESKTOP_UI_MODE } from '../../shared/identity';
 import { launchChannel, launchId, log } from './log';

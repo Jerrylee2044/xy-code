@@ -5,9 +5,9 @@ import { ILogService } from '#/_base/log/log';
 import { IAgentBlobService, type PendingBlob } from '#/agent/blob/agentBlobService';
 import { IAgentScopeContext } from '#/agent/scopeContext/scopeContext';
 import { ITelemetryService } from '#/app/telemetry/telemetry';
-import type { ContentPart, Message } from '@moonshot-ai/core/llm/message';
-import type { Entry } from '@moonshot-ai/core/store/projection';
-import { createReplica, type MutableReplica } from '@moonshot-ai/core/store/replica';
+import type { ContentPart, Message } from '@xy-code/core/llm/message';
+import type { Entry } from '@xy-code/core/store/projection';
+import { createReplica, type MutableReplica } from '@xy-code/core/store/replica';
 import {
   fromCoreMessage,
   fromCorePart,

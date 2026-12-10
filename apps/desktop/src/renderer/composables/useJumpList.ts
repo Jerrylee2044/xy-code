@@ -1,6 +1,6 @@
 
 import { computed, watch, type ComputedRef, type Ref } from 'vue';
-import { nativePath } from '@moonshot-ai/app-core/lib';
+import { nativePath } from '@xy-code/app-core/lib';
 
 export interface JumpListWorkspaceEntry {
   name: string;

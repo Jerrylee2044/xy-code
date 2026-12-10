@@ -139,7 +139,7 @@ describe('native release artifacts', () => {
       env: { ...process.env, XY_CODE_BUILD_TARGET: target },
     });
 
-    await execFileAsync(process.execPath, [manifestScript, artifactsDir, '@moonshot-ai/xy-code@0.5.0']);
+    await execFileAsync(process.execPath, [manifestScript, artifactsDir, '@xy-code/xy-code@0.5.0']);
 
     const zstBytes = readFileSync(resolve(artifactsDir, `xy-code-${target}.zst`));
     expect(zstdDecompressSync(zstBytes).toString('utf-8')).toBe(binaryContent);
@@ -161,7 +161,7 @@ describe('native release artifacts', () => {
     };
     expect(manifest).toEqual({
       version: '0.5.0',
-      tag: '@moonshot-ai/xy-code@0.5.0',
+      tag: '@xy-code/xy-code@0.5.0',
       platforms: {
         [target]: {
           filename: bareBinaryName,
@@ -208,7 +208,7 @@ describe('native release artifacts', () => {
 
   it('merges one manifest per release target and rejects missing or mismatched fragments', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'native-fragments-'));
-    const tag = '@moonshot-ai/xy-code@1.2.3';
+    const tag = '@xy-code/xy-code@1.2.3';
     const targets = ['darwin-arm64', 'darwin-x64', 'linux-arm64', 'linux-x64', 'win32-arm64', 'win32-x64'];
     const merge = () => execFileAsync(process.execPath, [resolve(appRoot, 'scripts/native/merge-platform-manifests.mjs'), dir, tag]);
     try {

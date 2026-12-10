@@ -8,7 +8,7 @@ import {
   visibleWidth,
   type Focusable,
   type TUI,
-} from '@moonshot-ai/pi-tui';
+} from '@xy-code/pi-tui';
 import { normalizeCapsLockedCtrl } from '#/tui/components/editor/custom-editor';
 import { currentTheme } from '#/tui/theme';
 import { createEditorTheme } from '#/tui/theme/pi-tui-theme';

@@ -1,8 +1,8 @@
-import { TurnPrompt } from '@moonshot-ai/agent-core-v2/agent/loop/turnOps';
-import type { WireRecord } from '@moonshot-ai/agent-core-v2/wire/record';
-import { flattenChain } from '@moonshot-ai/agent-core-v2/wire/tree/index';
-import { sliceMainRecordsAtTurn } from '@moonshot-ai/agent-core-v2/project/sessionLifecycle/internal/forkTurnSlice';
-import { createFakeModel, say, type FakeModel } from '@moonshot-ai/testkit/model';
+import { TurnPrompt } from '@xy-code/agent-core-v2/agent/loop/turnOps';
+import type { WireRecord } from '@xy-code/agent-core-v2/wire/record';
+import { flattenChain } from '@xy-code/agent-core-v2/wire/tree/index';
+import { sliceMainRecordsAtTurn } from '@xy-code/agent-core-v2/project/sessionLifecycle/internal/forkTurnSlice';
+import { createFakeModel, say, type FakeModel } from '@xy-code/testkit/model';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { InMemoryWireRecordPersistence, testAgent, type TestAgentContext } from '../../agent-core-v2/test/harness';

@@ -1,4 +1,4 @@
-import { ErrorCodes, KimiError } from '@moonshot-ai/xy-code-sdk/lite';
+import { ErrorCodes, KimiError } from '@xy-code/xy-code-sdk/lite';
 import { describe, expect, it } from 'vitest';
 
 import { STREAMING_ARGS_PREVIEW_MAX_CHARS } from '#/tui/constant/streaming';

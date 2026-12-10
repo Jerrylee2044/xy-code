@@ -1,4 +1,4 @@
-import { getConfigSectionContributions } from '@moonshot-ai/agent-core-v2/app/config/configSectionContributions';
+import { getConfigSectionContributions } from '@xy-code/agent-core-v2/app/config/configSectionContributions';
 
 import '../../src/steps/config.js';
 

@@ -1,4 +1,4 @@
-import type { Scope } from '@moonshot-ai/agent-core-v2';
+import type { Scope } from '@xy-code/agent-core-v2';
 
 import { ErrorCode } from '../../protocol/error-codes';
 import type { WorktreeHeldPrompt } from '../../protocol/worktree';

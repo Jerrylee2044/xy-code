@@ -1,4 +1,4 @@
-import { MANAGED_XY_CODE_PROVIDER_ID, type AppModel } from '@moonshot-ai/app-core/api';
+import { MANAGED_XY_CODE_PROVIDER_ID, type AppModel } from '@xy-code/app-core/api';
 
 export const RECENT_MODELS_MENU_LIMIT = 3;
 export const MOBILE_RECENT_MODELS_MENU_LIMIT = 3;

@@ -1,4 +1,4 @@
-import { Container, matchesKey, Key, truncateToWidth, type Focusable } from '@moonshot-ai/pi-tui';
+import { Container, matchesKey, Key, truncateToWidth, type Focusable } from '@xy-code/pi-tui';
 import chalk from 'chalk';
 
 import type { ColorPalette } from '#/tui/theme/colors';
@@ -14,7 +14,7 @@ import {
   type Prompt1Choice,
   type Prompt2Choice,
   type RunMigrationInput,
-} from '@moonshot-ai/migration-legacy';
+} from '@xy-code/migration-legacy';
 
 type Phase = 'ask1' | 'ask2' | 'progress' | 'result';
 

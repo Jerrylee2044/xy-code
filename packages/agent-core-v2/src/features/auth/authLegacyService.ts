@@ -1,4 +1,4 @@
-import { XY_CODE_PROVIDER_NAME } from '@moonshot-ai/xy-code-oauth';
+import { XY_CODE_PROVIDER_NAME } from '@xy-code/xy-code-oauth';
 import type { AuthSummary } from './authLegacy';
 import { IOAuthService } from './auth';
 import { IConfigService } from '#/app/config/config';

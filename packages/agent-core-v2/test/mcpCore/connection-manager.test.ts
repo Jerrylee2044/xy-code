@@ -61,7 +61,7 @@ function createManager(options: McpConnectionManagerOptions = {}): McpConnection
   });
 }
 
-import { startFakeMcpHttpServer } from '@moonshot-ai/testkit/fixtures';
+import { startFakeMcpHttpServer } from '@xy-code/testkit/fixtures';
 
 import {
   crashAfterConnectServer,

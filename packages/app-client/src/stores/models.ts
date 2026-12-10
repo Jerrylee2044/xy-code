@@ -2,8 +2,8 @@
 import { getClientApi, getDeviceApi } from '../client/api';
 import { computed, ref } from 'vue';
 import { defineStore } from 'pinia';
-import type { AppCatalogProvider, AppModel, AppProvider, AppSkill, ReadRequestOptions } from '@moonshot-ai/app-core/api';
-import { PROVIDER_PRESETS, safeGetJson, safeSetJson, STORAGE_KEYS } from '@moonshot-ai/app-core/lib';
+import type { AppCatalogProvider, AppModel, AppProvider, AppSkill, ReadRequestOptions } from '@xy-code/app-core/api';
+import { PROVIDER_PRESETS, safeGetJson, safeSetJson, STORAGE_KEYS } from '@xy-code/app-core/lib';
 import { resolveChatModel } from '../lib/chatGate';
 import { clientPinia } from './pinia';
 

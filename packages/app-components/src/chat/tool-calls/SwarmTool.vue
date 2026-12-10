@@ -2,13 +2,13 @@
 import { useHistoryState } from '../historyState';
 import { computed, inject, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { ToolCall } from '@moonshot-ai/app-core/client/types';
-import { ModelDisplayKey, ResolveSwarmMembersKey, SubagentEffortKey } from '@moonshot-ai/app-client/contracts';
-import { panelApiKey } from '@moonshot-ai/app-client/panel';
+import type { ToolCall } from '@xy-code/app-core/client/types';
+import { ModelDisplayKey, ResolveSwarmMembersKey, SubagentEffortKey } from '@xy-code/app-client/contracts';
+import { panelApiKey } from '@xy-code/app-client/panel';
 import { toolLabel } from '../../lib/toolMeta';
-import { parseSwarmResult } from '@moonshot-ai/app-core/lib';
-import { buildSwarmCardRows, type SwarmCardRow } from '@moonshot-ai/app-core/client';
-import { Icon, ScrollArea, Spinner, Tooltip } from '@moonshot-ai/app-ui';
+import { parseSwarmResult } from '@xy-code/app-core/lib';
+import { buildSwarmCardRows, type SwarmCardRow } from '@xy-code/app-core/client';
+import { Icon, ScrollArea, Spinner, Tooltip } from '@xy-code/app-ui';
 import ToolDisclosure from './ToolDisclosure.vue';
 import ToolPanel from './ToolPanel.vue';
 

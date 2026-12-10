@@ -29,7 +29,7 @@ import {
   foldSettle,
   type LoopRecordedEvent,
 } from '#/agent/contextMemory/loopEventFold';
-import type { AssistantMessage, Message, ToolDescription, UserMessage } from '@moonshot-ai/core/llm/message';
+import type { AssistantMessage, Message, ToolDescription, UserMessage } from '@xy-code/core/llm/message';
 
 import { CoreLoopEvent, turnOutcomeReason } from './coreLoopEvent';
 import { contextFromHistoryEntry, historyFromContextPreservingToolNotes } from './history';
@@ -40,7 +40,7 @@ import type {
   LoopInput,
   RemindMessage,
   StepOutcome,
-} from '@moonshot-ai/core/loop/index';
+} from '@xy-code/core/loop/index';
 
 export interface LoopJournalSnapshot {
   readonly input: LoopInput;

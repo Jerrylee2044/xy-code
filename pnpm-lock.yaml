@@ -156,45 +156,6 @@ importers:
       '@iconify-json/tabler':
         specifier: ^1.2.35
         version: 1.2.46
-      '@moonshot-ai/agent-core-v2':
-        specifier: workspace:^
-        version: link:../../packages/agent-core-v2
-      '@moonshot-ai/app-client':
-        specifier: workspace:*
-        version: link:../../packages/app-client
-      '@moonshot-ai/app-components':
-        specifier: workspace:*
-        version: link:../../packages/app-components
-      '@moonshot-ai/app-composer':
-        specifier: workspace:*
-        version: link:../../packages/app-composer
-      '@moonshot-ai/app-core':
-        specifier: workspace:*
-        version: link:../../packages/app-core
-      '@moonshot-ai/app-i18n':
-        specifier: workspace:*
-        version: link:../../packages/app-i18n
-      '@moonshot-ai/app-markdown':
-        specifier: workspace:*
-        version: link:../../packages/app-markdown
-      '@moonshot-ai/app-ui':
-        specifier: workspace:*
-        version: link:../../packages/app-ui
-      '@moonshot-ai/kap-server':
-        specifier: workspace:^
-        version: link:../../packages/kap-server
-      '@moonshot-ai/testkit':
-        specifier: workspace:^
-        version: link:../../packages/testkit
-      '@moonshot-ai/vite-preset':
-        specifier: workspace:*
-        version: link:../../packages/vite-preset
-      '@moonshot-ai/xy-code-oauth':
-        specifier: workspace:^
-        version: link:../../packages/oauth
-      '@moonshot-ai/xy-code-sdk':
-        specifier: workspace:^
-        version: link:../../packages/node-sdk
       '@playwright/test':
         specifier: 1.63.0
         version: 1.63.0
@@ -222,6 +183,45 @@ importers:
       '@xterm/xterm':
         specifier: ^6.0.0
         version: 6.0.0
+      '@xy-code/agent-core-v2':
+        specifier: workspace:^
+        version: link:../../packages/agent-core-v2
+      '@xy-code/app-client':
+        specifier: workspace:*
+        version: link:../../packages/app-client
+      '@xy-code/app-components':
+        specifier: workspace:*
+        version: link:../../packages/app-components
+      '@xy-code/app-composer':
+        specifier: workspace:*
+        version: link:../../packages/app-composer
+      '@xy-code/app-core':
+        specifier: workspace:*
+        version: link:../../packages/app-core
+      '@xy-code/app-i18n':
+        specifier: workspace:*
+        version: link:../../packages/app-i18n
+      '@xy-code/app-markdown':
+        specifier: workspace:*
+        version: link:../../packages/app-markdown
+      '@xy-code/app-ui':
+        specifier: workspace:*
+        version: link:../../packages/app-ui
+      '@xy-code/kap-server':
+        specifier: workspace:^
+        version: link:../../packages/kap-server
+      '@xy-code/testkit':
+        specifier: workspace:^
+        version: link:../../packages/testkit
+      '@xy-code/vite-preset':
+        specifier: workspace:*
+        version: link:../../packages/vite-preset
+      '@xy-code/xy-code-oauth':
+        specifier: workspace:^
+        version: link:../../packages/oauth
+      '@xy-code/xy-code-sdk':
+        specifier: workspace:^
+        version: link:../../packages/node-sdk
       electron:
         specifier: 45.1.0
         version: 45.1.0
@@ -303,10 +303,10 @@ importers:
       '@hono/node-server':
         specifier: ^1.13.7
         version: 1.19.14(hono@4.12.14)
-      '@moonshot-ai/agent-core-v2':
+      '@xy-code/agent-core-v2':
         specifier: workspace:^
         version: link:../../../packages/agent-core-v2
-      '@moonshot-ai/core':
+      '@xy-code/core':
         specifier: workspace:^
         version: link:../../../packages/core
       hono:
@@ -316,15 +316,15 @@ importers:
         specifier: ^3.3.0
         version: 3.3.0
     devDependencies:
-      '@moonshot-ai/testkit':
-        specifier: workspace:^
-        version: link:../../../packages/testkit
       '@types/yauzl':
         specifier: ^2.10.3
         version: 2.10.3
       '@types/yazl':
         specifier: ^2.4.6
         version: 2.4.6
+      '@xy-code/testkit':
+        specifier: workspace:^
+        version: link:../../../packages/testkit
       tsx:
         specifier: ^4.21.0
         version: 4.21.0
@@ -353,9 +353,6 @@ importers:
         specifier: ^7.5.2
         version: 7.14.1(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
     devDependencies:
-      '@moonshot-ai/testkit':
-        specifier: workspace:^
-        version: link:../../../packages/testkit
       '@tailwindcss/vite':
         specifier: ^4.1.4
         version: 4.2.2(vite@6.4.6(@types/node@24.19.2)(jiti@2.6.1)(lightningcss@1.32.0)(tsx@4.21.0)(yaml@2.9.1))
@@ -368,6 +365,9 @@ importers:
       '@vitejs/plugin-react':
         specifier: ^4.4.1
         version: 4.7.0(vite@6.4.6(@types/node@24.19.2)(jiti@2.6.1)(lightningcss@1.32.0)(tsx@4.21.0)(yaml@2.9.1))
+      '@xy-code/testkit':
+        specifier: workspace:^
+        version: link:../../../packages/testkit
       tailwindcss:
         specifier: ^4.1.4
         version: 4.2.2
@@ -392,18 +392,6 @@ importers:
       '@fontsource-variable/inter':
         specifier: 5.2.8
         version: 5.2.8
-      '@moonshot-ai/kimi-telemetry':
-        specifier: workspace:^
-        version: link:../../packages/telemetry
-      '@moonshot-ai/migration-legacy':
-        specifier: workspace:^
-        version: link:../../packages/migration-legacy
-      '@moonshot-ai/xy-code-oauth':
-        specifier: workspace:^
-        version: link:../../packages/oauth
-      '@moonshot-ai/xy-code-sdk':
-        specifier: workspace:^
-        version: link:../../packages/node-sdk
       '@radix-ui/react-accordion':
         specifier: ^1.2.12
         version: 1.2.16(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
@@ -413,6 +401,18 @@ importers:
       '@tanstack/react-query':
         specifier: ^5.74.4
         version: 5.99.2(react@19.2.5)
+      '@xy-code/migration-legacy':
+        specifier: workspace:^
+        version: link:../../packages/migration-legacy
+      '@xy-code/telemetry':
+        specifier: workspace:^
+        version: link:../../packages/telemetry
+      '@xy-code/xy-code-oauth':
+        specifier: workspace:^
+        version: link:../../packages/oauth
+      '@xy-code/xy-code-sdk':
+        specifier: workspace:^
+        version: link:../../packages/node-sdk
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -486,9 +486,6 @@ importers:
         specifier: ^5
         version: 5.0.14(@types/react@19.2.14)(immer@11.1.11)(react@19.2.5)(use-sync-external-store@1.6.0(react@19.2.5))
     devDependencies:
-      '@moonshot-ai/testkit':
-        specifier: workspace:^
-        version: link:../../packages/testkit
       '@tailwindcss/vite':
         specifier: 4.1.18
         version: 4.1.18(vite@6.4.6(@types/node@22.19.17)(jiti@2.6.1)(lightningcss@1.32.0)(tsx@4.21.0)(yaml@2.9.1))
@@ -537,6 +534,9 @@ importers:
       '@vscode/vsce':
         specifier: 3.9.2
         version: 3.9.2
+      '@xy-code/testkit':
+        specifier: workspace:^
+        version: link:../../packages/testkit
       acorn:
         specifier: 8.17.0
         version: 8.17.0
@@ -561,51 +561,6 @@ importers:
 
   apps/xy-code:
     devDependencies:
-      '@moonshot-ai/acp-server':
-        specifier: workspace:^
-        version: link:../../packages/acp-server
-      '@moonshot-ai/agent-core-v2':
-        specifier: workspace:^
-        version: link:../../packages/agent-core-v2
-      '@moonshot-ai/kap-server':
-        specifier: workspace:^
-        version: link:../../packages/kap-server
-      '@moonshot-ai/kimi-telemetry':
-        specifier: workspace:^
-        version: link:../../packages/telemetry
-      '@moonshot-ai/migration-legacy':
-        specifier: workspace:^
-        version: link:../../packages/migration-legacy
-      '@moonshot-ai/pi-tui':
-        specifier: workspace:^
-        version: link:../../packages/pi-tui
-      '@moonshot-ai/remote-control':
-        specifier: workspace:^
-        version: link:../../packages/remote-control
-      '@moonshot-ai/session-import':
-        specifier: workspace:^
-        version: link:../../packages/session-import
-      '@moonshot-ai/testkit':
-        specifier: workspace:^
-        version: link:../../packages/testkit
-      '@moonshot-ai/tree-sitter-bash':
-        specifier: workspace:^
-        version: link:../../packages/tree-sitter-bash
-      '@moonshot-ai/vis-server':
-        specifier: workspace:^
-        version: link:../vis/server
-      '@moonshot-ai/vis-web':
-        specifier: workspace:*
-        version: link:../vis/web
-      '@moonshot-ai/xy-code-oauth':
-        specifier: workspace:^
-        version: link:../../packages/oauth
-      '@moonshot-ai/xy-code-product':
-        specifier: workspace:^
-        version: link:../../packages/product
-      '@moonshot-ai/xy-code-sdk':
-        specifier: workspace:^
-        version: link:../../packages/node-sdk
       '@types/qrcode':
         specifier: ^1.5.6
         version: 1.5.6
@@ -618,6 +573,51 @@ importers:
       '@types/yazl':
         specifier: ^2.4.6
         version: 2.4.6
+      '@xy-code/acp-server':
+        specifier: workspace:^
+        version: link:../../packages/acp-server
+      '@xy-code/agent-core-v2':
+        specifier: workspace:^
+        version: link:../../packages/agent-core-v2
+      '@xy-code/kap-server':
+        specifier: workspace:^
+        version: link:../../packages/kap-server
+      '@xy-code/migration-legacy':
+        specifier: workspace:^
+        version: link:../../packages/migration-legacy
+      '@xy-code/pi-tui':
+        specifier: workspace:^
+        version: link:../../packages/pi-tui
+      '@xy-code/remote-control':
+        specifier: workspace:^
+        version: link:../../packages/remote-control
+      '@xy-code/session-import':
+        specifier: workspace:^
+        version: link:../../packages/session-import
+      '@xy-code/telemetry':
+        specifier: workspace:^
+        version: link:../../packages/telemetry
+      '@xy-code/testkit':
+        specifier: workspace:^
+        version: link:../../packages/testkit
+      '@xy-code/tree-sitter-bash':
+        specifier: workspace:^
+        version: link:../../packages/tree-sitter-bash
+      '@xy-code/vis-server':
+        specifier: workspace:^
+        version: link:../vis/server
+      '@xy-code/vis-web':
+        specifier: workspace:*
+        version: link:../vis/web
+      '@xy-code/xy-code-oauth':
+        specifier: workspace:^
+        version: link:../../packages/oauth
+      '@xy-code/xy-code-product':
+        specifier: workspace:^
+        version: link:../../packages/product
+      '@xy-code/xy-code-sdk':
+        specifier: workspace:^
+        version: link:../../packages/node-sdk
       chalk:
         specifier: ^5.4.1
         version: 5.6.2
@@ -689,20 +689,20 @@ importers:
       '@agentclientprotocol/sdk':
         specifier: 1.5.0
         version: 1.5.0(zod@4.3.6)
-      '@moonshot-ai/agent-core-v2':
+      '@xy-code/agent-core-v2':
         specifier: workspace:^
         version: link:../agent-core-v2
-      '@moonshot-ai/core':
+      '@xy-code/core':
         specifier: workspace:^
         version: link:../core
-      '@moonshot-ai/klient':
+      '@xy-code/klient':
         specifier: workspace:^
         version: link:../klient
     devDependencies:
-      '@moonshot-ai/kap-server':
+      '@xy-code/kap-server':
         specifier: workspace:^
         version: link:../kap-server
-      '@moonshot-ai/testkit':
+      '@xy-code/testkit':
         specifier: workspace:^
         version: link:../testkit
 
@@ -723,21 +723,21 @@ importers:
       '@modelcontextprotocol/sdk':
         specifier: ^1.29.0
         version: 1.29.0(zod@4.3.6)
-      '@moonshot-ai/core':
-        specifier: workspace:^
-        version: link:../core
-      '@moonshot-ai/tree-sitter-bash':
-        specifier: workspace:^
-        version: link:../tree-sitter-bash
-      '@moonshot-ai/xy-code-oauth':
-        specifier: workspace:^
-        version: link:../oauth
       '@mozilla/readability':
         specifier: ^0.6.0
         version: 0.6.0
       '@noble/hashes':
         specifier: ^2.0.0
         version: 2.4.0
+      '@xy-code/core':
+        specifier: workspace:^
+        version: link:../core
+      '@xy-code/tree-sitter-bash':
+        specifier: workspace:^
+        version: link:../tree-sitter-bash
+      '@xy-code/xy-code-oauth':
+        specifier: workspace:^
+        version: link:../oauth
       ajv:
         specifier: ^8.18.0
         version: 8.18.0
@@ -817,9 +817,6 @@ importers:
         specifier: 4.3.6
         version: 4.3.6
     devDependencies:
-      '@moonshot-ai/testkit':
-        specifier: workspace:^
-        version: link:../testkit
       '@types/cross-spawn':
         specifier: ^6.0.6
         version: 6.0.6
@@ -850,6 +847,9 @@ importers:
       '@types/yazl':
         specifier: ^2.4.6
         version: 2.4.6
+      '@xy-code/testkit':
+        specifier: workspace:^
+        version: link:../testkit
       fast-check:
         specifier: 4.11.0
         version: 4.11.0
@@ -865,16 +865,16 @@ importers:
 
   packages/app-client:
     dependencies:
-      '@moonshot-ai/app-composer':
+      '@xy-code/app-composer':
         specifier: workspace:^
         version: link:../app-composer
-      '@moonshot-ai/app-core':
+      '@xy-code/app-core':
         specifier: workspace:^
         version: link:../app-core
-      '@moonshot-ai/app-i18n':
+      '@xy-code/app-i18n':
         specifier: workspace:^
         version: link:../app-i18n
-      '@moonshot-ai/app-ui':
+      '@xy-code/app-ui':
         specifier: workspace:^
         version: link:../app-ui
       photoswipe:
@@ -890,10 +890,10 @@ importers:
         specifier: 4.6.5
         version: 4.6.5(vue@3.5.35(typescript@6.0.2))
     devDependencies:
-      '@moonshot-ai/testkit':
+      '@xy-code/testkit':
         specifier: workspace:^
         version: link:../testkit
-      '@moonshot-ai/vite-preset':
+      '@xy-code/vite-preset':
         specifier: workspace:*
         version: link:../vite-preset
       typescript:
@@ -920,24 +920,6 @@ importers:
       '@lobehub/icons-static-svg':
         specifier: ^1.95.0
         version: 1.103.0
-      '@moonshot-ai/app-client':
-        specifier: workspace:*
-        version: link:../app-client
-      '@moonshot-ai/app-composer':
-        specifier: workspace:*
-        version: link:../app-composer
-      '@moonshot-ai/app-core':
-        specifier: workspace:*
-        version: link:../app-core
-      '@moonshot-ai/app-i18n':
-        specifier: workspace:*
-        version: link:../app-i18n
-      '@moonshot-ai/app-markdown':
-        specifier: workspace:*
-        version: link:../app-markdown
-      '@moonshot-ai/app-ui':
-        specifier: workspace:*
-        version: link:../app-ui
       '@rive-app/canvas':
         specifier: 2.38.5
         version: 2.38.5
@@ -950,6 +932,24 @@ importers:
       '@xterm/xterm':
         specifier: ^6.0.0
         version: 6.0.0
+      '@xy-code/app-client':
+        specifier: workspace:*
+        version: link:../app-client
+      '@xy-code/app-composer':
+        specifier: workspace:*
+        version: link:../app-composer
+      '@xy-code/app-core':
+        specifier: workspace:*
+        version: link:../app-core
+      '@xy-code/app-i18n':
+        specifier: workspace:*
+        version: link:../app-i18n
+      '@xy-code/app-markdown':
+        specifier: workspace:*
+        version: link:../app-markdown
+      '@xy-code/app-ui':
+        specifier: workspace:*
+        version: link:../app-ui
       uuid:
         specifier: 14.0.1
         version: 14.0.1
@@ -957,10 +957,10 @@ importers:
         specifier: ^11.4.5
         version: 11.4.22(vue@3.5.35(typescript@6.0.2))
     devDependencies:
-      '@moonshot-ai/testkit':
+      '@xy-code/testkit':
         specifier: workspace:^
         version: link:../testkit
-      '@moonshot-ai/vite-preset':
+      '@xy-code/vite-preset':
         specifier: workspace:*
         version: link:../vite-preset
       shiki:
@@ -978,7 +978,7 @@ importers:
 
   packages/app-composer:
     dependencies:
-      '@moonshot-ai/app-core':
+      '@xy-code/app-core':
         specifier: workspace:^
         version: link:../app-core
       immer:
@@ -1012,13 +1012,13 @@ importers:
         specifier: 14.0.1
         version: 14.0.1
     devDependencies:
-      '@moonshot-ai/app-ui':
+      '@xy-code/app-ui':
         specifier: workspace:*
         version: link:../app-ui
-      '@moonshot-ai/testkit':
+      '@xy-code/testkit':
         specifier: workspace:^
         version: link:../testkit
-      '@moonshot-ai/vite-preset':
+      '@xy-code/vite-preset':
         specifier: workspace:*
         version: link:../vite-preset
       linkedom:
@@ -1045,12 +1045,12 @@ importers:
       '@fontsource-variable/schibsted-grotesk':
         specifier: ^5.3.0
         version: 5.3.0
-      '@moonshot-ai/xy-code-product':
-        specifier: workspace:^
-        version: link:../product
       '@noble/hashes':
         specifier: ^2.0.0
         version: 2.4.0
+      '@xy-code/xy-code-product':
+        specifier: workspace:^
+        version: link:../product
       diff:
         specifier: 9.0.0
         version: 9.0.0
@@ -1064,10 +1064,10 @@ importers:
         specifier: ^3.28.2
         version: 3.29.5
     devDependencies:
-      '@moonshot-ai/app-i18n':
+      '@xy-code/app-i18n':
         specifier: workspace:^
         version: link:../app-i18n
-      '@moonshot-ai/testkit':
+      '@xy-code/testkit':
         specifier: workspace:^
         version: link:../testkit
       shiki:
@@ -1092,7 +1092,7 @@ importers:
         specifier: ^11.4.5
         version: 11.4.22(vue@3.5.35(typescript@6.0.2))
     devDependencies:
-      '@moonshot-ai/testkit':
+      '@xy-code/testkit':
         specifier: workspace:^
         version: link:../testkit
       typescript:
@@ -1110,16 +1110,16 @@ importers:
 
   packages/app-markdown:
     dependencies:
-      '@moonshot-ai/app-composer':
+      '@xy-code/app-composer':
         specifier: workspace:^
         version: link:../app-composer
-      '@moonshot-ai/app-core':
+      '@xy-code/app-core':
         specifier: workspace:*
         version: link:../app-core
-      '@moonshot-ai/app-i18n':
+      '@xy-code/app-i18n':
         specifier: workspace:*
         version: link:../app-i18n
-      '@moonshot-ai/app-ui':
+      '@xy-code/app-ui':
         specifier: workspace:*
         version: link:../app-ui
       katex:
@@ -1135,10 +1135,10 @@ importers:
         specifier: ^2.9.0
         version: 2.9.1
     devDependencies:
-      '@moonshot-ai/testkit':
+      '@xy-code/testkit':
         specifier: workspace:^
         version: link:../testkit
-      '@moonshot-ai/vite-preset':
+      '@xy-code/vite-preset':
         specifier: workspace:*
         version: link:../vite-preset
       stream-markdown-parser:
@@ -1162,17 +1162,17 @@ importers:
 
   packages/app-ui:
     dependencies:
-      '@moonshot-ai/app-core':
+      '@xy-code/app-core':
         specifier: workspace:^
         version: link:../app-core
-      '@moonshot-ai/app-i18n':
+      '@xy-code/app-i18n':
         specifier: workspace:*
         version: link:../app-i18n
     devDependencies:
-      '@moonshot-ai/testkit':
+      '@xy-code/testkit':
         specifier: workspace:^
         version: link:../testkit
-      '@moonshot-ai/vite-preset':
+      '@xy-code/vite-preset':
         specifier: workspace:*
         version: link:../vite-preset
       typescript:
@@ -1230,7 +1230,7 @@ importers:
       '@copilotkit/aimock':
         specifier: 1.47.0
         version: 1.47.0(vitest@4.1.4)
-      '@moonshot-ai/testkit':
+      '@xy-code/testkit':
         specifier: workspace:^
         version: link:../testkit
       pino:
@@ -1245,19 +1245,19 @@ importers:
       '@fastify/swagger':
         specifier: ^9.7.0
         version: 9.7.0
-      '@moonshot-ai/agent-core-v2':
+      '@xy-code/agent-core-v2':
         specifier: workspace:^
         version: link:../agent-core-v2
-      '@moonshot-ai/core':
+      '@xy-code/core':
         specifier: workspace:^
         version: link:../core
-      '@moonshot-ai/remote-control':
+      '@xy-code/remote-control':
         specifier: workspace:^
         version: link:../remote-control
-      '@moonshot-ai/xy-code-oauth':
+      '@xy-code/xy-code-oauth':
         specifier: workspace:^
         version: link:../oauth
-      '@moonshot-ai/xy-code-product':
+      '@xy-code/xy-code-product':
         specifier: workspace:^
         version: link:../product
       bcryptjs:
@@ -1291,9 +1291,6 @@ importers:
         specifier: 4.3.6
         version: 4.3.6
     devDependencies:
-      '@moonshot-ai/testkit':
-        specifier: workspace:^
-        version: link:../testkit
       '@types/bcryptjs':
         specifier: ^2.4.6
         version: 2.4.6
@@ -1306,31 +1303,34 @@ importers:
       '@types/ws':
         specifier: ^8.18.0
         version: 8.18.1
+      '@xy-code/testkit':
+        specifier: workspace:^
+        version: link:../testkit
       tsx:
         specifier: ^4.21.0
         version: 4.21.0
 
   packages/klient:
     dependencies:
-      '@moonshot-ai/agent-core-v2':
+      '@xy-code/agent-core-v2':
         specifier: workspace:^
         version: link:../agent-core-v2
-      '@moonshot-ai/core':
+      '@xy-code/core':
         specifier: workspace:^
         version: link:../core
       zod:
         specifier: 4.3.6
         version: 4.3.6
     devDependencies:
-      '@moonshot-ai/kap-server':
-        specifier: workspace:^
-        version: link:../kap-server
-      '@moonshot-ai/testkit':
-        specifier: workspace:^
-        version: link:../testkit
       '@types/ws':
         specifier: ^8.18.0
         version: 8.18.1
+      '@xy-code/kap-server':
+        specifier: workspace:^
+        version: link:../kap-server
+      '@xy-code/testkit':
+        specifier: workspace:^
+        version: link:../testkit
       ulid:
         specifier: ^3.0.1
         version: 3.0.2
@@ -1340,7 +1340,7 @@ importers:
 
   packages/migration-legacy:
     dependencies:
-      '@moonshot-ai/agent-core-v2':
+      '@xy-code/agent-core-v2':
         specifier: workspace:^
         version: link:../agent-core-v2
       smol-toml:
@@ -1350,7 +1350,7 @@ importers:
         specifier: 4.3.6
         version: 4.3.6
     devDependencies:
-      '@moonshot-ai/testkit':
+      '@xy-code/testkit':
         specifier: workspace:^
         version: link:../testkit
 
@@ -1375,27 +1375,27 @@ importers:
       '@google/genai':
         specifier: ^1.49.0
         version: 1.49.0(@modelcontextprotocol/sdk@1.29.0(zod@4.3.6))
-      '@moonshot-ai/agent-core-v2':
-        specifier: workspace:^
-        version: link:../agent-core-v2
-      '@moonshot-ai/core':
-        specifier: workspace:^
-        version: link:../core
-      '@moonshot-ai/klient':
-        specifier: workspace:^
-        version: link:../klient
-      '@moonshot-ai/testkit':
-        specifier: workspace:^
-        version: link:../testkit
-      '@moonshot-ai/xy-code-oauth':
-        specifier: workspace:^
-        version: link:../oauth
-      '@moonshot-ai/xy-code-product':
-        specifier: workspace:^
-        version: link:../product
       '@types/yazl':
         specifier: ^2.4.6
         version: 2.4.6
+      '@xy-code/agent-core-v2':
+        specifier: workspace:^
+        version: link:../agent-core-v2
+      '@xy-code/core':
+        specifier: workspace:^
+        version: link:../core
+      '@xy-code/klient':
+        specifier: workspace:^
+        version: link:../klient
+      '@xy-code/testkit':
+        specifier: workspace:^
+        version: link:../testkit
+      '@xy-code/xy-code-oauth':
+        specifier: workspace:^
+        version: link:../oauth
+      '@xy-code/xy-code-product':
+        specifier: workspace:^
+        version: link:../product
       jimp:
         specifier: ^1.6.1
         version: 1.6.1
@@ -1412,12 +1412,12 @@ importers:
         specifier: 4.3.6
         version: 4.3.6
     devDependencies:
-      '@moonshot-ai/testkit':
-        specifier: workspace:^
-        version: link:../testkit
       '@types/proper-lockfile':
         specifier: ^4.1.4
         version: 4.1.4
+      '@xy-code/testkit':
+        specifier: workspace:^
+        version: link:../testkit
 
   packages/pi-tui:
     dependencies:
@@ -1440,10 +1440,10 @@ importers:
 
   packages/product:
     dependencies:
-      '@moonshot-ai/agent-core-v2':
+      '@xy-code/agent-core-v2':
         specifier: workspace:^
         version: link:../agent-core-v2
-      '@moonshot-ai/xy-code-oauth':
+      '@xy-code/xy-code-oauth':
         specifier: workspace:^
         version: link:../oauth
       semver:
@@ -1453,19 +1453,19 @@ importers:
         specifier: 4.3.6
         version: 4.3.6
     devDependencies:
-      '@moonshot-ai/testkit':
-        specifier: workspace:^
-        version: link:../testkit
       '@types/semver':
         specifier: ^7.7.0
         version: 7.7.1
+      '@xy-code/testkit':
+        specifier: workspace:^
+        version: link:../testkit
 
   packages/remote-control:
     dependencies:
-      '@moonshot-ai/agent-core-v2':
+      '@xy-code/agent-core-v2':
         specifier: workspace:^
         version: link:../agent-core-v2
-      '@moonshot-ai/xy-code-oauth':
+      '@xy-code/xy-code-oauth':
         specifier: workspace:^
         version: link:../oauth
       https-proxy-agent:
@@ -1475,22 +1475,22 @@ importers:
         specifier: ^8.18.0
         version: 8.20.0
     devDependencies:
-      '@moonshot-ai/testkit':
-        specifier: workspace:^
-        version: link:../testkit
       '@types/ws':
         specifier: ^8.18.0
         version: 8.18.1
+      '@xy-code/testkit':
+        specifier: workspace:^
+        version: link:../testkit
 
   packages/session-import:
     devDependencies:
-      '@moonshot-ai/testkit':
+      '@xy-code/testkit':
         specifier: workspace:^
         version: link:../testkit
 
   packages/telemetry:
     devDependencies:
-      '@moonshot-ai/testkit':
+      '@xy-code/testkit':
         specifier: workspace:^
         version: link:../testkit
 
@@ -1527,7 +1527,7 @@ importers:
 
   packages/tree-sitter-bash:
     devDependencies:
-      '@moonshot-ai/testkit':
+      '@xy-code/testkit':
         specifier: workspace:^
         version: link:../testkit
       tree-sitter-bash:
@@ -1539,12 +1539,12 @@ importers:
 
   packages/vite-preset:
     devDependencies:
-      '@moonshot-ai/testkit':
-        specifier: workspace:^
-        version: link:../testkit
       '@vitejs/plugin-vue':
         specifier: ^5.2.4
         version: 5.2.4(vite@6.4.6(@types/node@24.19.2)(jiti@2.6.1)(lightningcss@1.32.0)(tsx@4.21.0)(yaml@2.9.1))(vue@3.5.35(typescript@6.0.2))
+      '@xy-code/testkit':
+        specifier: workspace:^
+        version: link:../testkit
       typescript:
         specifier: 6.0.2
         version: 6.0.2
@@ -1563,25 +1563,25 @@ importers:
       '@agentclientprotocol/sdk':
         specifier: 1.5.0
         version: 1.5.0(zod@4.3.6)
-      '@moonshot-ai/pi-tui':
-        specifier: workspace:^
-        version: link:../../packages/pi-tui
-      '@moonshot-ai/testkit':
-        specifier: workspace:^
-        version: link:../../packages/testkit
       '@playwright/test':
         specifier: 1.63.0
         version: 1.63.0
+      '@xy-code/pi-tui':
+        specifier: workspace:^
+        version: link:../../packages/pi-tui
+      '@xy-code/testkit':
+        specifier: workspace:^
+        version: link:../../packages/testkit
       node-pty:
         specifier: ^1.1.0
         version: 1.1.0
 
   tests/scenarios:
     devDependencies:
-      '@moonshot-ai/kap-server':
+      '@xy-code/kap-server':
         specifier: workspace:^
         version: link:../../packages/kap-server
-      '@moonshot-ai/testkit':
+      '@xy-code/testkit':
         specifier: workspace:^
         version: link:../../packages/testkit
 

@@ -2,8 +2,8 @@ import { parse, postprocess, preprocess } from 'micromark';
 import { decodeURIComponentOrRaw, unescapeLinkDest, unescapeLinkText } from './linkCodec';
 import { ATTACHMENT_LINK_BASE, COMPOSER_LINK_SCHEME, QUOTE_LINK_BASE, classifyMentionHref, decodeQuoteAttrs, decodeSessionMention, decodeSkillMention, serializeAttachment, serializeMention, type AttachmentAttrs, type AttachmentKind, type MentionAttrs, type QuoteAttrs } from './wireCodec';
 import { BROWSER_REFERENCE_LINK_BASE, PASTED_TEXT_LINK_BASE, type BrowserReferenceAttrs, type PastedTextAttrs } from './wireCodec';
-import { isBrowserReferenceId } from '@moonshot-ai/app-core/browser-reference';
-import { SESSION_LINK_PREFIX, replaceWithSourceMap, trimSpans, type SourceMappedText, type TextReplacement } from '@moonshot-ai/app-core/lib';
+import { isBrowserReferenceId } from '@xy-code/app-core/browser-reference';
+import { SESSION_LINK_PREFIX, replaceWithSourceMap, trimSpans, type SourceMappedText, type TextReplacement } from '@xy-code/app-core/lib';
 const mentionLinkMicromarkOptions = {
   extensions: [
     {

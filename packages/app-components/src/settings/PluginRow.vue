@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Badge } from '@moonshot-ai/app-ui';
-import type { PluginViewModel } from '@moonshot-ai/app-client/composables';
+import { Badge } from '@xy-code/app-ui';
+import type { PluginViewModel } from '@xy-code/app-client/composables';
 import PluginActions from './PluginActions.vue';
 import PluginIcon from './PluginIcon.vue';
 import PluginStatus from './PluginStatus.vue';

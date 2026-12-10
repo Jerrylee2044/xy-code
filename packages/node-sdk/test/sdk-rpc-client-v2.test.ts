@@ -8,10 +8,10 @@ import {
   FileTokenStorage,
   resolveXYCodeOAuthRef,
   resolveKimiTokenStorageName,
-} from '@moonshot-ai/xy-code-oauth';
-import { createGitRepository, createGitWorktree, fakeMcpServer, normalize, removeDirectory, slashPathOf, type GitWorktreeLayout } from '@moonshot-ai/testkit/fixtures';
-import { createFakeModel, say } from '@moonshot-ai/testkit/model';
-import { createKimiServices, createModelCatalog, startModelCatalog } from '@moonshot-ai/testkit/services';
+} from '@xy-code/xy-code-oauth';
+import { createGitRepository, createGitWorktree, fakeMcpServer, normalize, removeDirectory, slashPathOf, type GitWorktreeLayout } from '@xy-code/testkit/fixtures';
+import { createFakeModel, say } from '@xy-code/testkit/model';
+import { createKimiServices, createModelCatalog, startModelCatalog } from '@xy-code/testkit/services';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
@@ -70,36 +70,36 @@ import {
   WorktreeErrors,
   APIProviderRateLimitError,
   APIStatusError,
-} from '@moonshot-ai/agent-core-v2';
+} from '@xy-code/agent-core-v2';
 
-import { ISessionMediaStore } from '@moonshot-ai/agent-core-v2/agent/media/sessionMediaStore';
-import { IAppendLogStore } from '@moonshot-ai/agent-core-v2/persistence/interface/appendLogStore';
-import { AGENT_WIRE_RECORD_KEY } from '@moonshot-ai/agent-core-v2/wire/record';
-import { CapabilityService } from '@moonshot-ai/agent-core-v2/app/capability/capabilityService';
-import { ISessionAgentProfileCatalog } from '@moonshot-ai/agent-core-v2/session/sessionAgentProfileCatalog/sessionAgentProfileCatalog';
-import { attachmentFileSource } from '@moonshot-ai/agent-core-v2/agent/tools/fileReadSource';
-import { HostFileSystem } from '@moonshot-ai/agent-core-v2/os/backends/node-local/hostFsService';
-import { encodeWorkDirKey } from '@moonshot-ai/agent-core-v2/_base/utils/workdir-slug';
-import { IProjectPersistence } from '@moonshot-ai/agent-core-v2/app/project/projectPersistence';
-import { HostProcessService } from '@moonshot-ai/agent-core-v2/os/backends/node-local/hostProcessService';
-import { FakeEnvironment } from '@moonshot-ai/agent-core-v2/environment/fakeEnvironment';
-import { RemoteEnvironmentProviderFactory } from '@moonshot-ai/agent-core-v2/remote';
+import { ISessionMediaStore } from '@xy-code/agent-core-v2/agent/media/sessionMediaStore';
+import { IAppendLogStore } from '@xy-code/agent-core-v2/persistence/interface/appendLogStore';
+import { AGENT_WIRE_RECORD_KEY } from '@xy-code/agent-core-v2/wire/record';
+import { CapabilityService } from '@xy-code/agent-core-v2/app/capability/capabilityService';
+import { ISessionAgentProfileCatalog } from '@xy-code/agent-core-v2/session/sessionAgentProfileCatalog/sessionAgentProfileCatalog';
+import { attachmentFileSource } from '@xy-code/agent-core-v2/agent/tools/fileReadSource';
+import { HostFileSystem } from '@xy-code/agent-core-v2/os/backends/node-local/hostFsService';
+import { encodeWorkDirKey } from '@xy-code/agent-core-v2/_base/utils/workdir-slug';
+import { IProjectPersistence } from '@xy-code/agent-core-v2/app/project/projectPersistence';
+import { HostProcessService } from '@xy-code/agent-core-v2/os/backends/node-local/hostProcessService';
+import { FakeEnvironment } from '@xy-code/agent-core-v2/environment/fakeEnvironment';
+import { RemoteEnvironmentProviderFactory } from '@xy-code/agent-core-v2/remote';
 
-import { McpOAuthService as McpOAuthServiceV2 } from '@moonshot-ai/agent-core-v2/mcpCore/oauth/service';
-import { TowerStore } from '@moonshot-ai/agent-core-v2/features/tower/protocol/store';
+import { McpOAuthService as McpOAuthServiceV2 } from '@xy-code/agent-core-v2/mcpCore/oauth/service';
+import { TowerStore } from '@xy-code/agent-core-v2/features/tower/protocol/store';
 
 import { TEST_IDENTITY } from './test-identity';
 import {
   resetModelsDevUpstreamForTest,
   setModelsDevUpstreamForTest,
-} from '@moonshot-ai/agent-core-v2/features/providerCatalog/config/modelsDevUpstream';
+} from '@xy-code/agent-core-v2/features/providerCatalog/config/modelsDevUpstream';
 import { recordingTelemetry, type TelemetryRecord } from './telemetry';
 
 const hostEnvProbe = vi.hoisted(() => ({ failWithMissingShell: false }));
 
-vi.mock('@moonshot-ai/agent-core-v2/_base/execEnv/environmentProbe', async (importOriginal) => {
+vi.mock('@xy-code/agent-core-v2/_base/execEnv/environmentProbe', async (importOriginal) => {
   const actual = await importOriginal<
-    typeof import('@moonshot-ai/agent-core-v2/_base/execEnv/environmentProbe')
+    typeof import('@xy-code/agent-core-v2/_base/execEnv/environmentProbe')
   >();
   return {
     ...actual,

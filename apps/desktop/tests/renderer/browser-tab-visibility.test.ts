@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { createApp, nextTick, ref } from 'vue';
 import { expect, it, vi } from 'vitest';
-import { panelDraftContextKey, usePanelTabs } from '@moonshot-ai/app-client/composables';
-import type { BrowserTabPayload } from '@moonshot-ai/app-client/panel';
+import { panelDraftContextKey, usePanelTabs } from '@xy-code/app-client/composables';
+import type { BrowserTabPayload } from '@xy-code/app-client/panel';
 import { showBrowserTab, openBrowserLinkTab } from '../../src/renderer/lib/browserTabVisibility';
 
 function panel() {

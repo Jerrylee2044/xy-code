@@ -1,5 +1,5 @@
 import { buildSkillSlashCommands, isUserActivatableSkill, skillSourceLabel } from '#/tui/commands/index';
-import type { SkillSummary } from '@moonshot-ai/xy-code-sdk';
+import type { SkillSummary } from '@xy-code/xy-code-sdk';
 import { describe, expect, it } from 'vitest';
 
 function skill(

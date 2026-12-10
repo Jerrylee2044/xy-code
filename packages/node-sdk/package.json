@@ -1,5 +1,5 @@
 {
-  "name": "@moonshot-ai/xy-code-sdk",
+  "name": "@xy-code/xy-code-sdk",
   "version": "0.25.0",
   "private": true,
   "description": "TypeScript SDK for the XY Code Agent",
@@ -73,12 +73,12 @@
   "devDependencies": {
     "@anthropic-ai/sdk": "^0.95.2",
     "@google/genai": "^1.49.0",
-    "@moonshot-ai/agent-core-v2": "workspace:^",
-    "@moonshot-ai/core": "workspace:^",
-    "@moonshot-ai/klient": "workspace:^",
-    "@moonshot-ai/testkit": "workspace:^",
-    "@moonshot-ai/xy-code-oauth": "workspace:^",
-    "@moonshot-ai/xy-code-product": "workspace:^",
+    "@xy-code/agent-core-v2": "workspace:^",
+    "@xy-code/core": "workspace:^",
+    "@xy-code/klient": "workspace:^",
+    "@xy-code/testkit": "workspace:^",
+    "@xy-code/xy-code-oauth": "workspace:^",
+    "@xy-code/xy-code-product": "workspace:^",
     "@types/yazl": "^2.4.6",
     "jimp": "^1.6.1",
     "openai": "^6.34.0"

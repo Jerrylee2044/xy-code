@@ -4,7 +4,7 @@ import {
   isVisibleToClient,
   type Scope,
   type VisibilityClientKind,
-} from '@moonshot-ai/agent-core-v2';
+} from '@xy-code/agent-core-v2';
 
 export async function loadWorkspaceVisibility(
   core: Scope,

@@ -1,21 +1,21 @@
-# @moonshot-ai/testkit
+# @xy-code/testkit
 
-Shared test infrastructure for this repository: a protocol-level fake model, fake Kimi managed services, a driver for the Kimi Agent Protocol (KAP), and the fixtures around them. The package depends on no `@moonshot-ai/*` package, so the tests of any package can use it. Code that needs a product package, such as the server, is passed in by the caller.
+Shared test infrastructure for this repository: a protocol-level fake model, fake Kimi managed services, a driver for the Kimi Agent Protocol (KAP), and the fixtures around them. The package depends on no `@xy-code/*` package, so the tests of any package can use it. Code that needs a product package, such as the server, is passed in by the caller.
 
 | Import | What it provides |
 |---|---|
-| `@moonshot-ai/testkit/model` | the fake model, the step DSL, tool-call builders, and the provider config that points the product at the fake model |
-| `@moonshot-ai/testkit/services` | fake Kimi managed services: session titles, feedback with signed uploads, client configs and the plugin marketplace with its archives, scripted and recorded like the fake model; a fake HTTP CONNECT proxy and a fake models.dev-format model catalog |
-| `@moonshot-ai/testkit/kap` | `startKap`: an in-process KAP server backed by the fake model; `KapProcess`: the CLI's `web --json` server in a child process; `KapClient`: the session operations both of them share, with REST and WebSocket clients and a turn reducer |
-| `@moonshot-ai/testkit/fixtures` | a loopback browser site with server-side save/upload records, temporary homes, a `config.toml` writer, git repositories with a linked worktree, environment isolation, the network guard, child processes that stay offline, the CLI command and environment, repository paths, directory snapshots, waits, timeouts, media samples, normalizers, zip archives, and fake MCP servers over stdio, streamable HTTP and SSE, and an Electron preload that stands in for the system browser |
-| `@moonshot-ai/testkit/contract` | a field-per-line summary of OpenAPI and AsyncAPI documents, a check that lists contract changes as breaking, non-breaking or unclassified, and a digest that ignores wording, for pinning an API level |
-| `@moonshot-ai/testkit/vitest` | fixture definitions for `test.extend` and the network guard hooks |
-| `@moonshot-ai/testkit/vitest/preset` | `useIsolatedTestProcess` and `useNetworkGuard` alone, for setup files: every test file runs its setup, so this entry leaves out the KAP harness and the fake model |
-| `@moonshot-ai/testkit/vitest/timers` | `nextTimeout(ms)`, which resolves once the code under test schedules a `setTimeout` of exactly that delay, so a test on fake timers advances the clock only after the timer it means to fire exists; `holdTimeout(ms)`, which keeps that one timer from running until the test fires it and leaves every other timer real, for tests that also use real `fetch` |
+| `@xy-code/testkit/model` | the fake model, the step DSL, tool-call builders, and the provider config that points the product at the fake model |
+| `@xy-code/testkit/services` | fake Kimi managed services: session titles, feedback with signed uploads, client configs and the plugin marketplace with its archives, scripted and recorded like the fake model; a fake HTTP CONNECT proxy and a fake models.dev-format model catalog |
+| `@xy-code/testkit/kap` | `startKap`: an in-process KAP server backed by the fake model; `KapProcess`: the CLI's `web --json` server in a child process; `KapClient`: the session operations both of them share, with REST and WebSocket clients and a turn reducer |
+| `@xy-code/testkit/fixtures` | a loopback browser site with server-side save/upload records, temporary homes, a `config.toml` writer, git repositories with a linked worktree, environment isolation, the network guard, child processes that stay offline, the CLI command and environment, repository paths, directory snapshots, waits, timeouts, media samples, normalizers, zip archives, and fake MCP servers over stdio, streamable HTTP and SSE, and an Electron preload that stands in for the system browser |
+| `@xy-code/testkit/contract` | a field-per-line summary of OpenAPI and AsyncAPI documents, a check that lists contract changes as breaking, non-breaking or unclassified, and a digest that ignores wording, for pinning an API level |
+| `@xy-code/testkit/vitest` | fixture definitions for `test.extend` and the network guard hooks |
+| `@xy-code/testkit/vitest/preset` | `useIsolatedTestProcess` and `useNetworkGuard` alone, for setup files: every test file runs its setup, so this entry leaves out the KAP harness and the fake model |
+| `@xy-code/testkit/vitest/timers` | `nextTimeout(ms)`, which resolves once the code under test schedules a `setTimeout` of exactly that delay, so a test on fake timers advances the clock only after the timer it means to fire exists; `holdTimeout(ms)`, which keeps that one timer from running until the test fires it and leaves every other timer real, for tests that also use real `fetch` |
 
 ## Writing a test
 
-This is a private workspace package. When adopting it in another package, add `"@moonshot-ai/testkit": "workspace:^"` to that package's `devDependencies` and run `pnpm install` at the repository root. Choose a guide by what the test needs to observe.
+This is a private workspace package. When adopting it in another package, add `"@xy-code/testkit": "workspace:^"` to that package's `devDependencies` and run `pnpm install` at the repository root. Choose a guide by what the test needs to observe.
 
 | What you want to test | Guide |
 |---|---|
@@ -38,9 +38,9 @@ pnpm exec vitest run --reporter=agent packages/testkit tests/scenarios
 ## A scenario test
 
 ```ts
-import { createServerLogger, startServer, type RunningServer } from '@moonshot-ai/kap-server';
-import { bash, say } from '@moonshot-ai/testkit/model';
-import { kapFixtures, type KapFixtures } from '@moonshot-ai/testkit/vitest';
+import { createServerLogger, startServer, type RunningServer } from '@xy-code/kap-server';
+import { bash, say } from '@xy-code/testkit/model';
+import { kapFixtures, type KapFixtures } from '@xy-code/testkit/vitest';
 import { test as base, expect } from 'vitest';
 
 const test = base.extend<KapFixtures<RunningServer>>(kapFixtures({ startServer, createServerLogger, config: { defaultPermissionMode: 'yolo' } }));
@@ -193,7 +193,7 @@ For OpenAI chat completions, `request.texts('system')` returns the individual sy
 - Session titles: `services.title('A title', serviceError(503, 'unavailable'))` queues replies for `POST …/tools` `chat_title` calls, in order. A signed-in product asks after a turn: the CLI after each finished turn until a title arrives, Desktop and Web once after the first turn of a session, `kimi acp` never. Script a reply for each request the product will make, or turn `auto_session_title` off in its config.
 - Feedback: `POST …/feedback` returns ids from 1, `…/feedback/update` and `…/feedback/upload_url` answer 409 for an id the services did not hand out, and the upload URL points at `services.origin`. Storage rejects an `Authorization` header or a method other than the signed one (`services.uploadMethod('POST')` changes it). `services.feedback()` lists each submission with its updates, uploads, stored bytes and completion.
 - Client and resource configs: `services.clientConfig('survey_popup', config)` and `services.resourceConfig(name, config)` answer `POST …/client_configs` and `POST …/resource_configs` for the `name` in the request body with `{ name, config }`, on every request until a later call replaces the reply. `serviceError(500)` in place of the config answers with that status. A name with no reply gets 404, the same answer `kimiServiceStubs()` gives the CLI.
-- Plugin marketplace: `services.pluginMarketplace(catalog)` answers `GET …/plugins/marketplace` with that catalog on every request; the latest call wins, and `serviceError(503)` in its place answers with that status. With nothing scripted the catalog answers 404, so a product that loads it in the background stays offline. `services.pluginArchive('demo-1.0.0.zip', zipArchive({ 'kimi.plugin.json': manifest }))` hosts a plugin archive and returns its `url`, `sha256` and `size` to put in a catalog entry. `{ requireToken: true }` answers 401 to a download without an `Authorization` header. `zipArchive` comes from `@moonshot-ai/testkit/fixtures`.
+- Plugin marketplace: `services.pluginMarketplace(catalog)` answers `GET …/plugins/marketplace` with that catalog on every request; the latest call wins, and `serviceError(503)` in its place answers with that status. With nothing scripted the catalog answers 404, so a product that loads it in the background stays offline. `services.pluginArchive('demo-1.0.0.zip', zipArchive({ 'kimi.plugin.json': manifest }))` hosts a plugin archive and returns its `url`, `sha256` and `size` to put in a catalog entry. `{ requireToken: true }` answers 401 to a download without an `Authorization` header. `zipArchive` comes from `@xy-code/testkit/fixtures`.
 - `services.holdNext('title' | 'storage' | …)` holds the next request to that endpoint; `hold.reached()` resolves with the request and `hold.release()` lets it answer. A request whose client gives up while held is dropped. `hold.settled()` resolves with `'released'` or `'abandoned'` once the hold ends either way.
 - `services.requests(endpoint?)` lists every request with its path, headers, `authorization`, the `accessToken` it carried (the bearer token, or the `x-api-key` header of a request without `authorization`) and parsed JSON. Once tokens count, a wrong bearer token gets 401, as described under Tokens. Client and resource configs also answer a request with no token, which the product sends before sign-in and for some configs after it.
 - `await services.reset()` releases held requests and waits until each one is answered as the earlier test scripted it. Then it forgets every scripted reply, hosted archive, hold, recorded request and feedback submission, so the next test starts from a blank service at the same address. It also forgets sign-ins and goes back to the token it started with. Feedback, upload and device codes and token pairs keep counting, so a late request from before the reset cannot reach a newer record. `useKimiServices()` calls `verify()` and then `reset()` after every test.

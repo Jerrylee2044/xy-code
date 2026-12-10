@@ -1,15 +1,15 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
 import { Command } from 'commander';
-import { createModelCatalog, serviceError, type ModelCatalog, type ServiceFailure } from '@moonshot-ai/testkit/services';
-import type { KimiConfig, KimiHarness } from '@moonshot-ai/xy-code-sdk';
+import { createModelCatalog, serviceError, type ModelCatalog, type ServiceFailure } from '@xy-code/testkit/services';
+import type { KimiConfig, KimiHarness } from '@xy-code/xy-code-sdk';
 import { mkdtemp } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
   resetModelsDevUpstreamForTest,
   setModelsDevUpstreamForTest,
-} from '@moonshot-ai/agent-core-v2/features/providerCatalog/config/modelsDevUpstream';
-import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
+} from '@xy-code/agent-core-v2/features/providerCatalog/config/modelsDevUpstream';
+import { removeDirectory } from '@xy-code/testkit/fixtures';
 
 import {
   handleCatalogAdd,
@@ -26,8 +26,8 @@ const harnessRouting = vi.hoisted(() => ({
   harness: undefined as unknown,
 }));
 
-vi.mock('@moonshot-ai/xy-code-sdk', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/xy-code-sdk')>();
+vi.mock('@xy-code/xy-code-sdk', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@xy-code/xy-code-sdk')>();
   return {
     ...actual,
     createKimiHarness: (...args: unknown[]) => {
@@ -182,8 +182,8 @@ beforeEach(() => {
 const registryHarnesses: KimiHarness[] = [];
 
 async function makeRegistryHarness(initial: KimiConfig) {
-  const { createKimiHarness } = await vi.importActual<typeof import('@moonshot-ai/xy-code-sdk')>(
-    '@moonshot-ai/xy-code-sdk',
+  const { createKimiHarness } = await vi.importActual<typeof import('@xy-code/xy-code-sdk')>(
+    '@xy-code/xy-code-sdk',
   );
   const homeDir = await mkdtemp(join(tmpdir(), 'registry-cli-'));
   const harness = createKimiHarness({

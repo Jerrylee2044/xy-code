@@ -1,5 +1,5 @@
 import { browserAnnotationViewBounds } from './browser-annotations';
-import { browserCaptureBindingId } from '@moonshot-ai/app-core/browser-reference';
+import { browserCaptureBindingId } from '@xy-code/app-core/browser-reference';
 import { app, WebContentsView } from 'electron';
 import type { Rectangle, WebContents } from 'electron';
 import type { MainWindow } from '../window/main-window';

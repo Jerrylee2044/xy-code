@@ -1,5 +1,5 @@
 {
-  "name": "@moonshot-ai/vis-server",
+  "name": "@xy-code/vis-server",
   "version": "0.1.1",
   "private": true,
   "license": "MIT",
@@ -29,13 +29,13 @@
   },
   "dependencies": {
     "@hono/node-server": "^1.13.7",
-    "@moonshot-ai/agent-core-v2": "workspace:^",
-    "@moonshot-ai/core": "workspace:^",
+    "@xy-code/agent-core-v2": "workspace:^",
+    "@xy-code/core": "workspace:^",
     "hono": "^4.7.7",
     "yauzl": "^3.3.0"
   },
   "devDependencies": {
-    "@moonshot-ai/testkit": "workspace:^",
+    "@xy-code/testkit": "workspace:^",
     "@types/yauzl": "^2.10.3",
     "@types/yazl": "^2.4.6",
     "tsx": "^4.21.0",

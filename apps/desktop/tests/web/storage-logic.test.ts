@@ -27,7 +27,7 @@ import {
   safeRemove,
   safeSetJson,
   safeSetString,
-} from '@moonshot-ai/app-core/lib';
+} from '@xy-code/app-core/lib';
 
 function createMemoryStorage(): Storage {
   const data = new Map<string, string>();

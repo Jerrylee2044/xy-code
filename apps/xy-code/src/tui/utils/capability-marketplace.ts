@@ -1,4 +1,4 @@
-import type { CapabilityStatus, PluginSummary } from '@moonshot-ai/xy-code-sdk';
+import type { CapabilityStatus, PluginSummary } from '@xy-code/xy-code-sdk';
 
 import type { PluginMarketplaceEntry } from '#/utils/plugin-marketplace';
 

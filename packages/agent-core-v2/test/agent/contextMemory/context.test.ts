@@ -1,6 +1,6 @@
-import type { Message, ToolCall } from '@moonshot-ai/core/llm/message';
+import type { Message, ToolCall } from '@xy-code/core/llm/message';
 import { appendContext } from './stubs';
-import { say } from '@moonshot-ai/testkit/model';
+import { say } from '@xy-code/testkit/model';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { estimateTokens, estimateTokensForMessages } from '#/features/tokenCounting/session/tokens';

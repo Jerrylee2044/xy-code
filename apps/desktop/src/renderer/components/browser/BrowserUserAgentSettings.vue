@@ -13,8 +13,8 @@ import {
   SegmentedControl,
   Textarea,
   menuNavigationIndex,
-} from '@moonshot-ai/app-ui';
-import { copyTextToClipboard } from '@moonshot-ai/app-core/lib';
+} from '@xy-code/app-ui';
+import { copyTextToClipboard } from '@xy-code/app-core/lib';
 import type { BrowserDataSnapshot, BrowserPreferencesPatch } from '../../../shared/browser-data';
 import {
   BROWSER_USER_AGENT_MAX,
@@ -473,7 +473,7 @@ onBeforeUnmount(() => closePresetMenu());
   </div>
 </template>
 
-<style scoped src="@moonshot-ai/app-components/settings-common.css"></style>
+<style scoped src="@xy-code/app-components/settings-common.css"></style>
 
 <style scoped>
 .bua-group {

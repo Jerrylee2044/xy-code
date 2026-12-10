@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Button, Icon, Input, Tooltip } from '@moonshot-ai/app-ui';
+import { Button, Icon, Input, Tooltip } from '@xy-code/app-ui';
 
 const props = defineProps<{ editable: boolean }>();
 const id = defineModel<string>({ required: true });

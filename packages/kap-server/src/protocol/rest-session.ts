@@ -1,12 +1,12 @@
 import { z } from 'zod';
 
-import { isoDateTimeSchema } from '@moonshot-ai/agent-core-v2/_base/utils/isoDateTime';
+import { isoDateTimeSchema } from '@xy-code/agent-core-v2/_base/utils/isoDateTime';
 import {
   sessionAgentConfigPartialSchema,
   sessionWarningSchema,
   sessionWarningsResponseSchema,
   updateSessionProfileRequestSchema as engineUpdateSessionProfileRequestSchema,
-} from '@moonshot-ai/agent-core-v2/app/sessionLegacy/sessionProtocol';
+} from '@xy-code/agent-core-v2/app/sessionLegacy/sessionProtocol';
 
 import { ErrorCode } from './error-codes';
 import { pendingInteractionSchema } from './interaction';
@@ -24,7 +24,7 @@ export { sessionWarningSchema, sessionWarningsResponseSchema };
 export type {
   SessionWarning,
   SessionWarningsResponse,
-} from '@moonshot-ai/agent-core-v2/app/sessionLegacy/sessionProtocol';
+} from '@xy-code/agent-core-v2/app/sessionLegacy/sessionProtocol';
 
 export const updateSessionProfileRequestSchema = engineUpdateSessionProfileRequestSchema.extend({
   agent_config: sessionAgentConfigPartialSchema

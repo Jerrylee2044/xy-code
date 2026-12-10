@@ -4,7 +4,7 @@ import type {
   ToolCall,
   ContextMessage,
   PromptOrigin,
-} from '@moonshot-ai/xy-code-sdk';
+} from '@xy-code/xy-code-sdk';
 
 import {
   buildExportMarkdown,

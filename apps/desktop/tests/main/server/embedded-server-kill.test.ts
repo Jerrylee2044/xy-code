@@ -2,10 +2,10 @@ import { mkdir, mkdtemp, readFile, readdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, it, vi } from 'vitest';
-import { createServerLogger } from '@moonshot-ai/kap-server';
-import { removeDirectory, until, writeKimiConfig } from '@moonshot-ai/testkit/fixtures';
-import { KapClient } from '@moonshot-ai/testkit/kap';
-import { bash, fakeModelConfig, say, startFakeModel } from '@moonshot-ai/testkit/model';
+import { createServerLogger } from '@xy-code/kap-server';
+import { removeDirectory, until, writeKimiConfig } from '@xy-code/testkit/fixtures';
+import { KapClient } from '@xy-code/testkit/kap';
+import { bash, fakeModelConfig, say, startFakeModel } from '@xy-code/testkit/model';
 
 vi.mock('electron', () => ({
   app: { getVersion: () => '1.2.3' },

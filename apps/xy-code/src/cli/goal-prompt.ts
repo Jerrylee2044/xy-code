@@ -1,4 +1,4 @@
-import type { GoalSnapshot } from '@moonshot-ai/xy-code-sdk';
+import type { GoalSnapshot } from '@xy-code/xy-code-sdk';
 
 import { parseGoalCommand } from '#/tui/commands/index';
 

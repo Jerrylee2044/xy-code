@@ -1,6 +1,6 @@
 ---
-'@moonshot-ai/agent-core-v2': patch
-'@moonshot-ai/xy-code': patch
+'@xy-code/agent-core-v2': patch
+'@xy-code/xy-code': patch
 'xy-code-app': patch
 ---
 

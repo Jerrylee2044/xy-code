@@ -2,19 +2,19 @@
 import { computed, nextTick, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import './lib/anchored-menu.css';
-import type { Session } from '@moonshot-ai/app-core/client/types';
-import { copyTextToClipboard, isWorktreeSession, sessionLink, sessionLinksSupported } from '@moonshot-ai/app-core/lib';
-import { Badge, Icon, IconButton, Menu, MenuItem, Spinner, StatusDot, Tooltip, useImeComposition } from '@moonshot-ai/app-ui';
-import { applySessionEmoji, splitSessionEmoji } from '@moonshot-ai/app-core/lib';
+import type { Session } from '@xy-code/app-core/client/types';
+import { copyTextToClipboard, isWorktreeSession, sessionLink, sessionLinksSupported } from '@xy-code/app-core/lib';
+import { Badge, Icon, IconButton, Menu, MenuItem, Spinner, StatusDot, Tooltip, useImeComposition } from '@xy-code/app-ui';
+import { applySessionEmoji, splitSessionEmoji } from '@xy-code/app-core/lib';
 import SessionEmojiPicker from './SessionEmojiPicker.vue';
 import WorkspaceIcon from './WorkspaceIcon.vue';
 import SessionHoverCard from './worktree/SessionHoverCard.vue';
 import SessionWorktreeIcon from './worktree/SessionWorktreeIcon.vue';
 import { useSessionHoverCard } from './sidebar/useSessionHoverCard';
-import { track } from '@moonshot-ai/app-client/contracts';
-import { configStore, sessionsStore, sessionViewsStore } from '@moonshot-ai/app-client/stores';
-import { useSidebarTabs } from '@moonshot-ai/app-core/composables';
-import { sessionDisplayStatus } from '@moonshot-ai/app-core/lib';
+import { track } from '@xy-code/app-client/contracts';
+import { configStore, sessionsStore, sessionViewsStore } from '@xy-code/app-client/stores';
+import { useSidebarTabs } from '@xy-code/app-core/composables';
+import { sessionDisplayStatus } from '@xy-code/app-core/lib';
 
 const { t } = useI18n();
 

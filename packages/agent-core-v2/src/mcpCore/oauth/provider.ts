@@ -11,7 +11,7 @@ import {
   type OAuthClientMetadata,
   type OAuthTokens,
 } from '@modelcontextprotocol/sdk/shared/auth.js';
-import { OAuthTokenTransaction } from '@moonshot-ai/xy-code-oauth';
+import { OAuthTokenTransaction } from '@xy-code/xy-code-oauth';
 
 import { BugIndicatingError } from '#/errors';
 

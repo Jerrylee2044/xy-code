@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { AppProvider } from '@moonshot-ai/app-core/api';
-import { providerModelRows } from '@moonshot-ai/app-core/lib';
-import { useKimiWebClient } from '@moonshot-ai/app-client/client';
-import { Badge, Button, Icon, IconButton } from '@moonshot-ai/app-ui';
+import type { AppProvider } from '@xy-code/app-core/api';
+import { providerModelRows } from '@xy-code/app-core/lib';
+import { useKimiWebClient } from '@xy-code/app-client/client';
+import { Badge, Button, Icon, IconButton } from '@xy-code/app-ui';
 import ProviderBrandIcon from './ProviderBrandIcon.vue';
 
 const props = defineProps<{

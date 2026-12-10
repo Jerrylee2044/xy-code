@@ -1,4 +1,4 @@
-import type { LlmModelSpec, ModelCapability as CoreModelCapability } from '@moonshot-ai/core/llm/request';
+import type { LlmModelSpec, ModelCapability as CoreModelCapability } from '@xy-code/core/llm/request';
 
 export interface ModelCapability {
   readonly image_in: boolean;

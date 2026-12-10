@@ -1,5 +1,5 @@
-import type { Terminal } from '@moonshot-ai/pi-tui';
-import type { BackgroundTaskInfo, BackgroundTaskStatus } from '@moonshot-ai/xy-code-sdk';
+import type { Terminal } from '@xy-code/pi-tui';
+import type { BackgroundTaskInfo, BackgroundTaskStatus } from '@xy-code/xy-code-sdk';
 
 import { currentTheme } from '#/tui/theme';
 import { sanitizeShellOutput } from '#/tui/utils/shell-output';

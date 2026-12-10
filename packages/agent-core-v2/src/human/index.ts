@@ -1,13 +1,13 @@
 export * from './message';
-export * from '@moonshot-ai/core/llm/protocol/errors';
-export * from '@moonshot-ai/core/llm/protocol/rules/status';
-export * from '@moonshot-ai/core/llm/protocol/rules/tool-call-ids';
-export * from '@moonshot-ai/core/llm/protocol/kit/http';
-export * from '@moonshot-ai/core/llm/thinking';
-export * from '@moonshot-ai/core/llm/request';
-export * from '@moonshot-ai/core/llm/response';
-export * from '@moonshot-ai/core/llm/stream';
-export * from '@moonshot-ai/core/llm/usage';
+export * from '@xy-code/core/llm/protocol/errors';
+export * from '@xy-code/core/llm/protocol/rules/status';
+export * from '@xy-code/core/llm/protocol/rules/tool-call-ids';
+export * from '@xy-code/core/llm/protocol/kit/http';
+export * from '@xy-code/core/llm/thinking';
+export * from '@xy-code/core/llm/request';
+export * from '@xy-code/core/llm/response';
+export * from '@xy-code/core/llm/stream';
+export * from '@xy-code/core/llm/usage';
 export {
   defineProtocol,
   type DecodeSink,
@@ -18,35 +18,35 @@ export {
   type ProtocolDefinition,
   type ProtocolPatch,
   type ProtocolReply,
-} from '@moonshot-ai/core/llm/protocol/protocol';
-export * from '@moonshot-ai/core/llm/protocol/pattern';
-export * from '@moonshot-ai/core/llm/protocol/patterns';
+} from '@xy-code/core/llm/protocol/protocol';
+export * from '@xy-code/core/llm/protocol/pattern';
+export * from '@xy-code/core/llm/protocol/patterns';
 export * from './media';
-export * from '@moonshot-ai/core/llm/policy/settle';
-export * from '@moonshot-ai/core/llm/policy/credentials';
-export * from '@moonshot-ai/core/llm/builtin/protocol/openai/contract';
-export * from '@moonshot-ai/core/llm/builtin/protocol/openai/capability';
-export * from '@moonshot-ai/core/llm/builtin/protocol/openai/extra-params';
-export { openAIProtocol } from '@moonshot-ai/core/llm/builtin/protocol/openai/index';
-export * from '@moonshot-ai/core/llm/builtin/protocol/openai-responses/contract';
-export * from '@moonshot-ai/core/llm/builtin/protocol/openai-responses/capability';
-export * from '@moonshot-ai/core/llm/builtin/protocol/openai-responses/extra-params';
-export { openAIResponsesProtocol } from '@moonshot-ai/core/llm/builtin/protocol/openai-responses/index';
-export * from '@moonshot-ai/core/llm/builtin/protocol/google-genai/contract';
-export * from '@moonshot-ai/core/llm/builtin/protocol/google-genai/capability';
-export * from '@moonshot-ai/core/llm/builtin/protocol/google-genai/extra-params';
-export { googleGenAIProtocol } from '@moonshot-ai/core/llm/builtin/protocol/google-genai/index';
-export * from '@moonshot-ai/core/llm/builtin/protocol/anthropic/contract';
-export * from '@moonshot-ai/core/llm/builtin/protocol/anthropic/capability';
-export * from '@moonshot-ai/core/llm/builtin/protocol/anthropic/extra-params';
-export * from '@moonshot-ai/core/llm/builtin/protocol/anthropic/legalize';
-export { anthropicProtocol } from '@moonshot-ai/core/llm/builtin/protocol/anthropic/index';
-export * from '@moonshot-ai/core/llm/builtin/protocol/tool-call-id';
-export * from '@moonshot-ai/core/llm/builtin/protocol/tool-result-text';
+export * from '@xy-code/core/llm/policy/settle';
+export * from '@xy-code/core/llm/policy/credentials';
+export * from '@xy-code/core/llm/builtin/protocol/openai/contract';
+export * from '@xy-code/core/llm/builtin/protocol/openai/capability';
+export * from '@xy-code/core/llm/builtin/protocol/openai/extra-params';
+export { openAIProtocol } from '@xy-code/core/llm/builtin/protocol/openai/index';
+export * from '@xy-code/core/llm/builtin/protocol/openai-responses/contract';
+export * from '@xy-code/core/llm/builtin/protocol/openai-responses/capability';
+export * from '@xy-code/core/llm/builtin/protocol/openai-responses/extra-params';
+export { openAIResponsesProtocol } from '@xy-code/core/llm/builtin/protocol/openai-responses/index';
+export * from '@xy-code/core/llm/builtin/protocol/google-genai/contract';
+export * from '@xy-code/core/llm/builtin/protocol/google-genai/capability';
+export * from '@xy-code/core/llm/builtin/protocol/google-genai/extra-params';
+export { googleGenAIProtocol } from '@xy-code/core/llm/builtin/protocol/google-genai/index';
+export * from '@xy-code/core/llm/builtin/protocol/anthropic/contract';
+export * from '@xy-code/core/llm/builtin/protocol/anthropic/capability';
+export * from '@xy-code/core/llm/builtin/protocol/anthropic/extra-params';
+export * from '@xy-code/core/llm/builtin/protocol/anthropic/legalize';
+export { anthropicProtocol } from '@xy-code/core/llm/builtin/protocol/anthropic/index';
+export * from '@xy-code/core/llm/builtin/protocol/tool-call-id';
+export * from '@xy-code/core/llm/builtin/protocol/tool-result-text';
 export * from './provider-catalog/catalog';
-export * from '@moonshot-ai/core/llm/builtin/provider/kimi/index';
-export * from '@moonshot-ai/core/llm/builtin/provider/kimi/errors';
-export * from '@moonshot-ai/core/llm/builtin/provider/kimi/schema';
+export * from '@xy-code/core/llm/builtin/provider/kimi/index';
+export * from '@xy-code/core/llm/builtin/provider/kimi/errors';
+export * from '@xy-code/core/llm/builtin/provider/kimi/schema';
 export * from './credentials';
 export {
   renderToolResultForModel,
@@ -56,8 +56,8 @@ export {
   type SystemMessageAttributes,
   type ToolMessageAttributes,
   type UserMessageAttributes,
-} from '@moonshot-ai/core/llm/message';
-export * from '@moonshot-ai/core/llm/context-usage';
+} from '@xy-code/core/llm/message';
+export * from '@xy-code/core/llm/context-usage';
 export * from './interaction/interaction';
 export * from './interaction/machine';
 export * from './interaction/facade';

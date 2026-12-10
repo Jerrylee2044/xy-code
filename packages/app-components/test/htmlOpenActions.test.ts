@@ -1,14 +1,14 @@
 // @vitest-environment jsdom
 import { createApp, h, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { OpenWithDefaultAppKey } from '@moonshot-ai/app-client/contracts';
-import { OpenHtmlFileInPanelKey } from '@moonshot-ai/app-core/contracts';
+import { createKimiI18n } from '@xy-code/app-i18n';
+import { OpenWithDefaultAppKey } from '@xy-code/app-client/contracts';
+import { OpenHtmlFileInPanelKey } from '@xy-code/app-core/contracts';
 import HtmlOpenActions from '../src/HtmlOpenActions.vue';
 
 const warnings = vi.hoisted(() => ({ pushWarning: vi.fn() }));
 const workspaces = vi.hoisted(() => ({ isLocalWorkspace: true }));
-vi.mock('@moonshot-ai/app-client/stores', () => ({
+vi.mock('@xy-code/app-client/stores', () => ({
   useWarningsStore: () => warnings,
   workspacesStore: () => workspaces,
 }));

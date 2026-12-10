@@ -10,7 +10,7 @@ import type {
   SessionActivityCause,
   SessionActivityChangedEvent,
   SessionActivityState,
-} from '@moonshot-ai/agent-core-v2';
+} from '@xy-code/agent-core-v2';
 import {
   CoreLoopEvent,
   Error2,
@@ -45,15 +45,15 @@ import {
   MAIN_AGENT_ID,
   interactions,
   makeAgentScopeContext,
-} from '@moonshot-ai/agent-core-v2';
-import type { Event2Class } from '@moonshot-ai/agent-core-v2/app/event/event2';
+} from '@xy-code/agent-core-v2';
+import type { Event2Class } from '@xy-code/agent-core-v2/app/event/event2';
 import {
   AgentEventBusView,
   EventBusService,
-} from '@moonshot-ai/agent-core-v2/app/event/eventBusService';
-import type { AgentActivitySnapshot } from '@moonshot-ai/agent-core-v2/agent/loop/loop';
-import { TaskStarted, TaskTerminatedNotice } from '@moonshot-ai/agent-core-v2/agent/task/taskOps';
-import type { AgentTaskInfo } from '@moonshot-ai/agent-core-v2/agent/task/types';
+} from '@xy-code/agent-core-v2/app/event/eventBusService';
+import type { AgentActivitySnapshot } from '@xy-code/agent-core-v2/agent/loop/loop';
+import { TaskStarted, TaskTerminatedNotice } from '@xy-code/agent-core-v2/agent/task/taskOps';
+import type { AgentTaskInfo } from '@xy-code/agent-core-v2/agent/task/types';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { ConversationTurn } from '../src/protocol/conversation';
@@ -75,7 +75,7 @@ import {
   SessionEventBroadcaster,
 } from '../src/transport/ws/v1/sessionEventBroadcaster';
 import { CONTEXT_FRAME_INTERVAL_MS } from '../src/transport/ws/v1/sessionAgentFeed';
-import { IProviderCatalogService } from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
+import { IProviderCatalogService } from '@xy-code/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
 
 type FakeBusEvent = { type: string };
 

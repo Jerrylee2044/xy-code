@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { StatusDot, Tooltip } from '@moonshot-ai/app-ui';
-import type { OpenMediaRequest } from '@moonshot-ai/app-core/client/types';
+import { StatusDot, Tooltip } from '@xy-code/app-ui';
+import type { OpenMediaRequest } from '@xy-code/app-core/client/types';
 import { useBrowserReceipt } from '../browserReceipts';
 
 const props = defineProps<{ sessionId: string; receiptId: string; variant: 'row' | 'frame'; label: string; live?: boolean }>();

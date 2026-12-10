@@ -1,4 +1,4 @@
-import { exitPlanMode, say, writePlan } from '@moonshot-ai/testkit/model';
+import { exitPlanMode, say, writePlan } from '@xy-code/testkit/model';
 
 import { expect, scenario } from '../../support/scenario';
 

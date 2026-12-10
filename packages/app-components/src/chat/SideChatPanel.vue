@@ -1,6 +1,6 @@
 <script lang="ts">
 import { reactive } from 'vue';
-import type { ScrollSnapshot } from '@moonshot-ai/app-core/lib';
+import type { ScrollSnapshot } from '@xy-code/app-core/lib';
 
 const sideChatInflight = reactive(new Set<string>());
 const sideChatScrollSnapshots = new Map<string, ScrollSnapshot>();
@@ -12,17 +12,17 @@ import { useI18n } from 'vue-i18n';
 import ChatPane from './ChatPane.vue';
 import Composer from '../composer/Composer.vue';
 import JumpToBottomPill from './JumpToBottomPill.vue';
-import { EmptyState, Icon } from '@moonshot-ai/app-ui';
-import { sideChatDrafts } from '@moonshot-ai/app-client/client';
-import { persistComposerDraftSnapshot } from '@moonshot-ai/app-client/lib';
-import { useEscInterrupt, usePanelScroll } from '@moonshot-ai/app-client/composables';
-import { draftAttachmentsStorageKey, draftStorageKey, safeGetJson, safeGetString, type TranscriptLayout } from '@moonshot-ai/app-core/lib';
-import { FetchTurnFileChangesKey } from '@moonshot-ai/app-client/contracts';
-import { PinScrollKey } from '@moonshot-ai/app-core/contracts';
-import type { ChatTurn, OpenMediaRequest } from '@moonshot-ai/app-core/client/types';
-import type { PromptAttachment, SideChatTurnError } from '@moonshot-ai/app-client/client';
-import type { ComposerDocumentSnapshot } from '@moonshot-ai/app-composer/model';
-import type { AttachmentEntry } from '@moonshot-ai/app-composer/features/attachment';
+import { EmptyState, Icon } from '@xy-code/app-ui';
+import { sideChatDrafts } from '@xy-code/app-client/client';
+import { persistComposerDraftSnapshot } from '@xy-code/app-client/lib';
+import { useEscInterrupt, usePanelScroll } from '@xy-code/app-client/composables';
+import { draftAttachmentsStorageKey, draftStorageKey, safeGetJson, safeGetString, type TranscriptLayout } from '@xy-code/app-core/lib';
+import { FetchTurnFileChangesKey } from '@xy-code/app-client/contracts';
+import { PinScrollKey } from '@xy-code/app-core/contracts';
+import type { ChatTurn, OpenMediaRequest } from '@xy-code/app-core/client/types';
+import type { PromptAttachment, SideChatTurnError } from '@xy-code/app-client/client';
+import type { ComposerDocumentSnapshot } from '@xy-code/app-composer/model';
+import type { AttachmentEntry } from '@xy-code/app-composer/features/attachment';
 
 const props = defineProps<{
   turns: ChatTurn[];

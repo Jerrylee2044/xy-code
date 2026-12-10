@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import type { LlmEndpoint, LlmModelSpec } from '@moonshot-ai/core/llm/request';
+import type { LlmEndpoint, LlmModelSpec } from '@xy-code/core/llm/request';
 import type { Protocol, ProtocolProviderOptions } from '#/features/providerCatalog/catalog/protocol/protocol';
 import type { ProviderConfig } from '../provider/provider';
 

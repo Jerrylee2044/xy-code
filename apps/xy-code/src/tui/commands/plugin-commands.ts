@@ -1,4 +1,4 @@
-import type { PluginCommandDef } from '@moonshot-ai/xy-code-sdk';
+import type { PluginCommandDef } from '@xy-code/xy-code-sdk';
 
 import type { KimiSlashCommand } from './types';
 

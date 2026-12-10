@@ -1,6 +1,6 @@
-import { isDaemonApiError, type AppWorkspace, type WorktreeLookup } from '@moonshot-ai/app-core/api';
-import type { Translator } from '@moonshot-ai/app-core/contracts';
-import { logWarn, stripSurroundingQuotes, workspaceRootKey } from '@moonshot-ai/app-core/lib';
+import { isDaemonApiError, type AppWorkspace, type WorktreeLookup } from '@xy-code/app-core/api';
+import type { Translator } from '@xy-code/app-core/contracts';
+import { logWarn, stripSurroundingQuotes, workspaceRootKey } from '@xy-code/app-core/lib';
 import { getClientApi } from '../client/api';
 import { toast } from '../client/toast';
 import { track } from '../contracts';

@@ -1,8 +1,8 @@
-import type { ChatTurn, TaskNotification, TurnBlock } from '@moonshot-ai/app-core/client/types';
-import type { ConversationRequestDebug } from '@moonshot-ai/app-core/conversation';
-import { BROWSER_TOOL_NAME, isNotifyUserTool, normalizeToolName } from '@moonshot-ai/app-core/lib';
-import { stripAttachmentLinks } from '@moonshot-ai/app-composer/model';
-import { skillActivationsBubbleText } from '@moonshot-ai/app-composer/features/mention';
+import type { ChatTurn, TaskNotification, TurnBlock } from '@xy-code/app-core/client/types';
+import type { ConversationRequestDebug } from '@xy-code/app-core/conversation';
+import { BROWSER_TOOL_NAME, isNotifyUserTool, normalizeToolName } from '@xy-code/app-core/lib';
+import { stripAttachmentLinks } from '@xy-code/app-composer/model';
+import { skillActivationsBubbleText } from '@xy-code/app-composer/features/mention';
 
 export function userTurnDisplayText(turn: ChatTurn): string {
   if (turn.skillActivations && turn.skillActivations.length > 0) {
@@ -25,7 +25,7 @@ export function estimateUserTurnHeight(
   return 60 + (expanded ? lines : Math.min(lines, clampLines)) * 24 + attachmentCount * 32;
 }
 
-export { formatTokens, formatDuration } from '@moonshot-ai/app-core/lib';
+export { formatTokens, formatDuration } from '@xy-code/app-core/lib';
 
 export function turnBlocks(turn: ChatTurn): TurnBlock[] {
   if (turn.blocks) return turn.blocks;
@@ -378,7 +378,7 @@ export function renderBlockKey(block: AssistantRenderBlock, index: number): stri
   return `${block.kind}-${block.sourceIndex}`;
 }
 
-export type { TurnFileChange } from '@moonshot-ai/app-core/client';
+export type { TurnFileChange } from '@xy-code/app-core/client';
 
 export function normalizePathKey(path: string): string {
   const posixAbsolute = path.startsWith('/') && !path.startsWith('//');

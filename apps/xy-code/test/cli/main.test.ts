@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ErrorCodes, KimiError } from '@moonshot-ai/xy-code-sdk/lite';
+import { ErrorCodes, KimiError } from '@xy-code/xy-code-sdk/lite';
 
 import { validateOptions } from '#/cli/options';
 import type { CLIOptions } from '#/cli/options';
@@ -55,7 +55,7 @@ const mocks = vi.hoisted(() => {
   };
 });
 
-vi.mock('@moonshot-ai/kimi-telemetry', () => ({
+vi.mock('@xy-code/telemetry', () => ({
   installCrashHandlers: mocks.installCrashHandlers,
   flushTelemetry: vi.fn(async () => {}),
   track: mocks.track,
@@ -64,9 +64,9 @@ vi.mock('@moonshot-ai/kimi-telemetry', () => ({
   shutdownTelemetry: mocks.shutdownTelemetry,
 }));
 
-vi.mock('@moonshot-ai/xy-code-sdk', async () => {
-  const actual = await vi.importActual<typeof import('@moonshot-ai/xy-code-sdk')>(
-    '@moonshot-ai/xy-code-sdk',
+vi.mock('@xy-code/xy-code-sdk', async () => {
+  const actual = await vi.importActual<typeof import('@xy-code/xy-code-sdk')>(
+    '@xy-code/xy-code-sdk',
   );
   return {
     ...actual,
@@ -77,9 +77,9 @@ vi.mock('@moonshot-ai/xy-code-sdk', async () => {
   };
 });
 
-vi.mock('@moonshot-ai/xy-code-sdk/lite', async () => {
-  const actual = await vi.importActual<typeof import('@moonshot-ai/xy-code-sdk/lite')>(
-    '@moonshot-ai/xy-code-sdk/lite',
+vi.mock('@xy-code/xy-code-sdk/lite', async () => {
+  const actual = await vi.importActual<typeof import('@xy-code/xy-code-sdk/lite')>(
+    '@xy-code/xy-code-sdk/lite',
   );
   class MockKimiHarness {
     readonly homeDir = mocks.harness.homeDir;

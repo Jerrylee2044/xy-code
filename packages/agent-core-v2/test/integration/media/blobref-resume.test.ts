@@ -2,8 +2,8 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { say } from '@moonshot-ai/testkit/model';
-import { modelFixtures, verifyModelOnce } from '@moonshot-ai/testkit/vitest';
+import { say } from '@xy-code/testkit/model';
+import { modelFixtures, verifyModelOnce } from '@xy-code/testkit/vitest';
 import { afterEach, beforeEach, expect, test as base } from 'vitest';
 
 import { dehydrateLoopJournalRecord } from '#/wire/dehydrate';

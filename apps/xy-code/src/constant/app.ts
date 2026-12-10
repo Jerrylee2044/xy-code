@@ -1,4 +1,4 @@
-import { ErrorCodes, type ClientKind, type HostUiCapability } from '@moonshot-ai/xy-code-sdk/lite';
+import { ErrorCodes, type ClientKind, type HostUiCapability } from '@xy-code/xy-code-sdk/lite';
 
 import { currentKimiManagedRuntimeAuth, currentKimiProfile } from '#/utils/region';
 
@@ -22,7 +22,7 @@ export const HEADLESS_FORCE_EXIT_GRACE_MS = 2000;
 
 export const HEADLESS_STDIO_DRAIN_TIMEOUT_MS = 10000;
 
-export const NPM_PACKAGE_NAME = '@moonshot-ai/xy-code';
+export const NPM_PACKAGE_NAME = '@xy-code/xy-code';
 
 export const XY_CODE_HOME_ENV = 'XY_CODE_HOME';
 export const XY_CODE_DATA_DIR_NAME = '.xy-code';
@@ -78,7 +78,7 @@ export function xyCodeCdnBinariesBase(): string {
 export {
   isTrustedPluginMarketplaceUrl as isTrustedXYCodePluginMarketplace,
   XY_CODE_PLUGIN_MARKETPLACE_URL_ENV,
-} from '@moonshot-ai/xy-code-sdk/lite';
+} from '@xy-code/xy-code-sdk/lite';
 export function xyCodePluginMarketplaceUrl(): string {
   const auth = currentKimiManagedRuntimeAuth();
   const baseUrl = (auth.baseUrl ?? currentKimiProfile().baseUrl).trim().replace(/\/+$/, '');

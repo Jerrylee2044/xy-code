@@ -1,6 +1,6 @@
 import { appendFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
-import type { Component, TUI } from '@moonshot-ai/pi-tui';
+import type { Component, TUI } from '@xy-code/pi-tui';
 
 const MAX_SAMPLES = 500;
 

@@ -2,8 +2,8 @@ import { randomUUID } from 'node:crypto';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 
-import { IMcpManagementService } from '@moonshot-ai/agent-core-v2';
-import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
+import { IMcpManagementService } from '@xy-code/agent-core-v2';
+import { removeDirectory } from '@xy-code/testkit/fixtures';
 import { describe, expect, it, vi } from 'vitest';
 
 import { defineKlientConformance } from './helpers/conformance.js';

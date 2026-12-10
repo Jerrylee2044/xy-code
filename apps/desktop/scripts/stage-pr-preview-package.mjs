@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { computeHostCompat } from './pr-preview-compat.mjs';
 
 const DEFAULT_DESKTOP_ROOT = fileURLToPath(new URL('..', import.meta.url));
-const PREVIEW_PACKAGE_NAME = '@moonshot-ai/xy-code-desktop-preview';
+const PREVIEW_PACKAGE_NAME = '@xy-code/xy-code-desktop-preview';
 const REPOSITORY_FULL_NAME = 'Jerrylee2044/xy-code';
 
 function parseCliArgs(argv) {

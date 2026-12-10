@@ -13,8 +13,8 @@ import type {
   SessionStatus,
   SessionSummary,
   ThinkingEffort,
-} from "@moonshot-ai/xy-code-sdk";
-import { setTelemetryContext, track, withTelemetryContext } from "@moonshot-ai/kimi-telemetry";
+} from "@xy-code/xy-code-sdk";
+import { setTelemetryContext, track, withTelemetryContext } from "@xy-code/telemetry";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { Events } from "../shared/bridge";
@@ -37,8 +37,8 @@ const sdkFactories = vi.hoisted(() => {
   };
 });
 
-vi.mock("@moonshot-ai/xy-code-sdk", async (importOriginal) => {
-  const original = await importOriginal<typeof import("@moonshot-ai/xy-code-sdk")>();
+vi.mock("@xy-code/xy-code-sdk", async (importOriginal) => {
+  const original = await importOriginal<typeof import("@xy-code/xy-code-sdk")>();
   return {
     ...original,
     createKimiHarness: sdkFactories.createKimiHarness,

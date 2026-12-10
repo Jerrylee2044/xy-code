@@ -14,10 +14,10 @@ const apiExtractorBinPath = packageBinPath('@microsoft/api-extractor', 'bin/api-
 
 const packageDirs = new Set(['agent-core-v2', 'core', 'klient', 'node-sdk', 'oauth']);
 const workspacePackages = new Map([
-  ['@moonshot-ai/agent-core-v2', 'agent-core-v2'],
-  ['@moonshot-ai/core', 'core'],
-  ['@moonshot-ai/xy-code-oauth', 'oauth'],
-  ['@moonshot-ai/klient', 'klient'],
+  ['@xy-code/agent-core-v2', 'agent-core-v2'],
+  ['@xy-code/core', 'core'],
+  ['@xy-code/xy-code-oauth', 'oauth'],
+  ['@xy-code/klient', 'klient'],
 ]);
 
 try {
@@ -113,7 +113,7 @@ async function rewriteWorkspaceSpecifiers() {
           `import type { GoogleGenAI as GenAIClient } from '${providerClientSpecifier}';`,
         );
       const updated = providerClientText.replaceAll(
-        /(["'])(#(?:human)?\/[^"']+|@moonshot-ai\/(?:agent-core-v2|core|xy-code-oauth|klient)(?:\/[^"']+)?)\1/g,
+        /(["'])(#(?:human)?\/[^"']+|@xy-code\/(?:agent-core-v2|core|xy-code-oauth|klient)(?:\/[^"']+)?)\1/g,
         (_match, quote, specifier) => {
           const resolved = resolveSpecifier({
             currentFile: file,

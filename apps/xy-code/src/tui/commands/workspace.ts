@@ -2,8 +2,8 @@ import {
   BusinessMembershipRevokedError,
   formatBusinessWorkspaceName,
   OAuthWorkspaceSwitchError,
-} from '@moonshot-ai/xy-code-oauth';
-import type { ManagedWorkspace } from '@moonshot-ai/xy-code-sdk';
+} from '@xy-code/xy-code-oauth';
+import type { ManagedWorkspace } from '@xy-code/xy-code-sdk';
 
 import { WorkspaceSelectorComponent } from '../components/dialogs/workspace-selector';
 import { DEFAULT_OAUTH_PROVIDER_NAME } from '../constant/kimi-tui';

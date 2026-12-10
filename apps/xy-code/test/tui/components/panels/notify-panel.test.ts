@@ -1,4 +1,4 @@
-import type { TuiMouseEvent } from '@moonshot-ai/pi-tui';
+import type { TuiMouseEvent } from '@xy-code/pi-tui';
 import chalk from 'chalk';
 import { describe, expect, it, onTestFinished } from 'vitest';
 

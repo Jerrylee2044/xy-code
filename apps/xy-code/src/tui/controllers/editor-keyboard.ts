@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 
-import type { FileMeta, KimiHarness, Session } from '@moonshot-ai/xy-code-sdk';
-import { compressImageForModel } from '@moonshot-ai/xy-code-sdk/lite';
+import type { FileMeta, KimiHarness, Session } from '@xy-code/xy-code-sdk';
+import { compressImageForModel } from '@xy-code/xy-code-sdk/lite';
 
 import {
   ClipboardMediaError,
@@ -18,7 +18,7 @@ import {
   EXIT_CONFIRM_WINDOW_MS,
   LLM_NOT_SET_MESSAGE,
 } from '../constant/kimi-tui';
-import { isKeyRelease, isKeyRepeat, Key, matchesKey, TuiAltScreen } from '@moonshot-ai/pi-tui';
+import { isKeyRelease, isKeyRepeat, Key, matchesKey, TuiAltScreen } from '@xy-code/pi-tui';
 import { normalizeCapsLockedCtrl } from '../components/editor/custom-editor';
 import { FOLLOW_UP_KEYMAP, resolveFollowUpBehavior, type FollowUpDelivery } from '../config';
 import { MEDIA_STAGING_TTL_SECONDS } from '../constant/media';

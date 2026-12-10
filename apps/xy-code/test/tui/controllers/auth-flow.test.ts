@@ -2,8 +2,8 @@ import {
   KimiOAuthToolkit,
   type TokenInfo,
   type TokenStorage,
-} from '@moonshot-ai/xy-code-oauth';
-import type { ManagedAccountProfileResult } from '@moonshot-ai/xy-code-sdk';
+} from '@xy-code/xy-code-oauth';
+import type { ManagedAccountProfileResult } from '@xy-code/xy-code-sdk';
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
 
 import {

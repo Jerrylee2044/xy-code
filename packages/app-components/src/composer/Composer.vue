@@ -1,7 +1,7 @@
 <script lang="ts">
-import type { PromptAttachment } from '@moonshot-ai/app-client/client';
-import type { AttachmentEntry } from '@moonshot-ai/app-composer/features/attachment';
-import type { ComposerDocumentSnapshot } from '@moonshot-ai/app-composer/model';
+import type { PromptAttachment } from '@xy-code/app-client/client';
+import type { AttachmentEntry } from '@xy-code/app-composer/features/attachment';
+import type { ComposerDocumentSnapshot } from '@xy-code/app-composer/model';
 
 export interface ComposerSubmitPayload {
   text: string;
@@ -56,23 +56,23 @@ import { applyModelMenuDraft } from './modelMenuDraft';
 import BrowserReferenceDetails from './BrowserReferenceDetails.vue';
 import ContextSummaryBody, { resolveCompactPhase } from './ContextSummaryBody.vue';
 import { useBrowserReferenceDetails } from './browserReferenceDetails';
-import { BrowserScreenshotRecovery } from '@moonshot-ai/app-client/lib';
+import { BrowserScreenshotRecovery } from '@xy-code/app-client/lib';
 import { useComposerBrowserReferenceHost, restoreBrowserCaptureBookmark, browserReferenceAnchor, type BrowserCaptureResource } from './browserReferences';
-import type { BrowserCapture, BrowserReference } from '@moonshot-ai/app-core/browser-reference';
-import { newAttId } from '@moonshot-ai/app-composer/features/attachment';
-import { composerSnapshotDocument, docToText } from '@moonshot-ai/app-composer/model';
-import type { NativeMenuItem } from '@moonshot-ai/app-core/native-menu';
+import type { BrowserCapture, BrowserReference } from '@xy-code/app-core/browser-reference';
+import { newAttId } from '@xy-code/app-composer/features/attachment';
+import { composerSnapshotDocument, docToText } from '@xy-code/app-composer/model';
+import type { NativeMenuItem } from '@xy-code/app-core/native-menu';
 import { measureNaturalWidth, prepareWithSegments } from '@chenglou/pretext';
 import { v4 as randomUUID } from 'uuid';
 import { computed, inject, nextTick, onMounted, onUnmounted, ref, shallowRef, useId, watch, watchEffect } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { MANAGED_XY_CODE_PROVIDER_ID, type AppModel, type ReadRequestOptions, type SessionContextSummary, type ThinkingLevel } from '@moonshot-ai/app-core/api';
-import type { QuickModelMenuAction, QuickModelMenuPayload } from '@moonshot-ai/app-core/quick-model-menu';
-import { analyzeLeadingSlashCommand, basename, buildSlashItems, formatShortcutText, formatTokens, providerDisplayName, type SlashCommand } from '@moonshot-ai/app-core/lib';
-import { placeholderText } from '@moonshot-ai/app-core/lib';
-import { useAppearance, useContextInspector } from '@moonshot-ai/app-core/composables';
-import type { IconName } from '@moonshot-ai/app-ui/icons';
-import type { PermissionMode, ToolMedia, TurnAttachment } from '@moonshot-ai/app-core/client/types';
+import { MANAGED_XY_CODE_PROVIDER_ID, type AppModel, type ReadRequestOptions, type SessionContextSummary, type ThinkingLevel } from '@xy-code/app-core/api';
+import type { QuickModelMenuAction, QuickModelMenuPayload } from '@xy-code/app-core/quick-model-menu';
+import { analyzeLeadingSlashCommand, basename, buildSlashItems, formatShortcutText, formatTokens, providerDisplayName, type SlashCommand } from '@xy-code/app-core/lib';
+import { placeholderText } from '@xy-code/app-core/lib';
+import { useAppearance, useContextInspector } from '@xy-code/app-core/composables';
+import type { IconName } from '@xy-code/app-ui/icons';
+import type { PermissionMode, ToolMedia, TurnAttachment } from '@xy-code/app-core/client/types';
 import {
   commitLevel,
   effectiveThinkingLevel,
@@ -81,28 +81,28 @@ import {
   levelDeclaredBy,
   resolveEffortDescription,
   thinkingLevelForModelSwitch,
-} from '@moonshot-ai/app-core/lib';
-import { openAgentSettings, openHostSettings, useInlineSlashTrigger, useInputHistory, useIsMobile, useRunningSendMode, useSlashMenu } from '@moonshot-ai/app-client/composables';
-import { useMentionMenu, type MentionEntry } from '@moonshot-ai/app-client/composables';
-import { useComposerDraft } from '@moonshot-ai/app-client/composables';
-import { useAttachmentUpload, usePasteImageAutoMention } from '@moonshot-ai/app-client/composables';
-import { useKimiWebClient } from '@moonshot-ai/app-client/client';
-import { effortSwitchStore, hostsStore, sessionsStore, modelsStore } from '@moonshot-ai/app-client/stores';
+} from '@xy-code/app-core/lib';
+import { openAgentSettings, openHostSettings, useInlineSlashTrigger, useInputHistory, useIsMobile, useRunningSendMode, useSlashMenu } from '@xy-code/app-client/composables';
+import { useMentionMenu, type MentionEntry } from '@xy-code/app-client/composables';
+import { useComposerDraft } from '@xy-code/app-client/composables';
+import { useAttachmentUpload, usePasteImageAutoMention } from '@xy-code/app-client/composables';
+import { useKimiWebClient } from '@xy-code/app-client/client';
+import { effortSwitchStore, hostsStore, sessionsStore, modelsStore } from '@xy-code/app-client/stores';
 import {
   createComposerEditor,
   discardStashedEditorState,
   liveComposerEditorFor,
   registerLiveComposerEditor,
   type ComposerEditorApi,
-} from '@moonshot-ai/app-composer/runtime';
+} from '@xy-code/app-composer/runtime';
 import {
   adoptAttachment,
   attachmentReferenceName,
   rebaseAttachmentMediaOrdinals,
   type AttachmentInventoryState,
-} from '@moonshot-ai/app-composer/features/attachment';
-import { startMentionSelectionSync } from '@moonshot-ai/app-composer/features/mention';
-import { mayStartWithSlashCommand, parseAttachmentLinks, removeAttachmentLinks, rewriteAttachmentLinksForSubmit, serializeAttachment, stripAttachmentLinks, submitNormalizedText } from '@moonshot-ai/app-composer/model';
+} from '@xy-code/app-composer/features/attachment';
+import { startMentionSelectionSync } from '@xy-code/app-composer/features/mention';
+import { mayStartWithSlashCommand, parseAttachmentLinks, removeAttachmentLinks, rewriteAttachmentLinksForSubmit, serializeAttachment, stripAttachmentLinks, submitNormalizedText } from '@xy-code/app-composer/model';
 import {
   applyEntryPatch,
   attachmentKind,
@@ -130,9 +130,9 @@ import {
   unreferencedSeedFiles,
   type SubmitDecision,
   type AttachmentInputSource,
-} from '@moonshot-ai/app-client/lib';
-import { getClientApi, sessionObservationOptions } from '@moonshot-ai/app-client/client';
-import { composerSessionScope } from '@moonshot-ai/app-core/lib';
+} from '@xy-code/app-client/lib';
+import { getClientApi, sessionObservationOptions } from '@xy-code/app-client/client';
+import { composerSessionScope } from '@xy-code/app-core/lib';
 import {
   ContextRing,
   Icon,
@@ -144,9 +144,9 @@ import {
   Spinner,
   Tooltip,
   trackMenuSurface,
-} from '@moonshot-ai/app-ui';
-import { resolveComposerBinding } from '@moonshot-ai/app-client/contracts';
-import { panelApiKey } from '@moonshot-ai/app-client/panel';
+} from '@xy-code/app-ui';
+import { resolveComposerBinding } from '@xy-code/app-client/contracts';
+import { panelApiKey } from '@xy-code/app-client/panel';
 import BottomSheet from '../dialogs/BottomSheet.vue';
 import MediaLightbox from '../chat/MediaLightbox.vue';
 import ComposerMediaRail from './ComposerMediaRail.vue';

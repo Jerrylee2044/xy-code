@@ -1,31 +1,31 @@
 import type {
   FsBrowseResponse,
   FsHomeResponse,
-} from '@moonshot-ai/agent-core-v2/app/hostFolderBrowser/hostFolderBrowser';
-import type { AuthSummary } from '@moonshot-ai/agent-core-v2/features/auth/authLegacy';
-import type { FileMeta } from '@moonshot-ai/agent-core-v2/app/file/fileService';
-import type { UpdateSessionProfileRequest as SessionUpdate } from '@moonshot-ai/agent-core-v2/app/sessionLegacy/sessionProtocol';
+} from '@xy-code/agent-core-v2/app/hostFolderBrowser/hostFolderBrowser';
+import type { AuthSummary } from '@xy-code/agent-core-v2/features/auth/authLegacy';
+import type { FileMeta } from '@xy-code/agent-core-v2/app/file/fileService';
+import type { UpdateSessionProfileRequest as SessionUpdate } from '@xy-code/agent-core-v2/app/sessionLegacy/sessionProtocol';
 import type {
   ProviderCatalogItem,
   SetDefaultModelResponse,
-} from '@moonshot-ai/agent-core-v2/features/providerCatalog/catalog/model/catalog';
-import type { Envelope } from '@moonshot-ai/kap-server/protocol/envelope';
-import type { ConversationTurnsPage } from '@moonshot-ai/kap-server/protocol/conversation';
+} from '@xy-code/agent-core-v2/features/providerCatalog/catalog/model/catalog';
+import type { Envelope } from '@xy-code/kap-server/protocol/envelope';
+import type { ConversationTurnsPage } from '@xy-code/kap-server/protocol/conversation';
 import type {
   InteractionRespondRequest,
   InteractionRespondResult,
-} from '@moonshot-ai/kap-server/protocol/interaction';
+} from '@xy-code/kap-server/protocol/interaction';
 import type {
   ListModelsResponse,
   ListProvidersResponse,
-} from '@moonshot-ai/kap-server/protocol/rest-modelCatalog';
+} from '@xy-code/kap-server/protocol/rest-modelCatalog';
 import type {
   PromptAbortResponse,
   PromptListResponse,
   PromptSubmission,
   PromptSteerResult,
   PromptSubmitResult,
-} from '@moonshot-ai/kap-server/protocol/rest-prompt';
+} from '@xy-code/kap-server/protocol/rest-prompt';
 import type {
   CancelSessionRequest,
   CompactSessionRequest,
@@ -35,16 +35,16 @@ import type {
   UndoSessionRequest,
   UndoSessionResponse,
   UpdateSessionProfileResponse,
-} from '@moonshot-ai/kap-server/protocol/rest-session';
+} from '@xy-code/kap-server/protocol/rest-session';
 import type {
   Session,
   SessionCreate,
-} from '@moonshot-ai/kap-server/protocol/session';
+} from '@xy-code/kap-server/protocol/session';
 import type {
   Workspace,
   WorkspaceCreate,
   WorkspaceUpdate,
-} from '@moonshot-ai/kap-server/protocol/workspace';
+} from '@xy-code/kap-server/protocol/workspace';
 
 import { unwrap } from './envelope.js';
 import { fetchWithReport, recordReportEvent } from './report.js';

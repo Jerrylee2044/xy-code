@@ -1,5 +1,5 @@
-import { log, type Logger } from '@moonshot-ai/xy-code-sdk/lite';
-import { track as trackTelemetry, type TelemetryProperties } from '@moonshot-ai/kimi-telemetry';
+import { log, type Logger } from '@xy-code/xy-code-sdk/lite';
+import { track as trackTelemetry, type TelemetryProperties } from '@xy-code/telemetry';
 
 import { INTERACTIVE_UPDATE_CHECK_TIMEOUT_MS } from '#/constant/app';
 
@@ -154,7 +154,7 @@ export async function handleUpgrade(
     });
     logUpgradeWarn(deps.logger, 'manual upgrade install failed', { ...logBase, error });
     deps.stderr.write(
-      `warning: failed to install @moonshot-ai/xy-code@${target.version}: ` +
+      `warning: failed to install @xy-code/xy-code@${target.version}: ` +
         `${formatErrorMessage(error)}\n`,
     );
     return 1;

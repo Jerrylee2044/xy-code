@@ -8,8 +8,8 @@ import {
   KimiError,
   type CreatedWorktree,
   type WorktreeCreateEvent,
-} from '@moonshot-ai/xy-code-sdk/lite';
-import type { Component, Focusable } from '@moonshot-ai/pi-tui';
+} from '@xy-code/xy-code-sdk/lite';
+import type { Component, Focusable } from '@xy-code/pi-tui';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {

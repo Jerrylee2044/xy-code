@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, inject, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, useId, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useIsDark } from '@moonshot-ai/app-core/composables';
-import { Button, Checkbox, IconButton, Menu, Pill, Skeleton, Textarea } from '@moonshot-ai/app-ui';
+import { useIsDark } from '@xy-code/app-core/composables';
+import { Button, Checkbox, IconButton, Menu, Pill, Skeleton, Textarea } from '@xy-code/app-ui';
 import { DesktopFeedbackKey, FEEDBACK_DESCRIPTION_LIMIT, type FeedbackForm, type TurnFeedbackTarget } from '../../composables/useDesktopFeedback';
 import { track } from '../../lib/track';
 import FeedbackGuideLink from './FeedbackGuideLink.vue';

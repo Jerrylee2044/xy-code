@@ -1,6 +1,6 @@
 import { getClientApi } from './api';
-import { MAX_TURN_DIFF_CHARS } from '@moonshot-ai/app-core/client';
-import type { ReadRequestOptions, TurnFileHistoryChange, TurnFileHistoryContent } from '@moonshot-ai/app-core/api';
+import { MAX_TURN_DIFF_CHARS } from '@xy-code/app-core/client';
+import type { ReadRequestOptions, TurnFileHistoryChange, TurnFileHistoryContent } from '@xy-code/app-core/api';
 
 import type { FetchTurnFileChanges, TurnFileChangesResult } from '../contracts';
 

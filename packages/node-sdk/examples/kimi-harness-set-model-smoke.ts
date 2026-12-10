@@ -1,4 +1,4 @@
-import { createKimiHarness } from '@moonshot-ai/xy-code-sdk';
+import { createKimiHarness } from '@xy-code/xy-code-sdk';
 
 import {
   smokeIdentityFromEnv,

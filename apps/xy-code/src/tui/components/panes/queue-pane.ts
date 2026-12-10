@@ -1,5 +1,5 @@
-import { truncateToWidth, visibleWidth } from '@moonshot-ai/pi-tui';
-import type { ModelAlias } from '@moonshot-ai/xy-code-sdk';
+import { truncateToWidth, visibleWidth } from '@xy-code/pi-tui';
+import type { ModelAlias } from '@xy-code/xy-code-sdk';
 
 import { SELECT_POINTER } from '../../constant/symbols';
 import { isQueuedCompactionBarrier, type QueuedMessage } from '../../types';

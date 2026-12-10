@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, defineComponent, h, nextTick, type App } from 'vue';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
+import { createKimiI18n } from '@xy-code/app-i18n';
+import { IconResolverKey } from '@xy-code/app-ui';
 
 const confirmMock = vi.fn().mockResolvedValue(true);
 
-vi.mock('@moonshot-ai/app-client/composables', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/app-client/composables')>();
+vi.mock('@xy-code/app-client/composables', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@xy-code/app-client/composables')>();
   return { ...actual, useConfirmDialog: () => ({ confirm: confirmMock }) };
 });
 

@@ -1,5 +1,5 @@
-import type { KimiHostIdentity } from '@moonshot-ai/xy-code-oauth';
-import { type KimiHarness, type Session, type Event } from '@moonshot-ai/xy-code-sdk';
+import type { KimiHostIdentity } from '@xy-code/xy-code-oauth';
+import { type KimiHarness, type Session, type Event } from '@xy-code/xy-code-sdk';
 
 export function smokeIdentityFromEnv(): KimiHostIdentity {
   const version = process.env['XY_CODE_SMOKE_VERSION'];

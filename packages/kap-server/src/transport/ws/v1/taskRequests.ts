@@ -8,10 +8,10 @@ import {
   type AgentTaskOutputTail,
   type IDisposable,
   type Scope,
-} from '@moonshot-ai/agent-core-v2';
-import { agentTaskInfo } from '@moonshot-ai/agent-core-v2/agent/task/handler';
-import type { AgentTaskInfo } from '@moonshot-ai/agent-core-v2/agent/task/types';
-import { userCancellationReason } from '@moonshot-ai/agent-core-v2/_base/utils/abort';
+} from '@xy-code/agent-core-v2';
+import { agentTaskInfo } from '@xy-code/agent-core-v2/agent/task/handler';
+import type { AgentTaskInfo } from '@xy-code/agent-core-v2/agent/task/types';
+import { userCancellationReason } from '@xy-code/agent-core-v2/_base/utils/abort';
 
 import { ErrorCode } from '../../../protocol/error-codes';
 import {

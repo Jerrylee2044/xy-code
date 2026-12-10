@@ -8,19 +8,19 @@ export type {
   PermissionMode,
   PromptOrigin,
   CronTask,
-} from '@moonshot-ai/agent-core-v2';
-export type { ContentPart as CoreContentPart } from '@moonshot-ai/core/llm/message';
-export { mediaUrlOf } from '@moonshot-ai/core/llm/protocol/kit/media';
-export { WIRE_PROTOCOL_VERSION } from '@moonshot-ai/agent-core-v2/wire/migration/migration';
+} from '@xy-code/agent-core-v2';
+export type { ContentPart as CoreContentPart } from '@xy-code/core/llm/message';
+export { mediaUrlOf } from '@xy-code/core/llm/protocol/kit/media';
+export { WIRE_PROTOCOL_VERSION } from '@xy-code/agent-core-v2/wire/migration/migration';
 export type {
   AgentTaskInfo as BackgroundTaskInfo,
   AgentTaskStatus as BackgroundTaskStatus,
-} from '@moonshot-ai/agent-core-v2';
+} from '@xy-code/agent-core-v2';
 export type {
   ProcessTaskInfo as ProcessBackgroundTaskInfo,
   QuestionTaskInfo as QuestionBackgroundTaskInfo,
   SubagentTaskInfo as AgentBackgroundTaskInfo,
-} from '@moonshot-ai/agent-core-v2/agent/task/types';
+} from '@xy-code/agent-core-v2/agent/task/types';
 
 import type {
   AgentTaskInfo as BackgroundTaskInfo,
@@ -70,33 +70,33 @@ import type {
   ToolSelectToolsChanged,
   ToolsRegisterUserTool,
   ToolsUnregisterUserTool,
-} from '@moonshot-ai/agent-core-v2';
+} from '@xy-code/agent-core-v2';
 import type {
   ContextAppendLoopEvent,
   ContextAppendMessage,
   ContextApplyCompactionPayload,
   ContextClear,
   ContextUndo,
-} from '@moonshot-ai/agent-core-v2/agent/contextMemory/contextEvents';
-import type { TurnCancel, TurnEnded, TurnPrompt, TurnSteer, ToolsSettled } from '@moonshot-ai/agent-core-v2/agent/loop/turnOps';
+} from '@xy-code/agent-core-v2/agent/contextMemory/contextEvents';
+import type { TurnCancel, TurnEnded, TurnPrompt, TurnSteer, ToolsSettled } from '@xy-code/agent-core-v2/agent/loop/turnOps';
 import type {
   TurnStepInterruptedPayload,
   TurnStepRetryingPayload,
-} from '@moonshot-ai/agent-core-v2/agent/loop/turnEvents';
-import type { UsageRecord } from '@moonshot-ai/agent-core-v2/features/usage/agent/usageOps';
+} from '@xy-code/agent-core-v2/agent/loop/turnEvents';
+import type { UsageRecord } from '@xy-code/agent-core-v2/features/usage/agent/usageOps';
 import type {
   ConfigUpdate,
   ProfileBind,
   ToolsResetActiveTools,
   ToolsSetActiveTools,
-} from '@moonshot-ai/agent-core-v2/agent/profile/profileOps';
-import type { ChangeNotifierSnapshotEvent } from '@moonshot-ai/agent-core-v2/agent/changeNotifier/changeNotifierOps';
-import type { PermissionSetMode } from '@moonshot-ai/agent-core-v2/agent/permissionMode/permissionModeOps';
-import type { PermissionRecordApprovalResult } from '@moonshot-ai/agent-core-v2/agent/permissionRules/permissionRulesOps';
-import type { EnvironmentSetBinding } from '@moonshot-ai/agent-core-v2/agent/environmentBinding/environmentBindingOps';
-import type { SwarmModeEnter, SwarmModeExit } from '@moonshot-ai/agent-core-v2/features/swarm/swarmOps';
-import type { TowerModeEnter, TowerModeExit } from '@moonshot-ai/agent-core-v2/features/tower/towerOps';
-import type { ToolsUpdateStore } from '@moonshot-ai/agent-core-v2/features/todo/todoOps';
+} from '@xy-code/agent-core-v2/agent/profile/profileOps';
+import type { ChangeNotifierSnapshotEvent } from '@xy-code/agent-core-v2/agent/changeNotifier/changeNotifierOps';
+import type { PermissionSetMode } from '@xy-code/agent-core-v2/agent/permissionMode/permissionModeOps';
+import type { PermissionRecordApprovalResult } from '@xy-code/agent-core-v2/agent/permissionRules/permissionRulesOps';
+import type { EnvironmentSetBinding } from '@xy-code/agent-core-v2/agent/environmentBinding/environmentBindingOps';
+import type { SwarmModeEnter, SwarmModeExit } from '@xy-code/agent-core-v2/features/swarm/swarmOps';
+import type { TowerModeEnter, TowerModeExit } from '@xy-code/agent-core-v2/features/tower/towerOps';
+import type { ToolsUpdateStore } from '@xy-code/agent-core-v2/features/todo/todoOps';
 
 interface TaskWaitDelivered {
   readonly agentId: string;

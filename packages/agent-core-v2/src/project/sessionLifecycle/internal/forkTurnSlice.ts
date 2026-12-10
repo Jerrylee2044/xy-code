@@ -5,8 +5,8 @@ import {
   annotateBundledSkillParts,
   isSkillActivationPart,
   type BundledSkillActivation,
-} from '@moonshot-ai/core/llm/origin';
-import type { ContentPart } from '@moonshot-ai/core/llm/message';
+} from '@xy-code/core/llm/origin';
+import type { ContentPart } from '@xy-code/core/llm/message';
 import {
   promptMetadataTextFromContentParts,
   promptMetadataTextFromText,

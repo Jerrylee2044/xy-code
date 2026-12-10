@@ -60,7 +60,7 @@ export function registerAcpCommand(parent: Command): void {
       };
       for (const signal of ACP_SHUTDOWN_SIGNALS) process.on(signal, onSignal);
       try {
-        const { runAcpServer } = await import('@moonshot-ai/acp-server');
+        const { runAcpServer } = await import('@xy-code/acp-server');
         await runAcpServer({
           homeDir: getDataDir(),
           agentInfo: { name: 'XY Code CLI', version: getVersion() },

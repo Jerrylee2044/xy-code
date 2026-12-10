@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Icon, Menu } from '@moonshot-ai/app-ui';
-import { effortLabel, providerDisplayName, segmentsFor, type ModelThinkingInfo } from '@moonshot-ai/app-core/lib';
-import { modelsStore } from '@moonshot-ai/app-client/stores';
+import { Icon, Menu } from '@xy-code/app-ui';
+import { effortLabel, providerDisplayName, segmentsFor, type ModelThinkingInfo } from '@xy-code/app-core/lib';
+import { modelsStore } from '@xy-code/app-client/stores';
 
 export type SecondaryModelGroup = { provider: string; options: Array<{ id: string; label: string }> };
 

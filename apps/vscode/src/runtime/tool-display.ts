@@ -1,4 +1,4 @@
-import type { ToolInputDisplay } from "@moonshot-ai/xy-code-sdk";
+import type { ToolInputDisplay } from "@xy-code/xy-code-sdk";
 
 import type { DisplayBlock } from "../../shared/legacy-sdk";
 

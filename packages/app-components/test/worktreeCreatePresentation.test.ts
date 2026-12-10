@@ -1,15 +1,15 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { worktreeSetup } from '@moonshot-ai/app-client/testing';
-import { messages } from '@moonshot-ai/app-i18n';
+import { worktreeSetup } from '@xy-code/app-client/testing';
+import { messages } from '@xy-code/app-i18n';
 import type {
   AppSessionWorktree,
   AppWorktreeSetup,
   AppWorktreeSetupStep,
   AppWorktreeSetupStepKind,
   AppWorktreeSetupStepState,
-} from '@moonshot-ai/app-core/api';
+} from '@xy-code/app-core/api';
 import {
   createBlockView,
   createDecisionCardView,

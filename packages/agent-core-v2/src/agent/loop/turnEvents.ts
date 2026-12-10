@@ -1,10 +1,10 @@
 import type { PromptOrigin } from '#/agent/contextMemory/types';
-import { annotateBundledSkillParts, isSkillActivationPart } from '@moonshot-ai/core/llm/origin';
+import { annotateBundledSkillParts, isSkillActivationPart } from '@xy-code/core/llm/origin';
 import { parseDaemonFileUrl } from '#/agent/media/mediaRef';
-import type { FinishReason } from '@moonshot-ai/core/llm/response';
-import type { ContentPart, MediaPart, TextPart } from '@moonshot-ai/core/llm/message';
-import { mediaFileIdOf, mediaUrlOf } from '@moonshot-ai/core/llm/protocol/kit/media';
-import type { TokenUsage } from '@moonshot-ai/core/llm/usage';
+import type { FinishReason } from '@xy-code/core/llm/response';
+import type { ContentPart, MediaPart, TextPart } from '@xy-code/core/llm/message';
+import { mediaFileIdOf, mediaUrlOf } from '@xy-code/core/llm/protocol/kit/media';
+import type { TokenUsage } from '@xy-code/core/llm/usage';
 
 export type TurnEndReason = 'completed' | 'cancelled' | 'failed' | 'blocked';
 

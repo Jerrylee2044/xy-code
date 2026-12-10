@@ -14,7 +14,7 @@ import type {
   GoalSnapshot,
   GoalStatus,
 } from '#/features/goal/types';
-import { createToolMessage } from '@moonshot-ai/core/llm/message';
+import { createToolMessage } from '@xy-code/core/llm/message';
 import { estimateTokens, estimateTokensForMessages } from '#/features/tokenCounting/session/tokens';
 import {
   isNewerWireVersion,

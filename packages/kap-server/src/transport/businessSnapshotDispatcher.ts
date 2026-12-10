@@ -14,7 +14,7 @@ import {
   type SessionProjectAssociationSnapshot,
   type ProjectInstanceSnapshot,
   type ProjectInstancesSnapshot,
-} from '@moonshot-ai/agent-core-v2';
+} from '@xy-code/agent-core-v2';
 
 import { MAIN_AGENT_ID, ensureMainAgent } from './mainAgent';
 

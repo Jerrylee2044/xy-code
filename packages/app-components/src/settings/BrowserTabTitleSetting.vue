@@ -8,15 +8,15 @@ import {
   useBrowserTabTitle,
   useWrapReorderDrag,
   type BrowserTabTitleToken,
-} from '@moonshot-ai/app-client/composables';
-import { track } from '@moonshot-ai/app-client/contracts';
+} from '@xy-code/app-client/composables';
+import { track } from '@xy-code/app-client/contracts';
 import {
   configStore,
   sessionListStore,
   sessionsStore,
   workspacesStore,
-} from '@moonshot-ai/app-client/stores';
-import { Icon } from '@moonshot-ai/app-ui';
+} from '@xy-code/app-client/stores';
+import { Icon } from '@xy-code/app-ui';
 
 const props = withDefaults(
   defineProps<{

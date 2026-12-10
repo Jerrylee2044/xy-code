@@ -16,7 +16,7 @@ import { IAgentTaskOutputService } from '#/agent/task/taskOutput';
 import { isConcurrencySafe, type ExecutableTool } from '#/tool/toolContract';
 import { BeforeToolExecuteEmitter } from './beforeToolExecuteEvent';
 import { legacyExecutionContext, legacyStartingDecision } from './legacyHooks';
-import { createToolExecutorHookRegistry } from '@moonshot-ai/core/hook/tool-executor/registry';
+import { createToolExecutorHookRegistry } from '@xy-code/core/hook/tool-executor/registry';
 import { createControlledPromise } from '@antfu/utils';
 import {
   LegacyExecutableToolAdapter,

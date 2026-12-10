@@ -1,5 +1,5 @@
-import { ErrorCodes, KimiError } from '@moonshot-ai/xy-code-sdk/lite';
-import { visibleWidth } from '@moonshot-ai/pi-tui';
+import { ErrorCodes, KimiError } from '@xy-code/xy-code-sdk/lite';
+import { visibleWidth } from '@xy-code/pi-tui';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {

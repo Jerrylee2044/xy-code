@@ -6,14 +6,14 @@ import {
   truncateToWidth,
   visibleWidth,
   type Focusable,
-} from '@moonshot-ai/pi-tui';
+} from '@xy-code/pi-tui';
 import {
   marketplaceEntryVisibleOnHost,
   type CapabilityStatus,
   type PluginInfo,
   type PluginMcpServerInfo,
   type PluginSummary,
-} from '@moonshot-ai/xy-code-sdk/lite';
+} from '@xy-code/xy-code-sdk/lite';
 import chalk from 'chalk';
 
 import { SELECT_POINTER } from '#/tui/constant/symbols';

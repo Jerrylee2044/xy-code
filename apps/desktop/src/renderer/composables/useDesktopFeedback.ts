@@ -1,9 +1,9 @@
 import { onScopeDispose, shallowReactive, shallowRef, watch, type InjectionKey } from 'vue';
-import { getDeviceApi } from '@moonshot-ai/app-client/client';
-import type { ChatTurn } from '@moonshot-ai/app-core/client';
-import { isDaemonApiError, KIMI_AUTH_REJECTED_CODE, KIMI_AUTH_REQUIRED_CODE, type CreateFeedbackInput } from '@moonshot-ai/app-core/api';
-import { isDesktop } from '@moonshot-ai/app-core/lib';
-import { FEEDBACK_FORM_CONFIG_NAME, feedbackFormSchema, type FeedbackForm } from '@moonshot-ai/kap-server/protocol/feedback-reasons';
+import { getDeviceApi } from '@xy-code/app-client/client';
+import type { ChatTurn } from '@xy-code/app-core/client';
+import { isDaemonApiError, KIMI_AUTH_REJECTED_CODE, KIMI_AUTH_REQUIRED_CODE, type CreateFeedbackInput } from '@xy-code/app-core/api';
+import { isDesktop } from '@xy-code/app-core/lib';
+import { FEEDBACK_FORM_CONFIG_NAME, feedbackFormSchema, type FeedbackForm } from '@xy-code/kap-server/protocol/feedback-reasons';
 import { getKimiWebApi } from '../api';
 import { showFeedbackError, showFeedbackReceipt, type FeedbackAttachment } from '../lib/feedbackReceipt';
 import { classifyFeedbackClientError } from '../lib/feedbackTelemetry';

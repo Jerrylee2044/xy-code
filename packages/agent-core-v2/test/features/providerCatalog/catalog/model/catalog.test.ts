@@ -1,5 +1,5 @@
-import { say, withResponseId, withUsage } from '@moonshot-ai/testkit/model';
-import { modelFixtures, type ModelFixtures } from '@moonshot-ai/testkit/vitest';
+import { say, withResponseId, withUsage } from '@xy-code/testkit/model';
+import { modelFixtures, type ModelFixtures } from '@xy-code/testkit/vitest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { SyncDescriptor } from '#/_base/di/descriptors';
@@ -8,8 +8,8 @@ import { isErrorCode } from '#/_base/errors/codes';
 import { isError2 } from '#/_base/errors/errors';
 import { IConfigService } from '#/app/config/config';
 import { ConfigErrors } from '#/app/config/errors';
-import { emptyUsage } from '@moonshot-ai/core/llm/usage';
-import { streamLlmRequest } from '@moonshot-ai/core/llm/stream';
+import { emptyUsage } from '@xy-code/core/llm/usage';
+import { streamLlmRequest } from '@xy-code/core/llm/stream';
 import {
   type ProviderConfig,
   type ProvidersSection,

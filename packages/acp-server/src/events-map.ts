@@ -11,19 +11,19 @@ import {
   type ToolCallLocation,
   type ToolKind,
 } from '@agentclientprotocol/sdk';
-import { isDaemonFileUrl } from '@moonshot-ai/agent-core-v2/agent/media/mediaRef';
-import type { ToolResultEvent } from '@moonshot-ai/agent-core-v2/events';
+import { isDaemonFileUrl } from '@xy-code/agent-core-v2/agent/media/mediaRef';
+import type { ToolResultEvent } from '@xy-code/agent-core-v2/events';
 import type {
   AssistantDeltaEvent,
   ThinkingDeltaEvent,
   TurnEndReason,
-} from '@moonshot-ai/agent-core-v2/agent/loop/turnEvents';
+} from '@xy-code/agent-core-v2/agent/loop/turnEvents';
 import type {
   ToolCallDeltaEvent,
   ToolCallStartedEvent,
   ToolUpdatedEvent,
-} from '@moonshot-ai/agent-core-v2/agent/toolExecutor/toolExecutorEvents';
-import type { ToolInputDisplay } from '@moonshot-ai/agent-core-v2/tool/toolInputDisplay';
+} from '@xy-code/agent-core-v2/agent/toolExecutor/toolExecutorEvents';
+import type { ToolInputDisplay } from '@xy-code/agent-core-v2/tool/toolInputDisplay';
 
 import { displayBlockToAcpContent, toolResultToAcpContent } from './convert';
 import type { AcpStopReason } from './types';

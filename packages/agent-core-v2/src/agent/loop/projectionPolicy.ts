@@ -1,6 +1,6 @@
-import type { LlmRecovery, LlmRecoveryRecord } from '@moonshot-ai/core/llm/policy/recovery';
-import type { LlmResolver } from '@moonshot-ai/core/llm/policy/resolver';
-import type { LlmRequest } from '@moonshot-ai/core/llm/request';
+import type { LlmRecovery, LlmRecoveryRecord } from '@xy-code/core/llm/policy/recovery';
+import type { LlmResolver } from '@xy-code/core/llm/policy/resolver';
+import type { LlmRequest } from '@xy-code/core/llm/request';
 
 import type { AgentLoopProjector } from './projector';
 

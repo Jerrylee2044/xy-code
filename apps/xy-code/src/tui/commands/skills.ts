@@ -1,4 +1,4 @@
-import type { Session, SkillSummary } from '@moonshot-ai/xy-code-sdk';
+import type { Session, SkillSummary } from '@xy-code/xy-code-sdk';
 
 import type { KimiSlashCommand } from './types';
 

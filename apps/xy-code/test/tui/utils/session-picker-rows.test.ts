@@ -1,4 +1,4 @@
-import type { SessionSummary } from '@moonshot-ai/xy-code-sdk';
+import type { SessionSummary } from '@xy-code/xy-code-sdk';
 import { describe, expect, it } from 'vitest';
 
 import { sessionRowsForPicker } from '#/tui/utils/session-picker-rows';

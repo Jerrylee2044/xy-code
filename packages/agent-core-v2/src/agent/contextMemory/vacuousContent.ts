@@ -1,1 +1,1 @@
-export { isVacuousContentPart } from '@moonshot-ai/core/llm/message';
+export { isVacuousContentPart } from '@xy-code/core/llm/message';

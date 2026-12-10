@@ -47,11 +47,11 @@ node --version
 ::: code-group
 
 ```sh [npm]
-npm install -g @moonshot-ai/xy-code
+npm install -g @xy-code/xy-code
 ```
 
 ```sh [pnpm]
-pnpm add -g @moonshot-ai/xy-code
+pnpm add -g @xy-code/xy-code
 ```
 
 :::
@@ -157,13 +157,13 @@ xycode --version
 **升级**：运行 `xycode upgrade`，CLI 会检查最新版本并展示更新选项。选择 `Install update now` 后根据当前安装来源执行升级；也可以直接用包管理器：
 
 ```sh
-npm install -g @moonshot-ai/xy-code@latest
+npm install -g @xy-code/xy-code@latest
 ```
 
 **卸载**：脚本安装的用户删除 `xycode` 可执行文件即可；npm 安装的用户：
 
 ```sh
-npm uninstall -g @moonshot-ai/xy-code
+npm uninstall -g @xy-code/xy-code
 ```
 
 ## 下一步

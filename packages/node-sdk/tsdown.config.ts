@@ -20,13 +20,13 @@ export default defineConfig({
     ].join('\n'),
   },
   alias: {
-    '@moonshot-ai/xy-code-oauth/provider-credential': fileURLToPath(
+    '@xy-code/xy-code-oauth/provider-credential': fileURLToPath(
       new URL('../oauth/src/provider-credential.ts', import.meta.url),
     ),
-    '@moonshot-ai/xy-code-oauth': fileURLToPath(new URL('../oauth/src/index.ts', import.meta.url)),
+    '@xy-code/xy-code-oauth': fileURLToPath(new URL('../oauth/src/index.ts', import.meta.url)),
   },
   deps: {
-    alwaysBundle: [/^@moonshot-ai\//],
+    alwaysBundle: [/^@xy-code\//],
     neverBundle: [],
   },
 });

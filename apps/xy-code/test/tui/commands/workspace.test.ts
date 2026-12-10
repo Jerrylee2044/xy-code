@@ -1,12 +1,12 @@
 import {
   BusinessMembershipRevokedError,
   OAuthWorkspaceSwitchError,
-} from '@moonshot-ai/xy-code-oauth';
+} from '@xy-code/xy-code-oauth';
 import {
   BUSINESS_MEMBERSHIP_REVOKED_MESSAGE,
   type ManagedWorkspace,
-} from '@moonshot-ai/xy-code-sdk/lite';
-import type { Component, Focusable } from '@moonshot-ai/pi-tui';
+} from '@xy-code/xy-code-sdk/lite';
+import type { Component, Focusable } from '@xy-code/pi-tui';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { SlashCommandHost } from '#/tui/commands/dispatch';

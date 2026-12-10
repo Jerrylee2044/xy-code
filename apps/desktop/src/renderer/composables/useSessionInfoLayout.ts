@@ -1,6 +1,6 @@
 import { computed, onScopeDispose, ref, watch, type Ref } from 'vue';
-import { loadSessionInfoPanelEnabled, saveSessionInfoPanelEnabled } from '@moonshot-ai/app-core/lib';
-import { useContextSwitchFrame } from '@moonshot-ai/app-client/composables';
+import { loadSessionInfoPanelEnabled, saveSessionInfoPanelEnabled } from '@xy-code/app-core/lib';
+import { useContextSwitchFrame } from '@xy-code/app-client/composables';
 
 export const SESSION_INFO_SIDEBAR_WIDTH = 280;
 export const SESSION_INFO_MIN_CONVERSATION_WIDTH = 680;

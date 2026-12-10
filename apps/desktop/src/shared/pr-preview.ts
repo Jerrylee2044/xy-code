@@ -1,5 +1,5 @@
 export const PR_PREVIEW_REPO_FULL_NAME = 'Jerrylee2044/xy-code';
-export const PR_PREVIEW_PACKAGE_NAME = '@moonshot-ai/xy-code-desktop-preview';
+export const PR_PREVIEW_PACKAGE_NAME = '@xy-code/xy-code-desktop-preview';
 
 export interface HostCompatFingerprint {
   desktopVersion: string;

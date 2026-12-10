@@ -2,7 +2,7 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { say } from '@moonshot-ai/testkit/model';
+import { say } from '@xy-code/testkit/model';
 import { expect, test, vi, type TestContext } from 'vitest';
 
 import { IAgentToolRegistryService } from '#/agent/toolRegistry/toolRegistry';

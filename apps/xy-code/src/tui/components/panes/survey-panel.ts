@@ -1,6 +1,6 @@
-import type { RatingResponse } from '@moonshot-ai/xy-code-product/session-rating';
-import type { Component } from '@moonshot-ai/pi-tui';
-import { truncateToWidth, visibleWidth, wrapTextWithAnsi } from '@moonshot-ai/pi-tui';
+import type { RatingResponse } from '@xy-code/xy-code-product/session-rating';
+import type { Component } from '@xy-code/pi-tui';
+import { truncateToWidth, visibleWidth, wrapTextWithAnsi } from '@xy-code/pi-tui';
 
 import {
   SURVEY_MIN_OPTIONS_WIDTH,

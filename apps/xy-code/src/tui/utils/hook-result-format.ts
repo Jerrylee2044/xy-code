@@ -1,4 +1,4 @@
-import type { HookResultEvent } from '@moonshot-ai/xy-code-sdk';
+import type { HookResultEvent } from '@xy-code/xy-code-sdk';
 
 export function formatHookResultMarkdown(event: HookResultEvent): string {
   return `*${formatHookResultTitle(event)}*\n\n${formatHookResultBody(event)}`;

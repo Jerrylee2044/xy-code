@@ -9,7 +9,7 @@ import type {
   QuestionRequest,
   Session,
   SessionSummary,
-} from "@moonshot-ai/xy-code-sdk";
+} from "@xy-code/xy-code-sdk";
 import { describe, expect, it, vi } from "vitest";
 
 import { Events } from "../shared/bridge";

@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, reactive, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { AppModel } from '@moonshot-ai/app-core/api';
-import type { QuickModelMenuAction, QuickModelMenuPayload } from '@moonshot-ai/app-core/quick-model-menu';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
-import { getIcon, type IconName } from '@moonshot-ai/app-ui/icons';
+import type { AppModel } from '@xy-code/app-core/api';
+import type { QuickModelMenuAction, QuickModelMenuPayload } from '@xy-code/app-core/quick-model-menu';
+import { createKimiI18n } from '@xy-code/app-i18n';
+import { IconResolverKey } from '@xy-code/app-ui';
+import { getIcon, type IconName } from '@xy-code/app-ui/icons';
 import ModelQuickSheet from '../src/composer/ModelQuickSheet.vue';
 
 const kimiModels: AppModel[] = [
@@ -515,7 +515,7 @@ describe('BottomSheet gestures, focus, and accessibility', () => {
   });
 
   it('suspends sheet Tab trapping while a modal dialog is open above it and resumes after it closes', async () => {
-    const { Dialog, openDialogCount } = await import('@moonshot-ai/app-ui');
+    const { Dialog, openDialogCount } = await import('@xy-code/app-ui');
     mountSheet();
     await nextTick();
     await nextTick();

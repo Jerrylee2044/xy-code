@@ -1,5 +1,5 @@
-import type { ProtocolName } from '@moonshot-ai/core/llm/protocol/protocol';
-import type { LlmEndpoint, LlmModelSpec, ModelCapability } from '@moonshot-ai/core/llm/request';
+import type { ProtocolName } from '@xy-code/core/llm/protocol/protocol';
+import type { LlmEndpoint, LlmModelSpec, ModelCapability } from '@xy-code/core/llm/request';
 import type { ProviderMediaContribution } from '#/media/upload';
 import { assign, createActor, emit, enqueueActions, fromPromise, setup, type Actor } from '#/xstate2';
 

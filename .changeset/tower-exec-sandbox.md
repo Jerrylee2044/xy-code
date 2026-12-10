@@ -1,6 +1,6 @@
 ---
-'@moonshot-ai/agent-core-v2': minor
-'@moonshot-ai/xy-code': minor
+'@xy-code/agent-core-v2': minor
+'@xy-code/xy-code': minor
 'xy-code-app': minor
 ---
 

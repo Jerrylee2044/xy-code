@@ -18,8 +18,8 @@ import {
   type VisibilityClientKind,
   type WorktreeRemoveFinishedEvent,
   type WorktreeRemovalCheck,
-} from '@moonshot-ai/agent-core-v2';
-import type { Project } from '@moonshot-ai/agent-core-v2/app/project/project';
+} from '@xy-code/agent-core-v2';
+import type { Project } from '@xy-code/agent-core-v2/app/project/project';
 
 import { ErrorCode } from '../../protocol/error-codes';
 import type {

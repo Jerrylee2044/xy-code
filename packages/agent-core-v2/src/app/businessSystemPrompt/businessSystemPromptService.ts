@@ -3,7 +3,7 @@ import {
   KIMI_REGION_PROFILES,
   OAuthUnauthorizedError,
   resolveXYCodeRuntimeAuth,
-} from '@moonshot-ai/xy-code-oauth';
+} from '@xy-code/xy-code-oauth';
 
 import { Disposable } from '#/_base/di/lifecycle';
 import { ScopeActivation, registerScopedService } from '#/_base/di/scope';

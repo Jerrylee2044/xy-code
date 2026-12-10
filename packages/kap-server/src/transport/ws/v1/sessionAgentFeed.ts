@@ -7,8 +7,8 @@ import {
   type IAgentLifecycleService,
   type IAgentScopeHandle,
   type IDisposable,
-} from '@moonshot-ai/agent-core-v2';
-import { Event } from '@moonshot-ai/agent-core-v2/_base/event';
+} from '@xy-code/agent-core-v2';
+import { Event } from '@xy-code/agent-core-v2/_base/event';
 
 import type {
   AgentEventMessage,

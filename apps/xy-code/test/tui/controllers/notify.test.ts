@@ -1,4 +1,4 @@
-import type { Event, ResumedSessionState } from '@moonshot-ai/xy-code-sdk';
+import type { Event, ResumedSessionState } from '@xy-code/xy-code-sdk';
 import {
   Container,
   Text,
@@ -7,7 +7,7 @@ import {
   VStack,
   ScrollView,
   type Terminal,
-} from '@moonshot-ai/pi-tui';
+} from '@xy-code/pi-tui';
 import { CustomEditor } from '#/tui/components/editor/custom-editor';
 import { describe, expect, it, vi } from 'vitest';
 

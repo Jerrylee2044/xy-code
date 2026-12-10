@@ -9,11 +9,11 @@ import {
   nativePath,
   saveMobileSwitcherViewMode,
   type SidebarViewMode,
-} from '@moonshot-ai/app-core/lib';
-import { SESSIONS_EXPAND_BATCH } from '@moonshot-ai/app-client/client';
-import { BottomSheet, RcDeviceSwitcher } from '@moonshot-ai/app-components';
-import { Icon, IconButton, Menu, MenuItem, SegmentedControl, Tooltip } from '@moonshot-ai/app-ui';
-import { WorkspaceIcon } from '@moonshot-ai/app-components/support';
+} from '@xy-code/app-core/lib';
+import { SESSIONS_EXPAND_BATCH } from '@xy-code/app-client/client';
+import { BottomSheet, RcDeviceSwitcher } from '@xy-code/app-components';
+import { Icon, IconButton, Menu, MenuItem, SegmentedControl, Tooltip } from '@xy-code/app-ui';
+import { WorkspaceIcon } from '@xy-code/app-components/support';
 
 const { t } = useI18n();
 

@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed, inject, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Markdown } from '@moonshot-ai/app-markdown';
-import { StatusDot } from '@moonshot-ai/app-ui';
-import { panelApiKey } from '@moonshot-ai/app-client/panel';
-import { HistoryStateKey } from '@moonshot-ai/app-core/contracts';
-import { LatestNotifyToolCallIdKey } from '@moonshot-ai/app-client/contracts';
-import type { ToolCall } from '@moonshot-ai/app-core/client/types';
-import { formatMessageTime, parseNotifyUserArgs } from '@moonshot-ai/app-core/lib';
+import { Markdown } from '@xy-code/app-markdown';
+import { StatusDot } from '@xy-code/app-ui';
+import { panelApiKey } from '@xy-code/app-client/panel';
+import { HistoryStateKey } from '@xy-code/app-core/contracts';
+import { LatestNotifyToolCallIdKey } from '@xy-code/app-client/contracts';
+import type { ToolCall } from '@xy-code/app-core/client/types';
+import { formatMessageTime, parseNotifyUserArgs } from '@xy-code/app-core/lib';
 import ToolDisclosure from './ToolDisclosure.vue';
 
 const props = withDefaults(defineProps<{ tool: ToolCall; mobile?: boolean; resolveFilePath?: (path: string) => { path: string; assumed: boolean } | null; resolveImage?: (src: string) => Promise<string> }>(), { mobile: false, resolveFilePath: undefined, resolveImage: undefined });

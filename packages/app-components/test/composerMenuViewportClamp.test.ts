@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, ref, type App } from 'vue';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { AppModel } from '@moonshot-ai/app-core/api';
-import type { ConversationStatus } from '@moonshot-ai/app-core/client/types';
-import type { QuickModelMenuAction } from '@moonshot-ai/app-core/quick-model-menu';
+import type { AppModel } from '@xy-code/app-core/api';
+import type { ConversationStatus } from '@xy-code/app-core/client/types';
+import type { QuickModelMenuAction } from '@xy-code/app-core/quick-model-menu';
 
 const clientState = vi.hoisted(() => ({
   activeSessionId: null as null | { value: string | null },
@@ -47,7 +47,7 @@ function defaultModels(): AppModel[] {
   ];
 }
 
-vi.mock('@moonshot-ai/app-client/client', async (importOriginal) => {
+vi.mock('@xy-code/app-client/client', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   const vue = await import('vue');
   clientState.activeSessionId = vue.ref<string | null>('sess-1');
@@ -117,8 +117,8 @@ vi.mock('@moonshot-ai/app-client/client', async (importOriginal) => {
   };
 });
 
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { createFakeKimiWebApi } from '@moonshot-ai/app-client/testing';
+import { createKimiI18n } from '@xy-code/app-i18n';
+import { createFakeKimiWebApi } from '@xy-code/app-client/testing';
 
 let app: App | undefined;
 let host: HTMLDivElement;
@@ -303,7 +303,7 @@ function mockUncrushedToolbar(): void {
 }
 
 async function setContextInspectorEnabled(enabled: boolean): Promise<void> {
-  const { useContextInspector } = await import('@moonshot-ai/app-core/composables');
+  const { useContextInspector } = await import('@xy-code/app-core/composables');
   useContextInspector().setContextInspectorEnabled(enabled);
 }
 
@@ -459,7 +459,7 @@ describe('Composer recent model menu', () => {
 
   it('clears the staged model without committing when refresh removes it and the anchor model is unavailable', async () => {
     await mountComposer(1200, 820);
-    const { sessionsStore } = await import('@moonshot-ai/app-client/stores');
+    const { sessionsStore } = await import('@xy-code/app-client/stores');
     sessionsStore().sessions = [
       { id: 'sess-1', model: 'gpt-6.1-sol', cwd: '/project' },
       { id: 'sess-bg', model: 'missing/model', cwd: '/project' },
@@ -685,7 +685,7 @@ describe('Composer recent model menu', () => {
 
   it('repairs a background session model on blur without switching the active session', async () => {
     await mountComposer(1200, 820);
-    const { sessionsStore } = await import('@moonshot-ai/app-client/stores');
+    const { sessionsStore } = await import('@xy-code/app-client/stores');
     sessionsStore().sessions = [
       { id: 'sess-1', model: 'gpt-6.1-sol', cwd: '/project' },
       { id: 'sess-bg', model: 'missing/model', cwd: '/project' },
@@ -798,7 +798,7 @@ describe('Composer recent model menu', () => {
   it('does not preview a background session selection on the active session pill', async () => {
     await mountComposer(1200, 820);
     mockUncrushedToolbar();
-    const { sessionsStore } = await import('@moonshot-ai/app-client/stores');
+    const { sessionsStore } = await import('@xy-code/app-client/stores');
     sessionsStore().sessions = [
       { id: 'sess-1', model: 'gpt-6.1-sol', cwd: '/project' },
       { id: 'sess-bg', model: 'missing/model', cwd: '/project' },

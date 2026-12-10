@@ -18,19 +18,19 @@
       "private": true
     },
     {
-      "name": "@moonshot-ai/xy-code",
+      "name": "@xy-code/xy-code",
       "path": "apps/xy-code",
       "version": "2.9.1",
       "private": false
     },
     {
-      "name": "@moonshot-ai/agent-core-v2",
+      "name": "@xy-code/agent-core-v2",
       "path": "packages/agent-core-v2",
       "version": "0.7.1",
       "private": true
     },
     {
-      "name": "@moonshot-ai/core",
+      "name": "@xy-code/core",
       "path": "packages/core",
       "version": "0.3.1",
       "private": true

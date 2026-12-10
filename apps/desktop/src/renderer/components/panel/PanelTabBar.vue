@@ -2,10 +2,10 @@
 import { browserApprovalBrowserIds } from '../../lib/browserPageDialogs';
 import { computed, nextTick, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Favicon, Icon, IconButton, Kbd, Menu, MenuItem, Spinner, Tooltip } from '@moonshot-ai/app-ui';
-import { panelRegistry, type BrowserTabPayload, type PanelLauncherType, type TermTabPayload } from '@moonshot-ai/app-client/panel';
-import { useIsMobile, usePanelTabDrag, type PanelTab } from '@moonshot-ai/app-client/composables';
-import { PanelContextMenu, PanelTabLabel } from '@moonshot-ai/app-components';
+import { Favicon, Icon, IconButton, Kbd, Menu, MenuItem, Spinner, Tooltip } from '@xy-code/app-ui';
+import { panelRegistry, type BrowserTabPayload, type PanelLauncherType, type TermTabPayload } from '@xy-code/app-client/panel';
+import { useIsMobile, usePanelTabDrag, type PanelTab } from '@xy-code/app-client/composables';
+import { PanelContextMenu, PanelTabLabel } from '@xy-code/app-components';
 import { panelLauncherItems } from '../../lib/panelLauncher';
 import { registerBrowserOverlayMenu } from '../../lib/browserOverlayMenu';
 import { browserTabMenuItems, isBrowserTabAction, type BrowserTabAction } from '../../lib/browserTabMenu';

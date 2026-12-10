@@ -1,11 +1,11 @@
-import type { ModelAlias } from '@moonshot-ai/xy-code-sdk';
+import type { ModelAlias } from '@xy-code/xy-code-sdk';
 import {
   Key,
   matchesKey,
   type Focusable,
   type TuiMouseEvent,
   type TuiMouseEventResult,
-} from '@moonshot-ai/pi-tui';
+} from '@xy-code/pi-tui';
 
 import { DockSection, type DockLayout, type DockPart } from '#/tui/components/chrome/dock-section';
 import { currentTheme } from '#/tui/theme';

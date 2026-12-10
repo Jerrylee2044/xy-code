@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick } from 'vue';
 import { describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
+import { createKimiI18n } from '@xy-code/app-i18n';
 
-import { useConfirmDialog } from '@moonshot-ai/app-client/composables';
-import { Dialog } from '@moonshot-ai/app-ui';
+import { useConfirmDialog } from '@xy-code/app-client/composables';
+import { Dialog } from '@xy-code/app-ui';
 import ConfirmDialogHost from '../src/dialogs/ConfirmDialogHost.vue';
 
 describe('Dialog', () => {

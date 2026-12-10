@@ -1,5 +1,5 @@
 {
-  "name": "@moonshot-ai/app-components",
+  "name": "@xy-code/app-components",
   "version": "0.0.1",
   "private": true,
   "type": "module",
@@ -16,12 +16,12 @@
   "dependencies": {
     "@chenglou/pretext": "0.0.8",
     "@lobehub/icons-static-svg": "^1.95.0",
-    "@moonshot-ai/app-client": "workspace:*",
-    "@moonshot-ai/app-composer": "workspace:*",
-    "@moonshot-ai/app-core": "workspace:*",
-    "@moonshot-ai/app-i18n": "workspace:*",
-    "@moonshot-ai/app-markdown": "workspace:*",
-    "@moonshot-ai/app-ui": "workspace:*",
+    "@xy-code/app-client": "workspace:*",
+    "@xy-code/app-composer": "workspace:*",
+    "@xy-code/app-core": "workspace:*",
+    "@xy-code/app-i18n": "workspace:*",
+    "@xy-code/app-markdown": "workspace:*",
+    "@xy-code/app-ui": "workspace:*",
     "@rive-app/canvas": "2.38.5",
     "@toon-format/toon": "4.1.1",
     "@xterm/addon-fit": "^0.11.0",
@@ -34,8 +34,8 @@
     "vue": "^3.5.35"
   },
   "devDependencies": {
-    "@moonshot-ai/testkit": "workspace:^",
-    "@moonshot-ai/vite-preset": "workspace:*",
+    "@xy-code/testkit": "workspace:^",
+    "@xy-code/vite-preset": "workspace:*",
     "shiki": "^4.3.0",
     "typescript": "6.0.2",
     "vue": "^3.5.35",

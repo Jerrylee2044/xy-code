@@ -1,4 +1,4 @@
-import type { ApprovalHandler, ApprovalRequest, ApprovalResponse } from '@moonshot-ai/xy-code-sdk';
+import type { ApprovalHandler, ApprovalRequest, ApprovalResponse } from '@xy-code/xy-code-sdk';
 
 import { adaptApprovalRequest } from './adapter';
 import { MAIN_AGENT_ID } from '#/tui/constant/kimi-tui';

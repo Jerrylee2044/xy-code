@@ -8,7 +8,7 @@ import {
   resolveGlobalLogPath,
   resolveKimiHome,
   type TelemetryClient,
-} from '@moonshot-ai/xy-code-sdk';
+} from '@xy-code/xy-code-sdk';
 import {
   flushTelemetry,
   installCrashHandlers,
@@ -16,8 +16,8 @@ import {
   shutdownTelemetry,
   track,
   withTelemetryContext,
-} from '@moonshot-ai/kimi-telemetry';
-import { takeProgramResumeToken } from '@moonshot-ai/pi-tui';
+} from '@xy-code/telemetry';
+import { takeProgramResumeToken } from '@xy-code/pi-tui';
 
 import { CLI_CLIENT_KIND, CLI_SHUTDOWN_TIMEOUT_MS, CLI_UI_MODE, PROCESS_NAME } from '#/constant/app';
 import { runHeadlessMigrate, type MigrateCommandOptions } from '#/migration/index';

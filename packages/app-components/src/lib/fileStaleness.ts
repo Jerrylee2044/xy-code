@@ -1,7 +1,7 @@
 
-import type { ChatTurn } from '@moonshot-ai/app-core/client/types';
-import { toolFilePath } from '@moonshot-ai/app-core/client';
-import { normalizeToolName } from '@moonshot-ai/app-core/lib';
+import type { ChatTurn } from '@xy-code/app-core/client/types';
+import { toolFilePath } from '@xy-code/app-core/client';
+import { normalizeToolName } from '@xy-code/app-core/lib';
 import { normalizePathKey, turnBlocks } from '../chatTurnRendering';
 
 const EDIT_KINDS = new Set(['edit', 'multi_edit', 'write']);

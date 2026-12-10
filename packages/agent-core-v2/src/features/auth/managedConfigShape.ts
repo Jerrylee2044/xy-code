@@ -1,4 +1,4 @@
-import type { ManagedKimiConfigShape } from '@moonshot-ai/xy-code-oauth';
+import type { ManagedKimiConfigShape } from '@xy-code/xy-code-oauth';
 
 import type { IConfigService } from '#/app/config/config';
 import {

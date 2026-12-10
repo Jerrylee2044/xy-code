@@ -2,19 +2,19 @@ import {
   createKimiHarness,
   loadRuntimeConfigSafe,
   type ManagedAccountProfile,
-} from '@moonshot-ai/xy-code-sdk';
+} from '@xy-code/xy-code-sdk';
 import {
   KIMI_REGION_PROFILES,
   OAuthAccessDeniedError,
   type KimiRegion,
-} from '@moonshot-ai/xy-code-oauth';
+} from '@xy-code/xy-code-oauth';
 import {
   flushTelemetry,
   initializeTelemetry,
   setTelemetryContext,
   track,
   withTelemetryContext,
-} from '@moonshot-ai/kimi-telemetry';
+} from '@xy-code/telemetry';
 
 import { finalizeHeadlessRun } from '#/cli/headless-exit';
 import { createXYCodeHostIdentity } from '#/cli/host-identity';

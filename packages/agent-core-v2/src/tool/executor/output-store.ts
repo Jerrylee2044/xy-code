@@ -1,1 +1,1 @@
-export * from '@moonshot-ai/core/tool/output-store';
+export * from '@xy-code/core/tool/output-store';

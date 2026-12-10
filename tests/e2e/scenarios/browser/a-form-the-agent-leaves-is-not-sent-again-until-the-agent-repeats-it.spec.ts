@@ -1,4 +1,4 @@
-import { held, say } from '@moonshot-ai/testkit/model';
+import { held, say } from '@xy-code/testkit/model';
 
 import { BROWSER_PERMISSION, browse, browserDialog, browserElement, browserTab, expect, openBrowserPage, scenario, showsBrowserPage } from '../../support/scenario';
 

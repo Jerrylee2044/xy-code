@@ -23,8 +23,8 @@ const {
 }));
 
 vi.mock('electron', () => ({ nativeTheme: nativeThemeMock }));
-vi.mock('@moonshot-ai/xy-code-sdk', () => ({ resolveKimiHome: resolveKimiHomeMock }));
-vi.mock('@moonshot-ai/agent-core-v2', () => ({
+vi.mock('@xy-code/xy-code-sdk', () => ({ resolveKimiHome: resolveKimiHomeMock }));
+vi.mock('@xy-code/agent-core-v2', () => ({
   createCloudAppender: createCloudAppenderMock,
   IConfigService: 'IConfigService',
   IOAuthToolkit: 'IOAuthToolkit',

@@ -10,7 +10,7 @@ import {
   type Terminal,
   type TuiMouseDispatchResult,
   type TuiMouseEvent,
-} from '@moonshot-ai/pi-tui';
+} from '@xy-code/pi-tui';
 
 import {
   createInteractiveChildView,

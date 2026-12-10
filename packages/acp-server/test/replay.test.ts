@@ -5,8 +5,8 @@ import { describe, expect, it } from 'vitest';
 import { projectHistoryToSessionUpdates, type ReplayContext } from '../src/replay';
 
 import type { SessionNotification } from '@agentclientprotocol/sdk';
-import type { ContextMessage } from '@moonshot-ai/agent-core-v2';
-import { userPromptSubmitHookPart } from '@moonshot-ai/agent-core-v2/agent/contextMemory/hookParts';
+import type { ContextMessage } from '@xy-code/agent-core-v2';
+import { userPromptSubmitHookPart } from '@xy-code/agent-core-v2/agent/contextMemory/hookParts';
 
 const SESSION_ID = 'session_test';
 

@@ -1,5 +1,5 @@
-import type { KimiConfig } from '@moonshot-ai/xy-code-sdk';
-import { TuiAltScreen } from '@moonshot-ai/pi-tui';
+import type { KimiConfig } from '@xy-code/xy-code-sdk';
+import { TuiAltScreen } from '@xy-code/pi-tui';
 
 import { currentTheme, lightColors } from '#/tui/theme';
 import {

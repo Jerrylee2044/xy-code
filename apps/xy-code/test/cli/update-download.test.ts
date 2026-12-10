@@ -35,9 +35,9 @@ vi.mock('#/cli/update/native-stage', async () => {
   };
 });
 
-vi.mock('@moonshot-ai/xy-code-sdk/lite', async () => {
-  const actual = await vi.importActual<typeof import('@moonshot-ai/xy-code-sdk/lite')>(
-    '@moonshot-ai/xy-code-sdk/lite',
+vi.mock('@xy-code/xy-code-sdk/lite', async () => {
+  const actual = await vi.importActual<typeof import('@xy-code/xy-code-sdk/lite')>(
+    '@xy-code/xy-code-sdk/lite',
   );
   return {
     ...actual,

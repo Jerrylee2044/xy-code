@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Dialog, Kbd } from '@moonshot-ai/app-ui';
+import { Dialog, Kbd } from '@xy-code/app-ui';
 
 const props = defineProps<{
   open: boolean;

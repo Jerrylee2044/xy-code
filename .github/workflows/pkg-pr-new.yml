@@ -135,7 +135,7 @@ jobs:
           echo "XY_CODE_BUILT_IN_CATALOG_FILE=$CATALOG_FILE" >> "$GITHUB_ENV"
 
       - name: Build XY Code package
-        run: pnpm --filter @moonshot-ai/xy-code run build
+        run: pnpm --filter @xy-code/xy-code run build
 
       - name: Download desktop native artifacts
         if: needs.changes.outputs.native_changed == 'true'

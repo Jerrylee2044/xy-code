@@ -20,4 +20,4 @@ TUI 的产品行为放在 `apps/xy-code/src/tui` 里（组合、子类化、现�
 
 ## 测试
 
-这个包通过 `pnpm --filter @moonshot-ai/pi-tui test` 运行 `node --test`。仓库根目录的 vitest 运行不会执行这些测试。
+这个包通过 `pnpm --filter @xy-code/pi-tui test` 运行 `node --test`。仓库根目录的 vitest 运行不会执行这些测试。

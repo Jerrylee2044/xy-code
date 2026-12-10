@@ -1,4 +1,4 @@
-import type { ContentPart } from "@moonshot-ai/xy-code-sdk";
+import type { ContentPart } from "@xy-code/xy-code-sdk";
 
 export function isUserPromptSubmitHookPart(
   part: ContentPart,

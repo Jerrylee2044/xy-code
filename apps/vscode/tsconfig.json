@@ -11,7 +11,7 @@
     "paths": {
       "@/*": ["./src/*"],
       "shared/*": ["./shared/*"],
-      "@moonshot-ai/xy-code-sdk": ["../../packages/node-sdk/src/index.ts"]
+      "@xy-code/xy-code-sdk": ["../../packages/node-sdk/src/index.ts"]
     }
   },
   "include": ["src/**/*", "shared/**/*", "test/**/*"],

@@ -1,10 +1,10 @@
 import { sessionListStore } from '../stores/sessionList';
 import { nextTick, ref, watch, type Ref } from 'vue';
-import { draftAttachmentsStorageKey, draftSnapshotStorageKey, draftStorageKey, safeGetJson, safeGetString, safeRemove, safeSetJson, safeSetString } from '@moonshot-ai/app-core/lib';
-import { isDraftEntryRecoverable, parseDraftAttachmentEntry, serializableAttachmentEntry, type AttachmentEntry } from '@moonshot-ai/app-composer/features/attachment';
-import { degradeForeignAttachmentLinks } from '@moonshot-ai/app-composer/model';
-import type { TextFieldLike } from '@moonshot-ai/app-composer/runtime';
-import { composerSnapshotDocument, docToText, parseComposerSnapshot, withoutComposerSnapshotAttachments, type ComposerDocumentSnapshot } from '@moonshot-ai/app-composer/model';
+import { draftAttachmentsStorageKey, draftSnapshotStorageKey, draftStorageKey, safeGetJson, safeGetString, safeRemove, safeSetJson, safeSetString } from '@xy-code/app-core/lib';
+import { isDraftEntryRecoverable, parseDraftAttachmentEntry, serializableAttachmentEntry, type AttachmentEntry } from '@xy-code/app-composer/features/attachment';
+import { degradeForeignAttachmentLinks } from '@xy-code/app-composer/model';
+import type { TextFieldLike } from '@xy-code/app-composer/runtime';
+import { composerSnapshotDocument, docToText, parseComposerSnapshot, withoutComposerSnapshotAttachments, type ComposerDocumentSnapshot } from '@xy-code/app-composer/model';
 
 export interface ComposerDraftDeps {
   sessionId: () => string | undefined;

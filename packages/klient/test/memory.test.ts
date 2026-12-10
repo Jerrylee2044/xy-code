@@ -5,10 +5,10 @@ import {
   IAgentLifecycleService,
   IEventBus,
   IProjectService,
-} from '@moonshot-ai/agent-core-v2';
-import { TurnPrompt } from '@moonshot-ai/agent-core-v2/agent/loop/turnOps';
-import { ISessionEventBus } from '@moonshot-ai/agent-core-v2/app/event/eventBus';
-import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
+} from '@xy-code/agent-core-v2';
+import { TurnPrompt } from '@xy-code/agent-core-v2/agent/loop/turnOps';
+import { ISessionEventBus } from '@xy-code/agent-core-v2/app/event/eventBus';
+import { removeDirectory } from '@xy-code/testkit/fixtures';
 
 import { defineKlientConformance } from './helpers/conformance.js';
 import { createKlient } from '../src/transports/memory/index.js';

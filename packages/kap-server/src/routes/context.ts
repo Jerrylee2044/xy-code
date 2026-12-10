@@ -10,8 +10,8 @@ import {
   type IAgentScopeHandle,
   type PromptOrigin,
   type Scope,
-} from '@moonshot-ai/agent-core-v2';
-import type { ContentPart, Message } from '@moonshot-ai/core/llm/message';
+} from '@xy-code/agent-core-v2';
+import type { ContentPart, Message } from '@xy-code/core/llm/message';
 import { z } from 'zod';
 
 import { okEnvelope } from '../envelope';

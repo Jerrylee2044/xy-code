@@ -7,8 +7,8 @@ import {
   type PluginInfo,
   type PluginSummary,
   type Session,
-} from '@moonshot-ai/xy-code-sdk/lite';
-import { Spacer } from '@moonshot-ai/pi-tui';
+} from '@xy-code/xy-code-sdk/lite';
+import { Spacer } from '@xy-code/pi-tui';
 
 import { Markdown } from '#/tui/components/markdown/markdown';
 

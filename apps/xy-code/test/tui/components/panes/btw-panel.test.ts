@@ -1,5 +1,5 @@
-import { ScrollView, Text, TuiAltScreen, VStack } from '@moonshot-ai/pi-tui';
-import { VirtualTerminal } from '@moonshot-ai/pi-tui/testing';
+import { ScrollView, Text, TuiAltScreen, VStack } from '@xy-code/pi-tui';
+import { VirtualTerminal } from '@xy-code/pi-tui/testing';
 import chalk from 'chalk';
 import { describe, expect, it, vi } from 'vitest';
 

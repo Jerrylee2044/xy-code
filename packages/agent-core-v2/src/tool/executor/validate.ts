@@ -1,1 +1,1 @@
-export * from '@moonshot-ai/core/tool/validate';
+export * from '@xy-code/core/tool/validate';

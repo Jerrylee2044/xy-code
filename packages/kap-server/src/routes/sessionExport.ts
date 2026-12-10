@@ -10,8 +10,8 @@ import {
   ISessionExportService,
   isError2,
   type Scope,
-} from '@moonshot-ai/agent-core-v2';
-import type { KimiHostIdentity } from '@moonshot-ai/xy-code-oauth';
+} from '@xy-code/agent-core-v2';
+import type { KimiHostIdentity } from '@xy-code/xy-code-oauth';
 
 import { requestLog } from '../lib/requestLog';
 import { defineRoute } from '../middleware/defineRoute';

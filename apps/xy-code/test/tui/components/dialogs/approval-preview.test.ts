@@ -1,5 +1,5 @@
-import { TuiAltScreen, type Terminal } from '@moonshot-ai/pi-tui';
-import { VirtualTerminal } from '@moonshot-ai/pi-tui/testing';
+import { TuiAltScreen, type Terminal } from '@xy-code/pi-tui';
+import { VirtualTerminal } from '@xy-code/pi-tui/testing';
 import { describe, expect, it, vi } from 'vitest';
 
 import {

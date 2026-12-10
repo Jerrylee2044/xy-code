@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Badge, Icon, Skeleton, Spinner, Tooltip } from '@moonshot-ai/app-ui';
-import { basename, summarizeGitStatus } from '@moonshot-ai/app-core/lib';
-import type { SessionFolderInfoRow } from '@moonshot-ai/app-client/stores';
-import { track } from '@moonshot-ai/app-client/contracts';
+import { Badge, Icon, Skeleton, Spinner, Tooltip } from '@xy-code/app-ui';
+import { basename, summarizeGitStatus } from '@xy-code/app-core/lib';
+import type { SessionFolderInfoRow } from '@xy-code/app-client/stores';
+import { track } from '@xy-code/app-client/contracts';
 import {
   SessionInfoPopover,
   SessionWorktreeIcon,
@@ -12,7 +12,7 @@ import {
   pullRequestStateKey,
   pullRequestStateLabel,
   type SessionWorktreeDisplay,
-} from '@moonshot-ai/app-components/support';
+} from '@xy-code/app-components/support';
 
 const props = withDefaults(defineProps<{
   row: SessionFolderInfoRow;

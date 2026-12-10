@@ -1,4 +1,4 @@
-import type { BackgroundTaskInfo } from '@moonshot-ai/xy-code-sdk';
+import type { BackgroundTaskInfo } from '@xy-code/xy-code-sdk';
 
 function isDetachableForegroundTask(t: BackgroundTaskInfo): boolean {
   return (

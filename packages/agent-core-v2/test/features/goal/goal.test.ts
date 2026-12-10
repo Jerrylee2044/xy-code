@@ -1,13 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PassThrough, Readable, type Writable } from 'node:stream';
 
-import { call, finishWith, held, httpError, networkError, say, type Step } from '@moonshot-ai/testkit/model';
-import { modelFixtures, type ModelFixtures } from '@moonshot-ai/testkit/vitest';
+import { call, finishWith, held, httpError, networkError, say, type Step } from '@xy-code/testkit/model';
+import { modelFixtures, type ModelFixtures } from '@xy-code/testkit/vitest';
 
 import { isUserCancellation } from '#/_base/utils/abort';
 import { CoreLoopEvent, lastUserMessage, onCoreTurnLifecycle, turnOutcomeResult } from '#/agent/loop/coreLoopEvent';
-import { createToolMessage } from '@moonshot-ai/core/llm/message';
-import type { TurnOutcome } from '@moonshot-ai/core/loop/index';
+import { createToolMessage } from '@xy-code/core/llm/message';
+import type { TurnOutcome } from '@xy-code/core/loop/index';
 
 import type { IDisposable } from '#/_base/di/lifecycle';
 import { USER_PROMPT_ORIGIN, type PromptOrigin } from '#/agent/contextMemory/types';
@@ -40,7 +40,7 @@ import type { WireRecord } from '#/wire/record';
 import { IEventBus } from '#/app/event/eventBus';
 import { APIConnectionError, APIStatusError } from '#/features/providerCatalog/catalog/errors';
 import type { ToolCall } from '#human/message';
-import type { TokenUsage } from '@moonshot-ai/core/llm/usage';
+import type { TokenUsage } from '@xy-code/core/llm/usage';
 import { ErrorCodes, errorInfo } from '#/errors';
 import type { ExecutableTool, RunnableToolExecution } from '#/tool/toolContract';
 import type { ToolInputDisplay } from '#/tool/toolInputDisplay';

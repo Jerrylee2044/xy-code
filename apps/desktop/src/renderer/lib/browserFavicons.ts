@@ -1,5 +1,5 @@
 import { shallowRef } from 'vue';
-import type { BrowserFaviconSource } from '@moonshot-ai/app-components';
+import type { BrowserFaviconSource } from '@xy-code/app-components';
 
 const REFRESH_INTERVAL_MS = 30_000;
 

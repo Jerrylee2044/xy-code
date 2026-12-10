@@ -1,5 +1,5 @@
 ---
-"@moonshot-ai/xy-code": patch
+"@xy-code/xy-code": patch
 ---
 
 Fix git commands run in another terminal sometimes failing with "index.lock: File exists" right after a reply finishes.

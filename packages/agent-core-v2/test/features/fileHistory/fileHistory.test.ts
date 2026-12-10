@@ -2,8 +2,8 @@ import { mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises';
 import { homedir, tmpdir } from 'node:os';
 import { join, posix } from 'node:path';
 
-import { slashPathOf } from '@moonshot-ai/testkit/fixtures';
-import { edit, read, say, write } from '@moonshot-ai/testkit/model';
+import { slashPathOf } from '@xy-code/testkit/fixtures';
+import { edit, read, say, write } from '@xy-code/testkit/model';
 import { Immer } from 'immer';
 import { afterEach, beforeEach, describe, expect, it, test as base, vi } from 'vitest';
 
@@ -33,7 +33,7 @@ import {
 } from '#/features/fileHistory/fileHistoryOps';
 import type { FoldContext } from '#/state/state';
 import type { IAgentLifecycleService } from '#/session/agentLifecycle/agentLifecycle';
-import type { ToolCall } from '@moonshot-ai/core/llm/message';
+import type { ToolCall } from '@xy-code/core/llm/message';
 import type { IAgentEnvironmentService } from '#/agent/environmentBinding/agentEnvironment';
 import type { IHostFileSystem } from '#/os/interface/hostFileSystem';
 import { HostFsError } from '#/os/interface/hostFsErrors';

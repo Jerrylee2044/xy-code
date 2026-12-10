@@ -1,5 +1,5 @@
 ---
-"@moonshot-ai/migration-legacy": patch
+"@xy-code/migration-legacy": patch
 ---
 
 Take the hook config schema from the engine's module without import side effects; migration output is unchanged.

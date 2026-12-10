@@ -33,14 +33,14 @@ import {
   type Scope,
   type ScopeSeed,
   type ClientKind,
-} from '@moonshot-ai/agent-core-v2';
+} from '@xy-code/agent-core-v2';
 import {
   createKimiDefaultHeaders,
   XY_CODE_PROVIDER_NAME,
   type KimiHostIdentity,
-} from '@moonshot-ai/xy-code-oauth';
-import type { ServiceClassRecipe } from '@moonshot-ai/agent-core-v2/_base/di/fiber';
-import { RemoteEnvironmentProviderFactory } from '@moonshot-ai/agent-core-v2/remote';
+} from '@xy-code/xy-code-oauth';
+import type { ServiceClassRecipe } from '@xy-code/agent-core-v2/_base/di/fiber';
+import { RemoteEnvironmentProviderFactory } from '@xy-code/agent-core-v2/remote';
 import { createAsyncApiDocument } from './protocol/asyncapi';
 import Fastify, { type FastifyInstance } from 'fastify';
 
@@ -98,12 +98,12 @@ import { heldPromptDispatcher } from './routes/heldPromptDispatcher';
 import { SessionWorktreeService } from './services/worktrees/sessionWorktreeService';
 import { startConfigChangedPublisher } from './services/config/configChangedPublisher';
 import { UiPreferencesStore } from './services/uiPreferences/uiPreferencesStore';
-import { IAtomicDocumentStore } from '@moonshot-ai/agent-core-v2/persistence/interface/atomicDocumentStore';
+import { IAtomicDocumentStore } from '@xy-code/agent-core-v2/persistence/interface/atomicDocumentStore';
 import { createAuthFailureLimiter } from './middleware/rateLimit';
 import {
   createRemoteControlManager,
   RemoteControlDeviceClient,
-} from '@moonshot-ai/remote-control';
+} from '@xy-code/remote-control';
 
 import { createAuthTokenService, type IAuthTokenService } from './services/auth/authTokenService';
 import { createCredentialValidator } from './services/auth/credentials';

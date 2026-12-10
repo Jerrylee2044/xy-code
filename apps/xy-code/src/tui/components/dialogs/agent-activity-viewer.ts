@@ -1,5 +1,5 @@
-import { Key, matchesKey, type Terminal } from '@moonshot-ai/pi-tui';
-import type { BackgroundTaskInfo } from '@moonshot-ai/xy-code-sdk';
+import { Key, matchesKey, type Terminal } from '@xy-code/pi-tui';
+import type { BackgroundTaskInfo } from '@xy-code/xy-code-sdk';
 
 import { MESSAGE_INDENT } from '#/tui/constant/rendering';
 import { STATUS_BULLET } from '#/tui/constant/symbols';

@@ -11,8 +11,8 @@
  * escapers byte-identical with the legacy v1 output so a v1-written and a
  * v2-written import reduce to the same history.
  */
-import type { ContextMessage } from '@moonshot-ai/agent-core-v2';
-import { estimateTokensForMessages } from '@moonshot-ai/agent-core-v2/features/tokenCounting/session/tokens';
+import type { ContextMessage } from '@xy-code/agent-core-v2';
+import { estimateTokensForMessages } from '@xy-code/agent-core-v2/features/tokenCounting/session/tokens';
 
 import { ErrorCodes, KimiError } from '#/errors';
 

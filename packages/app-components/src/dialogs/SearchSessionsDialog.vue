@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { Session, WorkspaceView } from '@moonshot-ai/app-core/client/types';
-import { highlightHtml, pathSearchKey, snippet } from '@moonshot-ai/app-core/lib';
-import { Dialog, EmptyState, Icon, Input, Kbd, Tooltip, useImeComposition } from '@moonshot-ai/app-ui';
+import type { Session, WorkspaceView } from '@xy-code/app-core/client/types';
+import { highlightHtml, pathSearchKey, snippet } from '@xy-code/app-core/lib';
+import { Dialog, EmptyState, Icon, Input, Kbd, Tooltip, useImeComposition } from '@xy-code/app-ui';
 
 const { t } = useI18n();
 

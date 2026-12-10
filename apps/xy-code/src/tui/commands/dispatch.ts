@@ -1,8 +1,8 @@
-import { TuiAltScreen, type Component, type Focusable } from '@moonshot-ai/pi-tui';
-import type { DeviceAuthorization } from '@moonshot-ai/xy-code-oauth';
+import { TuiAltScreen, type Component, type Focusable } from '@xy-code/pi-tui';
+import type { DeviceAuthorization } from '@xy-code/xy-code-oauth';
 import type { ReverseRpcModalOwner } from '../reverse-rpc/modal-coordinator';
 
-import type { KimiHarness, Session, ThinkingEffort } from '@moonshot-ai/xy-code-sdk';
+import type { KimiHarness, Session, ThinkingEffort } from '@xy-code/xy-code-sdk';
 
 import type { ColorToken, ThemeName } from '#/tui/theme';
 

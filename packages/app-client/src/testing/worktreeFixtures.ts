@@ -9,7 +9,7 @@ import {
   type AppWorktreeRisk,
   type AppWorktreeSetup,
   type WorkspaceGitBranches,
-} from '@moonshot-ai/app-core/api';
+} from '@xy-code/app-core/api';
 
 export function worktreeSetup(overrides: Partial<AppWorktreeSetup> = {}): AppWorktreeSetup {
   return {

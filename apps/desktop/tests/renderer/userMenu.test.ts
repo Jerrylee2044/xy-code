@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { computed, createApp, defineComponent, h, nextTick, ref, type App } from 'vue';
-import { createKimiI18n } from '@moonshot-ai/app-i18n';
-import { IconResolverKey } from '@moonshot-ai/app-ui';
-import type { SwitchManagedWorkspaceOutcome } from '@moonshot-ai/app-client/stores';
-import { BUSINESS_WORKSPACE_DISABLED_ERROR_CODE } from '@moonshot-ai/app-core/api';
+import { createKimiI18n } from '@xy-code/app-i18n';
+import { IconResolverKey } from '@xy-code/app-ui';
+import type { SwitchManagedWorkspaceOutcome } from '@xy-code/app-client/stores';
+import { BUSINESS_WORKSPACE_DISABLED_ERROR_CODE } from '@xy-code/app-core/api';
 import type { ManagedUserInfo, ManagedWorkspace, ManagedWorkspaceTarget } from '../../src/renderer/api/types';
 
 const mockManagedProviderStatus = ref<string | null>('authenticated');
@@ -34,7 +34,7 @@ const mockSetColorScheme = vi.fn();
 const mockNotify = vi.fn();
 const mockLogout = vi.fn().mockResolvedValue(undefined);
 
-vi.mock('@moonshot-ai/app-client/client', () => ({
+vi.mock('@xy-code/app-client/client', () => ({
   toast: (...args: unknown[]) => mockToast(...args),
   useKimiWebClient: () => ({
     managedProviderStatus: mockManagedProviderStatus,
@@ -58,15 +58,15 @@ vi.mock('@moonshot-ai/app-client/client', () => ({
   }),
 }));
 
-vi.mock('@moonshot-ai/app-client/composables', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@moonshot-ai/app-client/composables')>();
+vi.mock('@xy-code/app-client/composables', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@xy-code/app-client/composables')>();
   return {
     ...actual,
     useConfirmDialog: () => ({ confirm: vi.fn() }),
   };
 });
 
-vi.mock('@moonshot-ai/app-client/contracts', () => ({
+vi.mock('@xy-code/app-client/contracts', () => ({
   track: vi.fn(),
 }));
 

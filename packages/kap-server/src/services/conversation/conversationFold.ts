@@ -3,15 +3,15 @@ import { createHash } from 'node:crypto';
 import {
   PROVIDER_FILTERED_ERROR_CODE,
   type ContextMessage,
-} from '@moonshot-ai/agent-core-v2';
-import { isUserPromptSubmitHookPart } from '@moonshot-ai/agent-core-v2/agent/contextMemory/hookParts';
-import type { LoopRecordedEvent } from '@moonshot-ai/agent-core-v2/agent/contextMemory/loopEventFold';
-import { LoopErrors } from '@moonshot-ai/agent-core-v2/agent/loop/errors';
-import { turnModelStepSchema, type TurnModelStep, type TurnReplyModel } from '@moonshot-ai/agent-core-v2/agent/loop/turnOps';
-import { isUndoAnchorOrigin, isValidUndoCount } from '@moonshot-ai/agent-core-v2/agent/undo/undoAnchor';
-import { stripBundledSkillBlocks } from '@moonshot-ai/core/llm/origin';
-import type { ContentPart } from '@moonshot-ai/core/llm/message';
-import type { WireRecord } from '@moonshot-ai/agent-core-v2/wire/record';
+} from '@xy-code/agent-core-v2';
+import { isUserPromptSubmitHookPart } from '@xy-code/agent-core-v2/agent/contextMemory/hookParts';
+import type { LoopRecordedEvent } from '@xy-code/agent-core-v2/agent/contextMemory/loopEventFold';
+import { LoopErrors } from '@xy-code/agent-core-v2/agent/loop/errors';
+import { turnModelStepSchema, type TurnModelStep, type TurnReplyModel } from '@xy-code/agent-core-v2/agent/loop/turnOps';
+import { isUndoAnchorOrigin, isValidUndoCount } from '@xy-code/agent-core-v2/agent/undo/undoAnchor';
+import { stripBundledSkillBlocks } from '@xy-code/core/llm/origin';
+import type { ContentPart } from '@xy-code/core/llm/message';
+import type { WireRecord } from '@xy-code/agent-core-v2/wire/record';
 
 import {
   conversationContinuationSchema,

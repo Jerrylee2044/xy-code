@@ -1,7 +1,7 @@
 import { reactive } from 'vue';
-import { isMcpAuthorizationUrl, mcpAuthCardOf } from '@moonshot-ai/app-core/client';
-import type { McpAuthRequest } from '@moonshot-ai/app-core/client/types';
-import type { ConversationFrame, ConversationTurn } from '@moonshot-ai/app-core/conversation';
+import { isMcpAuthorizationUrl, mcpAuthCardOf } from '@xy-code/app-core/client';
+import type { McpAuthRequest } from '@xy-code/app-core/client/types';
+import type { ConversationFrame, ConversationTurn } from '@xy-code/app-core/conversation';
 import { createDesktopOAuthAutoOpen } from '../lib/oauthAutoOpen';
 import { isLocalPromptId } from '../client/promptId';
 

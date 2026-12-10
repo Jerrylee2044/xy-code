@@ -8,9 +8,9 @@ import {
   type MentionItem,
   type SessionSearch,
 } from '../src/composables';
-import type { FileItem } from '@moonshot-ai/app-core/client';
-import type { AppSkill } from '@moonshot-ai/app-core/api';
-import type { TextFieldLike } from '@moonshot-ai/app-composer/runtime';
+import type { FileItem } from '@xy-code/app-core/client';
+import type { AppSkill } from '@xy-code/app-core/api';
+import type { TextFieldLike } from '@xy-code/app-composer/runtime';
 import type { SessionMentionCandidate } from '../src/lib/sessionReferences';
 
 interface MockEditor {

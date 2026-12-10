@@ -1,4 +1,4 @@
-import { bash, edit, held, remindersIn, say, unitsOf } from '@moonshot-ai/testkit/model';
+import { bash, edit, held, remindersIn, say, unitsOf } from '@xy-code/testkit/model';
 
 import { expect, scenario } from '../../support/scenario';
 

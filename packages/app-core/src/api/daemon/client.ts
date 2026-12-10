@@ -4,7 +4,7 @@ import { bytesToHex } from '@noble/hashes/utils.js';
 import { buildRestUrl, buildWsUrl } from '../config';
 import { noopTracer } from '../../contracts';
 import type { ClientIdentity, CredentialStore, Tracer } from '../../contracts';
-import type { UiPreferenceOperation } from '@moonshot-ai/xy-code-product/ui-preferences';
+import type { UiPreferenceOperation } from '@xy-code/xy-code-product/ui-preferences';
 import type {
   AddProviderInput,
   AddProviderModelInput,

@@ -1,8 +1,8 @@
 import { createPinia } from 'pinia';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { AppWorktree, RemoveWorktreeResult, WorktreeList } from '@moonshot-ai/app-core/api';
-import { STORAGE_KEYS, WORKTREE_DISK_REMINDER_STEP_BYTES as GB } from '@moonshot-ai/app-core/lib';
+import type { AppWorktree, RemoveWorktreeResult, WorktreeList } from '@xy-code/app-core/api';
+import { STORAGE_KEYS, WORKTREE_DISK_REMINDER_STEP_BYTES as GB } from '@xy-code/app-core/lib';
 import { initClientApi, resetClientApi } from '../src/client/api';
 import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
 import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';

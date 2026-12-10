@@ -16,7 +16,7 @@ if (!inputDir || !tag) {
   process.exit(1);
 }
 
-const version = tag.replace(/^@moonshot-ai\/xy-code@/, '').replace(/^v/, '');
+const version = tag.replace(/^@xy-code\/xy-code@/, '').replace(/^v/, '');
 
 for (const tool of ['unzip', 'zstd', 'tar']) {
   try {

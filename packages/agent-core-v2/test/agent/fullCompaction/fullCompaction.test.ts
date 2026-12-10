@@ -5,10 +5,10 @@ import { tmpdir } from 'node:os';
 import { resolve as nativeResolve } from 'node:path';
 import { join } from 'pathe';
 
-import type { Message } from '@moonshot-ai/core/llm/message';
-import { openAIProtocol } from '@moonshot-ai/core/llm/builtin/protocol/openai/index';
-import type { LlmRequest } from '@moonshot-ai/core/llm/request';
-import type { TokenUsage } from '@moonshot-ai/core/llm/usage';
+import type { Message } from '@xy-code/core/llm/message';
+import { openAIProtocol } from '@xy-code/core/llm/builtin/protocol/openai/index';
+import type { LlmRequest } from '@xy-code/core/llm/request';
+import type { TokenUsage } from '@xy-code/core/llm/usage';
 import { afterEach, describe, expect, it, test as base, vi } from 'vitest';
 
 import {
@@ -68,7 +68,7 @@ import {
   withUsage,
   type FakeModel,
   type ModelRequest,
-} from '@moonshot-ai/testkit/model';
+} from '@xy-code/testkit/model';
 import { IFileSystemStorageService } from '#/persistence/interface/storage';
 import { InMemoryStorageService } from '#/persistence/backends/memory/inMemoryStorageService';
 import { ISessionTokenCountingService } from '#/features/tokenCounting/session/sessionTokenCounting';

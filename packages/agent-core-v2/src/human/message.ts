@@ -5,7 +5,7 @@ import {
   type PassthroughFields,
   type StreamedMessagePart as CoreStreamedMessagePart,
   type ToolCall as CoreToolCall,
-} from '@moonshot-ai/core/llm/message';
+} from '@xy-code/core/llm/message';
 
 export interface ToolDescription {
   name: string;

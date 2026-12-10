@@ -11,8 +11,8 @@ import {
   type McpServerInspection,
   type McpServerLocator,
   type McpServerTestTarget,
-} from '@moonshot-ai/agent-core-v2';
-import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
+} from '@xy-code/agent-core-v2';
+import { removeDirectory } from '@xy-code/testkit/fixtures';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { type RunningServer, startServer } from '../src/start';

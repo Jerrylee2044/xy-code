@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi, type TestContext } from 'vitest';
 import { appendContext } from '../../agent/contextMemory/stubs';
 import { createControlledPromise } from '@antfu/utils';
-import { call, say, type FakeModel, type ModelRequest } from '@moonshot-ai/testkit/model';
+import { call, say, type FakeModel, type ModelRequest } from '@xy-code/testkit/model';
 
 import { IAgentConversationUndoService } from '#/agent/undo/undo';
 import type { ContextMessage } from '#/agent/contextMemory/types';
@@ -35,7 +35,7 @@ import {
   type TestkitAgentFixtures,
 } from '../../harness';
 import { createMemoryMcpOAuthStore, startEchoHttpMcpServer } from '../../mcpCore/stubs';
-import type { Message } from '@moonshot-ai/core/llm/message';
+import type { Message } from '@xy-code/core/llm/message';
 
 function toolsOf(message: Message | undefined) {
   return message?.role === 'system' ? message.tools : undefined;

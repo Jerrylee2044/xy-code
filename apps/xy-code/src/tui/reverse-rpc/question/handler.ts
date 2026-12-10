@@ -1,4 +1,4 @@
-import type { QuestionHandler, QuestionRequest, QuestionResult } from '@moonshot-ai/xy-code-sdk';
+import type { QuestionHandler, QuestionRequest, QuestionResult } from '@xy-code/xy-code-sdk';
 
 import type {
   QuestionPanelData,

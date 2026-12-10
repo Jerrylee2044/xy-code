@@ -1,4 +1,4 @@
-import type { KimiHarness, KimiWorktree } from '@moonshot-ai/xy-code-sdk';
+import type { KimiHarness, KimiWorktree } from '@xy-code/xy-code-sdk';
 
 import {
   removalLosses,

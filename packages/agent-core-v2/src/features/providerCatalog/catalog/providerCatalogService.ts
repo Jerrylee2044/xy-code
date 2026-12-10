@@ -1,11 +1,11 @@
 import {
   isBusinessMembershipRevokedCode,
   parseXYCodeCustomHeaders,
-} from '@moonshot-ai/xy-code-oauth';
+} from '@xy-code/xy-code-oauth';
 import {
   apiKeyEnvMissingMessage,
   declaredProviderCredential,
-} from '@moonshot-ai/xy-code-oauth/provider-credential';
+} from '@xy-code/xy-code-oauth/provider-credential';
 
 import { Disposable, type IDisposable } from '#/_base/di/lifecycle';
 import {
@@ -33,19 +33,19 @@ import {
   type LlmCredentialProvider,
   type LlmEndpoint,
   type ModelCapability,
-} from '@moonshot-ai/core/llm/request';
-import { createBedrockTokenProvider } from '@moonshot-ai/core/llm/builtin/provider/bedrock/credentials';
+} from '@xy-code/core/llm/request';
+import { createBedrockTokenProvider } from '@xy-code/core/llm/builtin/provider/bedrock/credentials';
 import {
   contentsOf,
   createRequester as createCoreRequester,
   type InitializedLlmRequester,
   type InitializedLlmRequestPart,
-} from '@moonshot-ai/core/llm/requester';
-import { createLlmHeadersTimeoutFetch } from '@moonshot-ai/core/llm/transport/headers-timeout';
+} from '@xy-code/core/llm/requester';
+import { createLlmHeadersTimeoutFetch } from '@xy-code/core/llm/transport/headers-timeout';
 import {
   createLlmRequesterExecution,
   type LlmRequesterExecution,
-} from '@moonshot-ai/core/llm/policy/policy';
+} from '@xy-code/core/llm/policy/policy';
 import { CONFIG_INVALID_ERROR_CODE } from '#/features/providerCatalog/catalog/errors';
 import type { Protocol, ProtocolProviderOptions } from './protocol/protocol';
 import {

@@ -1,4 +1,4 @@
-import type { ContentPart } from '@moonshot-ai/core/llm/message';
+import type { ContentPart } from '@xy-code/core/llm/message';
 import type { ToolInputDisplay } from '#/tool/toolInputDisplay';
 import type {
   ExecutableTool as LegacyExecutableTool,

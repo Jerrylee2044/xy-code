@@ -1,8 +1,8 @@
 import type {
   BackgroundTaskInfo,
   Event,
-} from '@moonshot-ai/xy-code-sdk';
-import type { Component } from '@moonshot-ai/pi-tui';
+} from '@xy-code/xy-code-sdk';
+import type { Component } from '@xy-code/pi-tui';
 
 import {
   AgentSwarmProgressComponent,

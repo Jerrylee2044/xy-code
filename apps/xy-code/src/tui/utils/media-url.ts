@@ -1,4 +1,4 @@
-import { isDaemonFileUrl } from '@moonshot-ai/xy-code-sdk/lite';
+import { isDaemonFileUrl } from '@xy-code/xy-code-sdk/lite';
 
 export type MediaUrlKind = 'audio' | 'image' | 'video';
 

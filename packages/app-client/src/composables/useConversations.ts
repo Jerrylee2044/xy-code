@@ -1,5 +1,5 @@
 import { ref, shallowReactive, type Ref } from 'vue';
-import type { KimiEventConnection, KimiWebApi } from '@moonshot-ai/app-core/api';
+import type { KimiEventConnection, KimiWebApi } from '@xy-code/app-core/api';
 import {
   applyConversationFrame,
   EMPTY_CONVERSATION,
@@ -11,7 +11,7 @@ import {
   type ConversationNotice,
   type ConversationTurn,
   type ConversationView,
-} from '@moonshot-ai/app-core/conversation';
+} from '@xy-code/app-core/conversation';
 
 const OLDER_PAGE_SIZE = 20;
 

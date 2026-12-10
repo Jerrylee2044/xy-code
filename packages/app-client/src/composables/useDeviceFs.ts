@@ -1,5 +1,5 @@
-import type { FsBrowseResult } from '@moonshot-ai/app-core/api';
-import { logWarn, resolveLocalPath } from '@moonshot-ai/app-core/lib';
+import type { FsBrowseResult } from '@xy-code/app-core/api';
+import { logWarn, resolveLocalPath } from '@xy-code/app-core/lib';
 import { getDeviceApi } from '../client/api';
 
 export function useDeviceFs() {

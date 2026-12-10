@@ -1,8 +1,8 @@
 import { getCurrentScope, onScopeDispose, ref } from 'vue';
 
-import { isDaemonApiError, type KimiWebApi, type RemoteControlStatus } from '@moonshot-ai/app-core/api';
-import type { RcDevice } from '@moonshot-ai/app-core/lib';
-import { getClientApi } from '@moonshot-ai/app-client/client';
+import { isDaemonApiError, type KimiWebApi, type RemoteControlStatus } from '@xy-code/app-core/api';
+import type { RcDevice } from '@xy-code/app-core/lib';
+import { getClientApi } from '@xy-code/app-client/client';
 
 export type RemoteControlApi = Pick<
   KimiWebApi,

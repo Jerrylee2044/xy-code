@@ -1,4 +1,4 @@
-import { createKimiUserAgent, type KimiHostIdentity } from '@moonshot-ai/xy-code-oauth';
+import { createKimiUserAgent, type KimiHostIdentity } from '@xy-code/xy-code-oauth';
 
 import { CLI_MSH_PLATFORM, CLI_USER_AGENT_PRODUCT } from '#/constant/app';
 

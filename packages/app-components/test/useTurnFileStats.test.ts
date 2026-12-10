@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { effectScope, nextTick, ref, shallowRef, type EffectScope, type Ref } from 'vue';
-import type { FetchTurnFileChanges, TurnFileChangesResult } from '@moonshot-ai/app-client/contracts';
-import type { KimiWebApi, TurnFileHistoryChange } from '@moonshot-ai/app-core/api';
+import type { FetchTurnFileChanges, TurnFileChangesResult } from '@xy-code/app-client/contracts';
+import type { KimiWebApi, TurnFileHistoryChange } from '@xy-code/app-core/api';
 import { initClientApi, resetClientApi } from '../../app-client/src/client/api';
 import { createFakeKimiWebApi } from '../../app-client/src/testing/fakeKimiWebApi';
 import { resetKimiClientDeps, setKimiClientDeps } from '../../app-client/src/client/deps';

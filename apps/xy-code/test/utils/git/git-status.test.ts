@@ -48,7 +48,7 @@ vi.mock('chokidar', () => {
   return { FSWatcher };
 });
 
-import type { GitPullRequest, GitStatusSummary } from '@moonshot-ai/xy-code-sdk';
+import type { GitPullRequest, GitStatusSummary } from '@xy-code/xy-code-sdk';
 
 import {
   createGitStatusCache,

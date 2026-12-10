@@ -1,4 +1,4 @@
-# @moonshot-ai/xy-code-sdk
+# @xy-code/xy-code-sdk
 
 The TypeScript SDK for XY Code
 

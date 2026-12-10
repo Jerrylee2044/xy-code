@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { basename, isAbsolute, join } from 'node:path';
 
-import { TIMEOUTS, until, WaitTimeoutError } from '@moonshot-ai/testkit/fixtures';
+import { TIMEOUTS, until, WaitTimeoutError } from '@xy-code/testkit/fixtures';
 import type { Locator, Page } from '@playwright/test';
 
 import {

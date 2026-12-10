@@ -1,4 +1,4 @@
-import type { PermissionMode } from '@moonshot-ai/xy-code-sdk';
+import type { PermissionMode } from '@xy-code/xy-code-sdk';
 
 import { PERMISSION_MODE_DESCRIPTIONS, PERMISSION_MODE_DISPLAY_NAMES } from '#/tui/utils/permission-mode';
 

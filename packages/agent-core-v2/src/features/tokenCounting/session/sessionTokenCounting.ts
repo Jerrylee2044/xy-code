@@ -5,8 +5,8 @@ import type {
   TokenCountingRequest,
   TokenCountingStrategy,
 } from '../agent/tokenCounting';
-import type { Message, ToolDescription as Tool } from '@moonshot-ai/core/llm/message';
-import type { TokenUsage } from '@moonshot-ai/core/llm/usage';
+import type { Message, ToolDescription as Tool } from '@xy-code/core/llm/message';
+import type { TokenUsage } from '@xy-code/core/llm/usage';
 
 export interface TokenCountingRebaseInput {
   readonly length: number;

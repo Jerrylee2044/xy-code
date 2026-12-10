@@ -96,38 +96,38 @@
       ];
 
       workspaceNames = [
-        "@moonshot-ai/acp-server"
-        "@moonshot-ai/agent-core-v2"
-        "@moonshot-ai/app-client"
-        "@moonshot-ai/app-components"
-        "@moonshot-ai/app-composer"
-        "@moonshot-ai/app-core"
-        "@moonshot-ai/app-i18n"
-        "@moonshot-ai/app-markdown"
-        "@moonshot-ai/app-ui"
-        "@moonshot-ai/core"
-        "@moonshot-ai/kap-server"
-        "@moonshot-ai/migration-legacy"
-        "@moonshot-ai/xy-code-sdk"
-        "@moonshot-ai/xy-code-oauth"
-        "@moonshot-ai/klient"
-        "@moonshot-ai/pi-tui"
-        "@moonshot-ai/xy-code-product"
-        "@moonshot-ai/remote-control"
-        "@moonshot-ai/session-import"
-        "@moonshot-ai/kimi-telemetry"
-        "@moonshot-ai/testkit"
-        "@moonshot-ai/tree-sitter-bash"
-        "@moonshot-ai/vite-preset"
+        "@xy-code/acp-server"
+        "@xy-code/agent-core-v2"
+        "@xy-code/app-client"
+        "@xy-code/app-components"
+        "@xy-code/app-composer"
+        "@xy-code/app-core"
+        "@xy-code/app-i18n"
+        "@xy-code/app-markdown"
+        "@xy-code/app-ui"
+        "@xy-code/core"
+        "@xy-code/kap-server"
+        "@xy-code/migration-legacy"
+        "@xy-code/xy-code-sdk"
+        "@xy-code/xy-code-oauth"
+        "@xy-code/klient"
+        "@xy-code/pi-tui"
+        "@xy-code/xy-code-product"
+        "@xy-code/remote-control"
+        "@xy-code/session-import"
+        "@xy-code/telemetry"
+        "@xy-code/testkit"
+        "@xy-code/tree-sitter-bash"
+        "@xy-code/vite-preset"
         "xy-code-app"
-        "@moonshot-ai/xy-code"
+        "@xy-code/xy-code"
         "xy-code"
-        "@moonshot-ai/vis"
-        "@moonshot-ai/vis-server"
-        "@moonshot-ai/vis-web"
+        "@xy-code/vis"
+        "@xy-code/vis-server"
+        "@xy-code/vis-web"
         "xy-code-docs"
-        "@moonshot-ai/scenarios"
-        "@moonshot-ai/e2e"
+        "@xy-code/scenarios"
+        "@xy-code/e2e"
       ];
     in
     {
@@ -223,7 +223,7 @@
               # executable.
               node apps/xy-code/scripts/sync-web-dist.mjs
               node apps/xy-code/scripts/check-web-assets.mjs
-              pnpm --filter=@moonshot-ai/xy-code run build:native:sea
+              pnpm --filter=@xy-code/xy-code run build:native:sea
               runHook postBuild
             '';
 

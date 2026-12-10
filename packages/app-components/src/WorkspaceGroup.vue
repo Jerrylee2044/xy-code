@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed, ref, type ComponentPublicInstance, type Ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import type { WorkspaceGroup, WorkspaceView } from '@moonshot-ai/app-core/client/types';
+import type { WorkspaceGroup, WorkspaceView } from '@xy-code/app-core/client/types';
 import SessionRow from './SessionRow.vue';
 import { useSessionDrag, usePinnedReturnTarget } from './composables/useSessionDrag';
-import { Icon, IconButton, Tooltip, useImeComposition } from '@moonshot-ai/app-ui';
-import { hostsStore } from '@moonshot-ai/app-client/stores';
-import { nativePath } from '@moonshot-ai/app-core/lib';
+import { Icon, IconButton, Tooltip, useImeComposition } from '@xy-code/app-ui';
+import { hostsStore } from '@xy-code/app-client/stores';
+import { nativePath } from '@xy-code/app-core/lib';
 import WorkspaceIcon from './WorkspaceIcon.vue';
 
 const { t } = useI18n();

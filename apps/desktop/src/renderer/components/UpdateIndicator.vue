@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Icon, Tooltip } from '@moonshot-ai/app-ui';
-import type { IconName } from '@moonshot-ai/app-ui/icons';
-import { useCanaryChannel, useUpdateStatus } from '@moonshot-ai/app-client/composables';
-import { configStore } from '@moonshot-ai/app-client/stores';
+import { Icon, Tooltip } from '@xy-code/app-ui';
+import type { IconName } from '@xy-code/app-ui/icons';
+import { useCanaryChannel, useUpdateStatus } from '@xy-code/app-client/composables';
+import { configStore } from '@xy-code/app-client/stores';
 import { track } from '../lib/track';
 
 const { t } = useI18n();

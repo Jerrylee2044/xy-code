@@ -13,7 +13,7 @@ import {
 } from 'node:fs/promises';
 import { dirname, join, posix, resolve } from 'node:path';
 
-import { replaceFile } from '@moonshot-ai/core/utils/fs';
+import { replaceFile } from '@xy-code/core/utils/fs';
 
 import picomatch from 'picomatch';
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, inject, nextTick, onMounted, ref, watch, type ComponentPublicInstance } from 'vue';
 import { ImageNode, type ImageNodeProps } from 'markstream-vue';
-import { OpenMarkdownImageKey } from '@moonshot-ai/app-core/contracts';
+import { OpenMarkdownImageKey } from '@xy-code/app-core/contracts';
 import { MarkdownImageSizesKey } from './lib/imageSizes';
 
 const props = defineProps<Omit<ImageNodeProps, 'node'> & { node?: ImageNodeProps['node'] }>();

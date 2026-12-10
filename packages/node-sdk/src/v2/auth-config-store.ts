@@ -1,11 +1,11 @@
 import { isDeepStrictEqual } from 'node:util';
 
-import type { IConfigService } from '@moonshot-ai/agent-core-v2';
+import type { IConfigService } from '@xy-code/agent-core-v2';
 import {
   MANAGED_CONFIG_SECTIONS,
   readUserManagedConfigShape,
-} from '@moonshot-ai/agent-core-v2/features/auth/managedConfigShape';
-import type { ManagedKimiConfigShape } from '@moonshot-ai/xy-code-oauth';
+} from '@xy-code/agent-core-v2/features/auth/managedConfigShape';
+import type { ManagedKimiConfigShape } from '@xy-code/xy-code-oauth';
 
 import type { KimiAuthConfigStore } from '#/auth';
 import { invalidConfigForUpdateError } from '#/config/index';

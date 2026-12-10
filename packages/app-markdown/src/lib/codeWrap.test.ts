@@ -12,7 +12,7 @@ import {
   toggleWrapIndex,
 } from './codeWrap';
 import { nextTick } from 'vue';
-import { openMenuCount } from '@moonshot-ai/app-ui';
+import { openMenuCount } from '@xy-code/app-ui';
 import {
   CODE_TIP_ATTR,
   ensureCodeTooltip,

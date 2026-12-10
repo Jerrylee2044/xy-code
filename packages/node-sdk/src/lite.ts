@@ -63,16 +63,16 @@ export {
   PLUGIN_MARKETPLACE_TIERS,
   readPluginMarketplace,
   withLatestVersions,
-} from '@moonshot-ai/agent-core-v2/app/plugin/marketplace';
-export { PluginAvailabilityStore } from '@moonshot-ai/agent-core-v2/app/plugin/availability';
-export { resolveConfigPath, resolveKimiHome } from '@moonshot-ai/agent-core-v2/app/bootstrap/bootstrap';
-export { sameDir } from '@moonshot-ai/agent-core-v2/_base/utils/workdir-slug';
+} from '@xy-code/agent-core-v2/app/plugin/marketplace';
+export { PluginAvailabilityStore } from '@xy-code/agent-core-v2/app/plugin/availability';
+export { resolveConfigPath, resolveKimiHome } from '@xy-code/agent-core-v2/app/bootstrap/bootstrap';
+export { sameDir } from '@xy-code/agent-core-v2/_base/utils/workdir-slug';
 export type { LogContext, LogLevel, LogPayload, Logger } from '#/logging/index';
 
 export { effectiveModelAlias, loadRuntimeConfigSafe } from '#/config/index';
 export { limitAgentReplayByTurns } from '#/replay';
-export { parseAgentFileText } from '@moonshot-ai/agent-core-v2/project/projectAgentProfileLoader/internal/agentFile';
-export { resolveAgentPath } from '@moonshot-ai/agent-core-v2/project/projectAgentProfileLoader/internal/paths';
+export { parseAgentFileText } from '@xy-code/agent-core-v2/project/projectAgentProfileLoader/internal/agentFile';
+export { resolveAgentPath } from '@xy-code/agent-core-v2/project/projectAgentProfileLoader/internal/paths';
 
 export { installGlobalProxyDispatcher } from '#/proxy';
 
@@ -81,14 +81,14 @@ export {
   gateImageFormatParts,
   IMAGE_BYTE_BUDGET,
   MAX_IMAGE_EDGE_PX,
-} from '@moonshot-ai/agent-core-v2/agent/media/image-compress';
+} from '@xy-code/agent-core-v2/agent/media/image-compress';
 export {
   buildUnsupportedImageNotice,
   isModelAcceptedImageMime,
   normalizeImageMime,
   parseImageDataUrl,
-} from '@moonshot-ai/agent-core-v2/agent/media/image-format-policy';
-export { persistOriginalImage, sessionMediaOriginalsDir } from '@moonshot-ai/agent-core-v2/agent/media/image-originals';
+} from '@xy-code/agent-core-v2/agent/media/image-format-policy';
+export { persistOriginalImage, sessionMediaOriginalsDir } from '@xy-code/agent-core-v2/agent/media/image-originals';
 export { compressBase64ForModel, compressImageForModel, ImageLimits } from '#/image';
 export type {
   CompressImageOptions,
@@ -136,11 +136,11 @@ export {
   isDaemonFileUrl,
   matchSingleMediaPathTag,
   parseDaemonFileUrl,
-} from '@moonshot-ai/agent-core-v2/agent/media/mediaRef';
+} from '@xy-code/agent-core-v2/agent/media/mediaRef';
 export type {
   DaemonFileRef,
   MediaKind,
-} from '@moonshot-ai/agent-core-v2/agent/media/mediaRef';
+} from '@xy-code/agent-core-v2/agent/media/mediaRef';
 
 export type {
   FeedbackAttachmentLevel,
@@ -148,7 +148,7 @@ export type {
   FeedbackSessionPreview,
   FeedbackSubmitInput,
   FeedbackSubmitResult,
-} from '@moonshot-ai/agent-core-v2/features/feedback/feedback';
+} from '@xy-code/agent-core-v2/features/feedback/feedback';
 export type {
   KimiAuthLoginResult,
   KimiAuthLogoutResult,
@@ -158,7 +158,7 @@ export {
   BUSINESS_MEMBERSHIP_REVOKED_CODES,
   BUSINESS_MEMBERSHIP_REVOKED_MESSAGE,
   isBusinessMembershipRevokedCode,
-} from '@moonshot-ai/xy-code-oauth';
+} from '@xy-code/xy-code-oauth';
 export type {
   BusinessMembershipRevokedCode,
   ManagedAccountProfile,
@@ -166,7 +166,7 @@ export type {
   ManagedWorkspace,
   ManagedWorkspacesResult,
   WorkspaceTarget,
-} from '@moonshot-ai/xy-code-oauth';
+} from '@xy-code/xy-code-oauth';
 
 export * from '#/events';
 export type * from '#/types';

@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { computed, ref, shallowRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Button, EmptyState, Icon, IconButton, ScrollArea, Spinner, Tooltip } from '@moonshot-ai/app-ui';
-import { getClientApi, sessionObservationOptions, useKimiWebClient } from '@moonshot-ai/app-client/client';
-import { ContextComposition } from '@moonshot-ai/app-components/support';
-import { formatTokenEstimate } from '@moonshot-ai/app-core/lib';
+import { Button, EmptyState, Icon, IconButton, ScrollArea, Spinner, Tooltip } from '@xy-code/app-ui';
+import { getClientApi, sessionObservationOptions, useKimiWebClient } from '@xy-code/app-client/client';
+import { ContextComposition } from '@xy-code/app-components/support';
+import { formatTokenEstimate } from '@xy-code/app-core/lib';
 import type {
   ReadRequestOptions,
   SessionContextItemSummary,
   SessionContextItemsResponse,
   SessionContextSummary,
-} from '@moonshot-ai/app-core/api';
+} from '@xy-code/app-core/api';
 import ContextItemDialog from './ContextItemDialog.vue';
 
 type FetchMode = 'reset' | 'more' | 'refresh';

@@ -1,4 +1,4 @@
-import type { TurnEndedEvent, TurnStartedEvent } from '@moonshot-ai/xy-code-sdk';
+import type { TurnEndedEvent, TurnStartedEvent } from '@xy-code/xy-code-sdk';
 import { describe, expect, it, vi } from 'vitest';
 
 import {

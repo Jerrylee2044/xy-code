@@ -1,4 +1,4 @@
-import type { AutocompleteItem } from '@moonshot-ai/pi-tui';
+import type { AutocompleteItem } from '@xy-code/pi-tui';
 
 export interface ArgCompletionSpec {
   readonly value: string;

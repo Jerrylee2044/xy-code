@@ -1,5 +1,5 @@
 import { computed, onScopeDispose, shallowRef } from 'vue';
-import type { WorkspaceView } from '@moonshot-ai/app-core/client/types';
+import type { WorkspaceView } from '@xy-code/app-core/client/types';
 
 export interface WorkspaceHoverAnchor {
   right: number;

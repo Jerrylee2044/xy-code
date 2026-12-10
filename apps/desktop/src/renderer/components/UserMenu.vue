@@ -9,7 +9,7 @@ import type {
   DeepSeekAccountStatus,
 } from '../../shared/deepseek-account';
 import { showWorkspaceSwitchFailureToast } from '../lib/workspaceSwitchToast';
-import { toast, useKimiWebClient, type ColorScheme } from '@moonshot-ai/app-client/client';
+import { toast, useKimiWebClient, type ColorScheme } from '@xy-code/app-client/client';
 import { availableLocales, setLocale, type LocaleCode } from '../i18n';
 import { resolvedBindingKeys } from '../composables/useShortcuts';
 import {
@@ -20,8 +20,8 @@ import {
   resolveSubmenuPlacement,
   shouldShowUpgrade,
   usagePercent,
-} from '@moonshot-ai/app-core/lib';
-import { track } from '@moonshot-ai/app-client/contracts';
+} from '@xy-code/app-core/lib';
+import { track } from '@xy-code/app-client/contracts';
 import {
   Avatar,
   Button,
@@ -33,7 +33,7 @@ import {
   MenuSearch,
   ScrollArea,
   Spinner,
-} from '@moonshot-ai/app-ui';
+} from '@xy-code/app-ui';
 
 const INLINE_WORKSPACE_LIMIT = 3;
 
@@ -947,4 +947,4 @@ html.macos-desktop.vibrancy .user-menu-trigger :deep(.ui-avatar) {
 }
 </style>
 
-<style scoped src="@moonshot-ai/app-components/sidebar-row-button.css"></style>
+<style scoped src="@xy-code/app-components/sidebar-row-button.css"></style>

@@ -3,8 +3,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import type { McpServer } from '@agentclientprotocol/sdk';
-import type { ContentPart } from '@moonshot-ai/agent-core-v2';
-import { removeDirectory } from '@moonshot-ai/testkit/fixtures';
+import type { ContentPart } from '@xy-code/agent-core-v2';
+import { removeDirectory } from '@xy-code/testkit/fixtures';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import {

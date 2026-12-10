@@ -5,7 +5,7 @@ import type {
   AppGitBranch,
   AppWorktreeSetupRequest,
   WorkspaceGitBranches,
-} from '@moonshot-ai/app-core/api';
+} from '@xy-code/app-core/api';
 import {
   STORAGE_KEYS,
   buildWorktreeSetupRequest,
@@ -18,7 +18,7 @@ import {
   type WorktreeAvailability,
   type WorktreeSourcePreference,
   type WorktreeSourceSelection,
-} from '@moonshot-ai/app-core/lib';
+} from '@xy-code/app-core/lib';
 import { getClientApi } from '../client/api';
 import { clientPinia } from './pinia';
 

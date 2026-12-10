@@ -1,1 +1,1 @@
-export { ensurePointerTracking, isSyntheticPointerMove } from '@moonshot-ai/app-core/lib';
+export { ensurePointerTracking, isSyntheticPointerMove } from '@xy-code/app-core/lib';

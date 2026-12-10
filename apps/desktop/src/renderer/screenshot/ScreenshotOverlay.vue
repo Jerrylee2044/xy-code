@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { Button, Icon, IconButton, Kbd, SegmentedControl, Tooltip, useImeComposition } from '@moonshot-ai/app-ui';
-import type { IconName } from '@moonshot-ai/app-ui/icons';
+import { Button, Icon, IconButton, Kbd, SegmentedControl, Tooltip, useImeComposition } from '@xy-code/app-ui';
+import type { IconName } from '@xy-code/app-ui/icons';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { ScreenshotEditor } from './editor';
 import { exportScreenshot } from './export';
-import { bindingKeyNames } from '@moonshot-ai/app-core/lib';
+import { bindingKeyNames } from '@xy-code/app-core/lib';
 import ScreenshotLoupe from './ScreenshotLoupe.vue';
 import { LatestFrameScheduler } from './latest-frame';
 import {

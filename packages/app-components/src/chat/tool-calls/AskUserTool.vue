@@ -2,8 +2,8 @@
 import { useHistoryState } from '../historyState';
 import { computed, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Icon } from '@moonshot-ai/app-ui';
-import type { ToolCall } from '@moonshot-ai/app-core/client/types';
+import { Icon } from '@xy-code/app-ui';
+import type { ToolCall } from '@xy-code/app-core/client/types';
 import { toolLabel } from '../../lib/toolMeta';
 import {
   answerFor,

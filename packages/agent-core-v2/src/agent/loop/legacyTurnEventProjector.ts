@@ -1,7 +1,7 @@
-import type { AssistantMessage, UserMessage } from '@moonshot-ai/core/llm/message';
-import type { FinishReason, LlmTiming } from '@moonshot-ai/core/llm/response';
-import { emptyUsage, mergeUsagePatch, type TokenUsage } from '@moonshot-ai/core/llm/usage';
-import type { LoopEmitted, StepOutcome, TurnOutcome, TurnTrigger } from '@moonshot-ai/core/loop/index';
+import type { AssistantMessage, UserMessage } from '@xy-code/core/llm/message';
+import type { FinishReason, LlmTiming } from '@xy-code/core/llm/response';
+import { emptyUsage, mergeUsagePatch, type TokenUsage } from '@xy-code/core/llm/usage';
+import type { LoopEmitted, StepOutcome, TurnOutcome, TurnTrigger } from '@xy-code/core/loop/index';
 
 import type { IDisposable } from '#/_base/di/lifecycle';
 import { abortError, isUserCancellation } from '#/_base/utils/abort';

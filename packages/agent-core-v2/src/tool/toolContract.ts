@@ -1,4 +1,4 @@
-import type { ContentPart, SystemMessage, ToolDescription as Tool, UserMessage } from '@moonshot-ai/core/llm/message';
+import type { ContentPart, SystemMessage, ToolDescription as Tool, UserMessage } from '@xy-code/core/llm/message';
 import type { LLMRequestTrace } from '#/agent/loop/requestObservation';
 import type { ToolInputDisplay } from '#/tool/toolInputDisplay';
 

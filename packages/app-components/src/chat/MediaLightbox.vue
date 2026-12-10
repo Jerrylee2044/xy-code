@@ -2,13 +2,13 @@
 import { computed, inject, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import AuthMedia from './AuthMedia.vue';
-import { Icon, Menu, MenuItem, Tooltip, openDialogCount } from '@moonshot-ai/app-ui';
-import { openImagePreview, type ImagePreviewHandle } from '@moonshot-ai/app-client/lib';
-import { getClientApi } from '@moonshot-ai/app-client/client';
-import { OpenWithDefaultAppKey, RevealInFolderKey } from '@moonshot-ai/app-client/contracts';
-import { useWarningsStore, workspacesStore } from '@moonshot-ai/app-client/stores';
-import { copyTextToClipboard } from '@moonshot-ai/app-core/lib';
-import type { ToolMedia } from '@moonshot-ai/app-core/client/types';
+import { Icon, Menu, MenuItem, Tooltip, openDialogCount } from '@xy-code/app-ui';
+import { openImagePreview, type ImagePreviewHandle } from '@xy-code/app-client/lib';
+import { getClientApi } from '@xy-code/app-client/client';
+import { OpenWithDefaultAppKey, RevealInFolderKey } from '@xy-code/app-client/contracts';
+import { useWarningsStore, workspacesStore } from '@xy-code/app-client/stores';
+import { copyTextToClipboard } from '@xy-code/app-core/lib';
+import type { ToolMedia } from '@xy-code/app-core/client/types';
 
 const props = defineProps<{
   media: ToolMedia;

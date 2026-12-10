@@ -2,11 +2,11 @@
 import { useHistoryState } from './historyState';
 import { computed, inject } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Card, Icon, Skeleton } from '@moonshot-ai/app-ui';
-import { panelApiKey } from '@moonshot-ai/app-client/panel';
-import type { TurnFileChange } from '@moonshot-ai/app-core/client/types';
-import { basename } from '@moonshot-ai/app-core/lib';
-import { pathRelativeTo } from '@moonshot-ai/app-core/lib';
+import { Card, Icon, Skeleton } from '@xy-code/app-ui';
+import { panelApiKey } from '@xy-code/app-client/panel';
+import type { TurnFileChange } from '@xy-code/app-core/client/types';
+import { basename } from '@xy-code/app-core/lib';
+import { pathRelativeTo } from '@xy-code/app-core/lib';
 
 const props = withDefaults(
   defineProps<{

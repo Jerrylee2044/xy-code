@@ -1,4 +1,4 @@
-import type { ISessionManager } from '@moonshot-ai/agent-core-v2';
+import type { ISessionManager } from '@xy-code/agent-core-v2';
 
 import type { IConnectionRegistry } from '../transport/ws/connectionRegistry';
 import { closeIdleSessions } from './sessionIdleReaper';

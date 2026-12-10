@@ -8,7 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { registerExportCommand } from '#/cli/sub/export';
 import { createXYCodeHostIdentity } from '#/cli/host-identity';
-import { createKimiHarness } from '@moonshot-ai/xy-code-sdk';
+import { createKimiHarness } from '@xy-code/xy-code-sdk';
 
 const GLOBAL_LOG = 'logs/global/xy-code.log';
 const MAIN_WIRE = 'agents/main/wire.jsonl';

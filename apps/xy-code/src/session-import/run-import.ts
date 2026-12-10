@@ -3,9 +3,9 @@ import { mkdir, rm, rmdir } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 
-import { effectiveModelAlias, type KimiConfig, type KimiHarness } from '@moonshot-ai/xy-code-sdk/lite';
-import { importedSessionDir, isSessionImported, writeImportedSession } from '@moonshot-ai/migration-legacy';
-import { convertSession, DEFAULT_IMPORT_RATIO, findSessions, type SessionCandidate } from '@moonshot-ai/session-import';
+import { effectiveModelAlias, type KimiConfig, type KimiHarness } from '@xy-code/xy-code-sdk/lite';
+import { importedSessionDir, isSessionImported, writeImportedSession } from '@xy-code/migration-legacy';
+import { convertSession, DEFAULT_IMPORT_RATIO, findSessions, type SessionCandidate } from '@xy-code/session-import';
 
 import { isDirectory } from '#/utils/session-directory';
 

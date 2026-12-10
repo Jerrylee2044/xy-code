@@ -4,7 +4,7 @@ import { nextTick, ref } from 'vue';
 import {
   useComposerAutoFocus,
   type ComposerFocusHandle,
-} from '@moonshot-ai/app-client/composables';
+} from '@xy-code/app-client/composables';
 
 let activeElement: Element | null = null;
 

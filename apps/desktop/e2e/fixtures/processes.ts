@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { killProcessTree } from '@moonshot-ai/testkit/fixtures';
+import { killProcessTree } from '@xy-code/testkit/fixtures';
 import type { ElectronApplication } from '@playwright/test';
 
 export const CLOSE_TIMEOUT_MS = 15_000;

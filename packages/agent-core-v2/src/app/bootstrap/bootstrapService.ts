@@ -1,6 +1,6 @@
 import { basename, join, relative } from 'pathe';
 
-import type { KimiHostIdentity } from '@moonshot-ai/xy-code-oauth';
+import type { KimiHostIdentity } from '@xy-code/xy-code-oauth';
 import { LifecycleScope } from '#/app/scopes';
 import { ScopeActivation, registerScopedService } from '#/_base/di/scope';
 import type { ClientKind } from '#/app/clientKind/clientKind';
