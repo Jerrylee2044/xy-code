@@ -178,7 +178,7 @@ xycode -S "$SID" -p "运行单测，如果有失败请一并修掉"
 
 ## 子命令
 
-`xycode` 提供以下子命令：`login`（非交互式登录）、`acp`（ACP IDE 模式）、`web`（前台运行本地 REST/WebSocket/web 服务并打开 web UI）、`doctor`（校验配置文件）、`export`（导出会话）、`migrate`（迁移旧版数据）、`import-sessions`（导入 Claude Code 和 Codex 会话）、`upgrade`（检查更新）、`provider`（管理供应商）。
+`xycode` 提供以下子命令：`login`（非交互式登录）、`acp`（ACP IDE 模式）、`web`（前台运行本地 REST/WebSocket/web 服务并打开 web UI）、`doctor`（校验配置文件）、`export`（导出会话）、`import-sessions`（导入 Claude Code 和 Codex 会话）、`upgrade`（检查更新）、`provider`（管理供应商）。
 
 ### `xycode login`
 
@@ -314,16 +314,6 @@ xycode export 01HZ...XYZ -o ./bug-report.zip
 # 排除全局诊断日志
 xycode export 01HZ...XYZ -o ./bug-report.zip --no-include-global-log
 ```
-
-### `xycode migrate`
-
-将旧版 xy-code-cli 的本地数据迁移到 xy-code，包括历史会话和配置文件。纯交互式运行，会引导你完成全流程。
-
-```sh
-xycode migrate
-```
-
-完整迁移说明见[从 xy-code-cli 迁移](../guides/migration.md)。
 
 ### `xycode import-sessions`
 

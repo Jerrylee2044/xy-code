@@ -178,7 +178,7 @@ xycode -S "$SID" -p "Run the unit tests and fix any failures"
 
 ## Subcommands
 
-`xycode` provides the following subcommands: `login` (non-interactive login), `acp` (ACP IDE mode), `web` (run the local REST/WebSocket/web service in the foreground and open the web UI), `doctor` (validate configuration files), `export` (export a session), `migrate` (migrate legacy data), `import-sessions` (import Claude Code and Codex sessions), `upgrade` (check for updates), and `provider` (manage providers).
+`xycode` provides the following subcommands: `login` (non-interactive login), `acp` (ACP IDE mode), `web` (run the local REST/WebSocket/web service in the foreground and open the web UI), `doctor` (validate configuration files), `export` (export a session), `import-sessions` (import Claude Code and Codex sessions), `upgrade` (check for updates), and `provider` (manage providers).
 
 ### `xycode login`
 
@@ -315,16 +315,6 @@ xycode export 01HZ...XYZ -o ./bug-report.zip
 # Exclude the global diagnostic log
 xycode export 01HZ...XYZ -o ./bug-report.zip --no-include-global-log
 ```
-
-### `xycode migrate`
-
-Migrate local data from a legacy xy-code-cli installation to xy-code, including session history and configuration files. Runs entirely interactively, guiding you through the full process.
-
-```sh
-xycode migrate
-```
-
-For full migration instructions, see [Migrating from xy-code-cli](../guides/migration.md).
 
 ### `xycode import-sessions`
 
