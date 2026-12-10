@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { KimiTUI, type KimiTUIStartupInput, type TUIState } from '#/tui/kimi-tui';
+import { XYCodeTUI, type XYCodeTUIStartupInput, type TUIState } from '#/tui/xy-code-tui';
 
 interface SignalDriver {
   state: TUIState;
@@ -10,7 +10,7 @@ interface SignalDriver {
   stop(): Promise<void>;
 }
 
-function makeStartupInput(): KimiTUIStartupInput {
+function makeStartupInput(): XYCodeTUIStartupInput {
   return {
     cliOptions: {
       session: undefined,
@@ -67,8 +67,8 @@ function makeHarness() {
   };
 }
 
-function makeDriver(): { driver: SignalDriver; tui: KimiTUI } {
-  const tui = new KimiTUI(makeHarness() as never, makeStartupInput());
+function makeDriver(): { driver: SignalDriver; tui: XYCodeTUI } {
+  const tui = new XYCodeTUI(makeHarness() as never, makeStartupInput());
   const driver = tui as unknown as SignalDriver;
   return { driver, tui };
 }
@@ -131,7 +131,7 @@ function captureHandlers(driver: SignalDriver): CapturedHandlers {
   } as unknown as CapturedHandlers;
 }
 
-describe('KimiTUI signal handlers', () => {
+describe('XYCodeTUI signal handlers', () => {
   let exitSpy: ReturnType<typeof vi.spyOn>;
   let platformDescriptor: PropertyDescriptor | undefined;
 
@@ -278,7 +278,7 @@ describe('KimiTUI signal handlers', () => {
   describe('while stop() is still closing the harness', () => {
     let finishClose: () => void;
     let closeHarness: ReturnType<typeof vi.fn>;
-    let tui: KimiTUI;
+    let tui: XYCodeTUI;
     let driver: SignalDriver;
     const listenerCounts = () => ({
       SIGTERM: process.listenerCount('SIGTERM'),
@@ -295,7 +295,7 @@ describe('KimiTUI signal handlers', () => {
       });
       closeHarness = vi.fn(() => closed);
       const harness = { ...makeHarness(), close: closeHarness };
-      tui = new KimiTUI(harness as never, makeStartupInput());
+      tui = new XYCodeTUI(harness as never, makeStartupInput());
       driver = tui as unknown as SignalDriver;
       vi.spyOn(driver.state.terminal, 'write').mockImplementation(() => {});
       vi.spyOn(driver.state.terminal, 'drainInput').mockResolvedValue(undefined);
@@ -388,10 +388,10 @@ describe('KimiTUI signal handlers', () => {
     });
   });
 
-  it('SIGTERM stops without asking about the Kimi worktree it runs in', async () => {
+  it('SIGTERM stops without asking about the XYCode worktree it runs in', async () => {
     Object.defineProperty(process, 'platform', { value: 'darwin', configurable: true });
     const harness = { ...makeHarness(), inspectWorktreeRemoval: vi.fn(), removeWorktree: vi.fn() };
-    const tui = new KimiTUI(harness as never, {
+    const tui = new XYCodeTUI(harness as never, {
       ...makeStartupInput(),
       workDir: '/tmp/wt-signals',
       projectRoot: '/tmp/proj-signals',
@@ -528,7 +528,7 @@ describe('KimiTUI signal handlers', () => {
   it('republishes OSC 7577 on SIGCONT unless the external editor is running or shutting down', async () => {
     Object.defineProperty(process, 'platform', { value: 'darwin', configurable: true });
     const harness = makeHarness();
-    const tui = new KimiTUI(harness as never, {
+    const tui = new XYCodeTUI(harness as never, {
       ...makeStartupInput(),
       programResumeToken: 'sigcont-token',
     });
@@ -581,7 +581,7 @@ describe('KimiTUI signal handlers', () => {
 
     const makeReportedDriver = (harnessOverrides: Record<string, unknown> = {}) => {
       const harness = { ...makeHarness(), ...harnessOverrides };
-      const tui = new KimiTUI(harness as never, {
+      const tui = new XYCodeTUI(harness as never, {
         ...makeStartupInput(),
         programResumeToken: 'sig-token',
       });

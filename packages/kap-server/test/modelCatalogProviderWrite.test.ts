@@ -344,16 +344,16 @@ describe('server-v2 /api/v1 provider write endpoints', () => {
     await boot();
     const { status, body } = await postJson<{ id: string }>('/api/v1/providers', {
       ...CREATE_BODY,
-      id: '测试 Kimi',
+      id: '测试 XYCode',
     });
     expect(status).toBe(201);
     expect(body.code).toBe(0);
-    expect(body.data.id).toBe('测试 Kimi');
+    expect(body.data.id).toBe('测试 XYCode');
 
     const onDisk = await readConfigToml();
-    expect(onDisk['providers']).toMatchObject({ '测试 Kimi': { type: 'openai' } });
+    expect(onDisk['providers']).toMatchObject({ '测试 XYCode': { type: 'openai' } });
     expect(onDisk['models']).toMatchObject({
-      '测试 Kimi/gpt-4.1': { provider: '测试 Kimi', model: 'gpt-4.1' },
+      '测试 XYCode/gpt-4.1': { provider: '测试 XYCode', model: 'gpt-4.1' },
     });
   });
 

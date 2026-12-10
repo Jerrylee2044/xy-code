@@ -1,6 +1,6 @@
 import type { TurnEndedEvent, TurnStartedEvent } from '@xy-code/xy-code-sdk';
 
-import { MAIN_AGENT_ID } from '../constant/kimi-tui';
+import { MAIN_AGENT_ID } from '../constant/xy-code-tui';
 
 import { isPromptQueuedMessage, type QueuedMessage } from '../types';
 

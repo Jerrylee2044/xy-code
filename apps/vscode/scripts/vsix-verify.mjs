@@ -28,8 +28,8 @@ import {
 
 const REQUIRED_WEBVIEW_FILES = [
   'dist/webview.js',
-  'dist/kimi-banner-dark.svg',
-  'dist/kimi-banner-light.svg',
+  'dist/xy-code-banner-dark.svg',
+  'dist/xy-code-banner-light.svg',
   'dist/kimi-logo.png',
 ];
 const FORBIDDEN_PATH_SEGMENTS = new Set([

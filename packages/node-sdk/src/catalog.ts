@@ -1,4 +1,4 @@
-import type { KimiConfig, ModelAlias, ProviderType } from '#/config/index';
+import type { XYCodeConfig, ModelAlias, ProviderType } from '#/config/index';
 import {
   modelsDevBaseUrl,
   modelsDevProviderModels,
@@ -166,7 +166,7 @@ export function loadBuiltInCatalog(text?: string): Catalog | undefined {
  * after the merge.
  */
 export function applyCatalogProvider(
-  config: KimiConfig,
+  config: XYCodeConfig,
   options: ApplyCatalogProviderOptions,
 ): { defaultModel: string } {
   config.providers[options.providerId] = {

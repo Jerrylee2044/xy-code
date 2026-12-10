@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { resolveKimiRegionDetailed } from '@xy-code/xy-code-oauth';
+import { resolveXYCodeRegionDetailed } from '@xy-code/xy-code-oauth';
 
 import {
   resetUnexpectedErrorHandler,
@@ -57,7 +57,7 @@ function baseOptions(
       clientIdentity: { ...stubClientIdentity, version: '1.0.0' },
     },
     resolveRegion: () =>
-      resolveKimiRegionDetailed({
+      resolveXYCodeRegionDetailed({
         env,
         homeDir: dir === '' ? undefined : dir,
         readMarker: env['XY_CODE_REGION_MARKER'] !== 'off',

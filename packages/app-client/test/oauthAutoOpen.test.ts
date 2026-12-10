@@ -167,7 +167,7 @@ describe('createDesktopOAuthAutoOpen', () => {
 
   it('hands the wrapped DEVICE_URL to the preload bridge', async () => {
     const openExternal = vi.fn(async () => {});
-    globalRef.window = { kimiDesktop: { openExternal } };
+    globalRef.window = { xyCodeDesktop: { openExternal } };
     const wrapUrl = vi.fn((url: string) => `${url}&from=xy_code_desktop`);
     const driver = createDesktopOAuthAutoOpen(wrapUrl);
 
@@ -178,7 +178,7 @@ describe('createDesktopOAuthAutoOpen', () => {
 
   it('opens the system browser once per flow id', async () => {
     const openExternal = vi.fn(async () => {});
-    globalRef.window = { kimiDesktop: { openExternal } };
+    globalRef.window = { xyCodeDesktop: { openExternal } };
     const driver = createDesktopOAuthAutoOpen((url) => url);
 
     await expect(driver.openUrl(DEVICE_URL, 'flow_1')).resolves.toBe(true);
@@ -192,13 +192,13 @@ describe('createDesktopOAuthAutoOpen', () => {
     const driver = createDesktopOAuthAutoOpen((url) => url);
     globalRef.window = {};
     expect(driver.openUrl(DEVICE_URL, 'flow_1')).toBe(false);
-    globalRef.window = { kimiDesktop: {} };
+    globalRef.window = { xyCodeDesktop: {} };
     expect(driver.openUrl(DEVICE_URL, 'flow_1')).toBe(false);
   });
 
   it('rejects a non-http(s) URL before touching the bridge', () => {
     const openExternal = vi.fn(async () => {});
-    globalRef.window = { kimiDesktop: { openExternal } };
+    globalRef.window = { xyCodeDesktop: { openExternal } };
     const driver = createDesktopOAuthAutoOpen((url) => url);
     expect(driver.openUrl('xy-code://auth/success', 'flow_1')).toBe(false);
     expect(driver.openUrl('file:///etc/passwd', 'flow_1')).toBe(false);
@@ -210,7 +210,7 @@ describe('createDesktopOAuthAutoOpen', () => {
       .fn<() => Promise<void>>()
       .mockRejectedValueOnce(new Error('no browser'))
       .mockResolvedValueOnce(undefined);
-    globalRef.window = { kimiDesktop: { openExternal } };
+    globalRef.window = { xyCodeDesktop: { openExternal } };
     const driver = createDesktopOAuthAutoOpen((url) => url);
 
     await expect(driver.openUrl(DEVICE_URL, 'flow_1')).resolves.toBe(false);

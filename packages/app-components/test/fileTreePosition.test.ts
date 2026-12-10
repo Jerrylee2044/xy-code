@@ -2,12 +2,12 @@
 import { createApp, h, nextTick, type App, type Component } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { KimiWebApi } from '@xy-code/app-core/api';
+import type { XYCodeWebApi } from '@xy-code/app-core/api';
 import { initClientApi, resetClientApi } from '@xy-code/app-client/client';
-import { createFakeKimiWebApi } from '@xy-code/app-client/testing';
+import { createFakeXYCodeWebApi } from '@xy-code/app-client/testing';
 import { InsertPathMentionKey, RevealInFolderKey } from '@xy-code/app-client/contracts';
 import { clientPinia, filesStore, workspacesStore } from '@xy-code/app-client/stores';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { IconResolverKey } from '@xy-code/app-ui';
 import FileTree from '../src/FileTree.vue';
 import FileTreePositionMenu from '../src/FileTreePositionMenu.vue';
@@ -30,7 +30,7 @@ let insertPathMention: ReturnType<typeof vi.fn> | undefined;
 function mount(component: Component, props?: Record<string, unknown>): HTMLElement {
   app = createApp({ render: () => h(component, props) });
   app.use(clientPinia);
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.provide(IconResolverKey, (name: string) => ({
     render: () => h('svg', { 'data-icon': name }),
   }));
@@ -41,7 +41,7 @@ function mount(component: Component, props?: Record<string, unknown>): HTMLEleme
 }
 
 beforeEach(() => {
-  initClientApi(createFakeKimiWebApi());
+  initClientApi(createFakeXYCodeWebApi());
   insertPathMention = undefined;
   vi.stubGlobal('matchMedia', () => ({
     matches: false,
@@ -277,7 +277,7 @@ describe('FileTreePositionMenu', () => {
 describe('FileTreeSidebar root', () => {
   it('loads the root again after its session tree is cleared', async () => {
     const listDirectory = vi.fn().mockResolvedValue({ items: [], truncated: false });
-    initClientApi(createFakeKimiWebApi({ listDirectory } as unknown as KimiWebApi));
+    initClientApi(createFakeXYCodeWebApi({ listDirectory } as unknown as XYCodeWebApi));
     mount(FileTreeSidebar, { sessionId: 's-cleared', cwd: '/repo', selectedPath: null });
     await vi.waitFor(() => expect(filesStore().fileTreeBySession['s-cleared']?.children['.']).toEqual([]));
     expect(listDirectory).toHaveBeenCalledTimes(1);
@@ -306,7 +306,7 @@ describe('FileTreeSidebar search', () => {
       ],
       truncated: false,
     });
-    initClientApi(createFakeKimiWebApi({ listDirectory, suggestFilesAtRoots } as unknown as KimiWebApi));
+    initClientApi(createFakeXYCodeWebApi({ listDirectory, suggestFilesAtRoots } as unknown as XYCodeWebApi));
     const onSelect = vi.fn();
     const root = mount(FileTreeSidebar, {
       sessionId: 's1',

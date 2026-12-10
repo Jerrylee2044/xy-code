@@ -49,12 +49,12 @@ export function recentLogLines(): string[] {
   return [...recentLines];
 }
 
-function kimiHome(): string {
+function xyCodeHome(): string {
   return process.env['XY_CODE_HOME'] ?? join(homedir(), '.xy-code');
 }
 
 export function logsDir(): string {
-  return join(kimiHome(), 'logs');
+  return join(xyCodeHome(), 'logs');
 }
 
 export function defaultMainLogPath(): string {

@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { resetKimiRegionCache } from '#/utils/region';
+import { resetXYCodeRegionCache } from '#/utils/region';
 
 const mocks = vi.hoisted(() => ({
   initializeTelemetry: vi.fn(),
-  createKimiDeviceId: vi.fn(() => 'device-123'),
-  resolveKimiHome: vi.fn(() => '/home/.xy-code'),
+  createXYCodeDeviceId: vi.fn(() => 'device-123'),
+  resolveXYCodeHome: vi.fn(() => '/home/.xy-code'),
   resolveConfigPath: vi.fn(() => '/home/.xy-code/config.toml'),
   loadRuntimeConfigSafe: vi.fn(
     (): {
@@ -30,7 +30,7 @@ vi.mock('@xy-code/xy-code-oauth', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@xy-code/xy-code-oauth')>();
   return {
     ...actual,
-    createKimiDeviceId: mocks.createKimiDeviceId,
+    createXYCodeDeviceId: mocks.createXYCodeDeviceId,
     XY_CODE_PROVIDER_NAME: 'managed:xy-code',
   };
 });
@@ -39,10 +39,10 @@ vi.mock('@xy-code/xy-code-sdk/lite', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@xy-code/xy-code-sdk/lite')>();
   return {
     ...actual,
-    resolveKimiHome: mocks.resolveKimiHome,
+    resolveXYCodeHome: mocks.resolveXYCodeHome,
     resolveConfigPath: mocks.resolveConfigPath,
     loadRuntimeConfigSafe: mocks.loadRuntimeConfigSafe,
-    KimiAuthFacade: vi.fn(function () {
+    XYCodeAuthFacade: vi.fn(function () {
       return { getCachedAccessToken: mocks.getCachedAccessToken };
     }),
   };
@@ -51,7 +51,7 @@ vi.mock('@xy-code/xy-code-sdk/lite', async (importOriginal) => {
 describe('initializeServerTelemetry', () => {
   beforeEach(() => {
     vi.stubEnv('XY_CODE_OAUTH_HOST', 'https://auth.kimi.com');
-    resetKimiRegionCache();
+    resetXYCodeRegionCache();
     mocks.initializeTelemetry.mockClear();
     mocks.loadRuntimeConfigSafe.mockClear();
     mocks.loadRuntimeConfigSafe.mockReturnValue({
@@ -61,7 +61,7 @@ describe('initializeServerTelemetry', () => {
   });
 
   afterEach(() => {
-    resetKimiRegionCache();
+    resetXYCodeRegionCache();
   });
 
   it('configures the sink with ui_mode="web" and the CLI product identity', async () => {

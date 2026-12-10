@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { kimiOpenAIProtocol } from '#/llm/builtin/provider/kimi/protocol';
+import { xyCodeOpenAIProtocol } from '#/llm/builtin/provider/kimi/protocol';
 import { openAIProtocol } from '#/llm/builtin/protocol/openai/index';
 import { createAssistantMessage } from '#/llm/message';
 import type { LlmModelSpec, LlmRequestModel, ModelThinkingMetadata } from '#/llm/request';
@@ -105,14 +105,14 @@ describe('thinking defaults and keep', () => {
 });
 
 describe('thinking protocol encoding', () => {
-  it('as a Kimi user, I want on, off and concrete thinking efforts encoded at the top level', () => {
-    expect(kimiOpenAIProtocol.encode(testModule({
+  it('as a XYCode user, I want on, off and concrete thinking efforts encoded at the top level', () => {
+    expect(xyCodeOpenAIProtocol.encode(testModule({
       model: requestModel({ effort: 'off' }),
     })).params).toMatchObject({ thinking: { type: 'disabled' } });
-    expect(kimiOpenAIProtocol.encode(testModule({
+    expect(xyCodeOpenAIProtocol.encode(testModule({
       model: requestModel({ effort: 'on' }),
     })).params).toMatchObject({ thinking: { type: 'enabled' } });
-    expect(kimiOpenAIProtocol.encode(testModule({
+    expect(xyCodeOpenAIProtocol.encode(testModule({
       model: requestModel(
         { effort: 'high', keep: 'all' },
         { supportEfforts: ['low', 'medium', 'high'] },
@@ -149,7 +149,7 @@ describe('thinking protocol encoding', () => {
   it('as a user, I want history thinking preserved only when keep is all and thinking is enabled', () => {
     const messages = [createAssistantMessage([{ type: 'text', text: 'hello' }])];
     const reasoningContent = (thinking: LlmRequestModel['thinking']): unknown => {
-      const encoded = kimiOpenAIProtocol.encode(testModule({
+      const encoded = xyCodeOpenAIProtocol.encode(testModule({
         model: { ...TEST_MODEL, spec: modelWith(), thinking },
         messages,
       }));

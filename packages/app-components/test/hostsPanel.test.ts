@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { IconResolverKey } from '@xy-code/app-ui';
 import type { AppHost, AppHostDefinition, AppHostTestResult, AppSshConfigHosts } from '@xy-code/app-core/api';
 import { useConfirmDialog } from '@xy-code/app-client/composables';
@@ -107,7 +107,7 @@ function mountPanel(options: {
       createProject: options.createProject,
     }),
   });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.provide(IconResolverKey, (name: string) => ({ render: () => h('svg', { 'data-icon': name }) }));
   app.mount(host);
   return { store, test, save, remove, connect, copyProviders, loadAccount, signIn, signOut };
@@ -167,7 +167,7 @@ describe('HostTestResult', () => {
     const writeText = vi.fn(async () => undefined);
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
     app = createApp({ render: () => h(HostTestResult, { state: 'failed', endpoint: 'devbox', failure, reason: 'Failed', detail: 'raw' }) });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
 
     const button = host.querySelector<HTMLButtonElement>(selector)!;

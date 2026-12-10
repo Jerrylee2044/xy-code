@@ -59,7 +59,7 @@ function apiStub(overrides: Partial<RemoteControlApi> = {}): RemoteControlApi {
 }
 
 afterEach(() => {
-  delete (globalThis as { kimiDesktop?: unknown }).kimiDesktop;
+  delete (globalThis as { xyCodeDesktop?: unknown }).xyCodeDesktop;
 });
 
 describe('useRemoteControl', () => {
@@ -84,7 +84,7 @@ describe('useRemoteControl', () => {
       restoreEnabled: true,
       previousEnabled: false,
     }));
-    (globalThis as { kimiDesktop?: unknown }).kimiDesktop = {
+    (globalThis as { xyCodeDesktop?: unknown }).xyCodeDesktop = {
       getRemoteControlRestoreState,
     };
     const control = useRemoteControl(apiStub());
@@ -100,7 +100,7 @@ describe('useRemoteControl', () => {
     'captures the current switch state (%s) when enabling the restore preference',
     async (currentEnabled) => {
       const setRemoteControlRestoreState = vi.fn(async () => {});
-      (globalThis as { kimiDesktop?: unknown }).kimiDesktop = {
+      (globalThis as { xyCodeDesktop?: unknown }).xyCodeDesktop = {
         setRemoteControlRestoreState,
       };
       const api = apiStub();
@@ -118,7 +118,7 @@ describe('useRemoteControl', () => {
 
   it('persists the previous switch state only after a successful toggle', async () => {
     const setRemoteControlRestoreState = vi.fn(async () => {});
-    (globalThis as { kimiDesktop?: unknown }).kimiDesktop = {
+    (globalThis as { xyCodeDesktop?: unknown }).xyCodeDesktop = {
       setRemoteControlRestoreState,
     };
     const api = apiStub();
@@ -138,7 +138,7 @@ describe('useRemoteControl', () => {
 
   it('saves the actual terminal state instead of a failed enable request', async () => {
     const setRemoteControlRestoreState = vi.fn(async () => {});
-    (globalThis as { kimiDesktop?: unknown }).kimiDesktop = {
+    (globalThis as { xyCodeDesktop?: unknown }).xyCodeDesktop = {
       setRemoteControlRestoreState,
     };
     const api = apiStub({
@@ -156,7 +156,7 @@ describe('useRemoteControl', () => {
 
   it('does not reuse a stale state when the current state is unknown', async () => {
     const setRemoteControlRestoreState = vi.fn(async () => {});
-    (globalThis as { kimiDesktop?: unknown }).kimiDesktop = {
+    (globalThis as { xyCodeDesktop?: unknown }).xyCodeDesktop = {
       setRemoteControlRestoreState,
     };
     const control = useRemoteControl(apiStub());
@@ -169,7 +169,7 @@ describe('useRemoteControl', () => {
   it('reloads status when background restoration finishes', async () => {
     let finished!: () => void;
     const off = vi.fn();
-    (globalThis as { kimiDesktop?: unknown }).kimiDesktop = {
+    (globalThis as { xyCodeDesktop?: unknown }).xyCodeDesktop = {
       getRemoteControlRestoreState: vi.fn(async () => ({
         restoreEnabled: true,
         previousEnabled: true,
@@ -365,7 +365,7 @@ describe('useRemoteControl', () => {
 
   it('returns to the off state and refreshes devices after the current device is deactivated', async () => {
     const setRemoteControlRestoreState = vi.fn(async () => {});
-    (globalThis as { kimiDesktop?: unknown }).kimiDesktop = {
+    (globalThis as { xyCodeDesktop?: unknown }).xyCodeDesktop = {
       setRemoteControlRestoreState,
     };
     const api = apiStub({

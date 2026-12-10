@@ -15,13 +15,13 @@ async function importUseShortcuts(): Promise<typeof import('../../src/renderer/c
 beforeEach(() => {
   vi.resetModules();
   setGlobalShortcut.mockReset().mockResolvedValue({ ok: true });
-  vi.stubGlobal('window', windowStub({ kimiDesktop: { setGlobalShortcut } }));
+  vi.stubGlobal('window', windowStub({ xyCodeDesktop: { setGlobalShortcut } }));
 });
 
 describe('useShortcuts OS-global registration failure surface', () => {
   it('keeps screenshot keys available for display when registration fails and follows rebinding', async () => {
     vi.stubGlobal('navigator', { platform: 'Win32' });
-    vi.stubGlobal('window', windowStub({ kimiDesktop: { setGlobalShortcut, isScreenshotSupported: () => true } }));
+    vi.stubGlobal('window', windowStub({ xyCodeDesktop: { setGlobalShortcut, isScreenshotSupported: () => true } }));
     setGlobalShortcut.mockResolvedValue({ ok: false, reason: 'conflicted' });
     const { osGlobalFailures, resolvedBindingKeys, setShortcutBinding, matchShortcutAction } = await importUseShortcuts();
     await vi.waitFor(() => {
@@ -114,7 +114,7 @@ describe('useShortcuts persisted-override migration', () => {
 function stubMacosDesktop(): void {
   vi.stubGlobal('navigator', { platform: 'MacIntel' });
   vi.stubGlobal('window', windowStub({
-    kimiDesktop: { setGlobalShortcut },
+    xyCodeDesktop: { setGlobalShortcut },
     location: { search: '?kimi_desktop=1&platform=darwin' },
   }));
   vi.stubGlobal('sessionStorage', { getItem: vi.fn(() => null), setItem: vi.fn() });
@@ -135,7 +135,7 @@ function keyEvent(init: KeyEventInit): KeyboardEvent {
 }
 
 it('routes Control+Tab through app shortcuts even when terminal input has focus', async () => {
-  vi.stubGlobal('kimiDesktop', { setGlobalShortcut });
+  vi.stubGlobal('xyCodeDesktop', { setGlobalShortcut });
   const { matchShortcutAction, terminalPassesChordToPty } = await importUseShortcuts();
   const event = keyEvent({ key: 'Tab', code: 'Tab', ctrlKey: true });
   const shiftEvent = keyEvent({ key: 'Tab', code: 'Tab', ctrlKey: true, shiftKey: true });
@@ -147,7 +147,7 @@ it('routes Control+Tab through app shortcuts even when terminal input has focus'
 
 it('routes the right-panel chord through app shortcuts even when terminal input has focus', async () => {
   vi.stubGlobal('navigator', { platform: 'Win32' });
-  vi.stubGlobal('kimiDesktop', { setGlobalShortcut });
+  vi.stubGlobal('xyCodeDesktop', { setGlobalShortcut });
   const { matchShortcutAction, terminalPassesChordToPty } = await importUseShortcuts();
   const event = keyEvent({ key: 'b', code: 'KeyB', ctrlKey: true, shiftKey: true });
   expect(matchShortcutAction(event, 'global')).toBe('toggleRightPanel');
@@ -177,7 +177,7 @@ it('keeps the terminal clear chord on Cmd+K when the search binding moves elsewh
 
 it('passes the search chord to the pty off macOS (readline kill-line)', async () => {
   vi.stubGlobal('navigator', { platform: 'Win32' });
-  vi.stubGlobal('kimiDesktop', { setGlobalShortcut });
+  vi.stubGlobal('xyCodeDesktop', { setGlobalShortcut });
   const { isTerminalClearChord, matchShortcutAction, terminalPassesChordToPty } = await importUseShortcuts();
   const event = keyEvent({ key: 'k', code: 'KeyK', ctrlKey: true });
   expect(isTerminalClearChord(event)).toBe(false);
@@ -201,7 +201,7 @@ it('does not treat Ctrl+C as the terminal copy chord on macOS desktop', async ()
 
 describe('shortcutTooltip', () => {
   beforeEach(() => {
-    vi.stubGlobal('kimiDesktop', {});
+    vi.stubGlobal('xyCodeDesktop', {});
   });
 
   it('returns the label with per-key display glyphs on Apple platforms', async () => {
@@ -233,7 +233,7 @@ describe('shortcutTooltip', () => {
 describe('useShortcuts browser-reserved hint filtering', () => {
   it('shows every hint when the desktop bridge is present', async () => {
     stubMacosDesktop();
-    vi.stubGlobal('kimiDesktop', {});
+    vi.stubGlobal('xyCodeDesktop', {});
     const { resolvedBindingKeys, shortcutTooltip } = await importUseShortcuts();
     expect(formatShortcutText(resolvedBindingKeys('newSession'))).toEqual(['⌘', 'N']);
     expect(formatShortcutText(resolvedBindingKeys('nextPanelTab'))).toEqual(['⌃', '⇥']);

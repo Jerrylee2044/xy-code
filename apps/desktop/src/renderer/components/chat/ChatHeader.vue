@@ -9,7 +9,7 @@ import { useSidebarTabs } from '@xy-code/app-core/composables';
 import { isMacosDesktop, sessionLinksSupported } from '@xy-code/app-core/lib';
 import { OpenInMenu } from '@xy-code/app-components';
 import { track } from '@xy-code/app-client/contracts';
-import { useKimiWebClient } from '@xy-code/app-client/client';
+import { useXYCodeWebClient } from '@xy-code/app-client/client';
 import { sessionViewsStore, workspacesStore } from '@xy-code/app-client/stores';
 import { Icon, IconButton, Menu, MenuItem, Tooltip, useImeComposition } from '@xy-code/app-ui';
 import ViewToggles from './ViewToggles.vue';
@@ -19,7 +19,7 @@ const { t } = useI18n();
 const { sidebarTabs } = useSidebarTabs();
 const sessionLinkCopyable = sessionLinksSupported();
 
-const client = useKimiWebClient();
+const client = useXYCodeWebClient();
 const sessionViews = sessionViewsStore();
 
 const props = withDefaults(defineProps<{

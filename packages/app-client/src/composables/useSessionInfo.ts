@@ -17,7 +17,7 @@ import {
 import { sessionsStore } from '../stores/sessions';
 import { workspacesStore } from '../stores/workspaces';
 
-type KimiContextSummaryGetter = (
+type XYCodeContextSummaryGetter = (
   sessionId: string,
   agentId?: string,
   options?: ReadRequestOptions,
@@ -229,9 +229,9 @@ export function useSessionInfo() {
   function loadContext(sessionId: string, generation: number, options?: ReadRequestOptions): Promise<void> {
     const promise = (async () => {
       if (!sessionId) return;
-      let getSummary: KimiContextSummaryGetter | undefined;
+      let getSummary: XYCodeContextSummaryGetter | undefined;
       try {
-        const api = getClientApi() as { getSessionContextSummary?: KimiContextSummaryGetter };
+        const api = getClientApi() as { getSessionContextSummary?: XYCodeContextSummaryGetter };
         if (typeof api.getSessionContextSummary === 'function') {
           getSummary = api.getSessionContextSummary.bind(api);
         }

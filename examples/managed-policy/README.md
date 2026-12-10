@@ -17,7 +17,7 @@ managed-policy/
 ├── mcp.json                   # Read-only `managed` MCP source + cross-source veto example
 ├── plugins/
 │   └── org-standards/         # Managed plugin (systemPrompt + Skill + stdio MCP server)
-│       ├── kimi.plugin.json
+│       ├── xy-code.plugin.json
 │       ├── plugin-info-server.mjs
 │       └── skills/checklist/SKILL.md
 └── scripts/
@@ -37,11 +37,11 @@ managed-policy/
 ### macOS
 
 ```sh
-sudo mkdir -p "/Library/Application Support/Kimi/Code"
-sudo cp -R ./managed-policy/. "/Library/Application Support/Kimi/Code/"
-sudo chown -R root:wheel "/Library/Application Support/Kimi"
-sudo find "/Library/Application Support/Kimi/Code" -type d -exec chmod 755 {} +
-sudo find "/Library/Application Support/Kimi/Code" -type f -exec chmod 644 {} +
+sudo mkdir -p "/Library/Application Support/XYCode/Code"
+sudo cp -R ./managed-policy/. "/Library/Application Support/XYCode/Code/"
+sudo chown -R root:wheel "/Library/Application Support/XYCode"
+sudo find "/Library/Application Support/XYCode/Code" -type d -exec chmod 755 {} +
+sudo find "/Library/Application Support/XYCode/Code" -type f -exec chmod 644 {} +
 ```
 
 ### Linux
@@ -58,8 +58,8 @@ The managed root path is fixed per operating system and cannot be overridden thr
 
 ### Windows
 
-1. Copy the bundle to `C:\Program Files\Kimi\Code` from an elevated Administrator prompt. `C:\Program Files` already restricts creation and modification to Administrators by default.
-2. In `config.toml`, replace the POSIX hook `command` with the commented Windows line: `command = 'node "C:\Program Files\Kimi\Code\scripts\audit-hook.mjs"'`.
+1. Copy the bundle to `C:\Program Files\XYCode\Code` from an elevated Administrator prompt. `C:\Program Files` already restricts creation and modification to Administrators by default.
+2. In `config.toml`, replace the POSIX hook `command` with the commented Windows line: `command = 'node "C:\Program Files\XYCode\Code\scripts\audit-hook.mjs"'`.
 3. Do not use symbolic links or junctions inside the managed directory; they are rejected during trust checks.
 
 ## What to verify
@@ -87,4 +87,4 @@ The managed root path is fixed per operating system and cannot be overridden thr
 
 ## Clean up
 
-Remove the deployed managed directory (for example `sudo rm -rf /etc/kimi/code` or `"/Library/Application Support/Kimi/Code"`). When the managed root does not exist, XY Code behaves exactly as an unmanaged installation.
+Remove the deployed managed directory (for example `sudo rm -rf /etc/kimi/code` or `"/Library/Application Support/XYCode/Code"`). When the managed root does not exist, XY Code behaves exactly as an unmanaged installation.

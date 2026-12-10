@@ -46,7 +46,7 @@ describe('openDirectoryInNative', () => {
 function bridgeWithTrack(openInApp: () => Promise<{ ok: boolean; error?: string }>) {
   const spy = vi.fn<(event: string, properties?: Record<string, unknown>) => void>();
   globalRef.window = {
-    kimiDesktop: {
+    xyCodeDesktop: {
       listOpenInApps: async () => [{ id: 'vscode', label: 'VS Code' }],
       openInApp,
       track: spy,
@@ -72,7 +72,7 @@ describe('openInNativeApp tracking', () => {
   it('opens a text file in the first installed editor', async () => {
     const openInApp = vi.fn(async () => ({ ok: true }));
     globalRef.window = {
-      kimiDesktop: {
+      xyCodeDesktop: {
         listOpenInApps: async () => [
           { id: 'finder', label: 'Finder' },
           { id: 'zed', label: 'Zed' },
@@ -87,7 +87,7 @@ describe('openInNativeApp tracking', () => {
   it('does not fall back to system open when no editor is installed', async () => {
     const openInApp = vi.fn(async () => ({ ok: true }));
     globalRef.window = {
-      kimiDesktop: {
+      xyCodeDesktop: {
         listOpenInApps: async () => [{ id: 'finder', label: 'Finder' }],
         openInApp,
       },

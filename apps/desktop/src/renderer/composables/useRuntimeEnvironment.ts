@@ -160,7 +160,7 @@ let singleton: RuntimeEnvironmentController | null = null;
 
 export function useRuntimeEnvironment(): RuntimeEnvironmentController {
   if (singleton === null) {
-    const bridge = (globalThis as { kimiDesktop?: Partial<RuntimeEnvironmentBridge> }).kimiDesktop;
+    const bridge = (globalThis as { xyCodeDesktop?: Partial<RuntimeEnvironmentBridge> }).xyCodeDesktop;
     singleton = createRuntimeEnvironmentController(hasBridge(bridge) ? bridge : undefined);
   }
   return singleton;

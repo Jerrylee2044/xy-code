@@ -12,14 +12,14 @@ const mocks = vi.hoisted(() => ({
   spawnSync: vi.fn(),
   execFile: vi.fn(),
   locateFdPath: vi.fn(),
-  currentKimiRegion: vi.fn(() => 'global' as const),
+  currentXYCodeRegion: vi.fn(() => 'global' as const),
 }));
 
 vi.mock('#/utils/process/resolve-command', () => ({
   resolveCommandPath: mocks.resolveCommandPath,
 }));
 vi.mock('#/utils/region', () => ({
-  currentKimiRegion: mocks.currentKimiRegion,
+  currentXYCodeRegion: mocks.currentXYCodeRegion,
 }));
 vi.mock(
   '@xy-code/agent-core-v2/os/backends/node-local/tools/fdLocator',
@@ -127,7 +127,7 @@ describe('ensureFdPath', () => {
       shareDir: getDataDir(),
       preferCached: true,
       allowDownload: true,
-      resolveRegion: mocks.currentKimiRegion,
+      resolveRegion: mocks.currentXYCodeRegion,
       resolveSystemCandidate: mocks.resolveCommandPath,
     });
   });

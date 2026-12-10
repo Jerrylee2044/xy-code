@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, ref, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { useSelectionQuoteBubble } from '../../app-client/src/composables/useSelectionQuoteBubble';
 import SelectionActionBubble from '../src/chat/SelectionActionBubble.vue';
 
@@ -83,7 +83,7 @@ beforeEach(() => {
       ];
     },
   });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.mount(host);
 });
 

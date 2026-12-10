@@ -17,7 +17,7 @@ export function publishPlugin(kimi: PluginArchives, plugin: MarketplacePlugin): 
   const archive = kimi.pluginArchive(
     `${plugin.id}-${version}.zip`,
     zipArchive({
-      'kimi.plugin.json': JSON.stringify({ name: plugin.id, version, skills: ['./skills'], interface: { displayName: plugin.displayName } }),
+      'xy-code.plugin.json': JSON.stringify({ name: plugin.id, version, skills: ['./skills'], interface: { displayName: plugin.displayName } }),
       [`skills/${skill.name}/SKILL.md`]: `---\nname: ${skill.name}\ndescription: ${skill.description}\n---\n\n${skill.body}\n`,
     }),
   );

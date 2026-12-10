@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, type App } from 'vue';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { OpenInServiceKey } from '@xy-code/app-client/contracts';
 import type { FileData } from '@xy-code/app-core/client/types';
 import FilePreview from '../src/FilePreview.vue';
@@ -33,7 +33,7 @@ afterEach(() => {
 function mount(path: string, openFile: (target: { path: string }) => void): HTMLElement {
   const file: FileData = { path, content: '[rules](~/rules.md)', encoding: 'utf-8', mime: 'text/markdown', isBinary: false, size: 18 };
   app = createApp({ render: () => h(FilePreview, { file, loading: false, openFile }) });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.provide(OpenInServiceKey, undefined);
   app.mount(host);
   return host;

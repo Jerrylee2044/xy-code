@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, type App } from 'vue';
 import { afterEach, expect, it } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { panelApiKey } from '@xy-code/app-client/panel';
 import TurnFilesSummary from '../src/chat/TurnFilesSummary.vue';
 
@@ -31,7 +31,7 @@ it('renders the filename before its directory without a trailing slash', () => {
       turnId: 'turn-1',
     }),
   });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.provide(panelApiKey, undefined);
   app.mount(host);
 
@@ -57,7 +57,7 @@ function mountSummary(props: Record<string, unknown>): HTMLDivElement {
   host = document.createElement('div');
   document.body.append(host);
   app = createApp({ render: () => h(TurnFilesSummary, { turnId: 'turn-1', ...props }) });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.provide(panelApiKey, undefined);
   app.mount(host);
   return host;

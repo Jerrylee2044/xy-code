@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, nextTick, type App } from 'vue';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import ScreenshotOverlay from '../../src/renderer/screenshot/ScreenshotOverlay.vue';
 import type { ScreenshotEditor } from '../../src/renderer/screenshot/editor';
 import type { ScreenshotBridge, ScreenshotOverlayContext } from '../../src/renderer/screenshot/types';
@@ -93,7 +93,7 @@ beforeEach(() => {
   host = document.createElement('div');
   document.body.append(host);
   app = createApp(ScreenshotOverlay);
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.mount(host);
 });
 
@@ -1420,7 +1420,7 @@ describe('frame decoding for output', () => {
     app.unmount();
     expect(decodes[0]!.bitmap.close).toHaveBeenCalledOnce();
     app = createApp(ScreenshotOverlay);
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
   });
 });

@@ -13,7 +13,7 @@ afterEach(() => {
   app?.unmount();
   app = undefined;
   document.body.replaceChildren();
-  Reflect.deleteProperty(window, 'kimiDesktop');
+  Reflect.deleteProperty(window, 'xyCodeDesktop');
 });
 
 function listedActions(): string[] {
@@ -25,7 +25,7 @@ function listedActions(): string[] {
 }
 
 it('lists back and forward in the desktop app', () => {
-  Object.defineProperty(window, 'kimiDesktop', { configurable: true, value: {} });
+  Object.defineProperty(window, 'xyCodeDesktop', { configurable: true, value: {} });
 
   const rows = listedActions();
 

@@ -8,7 +8,7 @@ import {
   ITelemetryService,
   type Scope,
 } from '@xy-code/agent-core-v2';
-import { createKimiDeviceId } from '@xy-code/xy-code-oauth';
+import { createXYCodeDeviceId } from '@xy-code/xy-code-oauth';
 
 const SERVER_TELEMETRY_APP_NAME = 'xy-code-cli';
 const SERVER_TELEMETRY_UI_MODE = 'web';
@@ -42,7 +42,7 @@ export async function initializeServerTelemetry(
 
   const auth = core.accessor.get(IOAuthToolkit);
   const appender = createCloudAppender(core.accessor, {
-    deviceId: createKimiDeviceId(homeDir),
+    deviceId: createXYCodeDeviceId(homeDir),
     appName: SERVER_TELEMETRY_APP_NAME,
     uiMode: SERVER_TELEMETRY_UI_MODE,
     model: config.get<string>('defaultModel') ?? undefined,

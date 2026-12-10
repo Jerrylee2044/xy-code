@@ -134,7 +134,7 @@ async function classifyShim(shim, ownRoot, ownPrefix) {
   return 'other';
 }
 
-export async function findFirstResolvableKimi(
+export async function findFirstResolvableXYCode(
   ownRoot,
   pathString,
   actionableShimPaths,

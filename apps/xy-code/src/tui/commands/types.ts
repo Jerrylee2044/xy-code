@@ -7,7 +7,7 @@ export interface SlashCommandContext {
   readonly tuiMode: TuiMode;
 }
 
-export interface KimiSlashCommand<Name extends string = string> extends SlashCommand {
+export interface XYCodeSlashCommand<Name extends string = string> extends SlashCommand {
   readonly name: Name;
   readonly aliases: readonly string[];
   readonly description: string;

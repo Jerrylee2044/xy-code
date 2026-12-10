@@ -17,7 +17,7 @@ beforeEach(() => {
     innerHeight: 800,
     addEventListener: vi.fn(),
     removeEventListener: vi.fn(),
-    kimiDesktop: {
+    xyCodeDesktop: {
       browserOverlayOpenDialog: openDialog,
       browserOverlayCloseDialog: closeDialog,
       onBrowserOverlayDialogAction: (cb: typeof actionListener) => {

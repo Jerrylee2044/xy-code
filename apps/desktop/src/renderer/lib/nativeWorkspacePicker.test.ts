@@ -17,7 +17,7 @@ afterEach(() => {
 });
 
 function setBridge(bridge: unknown): void {
-  globalRef.window = bridge === undefined ? {} : { kimiDesktop: bridge };
+  globalRef.window = bridge === undefined ? {} : { xyCodeDesktop: bridge };
 }
 
 describe('canPickWorkspaceDirectory', () => {

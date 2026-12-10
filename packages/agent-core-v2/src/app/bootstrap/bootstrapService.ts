@@ -1,6 +1,6 @@
 import { basename, join, relative } from 'pathe';
 
-import type { KimiHostIdentity } from '@xy-code/xy-code-oauth';
+import type { XYCodeHostIdentity } from '@xy-code/xy-code-oauth';
 import { LifecycleScope } from '#/app/scopes';
 import { ScopeActivation, registerScopedService } from '#/_base/di/scope';
 import type { ClientKind } from '#/app/clientKind/clientKind';
@@ -21,7 +21,7 @@ export class BootstrapService implements IBootstrapService {
   readonly osHomeDir: string;
   readonly homeDir: string;
   readonly configPath: string;
-  readonly clientIdentity: KimiHostIdentity;
+  readonly clientIdentity: XYCodeHostIdentity;
   readonly args: HostArgs;
   readonly sessionsDir: string;
   readonly blobsDir: string;

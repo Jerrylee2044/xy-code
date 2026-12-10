@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, h, nextTick, reactive, type App } from 'vue';
 import { useContextInspector } from '@xy-code/app-core/composables';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { Icon, IconResolverKey } from '@xy-code/app-ui';
 import { getIcon, type IconName } from '@xy-code/app-ui/icons';
 import { panelApiKey, type PanelApi } from '@xy-code/app-client/panel';
@@ -89,7 +89,7 @@ afterEach(() => {
   app = undefined;
   host = undefined;
   document.querySelectorAll('[data-session-info-popover]').forEach(node => node.remove());
-  delete (window as { kimiDesktop?: unknown }).kimiDesktop;
+  delete (window as { xyCodeDesktop?: unknown }).xyCodeDesktop;
   vi.useRealTimers();
 });
 
@@ -145,7 +145,7 @@ function mount(component: unknown, props: Record<string, unknown>) {
   host = document.createElement('div');
   document.body.append(host);
   app = createApp(component as never, props);
-  app.use(createKimiI18n({ locale: 'zh' }));
+  app.use(createXYCodeI18n({ locale: 'zh' }));
   app.provide(IconResolverKey, (name) => getIcon(name as IconName)?.component);
   app.mount(host);
   return host;
@@ -188,7 +188,7 @@ describe('SessionInfoFolder', () => {
     host = document.createElement('div');
     document.body.append(host);
     app = createApp({ render: () => h(SessionInfoFolder, { row: readyRow(), onOpenPr: openPr, onOpenDiff: openDiff }) });
-    app.use(createKimiI18n({ locale: 'zh' }));
+    app.use(createXYCodeI18n({ locale: 'zh' }));
     app.mount(host);
     await nextTick();
 
@@ -466,7 +466,7 @@ describe('SessionInfoFolder', () => {
   ])('explains a failed $name in a popover with retry and copy', async ({ row, badge: [badge, badgeText, hidden], trigger, title, body, output }) => {
     const retry = vi.fn();
     const writeClipboardText = vi.fn(async () => true);
-    (window as { kimiDesktop?: unknown }).kimiDesktop = { writeClipboardText };
+    (window as { xyCodeDesktop?: unknown }).xyCodeDesktop = { writeClipboardText };
     await mountFolder({ row, onRetry: retry });
 
     expect(host!.querySelector(badge!)?.textContent).toBe(badgeText);
@@ -810,7 +810,7 @@ describe('SessionInfoPanel', () => {
       mode: 'sidebar',
       onCompact: compact,
     });
-    app.use(createKimiI18n({ locale: 'zh' }));
+    app.use(createXYCodeI18n({ locale: 'zh' }));
     app.provide(IconResolverKey, (name) => getIcon(name as IconName)?.component);
     app.provide(panelApiKey, { openContext } as unknown as PanelApi);
     app.mount(host);
@@ -877,7 +877,7 @@ describe('SessionInfoPanel', () => {
     host = document.createElement('div');
     document.body.append(host);
     app = createApp({ render: () => h(SessionInfoPanel, props) });
-    app.use(createKimiI18n({ locale: 'zh' }));
+    app.use(createXYCodeI18n({ locale: 'zh' }));
     app.provide(IconResolverKey, (name) => getIcon(name as IconName)?.component);
     app.mount(host);
     await nextTick();
@@ -1017,7 +1017,7 @@ describe('SessionInfoPanel', () => {
     host = document.createElement('div');
     document.body.append(host);
     app = createApp({ render: () => h(SessionInfoPanel, { ...props, onCompact: compact }) });
-    app.use(createKimiI18n({ locale: 'zh' }));
+    app.use(createXYCodeI18n({ locale: 'zh' }));
     app.provide(IconResolverKey, (name) => getIcon(name as IconName)?.component);
     app.mount(host);
     await nextTick();

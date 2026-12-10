@@ -217,7 +217,7 @@
                     "// runVerifyStep skipped in nix sandbox (sigtool lacks -dv)"
               ''}
               # The SEA blob step (scripts/native/02-sea-blob.mjs) embeds the
-              # Kimi web assets from apps/xy-code/web-dist. The bundle is not
+              # XYCode web assets from apps/xy-code/web-dist. The bundle is not
               # committed — build it from the desktop renderer's web variant,
               # then verify it is in place before producing the native
               # executable.

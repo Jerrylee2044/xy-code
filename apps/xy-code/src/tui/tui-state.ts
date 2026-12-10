@@ -27,7 +27,7 @@ import { TuiRendererSession } from './tui-renderer';
 import {
   INITIAL_LIVE_PANE,
   type AppState,
-  type KimiTUIOptions,
+  type XYCodeTUIOptions,
   type LivePaneState,
   type QueuedMessage,
   type TranscriptEntry,
@@ -220,7 +220,7 @@ export interface TUIState {
   swarmModeEntry: 'manual' | 'task' | undefined;
 }
 
-export function createTUIState(options: KimiTUIOptions): TUIState {
+export function createTUIState(options: XYCodeTUIOptions): TUIState {
   const initialAppState = options.initialAppState;
   const theme = currentTheme;
 

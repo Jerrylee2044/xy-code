@@ -1,7 +1,7 @@
 import * as vscode from "vscode";
 
 import { Events } from "../shared/bridge";
-import { KimiWebviewProvider } from "./KimiWebviewProvider";
+import { XYCodeWebviewProvider } from "./XYCodeWebviewProvider";
 import { onSettingsChange, VSCodeSettings } from "./config/vscode-settings";
 import {
   LegacyMigrationManager,
@@ -12,7 +12,7 @@ import { updateLoginContext } from "./utils/context";
 import { activateExtensionTelemetry, deactivateExtensionTelemetry } from "./telemetry";
 
 let outputChannel: vscode.OutputChannel | undefined;
-let provider: KimiWebviewProvider | undefined;
+let provider: XYCodeWebviewProvider | undefined;
 
 const LEGACY_REAUTH_NOTICE_KEY = "kimi.legacyMigration.reauthNotice.v1";
 const LEGACY_WARNING_NOTICE_KEY = "kimi.legacyMigration.warningNotice.v1";
@@ -24,7 +24,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
   log(`XY Code ${version} activating${remoteInfo}`);
   context.subscriptions.push(activateExtensionTelemetry({ version, log }));
 
-  provider = new KimiWebviewProvider(
+  provider = new XYCodeWebviewProvider(
     context.extensionUri,
     context,
     () => outputChannel?.show(),
@@ -121,7 +121,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
       provider?.broadcast(Events.NewConversation, {});
     },
     "kimi.showLogs": () => outputChannel?.show(),
-    "kimi.resetKimi": () => provider?.resetAllWebviews(),
+    "kimi.resetXYCode": () => provider?.resetAllWebviews(),
     "kimi.logout": async () => {
       await vscode.commands.executeCommand("kimi.webview.focus");
       await vscode.window.showInformationMessage("Use the logout button in XY Code settings.");
@@ -139,7 +139,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     context.globalState,
     isLoggedIn,
   ).catch((error) => {
-    logError("Unable to check for legacy Kimi data", error);
+    logError("Unable to check for legacy XYCode data", error);
   });
   log("XY Code activated");
 }
@@ -175,7 +175,7 @@ async function offerLegacyMigration(
   const warningNotice =
     discovery.warnings.length === 0
       ? null
-      : "Some legacy Kimi data could not be inspected. Use “XY Code: Migrate Legacy Data” to retry.";
+      : "Some legacy XYCode data could not be inspected. Use “XY Code: Migrate Legacy Data” to retry.";
   if (discovery.prompt === null) {
     if (reauthNotice !== null && !globalState.get<boolean>(LEGACY_REAUTH_NOTICE_KEY, false)) {
       await vscode.window.showWarningMessage(reauthNotice);
@@ -186,7 +186,7 @@ async function offerLegacyMigration(
       !globalState.get<boolean>(LEGACY_WARNING_NOTICE_KEY, false)
     ) {
       const action = await vscode.window.showWarningMessage(
-        warningNotice ?? "Some legacy Kimi data could not be inspected.",
+        warningNotice ?? "Some legacy XYCode data could not be inspected.",
         "Show Logs",
       );
       await globalState.update(LEGACY_WARNING_NOTICE_KEY, true);
@@ -210,13 +210,13 @@ function legacyReauthNotice(
   discovery: LegacyMigrationDiscovery,
   isLoggedIn: boolean,
 ): string | null {
-  const kimiLogins = isLoggedIn ? 0 : discovery.notices.oauthLoginsRequiringRelogin.length;
+  const xyCodeLogins = isLoggedIn ? 0 : discovery.notices.oauthLoginsRequiringRelogin.length;
   const mcpLogins = discovery.notices.mcpOauthServersRequiringReauth.length;
-  if (kimiLogins === 0 && mcpLogins === 0) return null;
-  if (kimiLogins > 0 && mcpLogins > 0) {
+  if (xyCodeLogins === 0 && mcpLogins === 0) return null;
+  if (xyCodeLogins > 0 && mcpLogins > 0) {
     return "Legacy OAuth credentials are not copied. Sign in to XY Code and authorize your MCP servers again.";
   }
-  return kimiLogins > 0
+  return xyCodeLogins > 0
     ? "Legacy OAuth credentials are not copied. Sign in to XY Code again."
     : "Legacy MCP OAuth credentials are not copied. Authorize those MCP servers again.";
 }
@@ -225,7 +225,7 @@ async function performMigration(
   manager: LegacyMigrationManager,
   retry: boolean,
 ): Promise<void> {
-  log(`${retry ? "Retrying" : "Starting"} legacy Kimi data migration`);
+  log(`${retry ? "Retrying" : "Starting"} legacy XYCode data migration`);
   const result = retry ? await manager.retry() : await manager.migrateNow();
   logMigrationResult(result);
 

@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { IconLoader2, IconCopy, IconCheck, IconExternalLink, IconArrowRight } from "@tabler/icons-react";
 import { Button } from "@/components/ui/button";
-import { KimiMascot } from "./KimiMascot";
+import { XYCodeMascot } from "./XYCodeMascot";
 import { bridge, Events } from "@/services";
 import {
   AlertDialog,
@@ -96,7 +96,7 @@ export function LoginScreen({ onLoginSuccess, onSkip }: LoginScreenProps) {
     return (
       <div className="h-full flex items-center justify-center p-6">
         <div className="max-w-sm w-full text-center space-y-6">
-          <KimiMascot className="h-12 mx-auto" />
+          <XYCodeMascot className="h-12 mx-auto" />
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 text-blue-500">
               <IconLoader2 className="size-5 animate-spin" />
@@ -135,11 +135,11 @@ export function LoginScreen({ onLoginSuccess, onSkip }: LoginScreenProps) {
     <>
       <div className="h-full flex items-center justify-center p-6">
         <div className="max-w-sm w-full text-center space-y-6">
-          <KimiMascot className="h-12 mx-auto" />
+          <XYCodeMascot className="h-12 mx-auto" />
           <div className="space-y-2">
             <h1 className="text-lg font-semibold">Welcome to XY Code</h1>
             <div className="text-left space-y-2">
-              <p className="text-xs leading-5">Use XY Code with your Kimi account subscription or your existing API setup.</p>
+              <p className="text-xs leading-5">Use XY Code with your XYCode account subscription or your existing API setup.</p>
             </div>
           </div>
 
@@ -157,9 +157,9 @@ export function LoginScreen({ onLoginSuccess, onSkip }: LoginScreenProps) {
                 }}
                 className="w-full justify-center gap-2"
               >
-                Sign in with Kimi Account
+                Sign in with XYCode Account
               </Button>
-              <p className="text-[11px] text-muted-foreground leading-4">Use your Kimi account and XY Code subscription.</p>
+              <p className="text-[11px] text-muted-foreground leading-4">Use your XYCode account and XY Code subscription.</p>
             </div>
 
             <div className="text-left space-y-1">

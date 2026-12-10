@@ -2,8 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 import { modelSwitchConfirmStore } from '../src/stores/modelSwitchConfirm';
 import { effortSwitchStore } from '../src/stores/effortSwitch';
 
@@ -21,8 +21,8 @@ const CLOUD_CONFIG = {
 
 function stubApi(impl: (name: string) => Promise<unknown>): ReturnType<typeof vi.fn> {
   const getClientConfig = vi.fn(impl);
-  initClientApi(createFakeKimiWebApi({ getClientConfig } as never));
-  setKimiClientDeps({
+  initClientApi(createFakeXYCodeWebApi({ getClientConfig } as never));
+  setXYCodeClientDeps({
     t: (key) => key,
   });
   return getClientConfig;
@@ -35,7 +35,7 @@ beforeEach(() => {
 
 afterEach(() => {
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
   vi.useRealTimers();
   modelSwitchConfirmStore().resetForTest();
   effortSwitchStore().resetForTest();

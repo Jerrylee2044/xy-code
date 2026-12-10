@@ -1,9 +1,9 @@
 import { describe, it, expect, vi } from 'vitest';
 
-import type { KimiSlashCommand } from '#/tui/commands/index';
+import type { XYCodeSlashCommand } from '#/tui/commands/index';
 import { HelpPanelComponent, keyboardShortcuts } from '#/tui/components/dialogs/help-panel';
 
-function cmd(name: string, description: string, aliases: string[] = []): KimiSlashCommand {
+function cmd(name: string, description: string, aliases: string[] = []): XYCodeSlashCommand {
   return {
     name,
     aliases,

@@ -12,7 +12,7 @@ vi.mock('@xy-code/app-client/client', async (importOriginal) => {
   clientState.activeSessionId = vue.ref<string | null>(null);
   return {
     ...actual,
-    useKimiWebClient: () => ({
+    useXYCodeWebClient: () => ({
       activeSessionId: clientState.activeSessionId!,
       activeWorkspaceId: vue.ref('ws-1'),
       activity: vue.ref('idle'),
@@ -53,9 +53,9 @@ vi.mock('@xy-code/app-client/client', async (importOriginal) => {
   };
 });
 
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { initClientApi, resetClientApi } from '@xy-code/app-client/client';
-import { createFakeKimiWebApi } from '@xy-code/app-client/testing';
+import { createFakeXYCodeWebApi } from '@xy-code/app-client/testing';
 import { composerSchema, createComposerSnapshot, textToDoc, type ComposerDocumentSnapshot } from '@xy-code/app-composer/model';
 import { createComposerEditor } from '@xy-code/app-composer/runtime';
 import Composer from '../src/composer/Composer.vue';
@@ -72,7 +72,7 @@ function mountComposer(deferSubmitReset = false): void {
       deferSubmitReset,
     }),
   });
-  app.use(createKimiI18n({ locale: 'zh' }));
+  app.use(createXYCodeI18n({ locale: 'zh' }));
   app.mount(host);
 }
 
@@ -106,7 +106,7 @@ beforeEach(() => {
     removeEventListener: vi.fn(),
   }));
   clientState.activeSessionId!.value = null;
-  initClientApi(createFakeKimiWebApi());
+  initClientApi(createFakeXYCodeWebApi());
   host = document.createElement('div');
   document.body.append(host);
   mountComposer();
@@ -194,7 +194,7 @@ describe('undo draft across session switches', () => {
         ref: (value) => { if (value) current = value as { loadForEdit: (value: string, snapshot?: ComposerDocumentSnapshot) => void }; },
       }),
     });
-    app.use(createKimiI18n({ locale: 'zh' }));
+    app.use(createXYCodeI18n({ locale: 'zh' }));
     clientState.activeSessionId!.value = 'created-session';
     app.mount(host);
     await nextTick();

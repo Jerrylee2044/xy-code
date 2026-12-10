@@ -9,7 +9,7 @@ import {
 } from '@xy-code/pi-tui';
 
 import { currentTheme } from '#/tui/theme';
-import type { KimiMarkdownOptions } from '#/tui/components/markdown/markdown';
+import type { XYCodeMarkdownOptions } from '#/tui/components/markdown/markdown';
 import {
   isMarkdownAltScreenActive,
   requestMarkdownRender,
@@ -45,7 +45,7 @@ export class MermaidBlock implements Component {
     private readonly fenceRaw: string,
     private readonly paddingX: number,
     private readonly theme: MarkdownTheme,
-    private readonly options: KimiMarkdownOptions,
+    private readonly options: XYCodeMarkdownOptions,
   ) {}
 
   invalidate(): void {

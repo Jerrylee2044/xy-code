@@ -36,6 +36,6 @@ describe('terminal preview screen', () => {
     const lines = terminalPreviewScreen(24, 3).lines.map(plain);
     expect(lines[0]).toContain('XY Code');
     expect(lines[1]).toBe('> ');
-    expect(lines[2]).toContain('Kimi K3.1 Pro');
+    expect(lines[2]).toContain('XYCode K3.1 Pro');
   });
 });

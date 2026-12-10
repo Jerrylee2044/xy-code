@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 import { isoDateTimeSchema } from '#/_base/utils/isoDateTime';
-import { kimiRegionSchema } from '@xy-code/xy-code-oauth';
+import { xyCodeRegionSchema } from '@xy-code/xy-code-oauth';
 
 export const oauthFlowStatusEnum = z.enum([
   'pending',
@@ -66,7 +66,7 @@ export const oauthLogoutResponseSchema = z.object({
 export type OAuthLogoutResponse = z.infer<typeof oauthLogoutResponseSchema>;
 
 export const oauthRegionResultSchema = z.object({
-  region: kimiRegionSchema,
+  region: xyCodeRegionSchema,
 });
 export type OAuthRegionResult = z.infer<typeof oauthRegionResultSchema>;
 

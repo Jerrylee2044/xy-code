@@ -2,11 +2,11 @@
 import { nextTick } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AppWorktree } from '@xy-code/app-core/api';
-import { initClientApi, resetClientApi, resetKimiClientDeps, setKimiClientDeps } from '@xy-code/app-client/client';
+import { initClientApi, resetClientApi, resetXYCodeClientDeps, setXYCodeClientDeps } from '@xy-code/app-client/client';
 import { resetWorktreeManageDialogs, useWorktreeManageDialogs } from '@xy-code/app-client/composables';
 import { noopProductTracker, setProductTracker } from '@xy-code/app-client/contracts';
 import { worktreesStore, type WorktreeRemovalItem } from '@xy-code/app-client/stores';
-import { createFakeKimiWebApi, appWorktree, memoryStorage, sessionRef, worktreeManageApi, worktreeRisk } from '@xy-code/app-client/testing';
+import { createFakeXYCodeWebApi, appWorktree, memoryStorage, sessionRef, worktreeManageApi, worktreeRisk } from '@xy-code/app-client/testing';
 import WorktreesPanel from '../src/settings/WorktreesPanel.vue';
 import { cleanup, msg, render, screen, settle, textOf, within, type Rendered } from './helpers/dom';
 
@@ -118,8 +118,8 @@ beforeEach(() => {
     items: paths.map((path) => worktreeRisk(path.split('/').at(-1)!)),
     errors: {},
   }));
-  initClientApi(createFakeKimiWebApi(api as never));
-  setKimiClientDeps({ t: (key, params) => msg(key, params) });
+  initClientApi(createFakeXYCodeWebApi(api as never));
+  setXYCodeClientDeps({ t: (key, params) => msg(key, params) });
   worktreesStore().reset();
   resetWorktreeManageDialogs();
 });
@@ -130,7 +130,7 @@ afterEach(() => {
   resetWorktreeManageDialogs();
   worktreesStore().reset();
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
   setProductTracker(noopProductTracker);
   document.body.innerHTML = '';
 });

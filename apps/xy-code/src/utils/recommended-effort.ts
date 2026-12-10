@@ -1,5 +1,5 @@
 import { isManagedXYCodeBaseUrl } from '@xy-code/xy-code-oauth';
-import type { KimiConfig, KimiConfigPatch, ModelAlias } from '@xy-code/xy-code-sdk';
+import type { XYCodeConfig, XYCodeConfigPatch, ModelAlias } from '@xy-code/xy-code-sdk';
 import type { TelemetryProperties } from '@xy-code/telemetry';
 
 import { getRecommendedEffortStateFile } from '#/utils/paths';
@@ -11,14 +11,14 @@ import {
 
 export interface ApplyRecommendedEffortDeps {
   fetchConfig: () => Promise<RecommendedEffortConfig | undefined>;
-  getConfig: () => Promise<KimiConfig>;
-  setConfig: (patch: KimiConfigPatch) => Promise<unknown>;
+  getConfig: () => Promise<XYCodeConfig>;
+  setConfig: (patch: XYCodeConfigPatch) => Promise<unknown>;
   track: (event: string, properties?: TelemetryProperties) => void;
   stateFile?: string;
   now?: () => Date;
 }
 
-function eligibleModelEntry(config: KimiConfig): ModelAlias | undefined {
+function eligibleModelEntry(config: XYCodeConfig): ModelAlias | undefined {
   if (config.thinking?.enabled === false) return undefined;
   const alias = config.defaultModel;
   if (alias === undefined) return undefined;

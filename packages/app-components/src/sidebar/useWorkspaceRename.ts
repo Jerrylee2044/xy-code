@@ -1,5 +1,5 @@
 import { nextTick, ref } from 'vue';
-import { useKimiWebClient } from '@xy-code/app-client/client';
+import { useXYCodeWebClient } from '@xy-code/app-client/client';
 
 const renamingId = ref<string | null>(null);
 const renameValue = ref('');
@@ -18,7 +18,7 @@ export function useWorkspaceRename() {
     const id = renamingId.value;
     const name = renameValue.value.trim();
     if (id && name && name !== renameOriginal.value) {
-      void useKimiWebClient().renameWorkspace(id, name);
+      void useXYCodeWebClient().renameWorkspace(id, name);
     }
     renamingId.value = null;
   }

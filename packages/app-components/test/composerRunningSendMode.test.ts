@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, ref, type App } from 'vue';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createFakeKimiWebApi } from '@xy-code/app-client/testing';
+import { createFakeXYCodeWebApi } from '@xy-code/app-client/testing';
 
 const clientState = vi.hoisted(() => ({
   activeSessionId: null as null | { value: string | null },
@@ -22,7 +22,7 @@ vi.mock('@xy-code/app-client/client', async (importOriginal) => {
   clientState.visibleWorkspace = vue.ref<{ hostId?: string } | null>(null);
   return {
     ...actual,
-    useKimiWebClient: () => ({
+    useXYCodeWebClient: () => ({
       activeSessionId: clientState.activeSessionId!,
       activeWorkspaceId: vue.ref('ws-1'),
       visibleWorkspace: clientState.visibleWorkspace!,
@@ -66,7 +66,7 @@ vi.mock('@xy-code/app-client/client', async (importOriginal) => {
   };
 });
 
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { createComposerSnapshot, textToDoc } from '@xy-code/app-composer/model';
 
 let app: App | undefined;
@@ -116,7 +116,7 @@ afterEach(() => {
 
 async function mountFreshComposer(locale: 'zh' | 'en' = 'zh') {
   const { initClientApi } = await import('@xy-code/app-client/client');
-  initClientApi(createFakeKimiWebApi());
+  initClientApi(createFakeXYCodeWebApi());
   const [{ default: Composer }, { useAppDialogs, useRunningSendMode }] = await Promise.all([
     import('../src/composer/Composer.vue'),
     import('@xy-code/app-client/composables'),
@@ -141,7 +141,7 @@ async function mountFreshComposer(locale: 'zh' | 'en' = 'zh') {
       });
     },
   });
-  app.use(createKimiI18n({ locale }));
+  app.use(createXYCodeI18n({ locale }));
   app.mount(host);
   await nextTick();
   return {

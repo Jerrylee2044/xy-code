@@ -19,7 +19,7 @@ type Translate = (key: string, params?: Record<string, string>) => string;
 type DialogContent = Pick<BrowserOverlayDialogRequest, 'title' | 'message' | 'confirmLabel' | 'cancelLabel' | 'closeLabel' | 'variant' | 'dismissible' | 'agent' | 'singleAction' | 'files' | 'input'>;
 
 function bridge(): PageDialogBridge | undefined {
-  const value = (window as { kimiDesktop?: PageDialogBridge }).kimiDesktop;
+  const value = (window as { xyCodeDesktop?: PageDialogBridge }).xyCodeDesktop;
   return typeof value?.browserGetPageDialogs === 'function' ? value : undefined;
 }
 

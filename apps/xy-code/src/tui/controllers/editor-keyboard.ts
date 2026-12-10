@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 
-import type { FileMeta, KimiHarness, Session } from '@xy-code/xy-code-sdk';
+import type { FileMeta, XYCodeHarness, Session } from '@xy-code/xy-code-sdk';
 import { compressImageForModel } from '@xy-code/xy-code-sdk/lite';
 
 import {
@@ -17,7 +17,7 @@ import {
   DOUBLE_ESC_WINDOW_MS,
   EXIT_CONFIRM_WINDOW_MS,
   LLM_NOT_SET_MESSAGE,
-} from '../constant/kimi-tui';
+} from '../constant/xy-code-tui';
 import { isKeyRelease, isKeyRepeat, Key, matchesKey, TuiAltScreen } from '@xy-code/pi-tui';
 import { normalizeCapsLockedCtrl } from '../components/editor/custom-editor';
 import { FOLLOW_UP_KEYMAP, resolveFollowUpBehavior, type FollowUpDelivery } from '../config';
@@ -40,7 +40,7 @@ export interface EditorKeyboardHost {
   state: TUIState;
   session: Session | undefined;
   cancelInFlight: (() => void) | undefined;
-  harness?: KimiHarness | undefined;
+  harness?: XYCodeHarness | undefined;
   requestCancelBeforeTurn?(): void;
 
   handleUserInput(text: string, delivery?: FollowUpDelivery): void;

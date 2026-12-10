@@ -8,25 +8,25 @@ import {
   createGitRepository,
   createTestHome,
   directoryChanges,
-  mergeKimiConfig,
+  mergeXYCodeConfig,
   productRecords,
   snapshotDirectory,
   startFakeMcpHttpServer,
   startBrowserSite,
   type BrowserSite,
-  writeKimiConfig,
+  writeXYCodeConfig,
   writeMcpConfig,
   type DirectorySnapshot,
   type FakeMcpHttpServer,
   type FakeMcpTool,
-  type KimiConfig,
+  type XYCodeConfig,
   type McpRemoteServerEntry,
   runGit,
   type TestHome,
   until,
 } from '@xy-code/testkit/fixtures';
 import { fakeModelConfig, historyFeatures, startFakeModel, type FakeModel, type FakeProviderOptions } from '@xy-code/testkit/model';
-import { startKimiServices, type KimiServices } from '@xy-code/testkit/services';
+import { startXYCodeServices, type XYCodeServices } from '@xy-code/testkit/services';
 import { expect, test as base, type TestInfo } from '@playwright/test';
 
 import { startAcp } from '../surfaces/acp';
@@ -107,9 +107,9 @@ export interface ScenarioOptions {
   readonly git?: ScenarioGit;
   readonly clock?: string;
   readonly provider?: ScenarioProvider;
-  readonly config?: KimiConfig;
+  readonly config?: XYCodeConfig;
   readonly mcp?: Readonly<Record<string, ScenarioMcpServer>>;
-  readonly kimiAccount?: true | 'only';
+  readonly xyCodeAccount?: true | 'only';
   readonly workspaceTrust?: SurfaceLaunch['workspaceTrust'];
   readonly args?: readonly string[];
   readonly except?: Readonly<Partial<Record<Surface, string>>>;
@@ -140,11 +140,11 @@ export interface ScenarioContext<S extends Surface> {
   readonly outsideFile: (path: string) => string;
   readonly product: ProductOn<S>;
   readonly model: FakeModel;
-  readonly kimi: KimiServices;
+  readonly kimi: XYCodeServices;
   readonly workspace: Workspace;
   readonly mcp: (name: string) => McpServerHandle;
   readonly clock: (time: string) => Promise<void>;
-  readonly configure: (edit: (config: KimiConfig) => KimiConfig) => Promise<void>;
+  readonly configure: (edit: (config: XYCodeConfig) => XYCodeConfig) => Promise<void>;
 }
 
 export type ScenarioBody<S extends Surface> = (context: ScenarioContext<S>) => Promise<void>;
@@ -154,11 +154,11 @@ interface RunningContext {
   readonly outsideFile: (path: string) => string;
   readonly product: Actions;
   readonly model: FakeModel;
-  readonly kimi: KimiServices;
+  readonly kimi: XYCodeServices;
   readonly workspace: Workspace;
   readonly mcp: (name: string) => McpServerHandle;
   readonly clock: (time: string) => Promise<void>;
-  readonly configure: (edit: (config: KimiConfig) => KimiConfig) => Promise<void>;
+  readonly configure: (edit: (config: XYCodeConfig) => XYCodeConfig) => Promise<void>;
 }
 
 type RunningBody = (context: RunningContext) => Promise<void>;
@@ -195,7 +195,7 @@ const DRIVER_ARGS: ReadonlySet<string> = new Set(['-c', '--continue', '-C', '-S'
 
 const SELF_TEST_KINDS = ['positive', 'negative'] as const;
 const SIGNED_IN_TOKEN = 'e2e-signed-in-token';
-const NO_AUTO_TITLES: KimiConfig = { extra: { auto_session_title: false } };
+const NO_AUTO_TITLES: XYCodeConfig = { extra: { auto_session_title: false } };
 const GOAL_SUBCOMMANDS: ReadonlySet<string> = new Set(['status', 'next', 'replace', 'pause', 'resume', 'cancel', '--']);
 const SELF_TEST_DIRECTORY = fileURLToPath(new URL('../self-test/', import.meta.url));
 
@@ -529,9 +529,9 @@ class ScenarioSession {
   private readonly declared = new Map<string, string | undefined>();
   private home: TestHome | undefined;
   private model: FakeModel | undefined;
-  private kimi: KimiServices | undefined;
+  private kimi: XYCodeServices | undefined;
   private site: BrowserSite | undefined;
-  private kimiOnly = false;
+  private xyCodeOnly = false;
   private readonly mcpServers = new Map<string, FakeMcpHttpServer>();
   private readonly editorMcpServers: EditorMcpServer[] = [];
   private driver: SurfaceDriver<Surface> | undefined;
@@ -579,12 +579,12 @@ class ScenarioSession {
     this.gitWorkspace = options.git !== undefined;
     const model = await startFakeModel({ requirePromptCacheKey: true });
     this.model = model;
-    const kimi = options.kimiAccount === undefined ? undefined : await startKimiServices({ accessToken: SIGNED_IN_TOKEN, model });
+    const kimi = options.xyCodeAccount === undefined ? undefined : await startXYCodeServices({ accessToken: SIGNED_IN_TOKEN, model });
     this.kimi = kimi;
-    this.kimiOnly = options.kimiAccount === 'only';
-    const defaults = mergeKimiConfig(this.kimiOnly ? {} : fakeModelConfig(model, options.provider), kimi === undefined ? {} : NO_AUTO_TITLES);
-    let config = mergeKimiConfig(defaults, options.config ?? {});
-    await writeKimiConfig(home.dataDir, config);
+    this.xyCodeOnly = options.xyCodeAccount === 'only';
+    const defaults = mergeXYCodeConfig(this.xyCodeOnly ? {} : fakeModelConfig(model, options.provider), kimi === undefined ? {} : NO_AUTO_TITLES);
+    let config = mergeXYCodeConfig(defaults, options.config ?? {});
+    await writeXYCodeConfig(home.dataDir, config);
     await this.startMcpServers(home, options.mcp);
     if (options.clock !== undefined) await writeFile(clockFileOf(home), timeOf(options.clock));
     const startupStep = this.workspaceTrust === undefined ? '启动产品，等到可以输入' : '启动产品，处理工作区信任提示';
@@ -605,8 +605,8 @@ class ScenarioSession {
       },
       product: this.userActions(),
       model,
-      get kimi(): KimiServices {
-        if (kimi === undefined) throw new Error('kimi is the fake Kimi account the product signs in to; give the scenario the kimiAccount option to start it.');
+      get kimi(): XYCodeServices {
+        if (kimi === undefined) throw new Error('kimi is the fake XYCode account the product signs in to; give the scenario the xyCodeAccount option to start it.');
         return kimi;
       },
       workspace: this.workspace(home.workspace),
@@ -619,7 +619,7 @@ class ScenarioSession {
       configure: (edit) =>
         base.step(CONFIG_TITLE, async () => {
           config = edit(config);
-          await writeKimiConfig(home.dataDir, config);
+          await writeXYCodeConfig(home.dataDir, config);
         }),
     };
   }
@@ -706,7 +706,7 @@ class ScenarioSession {
       try {
         (PRECHECKS[verb] as ((...values: readonly unknown[]) => void) | undefined)?.(...args);
         if ((verb === 'signIn' || verb === 'signOut') && this.kimi === undefined) {
-          throw new Error(`${verb}() signs in to or out of the fake Kimi account; give the scenario the kimiAccount option.`);
+          throw new Error(`${verb}() signs in to or out of the fake XYCode account; give the scenario the xyCodeAccount option.`);
         }
         await this.dispatch(verb, args);
       } catch (error) {
@@ -784,13 +784,13 @@ class ScenarioSession {
     }
   }
 
-  private launchOptions(): Pick<SurfaceLaunch, 'variant' | 'editorMcpServers' | 'kimiAccount'> {
+  private launchOptions(): Pick<SurfaceLaunch, 'variant' | 'editorMcpServers' | 'xyCodeAccount'> {
     const kimi = this.kimi;
     return {
       ...(this.variant === undefined ? {} : { variant: this.variant }),
       ...(kimi === undefined
         ? {}
-        : { kimiAccount: { baseUrl: kimi.baseUrl, oauthHost: kimi.origin, modelName: kimi.modelName, modelDisplayName: kimi.modelDisplayName, nickname: kimi.nickname, only: this.kimiOnly, signIns: () => kimi.signIns() } }),
+        : { xyCodeAccount: { baseUrl: kimi.baseUrl, oauthHost: kimi.origin, modelName: kimi.modelName, modelDisplayName: kimi.modelDisplayName, nickname: kimi.nickname, only: this.xyCodeOnly, signIns: () => kimi.signIns() } }),
       ...(this.editorMcpServers.length === 0 ? {} : { editorMcpServers: this.editorMcpServers }),
     };
   }
@@ -957,7 +957,7 @@ class ScenarioSession {
     try {
       this.kimi?.verify();
     } catch (error) {
-      problems.push(`The fake Kimi services reported problems:\n${problemOf(error)}`);
+      problems.push(`The fake XYCode services reported problems:\n${problemOf(error)}`);
     }
     const keys = [...new Set(model.promptCache().filter((entry) => entry.role === 'main' && !entry.rejected).map((entry) => entry.cacheKey))];
     if (keys.length > this.conversations.length) {
@@ -1090,8 +1090,8 @@ function assertScenarioOptions(title: string, options: ScenarioOptions): void {
   if (options.onlyOn === undefined && options.reason !== undefined) {
     throw new Error(`Scenario "${title}" gives a reason without onlyOn; put per-surface reasons in except.`);
   }
-  if (options.kimiAccount === 'only' && options.provider !== undefined) {
-    throw new Error(`Scenario "${title}" makes the Kimi account the only provider, so the product has no configured provider; the account's model takes the place of provider.`);
+  if (options.xyCodeAccount === 'only' && options.provider !== undefined) {
+    throw new Error(`Scenario "${title}" makes the XYCode account the only provider, so the product has no configured provider; the account's model takes the place of provider.`);
   }
   if (options.noRequestAfterRebuild?.trim() === '') {
     throw new Error(`Scenario "${title}" gives noRequestAfterRebuild without a reason.`);

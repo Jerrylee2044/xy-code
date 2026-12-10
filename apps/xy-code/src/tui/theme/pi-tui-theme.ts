@@ -7,11 +7,11 @@ import { codeHighlightTheme } from './highlight-theme';
 
 const HEADING_HASH_PREFIX = /^((?:\u001B\[[0-9;]*m)*)#{1,6}[ \t]+/;
 
-export interface KimiMarkdownTheme extends MarkdownTheme {
+export interface XYCodeMarkdownTheme extends MarkdownTheme {
   transient?: boolean;
 }
 
-export function createMarkdownTheme(options?: { transient?: boolean }): KimiMarkdownTheme {
+export function createMarkdownTheme(options?: { transient?: boolean }): XYCodeMarkdownTheme {
   const transient = options?.transient === true;
   const stripHash = (text: string): string => text.replace(HEADING_HASH_PREFIX, '$1');
 

@@ -21,25 +21,25 @@ import {
 import { recordingTelemetry, type TelemetryRecord } from '../../app/telemetry/stubs';
 import { IProviderCatalogService } from '#/features/providerCatalog/catalog/providerCatalogService';
 
-type TestKimiConfig = ReturnType<Parameters<typeof configServices>[0]>;
-type TestProtocolModelConfig = NonNullable<TestKimiConfig['models']>[string] &
+type TestXYCodeConfig = ReturnType<Parameters<typeof configServices>[0]>;
+type TestProtocolModelConfig = NonNullable<TestXYCodeConfig['models']>[string] &
   Pick<ModelRecord, 'protocol'>;
 
 describe('ConfigState model capabilities', () => {
   let ctx: TestAgentContext;
   let profile: IAgentLoopService;
   let requester: IAgentLoopService;
-  let kimiConfig: TestKimiConfig;
+  let xyCodeConfig: TestXYCodeConfig;
   let records: TelemetryRecord[];
   const model = useTestkitModel();
 
   beforeEach(() => {
-    kimiConfig = {
+    xyCodeConfig = {
       providers: {},
     };
     records = [];
     ctx = createTestAgent(
-      configServices(() => kimiConfig),
+      configServices(() => xyCodeConfig),
       telemetryServices(recordingTelemetry(records)),
       { model: model() },
     );
@@ -56,7 +56,7 @@ describe('ConfigState model capabilities', () => {
   });
 
   it('computes provider and model capabilities from config metadata', () => {
-    kimiConfig = {
+    xyCodeConfig = {
       providers: {
         kimi: {
           type: 'kimi',
@@ -90,7 +90,7 @@ describe('ConfigState model capabilities', () => {
   });
 
   it('republishes the model status slice on demand', () => {
-    kimiConfig = {
+    xyCodeConfig = {
       providers: {
         kimi: {
           type: 'kimi',
@@ -131,7 +131,7 @@ describe('ConfigState model capabilities', () => {
   });
 
   it('tracks thinking_toggle with the effort payload when effort changes', () => {
-    kimiConfig = {
+    xyCodeConfig = {
       providers: {
         kimi: {
           type: 'kimi',
@@ -171,7 +171,7 @@ describe('ConfigState model capabilities', () => {
   });
 
   it('writes the bound model into the ambient telemetry context', () => {
-    kimiConfig = {
+    xyCodeConfig = {
       providers: {
         kimi: {
           type: 'kimi',
@@ -206,7 +206,7 @@ describe('ConfigState model capabilities', () => {
   });
 
   it('restores the ambient model after a cold resume', async () => {
-    kimiConfig = {
+    xyCodeConfig = {
       providers: {
         kimi: {
           type: 'kimi',
@@ -225,7 +225,7 @@ describe('ConfigState model capabilities', () => {
     const resumedRecords: TelemetryRecord[] = [];
     const resumed = createTestAgent(
       { autoConfigure: false, model: model() },
-      configServices(() => kimiConfig),
+      configServices(() => xyCodeConfig),
       telemetryServices(recordingTelemetry(resumedRecords)),
       wireRecordPersistenceServices(
         new InMemoryWireRecordPersistence([
@@ -296,8 +296,8 @@ describe('ConfigState model capabilities', () => {
     }
   });
 
-  it('does not infer Kimi capabilities from the provider catalogue', () => {
-    kimiConfig = {
+  it('does not infer XYCode capabilities from the provider catalogue', () => {
+    xyCodeConfig = {
       providers: {
         kimi: {
           type: 'kimi',
@@ -325,7 +325,7 @@ describe('ConfigState model capabilities', () => {
   });
 
   it('resolves the latest model, system prompt and params on each side request', async () => {
-    kimiConfig = {
+    xyCodeConfig = {
       providers: {
         deepseek: {
           type: 'openai',
@@ -384,10 +384,10 @@ describe('ConfigState model capabilities', () => {
 describe('ConfigState prompt cache hint', () => {
   let ctx: TestAgentContext;
   let profile: IAgentLoopService;
-  let kimiConfig: TestKimiConfig;
+  let xyCodeConfig: TestXYCodeConfig;
 
   beforeEach(() => {
-    kimiConfig = {
+    xyCodeConfig = {
       providers: {
         kimi: {
           type: 'kimi',
@@ -404,7 +404,7 @@ describe('ConfigState prompt cache hint', () => {
       },
     };
     ctx = createTestAgent(
-      configServices(() => kimiConfig),
+      configServices(() => xyCodeConfig),
       modelProviderOptionServices({ promptCacheKey: 'session-test' }),
     );
     profile = ctx.get(IAgentLoopService);
@@ -432,11 +432,11 @@ describe('ConfigState thinking clamp for always-thinking models', () => {
   let ctx: TestAgentContext;
   let profile: IAgentLoopService;
   let requester: IAgentLoopService;
-  let kimiConfig: TestKimiConfig;
+  let xyCodeConfig: TestXYCodeConfig;
   const model = useTestkitModel();
 
   beforeEach(() => {
-    kimiConfig = {
+    xyCodeConfig = {
       providers: { kimi: { type: 'kimi', apiKey: 'test-key', baseUrl: 'https://api.example.test/v1' } },
       models: {
         'xy-code/deep': {
@@ -480,7 +480,7 @@ describe('ConfigState thinking clamp for always-thinking models', () => {
       },
     };
     ctx = createTestAgent(
-      configServices(() => kimiConfig),
+      configServices(() => xyCodeConfig),
       { model: model() },
     );
     profile = ctx.get(IAgentLoopService);
@@ -547,7 +547,7 @@ describe('ConfigState thinking clamp for always-thinking models', () => {
     expect(profile.data().thinkingLevel).toBe('on');
   });
 
-  it('rejects an unsupported effort explicitly set on the current Kimi model', () => {
+  it('rejects an unsupported effort explicitly set on the current XYCode model', () => {
     profile.update({ modelAlias: 'xy-code/custom' });
 
     expect(() => {
@@ -576,7 +576,7 @@ describe('ConfigState thinking clamp for always-thinking models', () => {
     expect(profile.data().thinkingLevel).toBe('max');
   });
 
-  it('preserves unlisted efforts with a warning for Kimi-managed Anthropic models', () => {
+  it('preserves unlisted efforts with a warning for XYCode-managed Anthropic models', () => {
     profile.update({ modelAlias: 'xy-code/compatible', thinkingLevel: 'max' });
 
     expect(() => {
@@ -608,11 +608,11 @@ describe('ConfigState.provider applies global KIMI_MODEL_* request config', () =
   let ctx: TestAgentContext | undefined;
   let profile: IAgentLoopService;
   let requester: IAgentLoopService;
-  let kimiConfig: TestKimiConfig;
+  let xyCodeConfig: TestXYCodeConfig;
   const model = useTestkitModel();
 
   beforeEach(() => {
-    kimiConfig = {
+    xyCodeConfig = {
       providers: { kimi: { type: 'kimi', apiKey: 'test-key', baseUrl: 'https://api.example.test/v1' } },
       models: {
         'xy-code': {
@@ -644,7 +644,7 @@ describe('ConfigState.provider applies global KIMI_MODEL_* request config', () =
 
   function createAgentWithEnv(): void {
     ctx = createTestAgent(
-      configServices(() => kimiConfig),
+      configServices(() => xyCodeConfig),
       { model: model() },
     );
     profile = ctx.get(IAgentLoopService);
@@ -687,7 +687,7 @@ describe('ConfigState.provider applies global KIMI_MODEL_* request config', () =
     expect((model().requests()[0]!.body as { thinking?: unknown }).thinking).toEqual({ type: 'disabled' });
   });
 
-  it('injects forced effort through the Anthropic protocol for a Kimi provider', async () => {
+  it('injects forced effort through the Anthropic protocol for a XYCode provider', async () => {
     vi.stubEnv('KIMI_MODEL_THINKING_EFFORT', 'max');
     createAgentWithEnv();
 

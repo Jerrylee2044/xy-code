@@ -97,7 +97,7 @@ export const BACKDOOR_PATTERNS = [
   pattern('kimi_embedded', NO_URL_FLAG, /\bkimi_embedded\b/g),
   pattern('kimi_native_titlebar', NO_URL_FLAG, /\bkimi_native_titlebar\b/g),
   pattern('__kimiApi', NO_PAGE_GLOBAL),
-  pattern('kimiDesktop', NO_PAGE_GLOBAL, /\bkimiDesktop\b/g),
+  pattern('xyCodeDesktop', NO_PAGE_GLOBAL, /\bkimiDesktop\b/g),
   pattern('localStorage', NO_PAGE_GLOBAL, /\blocalStorage\b/g),
   pattern('sessionStorage', NO_PAGE_GLOBAL, /\bsessionStorage\b/g),
 ];
@@ -314,7 +314,7 @@ export function documentedNames(docsText) {
   return new Set(docsText.match(KIMI_NAME) ?? []);
 }
 
-export function kimiNameFindings(file, text, documented) {
+export function xyCodeNameFindings(file, text, documented) {
   const findings = [];
   const seen = new Set();
   for (const found of text.matchAll(KIMI_NAME)) {
@@ -399,7 +399,7 @@ export function checkBoundary(files, table, docsText) {
   const found = checkedFiles.flatMap(({ file, text }) => [
     ...importFindings(file, text),
     ...patternFindings(file, text),
-    ...kimiNameFindings(file, text, documented),
+    ...xyCodeNameFindings(file, text, documented),
   ]);
   const excepted = applyExceptions(found, table.exceptions ?? [], checked);
   const switched = applyTestSwitches(excepted.remaining, table.testSwitches ?? [], checked);

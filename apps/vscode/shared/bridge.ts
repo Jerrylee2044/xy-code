@@ -30,14 +30,14 @@ export const Methods = {
   SteerChat: "steerChat",
   RespondApproval: "respondApproval",
 
-  GetKimiSessions: "getKimiSessions",
-  GetAllKimiSessions: "getAllKimiSessions",
+  GetXYCodeSessions: "getXYCodeSessions",
+  GetAllXYCodeSessions: "getAllXYCodeSessions",
   GetRegisteredWorkDirs: "getRegisteredWorkDirs",
   SetWorkDir: "setWorkDir",
   BrowseWorkDir: "browseWorkDir",
-  LoadKimiSessionHistory: "loadKimiSessionHistory",
-  DeleteKimiSession: "deleteKimiSession",
-  ForkKimiSession: "forkKimiSession",
+  LoadXYCodeSessionHistory: "loadXYCodeSessionHistory",
+  DeleteXYCodeSession: "deleteXYCodeSession",
+  ForkXYCodeSession: "forkXYCodeSession",
   GetProjectFiles: "getProjectFiles",
   PickMedia: "pickMedia",
   OpenFile: "openFile",
@@ -134,8 +134,8 @@ function validateParams(method: RpcMethod, params: unknown): boolean {
     case Methods.GetMCPServers:
     case Methods.AbortChat:
     case Methods.ResetSession:
-    case Methods.GetKimiSessions:
-    case Methods.GetAllKimiSessions:
+    case Methods.GetXYCodeSessions:
+    case Methods.GetAllXYCodeSessions:
     case Methods.GetRegisteredWorkDirs:
     case Methods.BrowseWorkDir:
     case Methods.ClearTrackedFiles:
@@ -185,11 +185,11 @@ function validateParams(method: RpcMethod, params: unknown): boolean {
       );
     case Methods.SetWorkDir:
       return isPlainObject(params) && (params["workDir"] === null || typeof params["workDir"] === "string");
-    case Methods.LoadKimiSessionHistory:
-      return hasNonEmptyString(params, "kimiSessionId");
-    case Methods.DeleteKimiSession:
+    case Methods.LoadXYCodeSessionHistory:
+      return hasNonEmptyString(params, "xyCodeSessionId");
+    case Methods.DeleteXYCodeSession:
       return hasNonEmptyString(params, "sessionId");
-    case Methods.ForkKimiSession:
+    case Methods.ForkXYCodeSession:
       return isPlainObject(params)
         && isNonEmptyString(params["sessionId"])
         && Number.isInteger(params["turnIndex"])

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import type { ChatTurn, ToolCall } from '@xy-code/app-core/client/types';
 import { summarizeActivity, summarizeLive, type ActivitySummaryItem, type SummaryClause } from '@xy-code/app-core/lib';
 import zh from '../../app-i18n/src/locales/zh/tools';
@@ -12,7 +12,7 @@ import { browserClauseProvider, digestBrowserActivity } from '../src/chat/tool-c
 import { foldBrowserRetries } from '../src/chat/tool-calls/browserRetries';
 import { browserToolContexts, browserToolPresentation } from '../src/chat/tool-calls/browserToolPresentation';
 
-const i18n = createKimiI18n({ locale: 'zh' });
+const i18n = createXYCodeI18n({ locale: 'zh' });
 const t = (key: string, params?: Record<string, unknown>) => (params === undefined ? i18n.global.t(key) : i18n.global.t(key, params as never));
 
 afterEach(() => {

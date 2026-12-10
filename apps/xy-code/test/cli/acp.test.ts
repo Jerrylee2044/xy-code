@@ -147,11 +147,11 @@ describe('kimi acp', () => {
       const actual = await importOriginal();
       return {
         ...actual,
-        createKimiHarness: () =>
+        createXYCodeHarness: () =>
           ({
             getConfig: async () => ({ providers: {}, models: {} }),
             setConfig: setConfigStub,
-          }) as unknown as ReturnType<typeof actual.createKimiHarness>,
+          }) as unknown as ReturnType<typeof actual.createXYCodeHarness>,
       };
     });
     vi.doMock('#/utils/deepseek-account', async (importOriginal) => {

@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 import { setSessionLifecycleHandlers } from '../src/client/sessionLifecycle';
 import type { ToastEvent } from '../src/client/toast';
 
@@ -11,8 +11,8 @@ const destroyed = vi.fn();
 
 beforeEach(() => {
   destroyed.mockReset();
-  initClientApi(createFakeKimiWebApi(clientApiMock as never));
-  setKimiClientDeps({ t: (key) => key });
+  initClientApi(createFakeXYCodeWebApi(clientApiMock as never));
+  setXYCodeClientDeps({ t: (key) => key });
   setSessionLifecycleHandlers({ onSessionDestroyed: destroyed });
   for (const key of Object.keys(clientApiMock)) delete clientApiMock[key];
   clientApiMock.connectEvents = vi.fn(() => ({
@@ -29,23 +29,23 @@ beforeEach(() => {
 
 afterEach(() => {
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
   setSessionLifecycleHandlers(null);
 });
 
 async function freshFacade() {
   vi.resetModules();
   const { initClientApi: initFreshClientApi } = await import('../src/client/api');
-  const { setKimiClientDeps: setFreshKimiClientDeps } = await import('../src/client/deps');
+  const { setXYCodeClientDeps: setFreshXYCodeClientDeps } = await import('../src/client/deps');
   const { setSessionLifecycleHandlers: setFreshSessionLifecycleHandlers } = await import('../src/client/sessionLifecycle');
-  initFreshClientApi(createFakeKimiWebApi(clientApiMock as never));
-  setFreshKimiClientDeps({ t: (key) => key });
+  initFreshClientApi(createFakeXYCodeWebApi(clientApiMock as never));
+  setFreshXYCodeClientDeps({ t: (key) => key });
   setFreshSessionLifecycleHandlers({ onSessionDestroyed: destroyed });
-  const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
+  const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
   const { dismissToastByKey, onToast } = await import('../src/client/toast');
   const events: ToastEvent[] = [];
   const off = onToast((event) => events.push(event));
-  return { client: useKimiWebClient(), dismissToastByKey, events, off };
+  return { client: useXYCodeWebClient(), dismissToastByKey, events, off };
 }
 
 describe('action toast dismissal', () => {

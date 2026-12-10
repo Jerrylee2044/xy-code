@@ -1,7 +1,7 @@
 import * as vscode from "vscode";
 import {
   effectiveModelAlias,
-  type KimiConfig as SdkKimiConfig,
+  type XYCodeConfig as SdkXYCodeConfig,
   type ModelAlias,
   type ProviderType,
   type ThinkingEffort,
@@ -9,7 +9,7 @@ import {
 
 import { Methods } from "../../shared/bridge";
 import type {
-  KimiConfig as WebviewKimiConfig,
+  XYCodeConfig as WebviewXYCodeConfig,
   ModelConfig,
   SlashCommandInfo,
 } from "../../shared/legacy-sdk";
@@ -78,7 +78,7 @@ const openSettings: Handler<void, { ok: boolean }> = async () => {
   return { ok: true };
 };
 
-const getModels: Handler<void, WebviewKimiConfig> = async (_, ctx) => {
+const getModels: Handler<void, WebviewXYCodeConfig> = async (_, ctx) => {
   const config = await ctx.harness.getConfig({ reload: true });
   return toWebviewConfig(config);
 };
@@ -131,7 +131,7 @@ export const configHandlers = {
   [Methods.ReloadWebview]: reloadWebview,
 } as Record<string, Handler<any, any>>;
 
-export function toWebviewConfig(config: SdkKimiConfig): WebviewKimiConfig {
+export function toWebviewConfig(config: SdkXYCodeConfig): WebviewXYCodeConfig {
   const models: ModelConfig[] = Object.entries(config.models ?? {})
     .map(([id, model]) =>
       toWebviewModel(

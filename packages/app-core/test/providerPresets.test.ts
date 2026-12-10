@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   catalogNameToProviderId,
-  kimiCodingProviderFor,
+  xyCodeCodingProviderFor,
   matchProviderPreset,
   matchProviderPresetByBaseUrl,
   presetCatalogId,
@@ -61,8 +61,8 @@ describe('matchProviderPreset', () => {
   });
 
   it('matches by candidate entry display name', () => {
-    const entries = [{ id: 'xy-code-plan-cn', name: 'Kimi For Coding (kimi.com)' }];
-    expect(matchProviderPreset('Kimi For Coding', entries)?.preset.key).toBe('kimi-for-coding');
+    const entries = [{ id: 'xy-code-plan-cn', name: 'XYCode For Coding (kimi.com)' }];
+    expect(matchProviderPreset('XYCode For Coding', entries)?.preset.key).toBe('kimi-for-coding');
   });
 
   it('returns null for unknown providers', () => {
@@ -121,7 +121,7 @@ describe('presetCatalogId', () => {
 
 describe('catalogNameToProviderId', () => {
   it('keeps clean names as-is', () => {
-    expect(catalogNameToProviderId('Kimi For Coding', 'kimi-for-coding')).toBe('Kimi For Coding');
+    expect(catalogNameToProviderId('XYCode For Coding', 'kimi-for-coding')).toBe('XYCode For Coding');
     expect(catalogNameToProviderId('DeepSeek', 'deepseek')).toBe('DeepSeek');
   });
 
@@ -171,28 +171,28 @@ describe('presetProviderId', () => {
   });
 });
 
-describe('kimiCodingProviderFor', () => {
+describe('xyCodeCodingProviderFor', () => {
   it('maps kimi catalog ids to the kimi protocol with v1 endpoints', () => {
-    expect(kimiCodingProviderFor('kimi-for-coding')).toEqual({
+    expect(xyCodeCodingProviderFor('kimi-for-coding')).toEqual({
       type: 'kimi',
       baseUrl: 'https://api.kimi.com/coding/v1',
     });
-    expect(kimiCodingProviderFor('kimi-for-coding-global')).toEqual({
+    expect(xyCodeCodingProviderFor('kimi-for-coding-global')).toEqual({
       type: 'kimi',
       baseUrl: 'https://api.kimi.ai/coding/v1',
     });
-    expect(kimiCodingProviderFor('xy-code-plan-cn')).toEqual({
+    expect(xyCodeCodingProviderFor('xy-code-plan-cn')).toEqual({
       type: 'kimi',
       baseUrl: 'https://api.kimi.com/coding/v1',
     });
-    expect(kimiCodingProviderFor('xy-code-plan-global')).toEqual({
+    expect(xyCodeCodingProviderFor('xy-code-plan-global')).toEqual({
       type: 'kimi',
       baseUrl: 'https://api.kimi.ai/coding/v1',
     });
   });
 
   it('returns null for other catalog ids', () => {
-    expect(kimiCodingProviderFor('deepseek')).toBeNull();
-    expect(kimiCodingProviderFor('zai-coding-plan')).toBeNull();
+    expect(xyCodeCodingProviderFor('deepseek')).toBeNull();
+    expect(xyCodeCodingProviderFor('zai-coding-plan')).toBeNull();
   });
 });

@@ -15,7 +15,7 @@ import {
   type PluginManifestKind,
 } from './types';
 
-export const KIMI_PLUGIN_ROOT_PATH = 'kimi.plugin.json';
+export const KIMI_PLUGIN_ROOT_PATH = 'xy-code.plugin.json';
 export const KIMI_PLUGIN_DIR_PATH = '.kimi-plugin/plugin.json';
 
 export const PLUGIN_SYSTEM_PROMPT_MAX_BYTES = 32 * 1024;
@@ -184,7 +184,7 @@ function recordUnsupportedRuntimeFields(
     if (raw[field] === undefined) continue;
     diagnostics.push({
       severity: 'info',
-      message: `"${field}" is present but not supported by Kimi plugins`,
+      message: `"${field}" is present but not supported by XYCode plugins`,
     });
   }
 }

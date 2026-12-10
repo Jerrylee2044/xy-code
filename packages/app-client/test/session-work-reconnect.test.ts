@@ -4,14 +4,14 @@ import type {
   AppApprovalRequest,
   AppQuestionRequest,
   AppSession,
-  KimiEventConnection,
-  KimiEventHandlers,
-  KimiWebApi,
+  XYCodeEventConnection,
+  XYCodeEventHandlers,
+  XYCodeWebApi,
   PromptSubmission,
 } from '@xy-code/app-core/api';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 import { agentState } from './agentFrames';
 
 function listedOf(s: AppSession): AppSession {
@@ -28,13 +28,13 @@ const clientApiMock: Record<string, unknown> = {};
 
 beforeEach(() => {
   clientApiMock.getWorkspaceTrust = vi.fn(async () => ({ trusted: true }));
-  initClientApi(createFakeKimiWebApi(clientApiMock as unknown as KimiWebApi));
-  setKimiClientDeps({ t: (key) => key });
+  initClientApi(createFakeXYCodeWebApi(clientApiMock as unknown as XYCodeWebApi));
+  setXYCodeClientDeps({ t: (key) => key });
 });
 
 afterEach(() => {
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
 });
 
 const usage = {
@@ -85,7 +85,7 @@ function question(sessionId: string): AppQuestionRequest {
   };
 }
 
-describe('useKimiWebClient session work reconnect baseline', () => {
+describe('useXYCodeWebClient session work reconnect baseline', () => {
   afterEach(() => {
     vi.useRealTimers();
   });
@@ -97,7 +97,7 @@ describe('useKimiWebClient session work reconnect baseline', () => {
     vi.stubGlobal('WebSocket', class {});
     vi.resetModules();
     const { initClientApi: initFreshClientApi } = await import('../src/client/api');
-    initFreshClientApi(createFakeKimiWebApi(clientApiMock as unknown as KimiWebApi));
+    initFreshClientApi(createFakeXYCodeWebApi(clientApiMock as unknown as XYCodeWebApi));
 
     const stale = session('stale', true, true);
     const liveWork = session('live-work', false, false);
@@ -144,7 +144,7 @@ describe('useKimiWebClient session work reconnect baseline', () => {
       value.id === liveWork.id ? session(liveWork.id, true, true) : value,
     );
 
-    let handlers: KimiEventHandlers | undefined;
+    let handlers: XYCodeEventHandlers | undefined;
     let resolveReconnectBaseline!: (value: { items: AppSession[]; hasMore: boolean }) => void;
     const reconnectBaseline = new Promise<{ items: AppSession[]; hasMore: boolean }>((resolve) => {
       resolveReconnectBaseline = resolve;
@@ -172,7 +172,7 @@ describe('useKimiWebClient session work reconnect baseline', () => {
     );
     const baselineCalls = () =>
       listSessions.mock.calls.filter(([input]) => isGlobalList(input)).length;
-    const connection: KimiEventConnection = {
+    const connection: XYCodeEventConnection = {
       subscribeConversation: vi.fn((sid: string, agentId: string) => {
         queueMicrotask(() => handlers?.onConversation?.(sid, agentId, { type: 'turns', turns: [], has_more: false }));
       }),
@@ -186,7 +186,7 @@ describe('useKimiWebClient session work reconnect baseline', () => {
       userMessageId: input.promptId!,
       status: 'running' as const,
     }));
-    const api: Partial<KimiWebApi> = {
+    const api: Partial<XYCodeWebApi> = {
       getAuth: vi.fn(async () => ({
         modelsReady: true,
         providersCount: 1,
@@ -252,8 +252,8 @@ describe('useKimiWebClient session work reconnect baseline', () => {
     Object.assign(clientApiMock, api);
 
     try {
-      const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
-      const client = useKimiWebClient();
+      const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
+      const client = useXYCodeWebClient();
       await client.load();
       await client.selectSession(queued.id);
       expect(handlers).toBeDefined();
@@ -465,18 +465,18 @@ describe('useKimiWebClient session work reconnect baseline', () => {
     vi.stubGlobal('WebSocket', class {});
     vi.resetModules();
     const { initClientApi: initFreshClientApi } = await import('../src/client/api');
-    initFreshClientApi(createFakeKimiWebApi(clientApiMock as unknown as KimiWebApi));
+    initFreshClientApi(createFakeXYCodeWebApi(clientApiMock as unknown as XYCodeWebApi));
 
     const target = session('side-approval', false, false);
-    let handlers: KimiEventHandlers | undefined;
-    const connection: KimiEventConnection = {
+    let handlers: XYCodeEventHandlers | undefined;
+    const connection: XYCodeEventConnection = {
       subscribeConversation: vi.fn(),
       unsubscribeConversation: vi.fn(),
       health: () => ({ connected: true, open: true, stale: false }),
       reconnect: vi.fn(),
       close: vi.fn(),
     };
-    const api: Partial<KimiWebApi> = {
+    const api: Partial<XYCodeWebApi> = {
       getAuth: vi.fn(async () => ({ modelsReady: true, providersCount: 1, managedProvider: null })),
       getHealth: vi.fn(async () => ({ status: 'ok', uptimeSec: 1 })),
       getMeta: vi.fn(async () => ({
@@ -534,8 +534,8 @@ describe('useKimiWebClient session work reconnect baseline', () => {
     Object.assign(clientApiMock, api);
 
     try {
-      const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
-      const client = useKimiWebClient();
+      const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
+      const client = useXYCodeWebClient();
       await client.load();
       await client.selectSession(target.id);
       expect(handlers).toBeDefined();
@@ -594,18 +594,18 @@ describe('useKimiWebClient session work reconnect baseline', () => {
     vi.stubGlobal('WebSocket', class {});
     vi.resetModules();
     const { initClientApi: initFreshClientApi } = await import('../src/client/api');
-    initFreshClientApi(createFakeKimiWebApi(clientApiMock as unknown as KimiWebApi));
+    initFreshClientApi(createFakeXYCodeWebApi(clientApiMock as unknown as XYCodeWebApi));
 
     const target = session('swarm-target', false, false);
-    let handlers: KimiEventHandlers | undefined;
-    const connection: KimiEventConnection = {
+    let handlers: XYCodeEventHandlers | undefined;
+    const connection: XYCodeEventConnection = {
       subscribeConversation: vi.fn(),
       unsubscribeConversation: vi.fn(),
       health: () => ({ connected: true, open: true, stale: false }),
       reconnect: vi.fn(),
       close: vi.fn(),
     };
-    const api: Partial<KimiWebApi> = {
+    const api: Partial<XYCodeWebApi> = {
       getAuth: vi.fn(async () => ({ modelsReady: true, providersCount: 1, managedProvider: null })),
       getHealth: vi.fn(async () => ({ status: 'ok', uptimeSec: 1 })),
       getMeta: vi.fn(async () => ({
@@ -663,8 +663,8 @@ describe('useKimiWebClient session work reconnect baseline', () => {
     Object.assign(clientApiMock, api);
 
     try {
-      const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
-      const client = useKimiWebClient();
+      const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
+      const client = useXYCodeWebClient();
       await client.load();
       await client.selectSession(target.id);
       expect(handlers).toBeDefined();
@@ -683,18 +683,18 @@ describe('useKimiWebClient session work reconnect baseline', () => {
     vi.stubGlobal('WebSocket', class {});
     vi.resetModules();
     const { initClientApi: initFreshClientApi } = await import('../src/client/api');
-    initFreshClientApi(createFakeKimiWebApi(clientApiMock as unknown as KimiWebApi));
+    initFreshClientApi(createFakeXYCodeWebApi(clientApiMock as unknown as XYCodeWebApi));
 
     const target = session('interaction-events', false, false);
-    let handlers: KimiEventHandlers | undefined;
-    const connection: KimiEventConnection = {
+    let handlers: XYCodeEventHandlers | undefined;
+    const connection: XYCodeEventConnection = {
       subscribeConversation: vi.fn(),
       unsubscribeConversation: vi.fn(),
       health: () => ({ connected: true, open: true, stale: false }),
       reconnect: vi.fn(),
       close: vi.fn(),
     };
-    const api: Partial<KimiWebApi> = {
+    const api: Partial<XYCodeWebApi> = {
       getAuth: vi.fn(async () => ({ modelsReady: true, providersCount: 1, managedProvider: null })),
       getHealth: vi.fn(async () => ({ status: 'ok', uptimeSec: 1 })),
       getMeta: vi.fn(async () => ({
@@ -761,10 +761,10 @@ describe('useKimiWebClient session work reconnect baseline', () => {
     });
 
     try {
-      const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
+      const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
       const { notificationsStore } = await import('../src/stores/notifications');
       const notifySpy = vi.spyOn(notificationsStore(), 'maybeNotifyApproval');
-      const client = useKimiWebClient();
+      const client = useXYCodeWebClient();
       await client.load();
       await client.selectSession(target.id);
       expect(handlers).toBeDefined();
@@ -821,12 +821,12 @@ describe('useKimiWebClient session work reconnect baseline', () => {
     vi.stubGlobal('WebSocket', class {});
     vi.resetModules();
     const { initClientApi: initFreshClientApi } = await import('../src/client/api');
-    initFreshClientApi(createFakeKimiWebApi(clientApiMock as unknown as KimiWebApi));
+    initFreshClientApi(createFakeXYCodeWebApi(clientApiMock as unknown as XYCodeWebApi));
 
     const target = session('skew-target', false, false);
-    let handlers: KimiEventHandlers | undefined;
+    let handlers: XYCodeEventHandlers | undefined;
     const stopTask = vi.fn(async () => ({ code: 0 }));
-    const connection: KimiEventConnection = {
+    const connection: XYCodeEventConnection = {
       subscribeConversation: vi.fn(),
       unsubscribeConversation: vi.fn(),
       stopTask,
@@ -834,7 +834,7 @@ describe('useKimiWebClient session work reconnect baseline', () => {
       reconnect: vi.fn(),
       close: vi.fn(),
     };
-    const api: Partial<KimiWebApi> = {
+    const api: Partial<XYCodeWebApi> = {
       getAuth: vi.fn(async () => ({ modelsReady: true, providersCount: 1, managedProvider: null })),
       getHealth: vi.fn(async () => ({ status: 'ok', uptimeSec: 1 })),
       getMeta: vi.fn(async () => ({
@@ -891,8 +891,8 @@ describe('useKimiWebClient session work reconnect baseline', () => {
     Object.assign(clientApiMock, api);
 
     try {
-      const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
-      const client = useKimiWebClient();
+      const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
+      const client = useXYCodeWebClient();
       await client.load();
       await client.selectSession(target.id);
       expect(handlers).toBeDefined();
@@ -928,18 +928,18 @@ describe('useKimiWebClient session work reconnect baseline', () => {
     vi.stubGlobal('WebSocket', class {});
     vi.resetModules();
     const { initClientApi: initFreshClientApi } = await import('../src/client/api');
-    initFreshClientApi(createFakeKimiWebApi(clientApiMock as unknown as KimiWebApi));
+    initFreshClientApi(createFakeXYCodeWebApi(clientApiMock as unknown as XYCodeWebApi));
 
     const target = session('aux-notify', false, false);
-    let handlers: KimiEventHandlers | undefined;
-    const connection: KimiEventConnection = {
+    let handlers: XYCodeEventHandlers | undefined;
+    const connection: XYCodeEventConnection = {
       subscribeConversation: vi.fn(),
       unsubscribeConversation: vi.fn(),
       health: () => ({ connected: true, open: true, stale: false }),
       reconnect: vi.fn(),
       close: vi.fn(),
     };
-    const api: Partial<KimiWebApi> = {
+    const api: Partial<XYCodeWebApi> = {
       getAuth: vi.fn(async () => ({ modelsReady: true, providersCount: 1, managedProvider: null })),
       getHealth: vi.fn(async () => ({ status: 'ok', uptimeSec: 1 })),
       getMeta: vi.fn(async () => ({
@@ -996,10 +996,10 @@ describe('useKimiWebClient session work reconnect baseline', () => {
     Object.assign(clientApiMock, api);
 
     try {
-      const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
+      const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
       const { notificationsStore } = await import('../src/stores/notifications');
       const notifySpy = vi.spyOn(notificationsStore(), 'maybeNotifyQuestion');
-      const client = useKimiWebClient();
+      const client = useXYCodeWebClient();
       await client.load();
       if (selected) await client.selectSession(target.id);
       expect(handlers).toBeDefined();
@@ -1026,18 +1026,18 @@ describe('useKimiWebClient session work reconnect baseline', () => {
     vi.stubGlobal('WebSocket', class {});
     vi.resetModules();
     const { initClientApi: initFreshClientApi } = await import('../src/client/api');
-    initFreshClientApi(createFakeKimiWebApi(clientApiMock as unknown as KimiWebApi));
+    initFreshClientApi(createFakeXYCodeWebApi(clientApiMock as unknown as XYCodeWebApi));
 
     const target = session('btw-notify', false, false);
-    let handlers: KimiEventHandlers | undefined;
-    const connection: KimiEventConnection = {
+    let handlers: XYCodeEventHandlers | undefined;
+    const connection: XYCodeEventConnection = {
       subscribeConversation: vi.fn(),
       unsubscribeConversation: vi.fn(),
       health: () => ({ connected: true, open: true, stale: false }),
       reconnect: vi.fn(),
       close: vi.fn(),
     };
-    const api: Partial<KimiWebApi> = {
+    const api: Partial<XYCodeWebApi> = {
       getAuth: vi.fn(async () => ({ modelsReady: true, providersCount: 1, managedProvider: null })),
       getHealth: vi.fn(async () => ({ status: 'ok', uptimeSec: 1 })),
       getMeta: vi.fn(async () => ({
@@ -1085,9 +1085,9 @@ describe('useKimiWebClient session work reconnect baseline', () => {
     Object.assign(clientApiMock, api);
 
     try {
-      const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
+      const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
       const { approvalsStore } = await import('../src/stores/approvals');
-      const client = useKimiWebClient();
+      const client = useXYCodeWebClient();
       await client.load();
       await client.selectSession(target.id);
       await client.openSideChatOn(target.id);
@@ -1144,18 +1144,18 @@ describe('useKimiWebClient session work reconnect baseline', () => {
     });
     vi.resetModules();
     const { initClientApi: initFreshClientApi } = await import('../src/client/api');
-    initFreshClientApi(createFakeKimiWebApi(clientApiMock as unknown as KimiWebApi));
+    initFreshClientApi(createFakeXYCodeWebApi(clientApiMock as unknown as XYCodeWebApi));
 
     const target = session('tower-persist', false, false);
-    let handlers: KimiEventHandlers | undefined;
-    const connection: KimiEventConnection = {
+    let handlers: XYCodeEventHandlers | undefined;
+    const connection: XYCodeEventConnection = {
       subscribeConversation: vi.fn(),
       unsubscribeConversation: vi.fn(),
       health: () => ({ connected: true, open: true, stale: false }),
       reconnect: vi.fn(),
       close: vi.fn(),
     };
-    const api: Partial<KimiWebApi> = {
+    const api: Partial<XYCodeWebApi> = {
       getAuth: vi.fn(async () => ({ modelsReady: true, providersCount: 1, managedProvider: null })),
       getHealth: vi.fn(async () => ({ status: 'ok', uptimeSec: 1 })),
       getMeta: vi.fn(async () => ({
@@ -1213,9 +1213,9 @@ describe('useKimiWebClient session work reconnect baseline', () => {
     Object.assign(clientApiMock, api);
 
     try {
-      const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
+      const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
       const { STORAGE_KEYS } = await import('@xy-code/app-core/lib');
-      const client = useKimiWebClient();
+      const client = useXYCodeWebClient();
       await client.load();
       await client.selectSession(target.id);
       expect(handlers).toBeDefined();
@@ -1240,19 +1240,19 @@ describe('useKimiWebClient session work reconnect baseline', () => {
     vi.stubGlobal('WebSocket', class {});
     vi.resetModules();
     const { initClientApi: initFreshClientApi } = await import('../src/client/api');
-    initFreshClientApi(createFakeKimiWebApi(clientApiMock as unknown as KimiWebApi));
+    initFreshClientApi(createFakeXYCodeWebApi(clientApiMock as unknown as XYCodeWebApi));
 
     const oldSession = session('baseline-terminal-bump-old', false, false);
     const freshSession = session('baseline-terminal-bump-fresh', false, false);
-    let handlers: KimiEventHandlers | undefined;
-    const connection: KimiEventConnection = {
+    let handlers: XYCodeEventHandlers | undefined;
+    const connection: XYCodeEventConnection = {
       subscribeConversation: vi.fn(),
       unsubscribeConversation: vi.fn(),
       health: () => ({ connected: true, open: true, stale: false }),
       reconnect: vi.fn(),
       close: vi.fn(),
     };
-    const api: Partial<KimiWebApi> = {
+    const api: Partial<XYCodeWebApi> = {
       getAuth: vi.fn(async () => ({ modelsReady: true, providersCount: 1, managedProvider: null })),
       getHealth: vi.fn(async () => ({ status: 'ok', uptimeSec: 1 })),
       getMeta: vi.fn(async () => ({
@@ -1308,10 +1308,10 @@ describe('useKimiWebClient session work reconnect baseline', () => {
     Object.assign(clientApiMock, api);
 
     try {
-      const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
+      const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
       const { notificationsStore } = await import('../src/stores/notifications');
       const notifySpy = vi.spyOn(notificationsStore(), 'maybeNotifyCompletion');
-      const client = useKimiWebClient();
+      const client = useXYCodeWebClient();
       await client.load();
       await client.selectSession(oldSession.id);
       await client.selectSession(freshSession.id);

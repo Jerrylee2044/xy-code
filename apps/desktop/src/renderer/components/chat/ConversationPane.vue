@@ -23,7 +23,7 @@ import WorkspaceHome from './WorkspaceHome.vue';
 import { WorkspaceRecentSessions } from '@xy-code/app-components';
 import { ConversationToc, type ConversationTocItem } from '@xy-code/app-components';
 import TranscriptSearch from './TranscriptSearch.vue';
-import { XYCodeWordmark, KimiMascotPeek } from '@xy-code/app-components';
+import { XYCodeWordmark, XYCodeMascotPeek } from '@xy-code/app-components';
 import { CreateEnvironmentPicker, CreateSourceBranchPicker } from '@xy-code/app-components';
 import { Icon, Menu, MenuItem, MenuSearch, menuNavigationIndex, Spinner, Tooltip, useImeComposition } from '@xy-code/app-ui';
 import { filterWorkspaces } from '@xy-code/app-core/lib';
@@ -39,7 +39,7 @@ import { FetchTurnFileChangesKey, ModelDisplayKey, ResolveAgentModelKey, Resolve
 import { sessionObservationOptions, toast, turnFileChangesFetcher } from '@xy-code/app-client/client';
 import { track } from '../../lib/track';
 import { useComposerAutoFocus, useEscInterrupt, useWorkspaceTrust } from '@xy-code/app-client/composables';
-import { useKimiWebClient } from '@xy-code/app-client/client';
+import { useXYCodeWebClient } from '@xy-code/app-client/client';
 import { workspacesStore, sessionRuntimeStore } from '@xy-code/app-client/stores';
 import { useAppDialogs } from '@xy-code/app-client/composables';
 import type { SelectionActionPayload } from '@xy-code/app-client/lib';
@@ -101,8 +101,8 @@ const emit = defineEmits<{
 }>();
 
 const screenshotSupported = (
-  window as { kimiDesktop?: { isScreenshotSupported?: () => boolean } }
-).kimiDesktop?.isScreenshotSupported?.() === true;
+  window as { xyCodeDesktop?: { isScreenshotSupported?: () => boolean } }
+).xyCodeDesktop?.isScreenshotSupported?.() === true;
 const captureScreenshotAction = screenshotSupported ? () => emit('screenshot') : undefined;
 const openShortcutSettings = inject(OpenShortcutSettingsKey, undefined);
 const configureScreenshotShortcut = screenshotSupported && openShortcutSettings
@@ -116,7 +116,7 @@ const screenshotProps = computed(() => ({
   onConfigureScreenshotShortcut: configureScreenshotShortcut,
 }));
 
-const client = useKimiWebClient();
+const client = useXYCodeWebClient();
 const { anyOverlayOpen } = useAppDialogs();
 
 const turns = client.turns;
@@ -297,7 +297,7 @@ safeRemove(STORAGE_KEYS.contentAlign);
 
 const chatPaneRef = ref<InstanceType<typeof ChatPane> | null>(null);
 const emptyComposerRef = ref<ComposerHandle | null>(null);
-const mascotRef = ref<InstanceType<typeof KimiMascotPeek> | null>(null);
+const mascotRef = ref<InstanceType<typeof XYCodeMascotPeek> | null>(null);
 watch(client.draftEntryNonce, () => {
   void nextTick(() => mascotRef.value?.playEntrance());
 });
@@ -978,7 +978,7 @@ defineExpose({ loadComposerForEdit, insertComposerQuote, insertComposerPathMenti
                 <CreateSourceBranchPicker :workspace-id="activeWorkspaceId" />
               </template>
               <HostNotice class="empty-host-notice" :host-id="activeHostId" />
-              <KimiMascotPeek ref="mascotRef" class="ws-mascot" />
+              <XYCodeMascotPeek ref="mascotRef" class="ws-mascot" />
             </div>
             <Composer
               ref="emptyComposerRef"

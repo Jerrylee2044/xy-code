@@ -1,5 +1,5 @@
 import type { Component, Focusable } from '@xy-code/pi-tui';
-import type { KimiHarness, Session } from '@xy-code/xy-code-sdk';
+import type { XYCodeHarness, Session } from '@xy-code/xy-code-sdk';
 
 import { getCacheHintConfig, peekCacheHintConfig } from '#/utils/cache-hint-config';
 import { currentTuiConfig } from '../commands/config';
@@ -8,7 +8,7 @@ import {
   type CacheHintAction,
 } from '../components/dialogs/cache-hint-dialog';
 import { saveTuiConfig } from '../config';
-import { MAIN_AGENT_ID } from '../constant/kimi-tui';
+import { MAIN_AGENT_ID } from '../constant/xy-code-tui';
 import type { AppState, InlineSkillActivation } from '../types';
 import type { TUIState } from '../tui-state';
 import { evaluateCacheHint } from '../utils/cache-hint';
@@ -27,7 +27,7 @@ interface StashedSubmit {
 }
 
 export interface CacheHintHost {
-  readonly harness: KimiHarness;
+  readonly harness: XYCodeHarness;
   readonly session: Session | undefined;
   readonly state: TUIState;
   track(event: string, props?: Record<string, unknown>): void;

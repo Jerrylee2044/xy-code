@@ -11,7 +11,7 @@ import {
 
 import { Markdown } from '#/tui/components/markdown/markdown';
 
-import { MAIN_AGENT_ID } from '#/tui/constant/kimi-tui';
+import { MAIN_AGENT_ID } from '#/tui/constant/xy-code-tui';
 import { UPDATES_PROMPT_FOLD_SCREEN_ROWS } from '#/tui/constant/rendering';
 import { currentTheme } from '#/tui/theme';
 import { createMarkdownTheme } from '#/tui/theme/pi-tui-theme';

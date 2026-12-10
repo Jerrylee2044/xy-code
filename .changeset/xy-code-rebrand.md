@@ -13,4 +13,4 @@
 'xy-code': minor
 ---
 
-Rename the product and packages from Kimi Code to XY Code. Existing `~/.kimi-code` data remains readable as a compatibility fallback, and Kimi service names and URLs are unchanged where they still point at Kimi infrastructure.
+Rename the product and packages from XYCode Code to XY Code. Existing `~/.kimi-code` data remains readable as a compatibility fallback, and XYCode service names and URLs are unchanged where they still point at XYCode infrastructure.

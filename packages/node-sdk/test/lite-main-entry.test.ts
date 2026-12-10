@@ -7,12 +7,12 @@ it('is re-exported whole by the main entry, which adds only what runs the engine
   const mainExports = new Map(Object.entries(main));
   const mainOnly = [...mainExports.keys()].filter((name) => !(name in lite));
   expect(mainOnly.toSorted()).toEqual([
-    'KimiConfigRpcClient',
-    'KimiForCodingProvider',
+    'XYCodeConfigRpcClient',
+    'XYCodeForCodingProvider',
     'SDKRpcClientV2',
     'SECONDARY_DERIVED_MODEL_ALIAS',
-    'createKimiConfigRpc',
-    'createKimiHarness',
+    'createXYCodeConfigRpc',
+    'createXYCodeHarness',
   ]);
   for (const [name, value] of Object.entries(lite)) expect(mainExports.get(name)).toBe(value);
 });

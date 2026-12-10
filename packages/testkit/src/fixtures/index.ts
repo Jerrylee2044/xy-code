@@ -1,15 +1,15 @@
 export { TestkitError, WaitTimeoutError } from '#/errors';
 export { startBrowserSite, type BrowserSite } from '#/fixtures/browser-site';
 export {
-  kimiConfigToml,
-  mergeKimiConfig,
-  writeKimiConfig,
-  type KimiConfig,
+  xyCodeConfigToml,
+  mergeXYCodeConfig,
+  writeXYCodeConfig,
+  type XYCodeConfig,
   type ModelConfig,
   type ProviderConfig,
   type TomlValue,
 } from '#/fixtures/config';
-export { CLI_BUILD_ENV, KIMI_SERVICE_URL, kimiCliBuild, kimiCliCommand, kimiCliEnv, kimiServiceStubs, type KimiCliBuild } from '#/fixtures/cli';
+export { CLI_BUILD_ENV, KIMI_SERVICE_URL, xyCodeCliBuild, xyCodeCliCommand, xyCodeCliEnv, xyCodeServiceStubs, type XYCodeCliBuild } from '#/fixtures/cli';
 export { isolateProcessEnv, TEST_ENV_DEFAULTS, testEnv, UNIT_TEST_SWITCHES, type TestEnvOptions } from '#/fixtures/env';
 export {
   bashPathOf,

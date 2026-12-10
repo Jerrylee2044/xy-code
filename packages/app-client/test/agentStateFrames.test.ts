@@ -1,13 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type {
   AppSession,
-  KimiEventConnection,
-  KimiEventHandlers,
-  KimiWebApi,
+  XYCodeEventConnection,
+  XYCodeEventHandlers,
+  XYCodeWebApi,
 } from '@xy-code/app-core/api';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 
 const usage = {
   inputTokens: 0,
@@ -42,7 +42,7 @@ function listedOf(s: AppSession): AppSession {
   return { ...s, lastPrompt: s.lastPrompt ?? 'prompt' };
 }
 
-function makeConnection(): KimiEventConnection {
+function makeConnection(): XYCodeEventConnection {
   return {
     subscribeConversation: vi.fn(),
     unsubscribeConversation: vi.fn(),
@@ -55,20 +55,20 @@ function makeConnection(): KimiEventConnection {
 const clientApiMock: Record<string, unknown> = {};
 
 beforeEach(() => {
-  initClientApi(createFakeKimiWebApi(clientApiMock as never));
-  setKimiClientDeps({ t: (key) => key });
+  initClientApi(createFakeXYCodeWebApi(clientApiMock as never));
+  setXYCodeClientDeps({ t: (key) => key });
 });
 
 afterEach(() => {
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
 });
 
 function baseApi(
   initial: AppSession[],
-  connection: KimiEventConnection,
-  handlersRef: { handlers?: KimiEventHandlers },
-): Partial<KimiWebApi> {
+  connection: XYCodeEventConnection,
+  handlersRef: { handlers?: XYCodeEventHandlers },
+): Partial<XYCodeWebApi> {
   return {
     getAuth: vi.fn(async () => ({ modelsReady: true, providersCount: 1, managedProvider: null })),
     getHealth: vi.fn(async () => ({ status: 'ok', uptimeSec: 1 })),
@@ -116,7 +116,7 @@ function baseApi(
     listSkills: vi.fn(async () => []),
     listSkillsForWorkspace: vi.fn(async () => []),
     getFileUrl: (fileId) => `file:${fileId}`,
-    connectEvents: vi.fn((nextHandlers: KimiEventHandlers) => {
+    connectEvents: vi.fn((nextHandlers: XYCodeEventHandlers) => {
       handlersRef.handlers = nextHandlers;
       return connection;
     }),
@@ -134,15 +134,15 @@ describe('agent state frames', () => {
     vi.stubGlobal('WebSocket', class {});
     vi.resetModules();
     const { initClientApi: initFreshClientApi } = await import('../src/client/api');
-    initFreshClientApi(createFakeKimiWebApi(clientApiMock as never));
+    initFreshClientApi(createFakeXYCodeWebApi(clientApiMock as never));
 
     const connection = makeConnection();
-    const handlersRef: { handlers?: KimiEventHandlers } = {};
+    const handlersRef: { handlers?: XYCodeEventHandlers } = {};
     for (const key of Object.keys(clientApiMock)) delete clientApiMock[key];
     Object.assign(clientApiMock, baseApi([session('s_1')], connection, handlersRef));
 
-    const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
-    const client = useKimiWebClient();
+    const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
+    const client = useXYCodeWebClient();
     await client.load();
     await client.selectSession('s_1');
     await flush();
@@ -176,16 +176,16 @@ describe('agent state frames', () => {
     vi.stubGlobal('WebSocket', class {});
     vi.resetModules();
     const { initClientApi: initFreshClientApi } = await import('../src/client/api');
-    initFreshClientApi(createFakeKimiWebApi(clientApiMock as never));
+    initFreshClientApi(createFakeXYCodeWebApi(clientApiMock as never));
 
     const connection = makeConnection();
-    const handlersRef: { handlers?: KimiEventHandlers } = {};
+    const handlersRef: { handlers?: XYCodeEventHandlers } = {};
     for (const key of Object.keys(clientApiMock)) delete clientApiMock[key];
     Object.assign(clientApiMock, baseApi([session('s_1')], connection, handlersRef));
 
-    const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
+    const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
     const { sessionsStore } = await import('../src/stores/sessions');
-    const client = useKimiWebClient();
+    const client = useXYCodeWebClient();
     await client.load();
     await client.selectSession('s_1');
     await flush();
@@ -211,10 +211,10 @@ describe('agent state frames', () => {
     vi.stubGlobal('WebSocket', class {});
     vi.resetModules();
     const { initClientApi: initFreshClientApi } = await import('../src/client/api');
-    initFreshClientApi(createFakeKimiWebApi(clientApiMock as never));
+    initFreshClientApi(createFakeXYCodeWebApi(clientApiMock as never));
 
     const connection = makeConnection();
-    const handlersRef: { handlers?: KimiEventHandlers } = {};
+    const handlersRef: { handlers?: XYCodeEventHandlers } = {};
     for (const key of Object.keys(clientApiMock)) delete clientApiMock[key];
     Object.assign(clientApiMock, baseApi([session('s_1')], connection, handlersRef));
     let releaseWrite!: () => void;
@@ -222,9 +222,9 @@ describe('agent state frames', () => {
       () => new Promise((resolve) => { releaseWrite = () => resolve(session('s_1')); }),
     );
 
-    const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
+    const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
     const { sessionsStore } = await import('../src/stores/sessions');
-    const client = useKimiWebClient();
+    const client = useXYCodeWebClient();
     await client.load();
     await client.selectSession('s_1');
     await flush();
@@ -260,7 +260,7 @@ describe('agent state frames', () => {
     initFreshClientApi(clientApiMock as never);
 
     const connection = makeConnection();
-    const handlersRef: { handlers?: KimiEventHandlers } = {};
+    const handlersRef: { handlers?: XYCodeEventHandlers } = {};
     for (const key of Object.keys(clientApiMock)) delete clientApiMock[key];
     Object.assign(clientApiMock, baseApi([session('s_1')], connection, handlersRef));
     const state = (model: string, profileRevision: number) => ({
@@ -274,9 +274,9 @@ describe('agent state frames', () => {
     });
     clientApiMock.updateSession = vi.fn(async () => ({ session: session('s_1'), agent: state('model-2', 2) }));
 
-    const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
+    const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
     const { sessionsStore } = await import('../src/stores/sessions');
-    const client = useKimiWebClient();
+    const client = useXYCodeWebClient();
     await client.load();
     await client.selectSession('s_1');
     await flush();
@@ -300,14 +300,14 @@ describe('agent state frames', () => {
     initFreshClientApi(clientApiMock as never);
 
     const connection = makeConnection();
-    const handlersRef: { handlers?: KimiEventHandlers } = {};
+    const handlersRef: { handlers?: XYCodeEventHandlers } = {};
     for (const key of Object.keys(clientApiMock)) delete clientApiMock[key];
     Object.assign(clientApiMock, baseApi([session('s_1')], connection, handlersRef));
 
-    const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
+    const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
     const { sessionsStore } = await import('../src/stores/sessions');
     const { agentStatesStore } = await import('../src/stores/agentStates');
-    const client = useKimiWebClient();
+    const client = useXYCodeWebClient();
     await client.load();
     await client.selectSession('s_1');
     await flush();
@@ -345,13 +345,13 @@ describe('agent state frames', () => {
     initFreshClientApi(clientApiMock as never);
 
     const connection = makeConnection();
-    const handlersRef: { handlers?: KimiEventHandlers } = {};
+    const handlersRef: { handlers?: XYCodeEventHandlers } = {};
     for (const key of Object.keys(clientApiMock)) delete clientApiMock[key];
     Object.assign(clientApiMock, baseApi([session('s_1')], connection, handlersRef));
 
-    const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
+    const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
     const { sessionsStore } = await import('../src/stores/sessions');
-    const client = useKimiWebClient();
+    const client = useXYCodeWebClient();
     await client.load();
     await client.selectSession('s_1');
     await flush();
@@ -388,13 +388,13 @@ describe('agent state frames', () => {
     initFreshClientApi(clientApiMock as never);
 
     const connection = makeConnection();
-    const handlersRef: { handlers?: KimiEventHandlers } = {};
+    const handlersRef: { handlers?: XYCodeEventHandlers } = {};
     for (const key of Object.keys(clientApiMock)) delete clientApiMock[key];
     Object.assign(clientApiMock, baseApi([{ ...session('s_1'), hostId: 'host-1' }], connection, handlersRef));
 
-    const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
+    const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
     const { sessionsStore } = await import('../src/stores/sessions');
-    const client = useKimiWebClient();
+    const client = useXYCodeWebClient();
     await client.load();
     await client.selectSession('s_1');
     await flush();
@@ -430,7 +430,7 @@ describe('agent state frames', () => {
     initFreshClientApi(clientApiMock as never);
 
     const connection = makeConnection();
-    const handlersRef: { handlers?: KimiEventHandlers } = {};
+    const handlersRef: { handlers?: XYCodeEventHandlers } = {};
     for (const key of Object.keys(clientApiMock)) delete clientApiMock[key];
     Object.assign(clientApiMock, baseApi([session('s_1')], connection, handlersRef));
     const state = (model: string, profileRevision: number) => ({
@@ -450,9 +450,9 @@ describe('agent state frames', () => {
         }),
     );
 
-    const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
+    const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
     const { sessionsStore } = await import('../src/stores/sessions');
-    const client = useKimiWebClient();
+    const client = useXYCodeWebClient();
     await client.load();
     await client.selectSession('s_1');
     await flush();
@@ -474,10 +474,10 @@ describe('agent state frames', () => {
     vi.stubGlobal('WebSocket', vi.fn());
     vi.resetModules();
     const { initClientApi: initFreshClientApi } = await import('../src/client/api');
-    initFreshClientApi(createFakeKimiWebApi(clientApiMock as never));
+    initFreshClientApi(createFakeXYCodeWebApi(clientApiMock as never));
 
     const connection = makeConnection();
-    const handlersRef: { handlers?: KimiEventHandlers } = {};
+    const handlersRef: { handlers?: XYCodeEventHandlers } = {};
     for (const key of Object.keys(clientApiMock)) delete clientApiMock[key];
     Object.assign(clientApiMock, baseApi([], connection, handlersRef));
     const created = session('s_1');
@@ -489,9 +489,9 @@ describe('agent state frames', () => {
       () => new Promise((resolve) => { releaseWrite = () => resolve(created); }),
     );
 
-    const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
+    const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
     const { modeStore } = await import('../src/stores/mode');
-    const client = useKimiWebClient();
+    const client = useXYCodeWebClient();
     await client.load();
     await flush();
     await client.setThinking('max');
@@ -526,10 +526,10 @@ describe('agent state frames', () => {
     vi.stubGlobal('WebSocket', class {});
     vi.resetModules();
     const { initClientApi: initFreshClientApi } = await import('../src/client/api');
-    initFreshClientApi(createFakeKimiWebApi(clientApiMock as never));
+    initFreshClientApi(createFakeXYCodeWebApi(clientApiMock as never));
 
     const connection = makeConnection();
-    const handlersRef: { handlers?: KimiEventHandlers } = {};
+    const handlersRef: { handlers?: XYCodeEventHandlers } = {};
     for (const key of Object.keys(clientApiMock)) delete clientApiMock[key];
     Object.assign(clientApiMock, baseApi([session('s_1')], connection, handlersRef));
     let failWrite!: () => void;
@@ -537,9 +537,9 @@ describe('agent state frames', () => {
       () => new Promise((_resolve, reject) => { failWrite = () => reject(new Error('write failed')); }),
     );
 
-    const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
+    const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
     const { sessionsStore } = await import('../src/stores/sessions');
-    const client = useKimiWebClient();
+    const client = useXYCodeWebClient();
     await client.load();
     await client.selectSession('s_1');
     await flush();
@@ -566,20 +566,20 @@ describe('agent state frames', () => {
     vi.stubGlobal('WebSocket', class {});
     vi.resetModules();
     const { initClientApi: initFreshClientApi } = await import('../src/client/api');
-    initFreshClientApi(createFakeKimiWebApi(clientApiMock as never));
+    initFreshClientApi(createFakeXYCodeWebApi(clientApiMock as never));
 
     const connection = makeConnection();
-    const handlersRef: { handlers?: KimiEventHandlers } = {};
+    const handlersRef: { handlers?: XYCodeEventHandlers } = {};
     for (const key of Object.keys(clientApiMock)) delete clientApiMock[key];
     Object.assign(clientApiMock, baseApi([session('s_1')], connection, handlersRef));
     clientApiMock.updateSession = vi.fn(async () => {
       throw new Error('write failed');
     });
 
-    const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
+    const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
     const { sessionsStore } = await import('../src/stores/sessions');
     const { modeStore } = await import('../src/stores/mode');
-    const client = useKimiWebClient();
+    const client = useXYCodeWebClient();
     await client.load();
     await client.selectSession('s_1');
     await flush();
@@ -599,18 +599,18 @@ describe('agent state frames', () => {
     vi.stubGlobal('WebSocket', class {});
     vi.resetModules();
     const { initClientApi: initFreshClientApi } = await import('../src/client/api');
-    initFreshClientApi(createFakeKimiWebApi(clientApiMock as never));
+    initFreshClientApi(createFakeXYCodeWebApi(clientApiMock as never));
 
     const connection = makeConnection();
-    const handlersRef: { handlers?: KimiEventHandlers } = {};
+    const handlersRef: { handlers?: XYCodeEventHandlers } = {};
     for (const key of Object.keys(clientApiMock)) delete clientApiMock[key];
     Object.assign(clientApiMock, baseApi([session('s_1')], connection, handlersRef));
     clientApiMock.updateSession = vi.fn()
       .mockRejectedValueOnce(new Error('write failed'))
       .mockResolvedValue(session('s_1'));
 
-    const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
-    const client = useKimiWebClient();
+    const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
+    const client = useXYCodeWebClient();
     await client.load();
     await client.selectSession('s_1');
     await flush();
@@ -625,15 +625,15 @@ describe('agent state frames', () => {
     vi.stubGlobal('WebSocket', class {});
     vi.resetModules();
     const { initClientApi: initFreshClientApi } = await import('../src/client/api');
-    initFreshClientApi(createFakeKimiWebApi(clientApiMock as never));
+    initFreshClientApi(createFakeXYCodeWebApi(clientApiMock as never));
 
     const connection = makeConnection();
-    const handlersRef: { handlers?: KimiEventHandlers } = {};
+    const handlersRef: { handlers?: XYCodeEventHandlers } = {};
     for (const key of Object.keys(clientApiMock)) delete clientApiMock[key];
     Object.assign(clientApiMock, baseApi([session('s_1')], connection, handlersRef));
 
-    const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
-    const client = useKimiWebClient();
+    const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
+    const client = useXYCodeWebClient();
     await client.load();
     await client.selectSession('s_1');
     await flush();
@@ -658,15 +658,15 @@ describe('agent state frames', () => {
     vi.stubGlobal('WebSocket', class {});
     vi.resetModules();
     const { initClientApi: initFreshClientApi } = await import('../src/client/api');
-    initFreshClientApi(createFakeKimiWebApi(clientApiMock as never));
+    initFreshClientApi(createFakeXYCodeWebApi(clientApiMock as never));
 
     const connection = makeConnection();
-    const handlersRef: { handlers?: KimiEventHandlers } = {};
+    const handlersRef: { handlers?: XYCodeEventHandlers } = {};
     for (const key of Object.keys(clientApiMock)) delete clientApiMock[key];
     Object.assign(clientApiMock, baseApi([session('s_1')], connection, handlersRef));
 
-    const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
-    const client = useKimiWebClient();
+    const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
+    const client = useXYCodeWebClient();
     await client.load();
     await client.selectSession('s_1');
     await flush();
@@ -690,15 +690,15 @@ describe('agent state frames', () => {
     vi.stubGlobal('WebSocket', class {});
     vi.resetModules();
     const { initClientApi: initFreshClientApi } = await import('../src/client/api');
-    initFreshClientApi(createFakeKimiWebApi(clientApiMock as never));
+    initFreshClientApi(createFakeXYCodeWebApi(clientApiMock as never));
 
     const connection = makeConnection();
-    const handlersRef: { handlers?: KimiEventHandlers } = {};
+    const handlersRef: { handlers?: XYCodeEventHandlers } = {};
     for (const key of Object.keys(clientApiMock)) delete clientApiMock[key];
     Object.assign(clientApiMock, baseApi([session('s_1')], connection, handlersRef));
 
-    const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
-    const client = useKimiWebClient();
+    const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
+    const client = useXYCodeWebClient();
     await client.load();
     await client.selectSession('s_1');
     await flush();

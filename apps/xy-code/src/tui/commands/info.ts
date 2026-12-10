@@ -34,7 +34,7 @@ import {
   withFeedbackVersionPrefix,
 } from '../constant/feedback';
 import { detectInstallSource } from '#/cli/update/source';
-import { isManagedUsageProvider } from '../constant/kimi-tui';
+import { isManagedUsageProvider } from '../constant/xy-code-tui';
 import { formatErrorMessage } from '../utils/event-payload';
 import { sessionWorkDir } from '../utils/session-work-dir';
 import { openUrl } from '#/utils/open-url';

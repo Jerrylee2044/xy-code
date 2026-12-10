@@ -1,9 +1,9 @@
-import { ErrorCodes, KimiError } from '#/errors';
+import { ErrorCodes, XYCodeError } from '#/errors';
 
 import { parseBooleanEnv } from './resolve';
 import {
   validateConfig,
-  type KimiConfig,
+  type XYCodeConfig,
   type ModelAlias,
   type ProviderConfig,
   type ProviderType,
@@ -32,7 +32,7 @@ function trimmed(value: string | undefined): string | undefined {
 }
 
 function fail(message: string): never {
-  throw new KimiError(ErrorCodes.CONFIG_INVALID, message);
+  throw new XYCodeError(ErrorCodes.CONFIG_INVALID, message);
 }
 
 function parsePositiveInt(raw: string, varName: string): number {
@@ -72,7 +72,7 @@ function parseBooleanVar(raw: string | undefined, varName: string): boolean | un
   return parsed;
 }
 
-export function applyEnvModelConfig(config: KimiConfig, env: Env = process.env): KimiConfig {
+export function applyEnvModelConfig(config: XYCodeConfig, env: Env = process.env): XYCodeConfig {
   const model = trimmed(env['KIMI_MODEL_NAME']);
   if (model === undefined) return config;
 
@@ -124,7 +124,7 @@ export function applyEnvModelConfig(config: KimiConfig, env: Env = process.env):
   const thinking: ThinkingConfig | undefined =
     thinkingEffort !== undefined ? { ...config.thinking, effort: thinkingEffort } : config.thinking;
 
-  const merged: KimiConfig = {
+  const merged: XYCodeConfig = {
     ...config,
     providers: { ...config.providers, [ENV_MODEL_PROVIDER_KEY]: provider },
     models: { ...config.models, [ENV_MODEL_ALIAS_KEY]: alias },
@@ -135,7 +135,7 @@ export function applyEnvModelConfig(config: KimiConfig, env: Env = process.env):
   return validateConfig(merged);
 }
 
-export function stripEnvModelConfig(config: KimiConfig): KimiConfig {
+export function stripEnvModelConfig(config: XYCodeConfig): XYCodeConfig {
   const hasProvider = ENV_MODEL_PROVIDER_KEY in config.providers;
   const hasModel = config.models !== undefined && ENV_MODEL_ALIAS_KEY in config.models;
   const defaultIsEnv = config.defaultModel === ENV_MODEL_ALIAS_KEY;
@@ -159,12 +159,12 @@ export function stripEnvModelConfig(config: KimiConfig): KimiConfig {
   };
 }
 
-function rawDefaultModel(config: KimiConfig): string | undefined {
+function rawDefaultModel(config: XYCodeConfig): string | undefined {
   const raw = config.raw?.['default_model'];
   return typeof raw === 'string' ? raw : undefined;
 }
 
-function rawThinking(config: KimiConfig): ThinkingConfig | undefined {
+function rawThinking(config: XYCodeConfig): ThinkingConfig | undefined {
   const raw = config.raw?.['thinking'];
   return typeof raw === 'object' && raw !== null && !Array.isArray(raw)
     ? (raw as ThinkingConfig)

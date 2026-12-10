@@ -2,8 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AppSession } from '@xy-code/app-core/api';
 
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 
 const clientApiMock: Record<string, unknown> = {};
 
@@ -95,14 +95,14 @@ function makeSession(patch: Record<string, unknown> = {}): AppSession {
 }
 
 beforeEach(() => {
-  initClientApi(createFakeKimiWebApi(clientApiMock as never));
-  setKimiClientDeps({ t: (key) => key });
+  initClientApi(createFakeXYCodeWebApi(clientApiMock as never));
+  setXYCodeClientDeps({ t: (key) => key });
   for (const key of Object.keys(clientApiMock)) delete clientApiMock[key];
 });
 
 afterEach(() => {
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
 });
 
 type Gate = Awaited<ReturnType<typeof freshGate>>;
@@ -121,15 +121,15 @@ async function freshGate(options: { config?: unknown; effortConfig?: unknown } =
   vi.stubGlobal('WebSocket', class {});
   vi.resetModules();
   const { initClientApi: initFreshClientApi } = await import('../src/client/api');
-  initFreshClientApi(createFakeKimiWebApi(clientApiMock as never));
+  initFreshClientApi(createFakeXYCodeWebApi(clientApiMock as never));
   stubEventConnection();
-  const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
+  const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
   const { modelsStore } = await import('../src/stores/models');
   const { sessionsStore } = await import('../src/stores/sessions');
   const { configStore } = await import('../src/stores/config');
   const { modelSwitchConfirmStore } = await import('../src/stores/modelSwitchConfirm');
   const { effortSwitchStore } = await import('../src/stores/effortSwitch');
-  const client = useKimiWebClient();
+  const client = useXYCodeWebClient();
   const msc = modelSwitchConfirmStore();
   const effort = effortSwitchStore();
   msc.resetForTest();
@@ -396,7 +396,7 @@ describe('model switch confirm gate', () => {
     clientApiMock.compactSession = vi.fn(async () => ({}));
     clientApiMock.submitPrompt = vi.fn(async () => ({ promptId: 'p1', userMessageId: 'm1', status: 'running' }));
     const { promptStore } = await import('../src/stores/prompt');
-    const { connectEventsIfNeeded } = await import('../src/client/useKimiWebClient');
+    const { connectEventsIfNeeded } = await import('../src/client/useXYCodeWebClient');
     connectEventsIfNeeded();
 
     promptStore().queuedBySession = { 'sess-1': [{ text: 'follow up', attachments: undefined }] } as never;
@@ -586,7 +586,7 @@ describe('model switch confirm gate', () => {
     clientApiMock.compactSession = vi.fn(async () => ({}));
     clientApiMock.submitPrompt = vi.fn(async () => ({ promptId: 'p1', userMessageId: 'm1', status: 'running' }));
     const { promptStore } = await import('../src/stores/prompt');
-    const { connectEventsIfNeeded } = await import('../src/client/useKimiWebClient');
+    const { connectEventsIfNeeded } = await import('../src/client/useXYCodeWebClient');
     connectEventsIfNeeded();
 
     promptStore().queuedBySession = { 'sess-1': [{ text: 'follow up', attachments: undefined }] } as never;

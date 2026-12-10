@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, ref, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import type { AppSessionRatingResponse, AppSessionRatingView } from '@xy-code/app-core/api';
 import SessionRatingRow from '../src/chat/SessionRatingRow.vue';
 
 type RatingView = Exclude<AppSessionRatingView, { phase: 'closed' }>;
 
-const QUESTION = 'How’s Kimi doing in this session?';
+const QUESTION = 'How’s XYCode doing in this session?';
 const OPEN: RatingView = { phase: 'open', appearanceId: 'a1', survey: 'session' };
 
 function pendingView(response: AppSessionRatingResponse = 'good'): RatingView {
@@ -63,7 +63,7 @@ function mount(initial: RatingView): void {
   app = createApp({
     render: () => h(SessionRatingRow, { view: current.value, onShown: shown, onSelect: select, onUndo: undo }),
   });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.mount(host);
 }
 

@@ -10,7 +10,7 @@ import { VSCodeSettings } from "./config/vscode-settings";
 import { handlers, type BroadcastFn, type HandlerContext, type ReloadWebviewFn, type ShowLogsFn } from "./handlers";
 import { BaselineManager, type BaselineSession } from "./managers/baseline.manager";
 import { FileManager } from "./managers/file.manager";
-import { KimiRuntime } from "./runtime/kimi-runtime";
+import { XYCodeRuntime } from "./runtime/xy-code-runtime";
 import type { SessionRuntime } from "./runtime/session-runtime";
 import { areSameFsPath } from "./utils/fs-path";
 import { updateLoginContext } from "./utils/context";
@@ -26,7 +26,7 @@ import {
 
 export class BridgeHandler {
   readonly baselineManager: BaselineManager;
-  readonly runtime: KimiRuntime;
+  readonly runtime: XYCodeRuntime;
 
   private readonly customWorkDirs = new Map<string, string>();
   private readonly fileManager: FileManager;
@@ -40,7 +40,7 @@ export class BridgeHandler {
     private readonly writeLog: (message: string) => void,
   ) {
     try {
-      this.runtime = new KimiRuntime({
+      this.runtime = new XYCodeRuntime({
         version: VSCodeSettings.getExtensionConfig().version,
         broadcast,
         captureBaseline: (session, filePath, webviewIds) => {
@@ -54,7 +54,7 @@ export class BridgeHandler {
       });
     } catch (error) {
       throw new Error(
-        `Failed to start the Kimi engine: ${error instanceof Error ? error.message : String(error)}.`,
+        `Failed to start the XYCode engine: ${error instanceof Error ? error.message : String(error)}.`,
         { cause: error },
       );
     }

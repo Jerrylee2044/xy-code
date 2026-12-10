@@ -1,4 +1,4 @@
-import type { KimiErrorPayload } from '#/_base/errors/serialize';
+import type { XYCodeErrorPayload } from '#/_base/errors/serialize';
 import type { AgentTaskInfo } from '#/agent/task/task';
 import type { CompactionResult } from '#/agent/fullCompaction/types';
 import type { TurnEndReason } from '#/agent/loop/turnEvents';
@@ -43,7 +43,7 @@ export type AgentReplayRecordPayload =
   | { type: 'config_updated'; config: AgentConfigUpdateData }
   | { type: 'permission_updated'; mode: PermissionMode }
   | { type: 'approval_result'; record: PermissionApprovalResultRecord }
-  | { type: 'turn_ended'; turnId: number; reason: TurnEndReason; error?: KimiErrorPayload };
+  | { type: 'turn_ended'; turnId: number; reason: TurnEndReason; error?: XYCodeErrorPayload };
 
 export type AgentReplayRecord = { readonly time: number } & AgentReplayRecordPayload;
 

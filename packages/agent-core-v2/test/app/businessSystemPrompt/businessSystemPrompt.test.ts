@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { XY_CODE_PROVIDER_NAME, OAuthUnauthorizedError } from '@xy-code/xy-code-oauth';
-import { createKimiServices } from '@xy-code/testkit/services';
+import { createXYCodeServices } from '@xy-code/testkit/services';
 
 import { DisposableStore } from '#/_base/di/lifecycle';
 import { createServices, type TestInstantiationService } from '#/_base/di/test';
@@ -73,7 +73,7 @@ describe('business system prompt response', () => {
   });
 
   it('posts OAuth identity and the exact config name', async () => {
-    const services = createKimiServices({ accessToken: 'access-token' });
+    const services = createXYCodeServices({ accessToken: 'access-token' });
     services.clientConfig(BUSINESS_SYSTEM_PROMPT_CONFIG_NAME, {
       enabled: true,
       system_prompt: 'rule',

@@ -17,7 +17,7 @@ import {
   type RequestFacts,
 } from '@xy-code/testkit/model';
 
-import { createKimiHarness, type Event, type KimiHarness } from '#/index';
+import { createXYCodeHarness, type Event, type XYCodeHarness } from '#/index';
 
 import { TEST_IDENTITY } from './test-identity';
 import { waitForAgentWireEvent } from './session-runtime-helpers';
@@ -107,7 +107,7 @@ describe('Session.prompt events', () => {
       notify('notify-5'),
       say('Work completed.'),
     );
-    let harness = createKimiHarness({
+    let harness = createXYCodeHarness({
       identity: TEST_IDENTITY,
       homeDir,
       uiCapabilities: ['update_panel'],
@@ -123,7 +123,7 @@ describe('Session.prompt events', () => {
         if (turn === 2) {
           unsubscribe();
           await harness.close();
-          harness = createKimiHarness({ identity: TEST_IDENTITY, homeDir, uiCapabilities: [] });
+          harness = createXYCodeHarness({ identity: TEST_IDENTITY, homeDir, uiCapabilities: [] });
           session = await harness.resumeSession({ id: 'ses_notify_continue' });
           unsubscribe = session.onEvent((event) => events.push(event));
         }
@@ -157,7 +157,7 @@ describe('Session.prompt events', () => {
   it('preserves existing custom metadata when an SDK metadata patch is resumed', async () => {
     const homeDir = await makeTempDir();
     const workDir = await makeTempDir();
-    const harness = createKimiHarness({ identity: TEST_IDENTITY, homeDir });
+    const harness = createXYCodeHarness({ identity: TEST_IDENTITY, homeDir });
 
     try {
       await configureFakeProvider(harness);
@@ -189,7 +189,7 @@ describe('Session.prompt events', () => {
   it('persists sanitized prompt metadata without marking the title custom', async () => {
     const homeDir = await makeTempDir();
     const workDir = await makeTempDir();
-    const harness = createKimiHarness({
+    const harness = createXYCodeHarness({
       identity: TEST_IDENTITY,
       homeDir,
     });
@@ -254,7 +254,7 @@ describe('Session.prompt events', () => {
   it('emits mapped turn events through Session.onEvent', async () => {
     const homeDir = await makeTempDir();
     const workDir = await makeTempDir();
-    const harness = createKimiHarness({
+    const harness = createXYCodeHarness({
       identity: TEST_IDENTITY,
       homeDir,
     });
@@ -300,7 +300,7 @@ describe('Session.prompt events', () => {
   it('supports onEvent unsubscribe without touching runtime wire directly', async () => {
     const homeDir = await makeTempDir();
     const workDir = await makeTempDir();
-    const harness = createKimiHarness({
+    const harness = createXYCodeHarness({
       identity: TEST_IDENTITY,
       homeDir,
     });
@@ -328,7 +328,7 @@ describe('Session.prompt events', () => {
   it('runs init through generateAgentsMd RPC as a subagent system trigger without prompt metadata updates', async () => {
     const homeDir = await makeTempDir();
     const workDir = await makeTempDir();
-    const harness = createKimiHarness({
+    const harness = createXYCodeHarness({
       identity: TEST_IDENTITY,
       homeDir,
     });
@@ -375,7 +375,7 @@ describe('Session.prompt events', () => {
   it('carries the prompt on the public turn.started event for subagent system triggers', async () => {
     const homeDir = await makeTempDir();
     const workDir = await makeTempDir();
-    const harness = createKimiHarness({
+    const harness = createXYCodeHarness({
       identity: TEST_IDENTITY,
       homeDir,
     });
@@ -410,7 +410,7 @@ describe('Session.prompt events', () => {
   it('includes cancelled subagent output in persisted replay only when resume explicitly requests it', async () => {
     const homeDir = await makeTempDir();
     const workDir = await makeTempDir();
-    const harness = createKimiHarness({ identity: TEST_IDENTITY, homeDir });
+    const harness = createXYCodeHarness({ identity: TEST_IDENTITY, homeDir });
     const childPrompt = 'Find why the parser never terminates.';
     const bgWorkerPrompt = 'Keep streaming in background across fork and close.';
     const finding = 'Found the loop at src/parser.ts:42; not verified yet.';
@@ -596,7 +596,7 @@ describe('Session.prompt events', () => {
   it('starts btw through RPC as a forked subagent without prompt metadata updates', async () => {
     const homeDir = await makeTempDir();
     const workDir = await makeTempDir();
-    const harness = createKimiHarness({
+    const harness = createXYCodeHarness({
       identity: TEST_IDENTITY,
       homeDir,
     });
@@ -670,7 +670,7 @@ describe('Session.prompt events', () => {
   it('preserves started user turns through resume, undo, compaction and reload', async () => {
     const homeDir = await makeTempDir();
     const workDir = await makeTempDir();
-    const harness = createKimiHarness({ identity: TEST_IDENTITY, homeDir });
+    const harness = createXYCodeHarness({ identity: TEST_IDENTITY, homeDir });
 
     try {
       await configureFakeProvider(harness);
@@ -714,7 +714,7 @@ describe('Session.prompt events', () => {
   it('starts the history again after clearContext and keeps the cleared history across turns and a resume', async () => {
     const homeDir = await makeTempDir();
     const workDir = await makeTempDir();
-    const harness = createKimiHarness({ identity: TEST_IDENTITY, homeDir });
+    const harness = createXYCodeHarness({ identity: TEST_IDENTITY, homeDir });
     try {
       await configureFakeProvider(harness);
       const session = await harness.createSession({ id: 'ses_clear_context', workDir });
@@ -745,7 +745,7 @@ describe('Session.prompt events', () => {
   it('persists completed turns and the active prompt when forking a running source across resume', async () => {
     const homeDir = await makeTempDir();
     const workDir = await makeTempDir();
-    const harness = createKimiHarness({ identity: TEST_IDENTITY, homeDir });
+    const harness = createXYCodeHarness({ identity: TEST_IDENTITY, homeDir });
     try {
       await configureFakeProvider(harness);
       const source = await harness.createSession({ id: 'ses_turn_fork_source', workDir });
@@ -790,7 +790,7 @@ describe('Session.prompt events', () => {
       await expect(
         harness.forkSession({ id: source.id, turnIndex: 2 }),
       ).rejects.toMatchObject({
-        name: 'KimiError',
+        name: 'XYCodeError',
         code: 'request.invalid',
         details: { turnIndex: 2, availableTurns: 2 },
       });
@@ -838,7 +838,7 @@ describe('Session.prompt events', () => {
   it('returns the requested identity and derives metadata from the selected historical turn', async () => {
     const homeDir = await makeTempDir();
     const workDir = await makeTempDir();
-    const harness = createKimiHarness({ identity: TEST_IDENTITY, homeDir });
+    const harness = createXYCodeHarness({ identity: TEST_IDENTITY, homeDir });
 
     try {
       await configureFakeProvider(harness);
@@ -880,7 +880,7 @@ describe('Session.prompt events', () => {
   it('flattens the undo branch out of a turn-sliced fork', async () => {
     const homeDir = await makeTempDir();
     const workDir = await makeTempDir();
-    const harness = createKimiHarness({ identity: TEST_IDENTITY, homeDir });
+    const harness = createXYCodeHarness({ identity: TEST_IDENTITY, homeDir });
 
     try {
       await configureFakeProvider(harness);
@@ -946,7 +946,7 @@ describe('Session.prompt events', () => {
   it('continues with the next turn id after a historical fork', async () => {
     const homeDir = await makeTempDir();
     const workDir = await makeTempDir();
-    const harness = createKimiHarness({ identity: TEST_IDENTITY, homeDir });
+    const harness = createXYCodeHarness({ identity: TEST_IDENTITY, homeDir });
 
     try {
       await configureFakeProvider(harness);
@@ -970,7 +970,7 @@ describe('Session.prompt events', () => {
   it('omits subagents created after the selected historical turn', async () => {
     const homeDir = await makeTempDir();
     const workDir = await makeTempDir();
-    const harness = createKimiHarness({ identity: TEST_IDENTITY, homeDir });
+    const harness = createXYCodeHarness({ identity: TEST_IDENTITY, homeDir });
 
     try {
       await configureFakeProvider(harness);
@@ -991,7 +991,7 @@ describe('Session.prompt events', () => {
   it('rejects a negative historical turn index with request.invalid', async () => {
     const homeDir = await makeTempDir();
     const workDir = await makeTempDir();
-    const harness = createKimiHarness({ identity: TEST_IDENTITY, homeDir });
+    const harness = createXYCodeHarness({ identity: TEST_IDENTITY, homeDir });
 
     try {
       const source = await harness.createSession({ id: 'ses_turn_fork_negative', workDir });
@@ -999,7 +999,7 @@ describe('Session.prompt events', () => {
       await expect(
         harness.forkSession({ id: source.id, turnIndex: -1 }),
       ).rejects.toMatchObject({
-        name: 'KimiError',
+        name: 'XYCodeError',
         code: 'request.invalid',
       });
     } finally {
@@ -1010,7 +1010,7 @@ describe('Session.prompt events', () => {
   it('forks the active user prompt while the first turn is still running', async () => {
     const homeDir = await makeTempDir();
     const workDir = await makeTempDir();
-    const harness = createKimiHarness({ identity: TEST_IDENTITY, homeDir });
+    const harness = createXYCodeHarness({ identity: TEST_IDENTITY, homeDir });
     const firstReply = model.hold('first-reply');
 
     try {
@@ -1063,7 +1063,7 @@ describe('Session.prompt events', () => {
   it('cancels only the prompt a cancel names while another turn keeps running', async () => {
     const homeDir = await makeTempDir();
     const workDir = await makeTempDir();
-    const harness = createKimiHarness({ identity: TEST_IDENTITY, homeDir });
+    const harness = createXYCodeHarness({ identity: TEST_IDENTITY, homeDir });
     const firstReply = model.hold('first-reply');
 
     try {
@@ -1100,7 +1100,7 @@ describe('Session.prompt events', () => {
   it('rejects empty prompt input', async () => {
     const homeDir = await makeTempDir();
     const workDir = await makeTempDir();
-    const harness = createKimiHarness({
+    const harness = createXYCodeHarness({
       identity: TEST_IDENTITY,
       homeDir,
     });
@@ -1108,7 +1108,7 @@ describe('Session.prompt events', () => {
     try {
       const session = await harness.createSession({ id: 'ses_empty_prompt', workDir });
       await expect(session.prompt('   ')).rejects.toMatchObject({
-        name: 'KimiError',
+        name: 'XYCodeError',
         code: 'request.prompt_input_empty',
       });
     } finally {
@@ -1153,7 +1153,7 @@ function visibleReplayText(
   return entries;
 }
 
-async function configureFakeProvider(harness: KimiHarness): Promise<void> {
+async function configureFakeProvider(harness: XYCodeHarness): Promise<void> {
   await harness.setConfig({
     providers: {
       local: {

@@ -67,30 +67,30 @@ export interface ManagedXYCodeCleanupResult {
   readonly removedServices: readonly string[];
 }
 
-export interface ManagedKimiOAuthRef {
+export interface ManagedXYCodeOAuthRef {
   readonly storage: 'file' | 'keyring';
   readonly key: string;
   readonly oauthHost?: string | undefined;
 }
 
-export interface ManagedKimiOAuthRefInput {
+export interface ManagedXYCodeOAuthRefInput {
   readonly storage?: 'file' | 'keyring' | undefined;
   readonly key?: string | undefined;
   readonly oauthHost?: string | undefined;
 }
 
-export interface ManagedKimiRuntimeAuth {
+export interface ManagedXYCodeRuntimeAuth {
   readonly baseUrl?: string | undefined;
-  readonly oauthRef: ManagedKimiOAuthRef;
+  readonly oauthRef: ManagedXYCodeOAuthRef;
 }
 
-export interface ManagedKimiLoginAuth {
+export interface ManagedXYCodeLoginAuth {
   readonly baseUrl?: string | undefined;
   readonly oauthHost?: string | undefined;
-  readonly oauthRef?: ManagedKimiOAuthRef | undefined;
+  readonly oauthRef?: ManagedXYCodeOAuthRef | undefined;
 }
 
-export interface ManagedKimiEnv {
+export interface ManagedXYCodeEnv {
   readonly XY_CODE_BASE_URL?: string | undefined;
   readonly XY_CODE_OAUTH_HOST?: string | undefined;
   readonly KIMI_OAUTH_HOST?: string | undefined;
@@ -120,16 +120,16 @@ export class ManagedXYCodeModelsAuthError extends OAuthUnauthorizedError {
   }
 }
 
-export interface ManagedKimiProviderConfig {
+export interface ManagedXYCodeProviderConfig {
   type: ManagedXYCodeProtocol;
   baseUrl?: string | undefined;
   apiKey?: string | undefined;
   apiKeyEnv?: string;
-  oauth?: ManagedKimiOAuthRef | undefined;
+  oauth?: ManagedXYCodeOAuthRef | undefined;
   readonly [key: string]: unknown;
 }
 
-export interface ManagedKimiModelAliasOverrides {
+export interface ManagedXYCodeModelAliasOverrides {
   maxContextSize?: number | undefined;
   maxOutputSize?: number | undefined;
   capabilities?: string[] | undefined;
@@ -141,7 +141,7 @@ export interface ManagedKimiModelAliasOverrides {
   readonly [key: string]: unknown;
 }
 
-export interface ManagedKimiModelAlias {
+export interface ManagedXYCodeModelAlias {
   provider: string;
   model: string;
   maxContextSize: number;
@@ -152,38 +152,38 @@ export interface ManagedKimiModelAlias {
   protocol?: ManagedXYCodeProtocol;
   betaApi?: boolean;
   adaptiveThinking?: boolean | undefined;
-  overrides?: ManagedKimiModelAliasOverrides | undefined;
+  overrides?: ManagedXYCodeModelAliasOverrides | undefined;
   readonly [key: string]: unknown;
 }
 
-export interface ManagedKimiServiceConfig {
+export interface ManagedXYCodeServiceConfig {
   baseUrl?: string | undefined;
   apiKey?: string | undefined;
-  oauth?: ManagedKimiOAuthRef | undefined;
+  oauth?: ManagedXYCodeOAuthRef | undefined;
 }
 
-export interface ManagedKimiServicesConfig {
-  moonshotSearch?: ManagedKimiServiceConfig | undefined;
-  moonshotFetch?: ManagedKimiServiceConfig | undefined;
+export interface ManagedXYCodeServicesConfig {
+  moonshotSearch?: ManagedXYCodeServiceConfig | undefined;
+  moonshotFetch?: ManagedXYCodeServiceConfig | undefined;
   readonly [key: string]: unknown;
 }
 
-export interface ManagedKimiThinkingShape {
+export interface ManagedXYCodeThinkingShape {
   enabled?: boolean | undefined;
   effort?: string | undefined;
   [key: string]: unknown;
 }
 
-export interface ManagedKimiConfigShape {
-  providers: Record<string, ManagedKimiProviderConfig | Record<string, unknown>>;
-  models?: Record<string, ManagedKimiModelAlias | Record<string, unknown>> | undefined;
+export interface ManagedXYCodeConfigShape {
+  providers: Record<string, ManagedXYCodeProviderConfig | Record<string, unknown>>;
+  models?: Record<string, ManagedXYCodeModelAlias | Record<string, unknown>> | undefined;
   defaultModel?: string | undefined;
-  thinking?: ManagedKimiThinkingShape | undefined;
-  services?: ManagedKimiServicesConfig | undefined;
+  thinking?: ManagedXYCodeThinkingShape | undefined;
+  services?: ManagedXYCodeServicesConfig | undefined;
   [key: string]: unknown;
 }
 
-export interface ManagedKimiConfigAdapter<TConfig> {
+export interface ManagedXYCodeConfigAdapter<TConfig> {
   read(): Promise<TConfig> | TConfig;
   write(config: TConfig): Promise<void> | void;
   apply(
@@ -201,7 +201,7 @@ export interface ManagedKimiConfigAdapter<TConfig> {
 }
 
 export interface ProvisionManagedXYCodeConfigOptions<TConfig> {
-  readonly adapter: ManagedKimiConfigAdapter<TConfig>;
+  readonly adapter: ManagedXYCodeConfigAdapter<TConfig>;
   readonly accessToken: string;
   readonly baseUrl?: string | undefined;
   readonly oauthKey?: string | undefined;
@@ -274,7 +274,7 @@ function managedOAuthRef(options: {
   readonly key: string;
   readonly oauthHost?: string | undefined;
   readonly storage?: 'file' | 'keyring' | undefined;
-}): ManagedKimiOAuthRef {
+}): ManagedXYCodeOAuthRef {
   const oauthHost = persistedOAuthHost(options);
   return {
     storage: options.storage ?? 'file',
@@ -284,8 +284,8 @@ function managedOAuthRef(options: {
 }
 
 function configuredOAuthRef(
-  oauthRef: ManagedKimiOAuthRefInput | undefined,
-): ManagedKimiOAuthRef | undefined {
+  oauthRef: ManagedXYCodeOAuthRefInput | undefined,
+): ManagedXYCodeOAuthRef | undefined {
   if (oauthRef === undefined) return undefined;
   const key = oauthRef.key;
   if (key === undefined) return undefined;
@@ -296,11 +296,11 @@ function configuredOAuthRef(
   });
 }
 
-export function xyCodeEnvBaseUrl(env: ManagedKimiEnv = process.env): string | undefined {
+export function xyCodeEnvBaseUrl(env: ManagedXYCodeEnv = process.env): string | undefined {
   return env.XY_CODE_BASE_URL;
 }
 
-export function xyCodeEnvOAuthHost(env: ManagedKimiEnv = process.env): string | undefined {
+export function xyCodeEnvOAuthHost(env: ManagedXYCodeEnv = process.env): string | undefined {
   return env.XY_CODE_OAUTH_HOST ?? env.KIMI_OAUTH_HOST;
 }
 
@@ -330,7 +330,7 @@ export function resolveXYCodeOAuthKey(options: {
 export function resolveXYCodeOAuthRef(options: {
   readonly oauthHost?: string | undefined;
   readonly baseUrl?: string | undefined;
-}): ManagedKimiOAuthRef {
+}): ManagedXYCodeOAuthRef {
   return managedOAuthRef({
     key: resolveXYCodeOAuthKey(options),
     oauthHost: options.oauthHost,
@@ -339,9 +339,9 @@ export function resolveXYCodeOAuthRef(options: {
 
 export function resolveXYCodeRuntimeAuth(options: {
   readonly configuredBaseUrl?: string | undefined;
-  readonly configuredOAuthRef?: ManagedKimiOAuthRefInput | undefined;
-  readonly env?: ManagedKimiEnv | undefined;
-}): ManagedKimiRuntimeAuth {
+  readonly configuredOAuthRef?: ManagedXYCodeOAuthRefInput | undefined;
+  readonly env?: ManagedXYCodeEnv | undefined;
+}): ManagedXYCodeRuntimeAuth {
   const env = options.env ?? process.env;
   const envBaseUrl = xyCodeEnvBaseUrl(env);
   const envOAuthHost = xyCodeEnvOAuthHost(env);
@@ -361,11 +361,11 @@ export function resolveXYCodeRuntimeAuth(options: {
 
 export function resolveXYCodeLoginAuth(options: {
   readonly configuredBaseUrl?: string | undefined;
-  readonly configuredOAuthRef?: ManagedKimiOAuthRefInput | undefined;
+  readonly configuredOAuthRef?: ManagedXYCodeOAuthRefInput | undefined;
   readonly requestedBaseUrl?: string | undefined;
   readonly requestedOAuthHost?: string | undefined;
-  readonly env?: ManagedKimiEnv | undefined;
-}): ManagedKimiLoginAuth {
+  readonly env?: ManagedXYCodeEnv | undefined;
+}): ManagedXYCodeLoginAuth {
   const env = options.env ?? process.env;
   const envBaseUrl = xyCodeEnvBaseUrl(env);
   const envOAuthHost = xyCodeEnvOAuthHost(env);
@@ -544,7 +544,7 @@ export async function fetchManagedXYCodeModels(
 export function toManagedModelAlias(
   providerId: string,
   model: ManagedXYCodeModelInfo,
-): ManagedKimiModelAlias {
+): ManagedXYCodeModelAlias {
   const capabilities = capabilitiesForModel(model);
   const supportsAdaptiveThinking =
     model.protocol === 'anthropic' &&
@@ -565,7 +565,7 @@ export function toManagedModelAlias(
 }
 
 export function applyManagedXYCodeConfig(
-  config: ManagedKimiConfigShape,
+  config: ManagedXYCodeConfigShape,
   options: {
     readonly models: readonly ManagedXYCodeModelInfo[];
     readonly baseUrl?: string | undefined;
@@ -644,7 +644,7 @@ export function applyManagedXYCodeConfig(
 }
 
 export function applyManagedApiKeyProviderModels(
-  config: ManagedKimiConfigShape,
+  config: ManagedXYCodeConfigShape,
   providerId: string,
   models: readonly ManagedXYCodeModelInfo[],
   aliasPrefix: string,
@@ -673,7 +673,7 @@ export function applyManagedApiKeyProviderModels(
   config.models = existingModels;
 }
 
-export function applyManagedXYCodeLogoutConfig(config: ManagedKimiConfigShape): void {
+export function applyManagedXYCodeLogoutConfig(config: ManagedXYCodeConfigShape): void {
   delete config.providers[XY_CODE_PROVIDER_NAME];
 
   let removedDefaultModel = false;
@@ -712,7 +712,7 @@ function forcedThinking(
 }
 
 function selectDefaultModel(
-  config: ManagedKimiConfigShape,
+  config: ManagedXYCodeConfigShape,
   models: readonly ManagedXYCodeModelInfo[],
   options: { readonly preserveExisting: boolean },
 ): SelectedDefaultModel {
@@ -750,7 +750,7 @@ function selectDefaultModel(
 }
 
 function canPreserveDefaultModel(
-  existingModels: Record<string, ManagedKimiModelAlias | Record<string, unknown>>,
+  existingModels: Record<string, ManagedXYCodeModelAlias | Record<string, unknown>>,
   defaultModel: string,
   managedModels: ReadonlyMap<string, ManagedXYCodeModelInfo>,
 ): boolean {
@@ -760,7 +760,7 @@ function canPreserveDefaultModel(
 }
 
 export function clearManagedXYCodeConfig(
-  config: ManagedKimiConfigShape,
+  config: ManagedXYCodeConfigShape,
 ): ManagedXYCodeCleanupResult {
   const removedProvider = Object.hasOwn(config.providers, XY_CODE_PROVIDER_NAME);
   delete config.providers[XY_CODE_PROVIDER_NAME];
@@ -810,7 +810,7 @@ function assertPositiveContextLength(model: ManagedXYCodeModelInfo): void {
 }
 
 export async function provisionManagedXYCodeConfigAfterLogin(
-  options: ProvisionManagedXYCodeConfigOptions<ManagedKimiConfigShape>,
+  options: ProvisionManagedXYCodeConfigOptions<ManagedXYCodeConfigShape>,
 ): Promise<ManagedXYCodeProvisionResult> {
   return provisionManagedXYCodeConfig(options);
 }

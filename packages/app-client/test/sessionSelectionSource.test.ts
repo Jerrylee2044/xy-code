@@ -3,8 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DaemonApiError, type AppSession } from '@xy-code/app-core/api';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 import { createSessionSelection } from '../src/client/sessionSelection';
 import { noopProductTracker, setProductTracker } from '../src/contracts';
 import { sessionsStore } from '../src/stores/sessions';
@@ -52,7 +52,7 @@ function createWorkspaceState(
   whenMainConversationLoaded?: (sessionId: string) => Promise<void>,
 ) {
   const state = { sessionLoading: false };
-  initClientApi(createFakeKimiWebApi({
+  initClientApi(createFakeXYCodeWebApi({
     getSession,
     getGitStatus: vi.fn().mockRejectedValue(new Error('not needed')),
     getSessionGoal: vi.fn(async () => null),
@@ -83,13 +83,13 @@ describe('session selection source', () => {
     sessionsStore().setSessions([]);
     sessionsStore().setActiveSessionId(undefined);
     warningsStore().resetWarnings();
-    setKimiClientDeps({ t: (key) => key });
+    setXYCodeClientDeps({ t: (key) => key });
     setProductTracker({ track: trackMock });
   });
 
   afterEach(() => {
     resetClientApi();
-    resetKimiClientDeps();
+    resetXYCodeClientDeps();
     setProductTracker(noopProductTracker);
   });
 

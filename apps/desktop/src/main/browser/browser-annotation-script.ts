@@ -37,7 +37,7 @@ export function browserAnnotationPickerScript(id: string, options: BrowserAnnota
     const highlight = document.createElement('div');
     const badge = document.createElement('div');
     const ancestorHighlight = document.createElement('div');
-    glass.dataset.kimiBrowserPicker = 'true';
+    glass.dataset.xyCodeBrowserPicker = 'true';
     Object.assign(glass.style, { position: 'fixed', inset: '0', zIndex: '2147483647', cursor: 'crosshair', touchAction: 'none' });
     Object.assign(highlight.style, { position: 'absolute', pointerEvents: 'none', border: '2px solid', borderColor: options.borderColor, backgroundColor: options.fillColor, borderRadius: options.borderRadius, transitionDuration: options.transitionDuration, transitionTimingFunction: options.transitionTiming, boxSizing: 'border-box', display: 'none' });
     Object.assign(badge.style, { position: 'absolute', display: 'none', pointerEvents: 'none', backgroundColor: options.borderColor, color: options.labelColor, borderRadius: options.borderRadius, fontFamily: options.labelFont, fontSize: options.labelFontSize, lineHeight: 'normal', padding: options.labelPadding, overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis', boxSizing: 'border-box', transitionDuration: options.transitionDuration, transitionTimingFunction: options.transitionTiming });
@@ -358,7 +358,7 @@ export function browserAnnotationCommandScript(action: 'cancel' | 'remove' | 'un
     target.marker?.remove();
     const bounds = target.element ? target.element.getBoundingClientRect() : { ...target.target.bounds, x: target.target.bounds.x + target.scrollX - scrollX, y: target.target.bounds.y + target.scrollY - scrollY };
     const marker = document.createElement('div');
-    marker.dataset.kimiBrowserAnnotation = ${JSON.stringify(id)};
+    marker.dataset.xyCodeBrowserAnnotation = ${JSON.stringify(id)};
     const badge = document.createElement('span');
     badge.textContent = String(${JSON.stringify(ordinal)});
     Object.assign(badge.style, { position: 'absolute', left: '50%', bottom: '0', transform: 'translate(-50%, 50%)', width: '1.3rem', minWidth: '0', maxWidth: 'none', height: '1.3rem', minHeight: '0', maxHeight: 'none', padding: '0', border: '0', boxSizing: 'border-box', borderRadius: '50%', display: 'grid', placeItems: 'center', backgroundColor: ${JSON.stringify(color)}, color: 'white', fontFamily: ${JSON.stringify(font)}, fontSize: '0.75rem', lineHeight: '1', fontVariantNumeric: 'tabular-nums' });

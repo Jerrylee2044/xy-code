@@ -47,55 +47,55 @@ export type { LoginOptions, OAuthManagerOptions, OAuthRefreshOutcome } from './o
 export { OAuthManager, defaultRefreshThreshold, newInstanceId } from './oauth-manager';
 
 export {
-  assertKimiHostIdentity,
-  createKimiDefaultHeaders,
-  createKimiDeviceHeaders,
-  createKimiDeviceId,
-  createKimiUserAgent,
+  assertXYCodeHostIdentity,
+  createXYCodeDefaultHeaders,
+  createXYCodeDeviceHeaders,
+  createXYCodeDeviceId,
+  createXYCodeUserAgent,
   XY_CODE_CUSTOM_HEADERS_ENV,
   parseXYCodeCustomHeaders,
-  readKimiDeviceId,
+  readXYCodeDeviceId,
   replaceUserAgentProduct,
 } from './identity';
-export type { KimiHostIdentity, KimiIdentityOptions } from './identity';
+export type { XYCodeHostIdentity, XYCodeIdentityOptions } from './identity';
 
 export { XY_CODE_FLOW_CONFIG } from './constants';
 
 export {
   KIMI_REGION_MARKER_FILENAME,
   KIMI_REGION_PROFILES,
-  kimiCdnContentUrl,
-  kimiRegionLoginHosts,
-  kimiRegionProfile,
-  kimiRegionSchema,
-  readKimiRegionMarker,
-  resolveKimiRegion,
-  resolveKimiRegionDetailed,
-  resolveKimiRegionFromParts,
-  resolveKimiRemoteControlAuth,
+  xyCodeCdnContentUrl,
+  xyCodeRegionLoginHosts,
+  xyCodeRegionProfile,
+  xyCodeRegionSchema,
+  readXYCodeRegionMarker,
+  resolveXYCodeRegion,
+  resolveXYCodeRegionDetailed,
+  resolveXYCodeRegionFromParts,
+  resolveXYCodeRemoteControlAuth,
 } from './region';
 export type {
-  KimiRegion,
-  KimiRegionProfile,
-  KimiRegionResolution,
-  KimiRegionSource,
-  KimiRemoteControlAuth,
-  ResolveKimiRegionOptions,
-  ResolveKimiRegionParts,
+  XYCodeRegion,
+  XYCodeRegionProfile,
+  XYCodeRegionResolution,
+  XYCodeRegionSource,
+  XYCodeRemoteControlAuth,
+  ResolveXYCodeRegionOptions,
+  ResolveXYCodeRegionParts,
 } from './region';
 
-export { createKimiRegionResolver, decideKimiRegion } from './region-resolver';
+export { createXYCodeRegionResolver, decideXYCodeRegion } from './region-resolver';
 export type {
-  CreateKimiRegionResolverOptions,
-  KimiRegionAuthRead,
-  KimiRegionAuthSnapshot,
-  KimiRegionCacheAction,
-  KimiRegionDecideInput,
-  KimiRegionDecision,
-  KimiRegionResolver,
+  CreateXYCodeRegionResolverOptions,
+  XYCodeRegionAuthRead,
+  XYCodeRegionAuthSnapshot,
+  XYCodeRegionCacheAction,
+  XYCodeRegionDecideInput,
+  XYCodeRegionDecision,
+  XYCodeRegionResolver,
 } from './region-resolver';
 
-export { collectLocalRegionSignals, detectKimiRegionFromLocalSignals } from './region-local';
+export { collectLocalRegionSignals, detectXYCodeRegionFromLocalSignals } from './region-local';
 export type { LocalRegionDetection, LocalRegionSignals } from './region-local';
 
 export {
@@ -122,15 +122,15 @@ export type {
   ManagedXYCodeApplyResult,
   ManagedXYCodeCleanupResult,
   ManagedXYCodeProtocol,
-  ManagedKimiEnv,
-  ManagedKimiLoginAuth,
+  ManagedXYCodeEnv,
+  ManagedXYCodeLoginAuth,
   ManagedXYCodeModelInfo,
   ManagedXYCodeProvisionResult,
-  ManagedKimiConfigAdapter,
-  ManagedKimiConfigShape,
-  ManagedKimiOAuthRef,
-  ManagedKimiOAuthRefInput,
-  ManagedKimiRuntimeAuth,
+  ManagedXYCodeConfigAdapter,
+  ManagedXYCodeConfigShape,
+  ManagedXYCodeOAuthRef,
+  ManagedXYCodeOAuthRefInput,
+  ManagedXYCodeRuntimeAuth,
   ProvisionManagedXYCodeConfigOptions,
 } from './managed-xy-code';
 
@@ -286,20 +286,20 @@ export type {
   WorkspaceTarget,
 } from './managed-workspaces';
 
-export { KimiOAuthToolkit, resolveKimiTokenStorageName } from './toolkit';
+export { XYCodeOAuthToolkit, resolveXYCodeTokenStorageName } from './toolkit';
 export type {
   AuthManagedUsageResult,
   AuthManagedUserInfoResult,
   AuthProviderStatus,
   AuthStatus,
   BearerTokenProvider,
-  KimiOAuthLoginOptions,
-  KimiOAuthLoginResult,
-  KimiOAuthLogoutResult,
-  KimiOAuthTokenRef,
-  KimiOAuthToolkitOptions,
-  KimiOAuthWorkspaceOptions,
-  KimiOAuthWorkspaceSwitchResult,
+  XYCodeOAuthLoginOptions,
+  XYCodeOAuthLoginResult,
+  XYCodeOAuthLogoutResult,
+  XYCodeOAuthTokenRef,
+  XYCodeOAuthToolkitOptions,
+  XYCodeOAuthWorkspaceOptions,
+  XYCodeOAuthWorkspaceSwitchResult,
 } from './toolkit';
 
 export { refreshProviderModels } from './refreshProviderModels';

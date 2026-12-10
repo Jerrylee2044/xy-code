@@ -36,8 +36,8 @@ const { t } = useI18n();
 const props = defineProps<{ initialAction?: ShortcutActionId }>();
 const overrides = useShortcutOverrides();
 const screenshotSupported = (
-  window as { kimiDesktop?: { isScreenshotSupported?: () => boolean } }
-).kimiDesktop?.isScreenshotSupported?.() === true;
+  window as { xyCodeDesktop?: { isScreenshotSupported?: () => boolean } }
+).xyCodeDesktop?.isScreenshotSupported?.() === true;
 const desktopBridge = hasDesktopBridge();
 
 const initialAction = props.initialAction ? shortcutActionById(props.initialAction) : undefined;
@@ -101,7 +101,7 @@ interface MenuSuspendBridge {
 }
 
 function setMenuSuspended(suspended: boolean): void {
-  (window as { kimiDesktop?: MenuSuspendBridge }).kimiDesktop?.setMenuSuspended?.(suspended);
+  (window as { xyCodeDesktop?: MenuSuspendBridge }).xyCodeDesktop?.setMenuSuspended?.(suspended);
 }
 
 async function finishOsGlobalRecording(

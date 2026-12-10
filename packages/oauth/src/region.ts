@@ -13,11 +13,11 @@ import {
   resolveXYCodeOAuthRef,
 } from './managed-xy-code';
 
-export type KimiRegion = 'mainland-cn' | 'global';
+export type XYCodeRegion = 'mainland-cn' | 'global';
 
-export const kimiRegionSchema = z.enum(['mainland-cn', 'global']);
+export const xyCodeRegionSchema = z.enum(['mainland-cn', 'global']);
 
-export interface KimiRegionProfile {
+export interface XYCodeRegionProfile {
   readonly oauthHost: string;
   readonly baseUrl: string;
   readonly cdnBase: string;
@@ -26,7 +26,7 @@ export interface KimiRegionProfile {
   readonly relayOrigin: string;
 }
 
-export const KIMI_REGION_PROFILES: Record<KimiRegion, KimiRegionProfile> = {
+export const KIMI_REGION_PROFILES: Record<XYCodeRegion, XYCodeRegionProfile> = {
   'mainland-cn': {
     oauthHost: DEFAULT_XY_CODE_OAUTH_HOST,
     baseUrl: DEFAULT_XY_CODE_BASE_URL,
@@ -45,28 +45,28 @@ export const KIMI_REGION_PROFILES: Record<KimiRegion, KimiRegionProfile> = {
   },
 };
 
-export function kimiRegionProfile(region: KimiRegion): KimiRegionProfile {
+export function xyCodeRegionProfile(region: XYCodeRegion): XYCodeRegionProfile {
   return KIMI_REGION_PROFILES[region];
 }
 
-export function kimiCdnContentUrl(path: string): string {
+export function xyCodeCdnContentUrl(path: string): string {
   return `https://cdn.kimi.com/${path.replace(/^\/+/, '')}`;
 }
 
-export function kimiRegionLoginHosts(
-  region: KimiRegion,
+export function xyCodeRegionLoginHosts(
+  region: XYCodeRegion,
   env: NodeJS.ProcessEnv = process.env,
 ): { readonly oauthHost: string; readonly baseUrl: string } | undefined {
   if (xyCodeEnvOAuthHost(env) !== undefined || xyCodeEnvBaseUrl(env) !== undefined) {
     return undefined;
   }
-  const profile = kimiRegionProfile(region);
+  const profile = xyCodeRegionProfile(region);
   return { oauthHost: profile.oauthHost, baseUrl: profile.baseUrl };
 }
 
 export const KIMI_REGION_MARKER_FILENAME = 'region';
 
-export interface ResolveKimiRegionOptions {
+export interface ResolveXYCodeRegionOptions {
   readonly env?: NodeJS.ProcessEnv;
   readonly configuredOAuthHost?: string;
   readonly configuredOAuthKey?: string;
@@ -78,15 +78,15 @@ function normalizeHost(value: string): string {
   return value.trim().replace(/\/+$/, '');
 }
 
-function regionForOAuthHost(oauthHost: string): KimiRegion | undefined {
+function regionForOAuthHost(oauthHost: string): XYCodeRegion | undefined {
   const normalized = normalizeHost(oauthHost);
-  for (const region of Object.keys(KIMI_REGION_PROFILES) as KimiRegion[]) {
+  for (const region of Object.keys(KIMI_REGION_PROFILES) as XYCodeRegion[]) {
     if (normalizeHost(KIMI_REGION_PROFILES[region].oauthHost) === normalized) return region;
   }
   return undefined;
 }
 
-export function readKimiRegionMarker(homeDir: string): KimiRegion | undefined {
+export function readXYCodeRegionMarker(homeDir: string): XYCodeRegion | undefined {
   let raw: string;
   try {
     raw = readFileSync(join(homeDir, KIMI_REGION_MARKER_FILENAME), 'utf-8');
@@ -103,7 +103,7 @@ function defaultHomeDir(env: NodeJS.ProcessEnv): string {
   return join(homedir(), '.xy-code');
 }
 
-export type KimiRegionSource =
+export type XYCodeRegionSource =
   | 'env'
   | 'login'
   | 'marker'
@@ -111,21 +111,21 @@ export type KimiRegionSource =
   | 'fallback'
   | 'default';
 
-export interface KimiRegionResolution {
-  readonly region: KimiRegion;
-  readonly source: KimiRegionSource;
+export interface XYCodeRegionResolution {
+  readonly region: XYCodeRegion;
+  readonly source: XYCodeRegionSource;
 }
 
-export interface ResolveKimiRegionParts {
+export interface ResolveXYCodeRegionParts {
   readonly env?: NodeJS.ProcessEnv;
   readonly configuredOAuthHost?: string;
   readonly configuredOAuthKey?: string;
-  readonly marker?: KimiRegion;
+  readonly marker?: XYCodeRegion;
 }
 
-export function resolveKimiRegionFromParts(
-  parts: ResolveKimiRegionParts,
-): KimiRegionResolution {
+export function resolveXYCodeRegionFromParts(
+  parts: ResolveXYCodeRegionParts,
+): XYCodeRegionResolution {
   const env = parts.env ?? process.env;
   const envHost = env['XY_CODE_OAUTH_HOST'] ?? env['KIMI_OAUTH_HOST'];
   if (envHost !== undefined && envHost.length > 0) {
@@ -143,15 +143,15 @@ export function resolveKimiRegionFromParts(
   return { region: 'mainland-cn', source: 'default' };
 }
 
-export function resolveKimiRegionDetailed(
-  options: ResolveKimiRegionOptions = {},
-): KimiRegionResolution {
+export function resolveXYCodeRegionDetailed(
+  options: ResolveXYCodeRegionOptions = {},
+): XYCodeRegionResolution {
   const env = options.env ?? process.env;
   const marker =
     options.readMarker === false
       ? undefined
-      : readKimiRegionMarker(options.homeDir ?? defaultHomeDir(env));
-  return resolveKimiRegionFromParts({
+      : readXYCodeRegionMarker(options.homeDir ?? defaultHomeDir(env));
+  return resolveXYCodeRegionFromParts({
     env,
     configuredOAuthHost: options.configuredOAuthHost,
     configuredOAuthKey: options.configuredOAuthKey,
@@ -159,21 +159,21 @@ export function resolveKimiRegionDetailed(
   });
 }
 
-export function resolveKimiRegion(options: ResolveKimiRegionOptions = {}): KimiRegion {
-  return resolveKimiRegionDetailed(options).region;
+export function resolveXYCodeRegion(options: ResolveXYCodeRegionOptions = {}): XYCodeRegion {
+  return resolveXYCodeRegionDetailed(options).region;
 }
 
-export interface KimiRemoteControlAuth {
-  readonly region: KimiRegion;
+export interface XYCodeRemoteControlAuth {
+  readonly region: XYCodeRegion;
   readonly oauthKey: string;
   readonly relayOrigin: string;
 }
 
-export function resolveKimiRemoteControlAuth(
-  options: ResolveKimiRegionOptions = {},
-): KimiRemoteControlAuth {
-  const region = resolveKimiRegion(options);
-  const profile = kimiRegionProfile(region);
+export function resolveXYCodeRemoteControlAuth(
+  options: ResolveXYCodeRegionOptions = {},
+): XYCodeRemoteControlAuth {
+  const region = resolveXYCodeRegion(options);
+  const profile = xyCodeRegionProfile(region);
   const configuredKey = options.configuredOAuthKey;
   const customSlot =
     configuredKey !== undefined &&

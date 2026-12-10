@@ -162,8 +162,8 @@ export const STEP_TITLES: { readonly [Name in Verb]: (...args: Parameters<Action
   stopServer: () => '用户在终端里按 Ctrl+C 停掉 kimi web，页面开着不关',
   startServer: () => '用户在终端里用同一个端口重新启动 kimi web，页面不刷新，自己连回来',
   sendWithoutServer: (text) => `用户发送${quote(text)}，提示连不上服务，消息没有发出、文字回到输入框`,
-  signIn: () => '用户登录 Kimi 账号，在产品打开的授权页里同意',
-  signOut: () => '用户退出 Kimi 账号',
+  signIn: () => '用户登录 XYCode 账号，在产品打开的授权页里同意',
+  signOut: () => '用户退出 XYCode 账号',
   rateReply: (reply, rating, feedback) => {
     if (rating === 'none') return `用户撤销对回复${quote(reply)}的评价`;
     if (rating === 'up') return `用户给回复${quote(reply)}点赞`;

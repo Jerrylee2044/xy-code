@@ -1,11 +1,11 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { DaemonKimiWebApi } from '../src/api/daemon/client';
+import { DaemonXYCodeWebApi } from '../src/api/daemon/client';
 import { DaemonApiError, DaemonNetworkError, isDaemonTimeoutError } from '../src/api/errors';
 import { HostRouter } from '../src/api/hostRouting';
 import type { RestRequestInfo } from '../src/contracts';
-import type { AppEvent, AppSessionRatingReport, KimiEventConnection, ReadRequestOptions } from '../src/api/types';
+import type { AppEvent, AppSessionRatingReport, XYCodeEventConnection, ReadRequestOptions } from '../src/api/types';
 
 const tracedRequests: RestRequestInfo[] = [];
 
@@ -43,8 +43,8 @@ function envelope(data: unknown): Response {
   });
 }
 
-function createApi(origin = 'http://daemon.test'): DaemonKimiWebApi {
-  return new DaemonKimiWebApi({
+function createApi(origin = 'http://daemon.test'): DaemonXYCodeWebApi {
+  return new DaemonXYCodeWebApi({
     origin,
     identity: {
       clientId: 'web_test',
@@ -88,7 +88,7 @@ it('submits feedback and attachments without tracing text or local filenames', a
 it('keeps feedback content out of tracing when the host returns an invalid response', async () => {
   const restFailure = vi.fn();
   const restResponse = vi.fn();
-  const api = new DaemonKimiWebApi({ origin: 'http://daemon.test', tracer: { restFailure, restResponse } });
+  const api = new DaemonXYCodeWebApi({ origin: 'http://daemon.test', tracer: { restFailure, restResponse } });
   const content = 'Example feedback';
   vi.stubGlobal('fetch', vi.fn()
     .mockResolvedValueOnce(new Response(content))
@@ -101,25 +101,25 @@ it('keeps feedback content out of tracing when the host returns an invalid respo
   expect(JSON.stringify(restResponse.mock.calls)).not.toContain(content);
 });
 
-it('opens daemon authentication only for server credentials and not Kimi login errors', async () => {
+it('opens daemon authentication only for server credentials and not XYCode login errors', async () => {
   const markAuthRequired = vi.fn();
   vi.stubGlobal('fetch', vi.fn(async (_url, init) => new Response(JSON.stringify({
     code: Number(JSON.parse(init.body).content), msg: 'Authentication required', data: null,
   }), { status: 401 })));
-  const api = new DaemonKimiWebApi({ origin: 'http://daemon.test', credentialStore: { markAuthRequired, getToken: () => undefined } });
+  const api = new DaemonXYCodeWebApi({ origin: 'http://daemon.test', credentialStore: { markAuthRequired, getToken: () => undefined } });
   for (const code of [40111, 40112, 40101]) {
     await expect(api.createFeedback({ kind: 'global', source: 'sidebar', category: 'other', content: String(code) })).rejects.toMatchObject({ code });
   }
   expect(markAuthRequired).toHaveBeenCalledOnce();
 });
 
-describe('DaemonKimiWebApi lists across hosts', () => {
+describe('DaemonXYCodeWebApi lists across hosts', () => {
   beforeEach(() => {
     vi.stubGlobal('fetch', vi.fn());
   });
 
-  function hostAwareApi(includeHosts: boolean): DaemonKimiWebApi {
-    return new DaemonKimiWebApi({
+  function hostAwareApi(includeHosts: boolean): DaemonXYCodeWebApi {
+    return new DaemonXYCodeWebApi({
       origin: 'http://daemon.test',
       identity: { clientId: 'web_test', clientName: 'test', clientVersion: '0.0.0', clientUiMode: 'test' },
       includeHosts,
@@ -224,7 +224,7 @@ describe('DaemonKimiWebApi lists across hosts', () => {
   });
 });
 
-describe('DaemonKimiWebApi.sessionRating', () => {
+describe('DaemonXYCodeWebApi.sessionRating', () => {
   beforeEach(() => {
     vi.stubGlobal('fetch', vi.fn());
   });
@@ -274,7 +274,7 @@ describe('DaemonKimiWebApi.sessionRating', () => {
   });
 });
 
-describe('DaemonKimiWebApi.updateSession', () => {
+describe('DaemonXYCodeWebApi.updateSession', () => {
   const wireSession = {
     id: 'session-1',
     title: 'Task',
@@ -333,7 +333,7 @@ describe('DaemonKimiWebApi.updateSession', () => {
   });
 });
 
-describe('DaemonKimiWebApi.remoteControl', () => {
+describe('DaemonXYCodeWebApi.remoteControl', () => {
   beforeEach(() => {
     vi.stubGlobal('fetch', vi.fn());
   });
@@ -389,7 +389,7 @@ describe('DaemonKimiWebApi.remoteControl', () => {
   });
 });
 
-describe('DaemonKimiWebApi.workspaceTrust', () => {
+describe('DaemonXYCodeWebApi.workspaceTrust', () => {
   beforeEach(() => {
     vi.stubGlobal('fetch', vi.fn());
   });
@@ -408,7 +408,7 @@ describe('DaemonKimiWebApi.workspaceTrust', () => {
   });
 });
 
-describe('DaemonKimiWebApi host management', () => {
+describe('DaemonXYCodeWebApi host management', () => {
   beforeEach(() => {
     vi.stubGlobal('fetch', vi.fn());
   });
@@ -510,7 +510,7 @@ describe('DaemonKimiWebApi host management', () => {
   });
 });
 
-describe('DaemonKimiWebApi.activateSkill', () => {
+describe('DaemonXYCodeWebApi.activateSkill', () => {
   beforeEach(() => { vi.stubGlobal('location', { search: '' }); vi.stubGlobal('fetch', vi.fn().mockImplementation(async () => envelope({ activated: true, skill_name: 'example-skill' }))); });
 
   it('keeps ordered multimodal context and client metadata separate from skill arguments', async () => {
@@ -541,7 +541,7 @@ describe('DaemonKimiWebApi.activateSkill', () => {
   });
 });
 
-describe('DaemonKimiWebApi.exportSession', () => {
+describe('DaemonXYCodeWebApi.exportSession', () => {
   beforeEach(() => {
     vi.stubGlobal('location', { search: '?debug=1' });
     vi.stubGlobal('fetch', vi.fn());
@@ -691,7 +691,7 @@ describe('DaemonKimiWebApi.exportSession', () => {
   });
 });
 
-describe('DaemonKimiWebApi.generateSessionTitle', () => {
+describe('DaemonXYCodeWebApi.generateSessionTitle', () => {
   beforeEach(() => {
     vi.stubGlobal('fetch', vi.fn());
     tracedRequests.length = 0;
@@ -782,7 +782,7 @@ describe('DaemonKimiWebApi.generateSessionTitle', () => {
   });
 });
 
-describe('DaemonKimiWebApi.listSkills', () => {
+describe('DaemonXYCodeWebApi.listSkills', () => {
   beforeEach(() => {
     vi.stubGlobal('fetch', vi.fn());
     tracedRequests.length = 0;
@@ -842,7 +842,7 @@ describe('DaemonKimiWebApi.listSkills', () => {
   });
 });
 
-describe('DaemonKimiWebApi request timeout budgets', () => {
+describe('DaemonXYCodeWebApi request timeout budgets', () => {
   beforeEach(() => {
     vi.stubGlobal('fetch', vi.fn());
   });
@@ -946,7 +946,7 @@ describe('DaemonKimiWebApi request timeout budgets', () => {
   });
 });
 
-describe('DaemonKimiWebApi.getAgentTurns', () => {
+describe('DaemonXYCodeWebApi.getAgentTurns', () => {
   beforeEach(() => {
     vi.stubGlobal('fetch', vi.fn());
   });
@@ -963,8 +963,8 @@ describe('DaemonKimiWebApi.getAgentTurns', () => {
   });
 });
 
-describe('DaemonKimiWebApi.connectEvents', () => {
-  let connection: KimiEventConnection | undefined;
+describe('DaemonXYCodeWebApi.connectEvents', () => {
+  let connection: XYCodeEventConnection | undefined;
 
   afterEach(() => {
     connection?.close();
@@ -1078,7 +1078,7 @@ describe('DaemonKimiWebApi.connectEvents', () => {
   });
 });
 
-describe('DaemonKimiWebApi.startOAuthLogin', () => {
+describe('DaemonXYCodeWebApi.startOAuthLogin', () => {
   beforeEach(() => {
     vi.stubGlobal('location', { search: '?debug=1' });
     vi.stubGlobal('fetch', vi.fn());
@@ -1171,7 +1171,7 @@ describe('DaemonKimiWebApi.startOAuthLogin', () => {
   });
 });
 
-describe('DaemonKimiWebApi host files', () => {
+describe('DaemonXYCodeWebApi host files', () => {
   beforeEach(() => {
     vi.stubGlobal('fetch', vi.fn());
   });
@@ -1214,7 +1214,7 @@ describe('DaemonKimiWebApi host files', () => {
   });
 });
 
-describe('DaemonKimiWebApi session media', () => {
+describe('DaemonXYCodeWebApi session media', () => {
   beforeEach(() => {
     vi.stubGlobal('fetch', vi.fn());
   });
@@ -1287,7 +1287,7 @@ describe('DaemonKimiWebApi session media', () => {
   });
 });
 
-describe('DaemonKimiWebApi.suggestFiles abort signal', () => {
+describe('DaemonXYCodeWebApi.suggestFiles abort signal', () => {
   beforeEach(() => {
     vi.stubGlobal('fetch', vi.fn());
     tracedRequests.length = 0;
@@ -1338,7 +1338,7 @@ describe('DaemonKimiWebApi.suggestFiles abort signal', () => {
 
   it('rethrows the caller-initiated AbortError raw — no network-error wrap, no failure trace', async () => {
     const failures: unknown[] = [];
-    const api = new DaemonKimiWebApi({
+    const api = new DaemonXYCodeWebApi({
       origin: 'http://daemon.test',
       identity: { clientId: 'web_test', clientName: 'test', clientVersion: '0.0.0', clientUiMode: 'test' },
       tracer: { restFailure: (info) => failures.push(info) },
@@ -1364,7 +1364,7 @@ describe('DaemonKimiWebApi.suggestFiles abort signal', () => {
 
   it('rethrows the caller-initiated AbortError raw when it fires while reading the body', async () => {
     const failures: unknown[] = [];
-    const api = new DaemonKimiWebApi({
+    const api = new DaemonXYCodeWebApi({
       origin: 'http://daemon.test',
       identity: { clientId: 'web_test', clientName: 'test', clientVersion: '0.0.0', clientUiMode: 'test' },
       tracer: { restFailure: (info) => failures.push(info) },
@@ -1425,7 +1425,7 @@ const WIRE_SESSION = {
 
 const BACKGROUND_READS: Array<{
   name: string;
-  call: (api: DaemonKimiWebApi, options?: ReadRequestOptions) => Promise<unknown>;
+  call: (api: DaemonXYCodeWebApi, options?: ReadRequestOptions) => Promise<unknown>;
   data: unknown;
   path: string;
   method?: string;
@@ -1446,7 +1446,7 @@ const BACKGROUND_READS: Array<{
 
 const MIXED_READS: Array<{
   name: string;
-  call: (api: DaemonKimiWebApi, options?: ReadRequestOptions) => Promise<unknown>;
+  call: (api: DaemonXYCodeWebApi, options?: ReadRequestOptions) => Promise<unknown>;
   data: unknown;
   url: string;
 }> = [
@@ -1458,7 +1458,7 @@ const MIXED_READS: Array<{
   { name: 'worktree sizes', call: (api, options) => api.listWorktrees({ refreshSizes: true }, options), data: { items: [] }, url: 'http://daemon.test/api/v1/worktrees?refresh=sizes' },
 ];
 
-describe('DaemonKimiWebApi background admission', () => {
+describe('DaemonXYCodeWebApi background admission', () => {
   beforeEach(() => {
     vi.stubGlobal('fetch', vi.fn());
     tracedRequests.length = 0;
@@ -1625,7 +1625,7 @@ describe('DaemonKimiWebApi background admission', () => {
   });
 });
 
-describe('DaemonKimiWebApi.mkdirFs', () => {
+describe('DaemonXYCodeWebApi.mkdirFs', () => {
   beforeEach(() => {
     vi.stubGlobal('fetch', vi.fn());
   });

@@ -18,7 +18,7 @@ export interface ProviderRequestAuth {
 export type ProviderConfig =
   | ({ type: 'anthropic' } & AnthropicOptions)
   | ({ type: 'openai' } & OpenAILegacyOptions)
-  | ({ type: 'kimi' } & KimiOptions)
+  | ({ type: 'kimi' } & XYCodeOptions)
   | ({ type: 'google-genai' } & GoogleGenAIOptions)
   | ({ type: 'openai_responses' } & OpenAIResponsesOptions)
   | ({ type: 'vertexai' } & GoogleGenAIOptions);
@@ -34,7 +34,7 @@ interface AnthropicOptions {
   stream?: boolean | undefined;
   adaptiveThinking?: boolean | undefined;
   supportEfforts?: readonly string[] | undefined;
-  kimiThinking?: boolean | undefined;
+  xyCodeThinking?: boolean | undefined;
   betaApi?: boolean | undefined;
   clientFactory?: (auth: ProviderRequestAuth) => Anthropic;
   convertError?: (error: unknown) => ChatProviderError | undefined;
@@ -55,7 +55,7 @@ interface OpenAILegacyOptions {
   generationKwargs?: OpenAILegacyGenerationKwargs | undefined;
 }
 
-interface KimiOptions {
+interface XYCodeOptions {
   apiKey?: string | undefined;
   baseUrl?: string | undefined;
   model: string;

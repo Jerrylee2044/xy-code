@@ -1,6 +1,6 @@
 
 import { onMounted, onUnmounted, ref, watch } from 'vue';
-import type { KimiWebApi } from '@xy-code/app-core/api';
+import type { XYCodeWebApi } from '@xy-code/app-core/api';
 import type { TurnAttachment } from '@xy-code/app-core/client';
 import { track } from '../contracts';
 import { attachmentKind, type AttachmentInputSource } from '../lib/composerAttachments';
@@ -22,7 +22,7 @@ type UploadImage = (
 ) => Promise<{ fileId: string; name: string; mediaType: string } | null>;
 
 export interface AttachmentUploadDeps {
-  api: Pick<KimiWebApi, 'getFileBlob' | 'getSessionMediaBlob' | 'getFileUrl' | 'getSessionMediaUrl'>;
+  api: Pick<XYCodeWebApi, 'getFileBlob' | 'getSessionMediaBlob' | 'getFileUrl' | 'getSessionMediaUrl'>;
   uploadImage: () => UploadImage | undefined;
   sessionId: () => string | undefined;
   insertFolderPaths?: (paths: string[]) => void;

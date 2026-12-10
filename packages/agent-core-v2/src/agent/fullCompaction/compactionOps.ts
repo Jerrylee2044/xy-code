@@ -9,7 +9,7 @@ import {
   type ContextApplyCompactionPayload,
 } from '#/agent/contextMemory/contextEvents';
 import type { WireLineRange } from '#/wire/record';
-import type { KimiErrorPayload } from '#/_base/errors/serialize';
+import type { XYCodeErrorPayload } from '#/_base/errors/serialize';
 
 import type { CompactionBeginData, CompactionResult, CompactionSource } from './types';
 
@@ -38,7 +38,7 @@ export interface FullCompactionBegin extends CompactionBeginData {
 
 const fullCompactionCancelSchema = z.object({
   agentId: z.string(),
-  error: z.custom<KimiErrorPayload>().optional(),
+  error: z.custom<XYCodeErrorPayload>().optional(),
 });
 
 export class FullCompactionCancel extends AgentEvent2<
@@ -50,7 +50,7 @@ export class FullCompactionCancel extends AgentEvent2<
 }
 export interface FullCompactionCancel {
   readonly agentId: string;
-  readonly error?: KimiErrorPayload;
+  readonly error?: XYCodeErrorPayload;
 }
 
 const fullCompactionCompleteSchema = z.object({ agentId: z.string() });

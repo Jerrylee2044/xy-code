@@ -13,7 +13,7 @@ const { api, getClientConfig, track } = vi.hoisted(() => ({
   getClientConfig: vi.fn(),
   track: vi.fn(),
 }));
-vi.mock('../../src/renderer/api', () => ({ getKimiWebApi: () => api }));
+vi.mock('../../src/renderer/api', () => ({ getXYCodeWebApi: () => api }));
 vi.mock('../../src/renderer/lib/track', () => ({ track }));
 vi.mock('@xy-code/app-client/client', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@xy-code/app-client/client')>();

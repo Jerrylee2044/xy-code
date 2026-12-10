@@ -1,4 +1,4 @@
-import type { KimiHarness, KimiWorktree } from '@xy-code/xy-code-sdk';
+import type { XYCodeHarness, XYCodeWorktree } from '@xy-code/xy-code-sdk';
 
 import {
   removalLosses,
@@ -6,7 +6,7 @@ import {
   type WorktreeRemoval,
 } from '#/tui/components/dialogs/worktree-choices';
 
-type RemovalHarness = Pick<KimiHarness, 'inspectWorktreeRemoval' | 'removeWorktree'>;
+type RemovalHarness = Pick<XYCodeHarness, 'inspectWorktreeRemoval' | 'removeWorktree'>;
 
 export function removalRiskTelemetry(
   removal: WorktreeRemoval,
@@ -27,7 +27,7 @@ export async function inspectWorktreeRemoval(
   harness: RemovalHarness,
   input: {
     readonly repoRoot: string;
-    readonly worktree: Pick<KimiWorktree, 'path' | 'name'>;
+    readonly worktree: Pick<XYCodeWorktree, 'path' | 'name'>;
     readonly excludeSessionId?: string;
   },
 ): Promise<WorktreeRemoval> {

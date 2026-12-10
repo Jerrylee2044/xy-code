@@ -57,10 +57,10 @@ import type {
   FsEntry,
   InteractionOutcome,
   InteractionRespondResult,
-  KimiEventConnection,
+  XYCodeEventConnection,
   TaskCommandResult,
-  KimiEventHandlers,
-  KimiWebApi,
+  XYCodeEventHandlers,
+  XYCodeWebApi,
   MediaBlobOptions,
   ListSessionIdsInput,
   ListSessionGroupsInput,
@@ -411,7 +411,7 @@ interface WireDiffResult {
   truncated?: boolean;
 }
 
-export interface DaemonKimiWebApiOptions {
+export interface DaemonXYCodeWebApiOptions {
   origin: string;
   identity: ClientIdentity;
   tracer?: Tracer;
@@ -419,11 +419,11 @@ export interface DaemonKimiWebApiOptions {
   includeHosts?: boolean;
 }
 
-export class DaemonKimiWebApi implements KimiWebApi {
+export class DaemonXYCodeWebApi implements XYCodeWebApi {
   private readonly http: DaemonHttpClient;
   private readonly tracer: Tracer;
 
-  constructor(private readonly opts: DaemonKimiWebApiOptions) {
+  constructor(private readonly opts: DaemonXYCodeWebApiOptions) {
     this.tracer = opts.tracer ?? noopTracer;
     this.http = new DaemonHttpClient({
       origin: opts.origin,
@@ -2301,7 +2301,7 @@ export class DaemonKimiWebApi implements KimiWebApi {
     );
   }
 
-  connectEvents(handlers: KimiEventHandlers): KimiEventConnection {
+  connectEvents(handlers: XYCodeEventHandlers): XYCodeEventConnection {
     const wsUrl = buildWsUrl(this.opts.origin);
 
     const socket = new DaemonEventSocket({

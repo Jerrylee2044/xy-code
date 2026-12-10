@@ -1,6 +1,6 @@
 import { v4 as randomUUID } from 'uuid';
 import { ref, shallowRef, triggerRef } from 'vue';
-import type { KimiWebApi } from '@xy-code/app-core/api';
+import type { XYCodeWebApi } from '@xy-code/app-core/api';
 import { track } from '../contracts';
 
 export interface PromptPredictionSuggestion {
@@ -13,7 +13,7 @@ export interface PromptPredictionSuggestion {
   readonly parked: boolean;
 }
 
-type PredictionApi = Pick<KimiWebApi, 'predictNextPrompt'>;
+type PredictionApi = Pick<XYCodeWebApi, 'predictNextPrompt'>;
 
 interface ActivePrediction {
   readonly api: PredictionApi;

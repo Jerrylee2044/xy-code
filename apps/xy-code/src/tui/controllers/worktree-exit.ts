@@ -1,8 +1,8 @@
 import {
   ErrorCodes,
-  isKimiError,
+  isXYCodeError,
   type BackgroundTaskInfo,
-  type KimiHarness,
+  type XYCodeHarness,
 } from '@xy-code/xy-code-sdk/lite';
 import type { Component, Focusable } from '@xy-code/pi-tui';
 
@@ -53,7 +53,7 @@ type ExitPlan =
   | ({ readonly kind: 'delete' } & PendingExitDelete);
 
 export interface WorktreeExitHost {
-  readonly harness: Pick<KimiHarness, 'inspectWorktreeRemoval' | 'removeWorktree'>;
+  readonly harness: Pick<XYCodeHarness, 'inspectWorktreeRemoval' | 'removeWorktree'>;
   readonly state: Pick<TUIState, 'appState'>;
   readonly backgroundTasks: ReadonlyMap<string, Pick<BackgroundTaskInfo, 'status'>>;
   mountEditorReplacement(panel: Component & Focusable, onDisplaced?: () => void): void;
@@ -147,7 +147,7 @@ export class WorktreeExitController {
         worktree_origin: 'product',
         ...risk,
         failure_reason:
-          isKimiError(error) && error.code === ErrorCodes.WORKTREE_IN_USE ? 'session_busy' : 'unknown',
+          isXYCodeError(error) && error.code === ErrorCodes.WORKTREE_IN_USE ? 'session_busy' : 'unknown',
       });
       this.outcome = {
         kind: 'delete-failed',

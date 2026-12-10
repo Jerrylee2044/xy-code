@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, h, nextTick, ref, type App } from 'vue';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { IconResolverKey } from '@xy-code/app-ui';
 import type { AppHost, AppWorkspace, WorkspaceGitBranches } from '@xy-code/app-core/api';
 import type { WorkspaceView } from '@xy-code/app-core/client/types';
@@ -9,7 +9,7 @@ import { ModelDisplayKey, SubagentEffortKey } from '@xy-code/app-client/contract
 import { hostsStore, workspacesStore } from '@xy-code/app-client/stores';
 import { useNewSessionEnvironment } from '@xy-code/app-client/composables';
 import { initClientApi } from '../../../../packages/app-client/src/client/api';
-import { createFakeKimiWebApi } from '../../../../packages/app-client/src/testing/fakeKimiWebApi';
+import { createFakeXYCodeWebApi } from '../../../../packages/app-client/src/testing/fakeXYCodeWebApi';
 
 const mockWorkspacesView = ref<WorkspaceView[]>([]);
 const mockActiveWorkspaceId = ref<string | null>(null);
@@ -20,7 +20,7 @@ const mockTrustReadPending = ref(false);
 vi.mock('@xy-code/app-client/client', () => ({
   sessionObservationOptions: () => ({}),
   turnFileChangesFetcher: () => async () => [],
-  useKimiWebClient: () => ({
+  useXYCodeWebClient: () => ({
     onboarded: ref(true),
     dangerousBypassAuth: ref(false),
     turns: ref([]),
@@ -93,7 +93,7 @@ vi.mock('@xy-code/app-components', async (importOriginal) => {
     },
     ConversationToc: stub,
     XYCodeWordmark: stub,
-    KimiMascotPeek: { setup: (_: unknown, { expose }: { expose: (api: unknown) => void }) => { expose({ playEntrance: vi.fn() }); return () => null; } },
+    XYCodeMascotPeek: { setup: (_: unknown, { expose }: { expose: (api: unknown) => void }) => { expose({ playEntrance: vi.fn() }); return () => null; } },
     OpenInMenu: stub,
     WorkspaceRecentSessions: stub,
     WorkspaceTrustDialog: stub,
@@ -106,7 +106,7 @@ let app: App | undefined;
 let host: HTMLDivElement | undefined;
 
 beforeEach(() => {
-  initClientApi(createFakeKimiWebApi());
+  initClientApi(createFakeXYCodeWebApi());
   vi.stubGlobal('ResizeObserver', class { observe(): void {} unobserve(): void {} disconnect(): void {} });
   mockWorkspacesView.value = [];
   mockActiveWorkspaceId.value = null;
@@ -149,7 +149,7 @@ function mountPane(component: unknown) {
         onInterrupt,
       }),
   });
-  app.use(createKimiI18n({ locale: 'zh' }));
+  app.use(createXYCodeI18n({ locale: 'zh' }));
   app.provide(IconResolverKey, (name: string) => ({ render: () => h('svg', { 'data-icon': name }) }));
   app.provide(ModelDisplayKey, (alias: string | undefined) => alias);
   app.provide(SubagentEffortKey, () => undefined);

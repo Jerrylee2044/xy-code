@@ -1,6 +1,6 @@
 import type { Session } from '@xy-code/xy-code-sdk';
 
-import { TOWER_TEARDOWN_PROMPT } from '../constant/kimi-tui';
+import { TOWER_TEARDOWN_PROMPT } from '../constant/xy-code-tui';
 import { formatErrorMessage } from '../utils/event-payload';
 import type { SlashCommandHost } from './dispatch';
 

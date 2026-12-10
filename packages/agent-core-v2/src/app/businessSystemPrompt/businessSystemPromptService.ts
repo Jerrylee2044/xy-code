@@ -11,7 +11,7 @@ import { ILogService } from '#/_base/log/log';
 import { IOAuthService } from '#/features/auth/auth';
 import { IBootstrapService } from '#/app/bootstrap/bootstrap';
 import { IConfigService } from '#/app/config/config';
-import { kimiRegionEnv } from '#/app/region/regionService';
+import { xyCodeRegionEnv } from '#/app/region/regionService';
 import { LifecycleScope } from '#/app/scopes';
 import { isOAuthCatalogVendor } from '#/features/providerCatalog/catalog/provider/provider-definition';
 import type { OAuthRef } from '#/features/providerCatalog/catalog/provider/provider';
@@ -223,7 +223,7 @@ export class BusinessSystemPromptService
     const runtime = resolveXYCodeRuntimeAuth({
       configuredBaseUrl: provider.baseUrl,
       configuredOAuthRef: provider.oauth,
-      env: kimiRegionEnv(this.bootstrap),
+      env: xyCodeRegionEnv(this.bootstrap),
     });
     const baseUrl =
       runtime.baseUrl ?? KIMI_REGION_PROFILES[this.oauth.getRegion()].baseUrl;

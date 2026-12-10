@@ -11,7 +11,7 @@ afterEach(() => { vi.useRealTimers(); });
 it('refreshes unexpected helper exits, clears repair state, and stops polling on unmount', async () => {
   vi.useFakeTimers();
   const getState = vi.fn().mockResolvedValue({ ...enabled, lidNeedsRepair: true });
-  vi.stubGlobal('window', { kimiDesktop: { getPreventSleepState: getState } });
+  vi.stubGlobal('window', { xyCodeDesktop: { getPreventSleepState: getState } });
   let result!: ReturnType<typeof usePreventSystemSleep>;
   const app = renderer.createApp(defineComponent(() => { result = usePreventSystemSleep(); return () => null; }));
   app.mount({});
@@ -30,7 +30,7 @@ it('refreshes unexpected helper exits, clears repair state, and stops polling on
 it('does not overwrite a user change with an older refresh response', async () => {
   vi.useFakeTimers();
   let resolve!: (state: PreventSleepState) => void;
-  vi.stubGlobal('window', { kimiDesktop: {
+  vi.stubGlobal('window', { xyCodeDesktop: {
     getPreventSleepState: () => new Promise<PreventSleepState>((done) => { resolve = done; }),
     setPreventLidSleep: vi.fn().mockResolvedValue(enabled),
   } });

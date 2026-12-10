@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, defineComponent, h, nextTick, ref, type App } from 'vue';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 
 import IconButton from '../../../../packages/app-ui/src/components/ui/IconButton.vue';
 import TooltipBubble from '../../../../packages/app-ui/src/components/ui/TooltipBubble.vue';
@@ -62,7 +62,7 @@ async function hide(): Promise<void> {
 function mountBubble(props: Record<string, unknown>): void {
   const Root = defineComponent({ setup: () => () => h(TooltipBubble, { target, ...props }) });
   app = createApp(Root);
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.provide(IconResolverKey, (name) =>
     defineComponent({ setup: () => () => h('svg', { class: 'stub-icon', 'data-icon': name }) }),
   );
@@ -158,7 +158,7 @@ describe('TooltipBubble text updates', () => {
     const text = ref<string | null>(TEXT);
     const Root = defineComponent({ setup: () => () => h(TooltipBubble, { target, text: text.value }) });
     app = createApp(Root);
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.provide(IconResolverKey, (name) =>
       defineComponent({ setup: () => () => h('svg', { class: 'stub-icon', 'data-icon': name }) }),
     );
@@ -181,7 +181,7 @@ describe('IconButton shortcut keys', () => {
       setup: () => () => h(IconButton, { label: TEXT, tooltip: TEXT, keys: ['shift', 'mod', 'b'] }),
     });
     app = createApp(Root);
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.provide(IconResolverKey, (name) =>
       defineComponent({ setup: () => () => h('svg', { class: 'stub-icon', 'data-icon': name }) }),
     );

@@ -7,7 +7,7 @@ const catalog: AppModel[] = [
     id: 'k2-cheap',
     provider: 'managed:xy-code',
     model: 'kimi-k2-cheap',
-    displayName: 'Kimi K2 Cheap',
+    displayName: 'XYCode K2 Cheap',
     maxContextSize: 100_000,
   },
   {
@@ -20,7 +20,7 @@ const catalog: AppModel[] = [
 
 describe('modelDisplayName', () => {
   it('prefers the catalog display name on an exact id match', () => {
-    expect(modelDisplayName('k2-cheap', catalog)).toBe('Kimi K2 Cheap');
+    expect(modelDisplayName('k2-cheap', catalog)).toBe('XYCode K2 Cheap');
   });
 
   it('falls back to the raw model name when no display name exists', () => {
@@ -28,7 +28,7 @@ describe('modelDisplayName', () => {
   });
 
   it('matches on the bare model name when the alias is unknown', () => {
-    expect(modelDisplayName('kimi-k2-cheap', catalog)).toBe('Kimi K2 Cheap');
+    expect(modelDisplayName('kimi-k2-cheap', catalog)).toBe('XYCode K2 Cheap');
   });
 
   it('strips the provider prefix for aliases missing from the catalog', () => {
@@ -61,8 +61,8 @@ describe('subagentEffortSuffix', () => {
 describe('providerDisplayName', () => {
   const t = (key: string) => `t:${key}`;
 
-  it('labels the managed XY Code provider as the Kimi subscription', () => {
-    expect(providerDisplayName('managed:xy-code', t)).toBe('t:providers.kimiSubscription');
+  it('labels the managed XY Code provider as the XYCode subscription', () => {
+    expect(providerDisplayName('managed:xy-code', t)).toBe('t:providers.xyCodeSubscription');
   });
 
   it('shows the provider display name when one is set', () => {

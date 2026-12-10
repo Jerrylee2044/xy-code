@@ -20,7 +20,7 @@
 
 - [#5333](https://github.com/Jerrylee2044/xy-code/pull/5333) [`a731006`](https://github.com/Jerrylee2044/xy-code/commit/a731006e0204ffb2aafd5eb5b4f24996fbaaa3d8) Thanks [@wbxl2000](https://github.com/wbxl2000)! - Split Settings > Lab into `Beta` (`Context usage` and `Prompt prediction`, with an `Enable all Beta features` switch) and `Experimental` (`Progress updates`, `Session mentions`, `Tabbed session list`, and `Tower multi-agent mode`), store Desktop Lab toggles under `[experimental.desktop]` in `config.toml` (isolated from CLI `[experimental.cli]` and login-shell `KIMI_CODE_EXPERIMENTAL_*` exports) with automatic migration from legacy `localStorage`, and scope `KIMI_CODE_EXPERIMENTAL_FLAG=1` to `Beta` features; the `WaitFor` tool is also no longer enabled by default (set `[experimental.desktop] wait_for = true` or `KIMI_CODE_EXPERIMENTAL_WAIT_FOR=1` to enable it).
 
-- [#5748](https://github.com/Jerrylee2044/xy-code/pull/5748) [`7e16ccd`](https://github.com/Jerrylee2044/xy-code/commit/7e16ccddabeaf5c4a8fdab589fe0b96ee4357284) Thanks [@sailist](https://github.com/sailist)! - Add organization-managed policy support for enforcing configuration, system-prompt instructions, hooks, MCP servers, read-only managed plugins, and model, permission, tool, and plugin restrictions. Administrators can place `config.toml`, `config.d/*.toml`, `policy.toml`, `AGENTS.md`, `rules/*.md`, `mcp.json`, or `plugins/<dir>/` in `/Library/Application Support/Kimi/Code` (macOS), `/etc/kimi/code` (Linux), or `%ProgramData%\Kimi\Code` (Windows) to apply them to every session, including resumed sessions.
+- [#5748](https://github.com/Jerrylee2044/xy-code/pull/5748) [`7e16ccd`](https://github.com/Jerrylee2044/xy-code/commit/7e16ccddabeaf5c4a8fdab589fe0b96ee4357284) Thanks [@sailist](https://github.com/sailist)! - Add organization-managed policy support for enforcing configuration, system-prompt instructions, hooks, MCP servers, read-only managed plugins, and model, permission, tool, and plugin restrictions. Administrators can place `config.toml`, `config.d/*.toml`, `policy.toml`, `AGENTS.md`, `rules/*.md`, `mcp.json`, or `plugins/<dir>/` in `/Library/Application Support/XYCode/Code` (macOS), `/etc/kimi/code` (Linux), or `%ProgramData%\XYCode\Code` (Windows) to apply them to every session, including resumed sessions.
 
 - [#5388](https://github.com/Jerrylee2044/xy-code/pull/5388) [`2d745f1`](https://github.com/Jerrylee2044/xy-code/commit/2d745f1d1dbaeedee647037b6f42a1fdc97f2afd) Thanks [@wbxl2000](https://github.com/wbxl2000)! - Open a session in the desktop app from a `kimi-code://sessions/<session ID>` link, and copy a session's link from the session menu in the header or the sidebar.
 
@@ -102,7 +102,7 @@
 
 - [#5331](https://github.com/Jerrylee2044/xy-code/pull/5331) [`9788fe0`](https://github.com/Jerrylee2044/xy-code/commit/9788fe0471e5ec12f410c426ab7b52655f64cad4) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Open file links that start with ~/ in previews and native applications.
 
-- [#5761](https://github.com/Jerrylee2044/xy-code/pull/5761) [`13b273f`](https://github.com/Jerrylee2044/xy-code/commit/13b273f487c2bbab214c77e1274a6846d7c7c8d0) Thanks [@sailist](https://github.com/sailist)! - Fix Kimi requests failing with schema validation errors when MCP tools use mixed-type enums, nullable type arrays, unions with a parent type, tuples, or recursive references.
+- [#5761](https://github.com/Jerrylee2044/xy-code/pull/5761) [`13b273f`](https://github.com/Jerrylee2044/xy-code/commit/13b273f487c2bbab214c77e1274a6846d7c7c8d0) Thanks [@sailist](https://github.com/sailist)! - Fix XYCode requests failing with schema validation errors when MCP tools use mixed-type enums, nullable type arrays, unions with a parent type, tuples, or recursive references.
 
 - [#5752](https://github.com/Jerrylee2044/xy-code/pull/5752) [`bfd1ab0`](https://github.com/Jerrylee2044/xy-code/commit/bfd1ab0f1697262c9a16a8da9447ae18e57398e1) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Warn that Lab Beta and Experimental features may be unstable, require confirmation before enabling all Beta features, and allow turning off a single Beta feature while keeping the others enabled.
 
@@ -192,7 +192,7 @@
 
 - [#5870](https://github.com/Jerrylee2044/xy-code/pull/5870) [`7b9763a`](https://github.com/Jerrylee2044/xy-code/commit/7b9763ad7b08188341af00e651e068ed706694f4) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Start live thinking timers from when the thinking content appears on screen.
 
-- [#5340](https://github.com/Jerrylee2044/xy-code/pull/5340) [`b30a7f4`](https://github.com/Jerrylee2044/xy-code/commit/b30a7f48f522993ea3caae0419c5fe2426153cca) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Route Desktop web tasks between the built-in browser, Kimi Web Extension (formerly known as Kimi WebBridge), and Computer Use by task needs and availability, instead of using Kimi Web Extension only when explicitly requested.
+- [#5340](https://github.com/Jerrylee2044/xy-code/pull/5340) [`b30a7f4`](https://github.com/Jerrylee2044/xy-code/commit/b30a7f48f522993ea3caae0419c5fe2426153cca) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Route Desktop web tasks between the built-in browser, XYCode Web Extension (formerly known as XYCode WebBridge), and Computer Use by task needs and availability, instead of using XYCode Web Extension only when explicitly requested.
 
 - [#5222](https://github.com/Jerrylee2044/xy-code/pull/5222) [`743fe5c`](https://github.com/Jerrylee2044/xy-code/commit/743fe5ceb2c431ed4c8674b3ac7a50baf83c3d6d) Thanks [@kimi-agent-bot](https://github.com/kimi-agent-bot)! - Truncate long URLs in FetchURL tool rows.
 
@@ -306,7 +306,7 @@
 
 - [#5414](https://github.com/Jerrylee2044/xy-code/pull/5414) [`132c4e8`](https://github.com/Jerrylee2044/xy-code/commit/132c4e88b1d316a7d9a9b2f20df4d59a88061dc7) Thanks [@liruifengv](https://github.com/liruifengv)! - Show the current `[secondary_model]` model choices to the agent as soon as they change mid-session, without changing subagent tool definitions, and reject `model` when resuming an existing subagent instead of ignoring it.
 
-- [#5414](https://github.com/Jerrylee2044/xy-code/pull/5414) [`132c4e8`](https://github.com/Jerrylee2044/xy-code/commit/132c4e88b1d316a7d9a9b2f20df4d59a88061dc7) Thanks [@liruifengv](https://github.com/liruifengv)! - Place the Kimi Subscription first in the model picker provider tabs.
+- [#5414](https://github.com/Jerrylee2044/xy-code/pull/5414) [`132c4e8`](https://github.com/Jerrylee2044/xy-code/commit/132c4e88b1d316a7d9a9b2f20df4d59a88061dc7) Thanks [@liruifengv](https://github.com/liruifengv)! - Place the XYCode Subscription first in the model picker provider tabs.
 
 - [#5414](https://github.com/Jerrylee2044/xy-code/pull/5414) [`132c4e8`](https://github.com/Jerrylee2044/xy-code/commit/132c4e88b1d316a7d9a9b2f20df4d59a88061dc7) Thanks [@liruifengv](https://github.com/liruifengv)! - Fix the reading position jumping when file change cards, code blocks, and images finish loading in a conversation.
 
@@ -406,7 +406,7 @@
 
 - [#5079](https://github.com/Jerrylee2044/xy-code/pull/5079) [`5db75e0`](https://github.com/Jerrylee2044/xy-code/commit/5db75e0c20dd74fa92225f26c95116fcc4594cb1) Thanks [@liruifengv](https://github.com/liruifengv)! - Fix the macOS IME candidate window being hidden behind the screenshot overlay.
 
-- [#5079](https://github.com/Jerrylee2044/xy-code/pull/5079) [`5db75e0`](https://github.com/Jerrylee2044/xy-code/commit/5db75e0c20dd74fa92225f26c95116fcc4594cb1) Thanks [@liruifengv](https://github.com/liruifengv)! - Connect to SSH hosts and create projects on them. Each host uses its own Kimi account, and remote sessions keep running while this machine is asleep or offline.
+- [#5079](https://github.com/Jerrylee2044/xy-code/pull/5079) [`5db75e0`](https://github.com/Jerrylee2044/xy-code/commit/5db75e0c20dd74fa92225f26c95116fcc4594cb1) Thanks [@liruifengv](https://github.com/liruifengv)! - Connect to SSH hosts and create projects on them. Each host uses its own XYCode account, and remote sessions keep running while this machine is asleep or offline.
 
 - [#5079](https://github.com/Jerrylee2044/xy-code/pull/5079) [`5db75e0`](https://github.com/Jerrylee2044/xy-code/commit/5db75e0c20dd74fa92225f26c95116fcc4594cb1) Thanks [@liruifengv](https://github.com/liruifengv)! - Show the current session ID in the session status dialog.
 
@@ -441,7 +441,7 @@
 - 修复会话加载失败后界面可能卡死的问题。
 - 修复重新打开包含大量工具调用的长会话时加载卡顿数秒的问题。
 - 修复工具结果含备注、错误或时间头时长会话无法压缩的问题。
-- 修复失败或未完成的 Kimi 媒体上传被缓存复用的问题。
+- 修复失败或未完成的 XYCode 媒体上传被缓存复用的问题。
 - 修复加载会话历史消息时画面上下跳动的问题。
 - 修复关闭内置浏览器控制后无法使用其他工具的问题。
 - 修复对话中代码块点击开启自动换行后不生效的问题。
@@ -864,7 +864,7 @@
 
 - [#733](https://github.com/Jerrylee2044/xy-code-app/pull/733) [`e2f3da8`](https://github.com/Jerrylee2044/xy-code-app/commit/e2f3da88ece3d335c074e1d1650d39d2a67803be) - 加大设置页选项描述的行距，并在标题与描述之间增加间距。
 
-- [#733](https://github.com/Jerrylee2044/xy-code-app/pull/733) [`e2f3da8`](https://github.com/Jerrylee2044/xy-code-app/commit/e2f3da88ece3d335c074e1d1650d39d2a67803be) - 「数据与隐私」设置项更名「帮助改进 Kimi Code」，说明文案明确不收集代码与对话内容。
+- [#733](https://github.com/Jerrylee2044/xy-code-app/pull/733) [`e2f3da8`](https://github.com/Jerrylee2044/xy-code-app/commit/e2f3da88ece3d335c074e1d1650d39d2a67803be) - 「数据与隐私」设置项更名「帮助改进 XYCode Code」，说明文案明确不收集代码与对话内容。
 
 - [#729](https://github.com/Jerrylee2044/xy-code-app/pull/729) [`0f3ab08`](https://github.com/Jerrylee2044/xy-code-app/commit/0f3ab08c4b41e5ecdf3569c5e18a987b588c8f1f) - 修复侧边栏的按钮和列表文字容易被误选中的问题。
 
@@ -1043,7 +1043,7 @@
 
 - [#581](https://github.com/Jerrylee2044/xy-code-app/pull/581) [`a8bf96c`](https://github.com/Jerrylee2044/xy-code-app/commit/a8bf96c8ee7d0be9a9108aef047a8b0c8b41eea5) - 修复键盘聚焦图标按钮时不显示提示的问题。
 
-- [#649](https://github.com/Jerrylee2044/xy-code-app/pull/649) [`b86174c`](https://github.com/Jerrylee2044/xy-code-app/commit/b86174c7384716a015488f100f929bbae79e58f3) - 模型选择器和设置中的 Kimi 订阅供应商显示为“Kimi 订阅”，不再显示内部标识 managed:kimi-code。
+- [#649](https://github.com/Jerrylee2044/xy-code-app/pull/649) [`b86174c`](https://github.com/Jerrylee2044/xy-code-app/commit/b86174c7384716a015488f100f929bbae79e58f3) - 模型选择器和设置中的 XYCode 订阅供应商显示为“XYCode 订阅”，不再显示内部标识 managed:kimi-code。
 
 - [#581](https://github.com/Jerrylee2044/xy-code-app/pull/581) [`a8bf96c`](https://github.com/Jerrylee2044/xy-code-app/commit/a8bf96c8ee7d0be9a9108aef047a8b0c8b41eea5) - 修复菜单顶部无法操作、二次点击按钮重新打开及点击拖拽区域无法关闭的问题。
 
@@ -1318,9 +1318,9 @@
 
 ### Patch Changes
 
-- [#498](https://github.com/Jerrylee2044/xy-code-app/pull/498) [`6277463`](https://github.com/Jerrylee2044/xy-code-app/commit/6277463e85183d965aa6d96abc02ffa05bb4773e) - 内置 Kimi Code 更新至 main 最新 commit a23ff5635。
+- [#498](https://github.com/Jerrylee2044/xy-code-app/pull/498) [`6277463`](https://github.com/Jerrylee2044/xy-code-app/commit/6277463e85183d965aa6d96abc02ffa05bb4773e) - 内置 XYCode Code 更新至 main 最新 commit a23ff5635。
 
-- [#472](https://github.com/Jerrylee2044/xy-code-app/pull/472) [`60ff93f`](https://github.com/Jerrylee2044/xy-code-app/commit/60ff93f9cbcf125fa5181fe4c5481a181a10847b) - 升级内置 Kimi Code 到 0.39.1，修复权限模式在不同会话间互相影响、工作区较多时启动长时间卡在连接中等多项问题。
+- [#472](https://github.com/Jerrylee2044/xy-code-app/pull/472) [`60ff93f`](https://github.com/Jerrylee2044/xy-code-app/commit/60ff93f9cbcf125fa5181fe4c5481a181a10847b) - 升级内置 XYCode Code 到 0.39.1，修复权限模式在不同会话间互相影响、工作区较多时启动长时间卡在连接中等多项问题。
 
 - [#468](https://github.com/Jerrylee2044/xy-code-app/pull/468) [`02620fa`](https://github.com/Jerrylee2044/xy-code-app/commit/02620fa7772bc207bc3127996aa0b4db1ae0e4d3) - 修复自动压缩后新内容不显示（分隔线后一直「请求中…」）：压缩点之后的输出现在渲染在分隔线下方。
 
@@ -1402,9 +1402,9 @@
 
 - [#372](https://github.com/Jerrylee2044/xy-code-app/pull/372) [`2f13c07`](https://github.com/Jerrylee2044/xy-code-app/commit/2f13c07bb4683455fc158813dff8268bfb108db7) - 设置里的加油包余额一栏改为只显示余额，不再显示总额分母。
 
-- [#421](https://github.com/Jerrylee2044/xy-code-app/pull/421) [`10e8d2e`](https://github.com/Jerrylee2044/xy-code-app/commit/10e8d2e462a08dce0645f3f376bbbd2a66c9026d) - 升级内置 Kimi Code 到 0.39.0，支持实验性远程控制，并修复会话归档、中断会话恢复崩溃等多项问题。
+- [#421](https://github.com/Jerrylee2044/xy-code-app/pull/421) [`10e8d2e`](https://github.com/Jerrylee2044/xy-code-app/commit/10e8d2e462a08dce0645f3f376bbbd2a66c9026d) - 升级内置 XYCode Code 到 0.39.0，支持实验性远程控制，并修复会话归档、中断会话恢复崩溃等多项问题。
 
-- [#377](https://github.com/Jerrylee2044/xy-code-app/pull/377) [`f0448ec`](https://github.com/Jerrylee2044/xy-code-app/commit/f0448ec81559f53d913fda5ec6468bea3a6e8d58) - Kimi Code Canary 的更新改为应用内一键增量更新：只下载变化的部分（通常十几 MB），下完一键重启安装，不再需要手动下载安装包。
+- [#377](https://github.com/Jerrylee2044/xy-code-app/pull/377) [`f0448ec`](https://github.com/Jerrylee2044/xy-code-app/commit/f0448ec81559f53d913fda5ec6468bea3a6e8d58) - XYCode Code Canary 的更新改为应用内一键增量更新：只下载变化的部分（通常十几 MB），下完一键重启安装，不再需要手动下载安装包。
 
 - [#397](https://github.com/Jerrylee2044/xy-code-app/pull/397) [`1821f9a`](https://github.com/Jerrylee2044/xy-code-app/commit/1821f9ab4631ebcdfebccf2ec61ac5e5f97a49b1) - Canary 支持从正式版导入界面设置（置顶、外观等 localStorage 偏好），在 debug 菜单中使用。
 
@@ -1426,7 +1426,7 @@
 
 - [#419](https://github.com/Jerrylee2044/xy-code-app/pull/419) [`758f458`](https://github.com/Jerrylee2044/xy-code-app/commit/758f4587d10e28de8ac04678df8e379ca0f10387) - 暂时下线划词标注功能，选择文本不再弹出评论或添加到对话的气泡。
 
-- [#358](https://github.com/Jerrylee2044/xy-code-app/pull/358) [`dbba312`](https://github.com/Jerrylee2044/xy-code-app/commit/dbba312abdd394f8a9af82a140b39f2b52916c57) - 新增 Kimi Code Canary 内测版（黄色图标，与正式版并存安装），侧栏会提示有新的内测构建并可一键下载，设置页可手动检查更新或触发新构建，还可在其中直接预览任意 PR 或分支的界面。
+- [#358](https://github.com/Jerrylee2044/xy-code-app/pull/358) [`dbba312`](https://github.com/Jerrylee2044/xy-code-app/commit/dbba312abdd394f8a9af82a140b39f2b52916c57) - 新增 XYCode Code Canary 内测版（黄色图标，与正式版并存安装），侧栏会提示有新的内测构建并可一键下载，设置页可手动检查更新或触发新构建，还可在其中直接预览任意 PR 或分支的界面。
 
 - [#381](https://github.com/Jerrylee2044/xy-code-app/pull/381) [`13de9e3`](https://github.com/Jerrylee2044/xy-code-app/commit/13de9e3ecea6db31e4c8031cb49b78ff84e78a00) - 图片和视频也可以像文件一样直接拖进输入框变成附件发送，悬停可预览和全屏查看，还能实时看到上传进度。
 
@@ -1650,7 +1650,7 @@
 
 - [#219](https://github.com/Jerrylee2044/xy-code-app/pull/219) [`a7f0cc9`](https://github.com/Jerrylee2044/xy-code-app/commit/a7f0cc943c528bdf0067597767c8a15ac4221bc8) - 新增计划查看面板：点击工作栏的计划条目即可查看完整计划、评审结果与反馈。
 
-- [#217](https://github.com/Jerrylee2044/xy-code-app/pull/217) [`330ab27`](https://github.com/Jerrylee2044/xy-code-app/commit/330ab2725f9c33de4bcab2dc828bf4aa3e26fe68) - 设置新增「插件」页：内置能力（Kimi Computer Use、Kimi WebBridge）带实时安装进度；官方与第三方插件市场支持安装/更新、启用/禁用与移除；支持从 zip 链接、GitHub 仓库或本地路径直接安装自定义插件；本地装载的插件也会在「已安装」区单独展示。
+- [#217](https://github.com/Jerrylee2044/xy-code-app/pull/217) [`330ab27`](https://github.com/Jerrylee2044/xy-code-app/commit/330ab2725f9c33de4bcab2dc828bf4aa3e26fe68) - 设置新增「插件」页：内置能力（XYCode Computer Use、XYCode WebBridge）带实时安装进度；官方与第三方插件市场支持安装/更新、启用/禁用与移除；支持从 zip 链接、GitHub 仓库或本地路径直接安装自定义插件；本地装载的插件也会在「已安装」区单独展示。
 
 - [#217](https://github.com/Jerrylee2044/xy-code-app/pull/217) [`330ab27`](https://github.com/Jerrylee2044/xy-code-app/commit/330ab2725f9c33de4bcab2dc828bf4aa3e26fe68) - 修复插件设置页已安装的插件偶尔闪现"安装"按钮的问题。
 
@@ -1664,7 +1664,7 @@
 
 - [#227](https://github.com/Jerrylee2044/xy-code-app/pull/227) [`acc0738`](https://github.com/Jerrylee2044/xy-code-app/commit/acc07381f3a1d3947aa1b8e28701e708cd83b2c0) - 修复终端面板里输出的链接无法点击打开的问题。
 
-- [#223](https://github.com/Jerrylee2044/xy-code-app/pull/223) [`da12e2a`](https://github.com/Jerrylee2044/xy-code-app/commit/da12e2a9d69bd7e87b72537378ee03b7f0b1d699) - 修复请求服务器超时被误报为“无法连接到 Kimi 服务器”的问题。
+- [#223](https://github.com/Jerrylee2044/xy-code-app/pull/223) [`da12e2a`](https://github.com/Jerrylee2044/xy-code-app/commit/da12e2a9d69bd7e87b72537378ee03b7f0b1d699) - 修复请求服务器超时被误报为“无法连接到 XYCode 服务器”的问题。
 
 - [#209](https://github.com/Jerrylee2044/xy-code-app/pull/209) [`dda9935`](https://github.com/Jerrylee2044/xy-code-app/commit/dda9935db80963b380c2a7ec1e5bd6dac63cb62d) - 待办面板改为磨砂卡片样式，新增「当前进度」完成计数。
 
@@ -1836,7 +1836,7 @@
 
 - [#137](https://github.com/Jerrylee2044/xy-code-app/pull/137) [`d434457`](https://github.com/Jerrylee2044/xy-code-app/commit/d434457110402b5a24abd0bb905f5414ba4e6d35) - 修复子 Agent 详情中的操作卡顿、错误跳转、通知及运行状态显示问题。
 
-- [#136](https://github.com/Jerrylee2044/xy-code-app/pull/136) [`7feb33b`](https://github.com/Jerrylee2044/xy-code-app/commit/7feb33b6d4779f588019405697e34964508d0475) - 将托盘菜单入口更名为“打开 Kimi Code”。
+- [#136](https://github.com/Jerrylee2044/xy-code-app/pull/136) [`7feb33b`](https://github.com/Jerrylee2044/xy-code-app/commit/7feb33b6d4779f588019405697e34964508d0475) - 将托盘菜单入口更名为“打开 XYCode Code”。
 
 - [#127](https://github.com/Jerrylee2044/xy-code-app/pull/127) [`2a60c73`](https://github.com/Jerrylee2044/xy-code-app/commit/2a60c735485d900f7211a8d5a3466e71e0a5414c) - 历史会话中的计划现在会显示完整正文、评审状态、所选方案和反馈。
 
@@ -1872,7 +1872,7 @@
 
 - [#120](https://github.com/Jerrylee2044/xy-code-app/pull/120) [`15d9f7e`](https://github.com/Jerrylee2044/xy-code-app/commit/15d9f7ef526d7062434eac15390fc01930cccb7e) Thanks [@chengluyu](https://github.com/chengluyu)! - 收紧输入框「权限」与「模式」按钮及下拉菜单的文字排版：按钮与选项名称字号调小，菜单描述字重减轻、行高收紧。
 
-- [#125](https://github.com/Jerrylee2044/xy-code-app/pull/125) [`e64c302`](https://github.com/Jerrylee2044/xy-code-app/commit/e64c3027328bf62f25d79caff5c9620847b6bfb8) Thanks [@liruifengv](https://github.com/liruifengv)! - 助手自我介绍改为 Kimi Code 桌面端身份，回复排版指引适配桌面聊天界面。
+- [#125](https://github.com/Jerrylee2044/xy-code-app/pull/125) [`e64c302`](https://github.com/Jerrylee2044/xy-code-app/commit/e64c3027328bf62f25d79caff5c9620847b6bfb8) Thanks [@liruifengv](https://github.com/liruifengv)! - 助手自我介绍改为 XYCode Code 桌面端身份，回复排版指引适配桌面聊天界面。
 
 - [#118](https://github.com/Jerrylee2044/xy-code-app/pull/118) [`fab5444`](https://github.com/Jerrylee2044/xy-code-app/commit/fab54442863fe3de96875ebe730a2fe2b0d02481) Thanks [@liruifengv](https://github.com/liruifengv)! - 「帮助」菜单新增「性能录制」。
 
@@ -1906,7 +1906,7 @@
 
 - [#120](https://github.com/Jerrylee2044/xy-code-app/pull/120) [`15d9f7e`](https://github.com/Jerrylee2044/xy-code-app/commit/15d9f7ef526d7062434eac15390fc01930cccb7e) Thanks [@chengluyu](https://github.com/chengluyu)! - 权限模式增加专属图标，逐条确认、自动通过、完全自主在输入框工具栏和下拉菜单中都有对应图标。
 
-- [#115](https://github.com/Jerrylee2044/xy-code-app/pull/115) [`f1179ac`](https://github.com/Jerrylee2044/xy-code-app/commit/f1179acec210d38c1e9d243c98d1ebcba29dc3e5) Thanks [@liruifengv](https://github.com/liruifengv)! - 移除桌面宠物「小蓝」（View 菜单里的 Kimi Pet 开关与桌面浮窗）。
+- [#115](https://github.com/Jerrylee2044/xy-code-app/pull/115) [`f1179ac`](https://github.com/Jerrylee2044/xy-code-app/commit/f1179acec210d38c1e9d243c98d1ebcba29dc3e5) Thanks [@liruifengv](https://github.com/liruifengv)! - 移除桌面宠物「小蓝」（View 菜单里的 XYCode Pet 开关与桌面浮窗）。
 
 - [#124](https://github.com/Jerrylee2044/xy-code-app/pull/124) [`6e6b539`](https://github.com/Jerrylee2044/xy-code-app/commit/6e6b5391ffb4c6d3016eb861a99171c5d8ab8908) Thanks [@chengluyu](https://github.com/chengluyu)! - 添加附件、置顶和取消置顶按钮恢复旧版图标样式。
 
@@ -1938,13 +1938,13 @@
 
 ### Patch Changes
 
-- [#90](https://github.com/Jerrylee2044/xy-code-app/pull/90) [`43624a3`](https://github.com/Jerrylee2044/xy-code-app/commit/43624a3ea1dea64ce2b732fe5ae0dba22112799a) Thanks [@chengluyu](https://github.com/chengluyu)! - 新建文件夹按钮的图标换成 Kimi 动画版：悬停时加号旋转跳动一次。
+- [#90](https://github.com/Jerrylee2044/xy-code-app/pull/90) [`43624a3`](https://github.com/Jerrylee2044/xy-code-app/commit/43624a3ea1dea64ce2b732fe5ae0dba22112799a) Thanks [@chengluyu](https://github.com/chengluyu)! - 新建文件夹按钮的图标换成 XYCode 动画版：悬停时加号旋转跳动一次。
 
 - [#90](https://github.com/Jerrylee2044/xy-code-app/pull/90) [`43624a3`](https://github.com/Jerrylee2044/xy-code-app/commit/43624a3ea1dea64ce2b732fe5ae0dba22112799a) Thanks [@chengluyu](https://github.com/chengluyu)! - 新建聊天图标换上悬停动画版本：鼠标移入时加号会旋转跳动一次（侧栏与折叠态快捷按钮均生效）。
 
 - [#92](https://github.com/Jerrylee2044/xy-code-app/pull/92) [`4de4c9c`](https://github.com/Jerrylee2044/xy-code-app/commit/4de4c9c0ffe3f46f4dd9859216e66c0851026428) Thanks [@chengluyu](https://github.com/chengluyu)! - 设置里新增应用图标选项，程序坞图标可固定为浅色、深色或跟随系统自动切换。
 
-- [#90](https://github.com/Jerrylee2044/xy-code-app/pull/90) [`43624a3`](https://github.com/Jerrylee2044/xy-code-app/commit/43624a3ea1dea64ce2b732fe5ae0dba22112799a) Thanks [@chengluyu](https://github.com/chengluyu)! - 归档图标换新为 Kimi 设计系统图标。
+- [#90](https://github.com/Jerrylee2044/xy-code-app/pull/90) [`43624a3`](https://github.com/Jerrylee2044/xy-code-app/commit/43624a3ea1dea64ce2b732fe5ae0dba22112799a) Thanks [@chengluyu](https://github.com/chengluyu)! - 归档图标换新为 XYCode 设计系统图标。
 
 - [#105](https://github.com/Jerrylee2044/xy-code-app/pull/105) [`a9d175f`](https://github.com/Jerrylee2044/xy-code-app/commit/a9d175fd117eba180bd71217b3a9abe71e4efc5b) Thanks [@chengluyu](https://github.com/chengluyu)! - 会话菜单里的「归档」不再使用红色警示样式，避免误以为归档会删除会话。
 
@@ -1984,13 +1984,13 @@
 
 - [#105](https://github.com/Jerrylee2044/xy-code-app/pull/105) [`a9d175f`](https://github.com/Jerrylee2044/xy-code-app/commit/a9d175fd117eba180bd71217b3a9abe71e4efc5b) Thanks [@chengluyu](https://github.com/chengluyu)! - 修复斜杠菜单中 /goal 命令的描述只显示「resume」的问题，现在会展示完整的用法说明。
 
-- [#90](https://github.com/Jerrylee2044/xy-code-app/pull/90) [`43624a3`](https://github.com/Jerrylee2044/xy-code-app/commit/43624a3ea1dea64ce2b732fe5ae0dba22112799a) Thanks [@chengluyu](https://github.com/chengluyu)! - Goal 目标图标换新为 Kimi 设计系统的准星图标。
+- [#90](https://github.com/Jerrylee2044/xy-code-app/pull/90) [`43624a3`](https://github.com/Jerrylee2044/xy-code-app/commit/43624a3ea1dea64ce2b732fe5ae0dba22112799a) Thanks [@chengluyu](https://github.com/chengluyu)! - Goal 目标图标换新为 XYCode 设计系统的准星图标。
 
-- [#90](https://github.com/Jerrylee2044/xy-code-app/pull/90) [`43624a3`](https://github.com/Jerrylee2044/xy-code-app/commit/43624a3ea1dea64ce2b732fe5ae0dba22112799a) Thanks [@chengluyu](https://github.com/chengluyu)! - 拖拽把手图标换新为 Kimi 设计系统图标。
+- [#90](https://github.com/Jerrylee2044/xy-code-app/pull/90) [`43624a3`](https://github.com/Jerrylee2044/xy-code-app/commit/43624a3ea1dea64ce2b732fe5ae0dba22112799a) Thanks [@chengluyu](https://github.com/chengluyu)! - 拖拽把手图标换新为 XYCode 设计系统图标。
 
 - [#84](https://github.com/Jerrylee2044/xy-code-app/pull/84) [`add8d70`](https://github.com/Jerrylee2044/xy-code-app/commit/add8d70410354d29826d666e5eee52cb77031f60) Thanks [@chengluyu](https://github.com/chengluyu)! - 更多组件的悬停反馈统一为模式自适应洗色：下拉选择器选项、设置导航与字号步进、归档列表、按钮与 Pill、移动端列表项等，暗色下悬停不再压暗。
 
-- [#90](https://github.com/Jerrylee2044/xy-code-app/pull/90) [`43624a3`](https://github.com/Jerrylee2044/xy-code-app/commit/43624a3ea1dea64ce2b732fe5ae0dba22112799a) Thanks [@chengluyu](https://github.com/chengluyu)! - 界面图标大面积换新为 Kimi 设计系统图标：动作、箭头、文件、状态、置顶、侧栏开关等 40 余处视觉风格统一。
+- [#90](https://github.com/Jerrylee2044/xy-code-app/pull/90) [`43624a3`](https://github.com/Jerrylee2044/xy-code-app/commit/43624a3ea1dea64ce2b732fe5ae0dba22112799a) Thanks [@chengluyu](https://github.com/chengluyu)! - 界面图标大面积换新为 XYCode 设计系统图标：动作、箭头、文件、状态、置顶、侧栏开关等 40 余处视觉风格统一。
 
 - [#91](https://github.com/Jerrylee2044/xy-code-app/pull/91) [`17ef185`](https://github.com/Jerrylee2044/xy-code-app/commit/17ef185e03c5809e0ab600f15c462fcde3de20c3) Thanks [@OwenXu27](https://github.com/OwenXu27)! - 界面配色切换为 kimi.com 线上配色，状态颜色保持原有配色以保证文字对比度。
 
@@ -2008,7 +2008,7 @@
 
 - [#105](https://github.com/Jerrylee2044/xy-code-app/pull/105) [`a9d175f`](https://github.com/Jerrylee2044/xy-code-app/commit/a9d175fd117eba180bd71217b3a9abe71e4efc5b) Thanks [@chengluyu](https://github.com/chengluyu)! - 统一各界面权限模式的顺序为「逐条确认 → 自动通过 → 完全自主」，颜色警示也随之统一：完全自主始终是最高的红色警示级别。
 
-- [#90](https://github.com/Jerrylee2044/xy-code-app/pull/90) [`43624a3`](https://github.com/Jerrylee2044/xy-code-app/commit/43624a3ea1dea64ce2b732fe5ae0dba22112799a) Thanks [@chengluyu](https://github.com/chengluyu)! - 播放 / 暂停图标换新为 Kimi 设计系统图标（修复暂停图标发灰的问题）。
+- [#90](https://github.com/Jerrylee2044/xy-code-app/pull/90) [`43624a3`](https://github.com/Jerrylee2044/xy-code-app/commit/43624a3ea1dea64ce2b732fe5ae0dba22112799a) Thanks [@chengluyu](https://github.com/chengluyu)! - 播放 / 暂停图标换新为 XYCode 设计系统图标（修复暂停图标发灰的问题）。
 
 - [#84](https://github.com/Jerrylee2044/xy-code-app/pull/84) [`add8d70`](https://github.com/Jerrylee2044/xy-code-app/commit/add8d70410354d29826d666e5eee52cb77031f60) Thanks [@chengluyu](https://github.com/chengluyu)! - 修复发送按钮悬停没有过渡动画的问题。
 
@@ -2026,7 +2026,7 @@
 
 - [#97](https://github.com/Jerrylee2044/xy-code-app/pull/97) [`a818544`](https://github.com/Jerrylee2044/xy-code-app/commit/a818544df0453a8a935c1fa033eaa35ea07000bc) Thanks [@wbxl2000](https://github.com/wbxl2000)! - 支持为会话设置 Emoji 图标（选择器可搜索、显示最近使用），在会话选项菜单选择「设置 Emoji…」或点击标题前的 Emoji 即可使用。
 
-- [#90](https://github.com/Jerrylee2044/xy-code-app/pull/90) [`43624a3`](https://github.com/Jerrylee2044/xy-code-app/commit/43624a3ea1dea64ce2b732fe5ae0dba22112799a) Thanks [@chengluyu](https://github.com/chengluyu)! - 设置导航的 Advanced 图标换为 Kimi 显微镜图标。
+- [#90](https://github.com/Jerrylee2044/xy-code-app/pull/90) [`43624a3`](https://github.com/Jerrylee2044/xy-code-app/commit/43624a3ea1dea64ce2b732fe5ae0dba22112799a) Thanks [@chengluyu](https://github.com/chengluyu)! - 设置导航的 Advanced 图标换为 XYCode 显微镜图标。
 
 - [#84](https://github.com/Jerrylee2044/xy-code-app/pull/84) [`add8d70`](https://github.com/Jerrylee2044/xy-code-app/commit/add8d70410354d29826d666e5eee52cb77031f60) Thanks [@chengluyu](https://github.com/chengluyu)! - 设置导航中的「Keyboard Shortcuts」更名为「Hotkeys」（中文为「快捷键」），标签不再折行。
 
@@ -2034,11 +2034,11 @@
 
 - [#103](https://github.com/Jerrylee2044/xy-code-app/pull/103) [`2529693`](https://github.com/Jerrylee2044/xy-code-app/commit/25296933069fce9d3f508bbeffd027bdbdcd2ec4) Thanks [@chengluyu](https://github.com/chengluyu)! - 侧边栏「新建会话」和「搜索」的快捷键提示改为鼠标悬停时才显示。
 
-- [#90](https://github.com/Jerrylee2044/xy-code-app/pull/90) [`43624a3`](https://github.com/Jerrylee2044/xy-code-app/commit/43624a3ea1dea64ce2b732fe5ae0dba22112799a) Thanks [@chengluyu](https://github.com/chengluyu)! - 侧栏开关换上 Kimi 左侧栏图标：悬停时箭头飞入并停留在图标中，不再按开合状态切换图形。
+- [#90](https://github.com/Jerrylee2044/xy-code-app/pull/90) [`43624a3`](https://github.com/Jerrylee2044/xy-code-app/commit/43624a3ea1dea64ce2b732fe5ae0dba22112799a) Thanks [@chengluyu](https://github.com/chengluyu)! - 侧栏开关换上 XYCode 左侧栏图标：悬停时箭头飞入并停留在图标中，不再按开合状态切换图形。
 
 - [#106](https://github.com/Jerrylee2044/xy-code-app/pull/106) [`aec4ef0`](https://github.com/Jerrylee2044/xy-code-app/commit/aec4ef0e9f9a5f4daf9154bb44b410ec49f66db8) Thanks [@chengluyu](https://github.com/chengluyu)! - 停止输出按钮改用中性灰底色并去掉红色边框。
 
-- [#90](https://github.com/Jerrylee2044/xy-code-app/pull/90) [`43624a3`](https://github.com/Jerrylee2044/xy-code-app/commit/43624a3ea1dea64ce2b732fe5ae0dba22112799a) Thanks [@chengluyu](https://github.com/chengluyu)! - Swarm 模式及子任务工具调用的图标换为 Kimi 任务网络图标。
+- [#90](https://github.com/Jerrylee2044/xy-code-app/pull/90) [`43624a3`](https://github.com/Jerrylee2044/xy-code-app/commit/43624a3ea1dea64ce2b732fe5ae0dba22112799a) Thanks [@chengluyu](https://github.com/chengluyu)! - Swarm 模式及子任务工具调用的图标换为 XYCode 任务网络图标。
 
 - [#94](https://github.com/Jerrylee2044/xy-code-app/pull/94) [`e445851`](https://github.com/Jerrylee2044/xy-code-app/commit/e4458519a63f5fb0ddb35948b3be9a555830a87b) Thanks [@wbxl2000](https://github.com/wbxl2000)! - 后台任务完成、失败或超时时，对话里会显示对应的通知卡片，可展开查看详情和输出文件路径。
 
@@ -2078,7 +2078,7 @@
 
 - [#77](https://github.com/Jerrylee2044/xy-code-app/pull/77) [`a24ac7b`](https://github.com/Jerrylee2044/xy-code-app/commit/a24ac7b644498b0becca002b881c525feda4e134) Thanks [@liruifengv](https://github.com/liruifengv)! - 计划、审批与提问卡片的视觉更收敛：圆角与阴影减小，提问选项的勾选标记改为与首行文字对齐，卡片操作按钮统一靠左，多步提问的「返回」更名为「上一题」，问题前的分类标签不再显示。计划内容滚动时，顶部会出现柔和的阴影分隔。
 
-- [#76](https://github.com/Jerrylee2044/xy-code-app/pull/76) [`14c197a`](https://github.com/Jerrylee2044/xy-code-app/commit/14c197ae20b32331e216b9a2876b0a699e5837d1) Thanks [@liruifengv](https://github.com/liruifengv)! - 桌面端窗口标题保持静态 Kimi Code，避免运行中的 spinner 符号进入 Dock 菜单。
+- [#76](https://github.com/Jerrylee2044/xy-code-app/pull/76) [`14c197a`](https://github.com/Jerrylee2044/xy-code-app/commit/14c197ae20b32331e216b9a2876b0a699e5837d1) Thanks [@liruifengv](https://github.com/liruifengv)! - 桌面端窗口标题保持静态 XYCode Code，避免运行中的 spinner 符号进入 Dock 菜单。
 
 - [#79](https://github.com/Jerrylee2044/xy-code-app/pull/79) [`e8024fb`](https://github.com/Jerrylee2044/xy-code-app/commit/e8024fb5f14b36f5dc9a1ff9e359c53df9bf6239) Thanks [@chengluyu](https://github.com/chengluyu)! - 拖拽面板宽度到极限时，光标会变为仅剩可拖方向的样式，提示更明确。
 
@@ -2098,11 +2098,11 @@
 
 - [#72](https://github.com/Jerrylee2044/xy-code-app/pull/72) [`bae2c0a`](https://github.com/Jerrylee2044/xy-code-app/commit/bae2c0ae9011d5b9bfb4f4df609cda7a7818914b) Thanks [@liruifengv](https://github.com/liruifengv)! - 修复首次启动引导在开发环境反复弹出的问题：引导完成状态改为主进程持久化存储，开发版与正式版共享，不再受 dev 端口变化影响。
 
-- [#76](https://github.com/Jerrylee2044/xy-code-app/pull/76) [`14c197a`](https://github.com/Jerrylee2044/xy-code-app/commit/14c197ae20b32331e216b9a2876b0a699e5837d1) Thanks [@liruifengv](https://github.com/liruifengv)! - 统一 onboarding 欢迎页品牌文案大小写为 Kimi Code。
+- [#76](https://github.com/Jerrylee2044/xy-code-app/pull/76) [`14c197a`](https://github.com/Jerrylee2044/xy-code-app/commit/14c197ae20b32331e216b9a2876b0a699e5837d1) Thanks [@liruifengv](https://github.com/liruifengv)! - 统一 onboarding 欢迎页品牌文案大小写为 XYCode Code。
 
-- [#72](https://github.com/Jerrylee2044/xy-code-app/pull/72) [`bae2c0a`](https://github.com/Jerrylee2044/xy-code-app/commit/bae2c0ae9011d5b9bfb4f4df609cda7a7818914b) Thanks [@liruifengv](https://github.com/liruifengv)! - 重做首次启动引导：语言与外观偏好、Kimi 账号登录合并为两步向导，未登录不再拦截主界面，之后可在设置中随时登录。
+- [#72](https://github.com/Jerrylee2044/xy-code-app/pull/72) [`bae2c0a`](https://github.com/Jerrylee2044/xy-code-app/commit/bae2c0ae9011d5b9bfb4f4df609cda7a7818914b) Thanks [@liruifengv](https://github.com/liruifengv)! - 重做首次启动引导：语言与外观偏好、XYCode 账号登录合并为两步向导，未登录不再拦截主界面，之后可在设置中随时登录。
 
-- [#72](https://github.com/Jerrylee2044/xy-code-app/pull/72) [`bae2c0a`](https://github.com/Jerrylee2044/xy-code-app/commit/bae2c0ae9011d5b9bfb4f4df609cda7a7818914b) Thanks [@liruifengv](https://github.com/liruifengv)! - 设置页的账户区新增「套餐用量」，登录 Kimi 账号后可查看额度使用情况和加油包余额。
+- [#72](https://github.com/Jerrylee2044/xy-code-app/pull/72) [`bae2c0a`](https://github.com/Jerrylee2044/xy-code-app/commit/bae2c0ae9011d5b9bfb4f4df609cda7a7818914b) Thanks [@liruifengv](https://github.com/liruifengv)! - 设置页的账户区新增「套餐用量」，登录 XYCode 账号后可查看额度使用情况和加油包余额。
 
 - [#81](https://github.com/Jerrylee2044/xy-code-app/pull/81) [`fcbb4e8`](https://github.com/Jerrylee2044/xy-code-app/commit/fcbb4e83eba32e96ce7bc30c8062887f8be6ef02) Thanks [@liruifengv](https://github.com/liruifengv)! - 发送消息时附带的视频现在会直接以视频形式传给模型，内容理解更准确。
 
@@ -2128,7 +2128,7 @@
 
 - [#66](https://github.com/Jerrylee2044/xy-code-app/pull/66) [`261cd20`](https://github.com/Jerrylee2044/xy-code-app/commit/261cd203b608f72091a507f38811cd88356d3ab0) Thanks [@liruifengv](https://github.com/liruifengv)! - 设置里的三个通知开关合并为一个「系统通知」总开关（默认开启），「提示音」开关改为控制通知是否随附系统提示音。
 
-- [#71](https://github.com/Jerrylee2044/xy-code-app/pull/71) [`eb28f92`](https://github.com/Jerrylee2044/xy-code-app/commit/eb28f92b714dacbeecae9e31fff173f999cb0f53) Thanks [@liruifengv](https://github.com/liruifengv)! - 修复桌面宠物更新后默认开启的问题，现在默认保持隐藏，可从菜单 View → Kimi Pet 手动开启。
+- [#71](https://github.com/Jerrylee2044/xy-code-app/pull/71) [`eb28f92`](https://github.com/Jerrylee2044/xy-code-app/commit/eb28f92b714dacbeecae9e31fff173f999cb0f53) Thanks [@liruifengv](https://github.com/liruifengv)! - 修复桌面宠物更新后默认开启的问题，现在默认保持隐藏，可从菜单 View → XYCode Pet 手动开启。
 
 - [#64](https://github.com/Jerrylee2044/xy-code-app/pull/64) [`c2d2470`](https://github.com/Jerrylee2044/xy-code-app/commit/c2d2470e97116013ba44015aad34451464f53118) Thanks [@chengluyu](https://github.com/chengluyu)! - 支持置顶会话：悬停会话行点图钉按钮、从会话菜单置顶，或直接把会话拖进侧栏顶部「置顶」区，拖回原工作区即可取消置顶。置顶区内可拖拽调整顺序，悬停可查看会话所属的工作区和路径。
 
@@ -2158,11 +2158,11 @@
 
 - [#62](https://github.com/Jerrylee2044/xy-code-app/pull/62) [`946c196`](https://github.com/Jerrylee2044/xy-code-app/commit/946c1968c9d9c8d4a1eb33ea0d3ee233025819dd) Thanks [@liruifengv](https://github.com/liruifengv)! - 系统菜单新增「文件」菜单:新建会话(⌘N)可直接使用,新建窗口(⇧⌘N)、打开文件夹…(⌘O)先行展示(功能后续接入),「关闭窗口」(⌘W)移至该菜单。
 
-- [#62](https://github.com/Jerrylee2044/xy-code-app/pull/62) [`946c196`](https://github.com/Jerrylee2044/xy-code-app/commit/946c1968c9d9c8d4a1eb33ea0d3ee233025819dd) Thanks [@liruifengv](https://github.com/liruifengv)! - 修复系统菜单中「关于」「退出」等菜单项显示为内部包名 kimi-code-app 的问题,现在正确显示 Kimi Code。
+- [#62](https://github.com/Jerrylee2044/xy-code-app/pull/62) [`946c196`](https://github.com/Jerrylee2044/xy-code-app/commit/946c1968c9d9c8d4a1eb33ea0d3ee233025819dd) Thanks [@liruifengv](https://github.com/liruifengv)! - 修复系统菜单中「关于」「退出」等菜单项显示为内部包名 kimi-code-app 的问题,现在正确显示 XYCode Code。
 
 - [#58](https://github.com/Jerrylee2044/xy-code-app/pull/58) [`a3c0f09`](https://github.com/Jerrylee2044/xy-code-app/commit/a3c0f097dbeca0ad8c075e84357d412949e24621) Thanks [@liruifengv](https://github.com/liruifengv)! - 修复多个输入框在中文输入法下按回车确认候选词会直接提交的问题，涉及会话与工作空间重命名、会话搜索、提问与审批回复、模型选择和添加工作空间。
 
-- [#62](https://github.com/Jerrylee2044/xy-code-app/pull/62) [`946c196`](https://github.com/Jerrylee2044/xy-code-app/commit/946c1968c9d9c8d4a1eb33ea0d3ee233025819dd) Thanks [@liruifengv](https://github.com/liruifengv)! - 系统菜单新增「帮助」菜单,可直接打开 Kimi Code 文档和控制台(网页)。
+- [#62](https://github.com/Jerrylee2044/xy-code-app/pull/62) [`946c196`](https://github.com/Jerrylee2044/xy-code-app/commit/946c1968c9d9c8d4a1eb33ea0d3ee233025819dd) Thanks [@liruifengv](https://github.com/liruifengv)! - 系统菜单新增「帮助」菜单,可直接打开 XYCode Code 文档和控制台(网页)。
 
 - [#63](https://github.com/Jerrylee2044/xy-code-app/pull/63) [`aeebb44`](https://github.com/Jerrylee2044/xy-code-app/commit/aeebb44c913f8684238a6696ca9f8aff3e329dc3) Thanks [@liruifengv](https://github.com/liruifengv)! - 新建工作区后，侧边栏会以选中底色标出该工作区行；切换会话或发出第一条消息后恢复。
 
@@ -2196,7 +2196,7 @@
 
 - [#42](https://github.com/Jerrylee2044/xy-code-app/pull/42) [`177c68c`](https://github.com/Jerrylee2044/xy-code-app/commit/177c68c90effc14aa13d8c4462c6c4fdc2058f55) Thanks [@liruifengv](https://github.com/liruifengv)! - 修复发送首条消息进入消息流、以及切换到其它会话后，输入框不会自动聚焦的问题。
 
-- [#41](https://github.com/Jerrylee2044/xy-code-app/pull/41) [`7d7365d`](https://github.com/Jerrylee2044/xy-code-app/commit/7d7365dd439577b6dbf380e7df40673c08e4dd05) Thanks [@liruifengv](https://github.com/liruifengv)! - 窗口标题与应用内各处的品牌名统一为「Kimi Code」。
+- [#41](https://github.com/Jerrylee2044/xy-code-app/pull/41) [`7d7365d`](https://github.com/Jerrylee2044/xy-code-app/commit/7d7365dd439577b6dbf380e7df40673c08e4dd05) Thanks [@liruifengv](https://github.com/liruifengv)! - 窗口标题与应用内各处的品牌名统一为「XYCode Code」。
 
 - [#46](https://github.com/Jerrylee2044/xy-code-app/pull/46) [`7ac176f`](https://github.com/Jerrylee2044/xy-code-app/commit/7ac176f9a9ff71821b637d23e53e932874db63bc) Thanks [@liruifengv](https://github.com/liruifengv)! - 修复设置里服务端版本错误显示为应用版本的问题，现在正确显示内嵌核心引擎的版本。
 
@@ -2206,7 +2206,7 @@
 
 - [#40](https://github.com/Jerrylee2044/xy-code-app/pull/40) [`a2c4ed8`](https://github.com/Jerrylee2044/xy-code-app/commit/a2c4ed86225bd3bdcf5706f21e7a6dc337bd73ba) Thanks [@wbxl2000](https://github.com/wbxl2000)! - 修复进行中的摘要会把还在运行的工具提前计入「已完成」统计的问题。
 
-- [#47](https://github.com/Jerrylee2044/xy-code-app/pull/47) [`e48bbf5`](https://github.com/Jerrylee2044/xy-code-app/commit/e48bbf5e01f2e1fb6e3d35bd11c7c5267a9ef3b3) Thanks [@liruifengv](https://github.com/liruifengv)! - 使用 API Key 接入 Kimi 编程模型时，会自动获取最新的模型列表。
+- [#47](https://github.com/Jerrylee2044/xy-code-app/pull/47) [`e48bbf5`](https://github.com/Jerrylee2044/xy-code-app/commit/e48bbf5e01f2e1fb6e3d35bd11c7c5267a9ef3b3) Thanks [@liruifengv](https://github.com/liruifengv)! - 使用 API Key 接入 XYCode 编程模型时，会自动获取最新的模型列表。
 
 - [#47](https://github.com/Jerrylee2044/xy-code-app/pull/47) [`e48bbf5`](https://github.com/Jerrylee2044/xy-code-app/commit/e48bbf5e01f2e1fb6e3d35bd11c7c5267a9ef3b3) Thanks [@liruifengv](https://github.com/liruifengv)! - 模型选择菜单新增提示：切换模型或思考强度会使已有的提示词缓存失效，建议新建对话以避免额外 token 消耗。
 
@@ -2292,7 +2292,7 @@
 
 - [#12](https://github.com/Jerrylee2044/xy-code-app/pull/12) [`e683222`](https://github.com/Jerrylee2044/xy-code-app/commit/e68322298ef432825c899a4e1d8b6fffd4855f2b) Thanks [@liruifengv](https://github.com/liruifengv)! - 修复同一文件夹因路径写法不同（大小写、斜杠差异）而重复显示为多个工作空间的问题。
 
-- [#8](https://github.com/Jerrylee2044/xy-code-app/pull/8) [`7eb005f`](https://github.com/Jerrylee2044/xy-code-app/commit/7eb005fed49a18bf26262defb78160c5c60e66b2) Thanks [@liruifengv](https://github.com/liruifengv)! - 新建对话的空页面现在会展示 Kimi 复古电脑动画，并随明暗主题自动变色。
+- [#8](https://github.com/Jerrylee2044/xy-code-app/pull/8) [`7eb005f`](https://github.com/Jerrylee2044/xy-code-app/commit/7eb005fed49a18bf26262defb78160c5c60e66b2) Thanks [@liruifengv](https://github.com/liruifengv)! - 新建对话的空页面现在会展示 XYCode 复古电脑动画，并随明暗主题自动变色。
 
 - [#14](https://github.com/Jerrylee2044/xy-code-app/pull/14) [`62609d2`](https://github.com/Jerrylee2044/xy-code-app/commit/62609d214afc05472ae51d8e7863db846e73e196) Thanks [@liruifengv](https://github.com/liruifengv)! - 修复新建会话等待页顶部无法拖拽窗口的问题。
 

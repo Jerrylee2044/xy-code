@@ -17,13 +17,13 @@ describe('track', () => {
   });
 
   it('is a silent no-op when the bridge predates the track method', () => {
-    globalRef.window = { kimiDesktop: {} };
+    globalRef.window = { xyCodeDesktop: {} };
     expect(() => track('update_prompt_shown', {})).not.toThrow();
   });
 
   it('forwards the event and properties to the bridge verbatim', () => {
     const spy = vi.fn();
-    globalRef.window = { kimiDesktop: { track: spy } };
+    globalRef.window = { xyCodeDesktop: { track: spy } };
     track('update_prompt_action', { action: 'skip', version: '1.2.3' });
     expect(spy).toHaveBeenCalledTimes(1);
     expect(spy).toHaveBeenCalledWith('update_prompt_action', { action: 'skip', version: '1.2.3' });
@@ -31,14 +31,14 @@ describe('track', () => {
 
   it('forwards an empty properties bag verbatim', () => {
     const spy = vi.fn();
-    globalRef.window = { kimiDesktop: { track: spy } };
+    globalRef.window = { xyCodeDesktop: { track: spy } };
     track('update_prompt_shown', {});
     expect(spy).toHaveBeenCalledWith('update_prompt_shown', {});
   });
 
   it('swallows bridge errors instead of letting them break the UI', () => {
     globalRef.window = {
-      kimiDesktop: {
+      xyCodeDesktop: {
         track: () => {
           throw new Error('ipc gone');
         },

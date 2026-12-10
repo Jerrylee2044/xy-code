@@ -4,7 +4,7 @@ import type { ChatTurn } from '@xy-code/app-core/client';
 import { isDaemonApiError, KIMI_AUTH_REJECTED_CODE, KIMI_AUTH_REQUIRED_CODE, type CreateFeedbackInput } from '@xy-code/app-core/api';
 import { isDesktop } from '@xy-code/app-core/lib';
 import { FEEDBACK_FORM_CONFIG_NAME, feedbackFormSchema, type FeedbackForm } from '@xy-code/kap-server/protocol/feedback-reasons';
-import { getKimiWebApi } from '../api';
+import { getXYCodeWebApi } from '../api';
 import { showFeedbackError, showFeedbackReceipt, type FeedbackAttachment } from '../lib/feedbackReceipt';
 import { classifyFeedbackClientError } from '../lib/feedbackTelemetry';
 import { track } from '../lib/track';
@@ -278,7 +278,7 @@ export function useDesktopFeedback(deps: {
       host_kind: session === undefined ? ('none' as const) : host === undefined ? ('local' as const) : ('ssh' as const),
     });
     try {
-      const { feedback_id: id } = await getKimiWebApi().createFeedback({
+      const { feedback_id: id } = await getXYCodeWebApi().createFeedback({
         ...input,
         client: isDesktop ? 'desktop' : 'web',
         upload_session: uploadSession,
@@ -291,7 +291,7 @@ export function useDesktopFeedback(deps: {
       const authorizeSession = session === undefined || host === undefined ? undefined : async () => {
         if (!requireLogin(session.sessionId)) return;
         const hostSignal = accountFor(host).controller.signal;
-        const userId = submitter ?? deps.accountId() ?? await getKimiWebApi().getUserInfo().then(info =>
+        const userId = submitter ?? deps.accountId() ?? await getXYCodeWebApi().getUserInfo().then(info =>
           info.kind === 'ok' ? info.userInfo.userId : undefined);
         if (userId !== undefined && userId === await deps.hostUserId(host)) return hostSignal;
       };
@@ -350,7 +350,7 @@ export function useDesktopFeedback(deps: {
     }
     turnStates.set(key, { kind: 'saving', rating: previous?.rating ?? rating });
     try {
-      const api = getKimiWebApi();
+      const api = getXYCodeWebApi();
       if (previous !== undefined) {
         const cancellingId = previous.feedbackId;
         if (host !== undefined && !await ownsExistingRating(account, host)) {
@@ -430,7 +430,7 @@ export function useDesktopFeedback(deps: {
         track('feedback_submit_result', { ...base(), outcome: 'aborted', error_class: 'aborted' });
         return;
       }
-      await getKimiWebApi().updateFeedback(record.feedbackId, {
+      await getXYCodeWebApi().updateFeedback(record.feedbackId, {
         kind: 'details',
         reasons: details.reasons,
         content: details.content.trim() || undefined,

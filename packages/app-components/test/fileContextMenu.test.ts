@@ -17,7 +17,7 @@ vi.mock('@xy-code/app-client/composables', () => ({
   useDeviceFs: () => ({ getFsHome: workspaceLocation.getFsHome }),
 }));
 
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { OpenInServiceKey, OpenWithDefaultAppKey, RevealInFolderKey, type OpenInService } from '@xy-code/app-client/contracts';
 import FileContextMenuHost from '../src/chat/FileContextMenuHost.vue';
 import {
@@ -79,7 +79,7 @@ function mountHost(
   openInService?: OpenInService,
 ): void {
   app = createApp({ render: () => h(FileContextMenuHost) });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   if (reveal !== undefined) app.provide(RevealInFolderKey, reveal);
   if (openWithDefaultApp !== undefined) app.provide(OpenWithDefaultAppKey, openWithDefaultApp);
   if (openInService !== undefined) app.provide(OpenInServiceKey, openInService);

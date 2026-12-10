@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 
 describe('Composer command argument hint for assistive technology', () => {
   it.each([
@@ -8,7 +8,7 @@ describe('Composer command argument hint for assistive technology', () => {
     ['en', 'commands.compact.argHint', 'Type [instructions] after /compact'],
     ['zh', 'commands.compact.argHint', '在 /compact 后输入[说明]'],
   ] as const)('reads the %s hint %s as a sentence', (locale, hintKey, expected) => {
-    const { t } = createKimiI18n({ locale }).global;
+    const { t } = createXYCodeI18n({ locale }).global;
     const command = hintKey === 'commands.btw.argHint' ? '/btw' : '/compact';
     expect(t('composer.commandArgumentHint', { command, argument: t(hintKey) })).toBe(expected);
   });

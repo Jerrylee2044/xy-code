@@ -20,8 +20,8 @@ function submit(): void {
   submitting.value = true;
   setCredential(value);
   const bridge = (
-    window as { kimiDesktop?: { updateServerCredential?: (token: string) => Promise<void> } }
-  ).kimiDesktop;
+    window as { xyCodeDesktop?: { updateServerCredential?: (token: string) => Promise<void> } }
+  ).xyCodeDesktop;
   void bridge?.updateServerCredential?.(value);
   window.location.reload();
 }

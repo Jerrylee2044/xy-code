@@ -91,7 +91,7 @@ export const useNotificationsStore = defineStore('kimi.notifications', () => {
       if (kind !== undefined) track('notification_shown', { kind });
       n.onclick = () => {
         try {
-          (window as { kimiDesktop?: { showWindow?: () => void } }).kimiDesktop?.showWindow?.();
+          (window as { xyCodeDesktop?: { showWindow?: () => void } }).xyCodeDesktop?.showWindow?.();
           window.focus();
         } catch {}
         if (kind !== undefined) track('notification_clicked', { kind });

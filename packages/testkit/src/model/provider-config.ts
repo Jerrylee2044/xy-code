@@ -1,4 +1,4 @@
-import type { KimiConfig } from '#/fixtures/config';
+import type { XYCodeConfig } from '#/fixtures/config';
 import type { FakeModel } from '#/model/fake-model';
 
 export type FakeProviderType = 'kimi' | 'openai' | 'openai_responses' | 'anthropic' | 'google-genai';
@@ -25,7 +25,7 @@ export const FAKE_PROVIDER_DEFAULTS = {
   apiKey: 'sk-testkit',
 } as const;
 
-export function fakeModelConfig(model: FakeModelEndpoint, options: FakeProviderOptions = {}): KimiConfig {
+export function fakeModelConfig(model: FakeModelEndpoint, options: FakeProviderOptions = {}): XYCodeConfig {
   const type = options.type ?? FAKE_PROVIDER_DEFAULTS.type;
   const alias = options.alias ?? FAKE_PROVIDER_DEFAULTS.alias;
   const providerAlias = options.providerAlias ?? alias;

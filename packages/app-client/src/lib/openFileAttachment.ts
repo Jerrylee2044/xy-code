@@ -1,5 +1,5 @@
 
-import type { KimiWebApi } from '@xy-code/app-core/api';
+import type { XYCodeWebApi } from '@xy-code/app-core/api';
 
 const SAFE_PREVIEW_MIME_RE =
   /^(application\/pdf|image\/(png|jpe?g|gif|webp|avif|bmp|x-icon|vnd\.microsoft\.icon)|video\/[\w.+-]+|audio\/[\w.+-]+)$/i;
@@ -25,7 +25,7 @@ function safePreviewMime(name: string | undefined, mediaType: string | undefined
 }
 
 export async function openFileAttachment(
-  api: Pick<KimiWebApi, 'getFileBlob'>,
+  api: Pick<XYCodeWebApi, 'getFileBlob'>,
   fileId: string,
   name?: string,
   mediaType?: string,

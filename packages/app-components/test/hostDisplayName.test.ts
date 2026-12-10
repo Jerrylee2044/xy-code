@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, type App, type Component } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { IconResolverKey } from '@xy-code/app-ui';
-import { setKimiClientDeps, resetKimiClientDeps, initClientApi, resetClientApi } from '@xy-code/app-client/client';
-import { createFakeKimiWebApi } from '@xy-code/app-client/testing';
+import { setXYCodeClientDeps, resetXYCodeClientDeps, initClientApi, resetClientApi } from '@xy-code/app-client/client';
+import { createFakeXYCodeWebApi } from '@xy-code/app-client/testing';
 import { useAppDialogs } from '@xy-code/app-client/composables';
 import { hostsStore, workspacesStore } from '@xy-code/app-client/stores';
 import HostNotice from '../src/HostNotice.vue';
@@ -17,14 +17,14 @@ let host: HTMLDivElement;
 
 function mount(component: Component, hostId: string): void {
   app = createApp({ render: () => h(component, { hostId }) });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.provide(IconResolverKey, (name: string) => ({ render: () => h('svg', { 'data-icon': name }) }));
   app.mount(host);
 }
 
 beforeEach(() => {
-  initClientApi(createFakeKimiWebApi({ deviceApi: () => createFakeKimiWebApi() }));
-  setKimiClientDeps({
+  initClientApi(createFakeXYCodeWebApi({ deviceApi: () => createFakeXYCodeWebApi() }));
+  setXYCodeClientDeps({
     t: (key) => key,
   });
   host = document.createElement('div');
@@ -44,7 +44,7 @@ afterEach(() => {
   host.remove();
   vi.restoreAllMocks();
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
   hostsStore().byId = {};
   hostsStore().loaded = false;
   hostsStore().accounts = {};
@@ -128,7 +128,7 @@ describe('host display names', () => {
         canEdit: true,
       }),
     });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.provide(IconResolverKey, (name: string) => ({ render: () => h('svg', { 'data-icon': name }) }));
     app.mount(host);
 

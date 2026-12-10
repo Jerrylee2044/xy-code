@@ -91,7 +91,7 @@ export function remoteBinCommand(remoteBin: string | undefined): string {
   return bin.startsWith('~/') ? `"$HOME"/${shQuote(bin.slice(2))}` : shQuote(bin);
 }
 
-export function remoteKimiCommand(remoteBin: string | undefined, subcommand: string): string {
+export function remoteXYCodeCommand(remoteBin: string | undefined, subcommand: string): string {
   const bin = remoteBinCommand(remoteBin);
   return `${bin} --version; ${bin} ${subcommand}`;
 }
@@ -363,7 +363,7 @@ export class SshKapBridge {
         ...SSH_OPTIONS,
         ...identityArgs(this.entry),
         this.entry.host,
-        remoteKimiCommand(this.entry.remoteBin, 'server ensure-daemon --probe'),
+        remoteXYCodeCommand(this.entry.remoteBin, 'server ensure-daemon --probe'),
       ],
       VERSION_TIMEOUT_MS,
     );
@@ -415,7 +415,7 @@ export class SshKapBridge {
           ...SSH_OPTIONS,
           ...identityArgs(this.entry),
           this.entry.host,
-          remoteKimiCommand(this.entry.remoteBin, 'server ensure-daemon'),
+          remoteXYCodeCommand(this.entry.remoteBin, 'server ensure-daemon'),
         ],
         { stdio: ['pipe', 'pipe', 'pipe'], env: this.env },
       );

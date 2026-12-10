@@ -2,22 +2,22 @@ import { resetObservationScopes } from './observationScope';
 
 import type { Translator } from '@xy-code/app-core/contracts';
 
-export interface KimiClientDeps {
+export interface XYCodeClientDeps {
   t: Translator;
 }
 
-const defaultDeps: KimiClientDeps = {
+const defaultDeps: XYCodeClientDeps = {
   t: (key) => key,
 };
 
-let currentDeps: KimiClientDeps = defaultDeps;
+let currentDeps: XYCodeClientDeps = defaultDeps;
 
-export function setKimiClientDeps(deps: KimiClientDeps): void {
+export function setXYCodeClientDeps(deps: XYCodeClientDeps): void {
   resetObservationScopes();
   currentDeps = deps;
 }
 
-export function resetKimiClientDeps(): void {
+export function resetXYCodeClientDeps(): void {
   resetObservationScopes();
   currentDeps = defaultDeps;
 }

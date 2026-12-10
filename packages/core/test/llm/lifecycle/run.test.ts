@@ -6,7 +6,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { anthropicProtocol } from '#/llm/builtin/protocol/anthropic/index';
 import { googleGenAIProtocol } from '#/llm/builtin/protocol/google-genai/index';
 import { openAIProtocol } from '#/llm/builtin/protocol/openai/index';
-import { kimiOpenAIProtocol } from '#/llm/builtin/provider/kimi/protocol';
+import { xyCodeOpenAIProtocol } from '#/llm/builtin/provider/kimi/protocol';
 import {
   createAssistantMessage,
   createSystemMessage,
@@ -112,7 +112,7 @@ describe('resolved context budget', () => {
   ])('budgets the resolved request with usage $usedTokens and output cap $maxTokens', async ({ usedTokens, messages, maxTokens }) => {
     const module = testModule<never>({ model, profile, usedTokens, messages });
     const original = structuredClone(module);
-    const result = await runGenerate(kimiOpenAIProtocol, {
+    const result = await runGenerate(xyCodeOpenAIProtocol, {
       module,
       endpoint: aimockEndpoint(server().url),
       stream: false,
@@ -483,7 +483,7 @@ describe('LLM run boundaries', () => {
     server().llm.on({ predicate: () => true }, rawMockResponse('openai-chat', {
       json: openAICompletion({ content: 'ok' }, { finishReason: 'stop' }),
     }));
-    const duplicated = await runGenerate(kimiOpenAIProtocol, {
+    const duplicated = await runGenerate(xyCodeOpenAIProtocol, {
       module: testModule({
         profile: {
           tools: [

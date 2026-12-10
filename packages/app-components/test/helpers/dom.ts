@@ -1,5 +1,5 @@
 import { createApp, h, nextTick, type App, type Component, type InjectionKey, type Plugin } from 'vue';
-import { createKimiI18n, type KimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n, type XYCodeI18n } from '@xy-code/app-i18n';
 import { IconResolverKey } from '@xy-code/app-ui';
 
 export type TextMatcher = string | RegExp | ((text: string) => boolean);
@@ -242,7 +242,7 @@ export async function settle(rounds = 4): Promise<void> {
 }
 
 export function translator(locale: 'en' | 'zh' = 'en') {
-  const i18n = createKimiI18n({ locale });
+  const i18n = createXYCodeI18n({ locale });
   return (key: string, params?: Record<string, unknown>, plural?: number): string => {
     if (plural !== undefined) return i18n.global.t(key, params ?? {}, plural);
     return params === undefined ? i18n.global.t(key) : i18n.global.t(key, params);
@@ -255,7 +255,7 @@ export const iconStub = (name: string) => ({ render: () => h('svg', { 'data-icon
 
 export interface RenderOptions {
   locale?: 'en' | 'zh';
-  i18n?: KimiI18n;
+  i18n?: XYCodeI18n;
   plugins?: Plugin[];
   provide?: Array<[InjectionKey<unknown> | string, unknown]>;
 }
@@ -277,7 +277,7 @@ export function render(
   document.body.append(host);
   const read = typeof props === 'function' ? props : () => props;
   const app = createApp({ render: () => h(component, read()) });
-  app.use(options.i18n ?? createKimiI18n({ locale: options.locale ?? 'en' }));
+  app.use(options.i18n ?? createXYCodeI18n({ locale: options.locale ?? 'en' }));
   for (const plugin of options.plugins ?? []) app.use(plugin);
   app.provide(IconResolverKey, iconStub);
   for (const [key, value] of options.provide ?? []) app.provide(key, value);

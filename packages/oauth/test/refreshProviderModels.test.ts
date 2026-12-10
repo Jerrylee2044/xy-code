@@ -4,7 +4,7 @@ import {
   XY_CODE_PROVIDER_NAME,
   resolveXYCodeOAuthKey,
   resolveXYCodeOAuthRef,
-  type ManagedKimiConfigShape,
+  type ManagedXYCodeConfigShape,
 } from '../src/managed-xy-code';
 import { refreshProviderModels } from '../src/refreshProviderModels';
 
@@ -19,10 +19,10 @@ function fetchInputUrl(input: Parameters<typeof fetch>[0]): string {
   return input.url;
 }
 
-function makeRefreshHost(initial: ManagedKimiConfigShape): {
-  current: () => ManagedKimiConfigShape;
-  removeProvider: ReturnType<typeof vi.fn<(providerId: string) => Promise<ManagedKimiConfigShape>>>;
-  setConfig: ReturnType<typeof vi.fn<(patch: Partial<ManagedKimiConfigShape>) => Promise<ManagedKimiConfigShape>>>;
+function makeRefreshHost(initial: ManagedXYCodeConfigShape): {
+  current: () => ManagedXYCodeConfigShape;
+  removeProvider: ReturnType<typeof vi.fn<(providerId: string) => Promise<ManagedXYCodeConfigShape>>>;
+  setConfig: ReturnType<typeof vi.fn<(patch: Partial<ManagedXYCodeConfigShape>) => Promise<ManagedXYCodeConfigShape>>>;
 } {
   let persisted = structuredClone(initial);
   const removeProvider = vi.fn(async (providerId: string) => {
@@ -39,7 +39,7 @@ function makeRefreshHost(initial: ManagedKimiConfigShape): {
     if (defaultRemoved) persisted = { ...persisted, defaultModel: undefined };
     return structuredClone(persisted);
   });
-  const setConfig = vi.fn(async (patch: Partial<ManagedKimiConfigShape>) => {
+  const setConfig = vi.fn(async (patch: Partial<ManagedXYCodeConfigShape>) => {
     persisted = { ...persisted, ...patch };
     return structuredClone(persisted);
   });
@@ -60,7 +60,7 @@ describe('refreshProviderModels', () => {
       oauthHost: envOauthHost,
       baseUrl: envBaseUrl,
     });
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {
         [XY_CODE_PROVIDER_NAME]: {
           type: 'kimi',
@@ -124,7 +124,7 @@ describe('refreshProviderModels', () => {
   it('can refresh only the managed OAuth provider without fetching third-party registries', async () => {
     const baseUrl = 'https://api.example.test/coding/v1';
     const registryUrl = 'https://registry.example.test/v1/models/api.json';
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {
         [XY_CODE_PROVIDER_NAME]: {
           type: 'kimi',
@@ -148,7 +148,7 @@ describe('refreshProviderModels', () => {
           model: 'kimi-for-coding',
           maxContextSize: 262144,
           capabilities: ['thinking', 'tool_use'],
-          displayName: 'Old Kimi',
+          displayName: 'Old XYCode',
         },
         'custom/m1': {
           provider: 'custom',
@@ -173,7 +173,7 @@ describe('refreshProviderModels', () => {
               id: 'kimi-for-coding',
               limit: { context: 262144 },
               reasoning: { type: 'both' },
-              display_name: 'Fresh Kimi',
+              display_name: 'Fresh XYCode',
             },
           ],
         }),
@@ -203,7 +203,7 @@ describe('refreshProviderModels', () => {
     ]);
     expect(result.unchanged).toEqual([]);
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    expect(host.current().models?.['xy-code/kimi-for-coding']?.displayName).toBe('Fresh Kimi');
+    expect(host.current().models?.['xy-code/kimi-for-coding']?.displayName).toBe('Fresh XYCode');
     expect(host.current().models?.['custom/m1']?.displayName).toBe('Custom M1');
   });
 
@@ -256,7 +256,7 @@ describe('refreshProviderModels', () => {
       },
       defaultModel: modelAlias,
       telemetry: true,
-    } as unknown as ManagedKimiConfigShape);
+    } as unknown as ManagedXYCodeConfigShape);
 
     const fetchMock = vi.fn<FetchMock>(async (input, init) => {
       expect(fetchInputUrl(input)).toBe(registryUrl);
@@ -374,7 +374,7 @@ describe('refreshProviderModels', () => {
       },
       defaultModel: currentAlias,
       telemetry: true,
-    } as unknown as ManagedKimiConfigShape);
+    } as unknown as ManagedXYCodeConfigShape);
     vi.stubGlobal(
       'fetch',
       vi.fn<FetchMock>(async () => {
@@ -453,7 +453,7 @@ describe('refreshProviderModels', () => {
         },
         defaultModel: legacyAlias,
         thinking: { enabled: true, effort: 'low' },
-      } as unknown as ManagedKimiConfigShape);
+      } as unknown as ManagedXYCodeConfigShape);
       vi.stubGlobal(
         'fetch',
         vi.fn<FetchMock>(async () => {
@@ -525,7 +525,7 @@ describe('refreshProviderModels', () => {
         },
       },
       telemetry: true,
-    } as unknown as ManagedKimiConfigShape);
+    } as unknown as ManagedXYCodeConfigShape);
 
     const fetchMock = vi.fn<FetchMock>(async (input, init) => {
       expect(fetchInputUrl(input)).toBe(registryUrl);
@@ -633,7 +633,7 @@ describe('refreshProviderModels', () => {
       defaultModel: 'my-b',
       thinking: { enabled: true },
       telemetry: true,
-    } as unknown as ManagedKimiConfigShape);
+    } as unknown as ManagedXYCodeConfigShape);
 
     const fetchMock = vi.fn<FetchMock>(async (input, init) => {
       expect(fetchInputUrl(input)).toBe(registryUrl);
@@ -717,7 +717,7 @@ describe('refreshProviderModels', () => {
         },
       },
       telemetry: true,
-    } as unknown as ManagedKimiConfigShape);
+    } as unknown as ManagedXYCodeConfigShape);
 
     const fetchMock = vi.fn<FetchMock>(async (input, init) => {
       expect(fetchInputUrl(input)).toBe(registryUrl);
@@ -822,7 +822,7 @@ describe('refreshProviderModels', () => {
       defaultModel: userAlias,
       thinking: { enabled: false },
       telemetry: true,
-    } as unknown as ManagedKimiConfigShape);
+    } as unknown as ManagedXYCodeConfigShape);
 
     const fetchMock = vi.fn<FetchMock>(async (input, init) => {
       expect(fetchInputUrl(input)).toBe(registryUrl);
@@ -894,7 +894,7 @@ describe('refreshProviderModels', () => {
         },
       },
       defaultModel: modelAlias,
-    } as unknown as ManagedKimiConfigShape);
+    } as unknown as ManagedXYCodeConfigShape);
 
     vi.stubGlobal(
       'fetch',
@@ -958,7 +958,7 @@ describe('refreshProviderModels', () => {
       defaultModel: 'xy-code/kimi-deep-coder',
       thinking: { enabled: false },
       telemetry: true,
-    } as unknown as ManagedKimiConfigShape);
+    } as unknown as ManagedXYCodeConfigShape);
 
     const fetchMock = vi.fn<FetchMock>(
       async () =>
@@ -1018,7 +1018,7 @@ describe('refreshProviderModels', () => {
           model: 'kimi-for-coding',
           maxContextSize: 262144,
           capabilities: ['tool_use'],
-          displayName: 'Old Kimi',
+          displayName: 'Old XYCode',
         },
         'my-kimi/kimi-old': {
           provider: 'my-kimi',
@@ -1030,7 +1030,7 @@ describe('refreshProviderModels', () => {
       },
       defaultModel: 'my-kimi/kimi-for-coding',
       telemetry: true,
-    } as unknown as ManagedKimiConfigShape);
+    } as unknown as ManagedXYCodeConfigShape);
 
     const fetchMock = vi.fn<FetchMock>(async (input, init) => {
       expect(fetchInputUrl(input)).toBe(`${baseUrl}/models`);
@@ -1042,7 +1042,7 @@ describe('refreshProviderModels', () => {
               id: 'kimi-for-coding',
               limit: { context: 262144 },
               reasoning: { type: 'both' },
-              display_name: 'Fresh Kimi',
+              display_name: 'Fresh XYCode',
             },
             { id: 'kimi-k2', limit: { context: 131072 } },
           ],
@@ -1068,7 +1068,7 @@ describe('refreshProviderModels', () => {
       baseUrl,
       apiKey: 'sk-distributed-key',
     });
-    expect(host.current().models?.['my-kimi/kimi-for-coding']?.displayName).toBe('Fresh Kimi');
+    expect(host.current().models?.['my-kimi/kimi-for-coding']?.displayName).toBe('Fresh XYCode');
     expect(host.current().models?.['my-kimi/kimi-for-coding']?.capabilities).toEqual([
       'thinking',
       'tool_use',
@@ -1100,7 +1100,7 @@ describe('refreshProviderModels', () => {
         },
       },
       telemetry: true,
-    } as unknown as ManagedKimiConfigShape);
+    } as unknown as ManagedXYCodeConfigShape);
 
     const fetchMock = vi.fn<FetchMock>(async (input, init) => {
       expect(fetchInputUrl(input)).toBe(`${baseUrl}/models`);
@@ -1140,7 +1140,7 @@ describe('refreshProviderModels', () => {
       },
       models: {},
       telemetry: true,
-    } as unknown as ManagedKimiConfigShape);
+    } as unknown as ManagedXYCodeConfigShape);
 
     const fetchMock = vi.fn<FetchMock>(async (input) => {
       expect(fetchInputUrl(input)).toBe('https://api.managed.example.test/coding/v1/models');
@@ -1182,7 +1182,7 @@ describe('refreshProviderModels', () => {
       },
       models: {},
       telemetry: true,
-    } as unknown as ManagedKimiConfigShape);
+    } as unknown as ManagedXYCodeConfigShape);
 
     const fetchMock = vi.fn<FetchMock>();
     vi.stubGlobal('fetch', fetchMock);
@@ -1215,12 +1215,12 @@ describe('refreshProviderModels', () => {
           model: 'kimi-for-coding',
           maxContextSize: 262144,
           capabilities: ['tool_use'],
-          displayName: 'Old Kimi',
+          displayName: 'Old XYCode',
         },
       },
       defaultModel: 'xy-code/kimi-for-coding',
       telemetry: true,
-    } as unknown as ManagedKimiConfigShape);
+    } as unknown as ManagedXYCodeConfigShape);
 
     const resolveOAuthToken = vi.fn(async () => 'oauth-access-token');
     const fetchMock = vi.fn<FetchMock>(async (input, init) => {
@@ -1233,7 +1233,7 @@ describe('refreshProviderModels', () => {
               id: 'kimi-for-coding',
               limit: { context: 262144 },
               reasoning: { type: 'both' },
-              display_name: 'Fresh Kimi',
+              display_name: 'Fresh XYCode',
             },
           ],
         }),
@@ -1265,7 +1265,7 @@ describe('refreshProviderModels', () => {
       apiKey: 'sk-distributed-key',
     });
     expect(host.current().services).toBeUndefined();
-    expect(host.current().models?.['xy-code/kimi-for-coding']?.displayName).toBe('Fresh Kimi');
+    expect(host.current().models?.['xy-code/kimi-for-coding']?.displayName).toBe('Fresh XYCode');
     expect(host.current().defaultModel).toBe('xy-code/kimi-for-coding');
   });
 
@@ -1289,7 +1289,7 @@ describe('refreshProviderModels', () => {
         },
       },
       telemetry: true,
-    } as unknown as ManagedKimiConfigShape);
+    } as unknown as ManagedXYCodeConfigShape);
 
     const fetchMock = vi.fn<FetchMock>(
       async () =>
@@ -1335,7 +1335,7 @@ describe('refreshProviderModels', () => {
         },
       },
       telemetry: true,
-    } as unknown as ManagedKimiConfigShape);
+    } as unknown as ManagedXYCodeConfigShape);
 
     const fetchMock = vi.fn<FetchMock>(
       async () =>
@@ -1375,12 +1375,12 @@ describe('refreshProviderModels', () => {
           model: 'kimi-for-coding',
           maxContextSize: 262144,
           capabilities: ['tool_use'],
-          displayName: 'Old Kimi',
+          displayName: 'Old XYCode',
         },
       },
       defaultProvider: 'my-kimi',
       telemetry: true,
-    } as unknown as ManagedKimiConfigShape);
+    } as unknown as ManagedXYCodeConfigShape);
 
     const fetchMock = vi.fn<FetchMock>(
       async () =>
@@ -1391,7 +1391,7 @@ describe('refreshProviderModels', () => {
                 id: 'kimi-for-coding',
                 limit: { context: 262144 },
                 reasoning: { type: 'both' },
-                display_name: 'Fresh Kimi',
+                display_name: 'Fresh XYCode',
               },
             ],
           }),
@@ -1438,7 +1438,7 @@ describe('refreshProviderModels', () => {
         },
       },
       telemetry: true,
-    } as unknown as ManagedKimiConfigShape);
+    } as unknown as ManagedXYCodeConfigShape);
 
     const fetchMock = vi.fn<FetchMock>(async (input) => {
       expect(fetchInputUrl(input)).toBe(registryUrl);

@@ -6,7 +6,7 @@ import { verifyKapInvariants } from '#/kap/invariants';
 import { verifyKapRestart } from '#/kap/restart-check';
 import { verifyKapSchemas } from '#/kap/schemas';
 import { createFakeModel, type FakeModel, type FakeModelOptions } from '#/model/fake-model';
-import { startKimiServices, type KimiServices, type KimiServicesOptions } from '#/services/kimi-services';
+import { startXYCodeServices, type XYCodeServices, type XYCodeServicesOptions } from '#/services/xy-code-services';
 
 export * from '#/vitest/preset';
 export * from '#/vitest/timers';
@@ -144,11 +144,11 @@ function summarizeLog(line: string): string {
   }
 }
 
-export function useKimiServices(options: KimiServicesOptions = {}): () => KimiServices {
-  let services: KimiServices | undefined;
+export function useXYCodeServices(options: XYCodeServicesOptions = {}): () => XYCodeServices {
+  let services: XYCodeServices | undefined;
   let previousBaseUrl: string | undefined;
   beforeAll(async () => {
-    services = await startKimiServices(options);
+    services = await startXYCodeServices(options);
     previousBaseUrl = process.env['XY_CODE_BASE_URL'];
     process.env['XY_CODE_BASE_URL'] = services.baseUrl;
   });
@@ -171,7 +171,7 @@ export function useKimiServices(options: KimiServicesOptions = {}): () => KimiSe
     }
   });
   return () => {
-    if (services === undefined) throw new Error('useKimiServices() is only ready inside tests, after its beforeAll hook started the fake services.');
+    if (services === undefined) throw new Error('useXYCodeServices() is only ready inside tests, after its beforeAll hook started the fake services.');
     return services;
   };
 }

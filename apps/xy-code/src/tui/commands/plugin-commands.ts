@@ -1,9 +1,9 @@
 import type { PluginCommandDef } from '@xy-code/xy-code-sdk';
 
-import type { KimiSlashCommand } from './types';
+import type { XYCodeSlashCommand } from './types';
 
 export interface PluginSlashCommands {
-  readonly commands: readonly KimiSlashCommand[];
+  readonly commands: readonly XYCodeSlashCommand[];
   readonly commandMap: ReadonlyMap<string, string>;
 }
 
@@ -20,7 +20,7 @@ export function buildPluginSlashCommands(defs: readonly PluginCommandDef[]): Plu
       name: commandName,
       aliases: [],
       description: def.description,
-    } satisfies KimiSlashCommand;
+    } satisfies XYCodeSlashCommand;
   });
   return { commands, commandMap };
 }

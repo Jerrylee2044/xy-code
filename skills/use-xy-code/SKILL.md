@@ -30,7 +30,7 @@ Common options (run `kimi --help` to check the exact flags of the installed CLI 
 
 ## 2. Multi-turn collaboration & session management (KAP)
 
-For richer session workflows -- such as bidirectional session handoff (`HandOff` to or from XY Code), spawning parallel sessions, organizing session history across workspaces, multi-turn Agent-to-Agent plan discussions, or supervising and steering an active session -- connect to the local XY Code server over the **Kimi Agent Protocol (KAP)**:
+For richer session workflows -- such as bidirectional session handoff (`HandOff` to or from XY Code), spawning parallel sessions, organizing session history across workspaces, multi-turn Agent-to-Agent plan discussions, or supervising and steering an active session -- connect to the local XY Code server over the **XYCode Agent Protocol (KAP)**:
 
 1. **Resolve the local KAP server `ORIGIN` and `TOKEN`**:
    - **Attach to a running Desktop or `kimi web` instance first** (so new or updated sessions appear live in the user's open window without manual refresh):

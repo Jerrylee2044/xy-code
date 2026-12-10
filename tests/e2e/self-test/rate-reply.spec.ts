@@ -5,7 +5,7 @@ import { expect, selfTest } from '../support/scenario';
 selfTest('rateReply', {
   positive: {
     'likes a reply, dislikes another with reasons, removes a rating and dislikes without details': {
-      kimiAccount: true,
+      xyCodeAccount: true,
       run: async ({ product, model, kimi }) => {
         model.script(say('First answer.'), say('Second answer.'));
         await product.send('Answer once.');
@@ -26,7 +26,7 @@ selfTest('rateReply', {
   },
   negative: {
     'fails when the user is not signed in, because the product asks for a sign-in instead': {
-      kimiAccount: true,
+      xyCodeAccount: true,
       run: async ({ product, model, kimi }) => {
         model.script(say('Nothing to rate.'));
         await product.send('Say something.');
@@ -37,7 +37,7 @@ selfTest('rateReply', {
       },
     },
     'fails for a reply the conversation does not show, a rating that is not there to remove, a reply rated already and details on a like': {
-      kimiAccount: true,
+      xyCodeAccount: true,
       run: async ({ product, model, kimi }) => {
         model.script(say('Here it is.'));
         await product.send('Say it.');

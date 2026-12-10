@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, defineComponent, h, type App } from 'vue';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 
 import Kbd from '../../../../packages/app-ui/src/components/ui/Kbd.vue';
 import { IconResolverKey } from '../../../../packages/app-ui/src/iconResolver';
@@ -26,7 +26,7 @@ function mountKbd(
       }),
   });
   app = createApp(Root);
-  app.use(createKimiI18n({ locale: options.locale ?? 'en' }));
+  app.use(createXYCodeI18n({ locale: options.locale ?? 'en' }));
   app.provide(IconResolverKey, (name) => IconStub(name));
   app.mount(appHost);
   return appHost;

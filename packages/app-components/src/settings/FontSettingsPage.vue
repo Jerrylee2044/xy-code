@@ -65,14 +65,14 @@ const followSource = FONT_FOLLOWS[props.target];
 const followLabel = computed(() => t(followSource === 'code' ? 'settings.fontFollowCode' : 'settings.fontFollowUi'));
 const MODE_LABEL_KEYS: Record<Exclude<FontMode, 'same'>, string> = {
   system: 'settings.fontSystemDefault',
-  kimi: 'settings.fontKimiDefault',
+  kimi: 'settings.fontXYCodeDefault',
   custom: 'settings.fontModeCustom',
 };
 const isMonoTarget = MONO_TARGETS.includes(props.target);
 const MODE_DESCRIPTION_KEYS: Record<FontMode, string> = {
   same: followSource === 'code' ? 'settings.fontModeSameCodeDesc' : 'settings.fontModeSameUiDesc',
   system: isMonoTarget ? 'settings.fontModeSystemCodeDesc' : 'settings.fontModeSystemDesc',
-  kimi: isMonoTarget ? 'settings.fontModeXYCodeDesc' : 'settings.fontModeKimiDesc',
+  kimi: isMonoTarget ? 'settings.fontModeXYCodeDesc' : 'settings.fontModeBrandDesc',
   custom: 'settings.fontModeCustomDesc',
 };
 function modeDescription(value: FontMode): string {

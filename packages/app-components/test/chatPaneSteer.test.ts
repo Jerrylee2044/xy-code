@@ -38,7 +38,7 @@ vi.mock('@xy-code/app-composer/transcript', async () => {
 vi.mock('@xy-code/app-client/client', async () => {
   const vue = await import('vue');
   return {
-    useKimiWebClient: () => ({
+    useXYCodeWebClient: () => ({
       experimentalFlags: vue.ref({}),
       activeSessionId: vue.ref(null),
       resolveImageUrl: (src: string) => src,
@@ -51,7 +51,7 @@ vi.mock('@xy-code/app-client/client', async () => {
   };
 });
 
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { IconResolverKey } from '@xy-code/app-ui';
 import { sessionWorktree } from '@xy-code/app-client/testing';
 import type { AppSessionWorktree } from '@xy-code/app-core/api';
@@ -116,7 +116,7 @@ function mount(
       };
     },
   });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.mount(host);
 }
 
@@ -316,7 +316,7 @@ describe('ChatPane steer progress', () => {
           });
       },
     });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
     await nextTick();
     expect(host.querySelectorAll('.u-steer-receipt')).toHaveLength(0);
@@ -360,7 +360,7 @@ describe('ChatPane steer progress', () => {
           });
       },
     });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
     await nextTick();
     expect([...host.querySelectorAll('.u-steer-receipt')].map((el) => el.textContent)).toEqual(['Read']);
@@ -573,7 +573,7 @@ describe('ChatPane assistant footers', () => {
           ]);
         },
       });
-      app.use(createKimiI18n({ locale: 'en' }));
+      app.use(createXYCodeI18n({ locale: 'en' }));
       app.mount(host);
       await nextTick();
       await nextTick();
@@ -599,7 +599,7 @@ describe('ChatPane worktree creation block', () => {
   async function mountPane(props: Record<string, unknown> | (() => Record<string, unknown>)): Promise<void> {
     const read = typeof props === 'function' ? props : () => props;
     app = createApp({ render: () => h(ChatPane, { sessionId: 's1', ...read() }) });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.provide(IconResolverKey, iconStub);
     app.mount(host);
     await nextTick();

@@ -68,4 +68,4 @@ const bridge: BrowserOverlayRendererBridge = {
   onHide: (cb) => onValidated('kimi:browser-overlay-hide', (value): value is BrowserOverlayVisibilityRequest => asBrowserOverlayVisibilityRequest(value) !== null, cb),
 };
 
-contextBridge.exposeInMainWorld('kimiBrowserOverlay', bridge);
+contextBridge.exposeInMainWorld('xyCodeBrowserOverlay', bridge);

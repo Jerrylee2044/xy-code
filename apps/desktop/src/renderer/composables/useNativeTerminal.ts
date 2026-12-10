@@ -653,7 +653,7 @@ let store: NativeTerminalStore | null = null;
 export function useNativeTerminal(): NativeTerminalStore {
   if (store === null) {
     store = createNativeTerminalStore(
-      typeof window === 'undefined' ? undefined : (window as { kimiDesktop?: NativeTerminalBridge }).kimiDesktop,
+      typeof window === 'undefined' ? undefined : (window as { xyCodeDesktop?: NativeTerminalBridge }).xyCodeDesktop,
       activeWorkspaceSshTarget,
     );
   }

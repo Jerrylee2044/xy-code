@@ -31,7 +31,7 @@ import {
   classifySshFailure,
   checkBootstrapOutput,
   remoteBinCommand,
-  remoteKimiCommand,
+  remoteXYCodeCommand,
 } from '../src/services/hosts/sshKapBridge';
 import {
   attachRpcStream,
@@ -191,7 +191,7 @@ describe('ssh bootstrap', () => {
     expect(remoteBinCommand(undefined)).toBe(`"$HOME"/'.xy-code/bin/kimi'`);
     expect(remoteBinCommand('kimi')).toBe('kimi');
     expect(remoteBinCommand('/opt/my kimi')).toBe(`'/opt/my kimi'`);
-    expect(remoteKimiCommand('kimi', 'server ensure-daemon')).toBe('kimi --version; kimi server ensure-daemon');
+    expect(remoteXYCodeCommand('kimi', 'server ensure-daemon')).toBe('kimi --version; kimi server ensure-daemon');
   });
 
   it('finds the marker line among shell startup noise', () => {
@@ -1332,7 +1332,7 @@ async function withManagedHostPair(
 }
 
 describe('host account', () => {
-  it.skipIf(process.platform === 'win32')('lets a managed host sign in and renew with its own Kimi login', async () => {
+  it.skipIf(process.platform === 'win32')('lets a managed host sign in and renew with its own XYCode login', async () => {
     const now = Math.floor(Date.now() / 1000);
     const refreshRequests: string[] = [];
     await withManagedHostPair(

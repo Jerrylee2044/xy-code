@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, defineComponent, h, type App } from 'vue';
 import { afterEach, describe, expect, it } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { IconResolverKey } from '@xy-code/app-ui';
 import FontUiPreview from '../src/settings/FontUiPreview.vue';
 import {
@@ -38,7 +38,7 @@ function mount(chrome: FontPreviewChrome): HTMLElement {
   app = createApp({ render: () => h(FontUiPreview, { chrome }) });
   app.provide(IconResolverKey, (name) => ({ render: () => h('svg', { 'data-icon': name }) }));
   app.provide(FontPreviewBrandKey, defineComponent({ render: () => h('svg', { class: 'brand' }) }));
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.mount(host);
   return host;
 }

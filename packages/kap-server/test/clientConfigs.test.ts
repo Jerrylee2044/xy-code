@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { KIMI_REGION_PROFILES } from '@xy-code/xy-code-oauth';
-import { serviceError, startKimiServices, type KimiServices } from '@xy-code/testkit/services';
+import { serviceError, startXYCodeServices, type XYCodeServices } from '@xy-code/testkit/services';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
@@ -191,13 +191,13 @@ describe('fetchClientConfig', () => {
 
 describe('server-v2 GET /api/v1/client-configs/{name}', () => {
   let server: RunningServer | undefined;
-  let cloud: KimiServices;
+  let cloud: XYCodeServices;
   let home: string | undefined;
   let base: string;
 
   beforeEach(async () => {
     home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-client-configs-'));
-    cloud = await startKimiServices();
+    cloud = await startXYCodeServices();
   });
 
   afterEach(async () => {

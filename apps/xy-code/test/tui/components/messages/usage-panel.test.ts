@@ -69,7 +69,7 @@ describe('UsagePanelComponent', () => {
           {
             name: 'Monthly limit',
             usedRatio: 0.4,
-            breakdown: { kimiRatio: 0.15, codeRatio: 0.25 },
+            breakdown: { xyCodeRatio: 0.15, codeRatio: 0.25 },
           },
         ],
       },

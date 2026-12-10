@@ -19,8 +19,8 @@ import { afterEach, beforeAll, describe, expect, it, onTestFinished, vi } from '
 
 import { WaitTimeoutError } from '#/errors';
 import { startBrowserSite } from '#/fixtures/browser-site';
-import { CLI_BUILD_ENV, KIMI_SERVICE_URL, kimiCliBuild, kimiCliCommand, kimiCliEnv, kimiServiceStubs } from '#/fixtures/cli';
-import { kimiConfigToml, mergeKimiConfig } from '#/fixtures/config';
+import { CLI_BUILD_ENV, KIMI_SERVICE_URL, xyCodeCliBuild, xyCodeCliCommand, xyCodeCliEnv, xyCodeServiceStubs } from '#/fixtures/cli';
+import { xyCodeConfigToml, mergeXYCodeConfig } from '#/fixtures/config';
 import { expectGolden, jsonDifferences, REFRESH_ENV, stableJson } from '#/fixtures/golden';
 import { isolateProcessEnv, TEST_ENV_DEFAULTS, testEnv, UNIT_TEST_SWITCHES } from '#/fixtures/env';
 import {
@@ -46,7 +46,7 @@ import { systemBrowserEnv } from '#/fixtures/system-browser';
 import { deferred, gate, until, waitForEvent } from '#/fixtures/wait';
 import { zipArchive, zipDirectory } from '#/fixtures/zip';
 import { fakeModelConfig } from '#/model/provider-config';
-import { useKimiServices } from '#/vitest/index';
+import { useXYCodeServices } from '#/vitest/index';
 import { holdTimeout, nextTimeout } from '#/vitest/timers';
 
 const BLOCKED_CONNECTION = `await new Promise((resolve) => {
@@ -375,11 +375,11 @@ describe('child process environment', () => {
     });
   });
 
-  it('isolates the CLI from the host and points Kimi services at a host the guard blocks', async () => {
+  it('isolates the CLI from the host and points XYCode services at a host the guard blocks', async () => {
     const home = await createTestHome('testkit-cli-env');
     const restore = isolateProcessEnv({ set: { XY_CODE_EXPERIMENTAL_FLAG: '1', OPENAI_API_KEY: 'sk-real' } });
     try {
-      const env = kimiCliEnv(home, { COLUMNS: '100' });
+      const env = xyCodeCliEnv(home, { COLUMNS: '100' });
       expect(env).toMatchObject({
         ...osHomeEnv(home.home),
         XY_CODE_HOME: home.dataDir,
@@ -390,7 +390,7 @@ describe('child process environment', () => {
       expect(env).not.toHaveProperty('XY_CODE_EXPERIMENTAL_FLAG');
       expect(env).not.toHaveProperty('OPENAI_API_KEY');
       expect(existsSync(repoPath('apps', 'xy-code', 'src', 'main.ts'))).toBe(true);
-      expect(kimiServiceStubs()).toEqual([
+      expect(xyCodeServiceStubs()).toEqual([
         { method: 'POST', url: `${KIMI_SERVICE_URL}/client_configs`, status: 404 },
         { method: 'POST', url: `${KIMI_SERVICE_URL}/resource_configs`, status: 404 },
       ]);
@@ -401,16 +401,16 @@ describe('child process environment', () => {
   });
 
   it('runs the CLI from source unless the built bundle is asked for', () => {
-    expect(kimiCliBuild(undefined)).toBe('source');
-    expect(kimiCliBuild('')).toBe('source');
-    expect(kimiCliBuild('source')).toBe('source');
-    expect(kimiCliBuild('dist')).toBe('dist');
-    expect(() => kimiCliBuild('built')).toThrow('TESTKIT_CLI_BUILD must be "source" or "dist", got "built"');
-    expect(kimiCliCommand('source')).toMatchObject({ entry: repoPath('apps', 'xy-code', 'src', 'main.ts'), env: { XY_CODE_DEV_SERVER: '1' } });
-    expect(kimiCliCommand('dist')).toEqual({ entry: repoPath('apps', 'xy-code', 'dist', 'main.mjs') });
+    expect(xyCodeCliBuild(undefined)).toBe('source');
+    expect(xyCodeCliBuild('')).toBe('source');
+    expect(xyCodeCliBuild('source')).toBe('source');
+    expect(xyCodeCliBuild('dist')).toBe('dist');
+    expect(() => xyCodeCliBuild('built')).toThrow('TESTKIT_CLI_BUILD must be "source" or "dist", got "built"');
+    expect(xyCodeCliCommand('source')).toMatchObject({ entry: repoPath('apps', 'xy-code', 'src', 'main.ts'), env: { XY_CODE_DEV_SERVER: '1' } });
+    expect(xyCodeCliCommand('dist')).toEqual({ entry: repoPath('apps', 'xy-code', 'dist', 'main.mjs') });
     const restore = isolateProcessEnv({ set: { [CLI_BUILD_ENV]: 'dist' } });
     try {
-      expect(kimiCliCommand()).toEqual(kimiCliCommand('dist'));
+      expect(xyCodeCliCommand()).toEqual(xyCodeCliCommand('dist'));
     } finally {
       restore();
     }
@@ -579,10 +579,10 @@ describe('testEnv', () => {
   });
 });
 
-describe('useKimiServices', () => {
-  const services = useKimiServices();
+describe('useXYCodeServices', () => {
+  const services = useXYCodeServices();
 
-  it('points the product at the fake Kimi services so their requests stay on this machine', async () => {
+  it('points the product at the fake XYCode services so their requests stay on this machine', async () => {
     expect(process.env['XY_CODE_BASE_URL']).toBe(services().baseUrl);
 
     const response = await fetch(`${process.env['XY_CODE_BASE_URL']}/client_configs`, {
@@ -730,9 +730,9 @@ describe('useIsolatedTestProcess stubs', () => {
   });
 });
 
-describe('kimiConfigToml', () => {
+describe('xyCodeConfigToml', () => {
   it('writes the product config keys in snake case and quotes keys that need it', () => {
-    const toml = kimiConfigToml({
+    const toml = xyCodeConfigToml({
       defaultModel: 'e2e/stub',
       defaultPermissionMode: 'yolo',
       defaultPlanMode: true,
@@ -775,7 +775,7 @@ describe('kimiConfigToml', () => {
   });
 
   it('points a fake model config at any endpoint, so a test that never prompts needs no running model', () => {
-    const toml = kimiConfigToml(
+    const toml = xyCodeConfigToml(
       fakeModelConfig(
         { origin: 'http://127.0.0.1:1', baseUrl: 'http://127.0.0.1:1/v1' },
         { type: 'openai', capabilities: ['thinking'], supportEfforts: ['low', 'high'], defaultEffort: 'low' },
@@ -803,12 +803,12 @@ describe('kimiConfigToml', () => {
   });
 
   it('appends raw text so tests can write a broken config on purpose', () => {
-    const toml = kimiConfigToml({ defaultModel: 'm', raw: '[providers.broken\ntype = ' });
+    const toml = xyCodeConfigToml({ defaultModel: 'm', raw: '[providers.broken\ntype = ' });
     expect(toml).toBe('default_model = "m"\n\n[providers.broken\ntype = \n');
   });
 
   it('merges configs so a test can extend a base config', () => {
-    const merged = mergeKimiConfig(
+    const merged = mergeXYCodeConfig(
       { defaultModel: 'a', providers: { one: { type: 'openai' } }, hooks: [{ event: 'Stop', command: 'x' }] },
       { providers: { two: { type: 'kimi' } }, hooks: [{ event: 'Notification', command: 'y' }], raw: '# trailing' },
     );
@@ -1074,10 +1074,10 @@ describe('zipArchive', () => {
     const root = await mkdtemp(join(tmpdir(), 'zip-directory-'));
     await mkdir(join(root, 'skills', 'demo'), { recursive: true });
     await writeFile(join(root, 'skills', 'demo', 'SKILL.md'), 'hi');
-    await writeFile(join(root, 'kimi.plugin.json'), '{"name":"demo"}');
+    await writeFile(join(root, 'xy-code.plugin.json'), '{"name":"demo"}');
 
     expect(Buffer.from(await zipDirectory(root))).toEqual(Buffer.from(zipArchive({
-      'kimi.plugin.json': '{"name":"demo"}',
+      'xy-code.plugin.json': '{"name":"demo"}',
       'skills/': '',
       'skills/demo/': '',
       'skills/demo/SKILL.md': 'hi',

@@ -7238,7 +7238,7 @@
     },
     "/api/v1/config": {
       "get": {
-        "description": "Get the global Kimi configuration (secrets redacted)",
+        "description": "Get the global XYCode configuration (secrets redacted)",
         "responses": {
           "200": {
             "content": {
@@ -7256,7 +7256,7 @@
         ]
       },
       "post": {
-        "description": "Update the global Kimi configuration (merge semantics)",
+        "description": "Update the global XYCode configuration (merge semantics)",
         "requestBody": {
           "content": {
             "application/json": {
@@ -9474,7 +9474,7 @@
     },
     "/api/v1/kap.md": {
       "get": {
-        "description": "Get the built-in Kimi Agent Protocol (KAP) Markdown specification matching this server version",
+        "description": "Get the built-in XYCode Agent Protocol (KAP) Markdown specification matching this server version",
         "operationId": "getKapSpec",
         "responses": {
           "200": {
@@ -9485,7 +9485,7 @@
                 }
               }
             },
-            "description": "Built-in Kimi Agent Protocol (KAP) Markdown specification"
+            "description": "Built-in XYCode Agent Protocol (KAP) Markdown specification"
           }
         },
         "tags": [

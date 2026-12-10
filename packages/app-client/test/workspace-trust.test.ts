@@ -12,7 +12,7 @@ const client = {
   trustWorkspace: vi.fn(),
 };
 
-vi.mock('../src/client/useKimiWebClient', () => ({ useKimiWebClient: () => client }));
+vi.mock('../src/client/useXYCodeWebClient', () => ({ useXYCodeWebClient: () => client }));
 vi.mock('../src/client/deps', () => ({ t: (key: string) => key }));
 
 function failure(operation: 'read' | 'write', message: string): WorkspaceTrustError {

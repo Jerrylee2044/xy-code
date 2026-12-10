@@ -85,7 +85,7 @@ export function createDesktopOAuthAutoOpen(wrapUrl: (url: string) => string): OA
       if (lastOpened?.flowId === flowId) return lastOpened.result;
       const wrapped = wrapUrl(url);
       if (!isHttpUrl(wrapped)) return false;
-      const bridge = (window as { kimiDesktop?: OpenExternalBridge }).kimiDesktop;
+      const bridge = (window as { xyCodeDesktop?: OpenExternalBridge }).xyCodeDesktop;
       if (!bridge?.openExternal) return false;
       let result: Promise<boolean>;
       try {

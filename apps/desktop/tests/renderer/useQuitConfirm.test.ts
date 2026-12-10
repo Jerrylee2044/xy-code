@@ -253,7 +253,7 @@ describe('useQuitConfirm', () => {
     const cancelListeners = new Set<(requestId: number) => void>();
     const respondQuitConfirm = vi.fn().mockResolvedValue(undefined);
     vi.stubGlobal('window', {
-      kimiDesktop: {
+      xyCodeDesktop: {
         onQuitConfirm: (cb: PromptListener) => {
           promptListeners.add(cb);
           return () => promptListeners.delete(cb);

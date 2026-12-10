@@ -102,9 +102,9 @@ describe('AgentGroupComponent', () => {
     group.attach('call_agent_1', running);
     expect(renderText(group)).toContain('explore · inspect project · 0 tools');
 
-    running.updateSubagentMetrics({ modelDisplay: 'Kimi K2.5' });
+    running.updateSubagentMetrics({ modelDisplay: 'XYCode K2.5' });
     vi.runOnlyPendingTimers();
-    expect(renderText(group)).toContain('explore · inspect project · Kimi K2.5 · 0 tools');
+    expect(renderText(group)).toContain('explore · inspect project · XYCode K2.5 · 0 tools');
 
     group.dispose();
     running.dispose();

@@ -11,7 +11,7 @@ import {
   formatReport,
   importFindings,
   isCheckedFile,
-  kimiNameFindings,
+  xyCodeNameFindings,
   main,
   moduleReferences,
   patternFindings,
@@ -152,8 +152,8 @@ await test('imports: the editor SDK, the virtual terminal, node-pty and child_pr
   assert.match(importFindings(DESKTOP, spawn)[0].instead, /allowed only in tests\/e2e\/surfaces\/acp\.ts/);
 });
 
-await test('imports: the fake Kimi services are started only by support/scenario', () => {
-  const services = "import { startKimiServices } from '@xy-code/testkit/services';";
+await test('imports: the fake XYCode services are started only by support/scenario', () => {
+  const services = "import { startXYCodeServices } from '@xy-code/testkit/services';";
   assert.deepEqual(importFindings(SUPPORT, services), []);
   assert.deepEqual(importPatterns(DESKTOP, services), ['@xy-code/testkit/services']);
   assert.match(importFindings(DESKTOP, services)[0].instead, /allowed only in tests\/e2e\/support\/scenario\.ts/);
@@ -230,7 +230,7 @@ await test('backdoor: each pattern is reported with its line and what to do inst
     kimi_embedded: 'const url = `${origin}/?kimi_embedded=1`;',
     kimi_native_titlebar: 'const url = `${origin}/?kimi_native_titlebar=1`;',
     __kimiApi: 'const api = window.__kimiApi;',
-    kimiDesktop: 'const bridge = window.kimiDesktop;',
+    xyCodeDesktop: 'const bridge = window.xyCodeDesktop;',
     localStorage: "const token = localStorage.getItem('token');",
     sessionStorage: 'sessionStorage.clear();',
   };
@@ -255,7 +255,7 @@ await test('backdoor: user operations and the fake model request log are not mis
     'await page.goto(url);',
     "context.on('request', (request) => seen.push(request.url()));",
     "context.on('websocket', (socket) => seen.push(socket.url()));",
-    'const fetchStubs = [...kimiServiceStubs()];',
+    'const fetchStubs = [...xyCodeServiceStubs()];',
     'await prefetch(url);',
     "await product.send('Then fetch the latest file.');",
     "const args = ['web', '--port', '0', '--no-open', '--socket-timeout'];",
@@ -365,10 +365,10 @@ await test('kimi-names: a KIMI_* name must be documented for users, and each und
     "const quiet = { KIMI_DESKTOP_E2E: 'quiet', KIMI_DESKTOP_NO_SHELL_ENV: '1' };",
     "const again = { KIMI_DESKTOP_E2E: '1', XY_CODE: 'prefix of a documented name' };",
   ].join('\n');
-  const findings = kimiNameFindings(DESKTOP, text, documented);
+  const findings = xyCodeNameFindings(DESKTOP, text, documented);
   assert.deepEqual(findings.map(({ pattern, line, rule }) => `${rule}:${pattern}:${line}`), ['kimi-names:KIMI_DESKTOP_E2E:2', 'kimi-names:KIMI_DESKTOP_NO_SHELL_ENV:2', 'kimi-names:XY_CODE:3']);
   assert.match(findings[0].instead, /testSwitches/);
-  assert.deepEqual(kimiNameFindings(DESKTOP, "const env = { XY_CODE_HOME: home, XY_CODE_TRUST_WORKSPACE: '1' };", documented), []);
+  assert.deepEqual(xyCodeNameFindings(DESKTOP, "const env = { XY_CODE_HOME: home, XY_CODE_TRUST_WORKSPACE: '1' };", documented), []);
 });
 
 await test('checkBoundary reports every rule for files under tests/e2e and ignores files elsewhere', () => {

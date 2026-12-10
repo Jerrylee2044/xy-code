@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { DaemonKimiWebApi } from '../src/api/daemon/client';
+import { DaemonXYCodeWebApi } from '../src/api/daemon/client';
 
 const identity = {
   clientId: 'web_t',
@@ -9,7 +9,7 @@ const identity = {
 };
 
 function makeApi() {
-  return new DaemonKimiWebApi({
+  return new DaemonXYCodeWebApi({
     origin: 'http://test.local',
     identity,
   });
@@ -19,7 +19,7 @@ function envelope(data: unknown, status = 200): Response {
   return new Response(JSON.stringify({ code: 0, msg: '', data, request_id: 'req_t' }), { status });
 }
 
-describe('DaemonKimiWebApi.getConfig secondary_model', () => {
+describe('DaemonXYCodeWebApi.getConfig secondary_model', () => {
   it('maps the wire secondary_model passthrough (camelCase inner keys)', async () => {
     vi.stubGlobal(
       'fetch',
@@ -53,7 +53,7 @@ describe('DaemonKimiWebApi.getConfig secondary_model', () => {
   });
 });
 
-describe('DaemonKimiWebApi.setConfig secondaryModel', () => {
+describe('DaemonXYCodeWebApi.setConfig secondaryModel', () => {
   it('POSTs the secondary_model wire key and maps the echoed config', async () => {
     const fetchMock = vi.fn().mockResolvedValue(
       envelope({ providers: {}, secondary_model: { defaultModel: 'kimi/k2', defaultEffort: 'high' } }),
@@ -85,7 +85,7 @@ describe('DaemonKimiWebApi.setConfig secondaryModel', () => {
   });
 });
 
-describe('DaemonKimiWebApi config disableFeedbackSurvey', () => {
+describe('DaemonXYCodeWebApi config disableFeedbackSurvey', () => {
   it('maps the wire disable_feedback_survey key', async () => {
     vi.stubGlobal(
       'fetch',
@@ -111,7 +111,7 @@ describe('DaemonKimiWebApi config disableFeedbackSurvey', () => {
   });
 });
 
-describe('DaemonKimiWebApi.getMeta experimental_flags', () => {
+describe('DaemonXYCodeWebApi.getMeta experimental_flags', () => {
   const wireMeta = {
     server_version: '1.0.0',
     server_id: 'srv_t',

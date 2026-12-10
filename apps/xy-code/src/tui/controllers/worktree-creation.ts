@@ -4,9 +4,9 @@ import { stripVTControlCharacters } from 'node:util';
 
 import {
   ErrorCodes,
-  isKimiError,
+  isXYCodeError,
   type CreatedWorktree,
-  type KimiHarness,
+  type XYCodeHarness,
   type WorktreeCreateEvent,
   type WorktreeCreateStep,
 } from '@xy-code/xy-code-sdk/lite';
@@ -41,7 +41,7 @@ export interface WorktreeCreationOptions {
 }
 
 export interface WorktreeCreationHost {
-  readonly harness: Pick<KimiHarness, 'createWorktree'>;
+  readonly harness: Pick<XYCodeHarness, 'createWorktree'>;
   readonly state: Pick<TUIState, 'appState' | 'transcriptContainer' | 'ui'>;
   mountEditorReplacement(panel: Component & Focusable, onDisplaced?: () => void): void;
   restoreEditor(): void;
@@ -214,7 +214,7 @@ export class WorktreeCreationController {
         if (this.disposed) return undefined;
         if (
           abort.signal.aborted ||
-          (isKimiError(error) && error.code === ErrorCodes.WORKTREE_CANCELLED)
+          (isXYCodeError(error) && error.code === ErrorCodes.WORKTREE_CANCELLED)
         ) {
           progress.finish({ phase: 'cancelled', sourceDir });
           return undefined;
@@ -335,7 +335,7 @@ function visibleLine(line: string): string {
 }
 
 function errorOutput(error: unknown): string[] {
-  const stderr = isKimiError(error) ? error.details?.['stderr'] : undefined;
+  const stderr = isXYCodeError(error) ? error.details?.['stderr'] : undefined;
   const text = typeof stderr === 'string' && stderr.trim() !== '' ? stderr : messageOf(error);
   return text
     .split(/\r?\n/)
@@ -345,7 +345,7 @@ function errorOutput(error: unknown): string[] {
 
 function checkFailure(error: unknown): string {
   const lines = [`error: ${messageOf(error)}`];
-  if (isKimiError(error) && error.code === ErrorCodes.WORKTREE_ALREADY_EXISTS) {
+  if (isXYCodeError(error) && error.code === ErrorCodes.WORKTREE_ALREADY_EXISTS) {
     lines.push(
       'To resume its last session, use xycode -r. To start a new session in it, use /worktree.',
     );

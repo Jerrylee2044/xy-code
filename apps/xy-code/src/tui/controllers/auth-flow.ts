@@ -1,5 +1,5 @@
 import type {
-  KimiHarness,
+  XYCodeHarness,
   ManagedAccountProfile,
   ManagedAccountProfileResult,
   ManagedWorkspace,
@@ -19,10 +19,10 @@ import type { SlashCommandHost } from '../commands/dispatch';
 import {
   DEFAULT_OAUTH_PROVIDER_NAME,
   OAUTH_LOGIN_REQUIRED_STARTUP_NOTICE,
-} from '../constant/kimi-tui';
+} from '../constant/xy-code-tui';
 import { refreshEffortSwitchConfig } from '#/utils/effort-switch-config';
 import { refreshModelSwitchConfirmConfig } from '#/utils/model-switch-confirm-config';
-import { refreshKimiRegion } from '#/utils/region';
+import { refreshXYCodeRegion } from '#/utils/region';
 import {
   firstNonEmptyWorkspaceName,
   isBusinessMembershipRevokedResult,
@@ -30,7 +30,7 @@ import {
 } from '../utils/business-membership';
 import { lazyModelSelection } from '../utils/model-switch';
 import { thinkingEffortFromConfig } from '../utils/thinking-config';
-import type { AppState, KimiTUIOptions, ManagedWorkspaceSummary } from '../types';
+import type { AppState, XYCodeTUIOptions, ManagedWorkspaceSummary } from '../types';
 
 export interface WorkspaceSwitchSummary {
   readonly displayName: string;
@@ -64,8 +64,8 @@ function switchedWorkspaceDisplayName(
 
 export interface AuthFlowHost {
   session: Session | undefined;
-  readonly harness: KimiHarness;
-  readonly options: KimiTUIOptions;
+  readonly harness: XYCodeHarness;
+  readonly options: XYCodeTUIOptions;
   readonly state?: { readonly appState: AppState };
 
   setAppState(patch: Partial<AppState>): void;
@@ -196,7 +196,7 @@ export class AuthFlowController {
       } catch {}
     }
     try {
-      refreshKimiRegion();
+      refreshXYCodeRegion();
     } catch {}
     if (flight.generation !== this.workspaceRefreshGeneration) return;
     if (typeof this.host.harness.getConfig === 'function') {
@@ -224,7 +224,7 @@ export class AuthFlowController {
   async refreshManagedWorkspaceInBackground(): Promise<void> {
     if (typeof this.host.harness.auth.getAccountProfile !== 'function') return;
     const generation = ++this.workspaceRefreshGeneration;
-    let status: Awaited<ReturnType<KimiHarness['auth']['status']>>;
+    let status: Awaited<ReturnType<XYCodeHarness['auth']['status']>>;
     try {
       status = await this.host.harness.auth.status(DEFAULT_OAUTH_PROVIDER_NAME);
     } catch {

@@ -176,7 +176,7 @@ describe('createOriginHook (onRequest hook)', () => {
     });
     expect(res.statusCode).toBe(200);
     expect(res.headers['access-control-allow-headers']).toBe(
-      'Content-Type, Authorization, X-Kimi-Client-Id, X-Kimi-Client-Name, X-Kimi-Client-Version, X-Kimi-Client-Ui-Mode',
+      'Content-Type, Authorization, X-XYCode-Client-Id, X-XYCode-Client-Name, X-XYCode-Client-Version, X-XYCode-Client-Ui-Mode',
     );
   });
 });

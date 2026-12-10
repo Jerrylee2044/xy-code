@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 import { createWorkspaceRig } from '../src/testing/workspaceRig';
 import { sessionsStore } from '../src/stores/sessions';
 import { sessionListStore, setSessionListHooks } from '../src/stores/sessionList';
@@ -71,7 +71,7 @@ interface SetupOptions {
 function createState({ loaded, cursor, hasMore, listSessions }: SetupOptions) {
   const archiveSessionMock = vi.fn().mockResolvedValue({ archived: true });
   const pushOperationFailureMock = vi.fn();
-  initClientApi(createFakeKimiWebApi({
+  initClientApi(createFakeXYCodeWebApi({
     archiveSession: archiveSessionMock,
     listSessions,
   } as never));
@@ -145,12 +145,12 @@ function ids(sessions: { id: string }[]): string[] {
 
 describe('archiveSession — backfill and cursor re-anchoring', () => {
   beforeEach(() => {
-    setKimiClientDeps({ t: (key) => key });
+    setXYCodeClientDeps({ t: (key) => key });
   });
 
   afterEach(() => {
     resetClientApi();
-    resetKimiClientDeps();
+    resetXYCodeClientDeps();
   });
 
   it('archiving a middle row fetches the next page to restore the loaded count', async () => {
@@ -378,12 +378,12 @@ describe('archiveSession — backfill and cursor re-anchoring', () => {
 
 describe('applyRemoteSessionArchived — event.session.archived reconciliation', () => {
   beforeEach(() => {
-    setKimiClientDeps({ t: (key) => key });
+    setXYCodeClientDeps({ t: (key) => key });
   });
 
   afterEach(() => {
     resetClientApi();
-    resetKimiClientDeps();
+    resetXYCodeClientDeps();
   });
 
   it('removes the session from the pool, folds it into the done list, and backfills', async () => {
@@ -574,7 +574,7 @@ describe('applyRemoteSessionArchived — event.session.archived reconciliation',
       hasMore: true,
       listSessions,
     });
-    initClientApi(createFakeKimiWebApi({
+    initClientApi(createFakeXYCodeWebApi({
       archiveSession: archiveSessionMock,
       listSessions,
       restoreSession: vi.fn().mockResolvedValue(restored),
@@ -614,7 +614,7 @@ describe('applyRemoteSessionArchived — event.session.archived reconciliation',
       hasMore: true,
       listSessions,
     });
-    initClientApi(createFakeKimiWebApi({
+    initClientApi(createFakeXYCodeWebApi({
       archiveSession: archiveSessionMock,
       listSessions,
       restoreSession: vi.fn().mockResolvedValue(restored),
@@ -645,7 +645,7 @@ describe('applyRemoteSessionArchived — event.session.archived reconciliation',
       hasMore: true,
       listSessions,
     });
-    initClientApi(createFakeKimiWebApi({
+    initClientApi(createFakeXYCodeWebApi({
       archiveSession: archiveSessionMock,
       listSessions,
       restoreSession: vi.fn().mockResolvedValue(restored),
@@ -694,7 +694,7 @@ describe('applyRemoteSessionArchived — event.session.archived reconciliation',
       hasMore: true,
       listSessions,
     });
-    initClientApi(createFakeKimiWebApi({
+    initClientApi(createFakeXYCodeWebApi({
       archiveSession: archiveSessionMock,
       listSessions,
       restoreSession: vi.fn().mockResolvedValue(restored),
@@ -738,7 +738,7 @@ describe('applyRemoteSessionArchived — event.session.archived reconciliation',
       hasMore: true,
       listSessions,
     });
-    initClientApi(createFakeKimiWebApi({
+    initClientApi(createFakeXYCodeWebApi({
       archiveSession: archiveSessionMock,
       listSessions,
     } as never));
@@ -781,7 +781,7 @@ describe('applyRemoteSessionArchived — event.session.archived reconciliation',
       hasMore: true,
       listSessions,
     });
-    initClientApi(createFakeKimiWebApi({
+    initClientApi(createFakeXYCodeWebApi({
       archiveSession: archiveSessionMock,
       listSessions,
       restoreSession: vi.fn().mockResolvedValue(restored),

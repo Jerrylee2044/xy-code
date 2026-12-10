@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { DaemonKimiWebApi } from '../src/api/daemon/client';
+import { DaemonXYCodeWebApi } from '../src/api/daemon/client';
 import { DaemonApiError } from '../src/api/errors';
 
 const identity = {
@@ -10,7 +10,7 @@ const identity = {
 };
 
 function makeApi() {
-  return new DaemonKimiWebApi({
+  return new DaemonXYCodeWebApi({
     origin: 'http://test.local',
     identity,
   });
@@ -22,7 +22,7 @@ function envelope(data: unknown, status = 200): Response {
 
 const wireCapability = {
   id: 'kimi-cu',
-  display_name: 'Kimi Computer Use',
+  display_name: 'XYCode Computer Use',
   description: 'macOS GUI automation',
   supported: true,
   state: 'partial',
@@ -34,7 +34,7 @@ const wireCapability = {
   install: { running: false },
 };
 
-describe('DaemonKimiWebApi capabilities', () => {
+describe('DaemonXYCodeWebApi capabilities', () => {
   it('listCapabilities GETs /capabilities and returns the array', async () => {
     const fetchMock = vi
       .fn()

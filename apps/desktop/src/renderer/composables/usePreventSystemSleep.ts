@@ -10,7 +10,7 @@ interface PreventSleepBridge {
 
 function bridge(): PreventSleepBridge | undefined {
   if (typeof window === 'undefined') return undefined;
-  return (window as { kimiDesktop?: PreventSleepBridge }).kimiDesktop;
+  return (window as { xyCodeDesktop?: PreventSleepBridge }).xyCodeDesktop;
 }
 
 export function usePreventSystemSleep(): {

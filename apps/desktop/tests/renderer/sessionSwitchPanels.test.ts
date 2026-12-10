@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, h, nextTick, ref, type App } from 'vue';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { buildWholeFileDiffLines, type ChatTurn } from '@xy-code/app-core/client';
 import { FetchTurnFileContentKey, ModelDisplayKey, SubagentEffortKey } from '@xy-code/app-client/contracts';
 import { panelApiKey } from '@xy-code/app-client/panel';
@@ -16,7 +16,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock('@xy-code/app-client/client', () => ({
   sessionObservationOptions: () => ({}),
   turnFileChangesFetcher: () => async () => [],
-  useKimiWebClient: () => mocks.client,
+  useXYCodeWebClient: () => mocks.client,
 }));
 
 vi.mock('../../src/renderer/lib/browserOverlayMenu', () => ({
@@ -64,7 +64,7 @@ vi.mock('@xy-code/app-components', async (importOriginal) => {
   ChatPane: { render: () => h('div', { class: 'chat' }) },
   Composer: { render: () => null },
   ConversationToc: { render: () => null },
-  KimiMascotPeek: { render: () => null },
+  XYCodeMascotPeek: { render: () => null },
   OpenInMenu: { render: () => null },
   WorkspaceRecentSessions: { render: () => null },
   WorkspaceTrustDialog: { render: () => null },
@@ -272,7 +272,7 @@ function mountShell(options: { withPanelTabs?: boolean; fetchContent?: (turnId: 
       ]);
     },
   });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.provide(panelApiKey, undefined);
   app.provide(ModelDisplayKey, (alias: string | undefined) => alias);
   app.provide(SubagentEffortKey, () => undefined);

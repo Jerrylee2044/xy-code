@@ -4,7 +4,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { FileTokenStorage, XY_CODE_PROVIDER_NAME, resolveKimiTokenStorageName } from '@xy-code/xy-code-oauth';
+import { FileTokenStorage, XY_CODE_PROVIDER_NAME, resolveXYCodeTokenStorageName } from '@xy-code/xy-code-oauth';
 import {
   registrationRejected,
   serviceError,
@@ -39,7 +39,7 @@ const handles: RemoteControlHandle[] = [];
 beforeEach(async () => {
   relay = await startRemoteControlRelay({ refreshToken: REFRESH_TOKEN });
   homeDir = await mkdtemp(join(tmpdir(), 'kimi-rc-fake-relay-'));
-  await new FileTokenStorage(join(homeDir, 'credentials')).save(resolveKimiTokenStorageName({ providerName: XY_CODE_PROVIDER_NAME }), {
+  await new FileTokenStorage(join(homeDir, 'credentials')).save(resolveXYCodeTokenStorageName({ providerName: XY_CODE_PROVIDER_NAME }), {
     accessToken: 'contract-access-token',
     refreshToken: REFRESH_TOKEN,
     expiresAt: 0,

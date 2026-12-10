@@ -1,8 +1,8 @@
 import { testModule } from '../../../harness';
-import type { KimiOpenAITransportFixture } from '../types';
+import type { XYCodeOpenAITransportFixture } from '../types';
 
 export default {
-  name: 'as a Kimi OpenAI user, I want quota errors to retain their trace diagnostics',
+  name: 'as a XYCode OpenAI user, I want quota errors to retain their trace diagnostics',
   module: testModule(),
   endpoint: { baseUrl: 'https://example.test/v1', apiKey: 'test-key' },
   stream: false,
@@ -28,4 +28,4 @@ export default {
       },
     },
   },
-} satisfies KimiOpenAITransportFixture;
+} satisfies XYCodeOpenAITransportFixture;

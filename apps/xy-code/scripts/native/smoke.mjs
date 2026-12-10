@@ -153,7 +153,7 @@ async function runSshAskpassSmoke() {
   }
 }
 
-async function runKimi(args) {
+async function runXYCode(args) {
   try {
     const { stdout, stderr } = await execFileAsync(executablePath, args, {
       cwd: appRoot,
@@ -168,7 +168,7 @@ async function runKimi(args) {
   }
 }
 
-async function runKimiWithEnv(args, env) {
+async function runXYCodeWithEnv(args, env) {
   try {
     const { stdout, stderr } = await execFileAsync(executablePath, args, {
       cwd: appRoot,
@@ -192,20 +192,20 @@ function assertIncludes(output, expected, command) {
 
 await ensureExecutableExists();
 
-const versionOutput = await runKimi(['--version']);
+const versionOutput = await runXYCode(['--version']);
 assertIncludes(versionOutput, expectedVersion, '--version');
 
-const helpOutput = await runKimi(['--help']);
+const helpOutput = await runXYCode(['--help']);
 assertIncludes(helpOutput, 'Usage: xycode', '--help');
 
-const exportHelpOutput = await runKimi(['export', '--help']);
+const exportHelpOutput = await runXYCode(['export', '--help']);
 assertIncludes(exportHelpOutput, 'Usage: xycode export', 'export --help');
 
 const smokeCache = resolve(smokeHome, 'cache');
 await rm(smokeHome, { recursive: true, force: true });
 await mkdir(smokeCache, { recursive: true });
 try {
-  const nativeAssetOutput = await runKimiWithEnv(['--version'], {
+  const nativeAssetOutput = await runXYCodeWithEnv(['--version'], {
     XY_CODE_CACHE_DIR: smokeCache,
     XY_CODE_HOME: smokeHome,
     XY_CODE_NATIVE_ASSET_SMOKE: '1',
@@ -225,7 +225,7 @@ try {
     pluginEntry,
     'await Promise.resolve();\nconsole.log(`plugin entry ran ${process.argv.slice(2).join(" ")}`);\n',
   );
-  const pluginOutput = await runKimiWithEnv(['__plugin_run_node', pluginEntry, 'alpha', 'beta'], {
+  const pluginOutput = await runXYCodeWithEnv(['__plugin_run_node', pluginEntry, 'alpha', 'beta'], {
     XY_CODE_HOME: smokeHome,
     KIMI_PLUGIN_ROOT: pluginRoot,
   });

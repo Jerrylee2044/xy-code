@@ -1,5 +1,5 @@
 import { ref } from 'vue';
-import { useKimiWebClient as realClient } from '../../../../../packages/app-client/src/client/useKimiWebClient';
+import { useXYCodeWebClient as realClient } from '../../../../../packages/app-client/src/client/useXYCodeWebClient';
 export * from '../../../../../packages/app-client/src/client/index';
 
 export const turns = ref([]);
@@ -15,7 +15,7 @@ export function setOlderPages(pages) {
 }
 export const status = { model: 'Replay', modelId: '', ctxUsed: 0, ctxMax: 128000, permission: 'manual', branch: '', cwd: '/tmp/layout-jitter', isGitRepo: false };
 
-export function useKimiWebClient() {
+export function useXYCodeWebClient() {
   return {
     ...realClient(), turns, tasks, activeSessionId: sessionId, turnActive: ref(false),
     hasMoreMessages: hasMore, loadingMoreMessages: loadingMore,

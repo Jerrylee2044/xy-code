@@ -245,7 +245,7 @@ describe('OAuthService', () => {
             id: 'kimi-k2',
             limit: { context: 131072 },
             reasoning: { type: 'both' },
-            display_name: 'Kimi K2',
+            display_name: 'XYCode K2',
           },
         ],
       }),
@@ -259,7 +259,7 @@ describe('OAuthService', () => {
     model: 'kimi-k2',
     maxContextSize: 131072,
     capabilities: ['thinking', 'tool_use'],
-    displayName: 'Kimi K2',
+    displayName: 'XYCode K2',
   };
 
   const managedK25Alias: ModelRecord = {
@@ -267,7 +267,7 @@ describe('OAuthService', () => {
     model: 'kimi-k2.5',
     maxContextSize: 262144,
     capabilities: ['thinking', 'tool_use'],
-    displayName: 'Kimi K2.5',
+    displayName: 'XYCode K2.5',
   };
 
   function stubGatedManagedModelsFetch(): {
@@ -288,19 +288,19 @@ describe('OAuthService', () => {
               id: 'kimi-k2',
               limit: { context: 131072 },
               reasoning: { type: 'both' },
-              display_name: 'Kimi K2',
+              display_name: 'XYCode K2',
             },
             {
               id: 'kimi-k2.5',
               limit: { context: 262144 },
               reasoning: { type: 'both' },
-              display_name: 'Kimi K2.5',
+              display_name: 'XYCode K2.5',
             },
             {
               id: 'kimi-k3',
               limit: { context: 1048576 },
               reasoning: { type: 'both' },
-              display_name: 'Kimi K3',
+              display_name: 'XYCode K3',
             },
           ],
         }),
@@ -361,7 +361,7 @@ describe('OAuthService', () => {
   });
 
   it('keeps the provider display name a user set when login provisions the managed provider again', async () => {
-    providers[OAUTH_PROVIDER] = { type: 'kimi', baseUrl: 'https://api.example.com', displayName: 'Work Kimi' };
+    providers[OAUTH_PROVIDER] = { type: 'kimi', baseUrl: 'https://api.example.com', displayName: 'Work XYCode' };
     stubManagedModelsFetch();
     toolkit.login.mockImplementation((_provider, options) => {
       options.onDeviceCode(deviceAuth);
@@ -373,7 +373,7 @@ describe('OAuthService', () => {
 
     expect(providerSet).toHaveBeenCalledWith(
       OAUTH_PROVIDER,
-      expect.objectContaining({ type: 'kimi', apiKey: '', displayName: 'Work Kimi' }),
+      expect.objectContaining({ type: 'kimi', apiKey: '', displayName: 'Work XYCode' }),
     );
   });
 
@@ -1059,7 +1059,7 @@ describe('OAuthService', () => {
             id: 'kimi-k2',
             limit: { context: 131072 },
             reasoning: { type: 'both' },
-            display_name: 'Kimi K2',
+            display_name: 'XYCode K2',
           },
         ],
       }),
@@ -1114,7 +1114,7 @@ describe('OAuthService', () => {
               id: 'kimi-k2',
               limit: { context: 131072 },
               reasoning: { type: 'both' },
-              display_name: 'Kimi K2',
+              display_name: 'XYCode K2',
             },
           ],
         }),
@@ -1149,7 +1149,7 @@ describe('OAuthService', () => {
             id: 'kimi-k2',
             limit: { context: 131072 },
             reasoning: { type: 'both' },
-            display_name: 'Kimi K2',
+            display_name: 'XYCode K2',
           },
         ],
       }),

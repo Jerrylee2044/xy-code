@@ -7,27 +7,27 @@ import { promisify } from 'node:util';
 import {
   FileTokenStorage,
   resolveXYCodeOAuthRef,
-  resolveKimiTokenStorageName,
+  resolveXYCodeTokenStorageName,
 } from '@xy-code/xy-code-oauth';
 import { createGitRepository, createGitWorktree, fakeMcpServer, normalize, removeDirectory, slashPathOf, type GitWorktreeLayout } from '@xy-code/testkit/fixtures';
 import { createFakeModel, say } from '@xy-code/testkit/model';
-import { createKimiServices, createModelCatalog, startModelCatalog } from '@xy-code/testkit/services';
+import { createXYCodeServices, createModelCatalog, startModelCatalog } from '@xy-code/testkit/services';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
   buildDaemonFileUrl,
-  createKimiHarness,
+  createXYCodeHarness,
   ErrorCodes,
-  fromKimiErrorPayload,
+  fromXYCodeErrorPayload,
   isDaemonFileUrl,
-  isKimiError,
+  isXYCodeError,
   KIMI_ERROR_INFO,
-  KimiHarness,
+  XYCodeHarness,
   limitAgentReplayByTurns,
   SDKRpcClientBase,
   SDKRpcClientV2,
   Session,
-  toKimiErrorPayload,
+  toXYCodeErrorPayload,
   type Event,
   type ClientKind,
   type WorktreeCreateEvent,
@@ -135,10 +135,10 @@ function stubProcessPlatform(platform: NodeJS.Platform): () => void {
   };
 }
 
-async function makeHarness(): Promise<{ harness: KimiHarness; homeDir: string }> {
+async function makeHarness(): Promise<{ harness: XYCodeHarness; homeDir: string }> {
   const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
   tempDirs.push(homeDir);
-  return { harness: createKimiHarness({ homeDir, identity: TEST_IDENTITY }), homeDir };
+  return { harness: createXYCodeHarness({ homeDir, identity: TEST_IDENTITY }), homeDir };
 }
 
 async function sessionDirExists(homeDir: string, sessionId: string): Promise<boolean> {
@@ -412,7 +412,7 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
   it('forwards process-stop authorization through harness and session capability installs', async () => {
     const status = {
       id: 'kimi-cu' as const,
-      displayName: 'Kimi Computer Use',
+      displayName: 'XYCode Computer Use',
       description: 'Computer operations on Windows',
       supported: true,
       state: 'partial' as const,
@@ -598,13 +598,13 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
     ].join('\n');
   }
 
-  async function makeEnvironmentHarness(options: { readonly defaultCwd?: string } = {}): Promise<{ harness: KimiHarness; client: SDKRpcClientV2; homeDir: string }> {
+  async function makeEnvironmentHarness(options: { readonly defaultCwd?: string } = {}): Promise<{ harness: XYCodeHarness; client: SDKRpcClientV2; homeDir: string }> {
     vi.stubEnv('XY_CODE_EXPERIMENTAL_FLAG', 'false');
     const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
     tempDirs.push(homeDir);
     await writeFile(join(homeDir, 'config.toml'), runtimeConfigToml(options.defaultCwd ?? '/remote/work'), 'utf-8');
     const client = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY });
-    const harness = new KimiHarness(client, {
+    const harness = new XYCodeHarness(client, {
       identity: client.identity,
       homeDir: client.homeDir,
       configPath: client.configPath,
@@ -639,7 +639,7 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
     tempDirs.push(workDir, homeDir);
     await writeFile(join(homeDir, 'config.toml'), config, 'utf-8');
     const client = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY });
-    const harness = new KimiHarness(client, {
+    const harness = new XYCodeHarness(client, {
       identity: client.identity,
       homeDir: client.homeDir,
       configPath: client.configPath,
@@ -795,7 +795,7 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
     await writeFile(join(homeDir, 'config.toml'), runtimeConfigToml(remoteDir), 'utf-8');
     const { worktree } = await gitWorktreeLayout();
     const records: TelemetryRecord[] = [];
-    const harness = createKimiHarness({ homeDir, identity: TEST_IDENTITY, telemetry: recordingTelemetry(records) });
+    const harness = createXYCodeHarness({ homeDir, identity: TEST_IDENTITY, telemetry: recordingTelemetry(records) });
     const provider = await attachFakeBoxEnvironment(harness['rpc'] as SDKRpcClientV2);
     try {
       const remote = await harness.createSession({ workDir: worktree, environmentId: 'fake-box' });
@@ -935,7 +935,7 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
       await rm(join(homeDir, 'projects.json'));
     }],
     ['its project was removed', async (homeDir, projectId) => {
-      const harness = createKimiHarness({ homeDir, identity: TEST_IDENTITY });
+      const harness = createXYCodeHarness({ homeDir, identity: TEST_IDENTITY });
       try {
         await (harness['rpc'] as SDKRpcClientV2).engineAccessor.get(IProjectService).delete(projectId);
       } finally {
@@ -951,7 +951,7 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
     const projectId = encodeWorkDirKey(main);
     await lose(homeDir, projectId);
 
-    const reopened = createKimiHarness({ homeDir, identity: TEST_IDENTITY });
+    const reopened = createXYCodeHarness({ homeDir, identity: TEST_IDENTITY });
     try {
       expect((await reopened.resumeSession({ id: created.id })).workDir).toBe(slashPathOf(worktree));
       const workspaces = (reopened['rpc'] as SDKRpcClientV2).engineAccessor.get(IProjectService);
@@ -1168,7 +1168,7 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
       null,
       { statusCode: undefined },
     );
-    expect(toKimiErrorPayload(rateLimit)).toMatchObject({
+    expect(toXYCodeErrorPayload(rateLimit)).toMatchObject({
       code: ErrorCodes.PROVIDER_RATE_LIMIT,
       message: 'backend stream rate limit',
       details: { statusCode: undefined, requestId: 'req-stream' },
@@ -1176,31 +1176,31 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
     });
 
     const message = '<html><title>Backend title</title><body>Backend body</body></html>\r\n';
-    expect(toKimiErrorPayload(new APIStatusError(502, message, true))).toMatchObject({
+    expect(toXYCodeErrorPayload(new APIStatusError(502, message, true))).toMatchObject({
       message,
     });
 
     const retryableClientError = new APIStatusError(400, 'explicitly retryable', true);
-    expect(toKimiErrorPayload(retryableClientError)).toMatchObject({
+    expect(toXYCodeErrorPayload(retryableClientError)).toMatchObject({
       code: ErrorCodes.PROVIDER_API_ERROR,
       message: 'explicitly retryable',
       retryable: true,
     });
 
     const deterministicServerError = new APIStatusError(503, 'explicitly deterministic', false);
-    expect(toKimiErrorPayload(deterministicServerError)).toMatchObject({
+    expect(toXYCodeErrorPayload(deterministicServerError)).toMatchObject({
       code: ErrorCodes.PROVIDER_API_ERROR,
       message: 'explicitly deterministic',
       retryable: false,
     });
 
     for (const error of [retryableClientError, deterministicServerError]) {
-      const revived = fromKimiErrorPayload(toKimiErrorPayload(error));
-      expect(toKimiErrorPayload(revived).retryable).toBe(error.retryable);
+      const revived = fromXYCodeErrorPayload(toXYCodeErrorPayload(error));
+      expect(toXYCodeErrorPayload(revived).retryable).toBe(error.retryable);
     }
   });
 
-  it('restates engine MCP management Error2s as KimiError, undeclared codes as internal', async () => {
+  it('restates engine MCP management Error2s as XYCodeError, undeclared codes as internal', async () => {
     const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
     tempDirs.push(homeDir);
     const client = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY });
@@ -1222,25 +1222,25 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
           }),
         );
         const oauthError = await captureRejection(client.listGlobalMcpServers());
-        expect(isKimiError(oauthError)).toBe(true);
+        expect(isXYCodeError(oauthError)).toBe(true);
         expect(oauthError).toMatchObject({
           code: 'mcp.oauth_failed',
           message: 'OAuth flow timed out',
           details: { flowId: 'flow-1' },
         });
-        expect(toKimiErrorPayload(oauthError)).toMatchObject({
+        expect(toXYCodeErrorPayload(oauthError)).toMatchObject({
           code: 'mcp.oauth_failed',
           message: 'OAuth flow timed out',
         });
 
         listSpy.mockRejectedValueOnce(new Error2('mcp.future_code' as never, 'from a newer engine'));
         const unknownError = await captureRejection(client.listGlobalMcpServers());
-        expect(isKimiError(unknownError)).toBe(true);
+        expect(isXYCodeError(unknownError)).toBe(true);
         expect(unknownError).toMatchObject({
           code: ErrorCodes.INTERNAL,
           message: 'from a newer engine',
         });
-        expect(toKimiErrorPayload(unknownError)).toMatchObject({
+        expect(toXYCodeErrorPayload(unknownError)).toMatchObject({
           code: ErrorCodes.INTERNAL,
           message: 'from a newer engine',
         });
@@ -1311,7 +1311,7 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
     }
   });
 
-  it('restates engine session-lock Error2s as KimiError on the conflict-handled entry points', async () => {
+  it('restates engine session-lock Error2s as XYCodeError on the conflict-handled entry points', async () => {
     const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
     const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
     tempDirs.push(homeDir, workDir);
@@ -1398,7 +1398,7 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
       for (const { name, rejectWith, call } of entryPoints) {
         rejectWith(occupied);
         const error = await captureRejection(call());
-        expect(isKimiError(error), name).toBe(true);
+        expect(isXYCodeError(error), name).toBe(true);
         expect(error, name).toMatchObject({
           code: occupied.code,
           message: occupied.message,
@@ -1553,7 +1553,7 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
     try {
       const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
       tempDirs.push(homeDir);
-      const harness = createKimiHarness({ homeDir, identity: TEST_IDENTITY });
+      const harness = createXYCodeHarness({ homeDir, identity: TEST_IDENTITY });
       try {
         await expect(harness.ensureConfigFile()).rejects.toBeInstanceOf(HostProcessError);
         await expect(harness.ensureConfigFile()).rejects.toMatchObject({
@@ -1574,7 +1574,7 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
     try {
       const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-'));
       tempDirs.push(homeDir);
-      const harness = createKimiHarness({ homeDir, identity: TEST_IDENTITY });
+      const harness = createXYCodeHarness({ homeDir, identity: TEST_IDENTITY });
       try {
         await expect(harness.ensureConfigFile()).resolves.toBeUndefined();
       } finally {
@@ -1638,11 +1638,11 @@ describe('SDKRpcClientV2 (agent-core-v2 wiring)', () => {
     tempDirs.push(homeDir);
     const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
     tempDirs.push(workDir);
-    const kimi = createKimiServices({ accessToken: 'test-access-token' });
+    const kimi = createXYCodeServices({ accessToken: 'test-access-token' });
     const titleBaseUrl = kimi.baseUrl;
     const titleOAuthRef = resolveXYCodeOAuthRef({ baseUrl: titleBaseUrl });
     await new FileTokenStorage(join(homeDir, 'credentials')).save(
-      resolveKimiTokenStorageName({ oauthKey: titleOAuthRef.key }),
+      resolveXYCodeTokenStorageName({ oauthKey: titleOAuthRef.key }),
       {
         accessToken: 'test-access-token',
         refreshToken: 'test-refresh-token',
@@ -1679,7 +1679,7 @@ key = "${titleOAuthRef.key}"
     );
     kimi.title('Generated title');
     const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation(kimi.fetch);
-    const harness = createKimiHarness({ homeDir, identity: TEST_IDENTITY });
+    const harness = createXYCodeHarness({ homeDir, identity: TEST_IDENTITY });
 
     try {
       const session = await harness.createSession({ id: 'ses_generated_title_event', workDir });
@@ -1734,11 +1734,11 @@ key = "${titleOAuthRef.key}"
     tempDirs.push(homeDir);
     const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
     tempDirs.push(workDir);
-    const kimi = createKimiServices({ accessToken: 'test-access-token' });
+    const kimi = createXYCodeServices({ accessToken: 'test-access-token' });
     const titleBaseUrl = kimi.baseUrl;
     const titleOAuthRef = resolveXYCodeOAuthRef({ baseUrl: titleBaseUrl });
     await new FileTokenStorage(join(homeDir, 'credentials')).save(
-      resolveKimiTokenStorageName({ oauthKey: titleOAuthRef.key }),
+      resolveXYCodeTokenStorageName({ oauthKey: titleOAuthRef.key }),
       {
         accessToken: 'test-access-token',
         refreshToken: 'test-refresh-token',
@@ -1948,7 +1948,7 @@ key = "${titleOAuthRef.key}"
     const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-work-'));
     tempDirs.push(homeDir, workDir);
     const owner = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY });
-    const harness = createKimiHarness({ homeDir, identity: TEST_IDENTITY });
+    const harness = createXYCodeHarness({ homeDir, identity: TEST_IDENTITY });
 
     try {
       await owner.createSession({ id: 'ses_resume_occupied', workDir });
@@ -1982,7 +1982,7 @@ key = "${titleOAuthRef.key}"
       `default_model = "acme/main"\n\n[providers.acme]\ntype = "openai"\nbase_url = "https://127.0.0.1:9/v1"\n\n[models."acme/main"]\nprovider = "acme"\nmodel = "main-wire"\nmax_context_size = 100000\n`,
     );
     const owner = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY });
-    const harness = createKimiHarness({ homeDir, identity: TEST_IDENTITY });
+    const harness = createXYCodeHarness({ homeDir, identity: TEST_IDENTITY });
     const sessionId = 'ses_resume_occupied_task';
     const model = createFakeModel();
     model.route('prompt', () => true).script(say('reloaded and continued'));
@@ -2293,9 +2293,9 @@ key = "${titleOAuthRef.key}"
         'utf-8',
       );
       const mainFailure = await client.resumeSession({ id: 'ses_resume_fail' }).catch((error: unknown) => error);
-      expect(isKimiError(mainFailure)).toBe(true);
+      expect(isXYCodeError(mainFailure)).toBe(true);
       expect(mainFailure).toMatchObject({ code: ErrorCodes.WIRE_VERSION_TOO_LOW });
-      expect(toKimiErrorPayload(mainFailure)).toMatchObject({
+      expect(toXYCodeErrorPayload(mainFailure)).toMatchObject({
         code: ErrorCodes.WIRE_VERSION_TOO_LOW,
         message: expect.stringContaining('Upgrade XY Code'),
       });
@@ -2621,7 +2621,7 @@ key = "${titleOAuthRef.key}"
     await writeSkill(join(homeDir, 'skills', 'demo-user-skill'), 'demo-user-skill');
     await writeSkill(join(workDir, '.xy-code', 'skills', 'demo-project-skill'), 'demo-project-skill');
     await writeSkill(join(explicitDir, 'demo-explicit-skill'), 'demo-explicit-skill');
-    const harness = createKimiHarness({
+    const harness = createXYCodeHarness({
       homeDir,
       identity: TEST_IDENTITY,
       skillDirs: [explicitDir],
@@ -2665,7 +2665,7 @@ key = "${titleOAuthRef.key}"
     const source = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-plugin-'));
     tempDirs.push(homeDir, source);
     await writeFile(
-      join(source, 'kimi.plugin.json'),
+      join(source, 'xy-code.plugin.json'),
       JSON.stringify({ name: 'demo', version: '1.0.0' }),
     );
     const rpc = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY });
@@ -2698,7 +2698,7 @@ key = "${titleOAuthRef.key}"
       { event: 'TurnStarted', command: 'echo turn' },
     ];
     await writeFile(
-      join(source, 'kimi.plugin.json'),
+      join(source, 'xy-code.plugin.json'),
       JSON.stringify({ name: 'demo', version: '1.0.0', hooks }),
     );
     const rpc = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY });
@@ -2934,7 +2934,7 @@ key = "${titleOAuthRef.key}"
       await harness.close();
     }
 
-    const restarted = createKimiHarness({ homeDir, identity: TEST_IDENTITY });
+    const restarted = createXYCodeHarness({ homeDir, identity: TEST_IDENTITY });
     try {
       const config = await restarted.getConfig();
       expect(config.permission?.dangerousCommandGuard).toBe(false);
@@ -2954,7 +2954,7 @@ key = "${titleOAuthRef.key}"
       await harness.close();
     }
 
-    const restarted = createKimiHarness({ homeDir, identity: TEST_IDENTITY });
+    const restarted = createXYCodeHarness({ homeDir, identity: TEST_IDENTITY });
     try {
       const config = await restarted.getConfig();
       expect(config.loopControl?.maxAttemptsPerStep).toBe(3);
@@ -3946,7 +3946,7 @@ describe('SDKRpcClientV2 workspace trust', () => {
     );
     vi.stubEnv('XY_CODE_EXPERIMENTAL_FLAG', 'false');
     const client = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY });
-    const harness = new KimiHarness(client, {
+    const harness = new XYCodeHarness(client, {
       identity: client.identity,
       homeDir: client.homeDir,
       configPath: client.configPath,
@@ -4036,7 +4036,7 @@ describe('SDKRpcClientV2 workspace trust', () => {
     } finally {
       await harness.close();
     }
-    const reopened = createKimiHarness({ homeDir, identity: TEST_IDENTITY });
+    const reopened = createXYCodeHarness({ homeDir, identity: TEST_IDENTITY });
     try {
       await expect(reopened.getWorkspaceTrustInfo(worktree)).rejects.toThrow('workspace-trust');
     } finally {
@@ -4184,7 +4184,7 @@ describe('SDKRpcClientV2 workspace trust', () => {
     const servers = (name: string) => JSON.stringify({ mcpServers: { [name]: { command: `${name}-cmd` } } });
 
     async function managedSession(
-      harness: KimiHarness,
+      harness: XYCodeHarness,
       input: { readonly primary: string; readonly workDir: string; readonly id: string },
     ): Promise<string> {
       const { engineAccessor } = harness['rpc'] as SDKRpcClientV2;
@@ -4263,7 +4263,7 @@ describe('SDKRpcClientV2 workspace trust', () => {
       const { worktree } = await gitWorktreeLayout();
       const missing = { sessionId: 'ses_missing' };
       const orphaned = { sessionId: 'ses_managed' };
-      const notFound = { name: 'KimiError', code: 'session.not_found' };
+      const notFound = { name: 'XYCodeError', code: 'session.not_found' };
       try {
         const projectId = await managedSession(harness, { primary: worktree, workDir: worktree, id: 'ses_managed' });
         await (harness['rpc'] as SDKRpcClientV2).engineAccessor.get(IProjectService).delete(projectId);
@@ -4701,7 +4701,7 @@ describe('SDKRpcClientV2 MCP servers of a working directory', () => {
     }
   });
 
-  it.each<[string, (layout: GitWorktreeLayout) => Parameters<KimiHarness['listWorkspaceMcpServers']>, string]>([
+  it.each<[string, (layout: GitWorktreeLayout) => Parameters<XYCodeHarness['listWorkspaceMcpServers']>, string]>([
     ['a worktree', ({ worktree }) => [worktree], 'worktree'],
     ['a directory of the same checkout', ({ main }) => [main, { environmentId: 'local', environmentCwd: join(main, 'src') }], 'home'],
     ['a worktree a local environment pins it to', ({ main, worktree }) => [main, { environmentId: 'local', environmentCwd: worktree }], 'worktree'],
@@ -5711,7 +5711,7 @@ describe('SDKRpcClientV2 engine telemetry', () => {
     const workDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-tel-work-'));
     tempDirs.push(workDir);
     const records: TelemetryRecord[] = [];
-    const harness = createKimiHarness({
+    const harness = createXYCodeHarness({
       homeDir,
       identity: TEST_IDENTITY,
       telemetry: recordingTelemetry(records),
@@ -5733,7 +5733,7 @@ describe('SDKRpcClientV2 engine telemetry', () => {
     tempDirs.push(workDir);
     await writeFile(join(homeDir, 'config.toml'), 'telemetry = false\n', 'utf-8');
     const records: TelemetryRecord[] = [];
-    const harness = createKimiHarness({
+    const harness = createXYCodeHarness({
       homeDir,
       identity: TEST_IDENTITY,
       telemetry: recordingTelemetry(records),
@@ -5759,7 +5759,7 @@ describe('SDKRpcClientV2 engine telemetry', () => {
       'utf-8',
     );
     const records: TelemetryRecord[] = [];
-    const harness = createKimiHarness({
+    const harness = createXYCodeHarness({
       homeDir,
       identity: TEST_IDENTITY,
       telemetry: recordingTelemetry(records),
@@ -5816,7 +5816,7 @@ describe('SDKRpcClientV2 engine telemetry', () => {
     const records: TelemetryRecord[] = [];
     const client = new SDKRpcClientV2({ homeDir, identity: TEST_IDENTITY, telemetry: recordingTelemetry(records) });
     client.suppressEngineSessionStarted();
-    const harness = new KimiHarness(client, {
+    const harness = new XYCodeHarness(client, {
       identity: client.identity,
       homeDir: client.homeDir,
       configPath: client.configPath,
@@ -5889,7 +5889,7 @@ async function writeSkill(dir: string, name: string): Promise<void> {  await mkd
   );
 }
 
-describe('KimiHarness worktrees', () => {
+describe('XYCodeHarness worktrees', () => {
   const execFileAsync = promisify(execFile);
 
   async function git(cwd: string, ...args: string[]): Promise<string> {
@@ -5899,7 +5899,7 @@ describe('KimiHarness worktrees', () => {
 
   async function makeWorktreeHarness(
     records?: TelemetryRecord[],
-  ): Promise<{ harness: KimiHarness; homeDir: string; repo: string }> {
+  ): Promise<{ harness: XYCodeHarness; homeDir: string; repo: string }> {
     const homeDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-wt-home-'));
     const repoDir = await mkdtemp(join(tmpdir(), 'kimi-sdk-v2-wt-repo-'));
     tempDirs.push(homeDir, repoDir);
@@ -5911,7 +5911,7 @@ describe('KimiHarness worktrees', () => {
     await git(repoDir, 'add', 'README.md');
     await git(repoDir, 'commit', '-q', '-m', 'init');
     const repo = await realpath(repoDir);
-    const harness = createKimiHarness({
+    const harness = createXYCodeHarness({
       homeDir,
       identity: TEST_IDENTITY,
       ...(records === undefined ? {} : { telemetry: recordingTelemetry(records) }),
@@ -5939,7 +5939,7 @@ describe('KimiHarness worktrees', () => {
     const repo = await realpath(repoDir);
 
     const records: TelemetryRecord[] = [];
-    const harness = createKimiHarness({
+    const harness = createXYCodeHarness({
       homeDir,
       identity: TEST_IDENTITY,
       telemetry: recordingTelemetry(records),
@@ -6070,26 +6070,26 @@ describe('KimiHarness worktrees', () => {
     }
   });
 
-  it('restates worktree engine errors as KimiError with their details', async () => {
+  it('restates worktree engine errors as XYCodeError with their details', async () => {
     const { harness, homeDir, repo } = await makeWorktreeHarness();
     try {
       const created = await harness.createWorktree({ cwd: repo, name: 'feat-a' });
 
       const duplicate: unknown = await harness.createWorktree({ cwd: repo, name: 'feat-a' }).catch((error: unknown) => error);
-      expect(isKimiError(duplicate)).toBe(true);
+      expect(isXYCodeError(duplicate)).toBe(true);
       expect(duplicate).toMatchObject({
         code: ErrorCodes.WORKTREE_ALREADY_EXISTS,
         details: { path: created.worktree.path },
       });
       await expect(harness.createWorktree({ cwd: repo, name: 'feat/login' })).rejects.toMatchObject({
-        name: 'KimiError',
+        name: 'XYCodeError',
         code: ErrorCodes.WORKTREE_INVALID_NAME,
         details: { name: 'feat/login', reason: 'slash' },
       });
 
       await writeFile(join(homeDir, 'projects.json'), '{not-valid-json');
       const locateErr: unknown = await harness.resolveWorkLocation(repo).catch((error: unknown) => error);
-      expect(isKimiError(locateErr)).toBe(true);
+      expect(isXYCodeError(locateErr)).toBe(true);
     } finally {
       await harness.close();
     }

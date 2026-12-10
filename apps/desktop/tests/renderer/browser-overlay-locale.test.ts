@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { KimiI18n } from '@xy-code/app-i18n';
+import type { XYCodeI18n } from '@xy-code/app-i18n';
 
 const appUse = vi.fn();
 
@@ -40,7 +40,7 @@ describe('browser overlay locale sync', () => {
 
   it('starts with the stored locale and follows kimi-locale storage changes from the main window', async () => {
     await import('../../src/renderer/browser-overlay');
-    const i18n = appUse.mock.calls[0]?.[0] as KimiI18n;
+    const i18n = appUse.mock.calls[0]?.[0] as XYCodeI18n;
     expect(i18n.global.locale.value).toBe('zh');
     expect(i18n.global.t('status.recentModels')).toBe('最近使用');
 

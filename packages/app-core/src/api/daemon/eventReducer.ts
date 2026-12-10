@@ -23,7 +23,7 @@ export interface CompactionStatus {
   status: 'running';
 }
 
-export interface KimiClientState {
+export interface XYCodeClientState {
   sessions: AppSession[];
   activeSessionId?: string;
   approvalsBySession: Record<string, AppApprovalRequest[]>;
@@ -34,7 +34,7 @@ export interface KimiClientState {
   warnings: AppWarning[];
 }
 
-export function createInitialState(): KimiClientState {
+export function createInitialState(): XYCodeClientState {
   return {
     sessions: [],
     activeSessionId: undefined,
@@ -46,7 +46,7 @@ export function createInitialState(): KimiClientState {
   };
 }
 
-function cloneState(s: KimiClientState): KimiClientState {
+function cloneState(s: XYCodeClientState): XYCodeClientState {
   return {
     ...s,
     sessions: s.sessions,
@@ -95,11 +95,11 @@ export interface EventMeta {
 }
 
 export function reduceAppEvent(
-  state: KimiClientState,
+  state: XYCodeClientState,
   event: AppEvent,
   meta: EventMeta,
   ctx: ReduceContext = DEFAULT_REDUCE_CONTEXT,
-): KimiClientState {
+): XYCodeClientState {
   const next = cloneState(state);
 
   switch (event.type) {

@@ -4,7 +4,7 @@ import {
   createInitialState,
   reduceAppEvent,
   type EventMeta,
-  type KimiClientState,
+  type XYCodeClientState,
 } from '../src/api/daemon/eventReducer';
 import { shallowEqualArray, shallowEqualRecord } from '../src/api/daemon/sliceEquality';
 
@@ -39,7 +39,7 @@ function session(id: string): AppSession {
   };
 }
 
-function seededState(): KimiClientState {
+function seededState(): XYCodeClientState {
   let state = createInitialState();
   state = reduceAppEvent(state, { type: 'sessionCreated', session: session(SID) }, meta());
   state = reduceAppEvent(

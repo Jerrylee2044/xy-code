@@ -1,6 +1,6 @@
 import { dirname, join, normalize } from 'pathe';
 
-import { resolveKimiHome } from '#/app/bootstrap/bootstrap';
+import { resolveXYCodeHome } from '#/app/bootstrap/bootstrap';
 import {
   isMcpServerAllowedByPolicy,
   MANAGED_MCP_SOURCE_ID,
@@ -35,7 +35,7 @@ export async function resolveMcpJsonPaths(input: ResolveMcpJsonPathsInput): Prom
   const projectRoot = (await findGitWorkTree(input.fs, start))?.root ?? start;
 
   return {
-    user: join(resolveKimiHome(input.homeDir), 'mcp.json'),
+    user: join(resolveXYCodeHome(input.homeDir), 'mcp.json'),
     projectRoot: join(projectRoot, '.mcp.json'),
     project: join(input.cwd, '.xy-code', 'mcp.json'),
   };

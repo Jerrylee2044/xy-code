@@ -2,7 +2,7 @@ import PhotoSwipe, { type Bounds } from 'photoswipe';
 import 'photoswipe/style.css';
 import './mediaPreview.css';
 import { openDialogCount } from '@xy-code/app-ui';
-import type { KimiWebApi } from '@xy-code/app-core/api';
+import type { XYCodeWebApi } from '@xy-code/app-core/api';
 import type { ToolMedia } from '@xy-code/app-core/client';
 
 export interface ImagePreviewLabels {
@@ -11,7 +11,7 @@ export interface ImagePreviewLabels {
 }
 
 export interface ImagePreviewOptions {
-  api: Pick<KimiWebApi, 'getFileBlob' | 'getSessionMediaBlob'>;
+  api: Pick<XYCodeWebApi, 'getFileBlob' | 'getSessionMediaBlob'>;
   images: ToolMedia[];
   index: number;
   thumbImg: HTMLImageElement | null;
@@ -70,7 +70,7 @@ export function dimsFromMedia(media: ToolMedia): { w: number; h: number } | null
   return sane(w) && sane(h) ? { w, h } : null;
 }
 
-async function resolveImage(api: Pick<KimiWebApi, 'getFileBlob' | 'getSessionMediaBlob'>, media: ToolMedia, thumbImg: HTMLImageElement | null, signal?: AbortSignal): Promise<ResolvedImage | null> {
+async function resolveImage(api: Pick<XYCodeWebApi, 'getFileBlob' | 'getSessionMediaBlob'>, media: ToolMedia, thumbImg: HTMLImageElement | null, signal?: AbortSignal): Promise<ResolvedImage | null> {
   if (thumbImg?.currentSrc && thumbImg.naturalWidth > 0) {
     return { src: thumbImg.currentSrc, w: thumbImg.naturalWidth, h: thumbImg.naturalHeight, objectUrl: null };
   }

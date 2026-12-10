@@ -1,10 +1,10 @@
 import type { OpenAIRawChunk, OpenAIRawResponse } from '#/llm/builtin/protocol/openai/index';
 
-import type { KimiOpenAIDecodeFixture } from '../types';
+import type { XYCodeOpenAIDecodeFixture } from '../types';
 
 const usage = { prompt_tokens: 5, completion_tokens: 1 };
 
-export const kimiOpenAIDecodeFixtures = [{
+export const xyCodeOpenAIDecodeFixtures = [{
   name: 'kimi-openai-usage-hoist',
   chunks: [{
     id: 'chat-kimi',
@@ -35,4 +35,4 @@ export const kimiOpenAIDecodeFixtures = [{
       choices: [{ message: { content: 'ok' }, finish_reason: 'stop', usage }],
     } as unknown as OpenAIRawResponse,
   },
-}] satisfies KimiOpenAIDecodeFixture[];
+}] satisfies XYCodeOpenAIDecodeFixture[];

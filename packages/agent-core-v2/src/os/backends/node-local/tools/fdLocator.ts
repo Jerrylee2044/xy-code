@@ -5,7 +5,7 @@ import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 
 import { dirname, isAbsolute, join } from 'pathe';
-import { kimiRegionProfile, resolveKimiRegion, type KimiRegion } from '@xy-code/xy-code-oauth';
+import { xyCodeRegionProfile, resolveXYCodeRegion, type XYCodeRegion } from '@xy-code/xy-code-oauth';
 
 import { abortable } from '#/_base/utils/abort';
 import { Error2 } from '#/_base/errors/errors';
@@ -67,7 +67,7 @@ export interface EnsureFdPathOptions {
   readonly allowDownload?: boolean;
   readonly preferCached?: boolean;
   readonly environment?: Environment;
-  readonly resolveRegion?: () => KimiRegion | undefined;
+  readonly resolveRegion?: () => XYCodeRegion | undefined;
   readonly resolveSystemCandidate?: (name: string) => string | undefined;
 }
 
@@ -147,15 +147,15 @@ export function getRemoteFdAssetName(osKind: string, osArch: string): string | n
 
 export function fdArchiveUrl(
   assetName: string,
-  resolveRegion?: () => KimiRegion | undefined,
+  resolveRegion?: () => XYCodeRegion | undefined,
 ): string {
-  const region = resolveRegion?.() ?? resolveKimiRegion();
-  return `${kimiRegionProfile(region).cdnBase}/fd/${assetName}`;
+  const region = resolveRegion?.() ?? resolveXYCodeRegion();
+  return `${xyCodeRegionProfile(region).cdnBase}/fd/${assetName}`;
 }
 
 function fdArchiveForAsset(
   assetName: string,
-  resolveRegion?: () => KimiRegion | undefined,
+  resolveRegion?: () => XYCodeRegion | undefined,
 ): FdArchive {
   const expectedSha256 = FD_ARCHIVE_SHA256[assetName];
   if (expectedSha256 === undefined) {
@@ -268,7 +268,7 @@ async function fetchAndExtractFdArchive(archive: FdArchive, tmp: string): Promis
 
 async function readFdBinary(
   assetName: string,
-  resolveRegion?: () => KimiRegion | undefined,
+  resolveRegion?: () => XYCodeRegion | undefined,
 ): Promise<Buffer> {
   const archive = fdArchiveForAsset(assetName, resolveRegion);
   const tmp = await mkdtemp(join(tmpdir(), 'kimi-fd-'));
@@ -285,7 +285,7 @@ const localFdDownloads = new Map<string, Promise<FdResolution>>();
 function downloadLocalFdWithLock(
   probe: FdProbe,
   shareDir: string,
-  resolveRegion?: () => KimiRegion | undefined,
+  resolveRegion?: () => XYCodeRegion | undefined,
 ): Promise<FdResolution> {
   const destination = join(shareDir, 'bin', localFdBinaryName());
   let pending = localFdDownloads.get(destination);
@@ -334,7 +334,7 @@ function downloadRemoteFdWithLock(
   probe: FdProbe,
   environment: Environment,
   shareDir: string,
-  resolveRegion?: () => KimiRegion | undefined,
+  resolveRegion?: () => XYCodeRegion | undefined,
 ): Promise<FdResolution> {
   const key = `${environment.identity.environmentId} ${environment.identity.generation}`;
   let pending = remoteFdResolutions.get(key);
@@ -351,7 +351,7 @@ async function installRemoteFd(
   probe: FdProbe,
   environment: Environment,
   shareDir: string,
-  resolveRegion?: () => KimiRegion | undefined,
+  resolveRegion?: () => XYCodeRegion | undefined,
 ): Promise<FdResolution> {
   const host = environment.host;
   const fs = environment.fs;

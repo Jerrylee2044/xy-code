@@ -1,10 +1,10 @@
 import { existsSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
-import { kimiCliCommand, repoPath, TIMEOUTS, until, type TestHome } from '@xy-code/testkit/fixtures';
+import { xyCodeCliCommand, repoPath, TIMEOUTS, until, type TestHome } from '@xy-code/testkit/fixtures';
 import { chromium, test, type BrowserContext, type Page } from '@playwright/test';
 
-import { StartupFailure, type Diagnostic, type KimiAccount, type ReopenState, type SurfaceDriver, type SurfaceLaunch, type WindowSize } from '../support/verbs';
+import { StartupFailure, type Diagnostic, type XYCodeAccount, type ReopenState, type SurfaceDriver, type SurfaceLaunch, type WindowSize } from '../support/verbs';
 import { productEnv } from './environment';
 import { offlineStubs } from './offline';
 import { OFFLINE_NAMES, PageDriver, reasonOf } from './page-driver';
@@ -21,7 +21,7 @@ const VIEWPORTS: Readonly<Record<WindowSize, { readonly width: number; readonly 
 interface WebLaunch {
   readonly size: WindowSize;
   readonly home: TestHome;
-  readonly account: KimiAccount | undefined;
+  readonly account: XYCodeAccount | undefined;
   readonly port: string;
   readonly launch: number;
   readonly lastPrompt: string | undefined;
@@ -33,10 +33,10 @@ interface ServerAddress {
   readonly port: string;
 }
 
-function startServerProcess(home: TestHome, account: KimiAccount | undefined, port: string, workspaceTrust: SurfaceLaunch['workspaceTrust']): Promise<TerminalProcess> {
+function startServerProcess(home: TestHome, account: XYCodeAccount | undefined, port: string, workspaceTrust: SurfaceLaunch['workspaceTrust']): Promise<TerminalProcess> {
   return TerminalProcess.start({
     label: 'kimi web',
-    command: kimiCliCommand(),
+    command: xyCodeCliCommand(),
     args: ['web', '--port', port, '--no-open'],
     cwd: home.workspace,
     env: productEnv(home, account, { FORCE_COLOR: '0', ...(workspaceTrust === undefined ? {} : { XY_CODE_TRUST_WORKSPACE: undefined }) }),
@@ -58,7 +58,7 @@ class WebDriver extends PageDriver {
   private readonly stoppedServers: TerminalProcess[] = [];
   private stopped = false;
   private readonly home: TestHome;
-  private readonly account: KimiAccount | undefined;
+  private readonly account: XYCodeAccount | undefined;
   private readonly port: string;
   private readonly reopening: boolean;
   private readonly lastPrompt: string | undefined;
@@ -284,12 +284,12 @@ function launchPort(reopen: SurfaceLaunch['reopen'], ownPorts: PortRange): strin
   return String(ownPorts.low + ((Number(previous) - ownPorts.low + 1) % count));
 }
 
-export async function startWeb({ home, reopen, workspaceTrust, kimiAccount }: SurfaceLaunch): Promise<SurfaceDriver<'web'>> {
+export async function startWeb({ home, reopen, workspaceTrust, xyCodeAccount }: SurfaceLaunch): Promise<SurfaceDriver<'web'>> {
   const assets = repoPath('apps', 'xy-code', 'web-dist', 'index.html');
   if (!existsSync(assets)) throw new Error(`${assets} does not exist; build the web assets first with "pnpm sync:web".`);
   const ownPorts = workerWebPorts(test.info().parallelIndex);
   const wanted = reopen === undefined ? undefined : launchPort(reopen, ownPorts);
-  const server = await startServerProcess(home, kimiAccount, wanted ?? String(ownPorts.low), workspaceTrust);
+  const server = await startServerProcess(home, xyCodeAccount, wanted ?? String(ownPorts.low), workspaceTrust);
   let context: BrowserContext | undefined;
   let driver: WebDriver | undefined;
   try {
@@ -314,7 +314,7 @@ export async function startWeb({ home, reopen, workspaceTrust, kimiAccount }: Su
       locale: 'en-US',
       viewport: VIEWPORTS[size],
     });
-    driver = new WebDriver(server, context, { size, home, account: kimiAccount, port, launch: reopen?.launch ?? 1, lastPrompt: reopen?.lastPrompt, workspaceTrust });
+    driver = new WebDriver(server, context, { size, home, account: xyCodeAccount, port, launch: reopen?.launch ?? 1, lastPrompt: reopen?.lastPrompt, workspaceTrust });
     await driver.ready(address);
     return driver;
   } catch (error) {

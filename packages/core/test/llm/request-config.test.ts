@@ -4,7 +4,7 @@ import { anthropicProtocol } from '#/llm/builtin/protocol/anthropic/index';
 import { googleGenAIProtocol } from '#/llm/builtin/protocol/google-genai/index';
 import { openAIResponsesProtocol } from '#/llm/builtin/protocol/openai-responses/index';
 import { openAIProtocol } from '#/llm/builtin/protocol/openai/index';
-import { kimiOpenAIProtocol } from '#/llm/builtin/provider/kimi/protocol';
+import { xyCodeOpenAIProtocol } from '#/llm/builtin/provider/kimi/protocol';
 import {
   createAssistantMessage,
   createToolMessage,
@@ -114,14 +114,14 @@ describe('response format and tool result conversion', () => {
   });
 
   it('lets the request config override the kimi keep_parts default', () => {
-    const keeping = kimiOpenAIProtocol.encode(modelWith({ messages: toolHistory() }));
+    const keeping = xyCodeOpenAIProtocol.encode(modelWith({ messages: toolHistory() }));
     const keptTool = records(record(keeping.params)['messages']).find((message) => message['role'] === 'tool');
     expect(keptTool?.['content']).toEqual([
       { type: 'text', text: 'shot taken' },
       { type: 'image_url', image_url: { url: 'https://example.test/shot.png' } },
     ]);
 
-    const extracting = kimiOpenAIProtocol.encode(modelWith({
+    const extracting = xyCodeOpenAIProtocol.encode(modelWith({
       messages: toolHistory(),
       options: { toolMessageConversion: 'extract_text' },
     }));
@@ -301,7 +301,7 @@ describe('thinking request configuration', () => {
   });
 
   it('sends disabled thinking for off', () => {
-    const request = kimiOpenAIProtocol.encode(modelWith({
+    const request = xyCodeOpenAIProtocol.encode(modelWith({
       model: { ...TEST_MODEL, thinking: { effort: 'off' } },
     }));
     expect(record(request.params)['thinking']).toEqual({ type: 'disabled' });

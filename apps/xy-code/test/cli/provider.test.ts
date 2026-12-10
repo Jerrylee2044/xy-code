@@ -1,7 +1,7 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
 import { Command } from 'commander';
 import { createModelCatalog, serviceError, type ModelCatalog, type ServiceFailure } from '@xy-code/testkit/services';
-import type { KimiConfig, KimiHarness } from '@xy-code/xy-code-sdk';
+import type { XYCodeConfig, XYCodeHarness } from '@xy-code/xy-code-sdk';
 import { mkdtemp } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -22,7 +22,7 @@ import {
 } from '#/cli/sub/provider';
 
 const harnessRouting = vi.hoisted(() => ({
-  kimiHarnessConstructor: vi.fn(),
+  xyCodeHarnessConstructor: vi.fn(),
   harness: undefined as unknown,
 }));
 
@@ -30,8 +30,8 @@ vi.mock('@xy-code/xy-code-sdk', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@xy-code/xy-code-sdk')>();
   return {
     ...actual,
-    createKimiHarness: (...args: unknown[]) => {
-      harnessRouting.kimiHarnessConstructor(...args);
+    createXYCodeHarness: (...args: unknown[]) => {
+      harnessRouting.xyCodeHarnessConstructor(...args);
       return harnessRouting.harness;
     },
   };
@@ -45,20 +45,20 @@ class ExitCalled extends Error {
 
 interface FakeHarness {
   ensureConfigFile: () => Promise<void>;
-  getConfig: () => Promise<KimiConfig>;
-  setConfig: (patch: Partial<KimiConfig>) => Promise<KimiConfig>;
-  removeProvider: (providerId: string) => Promise<KimiConfig>;
+  getConfig: () => Promise<XYCodeConfig>;
+  setConfig: (patch: Partial<XYCodeConfig>) => Promise<XYCodeConfig>;
+  removeProvider: (providerId: string) => Promise<XYCodeConfig>;
   close: () => Promise<void>;
 }
 
-function makeHarness(initial: KimiConfig): {
+function makeHarness(initial: XYCodeConfig): {
   harness: FakeHarness;
-  current: () => KimiConfig;
-  setConfigCalls: Array<Partial<KimiConfig>>;
+  current: () => XYCodeConfig;
+  setConfigCalls: Array<Partial<XYCodeConfig>>;
   removeCalls: string[];
 } {
-  let persisted: KimiConfig = structuredClone(initial);
-  const setConfigCalls: Array<Partial<KimiConfig>> = [];
+  let persisted: XYCodeConfig = structuredClone(initial);
+  const setConfigCalls: Array<Partial<XYCodeConfig>> = [];
   const removeCalls: string[] = [];
   const harness: FakeHarness = {
     ensureConfigFile: async () => {},
@@ -70,7 +70,7 @@ function makeHarness(initial: KimiConfig): {
         if (value === undefined) continue;
         next[key] = value;
       }
-      persisted = next as KimiConfig;
+      persisted = next as XYCodeConfig;
       return structuredClone(persisted);
     },
     removeProvider: async (providerId) => {
@@ -179,14 +179,14 @@ beforeEach(() => {
   requestedUrls = [];
 });
 
-const registryHarnesses: KimiHarness[] = [];
+const registryHarnesses: XYCodeHarness[] = [];
 
-async function makeRegistryHarness(initial: KimiConfig) {
-  const { createKimiHarness } = await vi.importActual<typeof import('@xy-code/xy-code-sdk')>(
+async function makeRegistryHarness(initial: XYCodeConfig) {
+  const { createXYCodeHarness } = await vi.importActual<typeof import('@xy-code/xy-code-sdk')>(
     '@xy-code/xy-code-sdk',
   );
   const homeDir = await mkdtemp(join(tmpdir(), 'registry-cli-'));
-  const harness = createKimiHarness({
+  const harness = createXYCodeHarness({
     homeDir,
     identity: { productName: 'registry-test', version: '0.0.0-test', platform: 'test' },
   });
@@ -268,7 +268,7 @@ const CATALOG_BODY = {
 describe('kimi provider add', () => {
   it('imports providers and models from a custom registry, persisting source on each provider', async () => {
     serveCatalog();
-    const { harness, current } = await makeRegistryHarness({ providers: {} } as KimiConfig);
+    const { harness, current } = await makeRegistryHarness({ providers: {} } as XYCodeConfig);
     const { deps, stdout, stderr, exitCodes } = makeDeps(harness);
 
     await tryRun(() =>
@@ -309,7 +309,7 @@ describe('kimi provider add', () => {
 
   it('persists registry removals and clears dangling defaults', async () => {
     serveCatalog();
-    const initial: KimiConfig = {
+    const initial: XYCodeConfig = {
       providers: {
         kohub: {
           type: 'anthropic',
@@ -329,7 +329,7 @@ describe('kimi provider add', () => {
       },
       defaultModel: 'gone/m1',
       thinking: { enabled: false },
-    } as unknown as KimiConfig;
+    } as unknown as XYCodeConfig;
     const { harness, current } = await makeRegistryHarness(initial);
     const { deps, exitCodes } = makeDeps(harness);
 
@@ -344,7 +344,7 @@ describe('kimi provider add', () => {
 
   it('reads the api key from KIMI_REGISTRY_API_KEY when --api-key is omitted', async () => {
     serveCatalog();
-    const { harness } = await makeRegistryHarness({ providers: {} } as KimiConfig);
+    const { harness } = await makeRegistryHarness({ providers: {} } as XYCodeConfig);
     const { deps, exitCodes } = makeDeps(harness, {
       env: { KIMI_REGISTRY_API_KEY: 'sk-env-token' },
     });
@@ -358,7 +358,7 @@ describe('kimi provider add', () => {
 
   it('does not change the config when the registry has no usable providers', async () => {
     serveCatalog({});
-    const initial: KimiConfig = {
+    const initial: XYCodeConfig = {
       providers: {
         kohub: {
           type: 'openai',
@@ -371,7 +371,7 @@ describe('kimi provider add', () => {
         'kohub/m1': { provider: 'kohub', model: 'm1', maxContextSize: 1024 },
       },
       defaultModel: 'kohub/m1',
-    } as unknown as KimiConfig;
+    } as unknown as XYCodeConfig;
     const { harness, current } = await makeRegistryHarness(initial);
     const { deps, exitCodes } = makeDeps(harness);
 
@@ -383,7 +383,7 @@ describe('kimi provider add', () => {
 
   it('exits 1 when the registry fetch fails with an HTTP error', async () => {
     serveCatalog(serviceError(401, 'invalid token'));
-    const { harness } = await makeRegistryHarness({ providers: {} } as KimiConfig);
+    const { harness } = await makeRegistryHarness({ providers: {} } as XYCodeConfig);
     const { deps, stderr, exitCodes } = makeDeps(harness);
 
     await tryRun(() =>
@@ -396,7 +396,7 @@ describe('kimi provider add', () => {
 
   it('reuses the stored registry key when a re-import passes no key', async () => {
     serveCatalog();
-    const initial: KimiConfig = {
+    const initial: XYCodeConfig = {
       providers: {
         kohub: {
           type: 'anthropic',
@@ -405,7 +405,7 @@ describe('kimi provider add', () => {
           source: { kind: 'apiJson', url: REGISTRY_URL, apiKey: 'sk-stored' },
         },
       },
-    } as unknown as KimiConfig;
+    } as unknown as XYCodeConfig;
     const { harness } = await makeRegistryHarness(initial);
     const { deps, stderr, exitCodes } = makeDeps(harness);
 
@@ -420,7 +420,7 @@ describe('kimi provider add', () => {
 
 describe('kimi provider remove', () => {
   it('removes a provider and reports success', async () => {
-    const initial: KimiConfig = {
+    const initial: XYCodeConfig = {
       providers: {
         kohub: { type: 'anthropic', baseUrl: 'https://x', apiKey: 'k' },
       },
@@ -432,7 +432,7 @@ describe('kimi provider remove', () => {
           capabilities: [],
         },
       },
-    } as unknown as KimiConfig;
+    } as unknown as XYCodeConfig;
     const { harness, removeCalls, current } = makeHarness(initial);
     const { deps, stdout, exitCodes } = makeDeps(harness);
 
@@ -445,7 +445,7 @@ describe('kimi provider remove', () => {
   });
 
   it('exits 1 when the provider id does not exist', async () => {
-    const { harness } = makeHarness({ providers: {} } as KimiConfig);
+    const { harness } = makeHarness({ providers: {} } as XYCodeConfig);
     const { deps, stderr, exitCodes } = makeDeps(harness);
 
     await tryRun(() => handleProviderRemove(deps, 'nope'));
@@ -456,7 +456,7 @@ describe('kimi provider remove', () => {
 });
 
 describe('kimi provider list', () => {
-  const config: KimiConfig = {
+  const config: XYCodeConfig = {
     providers: {
       kohub: {
         type: 'anthropic',
@@ -492,7 +492,7 @@ describe('kimi provider list', () => {
       },
     },
     defaultModel: 'kohub/a',
-  } as unknown as KimiConfig;
+  } as unknown as XYCodeConfig;
 
   it('renders one row per provider with counts and source labels', async () => {
     const { harness } = makeHarness(config);
@@ -508,7 +508,7 @@ describe('kimi provider list', () => {
   });
 
   it('prints a friendly message when nothing is configured', async () => {
-    const { harness } = makeHarness({ providers: {} } as KimiConfig);
+    const { harness } = makeHarness({ providers: {} } as XYCodeConfig);
     const { deps, stdout } = makeDeps(harness);
 
     await tryRun(() => handleProviderList(deps, { json: false }));
@@ -538,7 +538,7 @@ describe('kimi provider list', () => {
 describe('registerProviderCommand', () => {
   it('describes the user-facing subcommand and routes flags through commander', async () => {
     serveCatalog();
-    const { harness, current } = await makeRegistryHarness({ providers: {} } as KimiConfig);
+    const { harness, current } = await makeRegistryHarness({ providers: {} } as XYCodeConfig);
     const { deps, exitCodes, stdout } = makeDeps(harness);
 
     const program = new Command('kimi');
@@ -564,7 +564,7 @@ describe('registerProviderCommand', () => {
   it('reports write failures on stderr and exits 1 instead of crashing', async () => {
     const { harness } = makeHarness({
       providers: { kimi: { type: 'kimi' } },
-    } as unknown as KimiConfig);
+    } as unknown as XYCodeConfig);
     harness.removeProvider = async () => {
       throw new Error(
         'Cannot change settings while config.toml is invalid — fix it first (run `kimi doctor` for details).',
@@ -588,7 +588,7 @@ describe('registerProviderCommand', () => {
 describe('kimi provider catalog list', () => {
   it('lists catalog providers with wire/model counts, sorted by id', async () => {
     serveCatalog(CATALOG_BODY);
-    const { harness } = makeHarness({ providers: {} } as KimiConfig);
+    const { harness } = makeHarness({ providers: {} } as XYCodeConfig);
     const { deps, stdout, exitCodes } = makeDeps(harness);
 
     await tryRun(() => handleCatalogList(deps, undefined, { json: false }));
@@ -602,7 +602,7 @@ describe('kimi provider catalog list', () => {
 
   it('filters case-insensitively by id and name substring', async () => {
     serveCatalog(CATALOG_BODY);
-    const { harness } = makeHarness({ providers: {} } as KimiConfig);
+    const { harness } = makeHarness({ providers: {} } as XYCodeConfig);
     const { deps, stdout } = makeDeps(harness);
 
     await tryRun(() => handleCatalogList(deps, undefined, { json: false, filter: 'open' }));
@@ -614,7 +614,7 @@ describe('kimi provider catalog list', () => {
 
   it('drills into a specific providerId and lists its models with capabilities', async () => {
     serveCatalog(CATALOG_BODY);
-    const { harness } = makeHarness({ providers: {} } as KimiConfig);
+    const { harness } = makeHarness({ providers: {} } as XYCodeConfig);
     const { deps, stdout } = makeDeps(harness);
 
     await tryRun(() => handleCatalogList(deps, 'anthropic', { json: false }));
@@ -627,7 +627,7 @@ describe('kimi provider catalog list', () => {
 
   it('exits 1 when the requested providerId is missing from the catalog', async () => {
     serveCatalog(CATALOG_BODY);
-    const { harness } = makeHarness({ providers: {} } as KimiConfig);
+    const { harness } = makeHarness({ providers: {} } as XYCodeConfig);
     const { deps, stderr, exitCodes } = makeDeps(harness);
 
     await tryRun(() => handleCatalogList(deps, 'unknown', { json: false }));
@@ -638,7 +638,7 @@ describe('kimi provider catalog list', () => {
 
   it('emits parseable JSON for the providerId view', async () => {
     serveCatalog(CATALOG_BODY);
-    const { harness } = makeHarness({ providers: {} } as KimiConfig);
+    const { harness } = makeHarness({ providers: {} } as XYCodeConfig);
     const { deps, stdout } = makeDeps(harness);
 
     await tryRun(() => handleCatalogList(deps, 'openai', { json: true }));
@@ -653,7 +653,7 @@ describe('kimi provider catalog list', () => {
 
   it('honors --url override when supplied', async () => {
     serveCatalog(CATALOG_BODY);
-    const { harness } = makeHarness({ providers: {} } as KimiConfig);
+    const { harness } = makeHarness({ providers: {} } as XYCodeConfig);
     const { deps } = makeDeps(harness);
 
     await tryRun(() =>
@@ -668,7 +668,7 @@ describe('kimi provider catalog list', () => {
 describe('kimi provider catalog add', () => {
   it('imports a provider from the catalog without changing the default model', async () => {
     serveCatalog(CATALOG_BODY);
-    const initial: KimiConfig = {
+    const initial: XYCodeConfig = {
       providers: {
         other: { type: 'kimi', baseUrl: 'https://x', apiKey: 'k' },
       },
@@ -682,7 +682,7 @@ describe('kimi provider catalog add', () => {
       },
       defaultModel: 'other/main',
       thinking: { enabled: true },
-    } as unknown as KimiConfig;
+    } as unknown as XYCodeConfig;
     const { harness, current, setConfigCalls } = makeHarness(initial);
     const { deps, stdout, exitCodes } = makeDeps(harness);
 
@@ -712,7 +712,7 @@ describe('kimi provider catalog add', () => {
     serveCatalog(CATALOG_BODY);
     const { harness, current, setConfigCalls } = makeHarness({
       providers: {},
-    } as KimiConfig);
+    } as XYCodeConfig);
     const { deps, stdout, exitCodes } = makeDeps(harness);
 
     await tryRun(() =>
@@ -730,7 +730,7 @@ describe('kimi provider catalog add', () => {
 
   it('rejects an unknown --default-model with a helpful hint', async () => {
     serveCatalog(CATALOG_BODY);
-    const { harness } = makeHarness({ providers: {} } as KimiConfig);
+    const { harness } = makeHarness({ providers: {} } as XYCodeConfig);
     const { deps, stderr, exitCodes } = makeDeps(harness);
 
     await tryRun(() =>
@@ -748,7 +748,7 @@ describe('kimi provider catalog add', () => {
 
   it('preserves an existing default_model when re-importing the same provider without --default-model', async () => {
     serveCatalog(CATALOG_BODY);
-    const initial: KimiConfig = {
+    const initial: XYCodeConfig = {
       providers: {
         anthropic: {
           type: 'anthropic',
@@ -766,7 +766,7 @@ describe('kimi provider catalog add', () => {
       },
       defaultModel: 'anthropic/claude-opus-4-7',
       thinking: { enabled: true },
-    } as unknown as KimiConfig;
+    } as unknown as XYCodeConfig;
     const { harness, current } = makeHarness(initial);
     const { deps, exitCodes } = makeDeps(harness);
 
@@ -782,10 +782,10 @@ describe('kimi provider catalog add', () => {
 
   it('preserves thinking.enabled when --default-model is supplied to a thinking-capable model', async () => {
     serveCatalog(CATALOG_BODY);
-    const initial: KimiConfig = {
+    const initial: XYCodeConfig = {
       providers: {},
       thinking: { enabled: true },
-    } as unknown as KimiConfig;
+    } as unknown as XYCodeConfig;
     const { harness, current, setConfigCalls } = makeHarness(initial);
     const { deps, exitCodes } = makeDeps(harness);
 
@@ -806,7 +806,7 @@ describe('kimi provider catalog add', () => {
     serveCatalog(CATALOG_BODY);
     const { harness, current, setConfigCalls } = makeHarness({
       providers: {},
-    } as KimiConfig);
+    } as XYCodeConfig);
     const { deps, exitCodes } = makeDeps(harness);
 
     await tryRun(() =>
@@ -824,7 +824,7 @@ describe('kimi provider catalog add', () => {
 
   it('drops a stale default_model when the catalog refresh no longer contains it', async () => {
     serveCatalog(CATALOG_BODY);
-    const initial: KimiConfig = {
+    const initial: XYCodeConfig = {
       providers: {
         anthropic: {
           type: 'anthropic',
@@ -841,7 +841,7 @@ describe('kimi provider catalog add', () => {
         },
       },
       defaultModel: 'anthropic/legacy-claude',
-    } as unknown as KimiConfig;
+    } as unknown as XYCodeConfig;
     const { harness, current } = makeHarness(initial);
     const { deps, exitCodes } = makeDeps(harness);
 
@@ -857,7 +857,7 @@ describe('kimi provider catalog add', () => {
 
   it('falls back to KIMI_REGISTRY_API_KEY when --api-key is omitted', async () => {
     serveCatalog(CATALOG_BODY);
-    const { harness, current } = makeHarness({ providers: {} } as KimiConfig);
+    const { harness, current } = makeHarness({ providers: {} } as XYCodeConfig);
     const { deps, exitCodes } = makeDeps(harness, {
       env: { KIMI_REGISTRY_API_KEY: 'sk-env' },
     });
@@ -870,7 +870,7 @@ describe('kimi provider catalog add', () => {
 
   it('lets --base-url override the catalog-declared endpoint', async () => {
     serveCatalog(CATALOG_BODY);
-    const { harness, current } = makeHarness({ providers: {} } as KimiConfig);
+    const { harness, current } = makeHarness({ providers: {} } as XYCodeConfig);
     const { deps, exitCodes } = makeDeps(harness);
 
     await tryRun(() =>
@@ -896,7 +896,7 @@ describe('kimi provider catalog add', () => {
         models: { 'claude-x': { id: 'claude-x', limit: { context: 1000 } } },
       },
     });
-    const { harness, current } = makeHarness({ providers: {} } as KimiConfig);
+    const { harness, current } = makeHarness({ providers: {} } as XYCodeConfig);
     const { deps, exitCodes } = makeDeps(harness);
 
     await tryRun(() =>
@@ -915,7 +915,7 @@ describe('kimi provider catalog add', () => {
 
   it('rejects an empty --base-url instead of persisting a blank endpoint', async () => {
     serveCatalog(CATALOG_BODY);
-    const { harness } = makeHarness({ providers: {} } as KimiConfig);
+    const { harness } = makeHarness({ providers: {} } as XYCodeConfig);
     const { deps, stderr, exitCodes } = makeDeps(harness);
 
     await tryRun(() => handleCatalogAdd(deps, 'openai', { apiKey: 'sk-o', baseUrl: '   ' }));
@@ -934,7 +934,7 @@ describe('kimi provider catalog add', () => {
         models: { 'claude-x': { id: 'claude-x', limit: { context: 1000 } } },
       },
     });
-    const { harness, current } = makeHarness({ providers: {} } as KimiConfig);
+    const { harness, current } = makeHarness({ providers: {} } as XYCodeConfig);
     const { deps, stderr, exitCodes } = makeDeps(harness);
 
     await tryRun(() => handleCatalogAdd(deps, 'claude-gateway', { apiKey: 'sk-gw' }));
@@ -955,7 +955,7 @@ describe('kimi provider catalog add', () => {
 
   it('exits 1 when the api key is missing and skips the network', async () => {
     routeFetchToCatalog();
-    const { harness } = makeHarness({ providers: {} } as KimiConfig);
+    const { harness } = makeHarness({ providers: {} } as XYCodeConfig);
     const { deps, stderr, exitCodes } = makeDeps(harness);
 
     await tryRun(() => handleCatalogAdd(deps, 'anthropic', {}));
@@ -968,7 +968,7 @@ describe('kimi provider catalog add', () => {
 
   it('exits 1 when the providerId is missing from the catalog', async () => {
     serveCatalog(CATALOG_BODY);
-    const { harness } = makeHarness({ providers: {} } as KimiConfig);
+    const { harness } = makeHarness({ providers: {} } as XYCodeConfig);
     const { deps, stderr, exitCodes } = makeDeps(harness);
 
     await tryRun(() =>
@@ -1011,7 +1011,7 @@ describe('kimi provider catalog add', () => {
 
   it('guesses openai for a vendor-specific SDK and requires --base-url', async () => {
     serveCatalog(GUESS_CATALOG_BODY);
-    const { harness } = makeHarness({ providers: {} } as KimiConfig);
+    const { harness } = makeHarness({ providers: {} } as XYCodeConfig);
     const { deps, stderr, exitCodes } = makeDeps(harness);
 
     await tryRun(() => handleCatalogAdd(deps, 'xai', { apiKey: 'sk-xai' }));
@@ -1023,7 +1023,7 @@ describe('kimi provider catalog add', () => {
 
   it('imports a guessed vendor with --base-url, carrying off_effort and a guess note', async () => {
     serveCatalog(GUESS_CATALOG_BODY);
-    const { harness, current } = makeHarness({ providers: {} } as KimiConfig);
+    const { harness, current } = makeHarness({ providers: {} } as XYCodeConfig);
     const { deps, stdout, exitCodes } = makeDeps(harness);
 
     await tryRun(() =>
@@ -1045,7 +1045,7 @@ describe('kimi provider catalog add', () => {
 
   it('refuses a proprietary SDK (bedrock) instead of guessing', async () => {
     serveCatalog(GUESS_CATALOG_BODY);
-    const { harness } = makeHarness({ providers: {} } as KimiConfig);
+    const { harness } = makeHarness({ providers: {} } as XYCodeConfig);
     const { deps, stderr, exitCodes } = makeDeps(harness);
 
     await tryRun(() => handleCatalogAdd(deps, 'bedrock', { apiKey: 'sk-x' }));
@@ -1056,7 +1056,7 @@ describe('kimi provider catalog add', () => {
 
   it('requires --base-url for a vendor with no catalog endpoint (azure shape)', async () => {
     serveCatalog(GUESS_CATALOG_BODY);
-    const { harness, current } = makeHarness({ providers: {} } as KimiConfig);
+    const { harness, current } = makeHarness({ providers: {} } as XYCodeConfig);
     const { deps, stderr, exitCodes } = makeDeps(harness);
 
     await tryRun(() => handleCatalogAdd(deps, 'azure', { apiKey: 'sk-az' }));
@@ -1075,8 +1075,8 @@ describe('kimi provider catalog add', () => {
 
 describe('kimi provider engine routing', () => {
   beforeEach(() => {
-    harnessRouting.kimiHarnessConstructor.mockClear();
-    harnessRouting.harness = makeHarness({ providers: {} } as KimiConfig).harness;
+    harnessRouting.xyCodeHarnessConstructor.mockClear();
+    harnessRouting.harness = makeHarness({ providers: {} } as XYCodeConfig).harness;
   });
 
   function registerWithDefaultHarness(program: Command): void {
@@ -1096,6 +1096,6 @@ describe('kimi provider engine routing', () => {
 
     await program.parseAsync(['node', 'kimi', 'provider', 'list'], { from: 'node' });
 
-    expect(harnessRouting.kimiHarnessConstructor).toHaveBeenCalledTimes(1);
+    expect(harnessRouting.xyCodeHarnessConstructor).toHaveBeenCalledTimes(1);
   });
 });

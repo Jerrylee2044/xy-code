@@ -24,7 +24,7 @@ import {
   type WorkspaceSortMode,
 } from '@xy-code/app-core/lib';
 import { useSidebarTabs, useAppearance } from '@xy-code/app-core/composables';
-import { SESSIONS_EXPAND_BATCH, useKimiWebClient } from '@xy-code/app-client/client';
+import { SESSIONS_EXPAND_BATCH, useXYCodeWebClient } from '@xy-code/app-client/client';
 import { hostsStore, sessionViewsStore, sessionsStore, workspacesStore } from '@xy-code/app-client/stores';
 import WorkspaceIcon from '../WorkspaceIcon.vue';
 import { track } from '@xy-code/app-client/contracts';
@@ -70,7 +70,7 @@ const emit = defineEmits<{
   'update:statusTab': [tab: 'open' | 'done' | 'workspaces'];
 }>();
 
-const client = useKimiWebClient();
+const client = useXYCodeWebClient();
 const sessionViews = sessionViewsStore();
 const workspaces = workspacesStore();
 const sessionStore = sessionsStore();

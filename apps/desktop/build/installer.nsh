@@ -1,6 +1,6 @@
-!ifmacrodef installKimiProtocol
+!ifmacrodef installXYCodeProtocol
   !macro customInstall
-    !insertmacro installKimiProtocol
+    !insertmacro installXYCodeProtocol
   !macroend
 !endif
 
@@ -18,7 +18,7 @@
       Abort
     ${EndIf}
   ${EndIf}
-  !ifmacrodef uninstallKimiProtocol
-    !insertmacro uninstallKimiProtocol
+  !ifmacrodef uninstallXYCodeProtocol
+    !insertmacro uninstallXYCodeProtocol
   !endif
 !macroend

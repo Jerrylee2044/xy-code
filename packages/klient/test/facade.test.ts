@@ -139,7 +139,7 @@ describe('facade routing', () => {
     const klient = createKlientFromChannel(channel);
     const status = {
       id: 'kimi-cu',
-      displayName: 'Kimi Computer Use',
+      displayName: 'XYCode Computer Use',
       description: 'Background GUI automation',
       supported: true,
       state: 'partial',

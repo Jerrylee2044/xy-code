@@ -17,10 +17,10 @@ import {
   resolveNoProxy,
 } from '@xy-code/agent-core-v2/_base/utils/proxy';
 import {
-  createKimiDeviceId,
+  createXYCodeDeviceId,
   FileTokenStorage,
-  resolveKimiRemoteControlAuth,
-  resolveKimiTokenStorageName,
+  resolveXYCodeRemoteControlAuth,
+  resolveXYCodeTokenStorageName,
 } from '@xy-code/xy-code-oauth';
 import { HttpsProxyAgent } from 'https-proxy-agent';
 import { WebSocket, type RawData } from 'ws';
@@ -367,24 +367,24 @@ export async function startRemoteControl(
   }
   const httpTunnelLimits = { ...DEFAULT_HTTP_TUNNEL_LIMITS, ...options.httpTunnelLimits };
   validateHttpTunnelLimits(httpTunnelLimits);
-  const auth = resolveKimiRemoteControlAuth({
+  const auth = resolveXYCodeRemoteControlAuth({
     configuredOAuthHost: options.configuredOAuthHost,
     configuredOAuthKey: options.configuredOAuthKey,
     homeDir: options.homeDir,
   });
   const storage = new FileTokenStorage(join(options.homeDir, 'credentials'));
-  const storageName = resolveKimiTokenStorageName({ oauthKey: auth.oauthKey });
+  const storageName = resolveXYCodeTokenStorageName({ oauthKey: auth.oauthKey });
   const loadRefreshToken = async (): Promise<string> => {
     const current = await storage.load(storageName);
     if (current?.refreshToken === undefined || current.refreshToken.length === 0) {
-      throw new MissingCredentialsError('Remote Control requires a Kimi login. Run `kimi login` first.');
+      throw new MissingCredentialsError('Remote Control requires a XYCode login. Run `kimi login` first.');
     }
     return current.refreshToken;
   };
   const initialRefreshToken = await loadRefreshToken();
   const relayOrigin =
     options.relayOrigin ?? resolveRemoteControlRelayOrigin(process.env, auth.relayOrigin);
-  const deviceId = createKimiDeviceId(options.homeDir);
+  const deviceId = createXYCodeDeviceId(options.homeDir);
   const deviceName = hostname();
   const url = buildRemoteControlUrl(deviceId, undefined, relayOrigin, options.urlSource);
   const lock = await acquireRemoteControlLock(options.homeDir, {
@@ -395,7 +395,7 @@ export async function startRemoteControl(
   const tokenAfterLock = await storage.load(storageName);
   if (tokenAfterLock?.refreshToken !== initialRefreshToken) {
     await lock.release();
-    throw new Error('Remote Control requires a Kimi login. Run `kimi login` first.');
+    throw new Error('Remote Control requires a XYCode login. Run `kimi login` first.');
   }
   const client = new RemoteControlClient({
     ...options,

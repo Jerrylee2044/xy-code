@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { AgentSwarmProgressComponent } from '#/tui/components/messages/agent-swarm-progress';
 import type { SessionEventHandler } from '#/tui/controllers/session-event-handler';
-import { KimiTUI, type KimiTUIStartupInput, type TUIState } from '#/tui/kimi-tui';
+import { XYCodeTUI, type XYCodeTUIStartupInput, type TUIState } from '#/tui/xy-code-tui';
 
 interface ActivityDriver {
   state: TUIState;
@@ -14,7 +14,7 @@ function strip(text: string): string {
   return text.replaceAll(/\u001B\[[0-9;]*m/g, '');
 }
 
-function makeStartupInput(): KimiTUIStartupInput {
+function makeStartupInput(): XYCodeTUIStartupInput {
   return {
     cliOptions: {
       session: undefined,
@@ -49,7 +49,7 @@ function makeDriverWithTerminalProgress(): {
   setProgress: ReturnType<typeof vi.fn<(active: boolean) => void>>;
 } {
   const setProgress = vi.fn<(active: boolean) => void>();
-  const driver = new KimiTUI(
+  const driver = new XYCodeTUI(
     { onConfigSectionChanged: () => () => {}, onConfigDiagnosticsChanged: () => () => {} } as never,
     makeStartupInput(),
   ) as unknown as ActivityDriver;

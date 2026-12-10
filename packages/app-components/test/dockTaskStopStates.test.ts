@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, type App, type Component } from 'vue';
 import { afterEach, describe, expect, it } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { IconResolverKey } from '@xy-code/app-ui';
 import { panelApiKey } from '@xy-code/app-client/panel';
 import { ModelDisplayKey, SubagentEffortKey } from '@xy-code/app-client/contracts';
@@ -25,7 +25,7 @@ async function mount(component: Component, kind: string): Promise<void> {
       cancellingTaskIds: { 'run-2': true },
     }),
   });
-  app.use(createKimiI18n({ locale: 'zh' }));
+  app.use(createXYCodeI18n({ locale: 'zh' }));
   app.provide(IconResolverKey, (name: string) => ({ render: () => h('svg', { 'data-icon': name }) }));
   app.provide(panelApiKey, undefined);
   app.provide(ModelDisplayKey, undefined);

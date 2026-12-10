@@ -32,8 +32,8 @@ reason = "Pushing to a remote repository requires explicit confirmation"
 [[hooks]]
 event = "PreToolUse"
 matcher = "Bash|Write|Edit"
-command = '''node "$(if [ -d '/Library/Application Support/Kimi/Code' ]; then printf '%s' '/Library/Application Support/Kimi/Code'; else printf '%s' '/etc/kimi/code'; fi)/scripts/audit-hook.mjs"'''
+command = '''node "$(if [ -d '/Library/Application Support/XYCode/Code' ]; then printf '%s' '/Library/Application Support/XYCode/Code'; else printf '%s' '/etc/kimi/code'; fi)/scripts/audit-hook.mjs"'''
 timeout = 5
 
-# Windows alternative (replace the command above when deploying to C:\Program Files\Kimi\Code):
-# command = 'node "C:\Program Files\Kimi\Code\scripts\audit-hook.mjs"'
+# Windows alternative (replace the command above when deploying to C:\Program Files\XYCode\Code):
+# command = 'node "C:\Program Files\XYCode\Code\scripts\audit-hook.mjs"'

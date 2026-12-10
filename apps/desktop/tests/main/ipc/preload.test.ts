@@ -192,7 +192,7 @@ beforeEach(() => {
   listeners.clear();
 });
 
-describe('kimiDesktop preload bridge', () => {
+describe('xyCodeDesktop preload bridge', () => {
   it('forwards only known startup milestones and boot stages', async () => {
     await import('../../../src/main/ipc/preload');
     const [, exposed] = expose.mock.calls[0]!;
@@ -272,7 +272,7 @@ describe('kimiDesktop preload bridge', () => {
     expect(expose).toHaveBeenCalledOnce();
     const [name, exposed] = expose.mock.calls[0]!;
 
-    expect(name).toBe('kimiDesktop');
+    expect(name).toBe('xyCodeDesktop');
     expect(Object.keys(exposed).sort()).toEqual([...WHITELIST].sort());
 
     expect(Object.keys(exposed)).not.toContain('ipcRenderer');

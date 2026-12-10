@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, defineComponent, h, nextTick, type App } from 'vue';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { IconResolverKey } from '@xy-code/app-ui';
 import BrowserOverlayMenu from '../../src/renderer/components/browser-overlay/BrowserOverlayMenu.vue';
 
@@ -20,7 +20,7 @@ async function mountAnnotationDialog(platform: string): Promise<HTMLElement> {
   vi.spyOn(navigator, 'platform', 'get').mockReturnValue(platform);
   let pushConfig: (config: unknown) => void = () => {};
   Object.assign(window, {
-    kimiBrowserOverlay: {
+    xyCodeBrowserOverlay: {
       ready: vi.fn(),
       rendered: vi.fn(),
       hidden: vi.fn(),
@@ -38,7 +38,7 @@ async function mountAnnotationDialog(platform: string): Promise<HTMLElement> {
   host = document.createElement('div');
   document.body.appendChild(host);
   app = createApp(BrowserOverlayMenu);
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.provide(IconResolverKey, (name) => defineComponent({ setup: () => () => h('svg', { class: 'stub-icon', 'data-icon': name }) }));
   app.mount(host);
   pushConfig({

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { OpenWithDefaultAppKey } from '@xy-code/app-client/contracts';
 import { OpenHtmlFileInPanelKey } from '@xy-code/app-core/contracts';
 import HtmlOpenActions from '../src/HtmlOpenActions.vue';
@@ -31,7 +31,7 @@ afterEach(() => {
 
 function mount(path: string, options: { openWithDefaultApp?: (path: string) => Promise<boolean>; openInPanel?: (target: { path: string }) => void } = {}) {
   app = createApp({ render: () => h(HtmlOpenActions, { path }) });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   if (options.openWithDefaultApp !== undefined) app.provide(OpenWithDefaultAppKey, options.openWithDefaultApp);
   if (options.openInPanel !== undefined) app.provide(OpenHtmlFileInPanelKey, () => options.openInPanel);
   app.mount(host);

@@ -2,7 +2,7 @@
 import './settings-row-label.css';
 import { computed, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { toast, useKimiWebClient } from '@xy-code/app-client/client';
+import { toast, useXYCodeWebClient } from '@xy-code/app-client/client';
 import { resolveLocalPath } from '@xy-code/app-core/lib';
 import { useConfirmDialog } from '@xy-code/app-client/composables';
 import { Button, Icon, Spinner, Textarea } from '@xy-code/app-ui';
@@ -15,7 +15,7 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
-const client = useKimiWebClient();
+const client = useXYCodeWebClient();
 const { confirm } = useConfirmDialog();
 const page = useSettingsSubpage<'globalAgentsMd'>();
 const open = computed(() => page.page.value !== null);

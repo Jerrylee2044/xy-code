@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { FetchTurnFileContentKey, OpenWithDefaultAppKey } from '@xy-code/app-client/contracts';
 import { OpenHtmlFileInPanelKey } from '@xy-code/app-core/contracts';
 import type { FileData, TurnFileChange } from '@xy-code/app-core/client/types';
@@ -39,7 +39,7 @@ const PANEL_LABEL = 'Open in side panel browser';
 
 function mount(component: object, props: Record<string, unknown>, injections: { openWithDefaultApp?: (path: string) => Promise<boolean>; openInPanel?: (target: { path: string }) => void } = {}) {
   app = createApp({ render: () => h(component, props) });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   if (injections.openWithDefaultApp !== undefined) app.provide(OpenWithDefaultAppKey, injections.openWithDefaultApp);
   if (injections.openInPanel !== undefined) app.provide(OpenHtmlFileInPanelKey, () => injections.openInPanel);
   app.provide(FetchTurnFileContentKey, () => new Promise(() => {}));

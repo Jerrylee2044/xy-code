@@ -148,7 +148,7 @@ export function usePromptPipeline(rawState: ExtendedState, deps: PromptPipelineD
 
   function takeOptimisticMessage(sid: string, promptId: string): AppMessage | undefined {
     const message = (promptStore().optimisticMessagesBySession[sid] ?? []).find(
-      (candidate) => candidate.metadata?.['kimiWeb.promptId'] === promptId,
+      (candidate) => candidate.metadata?.['xyCodeWeb.promptId'] === promptId,
     );
     if (message !== undefined) promptStore().removeOptimisticMessage(sid, message.id);
     return message;
@@ -161,8 +161,8 @@ export function usePromptPipeline(rawState: ExtendedState, deps: PromptPipelineD
   function heldPromptMessage(sid: string, held: AppWorktreeHeldPrompt): AppMessage {
     const snapshot = heldPromptSnapshot(held);
     const metadata = {
-      'kimiWeb.promptId': held.promptId,
-      ...(snapshot === undefined ? {} : { 'kimiWeb.composerSnapshot': snapshot }),
+      'xyCodeWeb.promptId': held.promptId,
+      ...(snapshot === undefined ? {} : { 'xyCodeWeb.composerSnapshot': snapshot }),
     };
     if (held.kind === 'prompt') return buildOptimisticUserMessage(sid, nextOptimisticMsgId(), held.content, held.skills ?? [], metadata);
     const skill = held.skill ?? { name: '' };
@@ -180,7 +180,7 @@ export function usePromptPipeline(rawState: ExtendedState, deps: PromptPipelineD
 
   function showHeldPrompt(sid: string, held: AppWorktreeHeldPrompt): void {
     const shown = promptStore().heldFirstPromptBySession[sid];
-    if (shown?.metadata?.['kimiWeb.promptId'] === held.promptId) return;
+    if (shown?.metadata?.['xyCodeWeb.promptId'] === held.promptId) return;
     promptStore().holdFirstPrompt(sid, takeOptimisticMessage(sid, held.promptId) ?? heldPromptMessage(sid, held));
   }
 
@@ -505,7 +505,7 @@ export function usePromptPipeline(rawState: ExtendedState, deps: PromptPipelineD
       content,
       createdAt: new Date().toISOString(),
       metadata: {
-        'kimiWeb.optimisticUserMessage': true,
+        'xyCodeWeb.optimisticUserMessage': true,
         ...extraMetadata,
         ...(skills.length > 0
           ? {
@@ -610,8 +610,8 @@ export function usePromptPipeline(rawState: ExtendedState, deps: PromptPipelineD
       if (content.length === 0) return 'rejected';
 
       promptStore().addOptimisticMessage(sid, buildOptimisticUserMessage(sid, tempId, content, skills, {
-        'kimiWeb.promptId': promptId,
-        ...(prompt.snapshot === undefined ? {} : { 'kimiWeb.composerSnapshot': prompt.snapshot }),
+        'xyCodeWeb.promptId': promptId,
+        ...(prompt.snapshot === undefined ? {} : { 'xyCodeWeb.composerSnapshot': prompt.snapshot }),
       }));
 
       if (!(await commitArmedPlanMode(sid))) return withdraw();
@@ -761,10 +761,10 @@ export function usePromptPipeline(rawState: ExtendedState, deps: PromptPipelineD
       const tempId = nextOptimisticMsgId();
       const promptId = newPromptId();
       const optimisticMsg = buildOptimisticUserMessage(sid, tempId, content, skills, {
-        'kimiWeb.steered': true,
-        'kimiWeb.steerPhase': 'sending',
-        'kimiWeb.promptId': promptId,
-        ...(prompt.snapshot === undefined ? {} : { 'kimiWeb.composerSnapshot': prompt.snapshot }),
+        'xyCodeWeb.steered': true,
+        'xyCodeWeb.steerPhase': 'sending',
+        'xyCodeWeb.promptId': promptId,
+        ...(prompt.snapshot === undefined ? {} : { 'xyCodeWeb.composerSnapshot': prompt.snapshot }),
       });
       promptStore().addOptimisticMessage(sid, optimisticMsg);
 
@@ -792,8 +792,8 @@ export function usePromptPipeline(rawState: ExtendedState, deps: PromptPipelineD
 
         if (result.status !== 'queued' || direct) {
           promptStore().patchOptimisticMessage(sid, tempId, {
-            'kimiWeb.steered': direct ? true : undefined,
-            'kimiWeb.steerPhase': direct ? 'accepted' : undefined,
+            'xyCodeWeb.steered': direct ? true : undefined,
+            'xyCodeWeb.steerPhase': direct ? 'accepted' : undefined,
           });
           steerOutcome = 'ok';
           return steerOutcome;
@@ -802,13 +802,13 @@ export function usePromptPipeline(rawState: ExtendedState, deps: PromptPipelineD
         try {
           const steerResult = await api.steerPrompts(sid, [promptId]);
           if (steerResult.steered !== true || !steerResult.promptIds.includes(promptId)) {
-            promptStore().patchOptimisticMessage(sid, tempId, { 'kimiWeb.steered': undefined, 'kimiWeb.steerPhase': undefined });
+            promptStore().patchOptimisticMessage(sid, tempId, { 'xyCodeWeb.steered': undefined, 'xyCodeWeb.steerPhase': undefined });
           } else {
-            promptStore().patchOptimisticMessage(sid, tempId, { 'kimiWeb.steerPhase': 'accepted' });
+            promptStore().patchOptimisticMessage(sid, tempId, { 'xyCodeWeb.steerPhase': 'accepted' });
           }
         } catch (err) {
           if (isDaemonApiError(err) && err.code === 40402) {
-            promptStore().patchOptimisticMessage(sid, tempId, { 'kimiWeb.steered': undefined });
+            promptStore().patchOptimisticMessage(sid, tempId, { 'xyCodeWeb.steered': undefined });
           }
         }
         steerOutcome = 'ok';
@@ -1073,7 +1073,7 @@ export function usePromptPipeline(rawState: ExtendedState, deps: PromptPipelineD
         if (unsent !== undefined) unsent.stopped = true;
         else if (!(await api.abortPrompt(sid, promptId)).aborted) return false;
         const pending = promptStore().optimisticMessagesBySession[sid] ?? [];
-        promptStore().setOptimisticMessages(sid, pending.filter((msg) => msg.metadata?.['kimiWeb.promptId'] !== promptId));
+        promptStore().setOptimisticMessages(sid, pending.filter((msg) => msg.metadata?.['xyCodeWeb.promptId'] !== promptId));
         resumeQueueIfIdle(sid);
         return true;
       } catch (err) {

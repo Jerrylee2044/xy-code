@@ -1,8 +1,8 @@
 import {
-  createKimiRegionResolver,
+  createXYCodeRegionResolver,
   XY_CODE_PROVIDER_NAME,
-  type KimiRegion,
-  type KimiRegionResolution,
+  type XYCodeRegion,
+  type XYCodeRegionResolution,
 } from '@xy-code/xy-code-oauth';
 
 import { Disposable } from '#/_base/di/lifecycle';
@@ -13,7 +13,7 @@ import { LifecycleScope } from '#/app/scopes';
 import { IRegionService } from './region';
 import { IProviderCatalogService } from '#/features/providerCatalog/catalog/providerCatalogService';
 
-export function kimiRegionEnv(bootstrap: IBootstrapService): NodeJS.ProcessEnv {
+export function xyCodeRegionEnv(bootstrap: IBootstrapService): NodeJS.ProcessEnv {
   const env = { ...process.env };
   const oauthHost = bootstrap.getEnv('XY_CODE_OAUTH_HOST');
   const legacyOAuthHost = bootstrap.getEnv('KIMI_OAUTH_HOST');
@@ -30,7 +30,7 @@ export function kimiRegionEnv(bootstrap: IBootstrapService): NodeJS.ProcessEnv {
 export class RegionService extends Disposable implements IRegionService {
   declare readonly _serviceBrand: undefined;
 
-  private readonly resolver: ReturnType<typeof createKimiRegionResolver>;
+  private readonly resolver: ReturnType<typeof createXYCodeRegionResolver>;
   private providerHydrated = false;
 
   constructor(
@@ -38,9 +38,9 @@ export class RegionService extends Disposable implements IRegionService {
     @IBootstrapService bootstrap: IBootstrapService,
   ) {
     super();
-    this.resolver = createKimiRegionResolver({
+    this.resolver = createXYCodeRegionResolver({
       homeDir: bootstrap.homeDir,
-      env: kimiRegionEnv(bootstrap),
+      env: xyCodeRegionEnv(bootstrap),
       readMarker:
         (bootstrap.getEnv('XY_CODE_REGION_MARKER') ??
           process.env['XY_CODE_REGION_MARKER']) !== 'off',
@@ -60,11 +60,11 @@ export class RegionService extends Disposable implements IRegionService {
     );
   }
 
-  current(): KimiRegionResolution {
+  current(): XYCodeRegionResolution {
     return this.resolver.current();
   }
 
-  async getRegionAsync(): Promise<KimiRegion> {
+  async getRegionAsync(): Promise<XYCodeRegion> {
     await this.providers.ready.catch(() => undefined);
     return this.resolver.current().region;
   }

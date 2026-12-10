@@ -8,10 +8,10 @@ import {
 } from 'openai';
 import { describe, expect, it } from 'vitest';
 
-import { classifyKimiQuotaError } from '#/llm/builtin/provider/kimi/errors';
+import { classifyXYCodeQuotaError } from '#/llm/builtin/provider/kimi/errors';
 import {
-  kimiAnthropicProtocol,
-  kimiOpenAIProtocol,
+  xyCodeAnthropicProtocol,
+  xyCodeOpenAIProtocol,
 } from '#/llm/builtin/provider/kimi/protocol';
 import { decodeError as convertAnthropicError } from '#/llm/builtin/protocol/anthropic/decode';
 import { decodeError as convertGoogleGenAIError } from '#/llm/builtin/protocol/google-genai/decode';
@@ -324,9 +324,9 @@ describe('retry policy', () => {
   });
 });
 
-describe('classifyKimiQuotaError', () => {
+describe('classifyXYCodeQuotaError', () => {
   it('as an API consumer, I want structured error codes classified with the backend message preserved', () => {
-    const classified = classifyKimiQuotaError({
+    const classified = classifyXYCodeQuotaError({
       status: 429,
       message: 'SDK-composed fallback',
       code: 'exceeded_current_quota_error',
@@ -347,7 +347,7 @@ describe('classifyKimiQuotaError', () => {
   });
 
   it('as an Anthropic user, I want quota errors read from the nested response body', () => {
-    const classified = classifyKimiQuotaError({
+    const classified = classifyXYCodeQuotaError({
       status: 429,
       message: 'SDK-composed fallback',
       error: {
@@ -364,7 +364,7 @@ describe('classifyKimiQuotaError', () => {
   });
 
   it('as an API consumer, I want classification to avoid relying on message wording', () => {
-    expect(classifyKimiQuotaError({
+    expect(classifyXYCodeQuotaError({
       status: 429,
       message: 'insufficient balance',
       error: { message: 'insufficient balance' },
@@ -373,7 +373,7 @@ describe('classifyKimiQuotaError', () => {
   });
 
   it('as an API consumer, I want non-429 errors ignored even when they carry a quota code', () => {
-    expect(classifyKimiQuotaError({
+    expect(classifyXYCodeQuotaError({
       status: 400,
       code: 'exceeded_current_quota_error',
       error: { message: 'backend quota message' },
@@ -401,8 +401,8 @@ describe('streaming provider error conversion', () => {
     expect(converted).not.toHaveProperty('statusCode');
   });
 
-  it('as a Kimi user, I want stream classification to avoid restoring HTTP statuses', () => {
-    const openAI = kimiOpenAIProtocol.decodeError(
+  it('as a XYCode user, I want stream classification to avoid restoring HTTP statuses', () => {
+    const openAI = xyCodeOpenAIProtocol.decodeError(
       new RawOpenAISDKAPIError(
         429,
         { message: 'backend stream quota', code: 'exceeded_current_quota_error' },
@@ -418,7 +418,7 @@ describe('streaming provider error conversion', () => {
     });
     expect(openAI).not.toHaveProperty('statusCode', expect.any(Number));
 
-    const anthropic = kimiAnthropicProtocol.decodeError(
+    const anthropic = xyCodeAnthropicProtocol.decodeError(
       new RawAnthropicSDKAPIError(
         429,
         {

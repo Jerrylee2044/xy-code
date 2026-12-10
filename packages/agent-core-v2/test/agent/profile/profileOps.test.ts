@@ -769,7 +769,7 @@ describe('AgentProfileService (wire-backed config.update)', () => {
     expect(host.svc.getModelProviderType()).toBeUndefined();
   });
 
-  it('uses the resolved Kimi effort instead of the configured default', () => {
+  it('uses the resolved XYCode effort instead of the configured default', () => {
     modelCatalog = createModelCatalogStub({
       'xy-code': createTestModel({ providerType: 'kimi' }),
     });
@@ -784,7 +784,7 @@ describe('AgentProfileService (wire-backed config.update)', () => {
     });
   });
 
-  it('forces the environment Kimi effort instead of the resolved effort', () => {
+  it('forces the environment XYCode effort instead of the resolved effort', () => {
     modelCatalog = createModelCatalogStub({
       'xy-code': createTestModel({ providerType: 'kimi' }),
     });
@@ -802,7 +802,7 @@ describe('AgentProfileService (wire-backed config.update)', () => {
     });
   });
 
-  it('does not leak a forced Kimi effort when switching to a non-Kimi model', () => {
+  it('does not leak a forced XYCode effort when switching to a non-XYCode model', () => {
     modelCatalog = createModelCatalogStub({
       'xy-code': createTestModel({ providerType: 'kimi' }),
       'other-code': createTestModel({ id: 'other-code', protocol: 'anthropic' }),
@@ -841,7 +841,7 @@ describe('AgentProfileService (wire-backed config.update)', () => {
     });
   });
 
-  it('forces Kimi effort through Anthropic without Kimi generation kwargs', () => {
+  it('forces XYCode effort through Anthropic without XYCode generation kwargs', () => {
     modelCatalog = createModelCatalogStub({
       'xy-code': createTestModel({ protocol: 'anthropic', providerType: 'kimi' }),
     });
@@ -857,7 +857,7 @@ describe('AgentProfileService (wire-backed config.update)', () => {
     });
   });
 
-  it('defaults thinking.keep to "all" when thinking is enabled on Kimi', () => {
+  it('defaults thinking.keep to "all" when thinking is enabled on XYCode', () => {
     modelCatalog = createModelCatalogStub({
       'xy-code': createTestModel({ providerType: 'kimi' }),
     });
@@ -871,7 +871,7 @@ describe('AgentProfileService (wire-backed config.update)', () => {
     });
   });
 
-  it('treats an off env thinking.keep override as disabled on Kimi', () => {
+  it('treats an off env thinking.keep override as disabled on XYCode', () => {
     modelCatalog = createModelCatalogStub({
       'xy-code': createTestModel({ providerType: 'kimi' }),
     });
@@ -923,7 +923,7 @@ describe('AgentProfileService (wire-backed config.update)', () => {
     });
   });
 
-  it('uses the session id as a Kimi prompt cache hint', () => {
+  it('uses the session id as a XYCode prompt cache hint', () => {
     modelCatalog = createModelCatalogStub({
       'xy-code': createTestModel({ providerType: 'kimi' }),
     });
@@ -937,7 +937,7 @@ describe('AgentProfileService (wire-backed config.update)', () => {
     });
   });
 
-  it('resolves the session cache-key intent for non-Kimi protocols too', () => {
+  it('resolves the session cache-key intent for non-XYCode protocols too', () => {
     modelCatalog = createModelCatalogStub({
       'claude-sonnet': createTestModel({ id: 'claude-sonnet', protocol: 'anthropic' }),
     });

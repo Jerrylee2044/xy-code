@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createInitialState, DaemonApiError, SERVER_AUTH_UNAUTHORIZED_CODE } from '@xy-code/app-core/api';
-import type { KimiEventConnection, KimiWebApi, PromptSubmission, PromptSubmitResult } from '@xy-code/app-core/api';
+import type { XYCodeEventConnection, XYCodeWebApi, PromptSubmission, PromptSubmitResult } from '@xy-code/app-core/api';
 import type { ConversationItem, ConversationTurn, ToolCallItem, UserMessageItem } from '@xy-code/app-core/conversation';
 import { useSideChat, type UseSideChatDeps } from '../src/client/useSideChat';
 import { createSideChatCloseGuard } from '../src/panel/sideChatCloseGuard';
@@ -22,7 +22,7 @@ const apiMock = {
   submitPrompt: vi.fn(),
   updateSession: vi.fn(),
 };
-const api = apiMock as unknown as KimiWebApi;
+const api = apiMock as unknown as XYCodeWebApi;
 
 function echoSubmit(input: PromptSubmission): PromptSubmitResult {
   return { promptId: input.promptId!, userMessageId: input.promptId! };
@@ -147,7 +147,7 @@ function createSideChat(
   const connection = { subscribeConversation: vi.fn(), unsubscribeConversation: vi.fn() };
   const conversations = createConversationPool({
     api: () => api,
-    connection: () => connection as unknown as KimiEventConnection,
+    connection: () => connection as unknown as XYCodeEventConnection,
     maxParked: 6,
     listener: {
       onChange: (entry) => sideChat.pruneEchoedMessages(entry.sessionId, entry.agentId),

@@ -7,7 +7,7 @@ import {
   catalogModelToRow,
   catalogNameToProviderId,
   importedProviderDisplayName,
-  kimiCodingProviderFor,
+  xyCodeCodingProviderFor,
   presetCatalogEntry,
   presetDisplayName,
   PROVIDER_ID_PATTERN,
@@ -15,7 +15,7 @@ import {
   providerDisplayName,
   type ModelRow,
 } from '@xy-code/app-core/lib';
-import { useKimiWebClient } from '@xy-code/app-client/client';
+import { useXYCodeWebClient } from '@xy-code/app-client/client';
 import { Badge, Banner, Button, Icon, IconButton, Input, Spinner } from '@xy-code/app-ui';
 import ProviderBrandIcon from './ProviderBrandIcon.vue';
 import ProviderForm from './ProviderForm.vue';
@@ -30,7 +30,7 @@ const emit = defineEmits<{
 type Source = 'preset' | 'catalog' | 'registry' | 'manual';
 
 const { t, te } = useI18n();
-const client = useKimiWebClient();
+const client = useXYCodeWebClient();
 
 const source = ref<Source>('preset');
 const presetKey = ref<string>(PROVIDER_PRESETS[0]?.key ?? '');
@@ -101,7 +101,7 @@ function rejectReasonText(entry: AppCatalogProvider): string {
 }
 
 function entryDisplayType(entry: AppCatalogProvider): string | null {
-  return kimiCodingProviderFor(entry.id)?.type ?? entry.wireType;
+  return xyCodeCodingProviderFor(entry.id)?.type ?? entry.wireType;
 }
 
 const selected = ref<AppCatalogProvider | null>(null);
@@ -118,7 +118,7 @@ function selectEntry(entry: AppCatalogProvider): void {
     name: entry.name,
     id: catalogNameToProviderId(entry.name, entry.id),
     apiKey: '',
-    baseUrl: kimiCodingProviderFor(entry.id)?.baseUrl ?? entry.baseUrl ?? '',
+    baseUrl: xyCodeCodingProviderFor(entry.id)?.baseUrl ?? entry.baseUrl ?? '',
     models: entry.models.map(catalogModelToRow),
   };
   nameEdited.value = false;
@@ -180,8 +180,8 @@ async function submitImport(): Promise<void> {
       existing: overwritten.value !== undefined,
       nameEdited: nameEdited.value,
     });
-    const kimiOverride = kimiCodingProviderFor(entry.id);
-    if (kimiOverride !== null) {
+    const xyCodeOverride = xyCodeCodingProviderFor(entry.id);
+    if (xyCodeOverride !== null) {
       if (baseUrl === '') {
         showImportError(t('providers.error.baseUrlRequired'));
         return;
@@ -190,7 +190,7 @@ async function submitImport(): Promise<void> {
         buildAddProviderInput({
           id,
           displayName: form.name,
-          type: kimiOverride.type,
+          type: xyCodeOverride.type,
           apiKey: form.apiKey,
           baseUrl,
           models: form.models,

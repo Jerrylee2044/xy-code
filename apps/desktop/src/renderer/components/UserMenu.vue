@@ -9,7 +9,7 @@ import type {
   DeepSeekAccountStatus,
 } from '../../shared/deepseek-account';
 import { showWorkspaceSwitchFailureToast } from '../lib/workspaceSwitchToast';
-import { toast, useKimiWebClient, type ColorScheme } from '@xy-code/app-client/client';
+import { toast, useXYCodeWebClient, type ColorScheme } from '@xy-code/app-client/client';
 import { availableLocales, setLocale, type LocaleCode } from '../i18n';
 import { resolvedBindingKeys } from '../composables/useShortcuts';
 import {
@@ -42,7 +42,7 @@ const emit = defineEmits<{
 }>();
 
 const { t, locale } = useI18n();
-const client = useKimiWebClient();
+const client = useXYCodeWebClient();
 
 type DeepSeekAccountClient = {
   status: () => Promise<DeepSeekAccountStatus>;
@@ -54,7 +54,7 @@ type DeepSeekAccountClient = {
 };
 
 function deepSeekClient(): DeepSeekAccountClient | undefined {
-  return (window as unknown as { kimiDesktop?: { deepseekAccount?: DeepSeekAccountClient } }).kimiDesktop
+  return (window as unknown as { xyCodeDesktop?: { deepseekAccount?: DeepSeekAccountClient } }).xyCodeDesktop
     ?.deepseekAccount;
 }
 

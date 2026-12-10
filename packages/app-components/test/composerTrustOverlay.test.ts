@@ -7,7 +7,7 @@ vi.mock('@xy-code/app-client/client', async (importOriginal) => {
   const vue = await import('vue');
   return {
     ...actual,
-    useKimiWebClient: () => ({
+    useXYCodeWebClient: () => ({
       activeSessionId: vue.ref<string | null>(null),
       activeWorkspaceId: vue.ref('ws-1'),
       activity: vue.ref('idle'),
@@ -52,9 +52,9 @@ vi.mock('@xy-code/app-client/client', async (importOriginal) => {
   };
 });
 
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { initClientApi, resetClientApi } from '@xy-code/app-client/client';
-import { createFakeKimiWebApi } from '@xy-code/app-client/testing';
+import { createFakeXYCodeWebApi } from '@xy-code/app-client/testing';
 import { createComposerSnapshot, textToDoc } from '@xy-code/app-composer/model';
 import Composer from '../src/composer/Composer.vue';
 
@@ -86,7 +86,7 @@ beforeEach(() => {
     addEventListener: vi.fn(),
     removeEventListener: vi.fn(),
   }));
-  initClientApi(createFakeKimiWebApi());
+  initClientApi(createFakeXYCodeWebApi());
   host = document.createElement('div');
   document.body.append(host);
 });
@@ -112,7 +112,7 @@ describe('Composer project trust overlay', () => {
         onSubmit: (payload: unknown) => submits.push(payload),
       }),
     });
-    app.use(createKimiI18n({ locale: 'zh' }));
+    app.use(createXYCodeI18n({ locale: 'zh' }));
     app.mount(host);
     await nextTick();
 

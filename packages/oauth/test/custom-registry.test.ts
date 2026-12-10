@@ -11,7 +11,7 @@ import {
   removeCustomRegistryProvider,
   type CustomRegistryProviderEntry,
   type CustomRegistrySource,
-  type ManagedKimiConfigShape,
+  type ManagedXYCodeConfigShape,
 } from '../src/custom-registry';
 
 function makeKokubResponseBody(): Record<string, CustomRegistryProviderEntry> {
@@ -141,7 +141,7 @@ describe('fetchCustomRegistry', () => {
     expect(provider.models['current']?.modalities).toEqual(modalities);
     expect(provider.models['current']?.upgrade).toEqual(upgrade);
 
-    const config: ManagedKimiConfigShape = { providers: {} };
+    const config: ManagedXYCodeConfigShape = { providers: {} };
     applyCustomRegistryProvider(config, provider, KOKUB_SOURCE);
     expect(config.models?.['registry_chat-completions/current']).toMatchObject({ capabilities });
   });
@@ -375,7 +375,7 @@ describe('fetchCustomRegistry', () => {
 
 describe('applyCustomRegistryProvider', () => {
   it('writes provider + model aliases for a kokub-shaped entry with default fallbacks', () => {
-    const config: ManagedKimiConfigShape = { providers: {} };
+    const config: ManagedXYCodeConfigShape = { providers: {} };
     const entry: CustomRegistryProviderEntry = {
       id: 'registry_chat-completions',
       name: 'Sample Registry (chat completions)',
@@ -415,7 +415,7 @@ describe('applyCustomRegistryProvider', () => {
   });
 
   it('falls back to the model id for displayName when name is absent', () => {
-    const config: ManagedKimiConfigShape = { providers: {} };
+    const config: ManagedXYCodeConfigShape = { providers: {} };
     const entry: CustomRegistryProviderEntry = {
       id: 'demo',
       name: 'Demo',
@@ -436,7 +436,7 @@ describe('applyCustomRegistryProvider', () => {
   });
 
   it('derives rich capabilities and limit-based context size when rich fields are present', () => {
-    const config: ManagedKimiConfigShape = { providers: {} };
+    const config: ManagedXYCodeConfigShape = { providers: {} };
     const entry: CustomRegistryProviderEntry = {
       id: 'rich',
       name: 'Rich Provider',
@@ -470,7 +470,7 @@ describe('applyCustomRegistryProvider', () => {
   });
 
   it('maps limit.output onto the model alias maxOutputSize', () => {
-    const config: ManagedKimiConfigShape = { providers: {} };
+    const config: ManagedXYCodeConfigShape = { providers: {} };
 
     applyCustomRegistryProvider(
       config,
@@ -495,7 +495,7 @@ describe('applyCustomRegistryProvider', () => {
   });
 
   it('clears stale aliases for the same provider before re-populating', () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {
         'registry_chat-completions': {
           type: 'openai',
@@ -537,7 +537,7 @@ describe('applyCustomRegistryProvider', () => {
   });
 
   it('preserves hand-edited fields that upstream does not declare', () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {},
       models: {
         'registry_chat-completions/gpt-5.5': {
@@ -569,13 +569,13 @@ describe('applyCustomRegistryProvider', () => {
   });
 
   it('keeps the provider display name the user set when the registry provider is rebuilt', () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {
         'registry_chat-completions': {
           type: 'openai',
           baseUrl: 'https://registry.example.test/v1',
           displayName: 'My Registry',
-        } as ManagedKimiConfigShape['providers'][string],
+        } as ManagedXYCodeConfigShape['providers'][string],
       },
       models: {},
     };
@@ -596,7 +596,7 @@ describe('applyCustomRegistryProvider', () => {
   });
 
   it('maps support_efforts / default_effort onto the model alias', () => {
-    const config: ManagedKimiConfigShape = { providers: {} };
+    const config: ManagedXYCodeConfigShape = { providers: {} };
     const entry: CustomRegistryProviderEntry = {
       id: 'rich',
       name: 'Rich Provider',
@@ -625,7 +625,7 @@ describe('applyCustomRegistryProvider', () => {
   });
 
   it('treats support_efforts as a thinking capability hint without reasoning: true', () => {
-    const config: ManagedKimiConfigShape = { providers: {} };
+    const config: ManagedXYCodeConfigShape = { providers: {} };
     const entry: CustomRegistryProviderEntry = {
       id: 'rich',
       name: 'Rich Provider',
@@ -653,7 +653,7 @@ describe('applyCustomRegistryProvider', () => {
   });
 
   it('drops a stale maxOutputSize when a refresh no longer declares limit.output', () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {},
       models: {
         'registry_chat-completions/gpt-5.5': {
@@ -684,7 +684,7 @@ describe('applyCustomRegistryProvider', () => {
   });
 
   it('drops stale effort fields when a refresh no longer declares them', () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {},
       models: {
         'registry_chat-completions/gpt-5.5': {
@@ -717,7 +717,7 @@ describe('applyCustomRegistryProvider', () => {
   });
 
   it('persists upgrade metadata with model ids filled in and clears it when upstream removes it', () => {
-    const config: ManagedKimiConfigShape = { providers: {} };
+    const config: ManagedXYCodeConfigShape = { providers: {} };
     const source = {
       kind: 'apiJson' as const,
       url: 'https://demo.example/api.json',
@@ -772,7 +772,7 @@ describe('applyCustomRegistryProvider', () => {
   });
 
   it('does not preserve apiKeyEnv when the colliding provider is manual (no registry source)', () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {
         acme: {
           type: 'openai',
@@ -802,7 +802,7 @@ describe('applyCustomRegistryProvider', () => {
 
 describe('removeCustomRegistryProvider', () => {
   it('removes the provider and every alias for it, and clears matching defaultModel', () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {
         'registry_chat-completions': {
           type: 'openai',
@@ -838,7 +838,7 @@ describe('removeCustomRegistryProvider', () => {
   });
 
   it('leaves defaultModel intact when it belongs to another provider', () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {
         'registry_chat-completions': {
           type: 'openai',
@@ -875,7 +875,7 @@ describe('applyCustomRegistryEntries', () => {
       c: { id: 'c', name: 'C', api: 'https://c.test/v1', type: 'openai', models: { 'm1': { id: 'm1' } } },
     };
 
-    const config: ManagedKimiConfigShape = { providers: {} };
+    const config: ManagedXYCodeConfigShape = { providers: {} };
     applyCustomRegistryEntries(config, entries, source);
     applyCustomRegistryEntries(config, entries, source);
 
@@ -891,7 +891,7 @@ describe('applyCustomRegistryEntries', () => {
       url: 'https://registry.example.test/api.json',
       apiKey: 'sk-new',
     };
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {
         x: { type: 'openai', baseUrl: 'https://x-old.test/v1', apiKey: 'sk-old' },
       },
@@ -938,7 +938,7 @@ describe('applyCustomRegistryEntries', () => {
       b: { id: 'b', name: 'B', api: 'https://b.test/v1', type: 'openai', models: { m1: { id: 'm1' } } },
     };
 
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {
         keepme: {
           type: 'openai',
@@ -989,7 +989,7 @@ describe('applyCustomRegistryEntries', () => {
       apiKey: 'sk-b',
     };
 
-    const config: ManagedKimiConfigShape = { providers: {} };
+    const config: ManagedXYCodeConfigShape = { providers: {} };
     applyCustomRegistryEntries(
       config,
       {
@@ -1039,7 +1039,7 @@ describe('applyCustomRegistryEntries', () => {
       fetchImpl: (async () => makeJsonResponse(body)) as unknown as typeof fetch,
     });
 
-    const config: ManagedKimiConfigShape = { providers: {} };
+    const config: ManagedXYCodeConfigShape = { providers: {} };
     applyCustomRegistryEntries(config, parsed, KOKUB_SOURCE);
 
     expect(config.providers['registry_chat-completions']).toMatchObject({
@@ -1065,7 +1065,7 @@ describe('applyCustomRegistryEntries', () => {
   });
 
   it('rejects search_url or feedback_url additions/changes when api_key_env is set, but allows removal', () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {
         'registry_chat-completions': {
           type: 'openai',

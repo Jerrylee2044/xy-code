@@ -22,11 +22,11 @@
 - `packages/agent-core-v2`：DI × Scope 的 agent 引擎（kap-server 背后的 v2 移植版），包括 `src/remote` 下的远程执行栈。
 - `packages/core`：不依赖 DI 的 Loop、LLM、工具和 Store 运行时；LLM 模块的设计指南是 `packages/agent-core-v2/docs/en/llm.md`。
 - `packages/node-sdk`：公开的 TypeScript SDK 和 harness。
-- `packages/oauth`：Kimi OAuth 和托管认证工具。
+- `packages/oauth`：XYCode OAuth 和托管认证工具。
 - `packages/telemetry`：共享的客户端遥测基础设施。
 - `packages/session-import`：把外部会话转换成一条用户消息的独立 Node.js 模块，不依赖引擎或 UI；调用方提供目标会话的附件目录和上下文预算。
-- `packages/kap-server`：XY Code 服务端，基于 `@xy-code/agent-core-v2`，通过 REST（`/api/v1`）和 WebSocket（`/api/v1/ws`）对外提供 Kimi Agent Protocol（KAP），详见 `packages/kap-server/AGENTS.md` 和 `packages/kap-server/docs/kap.md`。内部反射 RPC 接口 `/api/v1/debug/*` 只在打开 `--debug-endpoints` 且服务绑定回环地址时启用，并要求 bearer 认证。
-- `packages/remote-control`：Kimi Remote Control 隧道客户端，把本机注册到中继并转发本地服务的流量，带全机范围的单实例锁；由 kap-server（`/api/v1/remote-control` 开关）和 CLI（`kimi web --remote-control`）使用。
+- `packages/kap-server`：XY Code 服务端，基于 `@xy-code/agent-core-v2`，通过 REST（`/api/v1`）和 WebSocket（`/api/v1/ws`）对外提供 XYCode Agent Protocol（KAP），详见 `packages/kap-server/AGENTS.md` 和 `packages/kap-server/docs/kap.md`。内部反射 RPC 接口 `/api/v1/debug/*` 只在打开 `--debug-endpoints` 且服务绑定回环地址时启用，并要求 bearer 认证。
+- `packages/remote-control`：XYCode Remote Control 隧道客户端，把本机注册到中继并转发本地服务的流量，带全机范围的单实例锁；由 kap-server（`/api/v1/remote-control` 开关）和 CLI（`kimi web --remote-control`）使用。
 - `packages/klient`：客户端 SDK，以契约驱动的 agent-core-v2 门面，按子路径（`@xy-code/klient/ipc|memory`）选择传输方式；e2e 测试套件也放在这里。
 - `packages/tree-sitter-bash`：纯 TypeScript 的 bash 解析器，只负责解析，不做安全判断；调用方必须把中止或 `hasError` 的语法树当作「无法分析」并降级处理，和 tree-sitter-bash 原版的差异见该包 README 的「Known differences from tree-sitter-bash」一节。
 - `packages/app-core`：桌面端和 Web 端共用的 KAP 客户端与会话逻辑。

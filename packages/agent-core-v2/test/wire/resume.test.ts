@@ -437,7 +437,7 @@ describe('Agent resume', () => {
     const resumed = resumeAgent({
       persistence: new RecordingAgentPersistence(persistence.records as unknown as WireRecord[]),
       autoConfigure: false,
-      initialConfig: live.kimiConfig,
+      initialConfig: live.xyCodeConfig,
     });
     await resumed.restorePersisted();
     modelOf(resumed).script(say('Response after resume.'));

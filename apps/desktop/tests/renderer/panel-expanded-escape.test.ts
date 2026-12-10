@@ -2,7 +2,7 @@
 import { createApp, defineComponent, h, nextTick, ref, type App } from 'vue';
 import { createPinia } from 'pinia';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { IconResolverKey, openDialogCount, openMenuCount } from '@xy-code/app-ui';
 
 const isMobile = ref(false);
@@ -11,7 +11,7 @@ vi.mock('@xy-code/app-client/client', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@xy-code/app-client/client')>();
   return {
     ...actual,
-    useKimiWebClient: () => ({
+    useXYCodeWebClient: () => ({
       activeSessionId: ref('session-1'),
       activeWorkspaceId: ref('workspace-1'),
       status: ref({ cwd: '/workspace' }),
@@ -214,7 +214,7 @@ function mountExpandedPlanReview(withApproval = true) {
     },
   }));
   app.use(createPinia());
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.provide(IconResolverKey, name => ({ render: () => h('svg', { 'data-icon': name }) }));
   app.provide(panelApiKey, undefined);
   app.mount(host);

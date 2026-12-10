@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { until, writeKimiConfig } from '@xy-code/testkit/fixtures';
+import { until, writeXYCodeConfig } from '@xy-code/testkit/fixtures';
 import { KapEnvelopeError, KapProcess, type KapClient } from '@xy-code/testkit/kap';
 import { bash, fakeModelConfig, held, say } from '@xy-code/testkit/model';
 import { homeFixtures, modelFixtures, type HomeFixtures, type ModelFixtures } from '@xy-code/testkit/vitest';
@@ -158,7 +158,7 @@ test('lets a second client delete an active session without the aborted turn rec
 
 processTest('lets two processes read an occupied session and take turns writing without duplicating history', { timeout: 120_000 }, async ({ testHome, model }) => {
   await model.listen();
-  await writeKimiConfig(testHome.dataDir, { ...fakeModelConfig(model, { type: 'openai' }), defaultPermissionMode: 'yolo' });
+  await writeXYCodeConfig(testHome.dataDir, { ...fakeModelConfig(model, { type: 'openai' }), defaultPermissionMode: 'yolo' });
   model.script(say('P1 first answer.'), held('p1-second-reply', say('P1 second answer.')), say('P2 answer.'), say('P1 reloaded answer.'));
   const servers: KapProcess[] = [];
   try {

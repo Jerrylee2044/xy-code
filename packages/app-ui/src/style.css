@@ -113,7 +113,7 @@ html[data-color-scheme="dark"] {
   /* Sent chat bubble fill (kimiwork BubbleGray: neutral gray, no border —
      background.groundPc, the PC chat ground). */
   --color-user-bubble-bg: #f5f5f5;
-  /* Brand accent = Kimi KMBlue (#1783ff), the single accent for the app. */
+  /* Brand accent = XYCode KMBlue (#1783ff), the single accent for the app. */
   --color-accent: #1783ff;
   --color-accent-hover: #167ff7;
   --color-accent-soft: #e8f3ff;        /* others.lightBlueBg */
@@ -752,9 +752,9 @@ html[data-color-scheme="dark"] {
   --color-sidebar-bg: #0d0d0d;
   /* Sent chat bubble fill (kimiwork BubbleGray: neutral gray, no border). */
   --color-user-bubble-bg: #292929;
-  --color-accent: #1a88ff;             /* status.kimiBlue (dark) */
+  --color-accent: #1a88ff;             /* status.xyCodeBlue (dark) */
   --color-accent-hover: #258eff;
-  --color-accent-soft: rgba(26, 136, 255, 0.1);   /* others.kimiBlue10 */
+  --color-accent-soft: rgba(26, 136, 255, 0.1);   /* others.xyCodeBlue10 */
   --color-accent-bd: rgba(26, 136, 255, 0.28);
   --p-selection: rgba(26, 136, 255, 0.2);    /* others.textSelected */
   --color-code-selection: rgba(26, 136, 255, 0.27);

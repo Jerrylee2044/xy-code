@@ -2,14 +2,14 @@ import { browserReferenceNode, composerSchema, createComposerSnapshot } from '@x
 import type { BrowserCapture } from '@xy-code/app-core/browser-reference';
 import { computed, nextTick, reactive, watch } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { DaemonApiError, type AppModel, type AppSession, type KimiWebApi, type ThinkingLevel } from '@xy-code/app-core/api';
+import { DaemonApiError, type AppModel, type AppSession, type XYCodeWebApi, type ThinkingLevel } from '@xy-code/app-core/api';
 import {
   useModelProviderState,
   type UseModelProviderStateDeps,
 } from '../src/client/useModelProviderState';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 import { hostsStore } from '../src/stores/hosts';
 import { modelsStore } from '../src/stores/models';
 import { permissionsStore } from '../src/stores/permissions';
@@ -51,7 +51,7 @@ const apiMock = {
   setConfig: vi.fn(),
   activateSkill: vi.fn(),
 };
-const api = apiMock as unknown as KimiWebApi;
+const api = apiMock as unknown as XYCodeWebApi;
 
 function model(partial: ModelThinkingInfo): ModelThinkingInfo {
   return partial;
@@ -268,7 +268,7 @@ describe('modelThinking', () => {
       ['xhigh', 'high'],
       ['max', 'high'],
       ['off', 'off'],
-    ])('persists %s as %s for a Kimi subscription model whose default is high', (level, expected) => {
+    ])('persists %s as %s for a XYCode subscription model whose default is high', (level, expected) => {
       const target = subscription({ capabilities: ['thinking'], supportEfforts: fiveEfforts, defaultEffort: 'high' });
       expect(thinkingLevelToPersist(target, level)).toBe(expected);
     });
@@ -640,7 +640,7 @@ describe('useModelProviderState thinking on model selection', () => {
       promptId: expect.stringMatching(/^msg_[0-9a-f]{32}$/),
     });
     const optimistic = promptStore().optimisticMessagesBySession['session-1']?.at(-1);
-    expect(optimistic?.metadata?.['kimiWeb.promptId']).toBe(apiMock.activateSkill.mock.calls[0]?.[4]?.promptId);
+    expect(optimistic?.metadata?.['xyCodeWeb.promptId']).toBe(apiMock.activateSkill.mock.calls[0]?.[4]?.promptId);
     expect(optimistic?.content).toEqual([{ type: 'text', text: `/example-skill ${args}` }, ...media]);
     expect(optimistic?.metadata?.['origin']).toMatchObject({ skillArgs: 'Compare Image 1 and Image 2' });
   });
@@ -1126,7 +1126,7 @@ describe('useModelProviderState provider refresh failures', () => {
     modelsStore().setActiveHost(undefined);
     hostsStore().applySnapshot([]);
     resetClientApi();
-    resetKimiClientDeps();
+    resetXYCodeClientDeps();
   });
 
   function createRefreshHarness() {
@@ -1287,8 +1287,8 @@ describe('useModelProviderState provider refresh failures', () => {
       })),
     };
     const deviceApi = vi.fn(() => remoteApi);
-    initClientApi(createFakeKimiWebApi({ deviceApi } as never));
-    setKimiClientDeps({ t: (key) => key });
+    initClientApi(createFakeXYCodeWebApi({ deviceApi } as never));
+    setXYCodeClientDeps({ t: (key) => key });
     hostsStore().applySnapshot([{ id: 'dev', host: 'dev.example.test', status: 'ready' }]);
     modelsStore().setActiveHost('dev');
     const { provider } = createRefreshHarness();
@@ -1305,8 +1305,8 @@ describe('useModelProviderState provider refresh failures', () => {
 
   it('skips refreshing either catalog while the active SSH host is not ready', async () => {
     const deviceApi = vi.fn();
-    initClientApi(createFakeKimiWebApi({ deviceApi } as never));
-    setKimiClientDeps({ t: (key) => key });
+    initClientApi(createFakeXYCodeWebApi({ deviceApi } as never));
+    setXYCodeClientDeps({ t: (key) => key });
     hostsStore().applySnapshot([{ id: 'dev', host: 'dev.example.test', status: 'failed' }]);
     modelsStore().setActiveHost('dev');
     const { provider } = createRefreshHarness();
@@ -1333,8 +1333,8 @@ describe('useModelProviderState provider refresh failures', () => {
     const hostA = makeHostApi();
     const hostB = makeHostApi();
     const deviceApi = vi.fn((id: string) => (id === 'host-a' ? hostA : hostB));
-    initClientApi(createFakeKimiWebApi({ deviceApi } as never));
-    setKimiClientDeps({ t: (key) => key });
+    initClientApi(createFakeXYCodeWebApi({ deviceApi } as never));
+    setXYCodeClientDeps({ t: (key) => key });
     hostsStore().applySnapshot([
       { id: 'host-a', host: 'a.example.test', status: 'ready' },
       { id: 'host-b', host: 'b.example.test', status: 'ready' },

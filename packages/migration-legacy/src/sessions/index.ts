@@ -1,9 +1,9 @@
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { OldKimiJsonSchema } from '../kimi-cli-schema.js';
+import { OldXYCodeJsonSchema } from '../xy-code-cli-schema.js';
 import { ensureSessionIndexEntry } from '../session-index.js';
-import { sourceKimiJson, sourceSessionsDir } from '../paths.js';
+import { sourceXYCodeJson, sourceSessionsDir } from '../paths.js';
 import type { SessionsSummary } from '../types.js';
 import { classifyLegacySession } from './classify.js';
 import { migrateOneSession } from './migrate-one.js';
@@ -218,8 +218,8 @@ function resolveBucket(
 
 async function loadWorkdirs(sourceHome: string): Promise<WorkdirMeta[]> {
   try {
-    const text = await readFile(sourceKimiJson(sourceHome), 'utf-8');
-    const parsed = OldKimiJsonSchema.parse(JSON.parse(text));
+    const text = await readFile(sourceXYCodeJson(sourceHome), 'utf-8');
+    const parsed = OldXYCodeJsonSchema.parse(JSON.parse(text));
     return parsed.work_dirs.map((w) => ({ path: w.path, kaos: w.kaos }));
   } catch {
     return [];

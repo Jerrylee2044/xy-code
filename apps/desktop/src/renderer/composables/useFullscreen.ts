@@ -27,7 +27,7 @@ let tracker: Ref<boolean> | null = null;
 export function useFullscreen(): Ref<boolean> {
   if (tracker === null) {
     tracker = createFullscreenTracker(
-      (window as { kimiDesktop?: FullscreenBridge }).kimiDesktop,
+      (window as { xyCodeDesktop?: FullscreenBridge }).xyCodeDesktop,
     );
   }
   return tracker;

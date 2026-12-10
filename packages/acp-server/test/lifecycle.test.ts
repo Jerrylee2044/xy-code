@@ -23,7 +23,7 @@ import { createFakeModel, fakeModelConfig, say, type FakeModel } from '@xy-code/
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { SessionSummary } from '@xy-code/klient';
-import { createGitWorktree, fakeMcpServer, removeDirectory, slashPathOf, writeKimiConfig } from '@xy-code/testkit/fixtures';
+import { createGitWorktree, fakeMcpServer, removeDirectory, slashPathOf, writeXYCodeConfig } from '@xy-code/testkit/fixtures';
 
 import { filterSessionSummariesByCwd } from '../src/server';
 import { createTestClient, type TestClient } from './_helpers/acpClient';
@@ -283,7 +283,7 @@ describe('acp-server session lifecycle', () => {
       homeDir = await mkdtemp(join(tmpdir(), 'acp-fork-'));
       model = createFakeModel();
       await model.listen();
-      await writeKimiConfig(homeDir, fakeModelConfig(model, { type: 'openai' }));
+      await writeXYCodeConfig(homeDir, fakeModelConfig(model, { type: 'openai' }));
       client = await createTestClient({ homeDir });
       const c = client;
       await c.send('initialize', { protocolVersion: 1, clientCapabilities: {} });
@@ -595,7 +595,7 @@ describe('acp-server session lifecycle', () => {
     'apiKey-only config passes the auth gate without any OAuth provider',
     async () => {
       homeDir = await mkdtemp(join(tmpdir(), 'acp-apikey-gate-'));
-      await writeKimiConfig(
+      await writeXYCodeConfig(
         homeDir,
         fakeModelConfig({ origin: 'http://localhost', baseUrl: 'http://localhost/v1' }, { type: 'openai' }),
       );

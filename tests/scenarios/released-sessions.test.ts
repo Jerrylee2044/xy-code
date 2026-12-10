@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from 'node:util';
 
-import { kimiCliCommand, kimiCliEnv, kimiServiceStubs, TestProcess, writeKimiConfig, type TestHome } from '@xy-code/testkit/fixtures';
+import { xyCodeCliCommand, xyCodeCliEnv, xyCodeServiceStubs, TestProcess, writeXYCodeConfig, type TestHome } from '@xy-code/testkit/fixtures';
 import { KapProcess, type KapTurn } from '@xy-code/testkit/kap';
 import { fakeModelConfig, say, type FakeModel } from '@xy-code/testkit/model';
 import { homeFixtures, modelFixtures, type HomeFixtures, type ModelFixtures } from '@xy-code/testkit/vitest';
@@ -26,7 +26,7 @@ const corpora = (await releasedCorpora()).filter((corpus) => recipeOf(corpus) ==
 async function installRich(corpus: ReleasedCorpus, testHome: TestHome, model: FakeModel): Promise<void> {
   await installCorpus(corpus, testHome);
   await model.listen();
-  await writeKimiConfig(testHome.dataDir, fakeModelConfig(model, { type: 'openai' }));
+  await writeXYCodeConfig(testHome.dataDir, fakeModelConfig(model, { type: 'openai' }));
   model.script(say(RICH_CONTINUE_ANSWER));
 }
 
@@ -58,12 +58,12 @@ test.for(corpora)('continues the session $version wrote through kimi -p with the
   await installRich(corpus, testHome, model);
   const cli = TestProcess.start({
     label: `kimi -p continuing ${corpus.manifest.writer}`,
-    command: kimiCliCommand(),
+    command: xyCodeCliCommand(),
     args: ['-S', corpus.manifest.sessionId, '-p', RICH_CONTINUE_PROMPT, '--output-format', 'stream-json'],
     cwd: testHome.workspace,
-    env: kimiCliEnv(testHome),
+    env: xyCodeCliEnv(testHome),
     logDir: testHome.root,
-    fetchStubs: kimiServiceStubs(),
+    fetchStubs: xyCodeServiceStubs(),
   });
   onTestFinished(async () => {
     await cli.forceKill();

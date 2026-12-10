@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { DaemonKimiWebApi } from '../src/api/daemon/client';
+import { DaemonXYCodeWebApi } from '../src/api/daemon/client';
 
 const identity = {
   clientId: 'web_t',
@@ -9,7 +9,7 @@ const identity = {
 };
 
 function makeApi() {
-  return new DaemonKimiWebApi({
+  return new DaemonXYCodeWebApi({
     origin: 'http://test.local',
     identity,
   });
@@ -21,7 +21,7 @@ function envelope(data: unknown, status = 200): Response {
 
 const wirePlugin = {
   id: 'kimi-cu',
-  display_name: 'Kimi Computer Use',
+  display_name: 'XYCode Computer Use',
   version: '0.4.18',
   enabled: true,
   state: 'ok',
@@ -39,12 +39,12 @@ const wirePlugin = {
 const wireEntry = {
   id: 'kimi-cu',
   tier: 'official',
-  display_name: 'Kimi Computer Use',
+  display_name: 'XYCode Computer Use',
   source: 'https://cdn.kimi.com/kimi-computer-use/latest/kimi-cu-plugin.zip',
   installed: { version: '0.4.18', enabled: true },
 };
 
-describe('DaemonKimiWebApi plugins', () => {
+describe('DaemonXYCodeWebApi plugins', () => {
   it('listPlugins GETs /plugins and maps snake_case fields', async () => {
     const fetchMock = vi.fn().mockResolvedValue(envelope({ plugins: [wirePlugin] }));
     vi.stubGlobal('fetch', fetchMock);
@@ -57,7 +57,7 @@ describe('DaemonKimiWebApi plugins', () => {
     expect(result).toHaveLength(1);
     expect(result[0]).toMatchObject({
       id: 'kimi-cu',
-      displayName: 'Kimi Computer Use',
+      displayName: 'XYCode Computer Use',
       skillCount: 1,
       mcpServerCount: 1,
       enabledMcpServerCount: 1,
@@ -76,7 +76,7 @@ describe('DaemonKimiWebApi plugins', () => {
     expect(result[0]).toMatchObject({
       id: 'kimi-cu',
       tier: 'official',
-      displayName: 'Kimi Computer Use',
+      displayName: 'XYCode Computer Use',
     });
   });
 
@@ -213,7 +213,7 @@ describe('DaemonKimiWebApi plugins', () => {
   });
 });
 
-describe('DaemonKimiWebApi MCP OAuth', () => {
+describe('DaemonXYCodeWebApi MCP OAuth', () => {
   afterEach(() => {
     vi.restoreAllMocks();
   });

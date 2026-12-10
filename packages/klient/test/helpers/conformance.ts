@@ -595,9 +595,9 @@ export function defineKlientConformance(
         sub.dispose();
       }
 
-      const kimiId = '__klient_kimi_thinking__';
-      const kimiProviderId = '__klient_kimi_provider__';
-      await kosong.addProvider(kimiProviderId, {
+      const xyCodeId = '__klient_kimi_thinking__';
+      const xyCodeProviderId = '__klient_kimi_provider__';
+      await kosong.addProvider(xyCodeProviderId, {
         type: 'kimi',
         baseUrl: 'https://example.test/v1',
         auth: { method: 'api-key', apiKey: 'conf-key' },
@@ -605,9 +605,9 @@ export function defineKlientConformance(
       const catalog = target.app.accessor.get(IProviderCatalogService);
       const previousDefaultModel = catalog.getDefaultModelId();
       await target.call({}, 'modelService', 'set', [
-        kimiId,
+        xyCodeId,
         {
-          provider: kimiProviderId,
+          provider: xyCodeProviderId,
           model: 'conf-kimi',
           maxContextSize: 4096,
           capabilities: ['thinking'],
@@ -615,18 +615,18 @@ export function defineKlientConformance(
           defaultEffort: 'high',
         },
       ]);
-      await expect(target.call({}, 'modelService', 'get', [kimiId])).resolves.toMatchObject({
-        provider: kimiProviderId,
+      await expect(target.call({}, 'modelService', 'get', [xyCodeId])).resolves.toMatchObject({
+        provider: xyCodeProviderId,
         model: 'conf-kimi',
       });
       const configuredModels = (await target.call({}, 'modelService', 'list', [])) as Record<
         string,
         unknown
       >;
-      expect(configuredModels[kimiId]).toMatchObject({ provider: kimiProviderId, model: 'conf-kimi' });
+      expect(configuredModels[xyCodeId]).toMatchObject({ provider: xyCodeProviderId, model: 'conf-kimi' });
       await expect(
-        target.call({}, 'modelResolver', 'setDefaultModel', [kimiId]),
-      ).resolves.toMatchObject({ default_model: kimiId });
+        target.call({}, 'modelResolver', 'setDefaultModel', [xyCodeId]),
+      ).resolves.toMatchObject({ default_model: xyCodeId });
       const model = createFakeModel();
       model.route('kosong', () => true).script(say('ok'), say('ok'), say('ok'), say('ok'));
       vi.stubGlobal('fetch', model.fetch);
@@ -670,16 +670,16 @@ export function defineKlientConformance(
       };
       try {
         const responseEvents = await consume(
-          kosong.generate(kimiId, publicInput, { model: { thinking: { effort: 'on' } } }),
+          kosong.generate(xyCodeId, publicInput, { model: { thinking: { effort: 'on' } } }),
         );
         await consume(target.stream({}, 'modelResolver', 'generate', [
-          kimiId,
+          xyCodeId,
           publicInput,
           { model: { thinking: { effort: 'max' } } },
         ]));
         const registry = target.app.accessor.get(IProviderCatalogService);
         const directGenerate = (effort: string) => {
-          const requester = registry.createRequester(catalog.get(kimiId), {
+          const requester = registry.createRequester(catalog.get(xyCodeId), {
             model: { thinking: { effort } },
           });
           return streamLlmRequest(
@@ -738,10 +738,10 @@ export function defineKlientConformance(
         vi.unstubAllGlobals();
         await model.close();
         await catalog.setDefaultModelId(previousDefaultModel);
-        await target.call({}, 'modelService', 'delete', [kimiId]);
-        await kosong.removeProvider(kimiProviderId);
+        await target.call({}, 'modelService', 'delete', [xyCodeId]);
+        await kosong.removeProvider(xyCodeProviderId);
       }
-      await expect(target.call({}, 'modelService', 'get', [kimiId])).resolves.toBeUndefined();
+      await expect(target.call({}, 'modelService', 'get', [xyCodeId])).resolves.toBeUndefined();
     });
 
     it('flags / plugins / auth read models respond', async () => {

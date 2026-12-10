@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ErrorCodes, KimiError } from '@xy-code/xy-code-sdk/lite';
+import { ErrorCodes, XYCodeError } from '@xy-code/xy-code-sdk/lite';
 
 import { validateOptions } from '#/cli/options';
 import type { CLIOptions } from '#/cli/options';
@@ -48,8 +48,8 @@ const mocks = vi.hoisted(() => {
       close: vi.fn(),
       track: vi.fn(),
     },
-    KimiHarness: vi.fn(),
-    createKimiHarness: vi.fn(),
+    XYCodeHarness: vi.fn(),
+    createXYCodeHarness: vi.fn(),
     maybeRelaunch: vi.fn(async (_deps?: { readonly env: NodeJS.ProcessEnv }) => false),
     runUpdateDownloadCommand: vi.fn(async () => 0),
   };
@@ -70,8 +70,8 @@ vi.mock('@xy-code/xy-code-sdk', async () => {
   );
   return {
     ...actual,
-    createKimiHarness: (...args: unknown[]) => {
-      mocks.createKimiHarness(...args);
+    createXYCodeHarness: (...args: unknown[]) => {
+      mocks.createXYCodeHarness(...args);
       return mocks.harness;
     },
   };
@@ -81,7 +81,7 @@ vi.mock('@xy-code/xy-code-sdk/lite', async () => {
   const actual = await vi.importActual<typeof import('@xy-code/xy-code-sdk/lite')>(
     '@xy-code/xy-code-sdk/lite',
   );
-  class MockKimiHarness {
+  class MockXYCodeHarness {
     readonly homeDir = mocks.harness.homeDir;
     readonly ensureConfigFile = mocks.harness.ensureConfigFile;
     readonly getConfig = mocks.harness.getConfig;
@@ -89,13 +89,13 @@ vi.mock('@xy-code/xy-code-sdk/lite', async () => {
     readonly track = mocks.harness.track;
 
     constructor(...args: unknown[]) {
-      mocks.KimiHarness(...args);
+      mocks.XYCodeHarness(...args);
     }
   }
   return {
     ...actual,
     flushDiagnosticLogs: mocks.flushDiagnosticLogs,
-    KimiHarness: MockKimiHarness,
+    XYCodeHarness: MockXYCodeHarness,
     log: mocks.log,
   };
 });
@@ -494,7 +494,7 @@ describe('main entry command handling', () => {
 
     expect(exitCode).toBe(0);
     expect(mocks.createCliTelemetryBootstrap).toHaveBeenCalledTimes(1);
-    expect(mocks.createKimiHarness).toHaveBeenCalledWith(expect.objectContaining({
+    expect(mocks.createXYCodeHarness).toHaveBeenCalledWith(expect.objectContaining({
       homeDir: '/tmp/kimi-home',
       telemetry: {
         track: mocks.track,
@@ -529,8 +529,8 @@ describe('main entry command handling', () => {
     expect(mocks.harness.close).toHaveBeenCalledTimes(1);
   });
 
-  it('formats Kimi startup errors with structured fields', () => {
-    const error = new KimiError(
+  it('formats XYCode startup errors with structured fields', () => {
+    const error = new XYCodeError(
       ErrorCodes.SHELL_GIT_BASH_NOT_FOUND,
       'Git Bash was not found on this Windows host. Checked: C:\\Program Files\\Git\\bin\\bash.exe.',
     );

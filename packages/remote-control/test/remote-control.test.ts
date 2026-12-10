@@ -13,7 +13,7 @@ import {
   FileTokenStorage,
   XY_CODE_PROVIDER_NAME,
   resolveXYCodeOAuthRef,
-  resolveKimiTokenStorageName,
+  resolveXYCodeTokenStorageName,
   type TokenInfo,
 } from '@xy-code/xy-code-oauth';
 import { startHttpProxy } from '@xy-code/testkit/services';
@@ -122,7 +122,7 @@ describe('Remote Control HTTP forwarding', () => {
   it('parses raw requests and replaces relay credentials with local bearer auth', () => {
     const parsed = parseRawHttpRequest([
       Buffer.from(
-        'POST /api/v1/messages?q=1 HTTP/1.1\r\nHost: relay.example\r\nAuthorization: Bearer relay\r\nCookie: sid=1\r\nOrigin: https://relay.example\r\nConnection: keep-alive, X-Hop\r\nX-Hop: remove\r\nX-Keep: yes\r\nX-Kimi-Access-Channel: spoofed\r\nContent-Length: 4\r\n\r',
+        'POST /api/v1/messages?q=1 HTTP/1.1\r\nHost: relay.example\r\nAuthorization: Bearer relay\r\nCookie: sid=1\r\nOrigin: https://relay.example\r\nConnection: keep-alive, X-Hop\r\nX-Hop: remove\r\nX-Keep: yes\r\nX-XYCode-Access-Channel: spoofed\r\nContent-Length: 4\r\n\r',
       ),
       Buffer.from('\nda'),
       Buffer.from('ta'),
@@ -187,7 +187,7 @@ describe('Remote Control tunnel', () => {
     const homeDir = mkdtempSync(join(tmpdir(), 'kimi-rc-nak-'));
     cleanups.push(() => rmSync(homeDir, { recursive: true, force: true }));
     await new FileTokenStorage(join(homeDir, 'credentials')).save(
-      resolveKimiTokenStorageName({ providerName: XY_CODE_PROVIDER_NAME }),
+      resolveXYCodeTokenStorageName({ providerName: XY_CODE_PROVIDER_NAME }),
       TOKEN,
     );
     const managementServer = new WebSocketServer({ noServer: true });
@@ -234,7 +234,7 @@ describe('Remote Control tunnel', () => {
       baseUrl: 'https://api.kimi.ai/coding/v1',
     });
     await new FileTokenStorage(join(homeDir, 'credentials')).save(
-      resolveKimiTokenStorageName({ oauthKey: oauthRef.key }),
+      resolveXYCodeTokenStorageName({ oauthKey: oauthRef.key }),
       { ...TOKEN, refreshToken: 'invalid/token=' },
     );
     const relay = await startAuthRelay();
@@ -833,7 +833,7 @@ describe('Remote Control tunnel', () => {
             Cookie: 'relay-cookie',
             Origin: 'https://relay.test',
             'X-Keep': 'yes',
-            'X-Kimi-Access-Channel': 'spoofed',
+            'X-XYCode-Access-Channel': 'spoofed',
           },
         },
       }),
@@ -994,7 +994,7 @@ describe('Remote Control tunnel', () => {
 
     const rotatedRefreshToken = 'rotated-workspace-refresh-token';
     await new FileTokenStorage(join(scenario.homeDir, 'credentials')).save(
-      resolveKimiTokenStorageName({ providerName: XY_CODE_PROVIDER_NAME }),
+      resolveXYCodeTokenStorageName({ providerName: XY_CODE_PROVIDER_NAME }),
       {
         ...TOKEN,
         accessToken: 'rotated-workspace-access-token',
@@ -1079,7 +1079,7 @@ describe('Remote Control tunnel', () => {
             relayOrigin: `http://127.0.0.1:${relay.port}`,
             stderr: { write: () => true },
           }),
-        ).rejects.toThrow('Remote Control requires a Kimi login');
+        ).rejects.toThrow('Remote Control requires a XYCode login');
         expect(existsSync(remoteControlLockPath(homeDir))).toBe(false);
         expect(relay.requests).toHaveLength(0);
       } finally {
@@ -1094,7 +1094,7 @@ describe('Remote Control tunnel', () => {
     expect(existsSync(remoteControlLockPath(scenario.homeDir))).toBe(true);
 
     await new FileTokenStorage(join(scenario.homeDir, 'credentials')).save(
-      resolveKimiTokenStorageName({ providerName: XY_CODE_PROVIDER_NAME }),
+      resolveXYCodeTokenStorageName({ providerName: XY_CODE_PROVIDER_NAME }),
       {
         ...TOKEN,
         accessToken: '',
@@ -1106,7 +1106,7 @@ describe('Remote Control tunnel', () => {
 
     await expect(scenario.handle.closed).resolves.toBe('local_close');
     expect(existsSync(remoteControlLockPath(scenario.homeDir))).toBe(false);
-    expect(scenario.logs).toContain('Remote Control requires a Kimi login');
+    expect(scenario.logs).toContain('Remote Control requires a XYCode login');
     expect(scenario.registrations).toHaveLength(1);
     expect(scenario.relayUpgradeRequests).toHaveLength(2);
   }, 10_000);
@@ -1622,7 +1622,7 @@ describe('Remote Control device client', () => {
       baseUrl: 'https://api.kimi.ai/coding/v1',
     });
     await new FileTokenStorage(join(homeDir, 'credentials')).save(
-      resolveKimiTokenStorageName({ oauthKey: oauthRef.key }),
+      resolveXYCodeTokenStorageName({ oauthKey: oauthRef.key }),
       { ...TOKEN, accessToken: 'custom-access', refreshToken: 'custom-refresh' },
     );
     let exchangedBody = '';
@@ -1737,7 +1737,7 @@ describe('Remote Control device client', () => {
 
     await client.listDevices();
     await new FileTokenStorage(join(homeDir, 'credentials')).save(
-      resolveKimiTokenStorageName({ providerName: XY_CODE_PROVIDER_NAME }),
+      resolveXYCodeTokenStorageName({ providerName: XY_CODE_PROVIDER_NAME }),
       { ...TOKEN, refreshToken: 'second-account-refresh' },
     );
     await client.listDevices();
@@ -2065,7 +2065,7 @@ describe('Remote Control manager', () => {
           relayOrigin: `http://127.0.0.1:${relay.port}`,
           stderr: { write: () => true },
         }),
-      ).rejects.toThrow('Remote Control requires a Kimi login');
+      ).rejects.toThrow('Remote Control requires a XYCode login');
       expect(existsSync(remoteControlLockPath(homeDir))).toBe(false);
     } finally {
       vi.restoreAllMocks();
@@ -2420,7 +2420,7 @@ async function createRemoteControlHome(refreshToken: string): Promise<string> {
   const homeDir = mkdtempSync(join(tmpdir(), 'kimi-rc-auth-'));
   cleanups.push(() => rmSync(homeDir, { recursive: true, force: true }));
   await new FileTokenStorage(join(homeDir, 'credentials')).save(
-    resolveKimiTokenStorageName({ providerName: XY_CODE_PROVIDER_NAME }),
+    resolveXYCodeTokenStorageName({ providerName: XY_CODE_PROVIDER_NAME }),
     {
       ...TOKEN,
       refreshToken,

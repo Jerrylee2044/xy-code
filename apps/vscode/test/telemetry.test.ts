@@ -12,7 +12,7 @@ const host = vi.hoisted(() => {
   };
   return {
     state,
-    createKimiDeviceId: vi.fn((_homeDir: string, options?: { onFirstLaunch?: () => void }) => {
+    createXYCodeDeviceId: vi.fn((_homeDir: string, options?: { onFirstLaunch?: () => void }) => {
       if (state.deviceIdFirstLaunch) options?.onFirstLaunch?.();
       return "device-1";
     }),
@@ -24,7 +24,7 @@ const host = vi.hoisted(() => {
     installCrashHandlers: vi.fn(),
     currentRegion: vi.fn(() => ({ region: "global" as const, source: "login" as const })),
     refreshRegion: vi.fn(() => ({ region: "global" as const, source: "login" as const })),
-    createKimiRegionResolver: vi.fn(() => ({
+    createXYCodeRegionResolver: vi.fn(() => ({
       current: host.currentRegion,
       refresh: host.refreshRegion,
     })),
@@ -38,7 +38,7 @@ const host = vi.hoisted(() => {
       },
     })),
     resolveConfigPath: vi.fn(() => "/kimi-home/config.toml"),
-    resolveKimiHome: vi.fn(() => "/kimi-home"),
+    resolveXYCodeHome: vi.fn(() => "/kimi-home"),
     getCachedAccessToken: vi.fn(async () => host.state.accessToken),
   };
 });
@@ -66,22 +66,22 @@ vi.mock("@xy-code/telemetry", () => ({
 }));
 
 vi.mock("@xy-code/xy-code-oauth", () => ({
-  createKimiDeviceId: host.createKimiDeviceId,
+  createXYCodeDeviceId: host.createXYCodeDeviceId,
   XY_CODE_PROVIDER_NAME: "managed:xy-code",
   KIMI_REGION_PROFILES: {
     "mainland-cn": { telemetryEndpoint: "https://telemetry-logs.example.com/v1/event" },
     global: { telemetryEndpoint: "https://telemetry-logs.example.net/v1/event" },
   },
-  createKimiRegionResolver: host.createKimiRegionResolver,
+  createXYCodeRegionResolver: host.createXYCodeRegionResolver,
 }));
 
 vi.mock("@xy-code/xy-code-sdk", () => ({
-  KimiAuthFacade: class {
+  XYCodeAuthFacade: class {
     getCachedAccessToken = host.getCachedAccessToken;
   },
   loadRuntimeConfigSafe: host.loadRuntimeConfigSafe,
   resolveConfigPath: host.resolveConfigPath,
-  resolveKimiHome: host.resolveKimiHome,
+  resolveXYCodeHome: host.resolveXYCodeHome,
 }));
 
 import {
@@ -153,7 +153,7 @@ describe("extension telemetry composition root", () => {
     expect(host.currentRegion).toHaveBeenCalled();
     const endpoint = options["endpoint"] as () => string;
     expect(endpoint()).toBe("https://telemetry-logs.example.net/v1/event");
-    expect(host.createKimiRegionResolver).toHaveBeenCalledWith(
+    expect(host.createXYCodeRegionResolver).toHaveBeenCalledWith(
       expect.objectContaining({
         homeDir: "/kimi-home",
         allowLocalInference: true,

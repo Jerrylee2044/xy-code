@@ -697,7 +697,7 @@ describe('FooterComponent workspace plan badge', () => {
     provider: 'managed:xy-code',
     model: 'kimi-k2',
     maxContextSize: 200_000,
-    displayName: 'Kimi K2',
+    displayName: 'XYCode K2',
   };
 
   it('does not display the plan badge in the footer even when the user has a business workspace', () => {
@@ -712,7 +712,7 @@ describe('FooterComponent workspace plan badge', () => {
       },
     });
     const rendered = plainText(enterpriseFooter.render(160)[0] ?? '');
-    expect(rendered).toContain('Kimi K2');
+    expect(rendered).toContain('XYCode K2');
     expect(rendered).not.toContain('Premium');
     enterpriseFooter.dispose();
   });

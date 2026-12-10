@@ -3,60 +3,60 @@ import { join } from 'node:path';
 
 import { xyCodeEnvBaseUrl } from './managed-xy-code';
 import {
-  clearKimiRegionCache,
+  clearXYCodeRegionCache,
   KIMI_REGION_CACHE_FILENAME,
-  readKimiRegionCache,
-  writeKimiRegionCache,
-  type KimiRegionCacheRecord,
+  readXYCodeRegionCache,
+  writeXYCodeRegionCache,
+  type XYCodeRegionCacheRecord,
 } from './region-cache';
 import {
   collectLocalRegionSignals,
-  detectKimiRegionFromLocalSignals,
+  detectXYCodeRegionFromLocalSignals,
   type LocalRegionDetection,
   type LocalRegionSignals,
 } from './region-local';
 import {
   KIMI_REGION_MARKER_FILENAME,
-  readKimiRegionMarker,
-  resolveKimiRegionFromParts,
-  type KimiRegion,
-  type KimiRegionResolution,
+  readXYCodeRegionMarker,
+  resolveXYCodeRegionFromParts,
+  type XYCodeRegion,
+  type XYCodeRegionResolution,
 } from './region';
 
-export interface KimiRegionOAuthRef {
+export interface XYCodeRegionOAuthRef {
   readonly key: string;
   readonly oauthHost?: string;
 }
 
-export type KimiRegionAuthSnapshot =
+export type XYCodeRegionAuthSnapshot =
   | { readonly status: 'logged-out' }
-  | { readonly status: 'logged-in'; readonly ref: KimiRegionOAuthRef };
+  | { readonly status: 'logged-in'; readonly ref: XYCodeRegionOAuthRef };
 
-export type KimiRegionAuthRead = KimiRegionAuthSnapshot | { readonly status: 'unreadable' };
+export type XYCodeRegionAuthRead = XYCodeRegionAuthSnapshot | { readonly status: 'unreadable' };
 
-export type KimiRegionCacheAction =
+export type XYCodeRegionCacheAction =
   | { readonly kind: 'none' }
-  | { readonly kind: 'write'; readonly region: KimiRegion }
+  | { readonly kind: 'write'; readonly region: XYCodeRegion }
   | { readonly kind: 'clear' };
 
-export interface KimiRegionDecideInput {
-  readonly auth: KimiRegionAuthSnapshot;
+export interface XYCodeRegionDecideInput {
+  readonly auth: XYCodeRegionAuthSnapshot;
   readonly env: NodeJS.ProcessEnv;
-  readonly marker?: KimiRegion;
-  readonly cacheRecord?: KimiRegionCacheRecord;
+  readonly marker?: XYCodeRegion;
+  readonly cacheRecord?: XYCodeRegionCacheRecord;
   readonly signals: () => LocalRegionSignals;
   readonly readMarker?: boolean;
   readonly allowLocalInference?: boolean;
 }
 
-export interface KimiRegionDecision {
-  readonly resolution: KimiRegionResolution;
-  readonly cacheAction: KimiRegionCacheAction;
+export interface XYCodeRegionDecision {
+  readonly resolution: XYCodeRegionResolution;
+  readonly cacheAction: XYCodeRegionCacheAction;
 }
 
-export function decideKimiRegion(input: KimiRegionDecideInput): KimiRegionDecision {
+export function decideXYCodeRegion(input: XYCodeRegionDecideInput): XYCodeRegionDecision {
   const ref = input.auth.status === 'logged-in' ? input.auth.ref : undefined;
-  const explicit = resolveKimiRegionFromParts({
+  const explicit = resolveXYCodeRegionFromParts({
     env: input.env,
     configuredOAuthHost: ref?.oauthHost,
     configuredOAuthKey: ref?.key,
@@ -89,7 +89,7 @@ export function decideKimiRegion(input: KimiRegionDecideInput): KimiRegionDecisi
   }
   let detection: LocalRegionDetection;
   try {
-    detection = detectKimiRegionFromLocalSignals(input.signals());
+    detection = detectXYCodeRegionFromLocalSignals(input.signals());
   } catch {
     return {
       resolution: { region: 'mainland-cn', source: 'fallback' },
@@ -108,19 +108,19 @@ export function decideKimiRegion(input: KimiRegionDecideInput): KimiRegionDecisi
   };
 }
 
-export interface CreateKimiRegionResolverOptions {
+export interface CreateXYCodeRegionResolverOptions {
   readonly homeDir: string;
   readonly env?: NodeJS.ProcessEnv;
-  readonly readAuth: () => KimiRegionAuthRead;
+  readonly readAuth: () => XYCodeRegionAuthRead;
   readonly authFilePath?: string;
   readonly readMarker?: boolean;
   readonly allowLocalInference?: boolean;
   readonly collectSignals?: () => LocalRegionSignals;
 }
 
-export interface KimiRegionResolver {
-  current(): KimiRegionResolution;
-  refresh(): KimiRegionResolution;
+export interface XYCodeRegionResolver {
+  current(): XYCodeRegionResolution;
+  refresh(): XYCodeRegionResolution;
 }
 
 interface FileRead<T> {
@@ -137,24 +137,24 @@ function statFingerprint(path: string): string {
   }
 }
 
-function authBasis(auth: KimiRegionAuthRead): string {
+function authBasis(auth: XYCodeRegionAuthRead): string {
   if (auth.status !== 'logged-in') return auth.status;
   return JSON.stringify([auth.status, auth.ref.key, auth.ref.oauthHost]);
 }
 
-export function createKimiRegionResolver(
-  options: CreateKimiRegionResolverOptions,
-): KimiRegionResolver {
+export function createXYCodeRegionResolver(
+  options: CreateXYCodeRegionResolverOptions,
+): XYCodeRegionResolver {
   const env = options.env ?? process.env;
   const collectSignals = options.collectSignals ?? collectLocalRegionSignals;
   const markerPath = join(options.homeDir, KIMI_REGION_MARKER_FILENAME);
   const cachePath = join(options.homeDir, KIMI_REGION_CACHE_FILENAME);
-  let memo: { readonly basis: string; readonly resolution: KimiRegionResolution } | undefined;
-  let authRead: FileRead<KimiRegionAuthRead> | undefined;
-  let markerRead: FileRead<KimiRegion | undefined> | undefined;
-  let cacheRead: FileRead<KimiRegionCacheRecord | undefined> | undefined;
+  let memo: { readonly basis: string; readonly resolution: XYCodeRegionResolution } | undefined;
+  let authRead: FileRead<XYCodeRegionAuthRead> | undefined;
+  let markerRead: FileRead<XYCodeRegion | undefined> | undefined;
+  let cacheRead: FileRead<XYCodeRegionCacheRecord | undefined> | undefined;
 
-  function readAuth(): KimiRegionAuthRead {
+  function readAuth(): XYCodeRegionAuthRead {
     try {
       return options.readAuth();
     } catch {
@@ -162,8 +162,8 @@ export function createKimiRegionResolver(
     }
   }
 
-  function current(): KimiRegionResolution {
-    let auth: KimiRegionAuthRead;
+  function current(): XYCodeRegionResolution {
+    let auth: XYCodeRegionAuthRead;
     let authFileFingerprint: string | undefined;
     if (options.authFilePath !== undefined) {
       authFileFingerprint = statFingerprint(options.authFilePath);
@@ -177,28 +177,28 @@ export function createKimiRegionResolver(
       auth = readAuth();
     }
 
-    let marker: KimiRegion | undefined;
+    let marker: XYCodeRegion | undefined;
     let markerFingerprint = 'off';
     if (options.readMarker !== false) {
       markerFingerprint = statFingerprint(markerPath);
       if (markerRead?.fingerprint === markerFingerprint) {
         marker = markerRead.value;
       } else {
-        marker = readKimiRegionMarker(options.homeDir);
+        marker = readXYCodeRegionMarker(options.homeDir);
         markerRead = { fingerprint: markerFingerprint, value: marker };
       }
     }
 
     if (auth.status === 'unreadable') {
-      return resolveKimiRegionFromParts({ env, marker });
+      return resolveXYCodeRegionFromParts({ env, marker });
     }
 
-    let cacheRecord: KimiRegionCacheRecord | undefined;
+    let cacheRecord: XYCodeRegionCacheRecord | undefined;
     const cacheFingerprint = statFingerprint(cachePath);
     if (cacheRead?.fingerprint === cacheFingerprint) {
       cacheRecord = cacheRead.value;
     } else {
-      cacheRecord = readKimiRegionCache(options.homeDir);
+      cacheRecord = readXYCodeRegionCache(options.homeDir);
       cacheRead = { fingerprint: cacheFingerprint, value: cacheRecord };
     }
 
@@ -213,7 +213,7 @@ export function createKimiRegionResolver(
     ]);
     if (memo?.basis === basis) return memo.resolution;
 
-    const decision = decideKimiRegion({
+    const decision = decideXYCodeRegion({
       auth,
       env,
       marker,
@@ -223,15 +223,15 @@ export function createKimiRegionResolver(
       allowLocalInference: options.allowLocalInference,
     });
     if (decision.cacheAction.kind === 'write') {
-      writeKimiRegionCache(options.homeDir, decision.cacheAction.region);
+      writeXYCodeRegionCache(options.homeDir, decision.cacheAction.region);
     } else if (decision.cacheAction.kind === 'clear') {
-      clearKimiRegionCache(options.homeDir);
+      clearXYCodeRegionCache(options.homeDir);
     }
     memo = { basis, resolution: decision.resolution };
     return decision.resolution;
   }
 
-  function refresh(): KimiRegionResolution {
+  function refresh(): XYCodeRegionResolution {
     memo = undefined;
     authRead = undefined;
     markerRead = undefined;

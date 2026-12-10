@@ -161,7 +161,7 @@ interface TrayAttentionSource {
 }
 
 export function useTrayAttention(client: TrayAttentionSource): void {
-  const bridge = (window as { kimiDesktop?: TrayAttentionBridge }).kimiDesktop;
+  const bridge = (window as { xyCodeDesktop?: TrayAttentionBridge }).xyCodeDesktop;
   if (
     typeof bridge?.setTrayAttention !== 'function' ||
     typeof bridge.onTraySelectSession !== 'function' ||

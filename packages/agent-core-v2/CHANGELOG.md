@@ -125,7 +125,7 @@
 
 - [#5532](https://github.com/Jerrylee2044/xy-code/pull/5532) [`0235ca0`](https://github.com/Jerrylee2044/xy-code/commit/0235ca0c06d0f80ea8324c3cb557c4fe99ce1403) Thanks [@RealKai42](https://github.com/RealKai42)! - Release the environment lease when a git, gh or ripgrep command fails to start, so removing that environment no longer waits out the lease drain timeout.
 
-- [#5782](https://github.com/Jerrylee2044/xy-code/pull/5782) [`8bf8ba3`](https://github.com/Jerrylee2044/xy-code/commit/8bf8ba3c8d50e4736dcdb9c0242a0d0546c0e50d) Thanks [@7Sageer](https://github.com/7Sageer)! - Add the session mode (`interactive` or `non_interactive`) to Kimi provider request metadata to distinguish non-interactive sessions such as `kimi -p` runs.
+- [#5782](https://github.com/Jerrylee2044/xy-code/pull/5782) [`8bf8ba3`](https://github.com/Jerrylee2044/xy-code/commit/8bf8ba3c8d50e4736dcdb9c0242a0d0546c0e50d) Thanks [@7Sageer](https://github.com/7Sageer)! - Add the session mode (`interactive` or `non_interactive`) to XYCode provider request metadata to distinguish non-interactive sessions such as `kimi -p` runs.
 
 - [#5635](https://github.com/Jerrylee2044/xy-code/pull/5635) [`a6ac07d`](https://github.com/Jerrylee2044/xy-code/commit/a6ac07d130dba5d9ab8e80e38d3e6dbd2be39cb0) Thanks [@sailist](https://github.com/sailist)! - Restore an agent's recorded initial tool baseline verbatim from its session journal when resuming instead of recomputing or re-filtering it against the current environment, preserving inherited subagent baselines without duplicate writes for unchanged baselines. Older sessions without a recorded baseline still derive it from their initial tool catalog under their session policy, and disabled tools remain blocked at execution time.
 
@@ -198,7 +198,7 @@
 
 - [#5414](https://github.com/Jerrylee2044/xy-code/pull/5414) [`132c4e8`](https://github.com/Jerrylee2044/xy-code/commit/132c4e88b1d316a7d9a9b2f20df4d59a88061dc7) Thanks [@liruifengv](https://github.com/liruifengv)! - Add `POST /api/v1/sessions/{session_id}/agents/{agent_id}:close` (advertised via `meta.capabilities.agent_close`) backed by `ISessionBtwService.close`, `IAgentLifecycleService.removeById`, and `ISessionMetadata.unregisterAgent` to abort and remove side-channel (`btw`) agents.
 
-- [#5414](https://github.com/Jerrylee2044/xy-code/pull/5414) [`132c4e8`](https://github.com/Jerrylee2044/xy-code/commit/132c4e88b1d316a7d9a9b2f20df4d59a88061dc7) Thanks [@liruifengv](https://github.com/liruifengv)! - Support unloading removed tool declarations for the Kimi provider.
+- [#5414](https://github.com/Jerrylee2044/xy-code/pull/5414) [`132c4e8`](https://github.com/Jerrylee2044/xy-code/commit/132c4e88b1d316a7d9a9b2f20df4d59a88061dc7) Thanks [@liruifengv](https://github.com/liruifengv)! - Support unloading removed tool declarations for the XYCode provider.
 
 - [#5414](https://github.com/Jerrylee2044/xy-code/pull/5414) [`132c4e8`](https://github.com/Jerrylee2044/xy-code/commit/132c4e88b1d316a7d9a9b2f20df4d59a88061dc7) Thanks [@liruifengv](https://github.com/liruifengv)! - Delay loop initialization until the first operation for new agents and restore persisted agents immediately.
 
@@ -349,7 +349,7 @@
 
 - [#1968](https://github.com/Jerrylee2044/xy-code/pull/1968) [`71bcfba`](https://github.com/Jerrylee2044/xy-code/commit/71bcfba54a6836f4b6d4e26babde67576b293a64) Thanks [@RealKai42](https://github.com/RealKai42)! - Fix sessions getting stuck on every turn with a provider "message must not be empty" error after a content-filtered response.
 
-- [#2015](https://github.com/Jerrylee2044/xy-code/pull/2015) [`b5efba7`](https://github.com/Jerrylee2044/xy-code/commit/b5efba7abcaf4041f81ec520097a61e6546e8c50) Thanks [@RealKai42](https://github.com/RealKai42)! - Fix thinking levels being offered for models that do not support them (e.g. phantom levels on Kimi K3): levels now come from each model's declared capabilities. Models that cannot disable reasoning (e.g. gpt-5) no longer offer an Off option, and turning thinking Off on models that support it (e.g. xai grok) now truly disables reasoning.
+- [#2015](https://github.com/Jerrylee2044/xy-code/pull/2015) [`b5efba7`](https://github.com/Jerrylee2044/xy-code/commit/b5efba7abcaf4041f81ec520097a61e6546e8c50) Thanks [@RealKai42](https://github.com/RealKai42)! - Fix thinking levels being offered for models that do not support them (e.g. phantom levels on XYCode K3): levels now come from each model's declared capabilities. Models that cannot disable reasoning (e.g. gpt-5) no longer offer an Off option, and turning thinking Off on models that support it (e.g. xai grok) now truly disables reasoning.
 
 - [#1735](https://github.com/Jerrylee2044/xy-code/pull/1735) [`ce0e3ce`](https://github.com/Jerrylee2044/xy-code/commit/ce0e3ceb04223bdaad8e8931bad46eff561055b6) Thanks [@7Sageer](https://github.com/7Sageer)! - Warn when a tool allow/deny list entry can never match any tool, for example a misspelled name (v2 engine only).
 
@@ -403,7 +403,7 @@
 
 - [#1637](https://github.com/Jerrylee2044/xy-code/pull/1637) [`0e0a6e9`](https://github.com/Jerrylee2044/xy-code/commit/0e0a6e9a5170c28c5e6809c1b2cf6d6f8904de73) Thanks [@sailist](https://github.com/sailist)! - Support caller-supplied MCP server configs on session create in the v2 engine (experimental), merged over the file config and under plugin servers.
 
-- [#1441](https://github.com/Jerrylee2044/xy-code/pull/1441) [`ceb158d`](https://github.com/Jerrylee2044/xy-code/commit/ceb158dc54586f254819edbc83c27e21dca1ecf6) Thanks [@sailist](https://github.com/sailist)! - Route FetchURL through the managed Kimi fetch service when the Kimi provider is logged in, with automatic fallback to local fetching on failure, and forward the host identity headers with the request.
+- [#1441](https://github.com/Jerrylee2044/xy-code/pull/1441) [`ceb158d`](https://github.com/Jerrylee2044/xy-code/commit/ceb158dc54586f254819edbc83c27e21dca1ecf6) Thanks [@sailist](https://github.com/sailist)! - Route FetchURL through the managed XYCode fetch service when the XYCode provider is logged in, with automatic fallback to local fetching on failure, and forward the host identity headers with the request.
 
 - [#1634](https://github.com/Jerrylee2044/xy-code/pull/1634) [`96b8328`](https://github.com/Jerrylee2044/xy-code/commit/96b83281b2da3ee479b59e8a8da990708d1d6a30) Thanks [@sailist](https://github.com/sailist)! - Fix v2 managed OAuth login ignoring `KIMI_CODE_BASE_URL` / `KIMI_CODE_OAUTH_HOST`: the login environment is now resolved env-aware (v1 parity), so the credential slot a token is written to always matches the slot the runtime reads — no more "login succeeds but every call 401s" against non-default environments. The provisioned provider entry records the login environment and credential slot explicitly, and logout deletes from the runtime (env-aware) slot.
 

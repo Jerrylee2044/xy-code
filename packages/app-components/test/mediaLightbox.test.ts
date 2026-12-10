@@ -22,9 +22,9 @@ vi.mock('@xy-code/app-client/stores', () => ({
   workspacesStore: () => ({ isLocalWorkspace: workspaceLocation.local.value }),
 }));
 
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { initClientApi, resetClientApi } from '@xy-code/app-client/client';
-import { createFakeKimiWebApi } from '@xy-code/app-client/testing';
+import { createFakeXYCodeWebApi } from '@xy-code/app-client/testing';
 import { OpenWithDefaultAppKey, RevealInFolderKey } from '@xy-code/app-client/contracts';
 import MediaLightbox from '../src/chat/MediaLightbox.vue';
 
@@ -35,7 +35,7 @@ beforeEach(() => {
   workspaceLocation.local.value = true;
   preview.open.mockClear();
   preview.contextMenu = null;
-  initClientApi(createFakeKimiWebApi());
+  initClientApi(createFakeXYCodeWebApi());
   host = document.createElement('div');
   document.body.append(host);
 });
@@ -49,7 +49,7 @@ afterEach(() => {
 
 function open(props: { media: ToolMedia; images?: ToolMedia[] }, hostActions = false): void {
   app = createApp({ render: () => h(MediaLightbox, props) });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   if (hostActions) {
     app.provide(RevealInFolderKey, async () => true);
     app.provide(OpenWithDefaultAppKey, async () => true);

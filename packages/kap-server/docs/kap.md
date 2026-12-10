@@ -1,4 +1,4 @@
-# Kimi Agent Protocol (KAP) Runtime Guide
+# XYCode Agent Protocol (KAP) Runtime Guide
 
 Served by the running XY Code local server at `GET /api/v1/kap.md` (KAP `1.0.0`; XY Code CLI >= `v2.7.0` / XY Code Desktop >= `v1.4.0`). For exact request bodies, query parameters, and response schemas of this server version, inspect `GET /openapi.json` (REST) and `GET /asyncapi.json` (WebSocket).
 

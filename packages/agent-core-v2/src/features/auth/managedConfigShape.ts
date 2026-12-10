@@ -1,4 +1,4 @@
-import type { ManagedKimiConfigShape } from '@xy-code/xy-code-oauth';
+import type { ManagedXYCodeConfigShape } from '@xy-code/xy-code-oauth';
 
 import type { IConfigService } from '#/app/config/config';
 import {
@@ -22,17 +22,17 @@ export const MANAGED_CONFIG_SECTIONS = [
   SERVICES_SECTION,
 ] as const;
 
-export function readUserManagedConfigShape(config: IConfigService): ManagedKimiConfigShape {
+export function readUserManagedConfigShape(config: IConfigService): ManagedXYCodeConfigShape {
   const providers =
     config.inspect<Record<string, ProviderConfig>>(PROVIDERS_SECTION).userValue ?? {};
   const models = config.inspect<Record<string, ModelRecord>>(MODELS_SECTION).userValue ?? {};
-  const services = config.inspect<ManagedKimiConfigShape['services']>(SERVICES_SECTION).userValue;
+  const services = config.inspect<ManagedXYCodeConfigShape['services']>(SERVICES_SECTION).userValue;
   const defaultModel = config.inspect<string>(DEFAULT_MODEL_SECTION).userValue;
-  const thinking = config.inspect<ManagedKimiConfigShape['thinking']>(THINKING_SECTION).userValue;
+  const thinking = config.inspect<ManagedXYCodeConfigShape['thinking']>(THINKING_SECTION).userValue;
   const defaultProvider = config.inspect<string>(DEFAULT_PROVIDER_SECTION).userValue;
   return {
-    providers: { ...providers } as ManagedKimiConfigShape['providers'],
-    models: { ...models } as ManagedKimiConfigShape['models'],
+    providers: { ...providers } as ManagedXYCodeConfigShape['providers'],
+    models: { ...models } as ManagedXYCodeConfigShape['models'],
     services: services === undefined ? undefined : { ...services },
     defaultModel,
     thinking: thinking === undefined ? undefined : { ...thinking },

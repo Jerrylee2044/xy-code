@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 import { app } from 'electron';
 import type { MainWindow } from '../window/window-registry';
-import { resolveKimiHome } from '@xy-code/xy-code-sdk';
+import { resolveXYCodeHome } from '@xy-code/xy-code-sdk';
 import { serverTokenPath } from '@xy-code/kap-server';
 
 import { startDesktopServer, type DesktopServerHandle } from './embedded-server';
@@ -93,7 +93,7 @@ export function recoverServerHosts(): void {
 
 export function readServerToken(): string | undefined {
   try {
-    const token = readFileSync(serverTokenPath(resolveKimiHome()), 'utf-8').trim();
+    const token = readFileSync(serverTokenPath(resolveXYCodeHome()), 'utf-8').trim();
     return token.length > 0 ? token : undefined;
   } catch {
     return undefined;

@@ -245,7 +245,7 @@ export const PAGE_PROBE_SCRIPT = `(() => {
     bodyBackground: document.body ? getComputedStyle(document.body).backgroundColor : null,
     appChildren: root ? root.childElementCount : -1,
     globalLoading: document.querySelector('.gload') !== null,
-    desktopBridge: typeof window.kimiDesktop === 'object' && window.kimiDesktop !== null,
+    desktopBridge: typeof window.xyCodeDesktop === 'object' && window.xyCodeDesktop !== null,
     domNodes: document.getElementsByTagName('*').length,
     firstContentfulPaintMs: paint ? Math.round(paint.startTime) : null,
     failedAssets: failed.filter((entry) => !isRequest(entry)).slice(0, 20).map(assetPath),

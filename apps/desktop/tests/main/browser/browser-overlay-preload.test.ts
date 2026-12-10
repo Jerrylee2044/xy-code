@@ -31,7 +31,7 @@ describe('browser overlay preload', () => {
     await import('../../../src/main/browser/browser-overlay-preload');
     expect(mocks.expose).toHaveBeenCalledOnce();
     const [name, bridge] = mocks.expose.mock.calls[0]!;
-    expect(name).toBe('kimiBrowserOverlay');
+    expect(name).toBe('xyCodeBrowserOverlay');
     expect(Object.keys(bridge).sort()).toEqual(
       ['activate', 'dismiss', 'hidden', 'onConfig', 'onHide', 'onShown', 'ready', 'rendered', 'submitForm'].sort(),
     );

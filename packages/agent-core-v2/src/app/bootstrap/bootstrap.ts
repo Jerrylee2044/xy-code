@@ -3,7 +3,7 @@ import { homedir } from 'node:os';
 
 import { join } from 'pathe';
 
-import type { KimiHostIdentity } from '@xy-code/xy-code-oauth';
+import type { XYCodeHostIdentity } from '@xy-code/xy-code-oauth';
 
 import { SyncDescriptor } from '#/_base/di/descriptors';
 import { createDecorator, type ServiceIdentifier } from '#/_base/di/instantiation';
@@ -46,7 +46,7 @@ export interface HostArgsInput {
 }
 
 export function resolveExperimentalSurface(
-  identity?: KimiHostIdentity,
+  identity?: XYCodeHostIdentity,
   explicit?: ExperimentalSurface,
 ): ExperimentalSurface {
   if (explicit !== undefined) return explicit;
@@ -56,7 +56,7 @@ export function resolveExperimentalSurface(
 }
 
 export function resolveExperimentalProfile(
-  identity?: KimiHostIdentity,
+  identity?: XYCodeHostIdentity,
   surface?: ExperimentalSurface,
   explicit?: ExperimentalProfile,
 ): ExperimentalProfile {
@@ -67,7 +67,7 @@ export function resolveExperimentalProfile(
 
 export function resolveHostArgs(
   input: HostArgsInput | undefined,
-  identity?: KimiHostIdentity,
+  identity?: XYCodeHostIdentity,
 ): HostArgs {
   const surface = resolveExperimentalSurface(identity, input?.surface);
   return {
@@ -96,7 +96,7 @@ export interface IBootstrapOptions {
   readonly arch: string;
   readonly cwd: string;
   readonly env: NodeJS.ProcessEnv;
-  readonly clientIdentity: KimiHostIdentity;
+  readonly clientIdentity: XYCodeHostIdentity;
   readonly args: HostArgs;
 }
 
@@ -121,7 +121,7 @@ export interface IBootstrapService {
   readonly osHomeDir: string;
   readonly homeDir: string;
   readonly configPath: string;
-  readonly clientIdentity: KimiHostIdentity;
+  readonly clientIdentity: XYCodeHostIdentity;
   readonly args: HostArgs;
   readonly sessionsDir: string;
   readonly blobsDir: string;
@@ -145,14 +145,14 @@ export interface BootstrapInput {
   readonly platform?: NodeJS.Platform;
   readonly arch?: string;
   readonly cwd?: string;
-  readonly clientIdentity: KimiHostIdentity;
+  readonly clientIdentity: XYCodeHostIdentity;
   readonly args?: HostArgsInput;
 }
 
 export function resolveBootstrapOptions(input: BootstrapInput): IBootstrapOptions {
   const env = input.env ?? process.env;
   const osHomeDir = input.osHomeDir ?? homedir();
-  const homeDir = resolveKimiHome(input.homeDir, env, osHomeDir);
+  const homeDir = resolveXYCodeHome(input.homeDir, env, osHomeDir);
   const configPath = input.configPath ?? join(homeDir, 'config.toml');
   return {
     homeDir,
@@ -205,7 +205,7 @@ function skillSeed(): ScopeSeed {
   ];
 }
 
-export function resolveKimiHome(
+export function resolveXYCodeHome(
   homeDir?: string,
   env: NodeJS.ProcessEnv = process.env,
   osHomeDir: string = homedir(),
@@ -224,9 +224,9 @@ export function resolveConfigPath(input: {
   readonly homeDir?: string;
   readonly configPath?: string;
 }): string {
-  return input.configPath ?? join(resolveKimiHome(input.homeDir), 'config.toml');
+  return input.configPath ?? join(resolveXYCodeHome(input.homeDir), 'config.toml');
 }
 
-export function ensureKimiHome(homeDir: string): void {
+export function ensureXYCodeHome(homeDir: string): void {
   mkdirSync(homeDir, { recursive: true, mode: 0o700 });
 }

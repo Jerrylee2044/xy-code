@@ -32,7 +32,7 @@ import {
   type ToolCallUpdate,
   type WriteTextFileRequest,
 } from '@agentclientprotocol/sdk';
-import { killProcessTree, kimiCliCommand, kimiCliEnv, TestProcess, TIMEOUTS, until, type TestHome } from '@xy-code/testkit/fixtures';
+import { killProcessTree, xyCodeCliCommand, xyCodeCliEnv, TestProcess, TIMEOUTS, until, type TestHome } from '@xy-code/testkit/fixtures';
 
 import { quote, TOOL_STATUS_WORDS } from '../support/steps';
 import {
@@ -54,7 +54,7 @@ import {
   type ApproveOptions,
   type Diagnostic,
   type Frame,
-  type KimiAccount,
+  type XYCodeAccount,
   type PermissionMode,
   type PlanModeState,
   type ReopenState,
@@ -343,7 +343,7 @@ function tailOf(bytes: Buffer, limit: number | undefined): { text: string; trunc
 type TerminalAuthMethod = AuthMethodTerminal & { type: 'terminal' };
 
 interface TerminalSignIn {
-  readonly account: KimiAccount;
+  readonly account: XYCodeAccount;
   readonly browser: StandInBrowser | undefined;
   readonly env: Readonly<Record<string, string>>;
 }
@@ -837,7 +837,7 @@ class AcpDriver implements SurfaceDriver<'acp'> {
   }
 
   async signIn(): Promise<void> {
-    if (this.kimi === undefined) throw new Error('signIn() needs the fake Kimi account; give the scenario the kimiAccount option.');
+    if (this.kimi === undefined) throw new Error('signIn() needs the fake XYCode account; give the scenario the xyCodeAccount option.');
     if (!this.turnOver() || this.permissions.length > 0) {
       throw new Error(`signIn() needs an idle product, but a turn is running or an approval is pending.\n${this.describe()}`);
     }
@@ -863,7 +863,7 @@ class AcpDriver implements SurfaceDriver<'acp'> {
     const issued = account.signIns().length;
     const terminal = TestProcess.start({
       label: TERMINAL_SIGN_IN,
-      command: kimiCliCommand(),
+      command: xyCodeCliCommand(),
       args: ['acp', ...(method.args ?? [])],
       cwd: this.home.workspace,
       env: { ...env, ...method.env },
@@ -892,7 +892,7 @@ class AcpDriver implements SurfaceDriver<'acp'> {
   }
 
   async signOut(): Promise<void> {
-    if (this.kimi === undefined) throw new Error('signOut() needs the fake Kimi account; give the scenario the kimiAccount option.');
+    if (this.kimi === undefined) throw new Error('signOut() needs the fake XYCode account; give the scenario the xyCodeAccount option.');
     if (!this.turnOver() || this.permissions.length > 0) {
       throw new Error(`signOut() needs an idle product, but a turn is running or an approval is pending.\n${this.describe()}`);
     }
@@ -1297,7 +1297,7 @@ class AcpDriver implements SurfaceDriver<'acp'> {
     try {
       child = spawn(params.command, params.args ?? [], {
         cwd: params.cwd ?? this.home.workspace,
-        env: { ...kimiCliEnv(this.home), ...requested },
+        env: { ...xyCodeCliEnv(this.home), ...requested },
         stdio: ['ignore', output.fd, output.fd],
         detached: process.platform !== 'win32',
         windowsHide: true,
@@ -1643,13 +1643,13 @@ class AcpDriver implements SurfaceDriver<'acp'> {
   }
 }
 
-export async function startAcp({ home, reopen, variant, editorMcpServers, kimiAccount }: SurfaceLaunch): Promise<SurfaceDriver<'acp'>> {
-  const env = productEnv(home, kimiAccount);
-  const browser = kimiAccount === undefined ? undefined : await standInBrowser(home.root);
+export async function startAcp({ home, reopen, variant, editorMcpServers, xyCodeAccount }: SurfaceLaunch): Promise<SurfaceDriver<'acp'>> {
+  const env = productEnv(home, xyCodeAccount);
+  const browser = xyCodeAccount === undefined ? undefined : await standInBrowser(home.root);
   if (browser !== undefined) Object.assign(env, browser.env(env));
   const proc = TestProcess.start({
     label: 'kimi acp',
-    command: kimiCliCommand(),
+    command: xyCodeCliCommand(),
     args: ['acp'],
     cwd: home.workspace,
     env,
@@ -1657,7 +1657,7 @@ export async function startAcp({ home, reopen, variant, editorMcpServers, kimiAc
     stdin: true,
     fetchStubs: offlineStubs(),
   });
-  const driver = new AcpDriver(proc, home, variant === 'bare-editor', editorMcpServers ?? [], kimiAccount === undefined ? undefined : { account: kimiAccount, browser, env });
+  const driver = new AcpDriver(proc, home, variant === 'bare-editor', editorMcpServers ?? [], xyCodeAccount === undefined ? undefined : { account: xyCodeAccount, browser, env });
   try {
     await driver.open(reopen?.state.sessionId);
   } catch (error) {

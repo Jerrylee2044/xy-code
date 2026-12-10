@@ -26,8 +26,8 @@ import {
 } from '@xy-code/app-core/lib';
 import { setServerHostProfile } from '@xy-code/app-core/composables';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 import { noopProductTracker, setProductTracker } from '../src/contracts';
 import { useWorkspaceTrustActions } from '../src/composables/useWorkspaceTrustActions';
 import { useWorkspaceLoader } from '../src/composables/useWorkspaceLoader';
@@ -99,7 +99,7 @@ function resetStore(): void {
 
 beforeEach(() => {
   memStorage.clear();
-  initClientApi(createFakeKimiWebApi());
+  initClientApi(createFakeXYCodeWebApi());
   resetStore();
 });
 
@@ -497,15 +497,15 @@ describe('projects seen only through their sessions', () => {
 
   beforeEach(() => {
     listWorkspaces.mockReset();
-    initClientApi(createFakeKimiWebApi({ listWorkspaces } as never));
-    setKimiClientDeps({ t: (key) => key });
+    initClientApi(createFakeXYCodeWebApi({ listWorkspaces } as never));
+    setXYCodeClientDeps({ t: (key) => key });
     stopObservingUnseen = observeUnseenWorkspaces();
   });
 
   afterEach(() => {
     stopObservingUnseen();
     resetClientApi();
-    resetKimiClientDeps();
+    resetXYCodeClientDeps();
   });
 
   function showSessions(...sessions: { id: string; workspaceId: string; cwd: string }[]): void {
@@ -581,8 +581,8 @@ describe('projects seen only through their sessions', () => {
     const app = makeWorkspace('wd_reloaded', '/app');
     let answerHome!: (home: { home: string; recentRoots: string[] }) => void;
     const getFsHome = () => new Promise((resolve) => { answerHome = resolve; });
-    initClientApi(createFakeKimiWebApi({ listWorkspaces, getFsHome } as never));
-    setKimiClientDeps({ t: (key) => key });
+    initClientApi(createFakeXYCodeWebApi({ listWorkspaces, getFsHome } as never));
+    setXYCodeClientDeps({ t: (key) => key });
     listWorkspaces.mockResolvedValueOnce([listed]).mockResolvedValue([listed, app]);
     store.workspaces = [listed];
     const reload = loadWorkspaces();
@@ -637,12 +637,12 @@ describe('removed projects', () => {
   beforeEach(() => {
     listWorkspaces.mockReset();
     deleteWorkspace.mockReset().mockResolvedValue(undefined);
-    initClientApi(createFakeKimiWebApi({
+    initClientApi(createFakeXYCodeWebApi({
         listWorkspaces,
         deleteWorkspace,
         getFsHome: async () => ({ home: '', recentRoots: [] }),
       } as never));
-    setKimiClientDeps({
+    setXYCodeClientDeps({
       t: (key) => key,
     });
     workspacesStore().workspaces = [app];
@@ -652,7 +652,7 @@ describe('removed projects', () => {
   afterEach(() => {
     stopObservingUnseen();
     resetClientApi();
-    resetKimiClientDeps();
+    resetXYCodeClientDeps();
   });
 
   it('come back when the server lists them again after they were removed', async () => {
@@ -873,13 +873,13 @@ describe('grouped pagination actions', () => {
 
 describe('loadWorkspaces', () => {
   beforeEach(() => {
-    initClientApi(createFakeKimiWebApi(apiMock as never));
-    setKimiClientDeps({ t: (key) => key });
+    initClientApi(createFakeXYCodeWebApi(apiMock as never));
+    setXYCodeClientDeps({ t: (key) => key });
   });
 
   afterEach(() => {
     resetClientApi();
-    resetKimiClientDeps();
+    resetXYCodeClientDeps();
   });
 
   const apiMock: Record<string, unknown> = {};
@@ -1025,14 +1025,14 @@ describe('workspaces store session orchestration', () => {
     for (const mock of Object.values(apiMock)) mock.mockReset();
     for (const mock of Object.values(hooks)) mock.mockClear();
     setWorkspacesHooks(hooks);
-    initClientApi(createFakeKimiWebApi(apiMock as never));
-    setKimiClientDeps({ t: (key) => key });
+    initClientApi(createFakeXYCodeWebApi(apiMock as never));
+    setXYCodeClientDeps({ t: (key) => key });
   });
 
   afterEach(() => {
     setWorkspacesHooks(null);
     resetClientApi();
-    resetKimiClientDeps();
+    resetXYCodeClientDeps();
   });
 
   it('openWorkspace selects the most recent session of the workspace', () => {
@@ -1190,7 +1190,7 @@ describe('workspaces store session orchestration', () => {
   });
 
   it('exits the active session and clears host state when a host is disabled or removed, but stays on connection failure', async () => {
-    initClientApi(createFakeKimiWebApi({ ...apiMock, deviceApi: () => createFakeKimiWebApi() } as never));
+    initClientApi(createFakeXYCodeWebApi({ ...apiMock, deviceApi: () => createFakeXYCodeWebApi() } as never));
     const store = workspacesStore();
     const { ensureWorkspaceTrust } = useWorkspaceTrustActions((key) => key);
     store.workspaces = [
@@ -1315,8 +1315,8 @@ describe('createWorkspace', () => {
     pushOperationFailure = vi.spyOn(warningsStore(), 'pushOperationFailure').mockImplementation(() => {});
     for (const mock of Object.values(hooks)) mock.mockClear();
     setWorkspacesHooks(hooks);
-    initClientApi(createFakeKimiWebApi(apiMock as never));
-    setKimiClientDeps({ t: (key) => key });
+    initClientApi(createFakeXYCodeWebApi(apiMock as never));
+    setXYCodeClientDeps({ t: (key) => key });
     workspacesStore().resetCreateWorkspaceAttempt();
   });
 
@@ -1324,7 +1324,7 @@ describe('createWorkspace', () => {
     pushOperationFailure.mockRestore();
     setWorkspacesHooks(null);
     resetClientApi();
-    resetKimiClientDeps();
+    resetXYCodeClientDeps();
     workspacesStore().resetCreateWorkspaceAttempt();
   });
 
@@ -1431,15 +1431,15 @@ describe('saveWorkspace', () => {
       openDraft: vi.fn(),
       leaveToDraft: vi.fn(),
     });
-    initClientApi(createFakeKimiWebApi(apiMock as never));
-    setKimiClientDeps({ t: (key) => key });
+    initClientApi(createFakeXYCodeWebApi(apiMock as never));
+    setXYCodeClientDeps({ t: (key) => key });
   });
 
   afterEach(() => {
     pushOperationFailure.mockRestore();
     setWorkspacesHooks(null);
     resetClientApi();
-    resetKimiClientDeps();
+    resetXYCodeClientDeps();
     setProductTracker(noopProductTracker);
   });
 
@@ -1705,8 +1705,8 @@ describe('saveWorkspace', () => {
   });
 
   it('forwards mkdirFs to the daemon API and surfaces rejections', async () => {
-    initClientApi(createFakeKimiWebApi(apiMock as never));
-    setKimiClientDeps({ t: (key) => key });
+    initClientApi(createFakeXYCodeWebApi(apiMock as never));
+    setXYCodeClientDeps({ t: (key) => key });
     apiMock.mkdirFs = vi.fn().mockResolvedValueOnce({ path: '/Users/x/fresh' });
     const { mkdirFs } = useDeviceFs();
 

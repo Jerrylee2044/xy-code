@@ -5,7 +5,7 @@ import { GOAL_OBJECTIVE_MAX_LENGTH } from '@xy-code/app-core/api';
 import { Button, Icon, Textarea, useImeComposition } from '@xy-code/app-ui';
 import { Markdown } from '@xy-code/app-markdown';
 import { panelApiKey } from '@xy-code/app-client/panel';
-import { useKimiWebClient } from '@xy-code/app-client/client';
+import { useXYCodeWebClient } from '@xy-code/app-client/client';
 import { useI18n } from 'vue-i18n';
 import { createCwdAssumedResolver } from '../turnFilePathIndex';
 
@@ -22,7 +22,7 @@ const { t } = useI18n();
 
 const panelApi = inject(panelApiKey, undefined);
 
-const client = useKimiWebClient();
+const client = useXYCodeWebClient();
 const assumedFilePathResolver = computed(() => createCwdAssumedResolver(client.status.value.cwd));
 
 const { handleCompositionStart, handleCompositionEnd, isComposingKeyEvent } = useImeComposition();

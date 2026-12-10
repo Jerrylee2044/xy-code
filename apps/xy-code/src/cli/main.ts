@@ -1,12 +1,12 @@
 import {
-  createKimiHarness,
+  createXYCodeHarness,
   ErrorCodes,
   flushDiagnosticLogs,
   installGlobalProxyDispatcher,
-  isKimiError,
+  isXYCodeError,
   log,
   resolveGlobalLogPath,
-  resolveKimiHome,
+  resolveXYCodeHome,
   type TelemetryClient,
 } from '@xy-code/xy-code-sdk';
 import {
@@ -129,7 +129,7 @@ export async function handleUpgradeCommand(version: string, yes: boolean): Promi
     setContext: setTelemetryContext,
     flush: () => flushTelemetry(),
   };
-  const harness = createKimiHarness({
+  const harness = createXYCodeHarness({
     homeDir: telemetryBootstrap.homeDir,
     identity: createXYCodeHostIdentity(version),
     clientKind: CLI_CLIENT_KIND,
@@ -221,7 +221,7 @@ function bootstrap(): void {
               operation,
             }),
           );
-          process.stderr.write(`See log: ${resolveGlobalLogPath(resolveKimiHome())}\n`);
+          process.stderr.write(`See log: ${resolveGlobalLogPath(resolveXYCodeHome())}\n`);
           process.exit(1);
         });
     },
@@ -229,7 +229,7 @@ function bootstrap(): void {
       void handleMigrateCommand(version, migrateOptions).catch(async (error: unknown) => {
         await logStartupFailure('run migration', error);
         process.stderr.write(formatStartupError(error, { operation: 'run migration' }));
-        process.stderr.write(`See log: ${resolveGlobalLogPath(resolveKimiHome())}\n`);
+        process.stderr.write(`See log: ${resolveGlobalLogPath(resolveXYCodeHome())}\n`);
         process.exit(1);
       });
     },
@@ -244,7 +244,7 @@ function bootstrap(): void {
       void handleUpgradeCommand(version, yes).catch(async (error: unknown) => {
         await logStartupFailure('upgrade', error);
         process.stderr.write(formatStartupError(error, { operation: 'upgrade' }));
-        process.stderr.write(`See log: ${resolveGlobalLogPath(resolveKimiHome())}\n`);
+        process.stderr.write(`See log: ${resolveGlobalLogPath(resolveXYCodeHome())}\n`);
         process.exit(1);
       });
     },
@@ -274,7 +274,7 @@ async function logStartupFailure(operation: string, error: unknown): Promise<voi
     operation,
     error,
     details:
-      isKimiError(error) && error.code === ErrorCodes.WIRE_VERSION_TOO_LOW
+      isXYCodeError(error) && error.code === ErrorCodes.WIRE_VERSION_TOO_LOW
         ? error.details
         : undefined,
   });

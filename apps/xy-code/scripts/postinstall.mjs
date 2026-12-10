@@ -11,7 +11,7 @@ import {
   verifyTakeover,
 } from './postinstall/takeover.mjs';
 import {
-  logForeignKimiInTheWay,
+  logForeignXYCodeInTheWay,
   logMigrationBlocked,
   logMigrationDone,
   logMigrationIncomplete,
@@ -39,7 +39,7 @@ async function main() {
     return;
   }
   if (plan.kind === 'foreign') {
-    logForeignKimiInTheWay(plan.path, pm);
+    logForeignXYCodeInTheWay(plan.path, pm);
     return;
   }
   if (plan.kind === 'not-on-path') {

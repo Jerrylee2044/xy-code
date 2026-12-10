@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { startServer, type RunningServer } from '@xy-code/kap-server';
-import { writeKimiConfig } from '@xy-code/testkit/fixtures';
+import { writeXYCodeConfig } from '@xy-code/testkit/fixtures';
 import { fakeModelConfig, held, say, write } from '@xy-code/testkit/model';
 import { homeFixtures, kapFixtures, useNetworkGuard, type HomeFixtures, type KapFixtures } from '@xy-code/testkit/vitest';
 import { expect, test as base } from 'vitest';
@@ -50,7 +50,7 @@ function advertisedPaths(prefix: string, value: unknown): string[] {
 }
 
 async function startAcp(fixtures: Fixtures): Promise<TestClient> {
-  await writeKimiConfig(fixtures.testHome.dataDir, fakeModelConfig(fixtures.model));
+  await writeXYCodeConfig(fixtures.testHome.dataDir, fakeModelConfig(fixtures.model));
   return createTestClient({ homeDir: fixtures.testHome.dataDir });
 }
 

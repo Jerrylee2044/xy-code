@@ -9,7 +9,7 @@ function info(record: { readonly body: Record<string, unknown> } | undefined): R
 scenario(
   'sends each reply rating with the turn and reply it belongs to, sends the conversation with the details only when the user ticks it, and withdraws a rating the user removes',
   {
-    kimiAccount: true,
+    xyCodeAccount: true,
     onlyOn: ['desktop', 'web'],
     reason: 'Only Desktop and Web put rating buttons under each reply. The terminal UI only asks now and then how the whole session went, and ACP has no request that rates a reply.',
   },

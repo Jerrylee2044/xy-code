@@ -341,7 +341,7 @@ export function rewriteBrowserRequestHeaders(input: BrowserRequestHeadersInput):
 
 function withoutAppNameTokens(value: string): string {
   return value
-    .replace(/\sKimi(?:%20|\s)?Code\w*\/[^\s]+/gi, '')
+    .replace(/\sXYCode(?:%20|\s)?Code\w*\/[^\s]+/gi, '')
     .replace(/\sxy-code-app\/[^\s]+/gi, '')
     .replace(/\s{2,}/g, ' ')
     .trim();

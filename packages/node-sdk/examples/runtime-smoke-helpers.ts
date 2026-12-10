@@ -1,10 +1,10 @@
-import type { KimiHostIdentity } from '@xy-code/xy-code-oauth';
-import { type KimiHarness, type Session, type Event } from '@xy-code/xy-code-sdk';
+import type { XYCodeHostIdentity } from '@xy-code/xy-code-oauth';
+import { type XYCodeHarness, type Session, type Event } from '@xy-code/xy-code-sdk';
 
-export function smokeIdentityFromEnv(): KimiHostIdentity {
+export function smokeIdentityFromEnv(): XYCodeHostIdentity {
   const version = process.env['XY_CODE_SMOKE_VERSION'];
   if (version === undefined || version.trim().length === 0) {
-    throw new Error('XY_CODE_SMOKE_VERSION is required for Kimi SDK smoke examples.');
+    throw new Error('XY_CODE_SMOKE_VERSION is required for XYCode SDK smoke examples.');
   }
   return {
     productName: 'xy-code-cli',
@@ -13,7 +13,7 @@ export function smokeIdentityFromEnv(): KimiHostIdentity {
   };
 }
 
-export async function createConfiguredSession(harness: KimiHarness): Promise<Session> {
+export async function createConfiguredSession(harness: XYCodeHarness): Promise<Session> {
   const config = await harness.getConfig();
   const model = config.defaultModel;
   if (model === undefined) {

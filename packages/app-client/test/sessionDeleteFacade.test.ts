@@ -2,8 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AppSession, AppSessionWorktree } from '@xy-code/app-core/api';
 import type { ToastOptions } from '@xy-code/app-ui';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps, type KimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps, type XYCodeClientDeps } from '../src/client/deps';
 import { appSession, sessionWorktree } from '../src/testing/worktreeFixtures';
 import {
   setSessionLifecycleHandlers,
@@ -13,8 +13,8 @@ import {
 const clientApiMock: Record<string, unknown> = {};
 
 beforeEach(() => {
-  initClientApi(createFakeKimiWebApi(clientApiMock as never));
-  setKimiClientDeps({ t: (key) => key });
+  initClientApi(createFakeXYCodeWebApi(clientApiMock as never));
+  setXYCodeClientDeps({ t: (key) => key });
   for (const key of Object.keys(clientApiMock)) delete clientApiMock[key];
   clientApiMock.connectEvents = vi.fn(() => ({
     subscribeConversation: vi.fn(),
@@ -33,20 +33,20 @@ beforeEach(() => {
 
 afterEach(() => {
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
   setSessionLifecycleHandlers(null);
 });
 
-async function freshFacade(options?: { deps?: Partial<KimiClientDeps>; lifecycle?: SessionLifecycleHandlers }) {
+async function freshFacade(options?: { deps?: Partial<XYCodeClientDeps>; lifecycle?: SessionLifecycleHandlers }) {
   vi.stubGlobal('WebSocket', class { close(): void {} });
   vi.resetModules();
   const { initClientApi: initFreshClientApi } = await import('../src/client/api');
-  const { setKimiClientDeps: setFreshKimiClientDeps } = await import('../src/client/deps');
+  const { setXYCodeClientDeps: setFreshXYCodeClientDeps } = await import('../src/client/deps');
   const { setSessionLifecycleHandlers: setFreshSessionLifecycleHandlers } = await import('../src/client/sessionLifecycle');
-  initFreshClientApi(createFakeKimiWebApi(clientApiMock as never));
-  setFreshKimiClientDeps({ t: (key) => key, ...options?.deps });
+  initFreshClientApi(createFakeXYCodeWebApi(clientApiMock as never));
+  setFreshXYCodeClientDeps({ t: (key) => key, ...options?.deps });
   setFreshSessionLifecycleHandlers(options?.lifecycle ?? null);
-  const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
+  const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
   const { sessionsStore } = await import('../src/stores/sessions');
   const { worktreesStore } = await import('../src/stores/worktrees');
   const { useConfirmDialog } = await import('../src/composables/useConfirmDialog');
@@ -59,7 +59,7 @@ async function freshFacade(options?: { deps?: Partial<KimiClientDeps>; lifecycle
     if (event.type === 'show' && event.options !== undefined) toasts.push(event.options);
   });
   return {
-    client: useKimiWebClient(),
+    client: useXYCodeWebClient(),
     sessions: sessionsStore(),
     worktrees: worktreesStore(),
     confirmDialog: useConfirmDialog(),

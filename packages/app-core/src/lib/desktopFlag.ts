@@ -13,13 +13,13 @@ interface DesktopEnv {
 }
 
 export function hasDesktopBridge(): boolean {
-  return (globalThis as { kimiDesktop?: unknown }).kimiDesktop !== undefined ||
-    (typeof window !== 'undefined' && (window as { kimiDesktop?: unknown }).kimiDesktop !== undefined);
+  return (globalThis as { xyCodeDesktop?: unknown }).xyCodeDesktop !== undefined ||
+    (typeof window !== 'undefined' && (window as { xyCodeDesktop?: unknown }).xyCodeDesktop !== undefined);
 }
 
 export function sessionLinksSupported(): boolean {
-  type Bridge = { kimiDesktop?: { sessionLinksSupported?: unknown } };
-  const bridge = (globalThis as Bridge).kimiDesktop ?? (typeof window === 'undefined' ? undefined : (window as Bridge).kimiDesktop);
+  type Bridge = { xyCodeDesktop?: { sessionLinksSupported?: unknown } };
+  const bridge = (globalThis as Bridge).xyCodeDesktop ?? (typeof window === 'undefined' ? undefined : (window as Bridge).xyCodeDesktop);
   return bridge?.sessionLinksSupported === true;
 }
 

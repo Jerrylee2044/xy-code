@@ -431,7 +431,7 @@ describe('/api/v1/meta features', () => {
     expect(specRes.status).toBe(200);
     expect(specRes.headers.get('content-type')).toContain('text/markdown');
     const text = await specRes.text();
-    expect(text.startsWith('# Kimi Agent Protocol (KAP) Runtime Guide')).toBe(true);
+    expect(text.startsWith('# XYCode Agent Protocol (KAP) Runtime Guide')).toBe(true);
     expect(text).toContain('POST /api/v1/sessions/{session_id}:wait');
     expect(text).toContain('POST /api/v1/feedback');
   });

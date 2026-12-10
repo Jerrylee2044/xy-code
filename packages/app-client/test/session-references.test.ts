@@ -14,9 +14,9 @@ import { setServerHostProfile, useSessionMentions } from '@xy-code/app-core/comp
 import type { AppSession } from '@xy-code/app-core/api';
 import { serializeMention } from '@xy-code/app-composer/model';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
-import { useKimiWebClient } from '../src/client/useKimiWebClient';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
+import { useXYCodeWebClient } from '../src/client/useXYCodeWebClient';
 import { buildPromptContent } from '../src/lib/browserReferenceSubmission';
 import {
   hasUnresolvedSessionReferences,
@@ -112,7 +112,7 @@ describe('session mentions lab switch', () => {
     sessionsStore().setSessions([]);
     setServerHostProfile(null);
     resetClientApi();
-    resetKimiClientDeps();
+    resetXYCodeClientDeps();
   });
 
   it('offers no sessions and skips the server search until the switch is on', async () => {
@@ -144,11 +144,11 @@ describe('session mentions lab switch', () => {
         },
       ],
       backend: 'v2' as const,
-      webTitle: 'Kimi',
+      webTitle: 'XYCode',
       homeDir: '/home/me/.xy-code',
     }));
-    initClientApi(createFakeKimiWebApi({ listSessions, setConfig, getMeta } as never));
-    setKimiClientDeps({ t: (key) => key });
+    initClientApi(createFakeXYCodeWebApi({ listSessions, setConfig, getMeta } as never));
+    setXYCodeClientDeps({ t: (key) => key });
     configStore().experimentalBeta = {
       profile: 'desktop',
       enabled: false,
@@ -160,7 +160,7 @@ describe('session mentions lab switch', () => {
       session('loaded', { clientKind: 'desktop', visibility: ['desktop', 'cli'] }),
       session('hidden-cli', { clientKind: 'cli', visibility: ['cli'] }),
     ]);
-    const client = useKimiWebClient();
+    const client = useXYCodeWebClient();
     const signal = new AbortController().signal;
 
     expect(client.sessionMentionCandidates.value).toEqual([]);
@@ -194,8 +194,8 @@ describe('withSessionReferences', () => {
       session('session_9', { workspaceId: API_WORKSPACE }),
       session('remote_loaded', { hostId: 'devbox' }),
     ]);
-    initClientApi(createFakeKimiWebApi({ getSession } as unknown as KimiWebApi));
-    setKimiClientDeps({ t: (key) => key });
+    initClientApi(createFakeXYCodeWebApi({ getSession } as unknown as XYCodeWebApi));
+    setXYCodeClientDeps({ t: (key) => key });
   });
 
   afterEach(() => {
@@ -203,7 +203,7 @@ describe('withSessionReferences', () => {
     sessionsStore().setSessions([]);
     getSession.mockReset();
     resetClientApi();
-    resetKimiClientDeps();
+    resetXYCodeClientDeps();
   });
 
   it('leaves prompts without session mentions untouched', () => {

@@ -4,8 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { WorkspaceGitBranches } from '@xy-code/app-core/api';
 import { STORAGE_KEYS } from '@xy-code/app-core/lib';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 import { clientNewSessionEnvironmentHost } from '../src/composables/useNewSessionEnvironment';
 import { useNewSessionEnvironmentStore } from '../src/stores/newSessionEnvironment';
 import { workspacesStore } from '../src/stores/workspaces';
@@ -27,8 +27,8 @@ beforeEach(() => {
   vi.stubGlobal('localStorage', memoryStorage(storage));
   getWorkspaceGitBranches.mockReset();
   getWorkspaceGitBranches.mockResolvedValue(repo());
-  initClientApi(createFakeKimiWebApi({ getWorkspaceGitBranches } as never));
-  setKimiClientDeps({
+  initClientApi(createFakeXYCodeWebApi({ getWorkspaceGitBranches } as never));
+  setXYCodeClientDeps({
     t: (key) => key,
   });
   const store = workspacesStore();
@@ -41,7 +41,7 @@ afterEach(() => {
   workspacesStore().workspaces = [];
   workspacesStore().storedActiveWorkspaceId = null;
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
 });
 
 describe('new session environment', () => {

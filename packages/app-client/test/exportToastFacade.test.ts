@@ -1,15 +1,15 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 import type { ToastEvent } from '../src/client/toast';
 
 const clientApiMock: Record<string, unknown> = {};
 
 beforeEach(() => {
-  initClientApi(createFakeKimiWebApi(clientApiMock as never));
-  setKimiClientDeps({ t: (key) => key });
+  initClientApi(createFakeXYCodeWebApi(clientApiMock as never));
+  setXYCodeClientDeps({ t: (key) => key });
   for (const key of Object.keys(clientApiMock)) delete clientApiMock[key];
   clientApiMock.connectEvents = vi.fn(() => ({
     subscribeConversation: vi.fn(),
@@ -31,18 +31,18 @@ afterEach(() => {
   vi.useRealTimers();
   vi.restoreAllMocks();
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
 });
 
 async function freshFacade() {
   vi.resetModules();
   const { initClientApi: initFreshClientApi } = await import('../src/client/api');
-  initFreshClientApi(createFakeKimiWebApi(clientApiMock as never));
-  const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
+  initFreshClientApi(createFakeXYCodeWebApi(clientApiMock as never));
+  const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
   const { dismissToastByKey, onToast, toast } = await import('../src/client/toast');
   const events: ToastEvent[] = [];
   const off = onToast((event) => events.push(event));
-  return { client: useKimiWebClient(), dismissToastByKey, events, off, toast };
+  return { client: useXYCodeWebClient(), dismissToastByKey, events, off, toast };
 }
 
 describe('exportSessionWithToast', () => {

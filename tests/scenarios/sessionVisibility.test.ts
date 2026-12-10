@@ -3,7 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { startServer, type RunningServer } from '@xy-code/kap-server';
-import { slashPathOf, writeKimiConfig } from '@xy-code/testkit/fixtures';
+import { slashPathOf, writeXYCodeConfig } from '@xy-code/testkit/fixtures';
 import { KapClient, type KapSocket } from '@xy-code/testkit/kap';
 import { fakeModelConfig, say } from '@xy-code/testkit/model';
 import { homeFixtures, modelFixtures } from '@xy-code/testkit/vitest';
@@ -218,7 +218,7 @@ async function listSessionIds(client: KapClient, query: Record<string, string> =
 test('desktop and CLI hosts enforce the full client visibility matrix', async ({ testHome, model }) => {
   const homeDir = testHome.dataDir;
   await model.listen();
-  await writeKimiConfig(homeDir, fakeModelConfig(model));
+  await writeXYCodeConfig(homeDir, fakeModelConfig(model));
   const seeded = await seedMatrixSessions(homeDir, testHome.root);
 
   const desktop = await startClientServer(homeDir, 'desktop');
@@ -263,7 +263,7 @@ test('desktop and CLI hosts enforce the full client visibility matrix', async ({
 test('only desktop-host prompts widen CLI sessions, and web/RC creates and forks stay desktop-visible', async ({ testHome, model }) => {
   const homeDir = testHome.dataDir;
   await model.listen();
-  await writeKimiConfig(homeDir, fakeModelConfig(model));
+  await writeXYCodeConfig(homeDir, fakeModelConfig(model));
   model.script(
     say('ack cli web prompt'),
     say('ack cli rc prompt'),

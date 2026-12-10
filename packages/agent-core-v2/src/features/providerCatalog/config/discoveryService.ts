@@ -1,7 +1,7 @@
 import {
   refreshProviderModels,
-  type ManagedKimiConfigShape,
-  type ManagedKimiOAuthRef,
+  type ManagedXYCodeConfigShape,
+  type ManagedXYCodeOAuthRef,
   type RefreshProviderHost,
   type RefreshResult,
 } from '@xy-code/xy-code-oauth';
@@ -42,7 +42,7 @@ interface StaticExclusion {
   readonly providers: Readonly<Record<string, ProviderConfig>>;
   readonly models: Readonly<Record<string, ModelRecord>>;
   readonly defaultModel?: string;
-  readonly thinking?: ManagedKimiConfigShape['thinking'];
+  readonly thinking?: ManagedXYCodeConfigShape['thinking'];
 }
 
 const EMPTY_EXCLUSION: StaticExclusion = { providers: {}, models: {} };
@@ -151,7 +151,7 @@ export class ProviderDiscoveryService extends Disposable implements IProviderDis
       }
     }
     const defaultModel = this.config.inspect<string>(DEFAULT_MODEL_SECTION).userValue;
-    const thinking = this.config.inspect<ManagedKimiConfigShape['thinking']>(
+    const thinking = this.config.inspect<ManagedXYCodeConfigShape['thinking']>(
       THINKING_SECTION,
     ).userValue;
     return {
@@ -174,29 +174,29 @@ export class ProviderDiscoveryService extends Disposable implements IProviderDis
     };
   }
 
-  private readUserConfigShape(exclusion: StaticExclusion = EMPTY_EXCLUSION): ManagedKimiConfigShape {
+  private readUserConfigShape(exclusion: StaticExclusion = EMPTY_EXCLUSION): ManagedXYCodeConfigShape {
     const providers =
       this.config.inspect<Record<string, ProviderConfig>>(PROVIDERS_SECTION).userValue ?? {};
     const models =
       this.config.inspect<Record<string, ModelRecord>>(MODELS_SECTION).userValue ?? {};
     const defaultModel = this.config.inspect<string>(DEFAULT_MODEL_SECTION).userValue;
     const thinking =
-      this.config.inspect<ManagedKimiConfigShape['thinking']>(THINKING_SECTION).userValue;
+      this.config.inspect<ManagedXYCodeConfigShape['thinking']>(THINKING_SECTION).userValue;
     const visibleModels = withoutKeys(models, exclusion.models);
     const excludedDefaultModel = exclusion.defaultModel;
     const excludedDefaultRecord =
       excludedDefaultModel !== undefined ? models[excludedDefaultModel] : undefined;
     return {
-      providers: withoutKeys(providers, exclusion.providers) as ManagedKimiConfigShape['providers'],
+      providers: withoutKeys(providers, exclusion.providers) as ManagedXYCodeConfigShape['providers'],
       models: (excludedDefaultModel !== undefined && excludedDefaultRecord !== undefined
         ? { ...visibleModels, [excludedDefaultModel]: excludedDefaultRecord }
-        : visibleModels) as ManagedKimiConfigShape['models'],
+        : visibleModels) as ManagedXYCodeConfigShape['models'],
       defaultModel,
       thinking: thinking === undefined ? undefined : { ...thinking },
     };
   }
 
-  private shapeWithoutProvider(providerId: string): Promise<ManagedKimiConfigShape> {
+  private shapeWithoutProvider(providerId: string): Promise<ManagedXYCodeConfigShape> {
     const current = this.readUserConfigShape();
     const providers = current.providers as Record<string, ProviderConfig>;
     const restProviders = Object.fromEntries(
@@ -210,13 +210,13 @@ export class ProviderDiscoveryService extends Disposable implements IProviderDis
       ...current,
       providers: restProviders,
       models: restModels,
-    } as ManagedKimiConfigShape);
+    } as ManagedXYCodeConfigShape);
   }
 
   private async applyRefreshPatch(
-    patch: ManagedKimiConfigShape,
+    patch: ManagedXYCodeConfigShape,
     exclusion: StaticExclusion,
-  ): Promise<ManagedKimiConfigShape> {
+  ): Promise<ManagedXYCodeConfigShape> {
     const userProviders =
       this.config.inspect<Record<string, ProviderConfig>>(PROVIDERS_SECTION).userValue ?? {};
     const userModels =
@@ -247,12 +247,12 @@ export class ProviderDiscoveryService extends Disposable implements IProviderDis
     return {
       providers:
         patch.providers !== undefined
-          ? ({ ...exclusion.providers, ...patch.providers } as ManagedKimiConfigShape['providers'])
-          : (userProviders as ManagedKimiConfigShape['providers']),
+          ? ({ ...exclusion.providers, ...patch.providers } as ManagedXYCodeConfigShape['providers'])
+          : (userProviders as ManagedXYCodeConfigShape['providers']),
       models:
         patch.models !== undefined
-          ? ({ ...exclusion.models, ...patch.models } as ManagedKimiConfigShape['models'])
-          : (userModels as ManagedKimiConfigShape['models']),
+          ? ({ ...exclusion.models, ...patch.models } as ManagedXYCodeConfigShape['models'])
+          : (userModels as ManagedXYCodeConfigShape['models']),
       defaultModel:
         'defaultModel' in patch
           ? restoreDefault
@@ -264,13 +264,13 @@ export class ProviderDiscoveryService extends Disposable implements IProviderDis
           ? restoreDefault
             ? exclusion.thinking
             : patch.thinking
-          : this.config.inspect<ManagedKimiConfigShape['thinking']>(THINKING_SECTION).userValue,
+          : this.config.inspect<ManagedXYCodeConfigShape['thinking']>(THINKING_SECTION).userValue,
     };
   }
 
   private async resolveOAuthToken(
     providerName: string,
-    oauthRef?: ManagedKimiOAuthRef,
+    oauthRef?: ManagedXYCodeOAuthRef,
   ): Promise<string> {
     const tokenProvider = this.oauth.resolveTokenProvider(
       providerName,

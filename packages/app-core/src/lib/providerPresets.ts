@@ -17,8 +17,8 @@ export const PROVIDER_PRESETS: ProviderPreset[] = [
     key: 'kimi-for-coding',
     catalogId: 'kimi-for-coding',
     catalogIds: ['xy-code-plan-cn', 'kimi-for-coding'],
-    nameKey: 'providers.presets.kimiForCoding.name',
-    descKey: 'providers.presets.kimiForCoding.desc',
+    nameKey: 'providers.presets.xyCodeForCoding.name',
+    descKey: 'providers.presets.xyCodeForCoding.desc',
     icon: 'kimi',
     tagKey: 'providers.tags.codingPlan',
   },
@@ -26,8 +26,8 @@ export const PROVIDER_PRESETS: ProviderPreset[] = [
     key: 'kimi-global',
     catalogId: 'xy-code-plan-global',
     catalogIds: ['xy-code-plan-global', 'kimi-for-coding-global'],
-    nameKey: 'providers.presets.kimiForCodingGlobal.name',
-    descKey: 'providers.presets.kimiForCodingGlobal.desc',
+    nameKey: 'providers.presets.xyCodeForCodingGlobal.name',
+    descKey: 'providers.presets.xyCodeForCodingGlobal.desc',
     icon: 'kimi',
     tagKey: 'providers.tags.codingPlan',
   },
@@ -104,7 +104,7 @@ const KIMI_CODING_ENDPOINTS: Readonly<Record<string, string>> = {
   'kimi-for-coding-global': 'https://api.kimi.ai/coding/v1',
 };
 
-export function kimiCodingProviderFor(catalogId: string): { type: 'kimi'; baseUrl: string } | null {
+export function xyCodeCodingProviderFor(catalogId: string): { type: 'kimi'; baseUrl: string } | null {
   const baseUrl = KIMI_CODING_ENDPOINTS[catalogId];
   return baseUrl === undefined ? null : { type: 'kimi', baseUrl };
 }
@@ -189,7 +189,7 @@ export function matchProviderPresetByBaseUrl(
   if (host === null) return null;
   const preset = PROVIDER_PRESETS.find((p) => {
     for (const id of presetCandidateIds(p)) {
-      const override = kimiCodingProviderFor(id);
+      const override = xyCodeCodingProviderFor(id);
       if (override !== null && hostOf(override.baseUrl) === host) return true;
       const entry = catalogEntries.find((e) => e.id === id);
       if (entry !== undefined && entry.baseUrl !== null && hostOf(entry.baseUrl) === host) {

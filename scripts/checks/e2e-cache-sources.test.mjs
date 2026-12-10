@@ -68,7 +68,7 @@ const repo = {
     '# Index (2 sections · 1 overlay(s))',
     '#   loopControl  src/agent/loop/configSection.ts',
     '#   thinking     src/features/providerCatalog/config/configSection.ts',
-    '#   (overlay) kimiModelEnvOverlay  src/features/providerCatalog/config/envOverlay.ts',
+    '#   (overlay) xyCodeModelEnvOverlay  src/features/providerCatalog/config/envOverlay.ts',
     '',
     '# ####',
   ),
@@ -76,7 +76,7 @@ const repo = {
     'export const BUILTIN_SLASH_COMMANDS = [',
     "  { name: 'new', aliases: ['clear'] },",
     "  { name: 'compact', aliases: [], argument: { name: 'instructions' } },",
-    '] as const satisfies readonly KimiSlashCommand[];',
+    '] as const satisfies readonly XYCodeSlashCommand[];',
   ),
   [APP]: lines(
     'export const SLASH_COMMANDS: SlashCommand[] = [',

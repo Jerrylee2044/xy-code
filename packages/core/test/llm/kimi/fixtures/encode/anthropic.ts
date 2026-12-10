@@ -1,7 +1,7 @@
 import { TEST_MODEL, testModule } from '../../../harness';
-import type { KimiAnthropicEncodeFixture } from '../types';
+import type { XYCodeAnthropicEncodeFixture } from '../types';
 
-export const kimiAnthropicEncodeFixtures = [{
+export const xyCodeAnthropicEncodeFixtures = [{
   name: 'kimi-anthropic-thinking-and-heic',
   module: testModule({
     model: {
@@ -36,4 +36,4 @@ export const kimiAnthropicEncodeFixtures = [{
     betas: ['context-management-2025-06-27'],
     useBetaApi: true,
   },
-}] satisfies KimiAnthropicEncodeFixture[];
+}] satisfies XYCodeAnthropicEncodeFixture[];

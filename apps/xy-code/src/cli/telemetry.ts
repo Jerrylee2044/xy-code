@@ -1,14 +1,14 @@
 import {
-  createKimiDeviceId,
+  createXYCodeDeviceId,
   XY_CODE_PROVIDER_NAME,
 } from '@xy-code/xy-code-oauth';
 import {
-  KimiAuthFacade,
+  XYCodeAuthFacade,
   loadRuntimeConfigSafe,
   log,
   resolveConfigPath,
-  resolveKimiHome,
-  type KimiConfig,
+  resolveXYCodeHome,
+  type XYCodeConfig,
   type TelemetryClient,
 } from '@xy-code/xy-code-sdk/lite';
 
@@ -23,10 +23,10 @@ import {
 
 import { CLI_USER_AGENT_PRODUCT, WEB_UI_MODE } from '#/constant/app';
 import {
-  currentKimiProfile,
-  currentKimiRegionResolution,
-  freshKimiProfile,
-  resolveKimiRegionFresh,
+  currentXYCodeProfile,
+  currentXYCodeRegionResolution,
+  freshXYCodeProfile,
+  resolveXYCodeRegionFresh,
 } from '#/utils/region';
 
 import { createXYCodeHostIdentity } from './host-identity';
@@ -40,7 +40,7 @@ export interface CliTelemetryBootstrap {
 export interface InitializeCliTelemetryOptions {
   readonly harness: PromptHarness;
   readonly bootstrap: CliTelemetryBootstrap;
-  readonly config: Pick<KimiConfig, 'defaultModel' | 'telemetry'>;
+  readonly config: Pick<XYCodeConfig, 'defaultModel' | 'telemetry'>;
   readonly version: string;
   readonly uiMode: string;
   readonly model?: string;
@@ -49,8 +49,8 @@ export interface InitializeCliTelemetryOptions {
 
 export function createCliTelemetryBootstrap(): CliTelemetryBootstrap {
   let firstLaunch = false;
-  const homeDir = resolveKimiHome();
-  const deviceId = createKimiDeviceId(homeDir, {
+  const homeDir = resolveXYCodeHome();
+  const deviceId = createXYCodeDeviceId(homeDir, {
     onFirstLaunch: () => {
       firstLaunch = true;
     },
@@ -59,7 +59,7 @@ export function createCliTelemetryBootstrap(): CliTelemetryBootstrap {
 }
 
 export function initializeCliTelemetry(options: InitializeCliTelemetryOptions): void {
-  const resolution = currentKimiRegionResolution();
+  const resolution = currentXYCodeRegionResolution();
   initializeTelemetry({
     homeDir: options.harness.homeDir,
     deviceId: options.bootstrap.deviceId,
@@ -71,8 +71,8 @@ export function initializeCliTelemetry(options: InitializeCliTelemetryOptions): 
     sessionId: options.sessionId,
     region: resolution.region,
     regionSource: resolution.source,
-    resolveRegion: () => currentKimiRegionResolution(),
-    endpoint: () => currentKimiProfile().telemetryEndpoint,
+    resolveRegion: () => currentXYCodeRegionResolution(),
+    endpoint: () => currentXYCodeProfile().telemetryEndpoint,
     getAccessToken: async () =>
       (await options.harness.auth.getCachedAccessToken(XY_CODE_PROVIDER_NAME)) ?? null,
     onUnexpectedError: (error) => log.warn('telemetry property dropped', { error: String(error) }),
@@ -92,13 +92,13 @@ export function initializeServerTelemetry(
   const bootstrap = createCliTelemetryBootstrap();
   const configPath = resolveConfigPath({ homeDir: bootstrap.homeDir });
   const config = readServerTelemetryConfig(configPath);
-  const auth = new KimiAuthFacade({
+  const auth = new XYCodeAuthFacade({
     homeDir: bootstrap.homeDir,
     configPath,
     identity: createXYCodeHostIdentity(options.version),
   });
 
-  const resolution = resolveKimiRegionFresh();
+  const resolution = resolveXYCodeRegionFresh();
   initializeTelemetry({
     homeDir: bootstrap.homeDir,
     deviceId: bootstrap.deviceId,
@@ -109,8 +109,8 @@ export function initializeServerTelemetry(
     model: config.defaultModel,
     region: resolution.region,
     regionSource: resolution.source,
-    resolveRegion: () => currentKimiRegionResolution(),
-    endpoint: () => freshKimiProfile().telemetryEndpoint,
+    resolveRegion: () => currentXYCodeRegionResolution(),
+    endpoint: () => freshXYCodeProfile().telemetryEndpoint,
     getAccessToken: async () => (await auth.getCachedAccessToken(XY_CODE_PROVIDER_NAME)) ?? null,
     onUnexpectedError: (error) => log.warn('telemetry property dropped', { error: String(error) }),
   });
@@ -125,7 +125,7 @@ export function initializeServerTelemetry(
 
 function readServerTelemetryConfig(
   configPath: string,
-): Pick<KimiConfig, 'telemetry' | 'defaultModel'> {
+): Pick<XYCodeConfig, 'telemetry' | 'defaultModel'> {
   try {
     const { config, fileError } = loadRuntimeConfigSafe(configPath);
     if (fileError !== undefined) return {};

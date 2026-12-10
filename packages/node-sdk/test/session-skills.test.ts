@@ -5,9 +5,9 @@ import { slashPathOf } from '@xy-code/testkit/fixtures';
 import { afterEach, describe, expect, expectTypeOf, it, vi } from 'vitest';
 
 import {
-  createKimiHarness,
+  createXYCodeHarness,
   type Event,
-  type KimiError,
+  type XYCodeError,
   type SkillActivatedEvent,
   type SkillSummary,
 } from '#/index';
@@ -58,7 +58,7 @@ describe('Session skills', () => {
       '',
       'Check the requested file for security issues.',
     ]);
-    const harness = createKimiHarness({ homeDir, identity: TEST_IDENTITY });
+    const harness = createXYCodeHarness({ homeDir, identity: TEST_IDENTITY });
 
     try {
       const session = await harness.createSession({ id: 'ses_sdk_multi_skill', workDir });
@@ -110,7 +110,7 @@ describe('Session skills', () => {
       join(workDir, '.xy-code', 'local.toml'),
       `[workspace]\nadditional_dir = [${JSON.stringify(additionalDir)}]\n`,
     );
-    const harness = createKimiHarness({ homeDir, identity: TEST_IDENTITY });
+    const harness = createXYCodeHarness({ homeDir, identity: TEST_IDENTITY });
 
     try {
       const session = await harness.createSession({ id: 'ses_sdk_skill_variants', workDir });
@@ -155,7 +155,7 @@ describe('Session skills', () => {
       '',
       'Do not load this skill.',
     ]);
-    const harness = createKimiHarness({ homeDir, identity: TEST_IDENTITY });
+    const harness = createXYCodeHarness({ homeDir, identity: TEST_IDENTITY });
 
     try {
       const first = await harness.createSession({
@@ -190,7 +190,7 @@ describe('Session skills', () => {
       '',
       'Review the requested file.',
     ]);
-    const harness = createKimiHarness({ homeDir, identity: TEST_IDENTITY });
+    const harness = createXYCodeHarness({ homeDir, identity: TEST_IDENTITY });
 
     try {
       const session = await harness.createSession({ id: 'ses_sdk_skill_list', workDir });
@@ -222,7 +222,7 @@ describe('Session skills', () => {
       '',
       'Review the requested file.',
     ]);
-    const harness = createKimiHarness({ homeDir, identity: TEST_IDENTITY });
+    const harness = createXYCodeHarness({ homeDir, identity: TEST_IDENTITY });
 
     try {
       const session = await harness.createSession({ id: 'ses_sdk_skill_activate', workDir });
@@ -283,7 +283,7 @@ describe('Session skills', () => {
     vi.stubEnv('XY_CODE_HOME', homeDir);
     await writeLegacyUserSkill(processHome, 'sdk-real-home-only', 'SDK real home skill');
     await writeBrandUserSkill(homeDir, 'sdk-sandbox-only', 'SDK sandbox skill');
-    const harness = createKimiHarness({ identity: TEST_IDENTITY });
+    const harness = createXYCodeHarness({ identity: TEST_IDENTITY });
 
     try {
       const session = await harness.createSession({ id: 'ses_sdk_skill_env_home', workDir });
@@ -358,22 +358,22 @@ describe('Session skills', () => {
     });
 
     await expect(session.activateSkill('   ')).rejects.toMatchObject({
-      name: 'KimiError',
+      name: 'XYCodeError',
       code: 'skill.name_empty',
-    } satisfies Partial<KimiError>);
+    } satisfies Partial<XYCodeError>);
     expect(activateSkill).not.toHaveBeenCalled();
 
     await session.close();
     expect(closeSession).toHaveBeenCalledWith({ sessionId: session.id });
     expect(clearSessionHandlers).toHaveBeenCalledWith(session.id);
     await expect(session.listSkills()).rejects.toMatchObject({
-      name: 'KimiError',
+      name: 'XYCodeError',
       code: 'session.closed',
-    } satisfies Partial<KimiError>);
+    } satisfies Partial<XYCodeError>);
     await expect(session.activateSkill('review')).rejects.toMatchObject({
-      name: 'KimiError',
+      name: 'XYCodeError',
       code: 'session.closed',
-    } satisfies Partial<KimiError>);
+    } satisfies Partial<XYCodeError>);
   });
 
   it('finalizes local close state when the core close RPC fails', async () => {
@@ -399,9 +399,9 @@ describe('Session skills', () => {
     expect(closeSession).toHaveBeenCalledTimes(1);
     expect(clearSessionHandlers).toHaveBeenCalledWith(session.id);
     await expect(session.listSkills()).rejects.toMatchObject({
-      name: 'KimiError',
+      name: 'XYCodeError',
       code: 'session.closed',
-    } satisfies Partial<KimiError>);
+    } satisfies Partial<XYCodeError>);
   });
 
   it('exposes public skill event and summary types', () => {
@@ -410,7 +410,7 @@ describe('Session skills', () => {
   });
 });
 
-describe('KimiHarness workspace skills', () => {
+describe('XYCodeHarness workspace skills', () => {
   it('returns project skills when no session exists', async () => {
     const homeDir = await makeTempDir(tempDirs, 'kimi-sdk-workspace-skills-home-');
     const workDir = await makeTempDir(tempDirs, 'kimi-sdk-workspace-skills-work-');
@@ -422,7 +422,7 @@ describe('KimiHarness workspace skills', () => {
       '',
       'Inspect every changed file.',
     ]);
-    const harness = createKimiHarness({ homeDir, identity: TEST_IDENTITY });
+    const harness = createXYCodeHarness({ homeDir, identity: TEST_IDENTITY });
 
     try {
       const skills = await harness.listWorkspaceSkills(workDir);
@@ -440,14 +440,14 @@ describe('KimiHarness workspace skills', () => {
 
   it('preserves the core error when workDir is empty', async () => {
     const homeDir = await makeTempDir(tempDirs, 'kimi-sdk-workspace-skills-home-');
-    const harness = createKimiHarness({ homeDir, identity: TEST_IDENTITY });
+    const harness = createXYCodeHarness({ homeDir, identity: TEST_IDENTITY });
 
     try {
       await expect(harness.listWorkspaceSkills('   ')).rejects.toMatchObject({
-        name: 'KimiError',
+        name: 'XYCodeError',
         code: 'request.work_dir_required',
         message: 'listWorkspaceSkills requires workDir',
-      } satisfies Partial<KimiError>);
+      } satisfies Partial<XYCodeError>);
     } finally {
       await harness.close();
     }
@@ -455,14 +455,14 @@ describe('KimiHarness workspace skills', () => {
 
   it('preserves the core error when workDir is not a string', async () => {
     const homeDir = await makeTempDir(tempDirs, 'kimi-sdk-workspace-skills-home-');
-    const harness = createKimiHarness({ homeDir, identity: TEST_IDENTITY });
+    const harness = createXYCodeHarness({ homeDir, identity: TEST_IDENTITY });
 
     try {
       await expect(harness.listWorkspaceSkills(null as never)).rejects.toMatchObject({
-        name: 'KimiError',
+        name: 'XYCodeError',
         code: 'request.work_dir_required',
         message: 'listWorkspaceSkills requires workDir',
-      } satisfies Partial<KimiError>);
+      } satisfies Partial<XYCodeError>);
     } finally {
       await harness.close();
     }

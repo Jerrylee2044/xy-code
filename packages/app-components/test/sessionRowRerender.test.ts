@@ -2,7 +2,7 @@
 import { createApp, h, nextTick, ref, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { Session } from '@xy-code/app-core/client/types';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import SessionRow from '../src/SessionRow.vue';
 
 let app: App | null = null;
@@ -64,7 +64,7 @@ describe('SessionRow re-render isolation', () => {
           ]);
       },
     });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
     await nextTick();
     const afterMount = renders();
@@ -90,7 +90,7 @@ describe('SessionRow re-render isolation', () => {
           },
         }),
     });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
 
     const row = host.querySelector('.se');
@@ -111,7 +111,7 @@ describe('SessionRow re-render isolation', () => {
           h(SessionRow, { session: session({ id: 'waiting' }), active: false, approvalCount: 1 }),
         ]),
     });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
 
     const rows = host.querySelectorAll('.se');

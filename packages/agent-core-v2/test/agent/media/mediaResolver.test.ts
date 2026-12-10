@@ -309,7 +309,7 @@ function msImagePart(id: string): ImageURLPart {
   };
 }
 
-async function generateKimiMediaRequest(
+async function generateXYCodeMediaRequest(
   service: IAgentMediaResolverService,
   messages: readonly Message[],
   fetch: typeof globalThis.fetch,
@@ -1048,7 +1048,7 @@ describe('AgentMediaResolverService image strategy', () => {
 });
 
 describe('AgentMediaResolverService image upload', () => {
-  it('uploads an MCP screenshot once and sends its ms reference in both Kimi requests', async () => {
+  it('uploads an MCP screenshot once and sends its ms reference in both XYCode requests', async () => {
     const storage = new InMemoryStorageService();
     const mediaStore = new SessionMediaStoreService(
       makeSessionContext({ sessionId: 's1', workspaceId: 'w1', sessionDir, sessionScope: 's1', cwd: sessionDir }),
@@ -1177,13 +1177,13 @@ describe('AgentMediaResolverService image upload', () => {
       return mockCompletion();
     };
 
-    const first = await generateKimiMediaRequest(service, messages, mockFetch);
+    const first = await generateXYCodeMediaRequest(service, messages, mockFetch);
     expect(first.type).toBe('done');
     expect(checks).toEqual([]);
     expect(uploads).toEqual(['ready', ...badImageIds]);
     for (const id of ['ready', ...badImageIds]) expect(bodies[0]).toContain(`ms://${id}`);
 
-    const failed = await generateKimiMediaRequest(service, messages, mockFetch);
+    const failed = await generateXYCodeMediaRequest(service, messages, mockFetch);
     expect(failed).toMatchObject({ type: 'failed', error: { message: 'Invalid request Error' } });
     expect(bodies).toHaveLength(3);
     expect(checks.toSorted()).toEqual(['extract-error', 'ready', 'status-error']);
@@ -1191,7 +1191,7 @@ describe('AgentMediaResolverService image upload', () => {
     expect(bodies[2]!.split(PNG_DATA_URL)).toHaveLength(4);
     for (const id of badImageIds) expect(bodies[2]).not.toContain(`ms://${id}`);
 
-    const recovered = await generateKimiMediaRequest(newResolver(), messages, mockFetch);
+    const recovered = await generateXYCodeMediaRequest(newResolver(), messages, mockFetch);
     expect(recovered.type).toBe('done');
     expect(bodies[3]).toContain('ms://no-local-origin');
     expect(bodies[3]).toContain('ms://ready');
@@ -1200,7 +1200,7 @@ describe('AgentMediaResolverService image upload', () => {
     expect(uploads).toEqual(['ready', ...badImageIds]);
     expect(checks).toHaveLength(3);
 
-    await generateKimiMediaRequest(service, messages, mockFetch, 'ANOTHER_API_KEY');
+    await generateXYCodeMediaRequest(service, messages, mockFetch, 'ANOTHER_API_KEY');
     expect(uploads).toEqual(['ready', ...badImageIds, 'ready', ...badImageIds]);
   });
 
@@ -1236,13 +1236,13 @@ describe('AgentMediaResolverService image upload', () => {
       return mockCompletion();
     };
 
-    const unrelated = await generateKimiMediaRequest(service, messages, mockFetch);
+    const unrelated = await generateXYCodeMediaRequest(service, messages, mockFetch);
     expect(unrelated).toMatchObject({ type: 'failed', error: { message: 'Unsupported sampling option' } });
     expect(checks).toHaveLength(0);
-    const inconclusive = await generateKimiMediaRequest(service, messages, mockFetch);
+    const inconclusive = await generateXYCodeMediaRequest(service, messages, mockFetch);
     expect(inconclusive).toMatchObject({ type: 'failed', error: { message: explicitImageError } });
     expect(checks.toSorted()).toEqual([...ids].toSorted());
-    const retried = await generateKimiMediaRequest(service, messages, mockFetch, 'YOUR_API_KEY', true);
+    const retried = await generateXYCodeMediaRequest(service, messages, mockFetch, 'YOUR_API_KEY', true);
     expect(retried.type).toBe('done');
     expect(uploads).toEqual(ids);
     expect(checks.toSorted()).toEqual([...ids, ...ids].toSorted());
@@ -1270,9 +1270,9 @@ describe('AgentMediaResolverService image upload', () => {
       return mockCompletion();
     };
     const messages = [imageMessage(buildDaemonFileUrl(FILE_ID))];
-    await generateKimiMediaRequest(service, messages, mockFetch);
-    await generateKimiMediaRequest(service, messages, mockFetch);
-    await generateKimiMediaRequest(newResolver(), messages, mockFetch);
+    await generateXYCodeMediaRequest(service, messages, mockFetch);
+    await generateXYCodeMediaRequest(service, messages, mockFetch);
+    await generateXYCodeMediaRequest(newResolver(), messages, mockFetch);
     expect(calls).toEqual([
       'POST /v1/files',
       'POST /v1/chat/completions',
@@ -1316,7 +1316,7 @@ describe('AgentMediaResolverService image upload', () => {
       return mockCompletion();
     };
 
-    const recovered = await generateKimiMediaRequest(service, messages, mockFetch);
+    const recovered = await generateXYCodeMediaRequest(service, messages, mockFetch);
     expect(recovered.type).toBe('done');
     expect(uploads).toEqual(['clip.mp4']);
     expect(checks).toEqual(['video-1']);
@@ -1324,7 +1324,7 @@ describe('AgentMediaResolverService image upload', () => {
     expect(bodies[1]).not.toContain('ms://video-1');
     expect(bodies[1]).toContain(VIDEO_UNAVAILABLE_TEXT);
 
-    const persisted = await generateKimiMediaRequest(newResolver(), messages, mockFetch);
+    const persisted = await generateXYCodeMediaRequest(newResolver(), messages, mockFetch);
     expect(persisted.type).toBe('done');
     expect(uploads).toEqual(['clip.mp4']);
     expect(checks).toEqual(['video-1']);
@@ -1377,7 +1377,7 @@ describe('AgentMediaResolverService image upload', () => {
       return mockCompletion();
     };
 
-    const recovered = await generateKimiMediaRequest(service, messages, mockFetch);
+    const recovered = await generateXYCodeMediaRequest(service, messages, mockFetch);
     expect(recovered.type).toBe('done');
     expect(uploads).toEqual(['pic.png', 'clip.mp4']);
     expect(checks.toSorted()).toEqual(['missing-image', 'missing-video']);
@@ -1388,7 +1388,7 @@ describe('AgentMediaResolverService image upload', () => {
     expect(bodies[1]).toContain(PNG_DATA_URL);
     expect(bodies[1]).toContain(VIDEO_UNAVAILABLE_TEXT);
 
-    const persisted = await generateKimiMediaRequest(newResolver(), messages, mockFetch);
+    const persisted = await generateXYCodeMediaRequest(newResolver(), messages, mockFetch);
     expect(persisted.type).toBe('done');
     expect(uploads).toEqual(['pic.png', 'clip.mp4']);
     expect(checks.toSorted()).toEqual(['missing-image', 'missing-video']);

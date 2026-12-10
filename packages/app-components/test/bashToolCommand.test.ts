@@ -4,7 +4,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createApp, h, nextTick, reactive, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { IconResolverKey } from '@xy-code/app-ui';
 import { HistoryStateKey } from '@xy-code/app-core/contracts';
 import type { ToolCall } from '@xy-code/app-core/client/types';
@@ -42,7 +42,7 @@ function tool(command: string, over: Partial<ToolCall> = {}): ToolCall {
 
 function mount(target: ToolCall, locale: 'en' | 'zh' = 'en', history?: Map<string, unknown>): HTMLElement {
   app = createApp({ render: () => h(BashTool, { tool: target }) });
-  app.use(createKimiI18n({ locale }));
+  app.use(createXYCodeI18n({ locale }));
   if (history) app.provide(HistoryStateKey, history);
   app.provide(IconResolverKey, (name: string) => ({ render: () => h('svg', { 'data-icon': name }) }));
   app.mount(host);

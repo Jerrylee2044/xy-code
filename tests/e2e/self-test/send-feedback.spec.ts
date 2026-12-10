@@ -5,7 +5,7 @@ import { expect, selfTest } from '../support/scenario';
 selfTest('sendFeedback', {
   positive: {
     'submits feedback with /feedback, and the conversation only when the user ticks it': {
-      kimiAccount: true,
+      xyCodeAccount: true,
       run: async ({ product, model, kimi }) => {
         model.script(say('Here is the answer.'));
         await product.send('Answer something.');
@@ -24,7 +24,7 @@ selfTest('sendFeedback', {
   },
   negative: {
     'fails when the user is not signed in, because the product asks for a sign-in instead': {
-      kimiAccount: true,
+      xyCodeAccount: true,
       run: async ({ product, model, kimi }) => {
         model.script(say('Nothing to sign.'));
         await product.send('Say something.');
@@ -35,7 +35,7 @@ selfTest('sendFeedback', {
       },
     },
     'fails when asked to submit the conversation before there is one': {
-      kimiAccount: true,
+      xyCodeAccount: true,
       run: async ({ product, kimi }) => {
         await product.expectComposer('');
         await product.signIn();

@@ -2,7 +2,7 @@
 import { createApp, defineComponent, nextTick, ref, type App } from 'vue';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { useConfirmDialog } from '@xy-code/app-client/composables';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import BrowserOverlayConfirmHost from '../../src/renderer/components/browser-overlay/BrowserOverlayConfirmHost.vue';
 import BrowserOverlayMenu from '../../src/renderer/components/browser-overlay/BrowserOverlayMenu.vue';
 import { registerBrowserOverlayDialog } from '../../src/renderer/lib/browserOverlayDialog';
@@ -10,7 +10,7 @@ import { activeBrowserPageDialog, browserApprovalBrowserIds, browserPageDialogCo
 import { asBrowserOverlayDialogRequest, type BrowserOverlayConfig, type BrowserOverlayDialogAction } from '../../src/shared/browser-overlay';
 import type { BrowserPageDialog } from '../../src/shared/browser-dialogs';
 
-const i18n = createKimiI18n({ locale: 'en' });
+const i18n = createXYCodeI18n({ locale: 'en' });
 const t = (key: string, params?: Record<string, string>) => (params === undefined ? i18n.global.t(key) : i18n.global.t(key, params));
 const dialog = (patch: Partial<BrowserPageDialog>): BrowserPageDialog => ({ dialogId: 'dialog-1', browserId: 'browser-1', kind: 'alert', origin: 'https://example.test', message: 'Saved!', answerer: 'agent', ...patch });
 
@@ -82,7 +82,7 @@ describe('page dialog content', () => {
     expect(content.message).not.toContain('secret-');
     expect(asBrowserOverlayDialogRequest({ dialogId: 'dialog-1', ...content })?.files).toEqual(files);
     expect(asBrowserOverlayDialogRequest({ dialogId: 'dialog-1', ...content, files: [...files, '/extra'] })).toBeNull();
-    const zh = createKimiI18n({ locale: 'zh' });
+    const zh = createXYCodeI18n({ locale: 'zh' });
     const tz = (key: string, params?: Record<string, string>) => (params === undefined ? zh.global.t(key) : zh.global.t(key, params));
     expect(browserPageDialogContent(dialog({ kind: 'upload', answerer: 'user', files }), tz).message).toBe('要将以下文件（共 32 个）上传到 https://example.test 吗？');
   });
@@ -91,14 +91,14 @@ describe('page dialog content', () => {
     expect(browserPageDialogContent(dialog({ kind: 'beforeunload', message: '', repeat: 'form' }), t).message).toBe('https://example.test\nChanges you made may not be saved\nThis page was submitting a form. After you choose Leave, submit it again.');
     expect(browserPageDialogContent(dialog({ kind: 'beforeunload', message: '', repeat: 'action' }), t).message).toContain('\nThis page stays open. After you choose Leave, repeat the action that leaves it.');
     expect(browserPageDialogContent(dialog({ kind: 'beforeunload', message: '', target: 'https://example.test/next' }), t).message).not.toContain('After you choose Leave');
-    const zh = createKimiI18n({ locale: 'zh' });
+    const zh = createXYCodeI18n({ locale: 'zh' });
     const tz = (key: string, params?: Record<string, string>) => (params === undefined ? zh.global.t(key) : zh.global.t(key, params));
     expect(browserPageDialogContent(dialog({ kind: 'beforeunload', message: '', repeat: 'form' }), tz).message).toContain('\n此页面正在提交表单。选择离开后，请重新提交。');
     expect(browserPageDialogContent(dialog({ kind: 'beforeunload', message: '', repeat: 'action' }), tz).message).toContain('\n此页面会保持打开。选择离开后，请重新执行离开此页面的操作。');
   });
 
   it('uses the Chinese tab labels', () => {
-    const zh = createKimiI18n({ locale: 'zh' });
+    const zh = createXYCodeI18n({ locale: 'zh' });
     const tz = (key: string, params?: Record<string, string>) => (params === undefined ? zh.global.t(key) : zh.global.t(key, params));
     expect(browserPageDialogContent(dialog({ kind: 'alert' }), tz).agent?.label).toBe('智能体操控中');
     expect(browserPageDialogContent(dialog({ kind: 'confirm', agentChoice: 'accepted' }), tz).agent?.label).toBe('智能体选择了“确定”');
@@ -126,7 +126,7 @@ describe('page dialog content', () => {
     const content = browserPageDialogContent(dialog({ kind: 'prompt', message: 'Name?', defaultValue: 'Ada' }), t);
     expect(content).toMatchObject({ title: 'https://example.test says', message: 'Name?', input: { label: 'Text for the page', value: 'Ada', singleLine: true }, confirmLabel: 'OK', cancelLabel: 'Cancel', dismissible: false, agent: { label: 'Agent in control' } });
     expect(asBrowserOverlayDialogRequest({ dialogId: 'dialog-1', ...content })).toMatchObject({ input: { value: 'Ada', singleLine: true } });
-    const tz = (key: string, params?: Record<string, string>) => createKimiI18n({ locale: 'zh' }).global.t(key, params ?? {});
+    const tz = (key: string, params?: Record<string, string>) => createXYCodeI18n({ locale: 'zh' }).global.t(key, params ?? {});
     expect(browserPageDialogContent(dialog({ kind: 'prompt' }), tz).input?.label).toBe('提供给网页的文本');
     expect(activeBrowserPageDialog([dialog({ dialogId: 'leave', kind: 'beforeunload' }), dialog({ dialogId: 'prompt', kind: 'prompt' })], 'browser-1')?.dialogId).toBe('prompt');
   });
@@ -134,7 +134,7 @@ describe('page dialog content', () => {
   it('answers a prompt with the typed text and a cancel without text', async () => {
     let action!: (payload: BrowserOverlayDialogAction) => void;
     const answer = vi.fn(async () => true);
-    (window as { kimiDesktop?: unknown }).kimiDesktop = {
+    (window as { xyCodeDesktop?: unknown }).xyCodeDesktop = {
       browserGetPageDialogs: async () => [], browserAnswerPageDialog: answer, onBrowserPageDialogs: () => () => {},
       browserOverlayOpenDialog: vi.fn(), browserOverlayCloseDialog: vi.fn(), onBrowserOverlayClosed: () => () => {}, onBrowserOverlayDialogClosed: () => () => {},
       onBrowserOverlayDialogAction: (cb: typeof action) => { action = cb; return () => {}; },
@@ -154,7 +154,7 @@ describe('page dialog content', () => {
     } finally {
       app.unmount();
       browserPageDialogs.value = [];
-      delete (window as { kimiDesktop?: unknown }).kimiDesktop;
+      delete (window as { xyCodeDesktop?: unknown }).xyCodeDesktop;
     }
   });
 });
@@ -169,7 +169,7 @@ describe('page dialog and app dialogs on the shared overlay', () => {
       current = request.dialogId;
     });
     const close = vi.fn((dialogId: string) => { if (current === dialogId) current = null; });
-    (window as { kimiDesktop?: unknown }).kimiDesktop = {
+    (window as { xyCodeDesktop?: unknown }).xyCodeDesktop = {
       browserGetPageDialogs: async () => [], browserAnswerPageDialog: vi.fn(async () => true), onBrowserPageDialogs: () => () => {},
       browserOverlayOpenDialog: open, browserOverlayCloseDialog: close, onBrowserOverlayClosed: () => () => {},
       onBrowserOverlayDialogClosed: (cb: (event: { dialogId: string; reason: string }) => void) => { closedListeners.push(cb); return () => {}; },
@@ -189,7 +189,7 @@ describe('page dialog and app dialogs on the shared overlay', () => {
     return app;
   }
 
-  afterEach(() => { browserPageDialogs.value = []; delete (window as { kimiDesktop?: unknown }).kimiDesktop; });
+  afterEach(() => { browserPageDialogs.value = []; delete (window as { xyCodeDesktop?: unknown }).xyCodeDesktop; });
 
   it('keeps a pending page dialog from replacing an open app confirm and shows it once the confirm closes', async () => {
     const surface = fakeSurface();
@@ -216,7 +216,7 @@ describe('page dialog and app dialogs on the shared overlay', () => {
   it('shows the checkbox of an app confirm on the overlay and returns the choice made there', async () => {
     let action!: (payload: BrowserOverlayDialogAction) => void;
     const open = vi.fn();
-    (window as { kimiDesktop?: unknown }).kimiDesktop = {
+    (window as { xyCodeDesktop?: unknown }).xyCodeDesktop = {
       browserOverlayOpenDialog: open, browserOverlayCloseDialog: vi.fn(), onBrowserOverlayDialogClosed: () => () => {},
       onBrowserOverlayDialogAction: (cb: typeof action) => { action = cb; return () => {}; },
     };
@@ -268,7 +268,7 @@ describe('overlay dialog', () => {
   async function render(config: BrowserOverlayConfig, reducedMotion = false): Promise<HTMLElement> {
     vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
     vi.stubGlobal('matchMedia', (query: string) => ({ matches: reducedMotion && query.includes('reduce'), media: query, addEventListener() {}, removeEventListener() {} }));
-    (window as { kimiBrowserOverlay?: unknown }).kimiBrowserOverlay = {
+    (window as { xyCodeBrowserOverlay?: unknown }).xyCodeBrowserOverlay = {
       ready() {}, rendered() {}, hidden() {}, activate: vi.fn(), submitForm, dismiss,
       onConfig: (cb: (config: BrowserOverlayConfig) => void) => { emit = cb; return () => {}; },
       onShown: (cb: typeof shown) => { shown = cb; return () => {}; }, onHide: () => () => {},

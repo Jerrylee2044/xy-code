@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, effectScope, h, nextTick, type App } from 'vue';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import type { WorkspaceView } from '@xy-code/app-core/client/types';
 import { hostsStore } from '@xy-code/app-client/stores';
 
@@ -75,7 +75,7 @@ describe('WorkspaceHoverCard', () => {
     document.body.append(host);
     const emitted = vi.fn();
     app = createApp({ render: () => h(WorkspaceHoverCard, { workspace, canOpen: true, onOpenDirectory: emitted }) });
-    app.use(createKimiI18n({ locale: 'zh' }));
+    app.use(createXYCodeI18n({ locale: 'zh' }));
     app.mount(host);
     await nextTick();
 
@@ -105,7 +105,7 @@ describe('WorkspaceHoverCard', () => {
     const emitted = vi.fn();
     const windows: WorkspaceView = { ...workspace, root: 'C:/repo/code-app', shortPath: 'C:\\repo\\code-app', additionalDirs: ['C:/repo/docs'] };
     app = createApp({ render: () => h(WorkspaceHoverCard, { workspace: windows, canOpen: true, onOpenDirectory: emitted }) });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
     await nextTick();
 
@@ -122,7 +122,7 @@ describe('WorkspaceHoverCard', () => {
     host = document.createElement('div');
     document.body.append(host);
     app = createApp(WorkspaceHoverCard, { workspace, canOpen: false });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
     await nextTick();
 
@@ -147,7 +147,7 @@ describe('WorkspaceHoverCard', () => {
         onOpenDirectory: emitted,
       }),
     });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
     return host;
   }

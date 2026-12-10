@@ -3,13 +3,13 @@ import type {
   AuthManagedUsageResult,
   AuthManagedUserInfoResult,
   BearerTokenProvider,
-  KimiOAuthLoginOptions,
-  KimiOAuthLoginResult,
-  KimiOAuthLogoutResult,
-  KimiOAuthTokenRef,
-  KimiOAuthWorkspaceOptions,
-  KimiOAuthWorkspaceSwitchResult,
-  KimiRegion,
+  XYCodeOAuthLoginOptions,
+  XYCodeOAuthLoginResult,
+  XYCodeOAuthLogoutResult,
+  XYCodeOAuthTokenRef,
+  XYCodeOAuthWorkspaceOptions,
+  XYCodeOAuthWorkspaceSwitchResult,
+  XYCodeRegion,
   ManagedAccountProfileResult,
   ManagedWorkspacesResult,
   WorkspaceTarget,
@@ -39,7 +39,7 @@ export interface AuthStatus {
 }
 
 export interface OAuthLoginOptions {
-  readonly region?: KimiRegion;
+  readonly region?: XYCodeRegion;
 }
 
 export type OAuthIdentityChange =
@@ -69,8 +69,8 @@ export interface IOAuthService {
   ): Promise<OAuthWorkspaceSwitchResponse>;
   resolveTokenProvider(provider: string, oauthRef?: OAuthRef): BearerTokenProvider | undefined;
   getCachedAccessToken(provider: string, oauthRef?: OAuthRef): Promise<string | undefined>;
-  getRegion(): KimiRegion;
-  getRegionAsync(): Promise<KimiRegion>;
+  getRegion(): XYCodeRegion;
+  getRegionAsync(): Promise<XYCodeRegion>;
 }
 
 export const IOAuthService: ServiceIdentifier<IOAuthService> =
@@ -79,34 +79,34 @@ export const IOAuthService: ServiceIdentifier<IOAuthService> =
 export interface IOAuthToolkit {
   readonly _serviceBrand: undefined;
 
-  login(providerName?: string, options?: KimiOAuthLoginOptions): Promise<KimiOAuthLoginResult>;
-  logout(providerName?: string, oauthRef?: KimiOAuthTokenRef): Promise<KimiOAuthLogoutResult>;
+  login(providerName?: string, options?: XYCodeOAuthLoginOptions): Promise<XYCodeOAuthLoginResult>;
+  logout(providerName?: string, oauthRef?: XYCodeOAuthTokenRef): Promise<XYCodeOAuthLogoutResult>;
   getCachedAccessToken(
     providerName?: string,
-    oauthRef?: KimiOAuthTokenRef,
+    oauthRef?: XYCodeOAuthTokenRef,
   ): Promise<string | undefined>;
-  tokenProvider(providerName?: string, oauthRef?: KimiOAuthTokenRef): BearerTokenProvider;
+  tokenProvider(providerName?: string, oauthRef?: XYCodeOAuthTokenRef): BearerTokenProvider;
   getManagedUsage(
     providerName?: string,
-    options?: { readonly oauthRef?: KimiOAuthTokenRef; readonly baseUrl?: string },
+    options?: { readonly oauthRef?: XYCodeOAuthTokenRef; readonly baseUrl?: string },
   ): Promise<AuthManagedUsageResult>;
   getManagedUserInfo(
     providerName?: string,
-    options?: { readonly oauthRef?: KimiOAuthTokenRef; readonly baseUrl?: string },
+    options?: { readonly oauthRef?: XYCodeOAuthTokenRef; readonly baseUrl?: string },
   ): Promise<AuthManagedUserInfoResult>;
   listWorkspaces(
     providerName?: string,
-    options?: KimiOAuthWorkspaceOptions,
+    options?: XYCodeOAuthWorkspaceOptions,
   ): Promise<ManagedWorkspacesResult>;
   getAccountProfile(
     providerName?: string,
-    options?: KimiOAuthWorkspaceOptions,
+    options?: XYCodeOAuthWorkspaceOptions,
   ): Promise<ManagedAccountProfileResult>;
   switchWorkspace(
     target: WorkspaceTarget,
     providerName?: string,
-    options?: KimiOAuthWorkspaceOptions,
-  ): Promise<KimiOAuthWorkspaceSwitchResult>;
+    options?: XYCodeOAuthWorkspaceOptions,
+  ): Promise<XYCodeOAuthWorkspaceSwitchResult>;
 }
 
 export const IOAuthToolkit: ServiceIdentifier<IOAuthToolkit> =

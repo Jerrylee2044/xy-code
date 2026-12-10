@@ -11,7 +11,7 @@ const report = vi.fn();
 beforeEach(() => {
   report.mockClear();
   markRendererRunning.mockClear();
-  vi.stubGlobal('window', { kimiDesktop: { reportStartupMilestone: report } });
+  vi.stubGlobal('window', { xyCodeDesktop: { reportStartupMilestone: report } });
 });
 
 describe('watchStartupMilestones', () => {
@@ -51,7 +51,7 @@ describe('reportStartupMilestone', () => {
   it('is a no-op without the desktop bridge and never throws', () => {
     vi.stubGlobal('window', {});
     expect(() => reportStartupMilestone('ui-mounted')).not.toThrow();
-    vi.stubGlobal('window', { kimiDesktop: { reportStartupMilestone: () => { throw new Error('bridge gone'); } } });
+    vi.stubGlobal('window', { xyCodeDesktop: { reportStartupMilestone: () => { throw new Error('bridge gone'); } } });
     expect(() => reportStartupMilestone('ui-mounted')).not.toThrow();
   });
 });

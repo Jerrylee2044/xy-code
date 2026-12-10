@@ -30,7 +30,7 @@ export async function runExtensionHostSmoke(options = {}) {
     extensions: join(root, "ext"),
     installUserData: join(root, "install"),
     userData: join(root, "user"),
-    kimiHome: join(root, "home"),
+    xyCodeHome: join(root, "home"),
     osHome: join(root, "os-home"),
     workspace: join(root, "ws"),
     harness: join(root, "harness"),
@@ -42,12 +42,12 @@ export async function runExtensionHostSmoke(options = {}) {
       paths.extensions,
       paths.installUserData,
       paths.userData,
-      paths.kimiHome,
+      paths.xyCodeHome,
       paths.osHome,
       paths.workspace,
       paths.harness,
     ].map((path) => mkdir(path, { recursive: true })));
-    await writeFile(join(paths.workspace, "README.md"), "# Kimi VSIX Extension Host smoke\n", "utf8");
+    await writeFile(join(paths.workspace, "README.md"), "# XYCode VSIX Extension Host smoke\n", "utf8");
     await writeHarnessManifest(paths.harness);
 
     const installProfileArgs = [
@@ -80,7 +80,7 @@ export async function runExtensionHostSmoke(options = {}) {
         "--skip-release-notes",
       ],
       extensionTestsEnv: {
-        XY_CODE_HOME: paths.kimiHome,
+        XY_CODE_HOME: paths.xyCodeHome,
         KIMI_VSCODE_SMOKE_OS_HOME: paths.osHome,
         KIMI_VSCODE_SMOKE_REPORT: paths.report,
         KIMI_VSCODE_SMOKE_VSIX: basename(vsixPath),
@@ -116,7 +116,7 @@ async function writeHarnessManifest(directory) {
     join(directory, "package.json"),
     JSON.stringify({
       name: "kimi-vscode-extension-host-smoke",
-      displayName: "Kimi VSCode Extension Host Smoke",
+      displayName: "XYCode VSCode Extension Host Smoke",
       publisher: "local-test",
       version: "0.0.0",
       engines: { vscode: "^1.70.0" },

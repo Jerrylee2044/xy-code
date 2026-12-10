@@ -28,7 +28,7 @@ export function createBrowserAnnotationHost(options: {
   t(key: string, values?: Record<string, string | number>): string;
   notify(message: string): void;
 }): (ComposerBrowserReferenceHost & { cancelAll(): void; dispose(): void }) | null {
-  const candidate = (window as { kimiDesktop?: Partial<Bridge> }).kimiDesktop;
+  const candidate = (window as { xyCodeDesktop?: Partial<Bridge> }).xyCodeDesktop;
   if (!candidate?.browserPickAnnotation || !candidate.browserCancelAnnotationPick || !candidate.browserReadAnnotationAsset || !candidate.browserCompleteAnnotationCapture || !candidate.browserShowAnnotation || !candidate.browserHideAnnotation) return null;
   const bridge = candidate as Bridge;
   try {

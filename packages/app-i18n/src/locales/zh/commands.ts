@@ -1,7 +1,7 @@
 export default {
   new: { desc: '创建新会话' },
   clear: { desc: '清空并新建会话' },
-  login: { desc: '在浏览器中登录 Kimi' },
+  login: { desc: '在浏览器中登录 XYCode' },
   plan: { desc: '切换计划模式 开/关' },
   swarm: { desc: '切换 swarm 模式；/swarm <任务> 直接在 swarm 下执行' },
   tower: { desc: '切换 tower 模式；/tower <base 分支> 以指定 base 分支开启' },

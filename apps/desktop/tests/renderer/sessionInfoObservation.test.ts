@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, nextTick, type App } from 'vue';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import type { AppSession, GitStatusBatchResult } from '@xy-code/app-core/api';
 import { initClientApi, resetClientApi } from '../../../../packages/app-client/src/client/api';
-import { createFakeKimiWebApi } from '../../../../packages/app-client/src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../../../../packages/app-client/src/client/deps';
+import { createFakeXYCodeWebApi } from '../../../../packages/app-client/src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../../../../packages/app-client/src/client/deps';
 import { sessionInfoStore } from '../../../../packages/app-client/src/stores/sessionInfo';
 import { sessionsStore } from '../../../../packages/app-client/src/stores/sessions';
 
@@ -28,7 +28,7 @@ let app: App | undefined;
 let host: HTMLDivElement | undefined;
 
 beforeEach(() => {
-  initClientApi(createFakeKimiWebApi());
+  initClientApi(createFakeXYCodeWebApi());
   sessionsStore().setSessions([{ id: 's1', cwd: '/repo/a' } as AppSession]);
 });
 
@@ -38,7 +38,7 @@ afterEach(() => {
   sessionInfoStore().$resetSession('s1');
   sessionsStore().setSessions([]);
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
   app = undefined;
   host = undefined;
 });
@@ -48,13 +48,13 @@ describe('SessionInfoPanel observation', () => {
     const response = deferred<GitStatusBatchResult>();
     const getGitStatusBatch = vi.fn().mockReturnValue(response.promise);
     const getPullRequestBatch = vi.fn().mockResolvedValue({ results: {}, errors: {} });
-    initClientApi(createFakeKimiWebApi({ getGitStatusBatch, getPullRequestBatch } as never));
-    setKimiClientDeps({ t: (key) => key });
+    initClientApi(createFakeXYCodeWebApi({ getGitStatusBatch, getPullRequestBatch } as never));
+    setXYCodeClientDeps({ t: (key) => key });
 
     host = document.createElement('div');
     document.body.append(host);
     app = createApp(SessionInfoPanel, { sessionId: 's1', mode: 'floating' });
-    app.use(createKimiI18n({ locale: 'zh' }));
+    app.use(createXYCodeI18n({ locale: 'zh' }));
     app.mount(host);
     await nextTick();
 
@@ -76,8 +76,8 @@ describe('SessionInfoPanel observation', () => {
       errors: {},
     }));
     const getPullRequestBatch = vi.fn().mockResolvedValue({ results: {}, errors: {}, statuses: {} });
-    initClientApi(createFakeKimiWebApi({ getGitStatusBatch, getPullRequestBatch } as never));
-    setKimiClientDeps({ t: (key) => key });
+    initClientApi(createFakeXYCodeWebApi({ getGitStatusBatch, getPullRequestBatch } as never));
+    setXYCodeClientDeps({ t: (key) => key });
     sessionsStore().updateSession('s1', session => ({
       ...session,
       worktree: { setup: { status: 'running' } } as AppSession['worktree'],
@@ -86,7 +86,7 @@ describe('SessionInfoPanel observation', () => {
     host = document.createElement('div');
     document.body.append(host);
     app = createApp(SessionInfoPanel, { sessionId: 's1', mode: 'floating' });
-    app.use(createKimiI18n({ locale: 'zh' }));
+    app.use(createXYCodeI18n({ locale: 'zh' }));
     app.mount(host);
     await vi.waitFor(() => expect(host!.querySelector('.sif-branch')?.textContent).toBe('main'));
     expect(host.querySelector('.sif-created')).toBeNull();

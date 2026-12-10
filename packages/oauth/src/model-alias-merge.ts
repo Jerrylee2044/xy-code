@@ -1,5 +1,5 @@
 import { isRecord } from './utils';
-import type { ManagedKimiModelAlias, ManagedKimiModelAliasOverrides } from './managed-xy-code';
+import type { ManagedXYCodeModelAlias, ManagedXYCodeModelAliasOverrides } from './managed-xy-code';
 
 export const MANAGED_KIMI_MODEL_FIELDS: ReadonlySet<string> = new Set([
   'provider',
@@ -27,8 +27,8 @@ export const CUSTOM_REGISTRY_MODEL_FIELDS: ReadonlySet<string> = new Set([
 ]);
 
 function cloneOverrides(
-  overrides: ManagedKimiModelAliasOverrides | undefined,
-): ManagedKimiModelAliasOverrides | undefined {
+  overrides: ManagedXYCodeModelAliasOverrides | undefined,
+): ManagedXYCodeModelAliasOverrides | undefined {
   if (overrides === undefined) return undefined;
   return structuredClone(overrides);
 }
@@ -47,13 +47,13 @@ function userExtras(
 
 export function mergeRefreshedModelAlias(
   existing: unknown,
-  remote: ManagedKimiModelAlias,
+  remote: ManagedXYCodeModelAlias,
   remoteOwnedFields: ReadonlySet<string>,
-): ManagedKimiModelAlias {
+): ManagedXYCodeModelAlias {
   const current = isRecord(existing) ? existing : {};
   const overrides = cloneOverrides(
     isRecord(current['overrides'])
-      ? (current['overrides'] as ManagedKimiModelAliasOverrides)
+      ? (current['overrides'] as ManagedXYCodeModelAliasOverrides)
       : undefined,
   );
   return {

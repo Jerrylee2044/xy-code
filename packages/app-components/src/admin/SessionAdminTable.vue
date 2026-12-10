@@ -5,7 +5,7 @@ import { Button, Checkbox, Icon, IconButton, Spinner } from '@xy-code/app-ui';
 import { basename } from '@xy-code/app-core/lib';
 import type { AppSession } from '@xy-code/app-core/api';
 import type { WorkspaceView } from '@xy-code/app-core/client';
-import { useKimiWebClient, type SessionAdminBatchDirection } from '@xy-code/app-client/client';
+import { useXYCodeWebClient, type SessionAdminBatchDirection } from '@xy-code/app-client/client';
 import { formatAdminTime, formatAdminTimeCompact } from './formatAdminTime';
 import SessionAdminMenu, {
   type SessionAdminMenuAction,
@@ -26,7 +26,7 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
-const client = useKimiWebClient();
+const client = useXYCodeWebClient();
 
 const wsNameById = computed(() => new Map(props.workspaces.map((w) => [w.id, w.name])));
 

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, defineComponent, effectScope, h, nextTick, ref, type App, type EffectScope } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { TABLE_WIDE_CLASS } from '@xy-code/app-markdown/lib/tableWide';
 import ConversationToc, { type ConversationTocItem } from '../src/chat/ConversationToc.vue';
 import { isWideTableLayoutActive, useWideTableToc } from '../src/chat/useWideTableToc';
@@ -159,7 +159,7 @@ describe('ConversationToc while a table is expanded', () => {
         });
       },
     }));
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(container);
     await nextTick();
   });

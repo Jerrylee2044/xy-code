@@ -4,13 +4,13 @@ import { dirname, join, relative } from 'node:path';
 import {
   createGitWorktree,
   fakeMcpServer,
-  kimiCliCommand,
-  kimiCliEnv,
-  kimiServiceStubs,
-  mergeKimiConfig,
+  xyCodeCliCommand,
+  xyCodeCliEnv,
+  xyCodeServiceStubs,
+  mergeXYCodeConfig,
   readMcpStarts,
   TestProcess,
-  writeKimiConfig,
+  writeXYCodeConfig,
   type McpServerEntry,
   type TestHome,
 } from '@xy-code/testkit/fixtures';
@@ -58,8 +58,8 @@ export async function preparePrint(model: FakeModel, testHome: TestHome) {
     worktree: join(root, 'workspace-fix'),
     worktreeSrc: join(root, 'workspace-fix', 'src'),
   };
-  const { entry, imports = [], env = {} } = kimiCliCommand();
-  await writeKimiConfig(testHome.dataDir, mergeKimiConfig(fakeModelConfig(model), {
+  const { entry, imports = [], env = {} } = xyCodeCliCommand();
+  await writeXYCodeConfig(testHome.dataDir, mergeXYCodeConfig(fakeModelConfig(model), {
     extra: {
       environments: {
         loopback: {
@@ -90,7 +90,7 @@ export async function preparePrint(model: FakeModel, testHome: TestHome) {
     start: ({ cwd, environment, environmentCwd, relativePath }: PrintSession, set: Readonly<Record<string, string | undefined>> = {}) =>
       TestProcess.start({
         label: 'kimi -p',
-        command: kimiCliCommand(),
+        command: xyCodeCliCommand(),
         args: [
           ...(environment === undefined ? [] : ['--environment', environment]),
           ...(environmentCwd === undefined
@@ -100,9 +100,9 @@ export async function preparePrint(model: FakeModel, testHome: TestHome) {
           'hello',
         ],
         cwd: dirs[cwd],
-        env: kimiCliEnv(testHome, set),
+        env: xyCodeCliEnv(testHome, set),
         logDir: testHome.root,
-        fetchStubs: kimiServiceStubs(),
+        fetchStubs: xyCodeServiceStubs(),
       }),
   };
 }

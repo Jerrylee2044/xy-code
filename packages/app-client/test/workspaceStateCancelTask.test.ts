@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { KimiEventConnection, TaskCommandResult } from '@xy-code/app-core/api';
+import type { XYCodeEventConnection, TaskCommandResult } from '@xy-code/app-core/api';
 import { useTaskActions } from '../src/composables/useTaskActions';
 import { setEventConn } from '../src/stores/connection';
 import { sessionsStore } from '../src/stores/sessions';
@@ -7,7 +7,7 @@ import { tasksStore } from '../src/stores/tasks';
 import { warningsStore } from '../src/stores/warnings';
 
 const connection = {
-  stopTask: vi.fn<KimiEventConnection['stopTask']>(),
+  stopTask: vi.fn<XYCodeEventConnection['stopTask']>(),
 };
 
 const pushOperationFailure = vi.spyOn(warningsStore(), 'pushOperationFailure');
@@ -17,7 +17,7 @@ beforeEach(() => {
   pushOperationFailure.mockReset();
   sessionsStore().setActiveSessionId('s1');
   tasksStore().resetTasks();
-  setEventConn(connection as unknown as KimiEventConnection);
+  setEventConn(connection as unknown as XYCodeEventConnection);
 });
 
 afterEach(() => {

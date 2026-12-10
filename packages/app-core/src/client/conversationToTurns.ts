@@ -154,9 +154,9 @@ export function pendingPromptTurn(message: AppMessage, no: number, options: Conv
     ? { name: origin.skillName, path: origin.skillPath, args: origin.skillArgs }
     : undefined;
   const bundled = origin?.kind === 'user' ? origin.skillActivations ?? [] : [];
-  const steered = metadata['kimiWeb.steered'] === true;
-  const promptId = message.promptId ?? metadata['kimiWeb.promptId'];
-  const snapshot = metadata['kimiWeb.composerSnapshot'];
+  const steered = metadata['xyCodeWeb.steered'] === true;
+  const promptId = message.promptId ?? metadata['xyCodeWeb.promptId'];
+  const snapshot = metadata['xyCodeWeb.composerSnapshot'];
   return withAttachments(
     {
       id: message.id,
@@ -165,7 +165,7 @@ export function pendingPromptTurn(message: AppMessage, no: number, options: Conv
       no,
       text: skill === undefined ? message.content.flatMap((part) => (part.type === 'text' ? [part.text] : [])).join('\n') : skill.args ?? '',
       steered: steered || undefined,
-      steerPhase: steered ? (metadata['kimiWeb.steerPhase'] as 'sending' | 'accepted' | undefined) ?? 'sending' : undefined,
+      steerPhase: steered ? (metadata['xyCodeWeb.steerPhase'] as 'sending' | 'accepted' | undefined) ?? 'sending' : undefined,
       promptIds: typeof promptId === 'string' ? [promptId] : undefined,
       skillActivation: skill,
       skillActivations: bundled.length > 0 ? bundled.map((activation) => ({ name: activation.skillName, path: activation.skillPath, args: activation.skillArgs })) : undefined,

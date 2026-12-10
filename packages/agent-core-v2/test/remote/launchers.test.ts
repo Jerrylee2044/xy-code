@@ -187,7 +187,7 @@ describe('complete SSH executor commands', () => {
   it.each([
     [undefined, "($env:USERPROFILE + '/.xy-code/bin/xycode.exe')"],
     ['~/bin dir/kimi.exe', "($env:USERPROFILE + '/bin dir/kimi.exe')"],
-    [String.raw`C:\Program Files\it's $env:PATH $(whoami) & Kimi\kimi.exe`, String.raw`'C:\Program Files\it''s $env:PATH $(whoami) & Kimi\kimi.exe'`],
+    [String.raw`C:\Program Files\it's $env:PATH $(whoami) & XYCode\kimi.exe`, String.raw`'C:\Program Files\it''s $env:PATH $(whoami) & XYCode\kimi.exe'`],
   ])('encodes the entire Windows script with a literal executable: %s', (remoteBin, executable) => {
     const command = resolveLauncher({ type: 'ssh', host: 'example.test', remoteBin }, false, 'windows').args.at(-1)!;
     expect(command).toMatch(/^powershell -NoLogo -NoProfile -NonInteractive -EncodedCommand [A-Za-z0-9+/=]+$/);

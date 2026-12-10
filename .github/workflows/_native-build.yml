@@ -130,7 +130,7 @@ jobs:
           name: cli-web-${{ inputs.sha || github.sha }}
           path: apps/xy-code/web-dist
 
-      - name: Build Kimi web assets
+      - name: Build XYCode web assets
         if: inputs.web-ci-run-id == ''
         run: node apps/xy-code/scripts/sync-web-dist.mjs
 

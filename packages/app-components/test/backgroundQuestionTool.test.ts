@@ -13,7 +13,7 @@ vi.mock('@xy-code/app-markdown', async () => {
   };
 });
 
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { IconResolverKey } from '@xy-code/app-ui';
 import type { ToolCall } from '@xy-code/app-core/client/types';
 import AskUserTool from '../src/chat/tool-calls/AskUserTool.vue';
@@ -54,7 +54,7 @@ function mount(tool: Parameters<typeof ref<ToolCall>>[0]) {
   app = createApp({
     setup: () => () => h(AskUserTool, { tool: current.value }),
   });
-  app.use(createKimiI18n({ locale: 'zh' }));
+  app.use(createXYCodeI18n({ locale: 'zh' }));
   app.provide(IconResolverKey, name => ({ render: () => h('svg', { 'data-icon': name }) }));
   app.mount(host);
   return current;

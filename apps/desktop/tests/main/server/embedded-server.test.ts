@@ -12,7 +12,7 @@ const {
   startServerMock,
   installProxyMock,
   resolveProxyMock,
-  createKimiDeviceIdMock,
+  createXYCodeDeviceIdMock,
   wireDesktopTelemetryMock,
   createDesktopBrowserHostMock,
   resolveWindowsBashEnvMock,
@@ -28,7 +28,7 @@ const {
   startServerMock: vi.fn(),
   installProxyMock: vi.fn(),
   resolveProxyMock: vi.fn(async () => 'PROXY 127.0.0.1:7890; DIRECT'),
-  createKimiDeviceIdMock: vi.fn(() => 'device-1'),
+  createXYCodeDeviceIdMock: vi.fn(() => 'device-1'),
   wireDesktopTelemetryMock: vi.fn(),
   createDesktopBrowserHostMock: vi.fn(),
   resolveWindowsBashEnvMock: vi.fn<typeof import('../../../src/main/server/windows-bash-runtime').resolveWindowsBashEnv>(),
@@ -53,11 +53,11 @@ vi.mock('@xy-code/kap-server', () => ({
   loadOrCreateServerToken: async () => 'test-token',
 }));
 vi.mock('@xy-code/xy-code-oauth', () => ({
-  createKimiDeviceId: createKimiDeviceIdMock,
+  createXYCodeDeviceId: createXYCodeDeviceIdMock,
 }));
 vi.mock('@xy-code/xy-code-sdk', () => ({
   installGlobalProxyDispatcher: installProxyMock,
-  resolveKimiHome: () => '/tmp/kimi-test',
+  resolveXYCodeHome: () => '/tmp/kimi-test',
 }));
 vi.mock('../../../src/main/browser/browser-host', () => ({
   createDesktopBrowserHost: createDesktopBrowserHostMock,
@@ -121,7 +121,7 @@ describe('startDesktopServer', () => {
     resolveWindowsBashEnvMock.mockReset().mockResolvedValue(undefined);
     installProxyMock.mockReset();
     resolveProxyMock.mockReset().mockResolvedValue('PROXY 127.0.0.1:7890; DIRECT');
-    createKimiDeviceIdMock.mockReset().mockReturnValue('device-1');
+    createXYCodeDeviceIdMock.mockReset().mockReturnValue('device-1');
     wireDesktopTelemetryMock.mockReset().mockResolvedValue(null);
   });
 
@@ -293,7 +293,7 @@ describe('startDesktopServer', () => {
   });
 
   it('passes the minted device id to telemetry', async () => {
-    createKimiDeviceIdMock.mockReturnValue('device-new');
+    createXYCodeDeviceIdMock.mockReturnValue('device-new');
     const appCore = core();
     startServerMock.mockResolvedValue({
       host: '127.0.0.1',
@@ -304,7 +304,7 @@ describe('startDesktopServer', () => {
 
     await startDesktopServer({});
 
-    expect(createKimiDeviceIdMock).toHaveBeenCalledWith('/tmp/kimi-test');
+    expect(createXYCodeDeviceIdMock).toHaveBeenCalledWith('/tmp/kimi-test');
     expect(wireDesktopTelemetryMock).toHaveBeenCalledWith(appCore, {
       deviceId: 'device-new',
     });

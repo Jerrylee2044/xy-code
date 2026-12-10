@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { computed, createApp, h, nextTick, reactive, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { IconResolverKey } from '@xy-code/app-ui';
 import { getIcon, type IconName } from '@xy-code/app-ui/icons';
 import type {
@@ -245,7 +245,7 @@ async function mountPanel(locale: 'en' | 'zh' = 'en'): Promise<void> {
   fakes.current = plugins;
   fakes.authorization = authorization;
   app = createApp({ render: () => h(PluginsPanel) });
-  app.use(createKimiI18n({ locale }));
+  app.use(createXYCodeI18n({ locale }));
   app.provide(IconResolverKey, (name) => getIcon(name as IconName)?.component);
   app.mount(host);
   await settle();
@@ -431,18 +431,18 @@ describe('PluginsPanel', () => {
       capability: {
         id: 'kimi-webbridge',
         pluginId: 'kimi-browser-extension',
-        displayName: 'Kimi Browser Extension',
+        displayName: 'XYCode Browser Extension',
         description: 'Browser control',
         supported: true,
         state: 'ready',
         steps: [],
         install: { running: false },
       },
-      displayName: 'Kimi Browser Extension',
+      displayName: 'XYCode Browser Extension',
     }));
     await mountPanel();
 
-    clickButton('Kimi Browser Extension');
+    clickButton('XYCode Browser Extension');
     await settle();
 
     expect(host.querySelector('.plugin-details')?.textContent).toContain('Official');
@@ -452,9 +452,9 @@ describe('PluginsPanel', () => {
 
   it('renders capability overrides and falls back to the MCP icon when its image fails', async () => {
     rowData.push(row('kimi-cu', {
-      catalogEntry: entry('kimi-cu', 'Kimi Computer Use'),
+      catalogEntry: entry('kimi-cu', 'XYCode Computer Use'),
       installedPlugin: installed('kimi-cu', 'unknown'),
-      displayName: 'Kimi Computer Use',
+      displayName: 'XYCode Computer Use',
       shortDescription: 'Background GUI automation',
       longDescription: 'Full GUI automation introduction',
     }));
@@ -462,12 +462,12 @@ describe('PluginsPanel', () => {
     vi.mocked(plugins.loadPluginCapabilities).mockResolvedValue({
       skills: [{
         name: 'kimi-cu',
-        displayName: 'Kimi Computer Use',
+        displayName: 'XYCode Computer Use',
         description: 'Short GUI usage guide',
       }],
       mcpServers: [{
         name: 'mac',
-        displayName: 'Kimi Computer Use',
+        displayName: 'XYCode Computer Use',
         description: 'Background GUI operations',
         iconUrl: 'https://cdn.example.test/kimi-cu.png',
         runtimeName: 'plugin-kimi-cu:mac',
@@ -476,11 +476,11 @@ describe('PluginsPanel', () => {
       }],
     });
 
-    clickButton('Kimi Computer Use');
+    clickButton('XYCode Computer Use');
     await settle();
 
     const details = host.querySelector('.plugin-details');
-    expect(details?.textContent).toContain('Plugin marketplace / Kimi Computer Use');
+    expect(details?.textContent).toContain('Plugin marketplace / XYCode Computer Use');
     expect(details?.textContent).toContain('Official');
     expect(details?.textContent).toContain('Introduction');
     expect(details?.textContent).toContain('Full GUI automation introduction');
@@ -491,9 +491,9 @@ describe('PluginsPanel', () => {
     expect(details?.textContent).toContain('Short GUI usage guide');
     const capabilityItems = details?.querySelectorAll('.plugin-capabilities__item');
     expect(capabilityItems?.[1]?.innerHTML).toContain('M16.5001 8.2002');
-    expect(capabilityItems?.[0]?.querySelector('.plugin-capabilities__name')?.textContent).toBe('Kimi Computer Use');
+    expect(capabilityItems?.[0]?.querySelector('.plugin-capabilities__name')?.textContent).toBe('XYCode Computer Use');
     expect(capabilityItems?.[0]?.querySelector('.plugin-capabilities__description')?.textContent).toBe('Background GUI operations');
-    expect(capabilityItems?.[1]?.querySelector('.plugin-capabilities__name')?.textContent).toBe('Kimi Computer Use');
+    expect(capabilityItems?.[1]?.querySelector('.plugin-capabilities__name')?.textContent).toBe('XYCode Computer Use');
     expect(capabilityItems?.[1]?.querySelector('.plugin-capabilities__description')?.textContent).toBe('Short GUI usage guide');
     const image = capabilityItems?.[0]?.querySelector<HTMLImageElement>('img');
     expect(image?.src).toBe('https://cdn.example.test/kimi-cu.png');
@@ -539,23 +539,23 @@ describe('PluginsPanel', () => {
 
   it('omits the MCP description and transport when a description is missing', async () => {
     rowData.push(row('kimi-cu', {
-      catalogEntry: entry('kimi-cu', 'Kimi Computer Use'),
+      catalogEntry: entry('kimi-cu', 'XYCode Computer Use'),
       installedPlugin: installed('kimi-cu', 'unknown'),
-      displayName: 'Kimi Computer Use',
+      displayName: 'XYCode Computer Use',
     }));
     await mountPanel();
     vi.mocked(plugins.loadPluginCapabilities).mockResolvedValue({
       skills: [],
       mcpServers: [{
         name: 'mac',
-        displayName: 'Kimi Computer Use',
+        displayName: 'XYCode Computer Use',
         runtimeName: 'plugin-kimi-cu:mac',
         enabled: true,
         transport: 'stdio',
       }],
     });
 
-    clickButton('Kimi Computer Use');
+    clickButton('XYCode Computer Use');
     await settle();
 
     const item = host.querySelector('.plugin-capabilities__item');
@@ -862,10 +862,10 @@ describe('PluginsPanel', () => {
     clickButton('安装自定义插件');
     await settle();
 
-    plugins.state.rowErrors.__custom__ = `Cannot install plugin from ${source}: No manifest at kimi.plugin.json or .kimi-plugin/plugin.json`;
+    plugins.state.rowErrors.__custom__ = `Cannot install plugin from ${source}: No manifest at xy-code.plugin.json or .kimi-plugin/plugin.json`;
     await nextTick();
     expect(document.body.querySelector('.pp-error')?.textContent).toBe(
-      `无法从 ${source} 安装插件：缺少插件声明文件。请在插件根目录添加 kimi.plugin.json，或添加 .kimi-plugin/plugin.json 后重试。`,
+      `无法从 ${source} 安装插件：缺少插件声明文件。请在插件根目录添加 xy-code.plugin.json，或添加 .kimi-plugin/plugin.json 后重试。`,
     );
 
     plugins.state.rowErrors.__custom__ = 'bad zip';
@@ -875,7 +875,7 @@ describe('PluginsPanel', () => {
 
   it('keeps the missing manifest error unchanged in English', async () => {
     const source = 'https://github.com/example/custom-plugin';
-    const error = `Cannot install plugin from ${source}: No manifest at kimi.plugin.json or .kimi-plugin/plugin.json`;
+    const error = `Cannot install plugin from ${source}: No manifest at xy-code.plugin.json or .kimi-plugin/plugin.json`;
     rowData.push(row('broken', {
       catalogEntry: entry('broken', 'Broken'),
       displayName: 'Broken',
@@ -890,12 +890,12 @@ describe('PluginsPanel', () => {
   it('keeps partial installed capabilities on toggle and remove without repair or steps', async () => {
     rowData.push(row('kimi-cu', {
       installId: 'kimi-cu',
-      catalogEntry: entry('kimi-cu', 'Kimi Computer Use', { capabilityId: 'kimi-cu' }),
+      catalogEntry: entry('kimi-cu', 'XYCode Computer Use', { capabilityId: 'kimi-cu' }),
       installedPlugin: installed('kimi-cu', 'marketplace'),
       capability: {
         id: 'kimi-cu',
         pluginId: 'kimi-cu',
-        displayName: 'Kimi Computer Use',
+        displayName: 'XYCode Computer Use',
         description: 'Computer control',
         supported: true,
         state: 'partial',
@@ -903,7 +903,7 @@ describe('PluginsPanel', () => {
         install: { running: false },
       },
       capabilityRequired: true,
-      displayName: 'Kimi Computer Use',
+      displayName: 'XYCode Computer Use',
     }));
     await mountPanel();
 
@@ -929,7 +929,7 @@ describe('PluginsPanel', () => {
   it('shows only the installing status while a capability install is running and restores actions after settlement', async () => {
     rowData.push(row('kimi-browser-extension', {
       installId: 'kimi-webbridge',
-      catalogEntry: entry('kimi-browser-extension', 'Kimi Browser Extension', {
+      catalogEntry: entry('kimi-browser-extension', 'XYCode Browser Extension', {
         capabilityId: 'kimi-webbridge',
         version: '1.11.3',
       }),
@@ -937,7 +937,7 @@ describe('PluginsPanel', () => {
       capability: {
         id: 'kimi-webbridge',
         pluginId: 'kimi-browser-extension',
-        displayName: 'Kimi Browser Extension',
+        displayName: 'XYCode Browser Extension',
         description: 'Browser control',
         supported: true,
         state: 'partial',
@@ -945,7 +945,7 @@ describe('PluginsPanel', () => {
         install: { running: true, step: 'daemon' },
       },
       capabilityRequired: true,
-      displayName: 'Kimi Browser Extension',
+      displayName: 'XYCode Browser Extension',
     }));
     await mountPanel();
 
@@ -955,7 +955,7 @@ describe('PluginsPanel', () => {
     expect(host.querySelector(`${rowActions} [role="switch"]`)).toBeNull();
     expect(host.querySelector(`${rowActions} [aria-label="More actions"]`)).toBeNull();
 
-    clickButton('Kimi Browser Extension');
+    clickButton('XYCode Browser Extension');
     await settle();
     const detailActions = '.plugin-details .plugin-actions';
     expect(host.querySelector(`${detailActions} .ui-button`)?.textContent).toContain('Installing');
@@ -1216,17 +1216,17 @@ describe('PluginsPanel', () => {
   it('omits the legacy inline extension hint on the list row and keeps the detail guide entry', async () => {
     rowData.push(
       row('kimi-browser-extension', {
-        catalogEntry: entry('kimi-browser-extension', 'Kimi Browser Extension', {
+        catalogEntry: entry('kimi-browser-extension', 'XYCode Browser Extension', {
           capabilityId: 'kimi-webbridge',
         }),
         installedPlugin: installed('kimi-browser-extension', 'marketplace'),
         installId: 'kimi-webbridge',
         capabilityRequired: true,
-        displayName: 'Kimi Browser Extension',
+        displayName: 'XYCode Browser Extension',
         capability: {
           id: 'kimi-webbridge',
           pluginId: 'kimi-browser-extension',
-          displayName: 'Kimi Browser Extension',
+          displayName: 'XYCode Browser Extension',
           description: 'Browser automation',
           supported: true,
           state: 'ready',
@@ -1245,7 +1245,7 @@ describe('PluginsPanel', () => {
     expect(host.textContent).not.toContain('One step left');
     expect(guideDialog()).toBeNull();
 
-    clickButton('Kimi Browser Extension');
+    clickButton('XYCode Browser Extension');
     await settle();
     const badge = host.querySelector<HTMLButtonElement>('.plugin-details__status-badge')!;
     expect(badge.textContent).toContain('Extension not connected');
@@ -1330,7 +1330,7 @@ describe('PluginsPanel', () => {
   it('uses update-specific copy when stopping WebBridge processes', async () => {
     rowData.push(row('kimi-browser-extension', {
       installId: 'kimi-webbridge',
-      catalogEntry: entry('kimi-browser-extension', 'Kimi Browser Extension', {
+      catalogEntry: entry('kimi-browser-extension', 'XYCode Browser Extension', {
         capabilityId: 'kimi-webbridge',
         version: '2.0.35',
       }),
@@ -1338,7 +1338,7 @@ describe('PluginsPanel', () => {
       capability: {
         id: 'kimi-webbridge',
         pluginId: 'kimi-browser-extension',
-        displayName: 'Kimi Browser Extension',
+        displayName: 'XYCode Browser Extension',
         description: 'Browser control',
         supported: true,
         state: 'ready',
@@ -1346,7 +1346,7 @@ describe('PluginsPanel', () => {
         install: { running: false },
       },
       capabilityRequired: true,
-      displayName: 'Kimi Browser Extension',
+      displayName: 'XYCode Browser Extension',
       updateAvailable: true,
     }));
     await mountPanel();
@@ -1359,7 +1359,7 @@ describe('PluginsPanel', () => {
 
     const dialog = document.querySelector('[role="dialog"]')!;
     expect(dialog.textContent).toContain('Stop processes and update');
-    expect(dialog.textContent).toContain('Kimi Browser Extension processes are still running');
+    expect(dialog.textContent).toContain('XYCode Browser Extension processes are still running');
     expect(dialog.textContent).toContain('ongoing browser tasks may be interrupted');
     expect(dialog.querySelector<HTMLButtonElement>('.confirm-dialog__confirm')!.textContent).toBe('Stop and update');
   });
@@ -1367,13 +1367,13 @@ describe('PluginsPanel', () => {
   it('uses installation copy when repairing WebBridge wiring without an update', async () => {
     rowData.push(row('kimi-browser-extension', {
       installId: 'kimi-webbridge',
-      catalogEntry: entry('kimi-browser-extension', 'Kimi Browser Extension', {
+      catalogEntry: entry('kimi-browser-extension', 'XYCode Browser Extension', {
         capabilityId: 'kimi-webbridge',
       }),
       capability: {
         id: 'kimi-webbridge',
         pluginId: 'kimi-browser-extension',
-        displayName: 'Kimi Browser Extension',
+        displayName: 'XYCode Browser Extension',
         description: 'Browser control',
         supported: true,
         state: 'ready',
@@ -1381,7 +1381,7 @@ describe('PluginsPanel', () => {
         install: { running: false },
       },
       capabilityRequired: true,
-      displayName: 'Kimi Browser Extension',
+      displayName: 'XYCode Browser Extension',
     }));
     await mountPanel();
     vi.mocked(plugins.installRow).mockImplementation(async (_row, options) => {
@@ -1854,14 +1854,14 @@ describe('PluginsPanel', () => {
     try {
       rowData.push(row('kimi-browser-extension', {
         installId: 'kimi-webbridge',
-        catalogEntry: entry('kimi-browser-extension', 'Kimi Browser Extension', {
+        catalogEntry: entry('kimi-browser-extension', 'XYCode Browser Extension', {
           capabilityId: 'kimi-webbridge',
           version: '1.11.3',
         }),
         capability: {
           id: 'kimi-webbridge',
           pluginId: 'kimi-browser-extension',
-          displayName: 'Kimi Browser Extension',
+          displayName: 'XYCode Browser Extension',
           description: 'Browser control',
           supported: true,
           state: 'not_installed',
@@ -1873,7 +1873,7 @@ describe('PluginsPanel', () => {
           install: { running: false },
         },
         capabilityRequired: true,
-        displayName: 'Kimi Browser Extension',
+        displayName: 'XYCode Browser Extension',
       }));
       await mountPanel();
       vi.mocked(plugins.installRow).mockImplementation(async () => {
@@ -1896,7 +1896,7 @@ describe('PluginsPanel', () => {
       const dialog = guideDialog();
       expect(dialog).not.toBeNull();
       expect(dialog?.querySelector('.ui-dialog__close')).toBeNull();
-      expect(dialog?.textContent).toContain('Select a browser, then install and enable the Kimi browser extension');
+      expect(dialog?.textContent).toContain('Select a browser, then install and enable the XYCode browser extension');
       expect(dialog?.querySelectorAll('.wb-guide__browser')).toHaveLength(2);
       expect(fakes.track).toHaveBeenCalledWith('webbridge_guide_show', {
         plugin_id: 'kimi-webbridge',
@@ -1935,7 +1935,7 @@ describe('PluginsPanel', () => {
   it('hides version labels in details, skips auto-guide on update, and clears the badge after Done detects connection', async () => {
     rowData.push(row('kimi-browser-extension', {
       installId: 'kimi-webbridge',
-      catalogEntry: entry('kimi-browser-extension', 'Kimi Browser Extension', {
+      catalogEntry: entry('kimi-browser-extension', 'XYCode Browser Extension', {
         capabilityId: 'kimi-webbridge',
         version: '1.11.4',
       }),
@@ -1943,7 +1943,7 @@ describe('PluginsPanel', () => {
       capability: {
         id: 'kimi-webbridge',
         pluginId: 'kimi-browser-extension',
-        displayName: 'Kimi Browser Extension',
+        displayName: 'XYCode Browser Extension',
         description: 'Browser control',
         supported: true,
         state: 'ready',
@@ -1955,12 +1955,12 @@ describe('PluginsPanel', () => {
         install: { running: false },
       },
       capabilityRequired: true,
-      displayName: 'Kimi Browser Extension',
+      displayName: 'XYCode Browser Extension',
       updateAvailable: true,
     }));
     await mountPanel();
     expect(host.querySelector('.plugin-row__version')?.textContent).toBe('1.11.3');
-    clickButton('Kimi Browser Extension');
+    clickButton('XYCode Browser Extension');
     await settle();
 
     const details = host.querySelector('.plugin-details')!;
@@ -2016,7 +2016,7 @@ describe('PluginsPanel', () => {
   it('hides the WebBridge badge while uninstalled, installing, or when the daemon is not running', async () => {
     rowData.push(row('kimi-browser-extension', {
       installId: 'kimi-webbridge',
-      catalogEntry: entry('kimi-browser-extension', 'Kimi Browser Extension', {
+      catalogEntry: entry('kimi-browser-extension', 'XYCode Browser Extension', {
         capabilityId: 'kimi-webbridge',
         version: '1.11.3',
       }),
@@ -2024,7 +2024,7 @@ describe('PluginsPanel', () => {
       capability: {
         id: 'kimi-webbridge',
         pluginId: 'kimi-browser-extension',
-        displayName: 'Kimi Browser Extension',
+        displayName: 'XYCode Browser Extension',
         description: 'Browser control',
         supported: true,
         state: 'partial',
@@ -2036,10 +2036,10 @@ describe('PluginsPanel', () => {
         install: { running: false },
       },
       capabilityRequired: true,
-      displayName: 'Kimi Browser Extension',
+      displayName: 'XYCode Browser Extension',
     }));
     await mountPanel();
-    clickButton('Kimi Browser Extension');
+    clickButton('XYCode Browser Extension');
     await settle();
     expect(host.querySelector('.plugin-details__status-badge')).toBeNull();
 
@@ -2055,12 +2055,12 @@ describe('PluginsPanel', () => {
       fakes.isMacosDesktop = true;
       rowData.push(row('kimi-cu', {
         installId: 'kimi-cu',
-        catalogEntry: entry('kimi-cu', 'Kimi Computer Use', { capabilityId: 'kimi-cu' }),
+        catalogEntry: entry('kimi-cu', 'XYCode Computer Use', { capabilityId: 'kimi-cu' }),
         installedPlugin: installed('kimi-cu', 'marketplace', { version: '0.5.4' }),
         capability: {
           id: 'kimi-cu',
           pluginId: 'kimi-cu',
-          displayName: 'Kimi Computer Use',
+          displayName: 'XYCode Computer Use',
           description: 'macOS GUI automation',
           supported: true,
           state: 'partial',
@@ -2075,14 +2075,14 @@ describe('PluginsPanel', () => {
           install: { running: false },
         },
         capabilityRequired: true,
-        displayName: 'Kimi Computer Use',
+        displayName: 'XYCode Computer Use',
       }));
       await mountPanel();
       vi.mocked(plugins.requestCapabilityPermissions).mockResolvedValue({
         failed: false,
         status: rowData[0]!.capability!,
       });
-      clickButton('Kimi Computer Use');
+      clickButton('XYCode Computer Use');
       await settle();
 
       const badge = host.querySelector<HTMLButtonElement>('.plugin-details__status-badge')!;
@@ -2133,12 +2133,12 @@ describe('PluginsPanel', () => {
     fakes.isMacosDesktop = true;
     rowData.push(row('kimi-cu', {
       installId: 'kimi-cu',
-      catalogEntry: entry('kimi-cu', 'Kimi Computer Use', { capabilityId: 'kimi-cu' }),
+      catalogEntry: entry('kimi-cu', 'XYCode Computer Use', { capabilityId: 'kimi-cu' }),
       installedPlugin: installed('kimi-cu', 'marketplace', { version: '0.5.4' }),
       capability: {
         id: 'kimi-cu',
         pluginId: 'kimi-cu',
-        displayName: 'Kimi Computer Use',
+        displayName: 'XYCode Computer Use',
         description: 'macOS GUI automation',
         supported: true,
         state: 'partial',
@@ -2153,11 +2153,11 @@ describe('PluginsPanel', () => {
         install: { running: false },
       },
       capabilityRequired: true,
-      displayName: 'Kimi Computer Use',
+      displayName: 'XYCode Computer Use',
     }));
     await mountPanel();
     vi.mocked(plugins.requestCapabilityPermissions).mockResolvedValue({ failed: true });
-    clickButton('Kimi Computer Use');
+    clickButton('XYCode Computer Use');
     await settle();
     const heroBefore = host.querySelector('.plugin-details__hero')!.textContent;
 
@@ -2175,7 +2175,7 @@ describe('PluginsPanel', () => {
       mode: 'replace',
       variant: 'danger',
       title: 'Couldn\'t open permission settings',
-      message: 'Make sure KimiCU is installed, then try again',
+      message: 'Make sure XYCodeCU is installed, then try again',
       duration: 5_000,
     }, undefined);
     expect(fakes.track).not.toHaveBeenCalledWith('cu_permission_result', expect.anything());
@@ -2185,12 +2185,12 @@ describe('PluginsPanel', () => {
     fakes.isMacosDesktop = true;
     rowData.push(row('kimi-cu', {
       installId: 'kimi-cu',
-      catalogEntry: entry('kimi-cu', 'Kimi Computer Use', { capabilityId: 'kimi-cu' }),
+      catalogEntry: entry('kimi-cu', 'XYCode Computer Use', { capabilityId: 'kimi-cu' }),
       installedPlugin: installed('kimi-cu', 'marketplace', { version: '0.5.4' }),
       capability: {
         id: 'kimi-cu',
         pluginId: 'kimi-cu',
-        displayName: 'Kimi Computer Use',
+        displayName: 'XYCode Computer Use',
         description: 'macOS GUI automation',
         supported: true,
         state: 'partial',
@@ -2205,11 +2205,11 @@ describe('PluginsPanel', () => {
         install: { running: false },
       },
       capabilityRequired: true,
-      displayName: 'Kimi Computer Use',
+      displayName: 'XYCode Computer Use',
     }));
     await mountPanel('zh');
     vi.mocked(plugins.requestCapabilityPermissions).mockResolvedValue({ failed: true });
-    clickButton('Kimi Computer Use');
+    clickButton('XYCode Computer Use');
     await settle();
 
     host.querySelector<HTMLButtonElement>('.plugin-details__status-badge')!.click();
@@ -2220,7 +2220,7 @@ describe('PluginsPanel', () => {
       mode: 'replace',
       variant: 'danger',
       title: '无法打开权限设置',
-      message: '请确认已安装 KimiCU 后重试',
+      message: '请确认已安装 XYCodeCU 后重试',
       duration: 5_000,
     }, undefined);
   });
@@ -2231,12 +2231,12 @@ describe('PluginsPanel', () => {
       fakes.isMacosDesktop = true;
       rowData.push(row('kimi-cu', {
         installId: 'kimi-cu',
-        catalogEntry: entry('kimi-cu', 'Kimi Computer Use', { capabilityId: 'kimi-cu' }),
+        catalogEntry: entry('kimi-cu', 'XYCode Computer Use', { capabilityId: 'kimi-cu' }),
         installedPlugin: installed('kimi-cu', 'marketplace', { version: '0.5.4' }),
         capability: {
           id: 'kimi-cu',
           pluginId: 'kimi-cu',
-          displayName: 'Kimi Computer Use',
+          displayName: 'XYCode Computer Use',
           description: 'macOS GUI automation',
           supported: true,
           state: 'partial',
@@ -2251,12 +2251,12 @@ describe('PluginsPanel', () => {
           install: { running: false },
         },
         capabilityRequired: true,
-        displayName: 'Kimi Computer Use',
+        displayName: 'XYCode Computer Use',
       }));
       await mountPanel();
       vi.mocked(plugins.requestCapabilityPermissions).mockReturnValue(new Promise(() => {}));
       vi.mocked(plugins.refreshCapability).mockImplementation(async () => rowData[0]!.capability!);
-      clickButton('Kimi Computer Use');
+      clickButton('XYCode Computer Use');
       await settle();
 
       host.querySelector<HTMLButtonElement>('.plugin-details__status-badge')!.click();
@@ -2287,12 +2287,12 @@ describe('PluginsPanel', () => {
       fakes.isMacosDesktop = true;
       rowData.push(row('kimi-cu', {
         installId: 'kimi-cu',
-        catalogEntry: entry('kimi-cu', 'Kimi Computer Use', { capabilityId: 'kimi-cu' }),
+        catalogEntry: entry('kimi-cu', 'XYCode Computer Use', { capabilityId: 'kimi-cu' }),
         installedPlugin: installed('kimi-cu', 'marketplace', { version: '0.5.4' }),
         capability: {
           id: 'kimi-cu',
           pluginId: 'kimi-cu',
-          displayName: 'Kimi Computer Use',
+          displayName: 'XYCode Computer Use',
           description: 'macOS GUI automation',
           supported: true,
           state: 'partial',
@@ -2307,7 +2307,7 @@ describe('PluginsPanel', () => {
           install: { running: false },
         },
         capabilityRequired: true,
-        displayName: 'Kimi Computer Use',
+        displayName: 'XYCode Computer Use',
       }));
       await mountPanel();
       let grantedByUser = false;
@@ -2332,7 +2332,7 @@ describe('PluginsPanel', () => {
         }
         return rowData[0]!.capability!;
       });
-      clickButton('Kimi Computer Use');
+      clickButton('XYCode Computer Use');
       await settle();
 
       host.querySelector<HTMLButtonElement>('.plugin-details__status-badge')!.click();
@@ -2366,11 +2366,11 @@ describe('PluginsPanel', () => {
     fakes.isMacosDesktop = true;
     rowData.push(row('kimi-cu', {
       installId: 'kimi-cu',
-      catalogEntry: entry('kimi-cu', 'Kimi Computer Use', { capabilityId: 'kimi-cu' }),
+      catalogEntry: entry('kimi-cu', 'XYCode Computer Use', { capabilityId: 'kimi-cu' }),
       capability: {
         id: 'kimi-cu',
         pluginId: 'kimi-cu',
-        displayName: 'Kimi Computer Use',
+        displayName: 'XYCode Computer Use',
         description: 'macOS GUI automation',
         supported: true,
         state: 'not_installed',
@@ -2378,10 +2378,10 @@ describe('PluginsPanel', () => {
         install: { running: false },
       },
       capabilityRequired: true,
-      displayName: 'Kimi Computer Use',
+      displayName: 'XYCode Computer Use',
     }));
     await mountPanel();
-    clickButton('Kimi Computer Use');
+    clickButton('XYCode Computer Use');
     await settle();
     expect(host.querySelector('.plugin-details__status-badge')).toBeNull();
     host.querySelector<HTMLButtonElement>('.plugin-details__header [aria-label="Back"]')!.click();
@@ -2415,7 +2415,7 @@ describe('PluginsPanel', () => {
     fakes.isMacosDesktop = false;
     rowData[0]!.capability!.pluginId = 'kimi-cu-win';
     await settle();
-    clickButton('Kimi Computer Use');
+    clickButton('XYCode Computer Use');
     await settle();
     expect(host.querySelector('.plugin-details__status-badge')).toBeNull();
     expect(host.querySelector('.plugin-details__status-waiting')).toBeNull();

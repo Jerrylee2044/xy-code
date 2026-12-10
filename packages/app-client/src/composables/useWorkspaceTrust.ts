@@ -1,5 +1,5 @@
 import { computed, getCurrentScope, onScopeDispose, ref, watch } from 'vue';
-import { useKimiWebClient } from '../client/useKimiWebClient';
+import { useXYCodeWebClient } from '../client/useXYCodeWebClient';
 
 const rejectedIds = ref<string[]>([]);
 const trustGateOpen = ref(false);
@@ -7,7 +7,7 @@ const busyByWorkspaceId = ref<Record<string, boolean>>({});
 let sharedWatchInstalled = false;
 
 export function useWorkspaceTrust() {
-  const client = useKimiWebClient();
+  const client = useXYCodeWebClient();
 
   if (!sharedWatchInstalled) {
     sharedWatchInstalled = true;

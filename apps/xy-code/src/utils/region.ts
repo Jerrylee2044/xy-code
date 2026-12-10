@@ -1,38 +1,38 @@
 import {
   loadRuntimeConfigSafe,
   resolveConfigPath,
-  resolveKimiHome,
+  resolveXYCodeHome,
 } from '@xy-code/xy-code-sdk/lite';
 import {
-  createKimiRegionResolver,
+  createXYCodeRegionResolver,
   XY_CODE_OAUTH_KEY,
   KIMI_REGION_PROFILES,
   resolveXYCodeRuntimeAuth,
-  type KimiRegion,
-  type ManagedKimiRuntimeAuth,
-  type KimiRegionAuthRead,
-  type KimiRegionProfile,
-  type KimiRegionResolution,
-  type KimiRegionResolver,
+  type XYCodeRegion,
+  type ManagedXYCodeRuntimeAuth,
+  type XYCodeRegionAuthRead,
+  type XYCodeRegionProfile,
+  type XYCodeRegionResolution,
+  type XYCodeRegionResolver,
 } from '@xy-code/xy-code-oauth';
 
 const MANAGED_XY_CODE_PROVIDER_KEY = 'managed:xy-code';
 
 export const XY_CODE_GLOBAL_PLATFORM_VALUE = 'xy-code-global';
 
-export interface PersistedKimiOAuthRef {
+export interface PersistedXYCodeOAuthRef {
   readonly key: string;
   readonly oauthHost?: string;
 }
 
-export function persistedKimiOAuthRef(): PersistedKimiOAuthRef | undefined {
+export function persistedXYCodeOAuthRef(): PersistedXYCodeOAuthRef | undefined {
   const result = loadRuntimeConfigSafe(resolveConfigPath({}));
   const oauth = result.config.providers?.[MANAGED_XY_CODE_PROVIDER_KEY]?.oauth;
   if (oauth === undefined) return undefined;
   return { key: oauth.key, oauthHost: oauth.oauthHost };
 }
 
-export function currentKimiManagedRuntimeAuth(): ManagedKimiRuntimeAuth {
+export function currentXYCodeManagedRuntimeAuth(): ManagedXYCodeRuntimeAuth {
   const config = loadRuntimeConfigSafe(resolveConfigPath({})).config;
   const provider = config.providers?.[MANAGED_XY_CODE_PROVIDER_KEY];
   return resolveXYCodeRuntimeAuth({
@@ -41,7 +41,7 @@ export function currentKimiManagedRuntimeAuth(): ManagedKimiRuntimeAuth {
   });
 }
 
-function readAuth(): KimiRegionAuthRead {
+function readAuth(): XYCodeRegionAuthRead {
   try {
     const result = loadRuntimeConfigSafe(resolveConfigPath({}));
     if (result.fileError !== undefined) return { status: 'unreadable' };
@@ -52,11 +52,11 @@ function readAuth(): KimiRegionAuthRead {
   }
 }
 
-let resolver: KimiRegionResolver | undefined;
+let resolver: XYCodeRegionResolver | undefined;
 
-function regionResolver(): KimiRegionResolver {
-  resolver ??= createKimiRegionResolver({
-    homeDir: resolveKimiHome(),
+function regionResolver(): XYCodeRegionResolver {
+  resolver ??= createXYCodeRegionResolver({
+    homeDir: resolveXYCodeHome(),
     readAuth,
     authFilePath: resolveConfigPath({}),
     readMarker: process.env['XY_CODE_REGION_MARKER'] !== 'off',
@@ -64,35 +64,35 @@ function regionResolver(): KimiRegionResolver {
   return resolver;
 }
 
-export function regionForBareLogin(ref: PersistedKimiOAuthRef | undefined): KimiRegion | undefined {
-  if (ref === undefined) return currentKimiRegion();
+export function regionForBareLogin(ref: PersistedXYCodeOAuthRef | undefined): XYCodeRegion | undefined {
+  if (ref === undefined) return currentXYCodeRegion();
   return ref.key === XY_CODE_OAUTH_KEY ? 'mainland-cn' : undefined;
 }
 
-export function currentKimiRegionResolution(): KimiRegionResolution {
+export function currentXYCodeRegionResolution(): XYCodeRegionResolution {
   return regionResolver().current();
 }
 
-export function resolveKimiRegionFresh(): KimiRegionResolution {
+export function resolveXYCodeRegionFresh(): XYCodeRegionResolution {
   return regionResolver().refresh();
 }
 
-export function currentKimiRegion(): KimiRegion {
-  return currentKimiRegionResolution().region;
+export function currentXYCodeRegion(): XYCodeRegion {
+  return currentXYCodeRegionResolution().region;
 }
 
-export function currentKimiProfile(): KimiRegionProfile {
-  return KIMI_REGION_PROFILES[currentKimiRegion()];
+export function currentXYCodeProfile(): XYCodeRegionProfile {
+  return KIMI_REGION_PROFILES[currentXYCodeRegion()];
 }
 
-export function freshKimiProfile(): KimiRegionProfile {
-  return KIMI_REGION_PROFILES[resolveKimiRegionFresh().region];
+export function freshXYCodeProfile(): XYCodeRegionProfile {
+  return KIMI_REGION_PROFILES[resolveXYCodeRegionFresh().region];
 }
 
-export function refreshKimiRegion(): KimiRegion {
-  return resolveKimiRegionFresh().region;
+export function refreshXYCodeRegion(): XYCodeRegion {
+  return resolveXYCodeRegionFresh().region;
 }
 
-export function resetKimiRegionCache(): void {
+export function resetXYCodeRegionCache(): void {
   resolver = undefined;
 }

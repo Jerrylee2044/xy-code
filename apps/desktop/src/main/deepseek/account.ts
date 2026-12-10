@@ -22,7 +22,7 @@ function homeDirFromEnv(name: string, fallback: string): string {
   return value !== undefined && value.length > 0 ? value : join(homedir(), fallback);
 }
 
-function kimiConfigPath(): string {
+function xyCodeConfigPath(): string {
   return join(homeDirFromEnv('XY_CODE_HOME', '.xy-code'), 'config.toml');
 }
 
@@ -138,15 +138,15 @@ function withoutAccountSections(text: string): string {
 }
 
 export async function getDeepSeekAccountStatus(): Promise<DeepSeekAccountStatus> {
-  const config = (await readText(kimiConfigPath())) ?? '';
+  const config = (await readText(xyCodeConfigPath())) ?? '';
   const configured = TOKEN_LINE.exec(config)?.[1]?.trim() ?? '';
   const dshToken = await readDshAccountToken();
   return { connected: configured.length > 0, dshSignedIn: dshToken !== null };
 }
 
 export async function writeDeepSeekAccountToken(token: string): Promise<void> {
-  const current = (await readText(kimiConfigPath())) ?? '';
-  await writeText(kimiConfigPath(), withAccountToken(current, token));
+  const current = (await readText(xyCodeConfigPath())) ?? '';
+  await writeText(xyCodeConfigPath(), withAccountToken(current, token));
 }
 
 export async function connectDeepSeekAccount(): Promise<DeepSeekAccountActionResult> {
@@ -154,9 +154,9 @@ export async function connectDeepSeekAccount(): Promise<DeepSeekAccountActionRes
   if (token === null) {
     return { ok: false, reason: 'dsh-signed-out', status: await getDeepSeekAccountStatus() };
   }
-  const current = (await readText(kimiConfigPath())) ?? '';
+  const current = (await readText(xyCodeConfigPath())) ?? '';
   try {
-    await writeText(kimiConfigPath(), withAccountToken(current, token));
+    await writeText(xyCodeConfigPath(), withAccountToken(current, token));
   } catch {
     return { ok: false, reason: 'write-failed', status: await getDeepSeekAccountStatus() };
   }
@@ -164,12 +164,12 @@ export async function connectDeepSeekAccount(): Promise<DeepSeekAccountActionRes
 }
 
 export async function disconnectDeepSeekAccount(): Promise<DeepSeekAccountActionResult> {
-  const current = await readText(kimiConfigPath());
+  const current = await readText(xyCodeConfigPath());
   if (current === null) {
     return { ok: false, reason: 'read-failed', status: await getDeepSeekAccountStatus() };
   }
   try {
-    await writeText(kimiConfigPath(), withoutAccountSections(current));
+    await writeText(xyCodeConfigPath(), withoutAccountSections(current));
   } catch {
     return { ok: false, reason: 'write-failed', status: await getDeepSeekAccountStatus() };
   }
@@ -236,7 +236,7 @@ async function fetchPlatform(
 }
 
 export async function getDeepSeekAccountDetails(version: string): Promise<DeepSeekAccountDetails | null> {
-  const config = (await readText(kimiConfigPath())) ?? '';
+  const config = (await readText(xyCodeConfigPath())) ?? '';
   const token = TOKEN_LINE.exec(config)?.[1]?.trim() ?? '';
   if (token.length === 0) return null;
   const [profileRaw, summaryRaw] = await Promise.all([
@@ -330,7 +330,7 @@ export async function getDeepSeekUsage(
   range: DeepSeekUsageRange,
   version: string,
 ): Promise<DeepSeekUsage | null> {
-  const config = (await readText(kimiConfigPath())) ?? '';
+  const config = (await readText(xyCodeConfigPath())) ?? '';
   const token = TOKEN_LINE.exec(config)?.[1]?.trim() ?? '';
   if (token.length === 0) return null;
   const window = usageWindow(range);

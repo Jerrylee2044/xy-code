@@ -8,7 +8,7 @@ setCustomComponents('kimi-markdown', { image: MarkdownImage });
 
 <script setup lang="ts">
 import { computed, inject, nextTick, onBeforeUnmount, onMounted, provide, reactive, ref, shallowRef, watch } from 'vue';
-import { useKimiI18n } from '@xy-code/app-i18n';
+import { useXYCodeI18n } from '@xy-code/app-i18n';
 import { MarkdownRender, enableKatex, enableMermaid, languageMap } from 'markstream-vue';
 import { ensureMarkdownWorkers } from './lib/markdownWorkers';
 import { useIsDark } from '@xy-code/app-core/composables';
@@ -64,7 +64,7 @@ enableMermaid();
 
 ensureMarkdownWorkers();
 
-const { t } = useKimiI18n();
+const { t } = useXYCodeI18n();
 
 const injectedResolveImage = inject(ResolveImageKey, undefined);
 const resolveImageFn = computed(() => {

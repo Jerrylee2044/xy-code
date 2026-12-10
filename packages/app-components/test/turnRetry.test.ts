@@ -31,7 +31,7 @@ vi.mock('@xy-code/app-composer/transcript', async () => {
 vi.mock('@xy-code/app-client/client', async () => {
   const vue = await import('vue');
   return {
-    useKimiWebClient: () => ({
+    useXYCodeWebClient: () => ({
       experimentalFlags: vue.ref({}),
       activeSessionId: vue.ref(null),
       resolveImageUrl: (src: string) => src,
@@ -43,7 +43,7 @@ vi.mock('@xy-code/app-client/client', async () => {
   };
 });
 
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { SessionRatingKey, type SessionRatingBinding } from '@xy-code/app-client/contracts';
 import type { ChatTurn } from '@xy-code/app-core/client/types';
 import ChatPane from '../src/chat/ChatPane.vue';
@@ -76,7 +76,7 @@ function mount(turnRetry: ChatTurnRetry | null, locale: 'zh' | 'en' = 'zh', work
       return () => h(ChatPane, props as never);
     },
   });
-  app.use(createKimiI18n({ locale }));
+  app.use(createXYCodeI18n({ locale }));
   app.mount(host);
 }
 

@@ -8,7 +8,7 @@
 
 - [#5333](https://github.com/Jerrylee2044/xy-code/pull/5333) [`a731006`](https://github.com/Jerrylee2044/xy-code/commit/a731006e0204ffb2aafd5eb5b4f24996fbaaa3d8) Thanks [@wbxl2000](https://github.com/wbxl2000)! - Replace single-tier experimental flag defaults with per-surface `experimental` / `beta` / `ga` stages, profile-isolated `[experimental.cli]` / `[experimental.desktop]` config buckets, effect-timing metadata, `getExperimentalBetaState()`, and one-time `KIMI_CODE_EXPERIMENTAL_FLAG=1` startup migration for `tower`; `WaitFor` is no longer enabled by default unless configured via `[experimental.cli] wait_for = true` or `KIMI_CODE_EXPERIMENTAL_WAIT_FOR=1`.
 
-- [#5562](https://github.com/Jerrylee2044/xy-code/pull/5562) [`f3beb18`](https://github.com/Jerrylee2044/xy-code/commit/f3beb188c18664088d223e33b1d5c13e48954546) Thanks [@Grapedge](https://github.com/Grapedge)! - Add workspace listing, profile lookup, and silent workspace switching for Kimi Code OAuth accounts.
+- [#5562](https://github.com/Jerrylee2044/xy-code/pull/5562) [`f3beb18`](https://github.com/Jerrylee2044/xy-code/commit/f3beb188c18664088d223e33b1d5c13e48954546) Thanks [@Grapedge](https://github.com/Grapedge)! - Add workspace listing, profile lookup, and silent workspace switching for XYCode Code OAuth accounts.
 
 - [#5617](https://github.com/Jerrylee2044/xy-code/pull/5617) [`5f7f90a`](https://github.com/Jerrylee2044/xy-code/commit/5f7f90a98fe2e5d9ce21f1eabcb96699f26c7b93) Thanks [@RealKai42](https://github.com/RealKai42)! - Resume replay records gain a `turn_ended` variant with the turn id, the end reason and the error of a failed turn, in full replay and in replay limited by `replayTurnLimit`. The replay record type now takes every record that resume passes through unchanged from the engine's definition, so the declared type matches what resume returns; only `message` and `config_updated` keep SDK-specific shapes. Code that handles every replay record type needs a case for `turn_ended`.
 
@@ -104,7 +104,7 @@
 
 ### Minor Changes
 
-- [#3453](https://github.com/Jerrylee2044/xy-code/pull/3453) [`411572e`](https://github.com/Jerrylee2044/xy-code/commit/411572e166edee8581ba9c5a7f1bbf6c8b405606) Thanks [@Grapedge](https://github.com/Grapedge)! - Add `suggestFiles(workDir, { query, limit })` to `KimiHarness`: session-less fuzzy file suggestions from the agent-core-v2 workspace fs service, `undefined` on the v1 engine.
+- [#3453](https://github.com/Jerrylee2044/xy-code/pull/3453) [`411572e`](https://github.com/Jerrylee2044/xy-code/commit/411572e166edee8581ba9c5a7f1bbf6c8b405606) Thanks [@Grapedge](https://github.com/Grapedge)! - Add `suggestFiles(workDir, { query, limit })` to `XYCodeHarness`: session-less fuzzy file suggestions from the agent-core-v2 workspace fs service, `undefined` on the v1 engine.
 
 ## 0.19.2
 
@@ -284,7 +284,7 @@
 
 - [#838](https://github.com/Jerrylee2044/xy-code/pull/838) [`843a731`](https://github.com/Jerrylee2044/xy-code/commit/843a731097fc18b2e41ab0405b5fbcb6149ba55c) - Show the underlying connection error when OAuth token refresh fails after internal retries, instead of prompting for login. Token refresh failures are no longer re-retried at the agent loop level.
 
-- [#625](https://github.com/Jerrylee2044/xy-code/pull/625) [`9a8fea5`](https://github.com/Jerrylee2044/xy-code/commit/9a8fea5c85177cd887896108c05ba9e174f28250) - Add host-side config helpers `loadRuntimeConfigSafe` and `resolveConfigPath` for inspecting config without spinning up a full KimiCore.
+- [#625](https://github.com/Jerrylee2044/xy-code/pull/625) [`9a8fea5`](https://github.com/Jerrylee2044/xy-code/commit/9a8fea5c85177cd887896108c05ba9e174f28250) - Add host-side config helpers `loadRuntimeConfigSafe` and `resolveConfigPath` for inspecting config without spinning up a full XYCodeCore.
 
 ## 0.9.3
 
@@ -326,7 +326,7 @@
 
 - [#383](https://github.com/Jerrylee2044/xy-code/pull/383) [`15d71b5`](https://github.com/Jerrylee2044/xy-code/commit/15d71b5130d949c35d9dc2641e807e08d72dce48) - Add /reload to reload the current session and apply updated config files, plus /reload-tui to reload only TUI preferences.
 
-- [#431](https://github.com/Jerrylee2044/xy-code/pull/431) [`6a4e4c7`](https://github.com/Jerrylee2044/xy-code/commit/6a4e4c75d4bf6db3fefbb5c115d7a7c324bcae16) - Add a doctor command for validating Kimi Code configuration files.
+- [#431](https://github.com/Jerrylee2044/xy-code/pull/431) [`6a4e4c7`](https://github.com/Jerrylee2044/xy-code/commit/6a4e4c75d4bf6db3fefbb5c115d7a7c324bcae16) - Add a doctor command for validating XYCode Code configuration files.
 
 ### Patch Changes
 
@@ -346,15 +346,15 @@
 
 ### Minor Changes
 
-- [#270](https://github.com/Jerrylee2044/xy-code/pull/270) [`ac37d74`](https://github.com/Jerrylee2044/xy-code/commit/ac37d7448458fdb73fbe00e35856dcf44a13f734) - Add experimental goal mode for longer tasks that need more than one turn. Turn it on with `KIMI_CODE_EXPERIMENTAL_GOAL_COMMAND=1` before you start Kimi.
+- [#270](https://github.com/Jerrylee2044/xy-code/pull/270) [`ac37d74`](https://github.com/Jerrylee2044/xy-code/commit/ac37d7448458fdb73fbe00e35856dcf44a13f734) - Add experimental goal mode for longer tasks that need more than one turn. Turn it on with `KIMI_CODE_EXPERIMENTAL_GOAL_COMMAND=1` before you start XYCode.
 
-  Use `/goal <objective>` in the TUI when you want Kimi to keep working on one task across turns. For example:
+  Use `/goal <objective>` in the TUI when you want XYCode to keep working on one task across turns. For example:
 
   ```text
   /goal Fix the failing checkout test
   ```
 
-  Kimi shows the goal in the TUI and keeps progress visible while it works. Use `/goal status`, `/goal pause`, `/goal resume`, `/goal cancel`, and `/goal replace <objective>` to manage the goal. This feature is still experimental. Try it and tell us what would make it more useful.
+  XYCode shows the goal in the TUI and keeps progress visible while it works. Use `/goal status`, `/goal pause`, `/goal resume`, `/goal cancel`, and `/goal replace <objective>` to manage the goal. This feature is still experimental. Try it and tell us what would make it more useful.
 
 - [#315](https://github.com/Jerrylee2044/xy-code/pull/315) [`191059d`](https://github.com/Jerrylee2044/xy-code/commit/191059d40049d3bfd07661ac03bb961eac1407f7) - Add background structured questions so agents can continue while waiting for user answers.
 
@@ -378,7 +378,7 @@
 
 ### Patch Changes
 
-- [#221](https://github.com/Jerrylee2044/xy-code/pull/221) [`bab2da7`](https://github.com/Jerrylee2044/xy-code/commit/bab2da7b1c785d6deba25decb1411f8f5a70de8c) - Restrict plugin trust badges to Kimi-hosted plugin CDN URL patterns.
+- [#221](https://github.com/Jerrylee2044/xy-code/pull/221) [`bab2da7`](https://github.com/Jerrylee2044/xy-code/commit/bab2da7b1c785d6deba25decb1411f8f5a70de8c) - Restrict plugin trust badges to XYCode-hosted plugin CDN URL patterns.
 
 ## 0.3.0
 

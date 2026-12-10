@@ -3,7 +3,7 @@ import { createApp, defineComponent, h, nextTick, reactive, ref, type App } from
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import type { Session, WorkspaceGroup as WorkspaceGroupView } from '@xy-code/app-core/client/types';
 import { loadCollapsedWorkspaces, loadSidebarViewMode, saveCollapsedWorkspaces, saveSidebarViewMode } from '@xy-code/app-core/lib';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { IconResolverKey } from '@xy-code/app-ui';
 
 const fakes = vi.hoisted(() => ({
@@ -35,7 +35,7 @@ vi.mock('@xy-code/app-client/stores', () => ({
 
 vi.mock('@xy-code/app-client/client', () => ({
   SESSIONS_EXPAND_BATCH: 20,
-  useKimiWebClient: () => fakes.client,
+  useXYCodeWebClient: () => fakes.client,
 }));
 
 import SessionListPanel from '../src/sidebar/SessionListPanel.vue';
@@ -109,7 +109,7 @@ function installTestPlugins(instance: App): App {
       render: () => h('svg', { 'data-icon': name }),
     }),
   );
-  instance.use(createKimiI18n({ locale: 'en' }));
+  instance.use(createXYCodeI18n({ locale: 'en' }));
   return instance;
 }
 
@@ -181,7 +181,7 @@ describe('SessionListPanel re-render scope', () => {
     fakes.views.workspaceGroups = [group(0)];
     fakes.views.unpinnedWorkspaceGroups = fakes.views.workspaceGroups;
     app = createApp(SessionListPanel, { statusTab: 'open', canEditWorkspace: true, workspaceHoverEnabled: true });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
     await nextTick();
     const name = headerOf('ws-0').querySelector('.gh-name');
@@ -235,7 +235,7 @@ describe('SessionListPanel re-render scope', () => {
       canEditWorkspace: true,
       onCreateInWorkspace: createInWorkspace,
     });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
     await nextTick();
 
@@ -337,7 +337,7 @@ describe('SessionListPanel re-render scope', () => {
     fakes.workspaces.pinnedWorkspaceIds = ['ws-0'];
     const updateStatusTab = vi.fn();
     app = createApp(SessionListPanel, { statusTab: 'done', 'onUpdate:statusTab': updateStatusTab });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     const panel = app.mount(host) as unknown as { locateSession: (id: string) => void };
 
     panel.locateSession('s-0-0');

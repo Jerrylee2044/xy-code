@@ -5,22 +5,22 @@ import { join } from 'node:path';
 
 import type { DeviceHeaders } from './types';
 
-export interface KimiHostIdentity {
+export interface XYCodeHostIdentity {
   readonly productName: string;
   readonly version: string;
   readonly platform: string;
   readonly userAgentSuffix?: string | undefined;
 }
 
-export interface KimiIdentityOptions extends KimiHostIdentity {
+export interface XYCodeIdentityOptions extends XYCodeHostIdentity {
   readonly homeDir: string;
 }
 
-export interface CreateKimiDeviceIdOptions {
+export interface CreateXYCodeDeviceIdOptions {
   readonly onFirstLaunch?: ((id: string) => void) | undefined;
 }
 
-export function readKimiDeviceId(homeDir: string): string | null {
+export function readXYCodeDeviceId(homeDir: string): string | null {
   const deviceIdPath = join(homeDir, 'device_id');
   if (!existsSync(deviceIdPath)) return null;
   try {
@@ -31,11 +31,11 @@ export function readKimiDeviceId(homeDir: string): string | null {
   }
 }
 
-export function createKimiDeviceId(
+export function createXYCodeDeviceId(
   homeDir: string,
-  options: CreateKimiDeviceIdOptions = {},
+  options: CreateXYCodeDeviceIdOptions = {},
 ): string {
-  const existing = readKimiDeviceId(homeDir);
+  const existing = readXYCodeDeviceId(homeDir);
   if (existing !== null) return existing;
 
   const id = randomUUID();
@@ -51,28 +51,28 @@ export function createKimiDeviceId(
   return id;
 }
 
-export function createKimiDeviceHeaders(options: {
+export function createXYCodeDeviceHeaders(options: {
   readonly homeDir: string;
   readonly version: string;
   readonly platform: string;
 }): DeviceHeaders {
   return {
-    'X-Msh-Platform': requiredAsciiHeader(options.platform, 'Kimi identity platform'),
-    'X-Msh-Version': requiredAsciiHeader(options.version, 'Kimi identity version'),
+    'X-Msh-Platform': requiredAsciiHeader(options.platform, 'XYCode identity platform'),
+    'X-Msh-Version': requiredAsciiHeader(options.version, 'XYCode identity version'),
     'X-Msh-Device-Name': asciiHeader(hostname()),
     'X-Msh-Device-Model': asciiHeader(deviceModel()),
     'X-Msh-Os-Version': asciiHeader(release()),
-    'X-Msh-Device-Id': createKimiDeviceId(options.homeDir),
+    'X-Msh-Device-Id': createXYCodeDeviceId(options.homeDir),
   };
 }
 
-export function createKimiUserAgent(options: {
+export function createXYCodeUserAgent(options: {
   readonly productName: string;
   readonly version: string;
   readonly userAgentSuffix?: string | undefined;
 }): string {
-  const product = requiredAsciiHeader(options.productName, 'Kimi identity product');
-  const version = requiredAsciiHeader(options.version, 'Kimi identity version');
+  const product = requiredAsciiHeader(options.productName, 'XYCode identity product');
+  const version = requiredAsciiHeader(options.version, 'XYCode identity version');
   const suffix =
     options.userAgentSuffix === undefined ? undefined : asciiHeader(options.userAgentSuffix, '');
   return suffix === undefined || suffix.length === 0
@@ -81,15 +81,15 @@ export function createKimiUserAgent(options: {
 }
 
 export function replaceUserAgentProduct(userAgent: string, product: string): string {
-  const cleaned = requiredAsciiHeader(product, 'Kimi identity product');
+  const cleaned = requiredAsciiHeader(product, 'XYCode identity product');
   const separator = userAgent.indexOf('/');
   return separator < 0 ? cleaned : `${cleaned}${userAgent.slice(separator)}`;
 }
 
-export function createKimiDefaultHeaders(options: KimiIdentityOptions): Record<string, string> {
+export function createXYCodeDefaultHeaders(options: XYCodeIdentityOptions): Record<string, string> {
   return {
-    'User-Agent': createKimiUserAgent(options),
-    ...createKimiDeviceHeaders({
+    'User-Agent': createXYCodeUserAgent(options),
+    ...createXYCodeDeviceHeaders({
       homeDir: options.homeDir,
       version: options.version,
       platform: options.platform,
@@ -115,12 +115,12 @@ export function parseXYCodeCustomHeaders(
   return headers;
 }
 
-export function assertKimiHostIdentity(identity: KimiHostIdentity | undefined): KimiHostIdentity {
+export function assertXYCodeHostIdentity(identity: XYCodeHostIdentity | undefined): XYCodeHostIdentity {
   if (identity === undefined) {
-    throw new Error('Kimi host identity is required. Pass the host product name and version.');
+    throw new Error('XYCode host identity is required. Pass the host product name and version.');
   }
-  requiredAsciiHeader(identity.productName, 'Kimi identity product');
-  requiredAsciiHeader(identity.version, 'Kimi identity version');
+  requiredAsciiHeader(identity.productName, 'XYCode identity product');
+  requiredAsciiHeader(identity.version, 'XYCode identity version');
   return identity;
 }
 

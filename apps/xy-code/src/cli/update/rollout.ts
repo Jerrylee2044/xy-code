@@ -2,8 +2,8 @@ import { createHash, randomUUID } from 'node:crypto';
 import { appendFile, mkdir, stat, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 
-import { readKimiDeviceId } from '@xy-code/xy-code-oauth';
-import { resolveKimiHome } from '@xy-code/xy-code-sdk/lite';
+import { readXYCodeDeviceId } from '@xy-code/xy-code-oauth';
+import { resolveXYCodeHome } from '@xy-code/xy-code-sdk/lite';
 
 import { getUpdateRolloutLogFile } from '#/utils/paths';
 
@@ -122,7 +122,7 @@ export async function appendRolloutDecisionLog(
 }
 
 export function resolveUpdateDeviceId(): string {
-  return readKimiDeviceId(resolveKimiHome()) ?? randomUUID();
+  return readXYCodeDeviceId(resolveXYCodeHome()) ?? randomUUID();
 }
 
 export function isRolloutBypassedByExperimentalEnv(

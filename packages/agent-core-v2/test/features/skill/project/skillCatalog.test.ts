@@ -1324,7 +1324,7 @@ describe('WorkspaceSkillCatalogService', () => {
     const managedRoot = join(homeDir, 'plugins', 'managed', 'demo');
     await mkdir(join(managedRoot, 'skills', 'demo-skill'), { recursive: true });
     await writeFile(
-      join(managedRoot, 'kimi.plugin.json'),
+      join(managedRoot, 'xy-code.plugin.json'),
       JSON.stringify({ name: 'demo', skills: './skills/' }),
       'utf8',
     );

@@ -209,7 +209,7 @@ describe('WorktreeService', () => {
     rmSync(root, { recursive: true, force: true });
   });
 
-  function kimiDir(): string {
+  function xyCodeDir(): string {
     return join(realpathSync(root), 'home', 'worktrees', encodeWorkDirKey(realRepo));
   }
 
@@ -224,7 +224,7 @@ describe('WorktreeService', () => {
 
       const created = await service.create({ cwd: repo, name: 'fix-login' }, { onEvent: (event) => events.push(event) });
 
-      const path = join(kimiDir(), 'fix-login');
+      const path = join(xyCodeDir(), 'fix-login');
       expect(created.worktree).toEqual({
         path: slashPathOf(path),
         name: 'fix-login',
@@ -292,7 +292,7 @@ describe('WorktreeService', () => {
     it('accepts the name of the branch checked out in the main checkout', async () => {
       const created = await create({ name: 'main' });
 
-      expect(created.worktree.path).toBe(slashPathOf(join(kimiDir(), 'main')));
+      expect(created.worktree.path).toBe(slashPathOf(join(xyCodeDir(), 'main')));
       expect(git(repo, 'symbolic-ref', '--short', 'HEAD')).toBe('main');
     });
 
@@ -564,7 +564,7 @@ describe('WorktreeService', () => {
       expect(error.code).toBe('worktree.git_failed');
       expect(error.details?.['stderr']).toContain('hook refused');
       expect(outputs.join('')).toContain('hook refused');
-      expect(existsSync(join(kimiDir(), 'broken'))).toBe(false);
+      expect(existsSync(join(xyCodeDir(), 'broken'))).toBe(false);
       expect(registeredPaths(repo)).toEqual([slashPathOf(realRepo)]);
       expect(branches(repo)).toEqual(['main']);
     });
@@ -680,7 +680,7 @@ describe('WorktreeService', () => {
 
       expect(error.code).toBe('worktree.git_failed');
       expect(branches(repo)).toEqual(['main', 'taken']);
-      expect(existsSync(join(kimiDir(), 'reuse'))).toBe(false);
+      expect(existsSync(join(xyCodeDir(), 'reuse'))).toBe(false);
     });
 
     it.skipIf(isWindows)('kills a running git on cancel and leaves nothing behind', async () => {
@@ -704,7 +704,7 @@ describe('WorktreeService', () => {
 
       expect(error.code).toBe('worktree.cancelled');
       expect(Date.now() - started).toBeLessThan(15_000);
-      expect(existsSync(join(kimiDir(), 'cancelled'))).toBe(false);
+      expect(existsSync(join(xyCodeDir(), 'cancelled'))).toBe(false);
       expect(registeredPaths(repo)).toEqual([slashPathOf(realRepo)]);
       expect(branches(repo)).toEqual(['main']);
     });
@@ -717,7 +717,7 @@ describe('WorktreeService', () => {
       const error = await failure(create({ name: 'broken', branch: 'broken-branch' }));
 
       expect(error.code).toBe('worktree.git_failed');
-      expect(existsSync(join(kimiDir(), 'broken'))).toBe(false);
+      expect(existsSync(join(xyCodeDir(), 'broken'))).toBe(false);
       expect(registeredPaths(repo)).toEqual([realRepo]);
       expect(branches(repo)).toEqual(['main']);
     });
@@ -738,7 +738,7 @@ describe('WorktreeService', () => {
       );
 
       expect(error.code).toBe('worktree.cancelled');
-      expect(existsSync(join(kimiDir(), 'late'))).toBe(false);
+      expect(existsSync(join(xyCodeDir(), 'late'))).toBe(false);
       expect(registeredPaths(repo)).toEqual([slashPathOf(realRepo)]);
     });
 
@@ -754,7 +754,7 @@ describe('WorktreeService', () => {
   });
 
   describe('list', () => {
-    it('lists managed Kimi worktrees before external linked worktrees, sorted by name, and marks missing ones', async () => {
+    it('lists managed XYCode worktrees before external linked worktrees, sorted by name, and marks missing ones', async () => {
       const beta = await create({ name: 'beta' });
       const alpha = await create({ name: 'alpha', branch: 'alpha-branch' });
       const external = join(root, 'aaa-user-worktree');
@@ -809,10 +809,10 @@ describe('WorktreeService', () => {
 
       const created = await create({ name: 'shared-name' });
       expect(created.worktree.managed).toBe(true);
-      expect(created.worktree.path).toBe(slashPathOf(join(kimiDir(), 'shared-name')));
+      expect(created.worktree.path).toBe(slashPathOf(join(xyCodeDir(), 'shared-name')));
     });
 
-    it('lists the same worktrees from inside a Kimi worktree', async () => {
+    it('lists the same worktrees from inside a XYCode worktree', async () => {
       const created = await create({ name: 'inside' });
 
       const listing = await service.list(created.worktree.path);
@@ -827,7 +827,7 @@ describe('WorktreeService', () => {
       symlinkSync(repo, link);
       const created = await service.create({ cwd: link, name: 'via-link' });
 
-      expect(created.worktree.path).toBe(join(kimiDir(), 'via-link'));
+      expect(created.worktree.path).toBe(join(xyCodeDir(), 'via-link'));
       expect(await service.list(link)).toEqual(await service.list(repo));
     });
 
@@ -877,7 +877,7 @@ describe('WorktreeService', () => {
       });
     });
 
-    it('recognizes Kimi worktrees and user-made linked worktrees', async () => {
+    it('recognizes XYCode worktrees and user-made linked worktrees', async () => {
       commitFile(repo, 'packages/foo/index.ts', 'export {};\n');
       const created = await create({ name: 'resolved' });
       const userWorktree = join(root, 'user-worktree');
@@ -920,7 +920,7 @@ describe('WorktreeService', () => {
   });
 
   describe('locate', () => {
-    it('identifies a Kimi worktree along with its project root', async () => {
+    it('identifies a XYCode worktree along with its project root', async () => {
       commitFile(repo, 'packages/foo/index.ts', 'export {};\n');
       const created = await create({ name: 'located' });
       mkdirSync(join(created.worktree.path, 'scratch'));
@@ -948,7 +948,7 @@ describe('WorktreeService', () => {
       });
     });
 
-    it('omits worktree metadata outside Kimi worktrees', async () => {
+    it('omits worktree metadata outside XYCode worktrees', async () => {
       const plain = join(root, 'plain');
       mkdirSync(plain);
 
@@ -1205,7 +1205,7 @@ describe('WorktreeService', () => {
       const created = await create({ name: 'held-folder', branch: 'held-folder-branch' });
       const wt = created.worktree.path;
       writeFileSync(join(wt, 'notes.md'), 'uncommitted\n');
-      const parent = kimiDir();
+      const parent = xyCodeDir();
       chmodSync(parent, 0o555);
       onTestFinished(() => {
         if (existsSync(parent)) chmodSync(parent, 0o755);
@@ -1315,7 +1315,7 @@ describe('WorktreeService', () => {
       const otherWorktree = join(root, 'other-worktree');
       git(otherRepo, 'worktree', 'add', '-q', '--detach', otherWorktree, 'HEAD');
 
-      for (const path of [otherWorktree, repo, join(kimiDir(), 'never-created')]) {
+      for (const path of [otherWorktree, repo, join(xyCodeDir(), 'never-created')]) {
         const error = await failure(service.inspectRemoval({ repoRoot: realRepo, path, deleteBranch: false }));
         expect(error.code).toBe('worktree.not_found');
       }
@@ -1427,7 +1427,7 @@ describe('WorktreeService', () => {
     await create({ name: 'two' });
 
     expect(readdirSync(join(home, 'worktrees'))).toEqual([encodeWorkDirKey(realRepo)]);
-    expect(readdirSync(kimiDir()).toSorted()).toEqual(['one', 'two']);
+    expect(readdirSync(xyCodeDir()).toSorted()).toEqual(['one', 'two']);
   });
 
   describe('sessions in the worktree', () => {
@@ -1737,7 +1737,7 @@ describe('WorktreeService', () => {
       );
       expect(error.code).toBe('worktree.cancelled');
       expect(branches(repo)).toEqual(['main']);
-      expect(existsSync(join(kimiDir(), 'raced'))).toBe(false);
+      expect(existsSync(join(xyCodeDir(), 'raced'))).toBe(false);
     });
   });
 });

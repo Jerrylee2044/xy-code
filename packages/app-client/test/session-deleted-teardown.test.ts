@@ -3,13 +3,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type {
   AppSession,
   AppSessionSnapshot,
-  KimiEventConnection,
-  KimiEventHandlers,
-  KimiWebApi,
+  XYCodeEventConnection,
+  XYCodeEventHandlers,
+  XYCodeWebApi,
 } from '@xy-code/app-core/api';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 
 function listedOf(s: AppSession): AppSession {
   return { ...s, lastPrompt: s.lastPrompt ?? 'prompt' };
@@ -18,13 +18,13 @@ function listedOf(s: AppSession): AppSession {
 const clientApiMock: Record<string, unknown> = {};
 
 beforeEach(() => {
-  initClientApi(createFakeKimiWebApi(clientApiMock as never));
-  setKimiClientDeps({ t: (key) => key });
+  initClientApi(createFakeXYCodeWebApi(clientApiMock as never));
+  setXYCodeClientDeps({ t: (key) => key });
 });
 
 afterEach(() => {
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
 });
 
 const sessionId = 'session-1';
@@ -72,23 +72,23 @@ const initialSnapshot: AppSessionSnapshot = {
   pendingQuestions: [],
 };
 
-describe('useKimiWebClient — remote sessionDeleted teardown', () => {
+describe('useXYCodeWebClient — remote sessionDeleted teardown', () => {
   it('cleans session state and lists after a sessionDeleted event', async () => {
     vi.resetModules();
     const { initClientApi: initFreshClientApi } = await import('../src/client/api');
-    initFreshClientApi(createFakeKimiWebApi(clientApiMock as never));
+    initFreshClientApi(createFakeXYCodeWebApi(clientApiMock as never));
     vi.stubGlobal('WebSocket', class {});
 
-    let handlers: KimiEventHandlers | undefined;
-    const unsubscribeConversationMock: KimiEventConnection['unsubscribeConversation'] = vi.fn();
-    const connection: KimiEventConnection = {
+    let handlers: XYCodeEventHandlers | undefined;
+    const unsubscribeConversationMock: XYCodeEventConnection['unsubscribeConversation'] = vi.fn();
+    const connection: XYCodeEventConnection = {
       subscribeConversation: vi.fn(),
       unsubscribeConversation: unsubscribeConversationMock,
       health: () => ({ connected: true, open: true, stale: false }),
       reconnect: vi.fn(),
       close: vi.fn(),
     };
-    const api: Partial<KimiWebApi> = {
+    const api: Partial<XYCodeWebApi> = {
       getAuth: vi.fn(async () => ({ modelsReady: true, providersCount: 1, managedProvider: null })),
       getHealth: vi.fn(async () => ({ status: 'ok', uptimeSec: 1 })),
       getMeta: vi.fn(async () => ({
@@ -145,8 +145,8 @@ describe('useKimiWebClient — remote sessionDeleted teardown', () => {
     Object.assign(clientApiMock, api);
 
     try {
-      const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
-      const client = useKimiWebClient();
+      const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
+      const client = useXYCodeWebClient();
       await client.load();
       expect(handlers).toBeDefined();
 

@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import { mkdir, readdir, readFile, realpath, rename, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { bashPathOf, createTestHome, slashPathOf, until, writeKimiConfig, type TestHome } from '@xy-code/testkit/fixtures';
+import { bashPathOf, createTestHome, slashPathOf, until, writeXYCodeConfig, type TestHome } from '@xy-code/testkit/fixtures';
 import { KapProcess, type KapSocket, type KapTurn } from '@xy-code/testkit/kap';
 import { bash, fakeModelConfig, held, say, type FakeModel } from '@xy-code/testkit/model';
 import { modelFixtures, type ModelFixtures } from '@xy-code/testkit/vitest';
@@ -28,7 +28,7 @@ async function subscribe(server: KapProcess, sessionId: string): Promise<KapSock
 async function continueAndRecover(corpus: ReleasedCorpus, home: TestHome, model: FakeModel): Promise<void> {
   const { writer, sessionId: id } = corpus.manifest;
   await installCorpus(corpus, home);
-  await writeKimiConfig(home.dataDir, fakeModelConfig(model, { type: 'openai' }));
+  await writeXYCodeConfig(home.dataDir, fakeModelConfig(model, { type: 'openai' }));
   const first = await startServer(home);
   let history: readonly KapTurn[];
   try {
@@ -97,7 +97,7 @@ interface RepositoryLayout {
 }
 
 async function writeConfig(home: TestHome, model: FakeModel): Promise<void> {
-  await writeKimiConfig(home.dataDir, { ...fakeModelConfig(model, { type: 'openai' }), defaultPermissionMode: 'yolo' });
+  await writeXYCodeConfig(home.dataDir, { ...fakeModelConfig(model, { type: 'openai' }), defaultPermissionMode: 'yolo' });
 }
 
 async function editProjects(home: TestHome, edit: (projects: ProjectsFile) => void): Promise<void> {

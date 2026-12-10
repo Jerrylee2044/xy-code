@@ -15,7 +15,7 @@ const catalog = [
 ];
 
 describe('orderedModelProviders', () => {
-  it('keeps first-appearance order and pins the Kimi subscription provider first', () => {
+  it('keeps first-appearance order and pins the XYCode subscription provider first', () => {
     expect(orderedModelProviders(catalog)).toEqual(['managed:xy-code', 'openai', 'anthropic']);
     expect(orderedModelProviders(catalog.filter((m) => m.provider !== 'managed:xy-code'))).toEqual(['openai', 'anthropic']);
     expect(orderedModelProviders([])).toEqual([]);

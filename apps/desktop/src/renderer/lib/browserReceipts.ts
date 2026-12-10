@@ -7,7 +7,7 @@ interface BrowserReceiptBridge {
 }
 
 export function getBrowserReceiptBridge(): BrowserReceiptBridge | null {
-  const bridge = (window as { kimiDesktop?: Partial<BrowserReceiptBridge> }).kimiDesktop;
+  const bridge = (window as { xyCodeDesktop?: Partial<BrowserReceiptBridge> }).xyCodeDesktop;
   return typeof bridge?.browserReadReceipt === 'function' && typeof bridge.browserDeleteReceipts === 'function' && typeof bridge.browserCopyReceipts === 'function'
     ? bridge as BrowserReceiptBridge
     : null;

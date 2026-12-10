@@ -128,7 +128,7 @@ export class PluginService extends Service implements IPluginService {
     this.client = pluginClientForIdentity(bootstrap.clientIdentity.platform);
     this.platform = bootstrap.platform;
     this.manager = new PluginManager({
-      kimiHomeDir: this.homeDir,
+      xyCodeHomeDir: this.homeDir,
       client: this.client,
       platform: this.platform,
       availability: this.availability,
@@ -294,7 +294,7 @@ export class PluginService extends Service implements IPluginService {
           throw new Error2(
             PluginErrors.codes.PLUGIN_LOAD_FAILED,
             `Failed to reload plugins: ${this.loadError.message}`,
-            { cause: this.loadError, details: { kimiHomeDir: this.homeDir } },
+            { cause: this.loadError, details: { xyCodeHomeDir: this.homeDir } },
           );
         }
       }),
@@ -440,7 +440,7 @@ export class PluginService extends Service implements IPluginService {
       return pluginServers;
     }
     const managedEnv = await this.managedXYCodeEnvForPlugins();
-    return withManagedKimiPluginEnv(pluginServers, managedEnv);
+    return withManagedXYCodePluginEnv(pluginServers, managedEnv);
   }
 
   mcpServerEntries(): Promise<readonly PluginMcpServerEntry[]> {
@@ -454,7 +454,7 @@ export class PluginService extends Service implements IPluginService {
         return entries;
       }
       const managedEnv = await this.managedXYCodeEnvForPlugins();
-      return withManagedKimiPluginEnvOnEntries(entries, managedEnv);
+      return withManagedXYCodePluginEnvOnEntries(entries, managedEnv);
     });
   }
 
@@ -536,7 +536,7 @@ export class PluginService extends Service implements IPluginService {
       PluginErrors.codes.PLUGIN_LOAD_FAILED,
       `Plugin state failed to load: ${this.loadError.message}. ` +
         `Fix the file at ${this.homeDir}/plugins/installed.json and run /plugins reload.`,
-      { cause: this.loadError, details: { kimiHomeDir: this.homeDir } },
+      { cause: this.loadError, details: { xyCodeHomeDir: this.homeDir } },
     );
   }
 
@@ -579,7 +579,7 @@ function hostIdentityEnvForPlugins(bootstrap: IBootstrapService): Record<string,
   return env;
 }
 
-function withManagedKimiPluginEnv(
+function withManagedXYCodePluginEnv(
   pluginServers: Record<string, McpServerConfig>,
   managedEnv: Record<string, string>,
 ): Record<string, McpServerConfig> {
@@ -592,7 +592,7 @@ function withManagedKimiPluginEnv(
   return out;
 }
 
-function withManagedKimiPluginEnvOnEntries(
+function withManagedXYCodePluginEnvOnEntries(
   entries: readonly PluginMcpServerEntry[],
   managedEnv: Record<string, string>,
 ): readonly PluginMcpServerEntry[] {

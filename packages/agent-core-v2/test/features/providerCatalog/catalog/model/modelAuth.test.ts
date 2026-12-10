@@ -177,9 +177,9 @@ describe('effectiveModelConfig', () => {
     expect(inferred.defaultEffort).toBe('high');
     expect(inferred.capabilities).toContain('thinking');
 
-    const kimiRouted = effectiveModelConfig({ model: 'kimi-k2', protocol: 'anthropic' }, 'kimi');
-    expect(kimiRouted.supportEfforts).toBeUndefined();
-    expect(kimiRouted.capabilities).toBeUndefined();
+    const xyCodeRouted = effectiveModelConfig({ model: 'kimi-k2', protocol: 'anthropic' }, 'kimi');
+    expect(xyCodeRouted.supportEfforts).toBeUndefined();
+    expect(xyCodeRouted.capabilities).toBeUndefined();
 
     const bedrockRouted = effectiveModelConfig(
       { model: 'global.anthropic.claude-sonnet-4-5' },

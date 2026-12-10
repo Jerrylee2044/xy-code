@@ -322,7 +322,7 @@ it('compiles identical sub-schemas and patterns once without changing their chec
 
 it('rejects missing control leases and malformed control pushes in the built bridges', () => {
   const main = execute('preload');
-  const bridge = main.exposed.get('kimiDesktop')!;
+  const bridge = main.exposed.get('xyCodeDesktop')!;
   const state = { turnId: null, panelVisible: false, activeTabId: null, controlledTabId: 'tab-1', controlledLeaseId: 'lease-1', tabs: [{ tabId: 'tab-1', browserId: 'browser-1' }] };
   bridge['browserAutomationUiRespond']!({ requestId: 1, ok: true, state });
   bridge['browserAutomationUiRespond']!({ requestId: 2, ok: true, state: { ...state, controlledLeaseId: undefined } });
@@ -339,7 +339,7 @@ it('rejects missing control leases and malformed control pushes in the built bri
   expect(onRequest).toHaveBeenCalledExactlyOnceWith(request);
   const control = execute('browser-control-preload');
   const pointer = vi.fn();
-  control.exposed.get('kimiBrowserControl')!['onPointer']!(pointer);
+  control.exposed.get('xyCodeBrowserControl')!['onPointer']!(pointer);
   const payload = { browserId: 'browser-1', revision: 1, kind: 'move', x: 10, y: 20 };
   control.listeners.get('kimi:browser-control-pointer')!({}, payload);
   control.listeners.get('kimi:browser-control-pointer')!({}, { ...payload, x: NaN });
@@ -348,7 +348,7 @@ it('rejects missing control leases and malformed control pushes in the built bri
 
 it('keeps overlay normalization and rejects invalid geometry in the built bridge', () => {
   const overlay = execute('browser-overlay-preload');
-  const bridge = overlay.exposed.get('kimiBrowserOverlay')!;
+  const bridge = overlay.exposed.get('xyCodeBrowserOverlay')!;
   bridge['rendered']!({ requestId: 1, width: 200.2, height: 100.1, ignored: true });
   bridge['rendered']!({ requestId: 1, width: -1, height: 100 });
   bridge['submitForm']!({ requestId: 2, action: 'confirm', value: '', checked: false, ignored: true });

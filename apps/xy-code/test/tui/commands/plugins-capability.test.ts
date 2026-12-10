@@ -8,7 +8,7 @@ import {
   type InstallPluginInput,
   type PluginSummary,
 } from '@xy-code/xy-code-sdk/lite';
-import { startKimiServices } from '@xy-code/testkit/services';
+import { startXYCodeServices } from '@xy-code/testkit/services';
 import { resetCapabilitiesCache, setCapabilities, type Component } from '@xy-code/pi-tui';
 
 import { __pluginsCommandInternals } from '#/tui/commands/plugins';
@@ -228,7 +228,7 @@ describe('plugins command capability surface', () => {
 
   it('refreshes plugin slash commands after marketplace availability reloads', async () => {
     const home = await mkdtemp(join(tmpdir(), 'plugins-command-marketplace-'));
-    const services = await startKimiServices();
+    const services = await startXYCodeServices();
     try {
       const { host, reloadPlugins, refreshPluginCommands } = fakeHost({});
       const setInstalled = vi.fn();
@@ -404,7 +404,7 @@ describe('plugins command capability surface', () => {
       fakePanel().panel,
       {
         id: 'kimi-browser-extension',
-        displayName: 'Kimi Browser Extension',
+        displayName: 'XYCode Browser Extension',
         version: '3.0.0',
         sha256sum: 'b'.repeat(64),
         source: 'https://code.kimi.com/xy-code/plugins/official/alternate/kimi-browser-extension.zip',
@@ -501,7 +501,7 @@ describe('plugins command capability surface', () => {
     await withInstantCapabilityPoll(() => installCapabilityFromPanel(
       idle.host,
       fakePanel().panel,
-      { id: 'kimi-cu', displayName: 'Kimi Computer Use', source: 'capability:kimi-cu' } as never,
+      { id: 'kimi-cu', displayName: 'XYCode Computer Use', source: 'capability:kimi-cu' } as never,
       'kimi-cu',
     ));
     expect(idle.installCapability).toHaveBeenCalledWith('kimi-cu');
@@ -528,7 +528,7 @@ describe('plugins command capability surface', () => {
         const installing = installCapabilityFromPanel(
           pending.host,
           panel.panel,
-          { id: 'kimi-cu-win', displayName: 'Kimi Computer Use', source: 'capability:kimi-cu' } as never,
+          { id: 'kimi-cu-win', displayName: 'XYCode Computer Use', source: 'capability:kimi-cu' } as never,
           'kimi-cu',
         );
         await vi.advanceTimersByTimeAsync(700);
@@ -549,18 +549,18 @@ describe('plugins command capability surface', () => {
         expect(panel.lines.at(-1)).toBeUndefined();
         if (action === 'cancel' || action === 'escape') {
           expect(pending.installCapability).toHaveBeenCalledTimes(1);
-          expect(pending.statuses).toContain('Install cancelled: Kimi Computer Use.');
+          expect(pending.statuses).toContain('Install cancelled: XYCode Computer Use.');
         } else {
           expect(pending.installCapability).toHaveBeenCalledTimes(2);
           expect(pending.installCapability).toHaveBeenLastCalledWith('kimi-cu', { stopRunningProcesses: true });
           expect(pending.mountEditorReplacement).toHaveBeenLastCalledWith(panel.panel);
           if (action === 'retry-error') {
-            expect(pending.statuses).toContain('Failed to install Kimi Computer Use: Access denied');
+            expect(pending.statuses).toContain('Failed to install XYCode Computer Use: Access denied');
           } else if (action === 'still-blocked') {
             expect(pending.statuses.some((status) => status.includes('Processes are still running'))).toBe(true);
-            expect(pending.statuses).not.toContain('Kimi Computer Use is installed.');
+            expect(pending.statuses).not.toContain('XYCode Computer Use is installed.');
           } else {
-            expect(pending.statuses).toContain('Kimi Computer Use is installed.');
+            expect(pending.statuses).toContain('XYCode Computer Use is installed.');
           }
         }
       } finally {
@@ -585,7 +585,7 @@ describe('plugins command capability surface', () => {
     await withInstantCapabilityPoll(() => installCapabilityFromPanel(
       host,
       fakePanel().panel,
-      { id: 'kimi-cu', displayName: 'Kimi Computer Use', source: 'capability:kimi-cu' } as never,
+      { id: 'kimi-cu', displayName: 'XYCode Computer Use', source: 'capability:kimi-cu' } as never,
       'kimi-cu',
     ));
 
@@ -603,13 +603,13 @@ describe('plugins command capability surface', () => {
       fakePanel().panel,
       {
         id: 'kimi-browser-extension',
-        displayName: 'Kimi Browser Extension',
+        displayName: 'XYCode Browser Extension',
         source: 'https://example.test/kimi-browser-extension.zip',
       } as never,
       'kimi-webbridge',
     ));
 
-    expect(notices).toContainEqual({ title: 'Kimi Browser Extension is installed.', detail: undefined });
+    expect(notices).toContainEqual({ title: 'XYCode Browser Extension is installed.', detail: undefined });
     expect(statuses).not.toContain('Run /new or /reload to apply plugin changes.');
     const rendered = transcriptEntries.flatMap((entry) => entry.render(100)).join('\n');
     expect(rendered).toContain(
@@ -631,7 +631,7 @@ describe('plugins command capability surface', () => {
       fakePanel().panel,
       {
         id: 'kimi-webbridge',
-        displayName: 'Kimi Browser Extension',
+        displayName: 'XYCode Browser Extension',
         source: 'capability:kimi-webbridge',
       } as never,
       'kimi-webbridge',
@@ -653,16 +653,16 @@ describe('plugins command capability surface', () => {
       fakePanel().panel,
       {
         id: 'kimi-webbridge',
-        displayName: 'Kimi Browser Extension',
+        displayName: 'XYCode Browser Extension',
         source: 'capability:kimi-webbridge',
       } as never,
       'kimi-webbridge',
     ));
 
     const lines = visibleLines(transcriptEntries, 180);
-    const installed = lines.findIndex((line) => line.includes('Kimi Browser Extension is installed.'));
+    const installed = lines.findIndex((line) => line.includes('XYCode Browser Extension is installed.'));
     const intro = lines.findIndex((line) =>
-      line.includes('Two steps left to use Kimi Browser Extension:'),
+      line.includes('Two steps left to use XYCode Browser Extension:'),
     );
     const firstStep = lines.findIndex((line) =>
       line.includes('Install the browser extension'),
@@ -690,12 +690,12 @@ describe('plugins command capability surface', () => {
     await withInstantCapabilityPoll(() => installCapabilityFromPanel(
       host,
       fakePanel().panel,
-      { id: 'kimi-cu', displayName: 'Kimi Computer Use', source: 'capability:kimi-cu' } as never,
+      { id: 'kimi-cu', displayName: 'XYCode Computer Use', source: 'capability:kimi-cu' } as never,
       'kimi-cu',
     ));
 
     expect(statuses).toContain(
-      'Kimi Computer Use installation failed: Authenticode signature is not valid',
+      'XYCode Computer Use installation failed: Authenticode signature is not valid',
     );
     expect(statuses).toContain('Fix the reported error, then install again from /plugins.');
   });
@@ -718,7 +718,7 @@ describe('plugins command capability surface', () => {
       fakePanel().panel,
       {
         id: 'kimi-cu-win',
-        displayName: 'Kimi Computer Use for Windows',
+        displayName: 'XYCode Computer Use for Windows',
         source: 'https://example.test/kimi-cu-win.zip',
       } as never,
       'kimi-cu',

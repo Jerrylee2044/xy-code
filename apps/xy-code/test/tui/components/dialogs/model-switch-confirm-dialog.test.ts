@@ -21,8 +21,8 @@ function renderDialog(
   const onSelect = vi.fn();
   const onCancel = vi.fn();
   const dialog = new ModelSwitchConfirmDialogComponent({
-    fromModel: 'Kimi K2.5',
-    toModel: 'Kimi K2 Turbo',
+    fromModel: 'XYCode K2.5',
+    toModel: 'XYCode K2 Turbo',
     sessionType,
     hint,
     warning,
@@ -39,7 +39,7 @@ afterEach(() => {
 describe('ModelSwitchConfirmDialogComponent', () => {
   it('renders the title, model suffix, hint, and keyboard hint', () => {
     const { lines } = renderDialog();
-    expect(lines.some((l) => l.includes('Switch model?') && l.includes('Kimi K2.5 → Kimi K2 Turbo'))).toBe(true);
+    expect(lines.some((l) => l.includes('Switch model?') && l.includes('XYCode K2.5 → XYCode K2 Turbo'))).toBe(true);
     expect(lines.some((l) => l.includes(DEFAULT_HINT))).toBe(true);
     const titleIdx = lines.findIndex((l) => l.includes('Switch model'));
     expect(lines[titleIdx + 1]).toContain('↑↓ navigate');
@@ -155,8 +155,8 @@ describe('ModelSwitchConfirmDialogComponent', () => {
 
   it('omits the body when neither hint nor warning is provided', () => {
     const dialog = new ModelSwitchConfirmDialogComponent({
-      fromModel: 'Kimi K2.5',
-      toModel: 'Kimi K2 Turbo',
+      fromModel: 'XYCode K2.5',
+      toModel: 'XYCode K2 Turbo',
       sessionType: 'new',
       hint: undefined,
       warning: undefined,
@@ -184,8 +184,8 @@ describe('ModelSwitchConfirmDialogComponent', () => {
     vi.spyOn(Date, 'now').mockImplementation(() => now);
     const onSelect = vi.fn();
     const dialog = new ModelSwitchConfirmDialogComponent({
-      fromModel: 'Kimi K2.5',
-      toModel: 'Kimi K2 Turbo',
+      fromModel: 'XYCode K2.5',
+      toModel: 'XYCode K2 Turbo',
       sessionType: 'old',
       hint: DEFAULT_HINT,
       onSelect,

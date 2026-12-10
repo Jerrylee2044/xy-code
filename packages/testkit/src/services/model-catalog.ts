@@ -2,7 +2,7 @@ import { createFetchTransport } from '#/model/fetch-transport';
 import { serveHttp, type HttpEndpoint } from '#/model/http-transport';
 import type { PlaybackSink } from '#/model/playback';
 import type { IncomingRequest } from '#/model/transport';
-import { isServiceFailure, respond, type ServiceFailure } from '#/services/kimi-services';
+import { isServiceFailure, respond, type ServiceFailure } from '#/services/xy-code-services';
 import { RequestLog } from '#/services/request-log';
 
 const VIRTUAL_ORIGIN = 'http://model-catalog.testkit.invalid';

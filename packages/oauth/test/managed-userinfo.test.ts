@@ -269,7 +269,7 @@ describe('fetchManagedUserInfo', () => {
     expect(result.kind).toBe('error');
     if (result.kind !== 'error') return;
     expect(result.status).toBe(404);
-    expect(result.message).toBe('Profile endpoint not available. Try Kimi For Coding.');
+    expect(result.message).toBe('Profile endpoint not available. Try XYCode For Coding.');
   });
 
   it('treats a payload without user_id as malformed', async () => {

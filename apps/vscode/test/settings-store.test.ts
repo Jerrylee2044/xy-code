@@ -192,15 +192,15 @@ describe("Webview model metadata", () => {
     expect(fallback?.id).toBe("openai/vision");
   });
 
-  it("does not require Kimi login when the default model uses a custom provider", () => {
+  it("does not require XYCode login when the default model uses a custom provider", () => {
     expect(requiresManagedProviderLogin([
       { id: "local/model", name: "Local", provider: "local", capabilities: [] },
     ], "local/model", false)).toBe(false);
   });
 
-  it("requires Kimi login when the default model uses the managed provider", () => {
+  it("requires XYCode login when the default model uses the managed provider", () => {
     expect(requiresManagedProviderLogin([
-      { id: "kimi/model", name: "Kimi", provider: "managed:xy-code", capabilities: [] },
+      { id: "kimi/model", name: "XYCode", provider: "managed:xy-code", capabilities: [] },
     ], "kimi/model", false)).toBe(true);
   });
 });
@@ -241,7 +241,7 @@ describe("Webview model catalog refresh", () => {
     const nextModels = [
       {
         id: "kimi-for-coding",
-        name: "Kimi For Coding",
+        name: "XYCode For Coding",
         provider: "managed:xy-code",
         capabilities: ["thinking"],
         support_efforts: ["low", "medium", "high"],
@@ -365,7 +365,7 @@ describe("Webview thinking mode parity with the TUI", () => {
     expect(getModelThinkingMode({ ...base, capabilities: ["always_thinking"] })).toBe("always");
     expect(getModelThinkingMode({ ...base, capabilities: ["thinking"] })).toBe("switch");
     expect(getModelThinkingMode({ ...base, adaptive_thinking: true })).toBe("switch");
-    expect(getModelThinkingMode({ ...base, name: "Kimi Thinking Pro" })).toBe("none");
+    expect(getModelThinkingMode({ ...base, name: "XYCode Thinking Pro" })).toBe("none");
     expect(getModelThinkingMode(base)).toBe("none");
   });
 });

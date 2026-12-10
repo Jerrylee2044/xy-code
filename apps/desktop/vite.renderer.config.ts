@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
-import { kimiRendererViteConfig } from '@xy-code/vite-preset';
+import { xyCodeRendererViteConfig } from '@xy-code/vite-preset';
 
 const root = fileURLToPath(new URL('./src/renderer', import.meta.url));
 const outDir = fileURLToPath(new URL('./desktop-dist', import.meta.url));
@@ -14,7 +14,7 @@ const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 
   version: string;
 };
 
-const preset = kimiRendererViteConfig({
+const preset = xyCodeRendererViteConfig({
   root,
   iconsDir,
   defines: {

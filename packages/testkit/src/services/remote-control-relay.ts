@@ -8,7 +8,7 @@ import { TestkitError } from '#/errors';
 import { headersOf, readBody } from '#/model/http-transport';
 import { HoldGate, type HoldHandle } from '#/services/hold';
 import { RequestLog, unusedReplies } from '#/services/request-log';
-import type { ServiceFailure } from '#/services/kimi-services';
+import type { ServiceFailure } from '#/services/xy-code-services';
 
 const BEARER_PROTOCOL_PREFIX = 'xy-code.bearer.';
 const SESSION_COOKIE = 'rc_session';

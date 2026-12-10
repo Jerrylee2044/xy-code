@@ -1,5 +1,5 @@
 import * as vscode from "vscode";
-import { isKimiError } from "@xy-code/xy-code-sdk";
+import { isXYCodeError } from "@xy-code/xy-code-sdk";
 
 import { Events, Methods } from "../../shared/bridge";
 import type { ApprovalResponse, ContentPart } from "../../shared/legacy-sdk";
@@ -9,7 +9,7 @@ import {
 } from "../../shared/errors";
 import type { ErrorPhase } from "../../shared/types";
 import { VSCodeSettings } from "../config/vscode-settings";
-import { normalizeEffort } from "../runtime/kimi-runtime";
+import { normalizeEffort } from "../runtime/xy-code-runtime";
 import type { SessionRuntime } from "../runtime/session-runtime";
 import { isWorkspacePathContained, relativeWorkspacePath } from "../utils/workspace-path";
 import { parseHostSlashCommand, runHostSlashCommand } from "./slash-command";
@@ -202,7 +202,7 @@ function emitCaughtError(
   requestedModel?: string,
 ): void {
   const described = describeCaughtRuntimeError(error, (err) =>
-    isKimiError(err) ? { code: err.code, details: err.details } : undefined,
+    isXYCodeError(err) ? { code: err.code, details: err.details } : undefined,
   );
   let message = described.message;
   if (described.membershipRevoked) {

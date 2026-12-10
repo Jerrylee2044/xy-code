@@ -9,7 +9,7 @@ const WEB_CLIENT_UI_MODE = 'web';
 
 const desktopVariant = typeof __XY_CODE_DESKTOP__ !== 'undefined' && __XY_CODE_DESKTOP__;
 
-export interface KimiApiConfig {
+export interface XYCodeApiConfig {
   serverHttpUrl: string;
   clientId: string;
   clientName: string;
@@ -17,7 +17,7 @@ export interface KimiApiConfig {
   clientUiMode: string;
 }
 
-export function readKimiApiConfig(): KimiApiConfig {
+export function readXYCodeApiConfig(): XYCodeApiConfig {
   return {
     serverHttpUrl: resolveServerOrigin(),
     clientId: getClientId(),

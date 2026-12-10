@@ -9,8 +9,8 @@ export function windowsCuProcessScript(stop: boolean): string {
 $ErrorActionPreference = 'Stop'
 $candidates = @($env:KIMI_CU_WINDOWS_EXE)
 if ($env:KIMI_CU_WINDOWS_HOME) { $candidates += (Join-Path $env:KIMI_CU_WINDOWS_HOME 'kimi-cu.exe') }
-if ($env:LOCALAPPDATA) { $candidates += (Join-Path $env:LOCALAPPDATA 'KimiCU\\kimi-cu.exe') }
-if ($env:ProgramFiles) { $candidates += (Join-Path $env:ProgramFiles 'KimiCU\\kimi-cu.exe') }
+if ($env:LOCALAPPDATA) { $candidates += (Join-Path $env:LOCALAPPDATA 'XYCodeCU\\kimi-cu.exe') }
+if ($env:ProgramFiles) { $candidates += (Join-Path $env:ProgramFiles 'XYCodeCU\\kimi-cu.exe') }
 $paths = @($candidates | Where-Object { -not [string]::IsNullOrWhiteSpace($_) } | ForEach-Object { [IO.Path]::GetFullPath($_) })
 $sessionId = (Get-Process -Id $PID).SessionId
 $matched = @(Get-CimInstance Win32_Process -Filter "Name = 'kimi-cu.exe' AND SessionId = $sessionId" | Where-Object {
@@ -26,13 +26,13 @@ foreach ($candidate in $matched) {
   try {
     $null = $process.Handle
     if ($process.HasExited) { continue }
-    if ($process.MainModule.FileName -ine $candidate.ExecutablePath) { throw 'Kimi Computer Use process identity changed; retry installation' }
+    if ($process.MainModule.FileName -ine $candidate.ExecutablePath) { throw 'XYCode Computer Use process identity changed; retry installation' }
     $created = $candidate.CreationDate.ToUniversalTime()
     if ([Math]::Abs(($process.StartTime.ToUniversalTime() - $created).TotalMilliseconds) -gt 1) {
-      throw 'Kimi Computer Use process identity changed; retry installation'
+      throw 'XYCode Computer Use process identity changed; retry installation'
     }
     $process.Kill()
-    if (-not $process.WaitForExit(10000)) { throw 'Kimi Computer Use process did not exit; retry installation' }
+    if (-not $process.WaitForExit(10000)) { throw 'XYCode Computer Use process did not exit; retry installation' }
   } finally { $process.Dispose() }
 }
 ` : ''}
@@ -54,7 +54,7 @@ export async function manageWindowsCuProcesses(
   if (result.code !== 0 || !/^\d+$/.test(result.stdout.trim())) {
     throw new Error2(
       CapabilityErrors.codes.CAPABILITY_PROCESS_CONTROL_FAILED,
-      `Failed to ${stop ? 'stop' : 'check'} Kimi Computer Use processes: ${
+      `Failed to ${stop ? 'stop' : 'check'} XYCode Computer Use processes: ${
         result.stderr.trim() || result.stdout.trim() || `exit code ${result.code}`
       }`,
     );
@@ -77,6 +77,6 @@ export async function findWindowsCuProcesses(
   }
   throw new Error2(
     CapabilityErrors.codes.CAPABILITY_PROCESS_CONTROL_FAILED,
-    `Failed to check Kimi Computer Use processes: ${failures.join('; ')}`,
+    `Failed to check XYCode Computer Use processes: ${failures.join('; ')}`,
   );
 }

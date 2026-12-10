@@ -1,9 +1,9 @@
 import { afterEach, beforeAll, expect, it, vi } from 'vitest';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
 import { nextTick } from 'vue';
-import type { AppConfig, AppEvent, AppGoal, AppSession, AppSkill, KimiEventHandlers, KimiWebApi, PromptSubmission, PromptSubmitResult, ReadRequestOptions } from '@xy-code/app-core/api';
+import type { AppConfig, AppEvent, AppGoal, AppSession, AppSkill, XYCodeEventHandlers, XYCodeWebApi, PromptSubmission, PromptSubmitResult, ReadRequestOptions } from '@xy-code/app-core/api';
 import type { CompactionItem, ConversationFrame, ConversationTurn, ToolCallItem } from '@xy-code/app-core/conversation';
-import clientSource from '../src/client/useKimiWebClient.ts?raw';
+import clientSource from '../src/client/useXYCodeWebClient.ts?raw';
 import { agentState } from './agentFrames';
 
 const AT = '2026-01-01T00:00:00.000Z';
@@ -42,7 +42,7 @@ function deferred<T>() {
 const cleanups: (() => void)[] = [];
 
 beforeAll(async () => {
-  await import('../src/client/useKimiWebClient');
+  await import('../src/client/useXYCodeWebClient');
 });
 
 afterEach(() => {
@@ -53,7 +53,7 @@ afterEach(() => {
 async function setup() {
   vi.resetModules();
   vi.stubGlobal('WebSocket', class {});
-  const { setKimiClientDeps, resetKimiClientDeps } = await import('../src/client/deps');
+  const { setXYCodeClientDeps, resetXYCodeClientDeps } = await import('../src/client/deps');
   const { initClientApi, resetClientApi } = await import('../src/client/api');
   const { sessionsStore } = await import('../src/stores/sessions');
   const { sessionListStore } = await import('../src/stores/sessionList');
@@ -76,17 +76,17 @@ async function setup() {
     usage: { inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, cacheCreationTokens: 0,
       totalCostUsd: 0, contextTokens: 0, contextLimit: 0, turnCount: 0 },
   }));
-  let handlers!: KimiEventHandlers;
+  let handlers!: XYCodeEventHandlers;
   const baselines = new Map<string, ConversationTurn[]>();
   const hostApi = {
     listModels: vi.fn(async () => [{ id: 'remote-model', model: 'remote-model', provider: 'managed:xy-code' }]),
     getConfig: vi.fn(async () => ({ providers: {}, defaultModel: 'remote-model' })),
     listProviders: vi.fn(async () => []),
   };
-  const hostDeviceApi = createFakeKimiWebApi(hostApi as never);
+  const hostDeviceApi = createFakeXYCodeWebApi(hostApi as never);
   const api = {
     deviceApi: (hostId: string | undefined) => (hostId === 'dev' ? hostDeviceApi : clientApi),
-    connectEvents: vi.fn((next: KimiEventHandlers) => {
+    connectEvents: vi.fn((next: XYCodeEventHandlers) => {
       handlers = next;
       return {
         subscribeConversation: vi.fn((sid: string, agentId: string) => {
@@ -109,18 +109,18 @@ async function setup() {
     getGitStatus: vi.fn().mockResolvedValue({ available: true, entries: [], pullRequest: null }),
     respondApproval: vi.fn().mockResolvedValue({}),
     getSessionWarnings: vi.fn().mockResolvedValue([]),
-    generateSessionTitle: vi.fn<KimiWebApi['generateSessionTitle']>().mockResolvedValue(null),
+    generateSessionTitle: vi.fn<XYCodeWebApi['generateSessionTitle']>().mockResolvedValue(null),
     getFileUrl: (id: string) => `file:${id}`,
   };
-  const clientApi = createFakeKimiWebApi(api as never);
+  const clientApi = createFakeXYCodeWebApi(api as never);
   initClientApi(clientApi);
-  setKimiClientDeps({ t: key => key });
+  setXYCodeClientDeps({ t: key => key });
   sessionsStore().setSessions(sessions);
   workspacesStore().workspaces = [{ id: 'ws1', root: '/workspace', name: 'workspace', sessionCount: 3 }];
   workspacesStore().storedActiveWorkspaceId = 'ws1';
   vi.spyOn(warningsStore(), 'pushOperationFailure').mockImplementation(() => {});
-  const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
-  const client = useKimiWebClient();
+  const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
+  const client = useXYCodeWebClient();
   const clock = createClock.mock.results[0]!.value as ReturnType<typeof clockModule.useTaskClock>;
   cleanups.push(() => {
     clock.dispose();
@@ -128,7 +128,7 @@ async function setup() {
     sessionListStore().cancelBackgroundReads();
     sessionViewsStore().stopSessionTimeClock();
     resetClientApi();
-    resetKimiClientDeps();
+    resetXYCodeClientDeps();
   });
   const turn = async (
     state: 'running' | 'completed',
@@ -202,7 +202,7 @@ async function addRemoteWorkspace() {
 async function connectWithUiPreferences(h: Awaited<ReturnType<typeof setup>>, values: Record<string, unknown>) {
   const { uiPreferences } = await import('@xy-code/app-core/lib');
   const { uiPreferencesStore } = await import('../src/stores/uiPreferences');
-  const { connectEventsIfNeeded } = await import('../src/client/useKimiWebClient');
+  const { connectEventsIfNeeded } = await import('../src/client/useXYCodeWebClient');
   Object.assign(h.api, { getUiPreferences: vi.fn(async () => ({ revision: 1, values })) });
   uiPreferences.bind('http://127.0.0.1:58627');
   await uiPreferencesStore().refresh();
@@ -1128,7 +1128,7 @@ it('refreshes skills once when a workspace event precedes a local primary respon
   h.api.listSkillsForWorkspace.mockClear();
   h.api.listSkills.mockClear();
   const updated = { ...current, root: '/primary', additionalDirs: ['/workspace'] };
-  const response = deferred<Awaited<ReturnType<KimiWebApi['setWorkspacePrimary']>>>();
+  const response = deferred<Awaited<ReturnType<XYCodeWebApi['setWorkspacePrimary']>>>();
   h.api.setWorkspacePrimary.mockReturnValue(response.promise);
   const saving = h.client.setWorkspacePrimary({ id: 'ws1', path: '/primary' });
   await vi.waitFor(() => expect(h.api.setWorkspacePrimary).toHaveBeenCalledOnce());

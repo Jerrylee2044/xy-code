@@ -17,8 +17,8 @@ import {
   SESSION_INDEX_STORE_FILE,
 } from '@xy-code/agent-core-v2';
 
-import { createKimiHarness, SDKRpcClientV2 } from '#/index';
-import type { KimiError } from '#/index';
+import { createXYCodeHarness, SDKRpcClientV2 } from '#/index';
+import type { XYCodeError } from '#/index';
 
 import { TEST_IDENTITY } from './test-identity';
 
@@ -58,19 +58,19 @@ async function repository(): Promise<GitWorktreeLayout> {
   return createGitWorktree({ main: join(base, 'app'), worktree: join(base, 'app-fix') });
 }
 
-describe('KimiHarness.listSessions', () => {
+describe('XYCodeHarness.listSessions', () => {
   it('rejects whitespace-only workDir with request.work_dir_required', async () => {
     const homeDir = await makeTempDir();
-    const harness = createKimiHarness({
+    const harness = createXYCodeHarness({
       identity: TEST_IDENTITY,
       homeDir,
     });
 
     try {
       await expect(harness.listSessions({ workDir: '   ' })).rejects.toMatchObject({
-        name: 'KimiError',
+        name: 'XYCodeError',
         code: 'request.work_dir_required',
-      } satisfies Partial<KimiError>);
+      } satisfies Partial<XYCodeError>);
     } finally {
       await harness.close();
     }
@@ -80,7 +80,7 @@ describe('KimiHarness.listSessions', () => {
     const homeDir = await makeTempDir();
     const workDir = await makeTempDir();
     const otherWorkDir = await makeTempDir();
-    const harness = createKimiHarness({
+    const harness = createXYCodeHarness({
       identity: TEST_IDENTITY,
       homeDir,
     });
@@ -104,7 +104,7 @@ describe('KimiHarness.listSessions', () => {
     const root = await makeTempDir();
     const workDir = join(root, 'Workspace With Spaces', '项目');
     await mkdir(workDir, { recursive: true });
-    const harness = createKimiHarness({
+    const harness = createXYCodeHarness({
       identity: TEST_IDENTITY,
       homeDir,
     });
@@ -122,7 +122,7 @@ describe('KimiHarness.listSessions', () => {
   it('resolves relative workDir inputs before filtering', async () => {
     const homeDir = await makeTempDir();
     const workDir = await makeTempDir();
-    const harness = createKimiHarness({
+    const harness = createXYCodeHarness({
       identity: TEST_IDENTITY,
       homeDir,
     });
@@ -143,7 +143,7 @@ describe('KimiHarness.listSessions', () => {
   it('lists persisted sessions after the active Session has been closed', async () => {
     const homeDir = await makeTempDir();
     const workDir = await makeTempDir();
-    const harness = createKimiHarness({
+    const harness = createXYCodeHarness({
       identity: TEST_IDENTITY,
       homeDir,
     });
@@ -317,7 +317,7 @@ describe('KimiHarness.listSessions', () => {
       main: join(base, 'app'),
       worktree: join(base, 'app-fix'),
     });
-    const harness = createKimiHarness({
+    const harness = createXYCodeHarness({
       identity: TEST_IDENTITY,
       homeDir,
     });

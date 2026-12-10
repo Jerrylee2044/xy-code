@@ -1,8 +1,8 @@
 import { TEST_MODEL, testModule } from '../../../harness';
-import type { KimiAnthropicTransportFixture } from '../types';
+import type { XYCodeAnthropicTransportFixture } from '../types';
 
 export default {
-  name: 'as a Kimi Anthropic user, I want HEIC images preserved in the raw non-streaming request',
+  name: 'as a XYCode Anthropic user, I want HEIC images preserved in the raw non-streaming request',
   module: testModule({
     model: {
       ...TEST_MODEL,
@@ -51,4 +51,4 @@ export default {
       messageId: 'msg-heic',
     },
   },
-} satisfies KimiAnthropicTransportFixture;
+} satisfies XYCodeAnthropicTransportFixture;

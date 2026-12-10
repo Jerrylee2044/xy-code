@@ -1,7 +1,7 @@
-export { KimiHarness } from '#/kimi-harness';
-export type { KimiHarnessEnvironmentOptions } from '#/kimi-harness';
+export { XYCodeHarness } from '#/xy-code-harness';
+export type { XYCodeHarnessEnvironmentOptions } from '#/xy-code-harness';
 export { Session } from '#/session';
-export { KimiAuthFacade } from '#/auth';
+export { XYCodeAuthFacade } from '#/auth';
 export { SDKRpcClientBase } from '#/rpc';
 export type { ConfigSectionChange } from '#/rpc';
 
@@ -30,15 +30,15 @@ export type {
 
 export {
   ErrorCodes,
-  KimiError,
-  type KimiErrorCode,
-  type KimiErrorInfo,
-  type KimiErrorOptions,
-  type KimiErrorPayload,
+  XYCodeError,
+  type XYCodeErrorCode,
+  type XYCodeErrorInfo,
+  type XYCodeErrorOptions,
+  type XYCodeErrorPayload,
   KIMI_ERROR_INFO,
-  fromKimiErrorPayload,
-  isKimiError,
-  toKimiErrorPayload,
+  fromXYCodeErrorPayload,
+  isXYCodeError,
+  toXYCodeErrorPayload,
 } from '#/errors';
 
 export {
@@ -65,7 +65,7 @@ export {
   withLatestVersions,
 } from '@xy-code/agent-core-v2/app/plugin/marketplace';
 export { PluginAvailabilityStore } from '@xy-code/agent-core-v2/app/plugin/availability';
-export { resolveConfigPath, resolveKimiHome } from '@xy-code/agent-core-v2/app/bootstrap/bootstrap';
+export { resolveConfigPath, resolveXYCodeHome } from '@xy-code/agent-core-v2/app/bootstrap/bootstrap';
 export { sameDir } from '@xy-code/agent-core-v2/_base/utils/workdir-slug';
 export type { LogContext, LogLevel, LogPayload, Logger } from '#/logging/index';
 
@@ -121,7 +121,7 @@ export type {
   CreateWorktreeInput,
   CreateWorktreeOptions,
   InspectWorktreeRemovalInput,
-  KimiWorktree,
+  XYCodeWorktree,
   RemoveWorktreeInput,
   WorkLocation,
   WorktreeCreateEvent,
@@ -150,9 +150,9 @@ export type {
   FeedbackSubmitResult,
 } from '@xy-code/agent-core-v2/features/feedback/feedback';
 export type {
-  KimiAuthLoginResult,
-  KimiAuthLogoutResult,
-  KimiAuthWorkspaceSwitchResult,
+  XYCodeAuthLoginResult,
+  XYCodeAuthLogoutResult,
+  XYCodeAuthWorkspaceSwitchResult,
 } from '#/auth';
 export {
   BUSINESS_MEMBERSHIP_REVOKED_CODES,

@@ -11,13 +11,13 @@ import {
   type TuiMouseEvent,
 } from '@xy-code/pi-tui';
 
-import type { KimiMarkdownTheme } from '#/tui/theme/pi-tui-theme';
+import type { XYCodeMarkdownTheme } from '#/tui/theme/pi-tui-theme';
 import { getMarkdownMermaidMode, type MermaidRenderMode } from '#/tui/utils/markdown-options';
 import { isRenderCacheEnabled } from '#/tui/utils/render-cache';
 
 import { MermaidBlock } from './mermaid-block';
 
-export interface KimiMarkdownOptions extends MarkdownOptions {
+export interface XYCodeMarkdownOptions extends MarkdownOptions {
   copySource?: boolean;
   onVisualStateChange?: () => void;
 }
@@ -76,7 +76,7 @@ export class Markdown extends Container {
   private readonly paddingY: number;
   private readonly theme: MarkdownTheme;
   private readonly defaultTextStyle?: DefaultTextStyle;
-  private readonly options: KimiMarkdownOptions;
+  private readonly options: XYCodeMarkdownOptions;
   private structure: MarkdownStructure | undefined;
   private childCache: { width: number; refs: Component[]; childLines: (readonly string[])[]; lines: string[] } | undefined;
 
@@ -86,7 +86,7 @@ export class Markdown extends Container {
     paddingY: number,
     theme: MarkdownTheme,
     defaultTextStyle?: DefaultTextStyle,
-    options?: KimiMarkdownOptions,
+    options?: XYCodeMarkdownOptions,
   ) {
     super();
     this.sourceText = text;
@@ -148,7 +148,7 @@ export class Markdown extends Container {
 
   private ensureStructure(): void {
     const mode = getMarkdownMermaidMode();
-    const transient = (this.theme as KimiMarkdownTheme).transient === true;
+    const transient = (this.theme as XYCodeMarkdownTheme).transient === true;
     if (
       this.structure !== undefined &&
       this.structure.text === this.sourceText &&

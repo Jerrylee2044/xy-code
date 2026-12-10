@@ -9,7 +9,7 @@ import {
 } from '@xy-code/app-core/lib';
 import { Avatar, Badge, Icon, IconButton } from '@xy-code/app-ui';
 import XYCodeWordmark from '../XYCodeWordmark.vue';
-import KimiMascotPeek from '../KimiMascotPeek.vue';
+import XYCodeMascotPeek from '../XYCodeMascotPeek.vue';
 import { FontPreviewBrandKey, fontPreviewChrome, type FontPreviewChrome } from './fontPreviewChrome';
 
 const props = defineProps<{ chrome?: FontPreviewChrome }>();
@@ -161,7 +161,7 @@ onBeforeUnmount(() => observer?.disconnect());
                 <span class="fup-chip-name">moon-landing</span>
                 <Icon class="fup-chip-chev" name="chevron-down" size="sm" />
               </span>
-              <KimiMascotPeek class="fup-mascot" />
+              <XYCodeMascotPeek class="fup-mascot" />
             </div>
             <div class="fup-composer">
               <div class="fup-cin">
@@ -176,7 +176,7 @@ onBeforeUnmount(() => observer?.disconnect());
                 </span>
                 <span class="fup-toolbar-right">
                   <span class="fup-model">
-                    <span class="fup-model-name">Kimi K3.1 Pro</span>
+                    <span class="fup-model-name">XYCode K3.1 Pro</span>
                     <span class="fup-think">{{ t('composer.thinkingSuffix') }}</span>
                     <Icon class="fup-model-chev" name="chevron-down" size="sm" />
                   </span>

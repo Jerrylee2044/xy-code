@@ -15,7 +15,7 @@ import {
   resolveXYCodeOAuthRef,
   resolveXYCodeRuntimeAuth,
   type ManagedXYCodeModelInfo,
-  type ManagedKimiConfigShape,
+  type ManagedXYCodeConfigShape,
 } from '../src/managed-xy-code';
 import { OAuthUnauthorizedError } from '../src/errors';
 
@@ -28,7 +28,7 @@ function makeModelsResponse(): Response {
           limit: { context: 262144 },
           modalities: { input: ['text', 'image', 'video'], output: ['text'] },
           reasoning: { type: 'both' },
-          display_name: 'Kimi for Coding',
+          display_name: 'XYCode for Coding',
         },
         {
           id: 'kimi-k2.5',
@@ -182,7 +182,7 @@ describe('provisionManagedXYCodeConfig', () => {
   });
 
   it('writes the managed provider, models, services, and default model through an adapter', async () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {
         custom: {
           type: 'kimi',
@@ -255,7 +255,7 @@ describe('provisionManagedXYCodeConfig', () => {
       model: 'kimi-for-coding',
       maxContextSize: 262144,
       capabilities: ['thinking', 'image_in', 'video_in', 'tool_use'],
-      displayName: 'Kimi for Coding',
+      displayName: 'XYCode for Coding',
     });
     expect(config.models?.['xy-code/kimi-k2.5']?.capabilities).toBeUndefined();
     expect(config.services?.moonshotSearch).toMatchObject({
@@ -267,7 +267,7 @@ describe('provisionManagedXYCodeConfig', () => {
   });
 
   it('writes scoped OAuth refs when provisioning against a non-default environment', async () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {},
     };
     const oauthKey = resolveXYCodeOAuthKey({
@@ -309,7 +309,7 @@ describe('provisionManagedXYCodeConfig', () => {
   });
 
   it('persists the default OAuth host when only the API base URL is scoped', async () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {},
     };
     const baseUrl = 'https://api.example.test/coding/v1';
@@ -337,7 +337,7 @@ describe('provisionManagedXYCodeConfig', () => {
   });
 
   it('preserves an existing valid default model during refresh', async () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {
         custom: {
           type: 'kimi',
@@ -381,11 +381,11 @@ describe('provisionManagedXYCodeConfig', () => {
     expect(config.defaultModel).toBe('custom-default');
     expect(config.thinking?.enabled).toBe(false);
     expect(config.models?.['xy-code/stale']).toBeUndefined();
-    expect(config.models?.['xy-code/kimi-for-coding']?.displayName).toBe('Kimi for Coding');
+    expect(config.models?.['xy-code/kimi-for-coding']?.displayName).toBe('XYCode for Coding');
   });
 
   it('infers default_thinking from fresh managed model capabilities', async () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {
         [XY_CODE_PROVIDER_NAME]: {
           type: 'kimi',
@@ -420,7 +420,7 @@ describe('provisionManagedXYCodeConfig', () => {
   });
 
   it('preserves explicit default_thinking when preserving a custom default without capabilities', async () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {
         custom: {
           type: 'kimi',
@@ -455,7 +455,7 @@ describe('provisionManagedXYCodeConfig', () => {
   });
 
   it('defaults default_thinking to false when a preserved custom default has no signal', async () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {
         custom: {
           type: 'kimi',
@@ -489,7 +489,7 @@ describe('provisionManagedXYCodeConfig', () => {
   });
 
   it('does not infer default_thinking from preserved custom default capabilities', async () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {
         custom: {
           type: 'kimi',
@@ -524,7 +524,7 @@ describe('provisionManagedXYCodeConfig', () => {
   });
 
   it('keeps default_thinking off even when preserved custom default has thinking capability', async () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {
         custom: {
           type: 'kimi',
@@ -559,7 +559,7 @@ describe('provisionManagedXYCodeConfig', () => {
   });
 
   it('falls back to the first fetched model when the preserved default was removed', async () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {
         [XY_CODE_PROVIDER_NAME]: {
           type: 'kimi',
@@ -595,7 +595,7 @@ describe('provisionManagedXYCodeConfig', () => {
   });
 
   it('removes managed provider, models, services, and default model on logout', () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {
         [XY_CODE_PROVIDER_NAME]: {
           type: 'kimi',
@@ -771,7 +771,7 @@ describe('provisionManagedXYCodeConfig', () => {
   });
 
   it('clears managed provider, models, default model, and services on logout', () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {
         [XY_CODE_PROVIDER_NAME]: {
           type: 'kimi',
@@ -844,7 +844,7 @@ describe('reasoning', () => {
             modalities: { input: ['text', 'image', 'video'], output: ['text'] },
             reasoning: { type: 'only' },
             tools: { dynamic_load: true },
-            display_name: 'Kimi For Coding',
+            display_name: 'XYCode For Coding',
           },
           {
             id: 'kimi-plain',
@@ -907,7 +907,7 @@ describe('reasoning', () => {
   });
 
   it('maps the three states onto capabilities', async () => {
-    const config: ManagedKimiConfigShape = { providers: {} };
+    const config: ManagedXYCodeConfigShape = { providers: {} };
 
     await provisionManagedXYCodeConfig({
       accessToken: 'oauth-access-token',
@@ -935,7 +935,7 @@ describe('reasoning', () => {
   });
 
   it('forces default thinking on when the selected default model is thinking-only', async () => {
-    const config: ManagedKimiConfigShape = { providers: {}, thinking: { enabled: false } };
+    const config: ManagedXYCodeConfigShape = { providers: {}, thinking: { enabled: false } };
 
     const result = await provisionManagedXYCodeConfig({
       accessToken: 'oauth-access-token',
@@ -953,7 +953,7 @@ describe('reasoning', () => {
   });
 
   it('forces default thinking on when preserving a thinking-only managed default', async () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {
         [XY_CODE_PROVIDER_NAME]: {
           type: 'kimi',
@@ -989,7 +989,7 @@ describe('reasoning', () => {
   });
 
   it('forces default thinking off when preserving a no-thinking managed default', async () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {
         [XY_CODE_PROVIDER_NAME]: {
           type: 'kimi',
@@ -1025,7 +1025,7 @@ describe('reasoning', () => {
   });
 
   it('forces default thinking off when the preserved default omits reasoning', async () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {
         [XY_CODE_PROVIDER_NAME]: {
           type: 'kimi',
@@ -1061,7 +1061,7 @@ describe('reasoning', () => {
   });
 
   it('keeps a preserved non-managed default thinking selection untouched', async () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {
         custom: {
           type: 'kimi',
@@ -1108,7 +1108,7 @@ describe('reasoning.effort', () => {
               type: 'both',
               effort: { valid: ['low', 'high', 'max'], default: 'high' },
             },
-            display_name: 'Kimi For Coding',
+            display_name: 'XYCode For Coding',
           },
           {
             id: 'kimi-plain',
@@ -1186,7 +1186,7 @@ describe('reasoning.effort', () => {
   });
 
   it('writes supportEfforts and defaultEffort onto the provisioned model entry', async () => {
-    const config: ManagedKimiConfigShape = { providers: {} };
+    const config: ManagedXYCodeConfigShape = { providers: {} };
 
     await provisionManagedXYCodeConfig({
       accessToken: 'oauth-access-token',
@@ -1211,7 +1211,7 @@ describe('selective merge', () => {
   };
 
   it('preserves non-managed user fields but drops stale managed fields', () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {},
       models: {
         'xy-code/kimi-k2': {
@@ -1246,9 +1246,9 @@ describe('selective merge', () => {
   });
 
   it('keeps the provider display name a user set when the managed provider is rewritten', () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {
-        [XY_CODE_PROVIDER_NAME]: { type: 'kimi', baseUrl: 'https://api.example.test/coding/v1', apiKey: '', displayName: 'Work Kimi' },
+        [XY_CODE_PROVIDER_NAME]: { type: 'kimi', baseUrl: 'https://api.example.test/coding/v1', apiKey: '', displayName: 'Work XYCode' },
       },
       models: {},
     };
@@ -1266,11 +1266,11 @@ describe('selective merge', () => {
       ],
     });
 
-    expect(config.providers[XY_CODE_PROVIDER_NAME]).toMatchObject({ type: 'kimi', displayName: 'Work Kimi' });
+    expect(config.providers[XY_CODE_PROVIDER_NAME]).toMatchObject({ type: 'kimi', displayName: 'Work XYCode' });
   });
 
   it('preserves overrides when upstream declares managed fields', () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {},
       models: {
         'xy-code/kimi-k2': {
@@ -1304,7 +1304,7 @@ describe('selective merge', () => {
   });
 
   it('removes managed models that upstream no longer lists', () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {},
       models: {
         'xy-code/kimi-k2': {
@@ -1340,7 +1340,7 @@ describe('selective merge', () => {
 
 describe('applyManagedApiKeyProviderModels', () => {
   it('merges upstream models without touching provider, services, or defaults', () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {
         'my-kimi': {
           type: 'kimi',
@@ -1395,7 +1395,7 @@ describe('applyManagedApiKeyProviderModels', () => {
   });
 
   it('writes protocol routing fields for anthropic-protocol models', () => {
-    const config: ManagedKimiConfigShape = { providers: {}, models: {} };
+    const config: ManagedXYCodeConfigShape = { providers: {}, models: {} };
 
     applyManagedApiKeyProviderModels(
       config,
@@ -1413,7 +1413,7 @@ describe('applyManagedApiKeyProviderModels', () => {
   });
 
   it('rejects models without a positive context length', () => {
-    const config: ManagedKimiConfigShape = { providers: {}, models: {} };
+    const config: ManagedXYCodeConfigShape = { providers: {}, models: {} };
 
     expect(() => {
       applyManagedApiKeyProviderModels(
@@ -1476,7 +1476,7 @@ describe('managed protocol routing', () => {
   });
 
   it('records openai_responses protocol without anthropic routing fields', () => {
-    const config: ManagedKimiConfigShape = { providers: {} };
+    const config: ManagedXYCodeConfigShape = { providers: {} };
     applyManagedXYCodeConfig(config, {
       baseUrl: KIMI_BASE_URL,
       models: [makeModelInfo('k3', { protocol: 'openai_responses', supportsReasoning: true })],
@@ -1494,7 +1494,7 @@ describe('managed protocol routing', () => {
   });
 
   it('keeps the provider on the kimi REST base and records the model protocol when anthropic', () => {
-    const config: ManagedKimiConfigShape = { providers: {} };
+    const config: ManagedXYCodeConfigShape = { providers: {} };
     applyManagedXYCodeConfig(config, {
       baseUrl: KIMI_BASE_URL,
       models: [makeModelInfo('kimi-for-coding', { protocol: 'anthropic' })],
@@ -1513,7 +1513,7 @@ describe('managed protocol routing', () => {
   });
 
   it('keeps the kimi protocol and baseUrl when the model has no anthropic protocol', () => {
-    const config: ManagedKimiConfigShape = { providers: {} };
+    const config: ManagedXYCodeConfigShape = { providers: {} };
     applyManagedXYCodeConfig(config, {
       baseUrl: KIMI_BASE_URL,
       models: [makeModelInfo('kimi-for-coding')],
@@ -1529,7 +1529,7 @@ describe('managed protocol routing', () => {
   });
 
   it('drops the model protocol on refresh when the server stops declaring anthropic', () => {
-    const config: ManagedKimiConfigShape = { providers: {} };
+    const config: ManagedXYCodeConfigShape = { providers: {} };
     applyManagedXYCodeConfig(config, {
       baseUrl: KIMI_BASE_URL,
       models: [makeModelInfo('kimi-for-coding', { protocol: 'anthropic' })],

@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { AppWorkspace, WorktreeLookup } from '@xy-code/app-core/api';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import type { ToastOptions } from '@xy-code/app-ui';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 import { onToast } from '../src/client/toast';
 import { resetWorktreeManageDialogs, useWorktreeManageDialogs } from '../src/composables/useWorktreeManageDialogs';
 import { useWorkspaceActions } from '../src/composables/useWorkspaceActions';
@@ -19,7 +19,7 @@ beforeEach(() => {
   vi.stubGlobal('localStorage', memoryStorage(memStorage));
 });
 
-const i18n = createKimiI18n({ locale: 'en' });
+const i18n = createXYCodeI18n({ locale: 'en' });
 const translate = (key: string, params?: Record<string, unknown>) =>
   (params === undefined ? i18n.global.t(key) : i18n.global.t(key, params));
 const { addWorkspaceByPath, createWorkspace } = useWorkspaceActions({ t: translate, refreshWorkspaceSkills: vi.fn() });
@@ -55,8 +55,8 @@ beforeEach(() => {
   for (const mock of Object.values(api)) mock.mockReset();
   api.addWorkspace.mockImplementation(async (input) => makeWorkspace('wm_new', input.root));
   api.lookupWorktree.mockResolvedValue(null);
-  initClientApi(createFakeKimiWebApi(api as never));
-  setKimiClientDeps({ t: translate });
+  initClientApi(createFakeXYCodeWebApi(api as never));
+  setXYCodeClientDeps({ t: translate });
   setProductTracker(noopProductTracker);
   const store = workspacesStore();
   store.workspaces = [project];
@@ -75,7 +75,7 @@ afterEach(() => {
   offToast();
   resetWorktreeManageDialogs();
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
 });
 
 describe('adding a directory that is a worktree of an existing project', () => {

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, defineComponent, effectScope, h, nextTick, provide, shallowRef, watch, type App, type EffectScope } from 'vue';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { DaemonApiError } from '@xy-code/app-core/api';
 
 import GlobalFeedbackDialog from '../../src/renderer/components/feedback/GlobalFeedbackDialog.vue';
@@ -20,7 +20,7 @@ const { api, getClientConfig, track } = vi.hoisted(() => ({
   getClientConfig: vi.fn(),
   track: vi.fn(),
 }));
-vi.mock('../../src/renderer/api', () => ({ getKimiWebApi: () => api }));
+vi.mock('../../src/renderer/api', () => ({ getXYCodeWebApi: () => api }));
 vi.mock('../../src/renderer/lib/track', () => ({ track }));
 vi.mock('@xy-code/app-client/client', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@xy-code/app-client/client')>();
@@ -35,14 +35,14 @@ vi.mock('@xy-code/app-client/client', async (importOriginal) => {
 let app: App | undefined;
 let feedbackScope: EffectScope | undefined;
 let container: HTMLDivElement;
-const originalBridge = (window as { kimiDesktop?: unknown }).kimiDesktop;
+const originalBridge = (window as { xyCodeDesktop?: unknown }).xyCodeDesktop;
 
 beforeEach(() => {
   vi.resetAllMocks();
   api.createFeedback.mockImplementation(async () => ({ feedback_id: 7 }));
   api.uploadFeedbackSession.mockResolvedValue({ upload_id: 1 });
   getClientConfig.mockResolvedValue(null);
-  (window as { kimiDesktop?: unknown }).kimiDesktop = { collectFeedbackDiagnostics: vi.fn() };
+  (window as { xyCodeDesktop?: unknown }).xyCodeDesktop = { collectFeedbackDiagnostics: vi.fn() };
   vi.stubGlobal('ResizeObserver', class { observe(): void {} unobserve(): void {} disconnect(): void {} });
   vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: false, media: '', addEventListener: vi.fn(), removeEventListener: vi.fn() })));
   URL.createObjectURL = vi.fn(() => 'blob:mock');
@@ -58,8 +58,8 @@ afterEach(() => {
   feedbackScope = undefined;
   container.remove();
   document.body.innerHTML = '';
-  if (originalBridge === undefined) delete (window as { kimiDesktop?: unknown }).kimiDesktop;
-  else (window as { kimiDesktop?: unknown }).kimiDesktop = originalBridge;
+  if (originalBridge === undefined) delete (window as { xyCodeDesktop?: unknown }).xyCodeDesktop;
+  else (window as { xyCodeDesktop?: unknown }).xyCodeDesktop = originalBridge;
   vi.restoreAllMocks();
 });
 
@@ -100,7 +100,7 @@ function mountDialog(initialSignedIn = true) {
       });
     },
   }));
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.mount(container);
   return { feedback, target, signedIn, accountId, openLogin };
 }

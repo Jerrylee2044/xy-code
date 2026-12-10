@@ -1,2 +1,2 @@
-export * from './createKimiI18n';
-export * from './KimiI18nKey';
+export * from './createXYCodeI18n';
+export * from './XYCodeI18nKey';

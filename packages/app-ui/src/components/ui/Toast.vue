@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onUnmounted, ref } from 'vue';
-import { useKimiI18n } from '@xy-code/app-i18n';
+import { useXYCodeI18n } from '@xy-code/app-i18n';
 import { copyTextToClipboard } from '@xy-code/app-core/lib';
 import IconButton from './IconButton.vue';
 import Icon from './Icon.vue';
@@ -16,7 +16,7 @@ const props = withDefaults(defineProps<ToastOptions>(), {
 
 const emit = defineEmits<{ close: [] }>();
 
-const { t } = useKimiI18n();
+const { t } = useXYCodeI18n();
 
 const detailsOpen = ref(false);
 const copied = ref(false);

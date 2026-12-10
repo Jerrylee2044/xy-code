@@ -8,7 +8,7 @@ import { _electron, expect, test as base, type ElectronApplication, type Page, t
 import {
   KIMI_SERVICE_URL,
   killProcessTree,
-  kimiServiceStubs,
+  xyCodeServiceStubs,
   NETWORK_GUARD_PRELOAD,
   networkGuardEnv,
   osHomeEnv,
@@ -185,7 +185,7 @@ export const test = base.extend<Options & Fixtures>({
         ELECTRON_RUN_AS_NODE: undefined,
         XY_CODE_PERSISTENCE_MINIDB_READMODEL: undefined,
         ...osHomeEnv(osHome),
-        ...networkGuardEnv(networkLog, [...kimiServiceStubs(), OFFLINE_MODELS_DEV]),
+        ...networkGuardEnv(networkLog, [...xyCodeServiceStubs(), OFFLINE_MODELS_DEV]),
         XY_CODE_HOME: home,
         XY_CODE_BASE_URL: KIMI_SERVICE_URL,
         KIMI_BROWSER_TEST_TOKEN: token,

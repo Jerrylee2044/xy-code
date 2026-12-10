@@ -2,10 +2,10 @@ import { computed, ref } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AppSession, AppWorkspace } from '@xy-code/app-core/api';
 import type { PanelTab } from '@xy-code/app-client/composables';
-import { resetKimiClientDeps, setKimiClientDeps, initClientApi, resetClientApi } from '@xy-code/app-client/client';
+import { resetXYCodeClientDeps, setXYCodeClientDeps, initClientApi, resetClientApi } from '@xy-code/app-client/client';
 import { filesStore, sessionsStore, workspacesStore } from '@xy-code/app-client/stores';
 import { noopProductTracker, setProductTracker } from '@xy-code/app-client/contracts';
-import { createFakeKimiWebApi, appSession, sessionWorktree } from '@xy-code/app-client/testing';
+import { createFakeXYCodeWebApi, appSession, sessionWorktree } from '@xy-code/app-client/testing';
 import { panelTabProps, type PanelAdapterCtx } from '../../src/renderer/components/panel/panelAdapters';
 
 interface TreeProps {
@@ -84,8 +84,8 @@ function treeProps(tab: PanelTab, ctx: PanelAdapterCtx): TreeProps {
 
 beforeEach(() => {
   vi.stubGlobal('WebSocket', undefined);
-  initClientApi(createFakeKimiWebApi({ getWorkspaceTrust: async () => ({ trusted: true }) } as never));
-  setKimiClientDeps({
+  initClientApi(createFakeXYCodeWebApi({ getWorkspaceTrust: async () => ({ trusted: true }) } as never));
+  setXYCodeClientDeps({
     t: (key) => key,
   });
   workspacesStore().workspaces = [
@@ -102,7 +102,7 @@ beforeEach(() => {
 
 afterEach(() => {
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
   workspacesStore().workspaces = [];
   workspacesStore().hiddenWorkspaceIds = [];
   workspacesStore().storedActiveWorkspaceId = null;

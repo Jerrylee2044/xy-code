@@ -50,7 +50,7 @@ export default {
   detailTitle: 'What could be better?',
   multipleReasons: 'Select one or more',
   detail: 'Additional details',
-  detailPlaceholder: '(Optional) What went wrong, and what did you expect? Your feedback helps Kimi improve',
+  detailPlaceholder: '(Optional) What went wrong, and what did you expect? Your feedback helps XYCode improve',
   uploadConversation: 'Also submit this conversation',
   submitDetails: 'Submit',
   resubmitDetails: 'Retry',

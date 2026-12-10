@@ -1,5 +1,5 @@
-import type { KimiWorktree, WorktreeListing, WorktreeRemovalCheck } from '@xy-code/xy-code-sdk';
-import { ErrorCodes, KimiError } from '@xy-code/xy-code-sdk/lite';
+import type { XYCodeWorktree, WorktreeListing, WorktreeRemovalCheck } from '@xy-code/xy-code-sdk';
+import { ErrorCodes, XYCodeError } from '@xy-code/xy-code-sdk/lite';
 import type { Component, Focusable } from '@xy-code/pi-tui';
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
 
@@ -9,7 +9,7 @@ const ENTER = '\r';
 const ARROW_DOWN = '[B';
 const CTRL_X = '';
 
-function worktree(overrides: Partial<KimiWorktree> = {}): KimiWorktree {
+function worktree(overrides: Partial<XYCodeWorktree> = {}): XYCodeWorktree {
   return {
     path: '/home/me/.xy-code/worktrees/wd_repo/feat-secret',
     name: 'feat-secret',
@@ -21,7 +21,7 @@ function worktree(overrides: Partial<KimiWorktree> = {}): KimiWorktree {
   };
 }
 
-function listing(wt: KimiWorktree): WorktreeListing {
+function listing(wt: XYCodeWorktree): WorktreeListing {
   return {
     repoRoot: '/repo',
     currentCheckoutRoot: '/repo',
@@ -205,7 +205,7 @@ describe('WorktreePanelController telemetry', () => {
 
     const failedRun = makeHost(external);
     failedRun.host.harness.removeWorktree.mockRejectedValueOnce(
-      new KimiError(ErrorCodes.WORKTREE_IN_USE, 'worktree is busy at /tmp/manual-wt'),
+      new XYCodeError(ErrorCodes.WORKTREE_IN_USE, 'worktree is busy at /tmp/manual-wt'),
     );
     await failedRun.controller.open();
     const failedList = await failedRun.panel();

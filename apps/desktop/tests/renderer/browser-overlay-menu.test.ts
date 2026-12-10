@@ -37,7 +37,7 @@ beforeEach(() => {
       cb(0);
       return 1;
     },
-    kimiDesktop: {
+    xyCodeDesktop: {
       browserOverlaySupported: true,
       browserOverlayOpenMenu: openMenu,
       browserOverlayCloseMenu: closeMenu,

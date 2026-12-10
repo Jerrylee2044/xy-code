@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, shallowRef, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { OpenSessionLinkKey, ResolveImageKey, type ResolveOpenSessionLink } from '@xy-code/app-core/contracts';
 import Markdown from './Markdown.vue';
 
@@ -35,7 +35,7 @@ async function render(
   options: { openFile: (target: Target) => void; resolveFilePath?: (path: string) => { path: string; assumed: boolean } | null; waitFor?: string },
 ) {
   app = createApp({ render: () => h(Markdown, { text, openFile: options.openFile, resolveFilePath: options.resolveFilePath }) });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.mount(host);
   await vi.waitFor(async () => {
     await nextTick();
@@ -230,7 +230,7 @@ describe('Markdown file path links with resolveFilePath', () => {
     app = createApp({
       render: () => h(Markdown, { text: '查看 package.json 了解详情', openFile, resolveFilePath: resolver.value }),
     });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
     await vi.waitFor(async () => {
       await nextTick();
@@ -254,7 +254,7 @@ describe('Markdown file path links with resolveFilePath', () => {
     const injected = vi.fn(async (src: string) => src);
     const prop = vi.fn(async (src: string) => `data:image/svg+xml;base64,PHN2Zy8+`);
     app = createApp({ render: () => h(Markdown, { text: '![logo](resources/kimi/kimi-logo-light.svg)', resolveImage: prop }) });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.provide(ResolveImageKey, injected);
     app.mount(host);
     await vi.waitFor(async () => {
@@ -268,7 +268,7 @@ describe('Markdown file path links with resolveFilePath', () => {
     const first = vi.fn(async (src: string) => `data:first,${src}`);
     const resolver = shallowRef<(src: string) => Promise<string>>(first);
     app = createApp({ render: () => h(Markdown, { text: '![logo](resources/x.svg)', resolveImage: resolver.value }) });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
     await vi.waitFor(async () => {
       await nextTick();
@@ -286,7 +286,7 @@ describe('Markdown file path links with resolveFilePath', () => {
   it('decodes URL-encoded image sources before resolving', async () => {
     const prop = vi.fn(async (src: string) => `data:image/png;base64,iVBORw0KGgo=`);
     app = createApp({ render: () => h(Markdown, { text: '![logo](assets/My%20Logo.png)', resolveImage: prop }) });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
     await vi.waitFor(async () => {
       await nextTick();
@@ -307,7 +307,7 @@ describe('Markdown file path links with resolveFilePath', () => {
 
   async function renderSessionLink(resolveOpenSessionLink?: ResolveOpenSessionLink, text = 'see [Fix login](xy-code://sessions/session_1)'): Promise<HTMLAnchorElement> {
     app = createApp({ render: () => h(Markdown, { text }) });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     if (resolveOpenSessionLink !== undefined) app.provide(OpenSessionLinkKey, resolveOpenSessionLink);
     app.mount(host);
     await vi.waitFor(async () => {
@@ -354,7 +354,7 @@ describe('Markdown file path links with resolveFilePath', () => {
   it('resolves angle-bracketed image sources containing spaces', async () => {
     const prop = vi.fn(async (src: string) => `data:image/png;base64,iVBORw0KGgo=`);
     app = createApp({ render: () => h(Markdown, { text: '![logo](<KIMI CODE LOGO/Original Logo.png>)', resolveImage: prop }) });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
     await vi.waitFor(async () => {
       await nextTick();

@@ -86,7 +86,7 @@ import { openAgentSettings, openHostSettings, useInlineSlashTrigger, useInputHis
 import { useMentionMenu, type MentionEntry } from '@xy-code/app-client/composables';
 import { useComposerDraft } from '@xy-code/app-client/composables';
 import { useAttachmentUpload, usePasteImageAutoMention } from '@xy-code/app-client/composables';
-import { useKimiWebClient } from '@xy-code/app-client/client';
+import { useXYCodeWebClient } from '@xy-code/app-client/client';
 import { effortSwitchStore, hostsStore, sessionsStore, modelsStore } from '@xy-code/app-client/stores';
 import {
   createComposerEditor,
@@ -184,7 +184,7 @@ const composerStatusNote = computed(() => props.sessionSubmitBlockedReason ?? pr
 const { t, locale } = useI18n();
 const providerCatalog = modelsStore();
 const panelApi = inject(panelApiKey, undefined);
-const client = useKimiWebClient();
+const client = useXYCodeWebClient();
 
 const sessionId = client.activeSessionId;
 const scopeId = computed(() => props.draftScopeKey ?? sessionId.value);

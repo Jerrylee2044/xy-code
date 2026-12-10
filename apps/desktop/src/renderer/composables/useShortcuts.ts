@@ -98,7 +98,7 @@ interface MenuShortcutBridge {
 
 function pushMenuShortcuts(): void {
   if (typeof window === 'undefined') return;
-  const bridge = (window as { kimiDesktop?: MenuShortcutBridge }).kimiDesktop;
+  const bridge = (window as { xyCodeDesktop?: MenuShortcutBridge }).xyCodeDesktop;
   if (typeof bridge?.setMenuShortcuts !== 'function') return;
   const bindings: Record<string, string | null> = {};
   for (const id of MENU_SYNCED_ACTIONS) {
@@ -108,8 +108,8 @@ function pushMenuShortcuts(): void {
 }
 
 const screenshotSupported = typeof window !== 'undefined' && (
-  window as { kimiDesktop?: { isScreenshotSupported?: () => boolean } }
-).kimiDesktop?.isScreenshotSupported?.() === true;
+  window as { xyCodeDesktop?: { isScreenshotSupported?: () => boolean } }
+).xyCodeDesktop?.isScreenshotSupported?.() === true;
 const GLOBAL_SHORTCUT_ACTIONS: readonly ['summonApp'] | readonly ['summonApp', 'captureScreenshot'] = screenshotSupported
   ? ['summonApp', 'captureScreenshot']
   : ['summonApp'];
@@ -140,7 +140,7 @@ async function ensureResumed(bridge: GlobalShortcutBridge): Promise<boolean> {
 async function pushGlobalShortcuts(force = false): Promise<void> {
   if (recordingGlobalShortcut) return;
   if (typeof window === 'undefined') return;
-  const bridge = (window as { kimiDesktop?: GlobalShortcutBridge }).kimiDesktop;
+  const bridge = (window as { xyCodeDesktop?: GlobalShortcutBridge }).xyCodeDesktop;
   if (typeof bridge?.setGlobalShortcut !== 'function') return;
   if (!(await ensureResumed(bridge))) return;
   const setGlobalShortcut = bridge.setGlobalShortcut.bind(bridge);
@@ -166,7 +166,7 @@ export async function setGlobalShortcutRecording(suspended: boolean): Promise<vo
   if (suspended) recordingGlobalShortcut = true;
   await nextTick();
   globalQueue = globalQueue.then(async () => {
-    const bridge = (window as { kimiDesktop?: GlobalShortcutBridge }).kimiDesktop;
+    const bridge = (window as { xyCodeDesktop?: GlobalShortcutBridge }).xyCodeDesktop;
     try {
       await bridge?.setGlobalShortcutSuspended?.(suspended);
       mainRecordingSuspended = suspended;

@@ -6,7 +6,7 @@ import { ensureFdPath as locateFdPath } from '@xy-code/agent-core-v2/os/backends
 
 import { getBinDir, getDataDir } from '#/utils/paths';
 import { resolveCommandPath } from '#/utils/process/resolve-command';
-import { currentKimiRegion } from '#/utils/region';
+import { currentXYCodeRegion } from '#/utils/region';
 
 export {
   fdArchiveUrl,
@@ -47,7 +47,7 @@ export async function ensureFdPath(): Promise<string | null> {
         shareDir: getDataDir(),
         preferCached: true,
         allowDownload: true,
-        resolveRegion: currentKimiRegion,
+        resolveRegion: currentXYCodeRegion,
         resolveSystemCandidate: resolveCommandPath,
       },
     );

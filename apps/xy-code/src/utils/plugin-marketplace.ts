@@ -3,14 +3,14 @@ import {
   parsePluginMarketplace,
   PluginAvailabilityStore,
   readPluginMarketplace,
-  resolveKimiHome,
+  resolveXYCodeHome,
   withLatestVersions,
   type PluginMarketplace,
   type PluginMarketplaceEntry,
 } from '@xy-code/xy-code-sdk/lite';
 import {
   XY_CODE_PROVIDER_NAME,
-  KimiOAuthToolkit,
+  XYCodeOAuthToolkit,
 } from '@xy-code/xy-code-oauth';
 
 import {
@@ -18,7 +18,7 @@ import {
   xyCodePluginMarketplaceUrl,
   MARKETPLACE_VERSION_LOOKUP_TIMEOUT_MS,
 } from '#/constant/app';
-import { currentKimiManagedRuntimeAuth } from '#/utils/region';
+import { currentXYCodeManagedRuntimeAuth } from '#/utils/region';
 
 export {
   computeUpdateStatus,
@@ -36,7 +36,7 @@ export interface LoadPluginMarketplaceOptions {
   readonly source?: string;
   readonly fetchImpl?: typeof fetch;
   readonly getAccessToken?: () => Promise<string | undefined>;
-  readonly kimiHomeDir?: string;
+  readonly xyCodeHomeDir?: string;
   readonly reconcileAvailability?: (changed: boolean) => Promise<void>;
 }
 
@@ -77,7 +77,7 @@ export async function loadPluginMarketplace(
     },
   });
   const marketplace = parsePluginMarketplace(read.raw, read.location);
-  const availability = new PluginAvailabilityStore(options.kimiHomeDir ?? resolveKimiHome());
+  const availability = new PluginAvailabilityStore(options.xyCodeHomeDir ?? resolveXYCodeHome());
   await availability.refresh();
   const changed = await availability.update(marketplace);
   await options.reconcileAvailability?.(changed);
@@ -131,8 +131,8 @@ function nonEmptyString(value: unknown): string | undefined {
 }
 
 async function defaultManagedAccessToken(): Promise<string> {
-  const auth = currentKimiManagedRuntimeAuth();
-  return new KimiOAuthToolkit({ homeDir: resolveKimiHome() })
+  const auth = currentXYCodeManagedRuntimeAuth();
+  return new XYCodeOAuthToolkit({ homeDir: resolveXYCodeHome() })
     .tokenProvider(XY_CODE_PROVIDER_NAME, auth.oauthRef)
     .getAccessToken();
 }

@@ -1,1 +1,1 @@
-export { kimiOpenAIDecodeFixtures } from './usage-hoist';
+export { xyCodeOpenAIDecodeFixtures } from './usage-hoist';

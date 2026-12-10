@@ -1,9 +1,9 @@
-import type { KimiConfig, KimiConfigPatch } from '@xy-code/xy-code-sdk';
+import type { XYCodeConfig, XYCodeConfigPatch } from '@xy-code/xy-code-sdk';
 
 export interface SurveySettingMigrationDeps {
   readonly legacyValue: boolean | undefined;
-  readonly getConfig: () => Promise<KimiConfig>;
-  readonly setConfig: (patch: KimiConfigPatch) => Promise<unknown>;
+  readonly getConfig: () => Promise<XYCodeConfig>;
+  readonly setConfig: (patch: XYCodeConfigPatch) => Promise<unknown>;
   readonly dropLegacy: () => Promise<void>;
   readonly warn: (message: string) => void;
 }

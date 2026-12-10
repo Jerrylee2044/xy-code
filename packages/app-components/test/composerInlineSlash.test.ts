@@ -15,7 +15,7 @@ vi.mock('@xy-code/app-client/client', async (importOriginal) => {
   clientState.skills = vue.ref<AppSkill[]>([]);
   return {
     ...actual,
-    useKimiWebClient: () => ({
+    useXYCodeWebClient: () => ({
       activeSessionId: clientState.activeSessionId!,
       activeWorkspaceId: vue.ref('ws-1'),
       activeSessionEnvironment: vue.ref('local'),
@@ -58,9 +58,9 @@ vi.mock('@xy-code/app-client/client', async (importOriginal) => {
   };
 });
 
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { initClientApi, resetClientApi } from '@xy-code/app-client/client';
-import { createFakeKimiWebApi } from '@xy-code/app-client/testing';
+import { createFakeXYCodeWebApi } from '@xy-code/app-client/testing';
 import { useInlineSlashTrigger } from '@xy-code/app-client/composables';
 import { liveComposerEditorFor, runComposerMenuEdit, type ComposerEditorApi } from '@xy-code/app-composer/runtime';
 import Composer from '../src/composer/Composer.vue';
@@ -84,7 +84,7 @@ function mountComposer(): void {
       onSubmit: (payload: { text: string }) => { submitted.push(payload.text); },
     }),
   });
-  app.use(createKimiI18n({ locale: 'zh' }));
+  app.use(createXYCodeI18n({ locale: 'zh' }));
   app.mount(host);
 }
 
@@ -153,7 +153,7 @@ beforeEach(() => {
   currentSid = `sess-inline-${++sessionSeq}`;
   clientState.activeSessionId!.value = currentSid;
   clientState.skills!.value = [...SKILLS];
-  initClientApi(createFakeKimiWebApi());
+  initClientApi(createFakeXYCodeWebApi());
   useInlineSlashTrigger().setInlineSlashTrigger(true);
   host = document.createElement('div');
   document.body.append(host);

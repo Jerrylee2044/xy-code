@@ -2,15 +2,15 @@ import { readApiErrorMessage } from './api-error';
 import {
   XY_CODE_PLATFORM_ID,
   XY_CODE_PROVIDER_NAME,
-  type ManagedKimiConfigShape,
-  type ManagedKimiModelAlias,
+  type ManagedXYCodeConfigShape,
+  type ManagedXYCodeModelAlias,
 } from './managed-xy-code';
 import { CUSTOM_REGISTRY_MODEL_FIELDS, mergeRefreshedModelAlias } from './model-alias-merge';
 import { OPEN_PLATFORMS } from './open-platform';
 import { nonEmptyString } from './provider-credential';
 import { isRecord } from './utils';
 
-export type { ManagedKimiConfigShape };
+export type { ManagedXYCodeConfigShape };
 
 export interface CustomRegistrySource {
   readonly kind: 'apiJson';
@@ -416,7 +416,7 @@ function retainedApiKeyEnv(
 }
 
 export function applyCustomRegistryProvider(
-  config: ManagedKimiConfigShape,
+  config: ManagedXYCodeConfigShape,
   entry: CustomRegistryProviderEntry,
   source: CustomRegistrySource,
   priorProviders?: Readonly<Record<string, unknown>>,
@@ -443,7 +443,7 @@ export function applyCustomRegistryProvider(
   if (isRecord(existing) && typeof existing['displayName'] === 'string') {
     providerRecord['displayName'] = existing['displayName'];
   }
-  config.providers[providerKey] = providerRecord as ManagedKimiConfigShape['providers'][string];
+  config.providers[providerKey] = providerRecord as ManagedXYCodeConfigShape['providers'][string];
 
   const existingModels = config.models ?? {};
   const upstreamKeys = new Set(
@@ -472,7 +472,7 @@ export function applyCustomRegistryProvider(
     const targetAlias =
       target === undefined || target[1].id === model.id ? undefined : `${providerKey}/${target[0]}`;
 
-    const remoteAlias: ManagedKimiModelAlias = {
+    const remoteAlias: ManagedXYCodeModelAlias = {
       provider: providerKey,
       model: model.id,
       maxContextSize,
@@ -503,7 +503,7 @@ export function applyCustomRegistryProvider(
 }
 
 export function removeCustomRegistryProvider(
-  config: ManagedKimiConfigShape,
+  config: ManagedXYCodeConfigShape,
   providerId: string,
 ): void {
   delete config.providers[providerId];
@@ -527,7 +527,7 @@ export function removeCustomRegistryProvider(
 }
 
 export function declaredUpgradeTarget(
-  config: ManagedKimiConfigShape,
+  config: ManagedXYCodeConfigShape,
   alias: string | undefined,
 ): string | undefined {
   const model = alias === undefined ? undefined : config.models?.[alias];
@@ -560,7 +560,7 @@ export interface CustomRegistryRemoval {
 }
 
 export function removeCustomRegistryEntries(
-  config: ManagedKimiConfigShape,
+  config: ManagedXYCodeConfigShape,
   entries: Record<string, CustomRegistryProviderEntry>,
   source: CustomRegistrySource,
 ): CustomRegistryRemoval {
@@ -589,7 +589,7 @@ export function removeCustomRegistryEntries(
 export type CustomRegistryReplacementKeys = Readonly<Record<string, readonly string[]>>;
 
 export function customRegistryReplacementKeys(
-  config: ManagedKimiConfigShape,
+  config: ManagedXYCodeConfigShape,
   entries: Record<string, CustomRegistryProviderEntry>,
   source: CustomRegistrySource,
 ): CustomRegistryReplacementKeys {
@@ -616,7 +616,7 @@ export function customRegistryReplacementKeys(
 }
 
 export function applyCustomRegistryEntries(
-  config: ManagedKimiConfigShape,
+  config: ManagedXYCodeConfigShape,
   entries: Record<string, CustomRegistryProviderEntry>,
   source: CustomRegistrySource,
   removal?: CustomRegistryRemoval,

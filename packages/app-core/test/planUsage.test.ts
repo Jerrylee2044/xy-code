@@ -70,7 +70,7 @@ describe('monthlyBreakdown', () => {
           usages: { monthTotal: { usedRatio: 0.4 }, monthCode: { usedRatio: 0.25 } },
         }),
       ),
-    ).toEqual({ totalRatio: 0.4, codeRatio: 0.25, kimiRatio: 0.15 });
+    ).toEqual({ totalRatio: 0.4, codeRatio: 0.25, xyCodeRatio: 0.15 });
   });
 
   it('returns null when the monthly window is missing', () => {
@@ -85,7 +85,7 @@ describe('monthlyBreakdown', () => {
           usages: { monthTotal: { usedRatio: 0.2 }, monthCode: { usedRatio: 1.4 } },
         }),
       ),
-    ).toEqual({ totalRatio: 0.2, codeRatio: 1, kimiRatio: 0 });
+    ).toEqual({ totalRatio: 0.2, codeRatio: 1, xyCodeRatio: 0 });
   });
 });
 

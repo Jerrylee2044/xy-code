@@ -1,16 +1,16 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { KimiWebApi, TurnFileHistoryChange } from '@xy-code/app-core/api';
+import type { XYCodeWebApi, TurnFileHistoryChange } from '@xy-code/app-core/api';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 import {
   clearTurnFileHistorySession,
   turnFileChangesFetcher,
   turnFileContentFetcher,
 } from '../src/client/turnFileHistory';
 
-const getTurnFileChanges = vi.fn<KimiWebApi['getTurnFileChanges']>();
-const getTurnFileContent = vi.fn<KimiWebApi['getTurnFileContent']>();
+const getTurnFileChanges = vi.fn<XYCodeWebApi['getTurnFileChanges']>();
+const getTurnFileContent = vi.fn<XYCodeWebApi['getTurnFileContent']>();
 
 function changes(path: string): TurnFileHistoryChange[] {
   return [{ path, status: 'modified', additions: 1, deletions: 0 }];
@@ -31,15 +31,15 @@ beforeEach(() => {
   clearTurnFileHistorySession('s2');
   getTurnFileChanges.mockReset();
   getTurnFileContent.mockReset();
-  initClientApi(createFakeKimiWebApi({ getTurnFileChanges, getTurnFileContent } as never));
-  setKimiClientDeps({
+  initClientApi(createFakeXYCodeWebApi({ getTurnFileChanges, getTurnFileContent } as never));
+  setXYCodeClientDeps({
     t: (key) => key,
   });
 });
 
 afterEach(() => {
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
 });
 
 describe('turnFileChangesFetcher', () => {

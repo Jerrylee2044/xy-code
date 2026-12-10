@@ -30,7 +30,7 @@ describe('screenshot shortcut recording', () => {
       return id === 'summonApp' && delaySummon ? summonReply : Promise.resolve<GlobalShortcutResult>({ ok: true });
     });
     vi.stubGlobal('localStorage', { getItem: () => null, setItem: vi.fn() });
-    vi.stubGlobal('kimiDesktop', {
+    vi.stubGlobal('xyCodeDesktop', {
       isScreenshotSupported: () => true,
       setGlobalShortcut,
       setGlobalShortcutSuspended: async (value: boolean) => {

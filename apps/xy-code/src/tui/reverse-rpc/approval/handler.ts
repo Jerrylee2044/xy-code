@@ -1,7 +1,7 @@
 import type { ApprovalHandler, ApprovalRequest, ApprovalResponse } from '@xy-code/xy-code-sdk';
 
 import { adaptApprovalRequest } from './adapter';
-import { MAIN_AGENT_ID } from '#/tui/constant/kimi-tui';
+import { MAIN_AGENT_ID } from '#/tui/constant/xy-code-tui';
 import type { ProgramStatusInteractionTracker } from '#/tui/controllers/program-status';
 import { isToolCallId, type TurnTimeline } from '#/tui/utils/turn-timeline';
 

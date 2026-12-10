@@ -1,21 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import { createApp } from 'vue';
 import { createI18n } from 'vue-i18n';
-import { createKimiI18n, KimiI18nKey, useKimiI18n } from '../src';
+import { createXYCodeI18n, XYCodeI18nKey, useXYCodeI18n } from '../src';
 
-describe('createKimiI18n', () => {
+describe('createXYCodeI18n', () => {
   it('returns the Chinese message for locale "zh"', () => {
-    const i18n = createKimiI18n({ locale: 'zh' });
+    const i18n = createXYCodeI18n({ locale: 'zh' });
     expect(i18n.global.t('filePreview.copyCode')).toBe('复制代码');
   });
 
   it('returns the English message for locale "en"', () => {
-    const i18n = createKimiI18n({ locale: 'en' });
+    const i18n = createXYCodeI18n({ locale: 'en' });
     expect(i18n.global.t('filePreview.copyCode')).toBe('Copy code');
   });
 
   it('names the conversation being submitted and reports rating and attachment failures in Chinese', () => {
-    const { t } = createKimiI18n({ locale: 'zh' }).global;
+    const { t } = createXYCodeI18n({ locale: 'zh' }).global;
     expect(t('feedback.uploadConversation')).toBe('同时提交本次会话记录');
     expect(t('feedback.undoFailed')).toBe('取消评价失败');
     expect(t('feedback.uploadFailed', { names: '诊断日志' })).toBe('诊断日志提交失败');
@@ -23,7 +23,7 @@ describe('createKimiI18n', () => {
   });
 
   it('provides paste-image auto-mention settings copy in en and zh', () => {
-    const i18n = createKimiI18n({ locale: 'en' });
+    const i18n = createXYCodeI18n({ locale: 'en' });
     expect(i18n.global.t('settings.composerSection')).toBe('Composer');
     expect(i18n.global.t('settings.pasteImageAutoMention')).toBe('Auto-mention pasted images');
     expect(i18n.global.t('settings.pasteImageAutoMentionHint')).toBe('Add an @ mention when you paste an image into the composer');
@@ -34,7 +34,7 @@ describe('createKimiI18n', () => {
   });
 
   it('provides inline slash trigger settings copy in en and zh', () => {
-    const i18n = createKimiI18n({ locale: 'en' });
+    const i18n = createXYCodeI18n({ locale: 'en' });
     expect(i18n.global.t('settings.inlineSlashTrigger')).toBe('Use / for skills in drafts');
     expect(i18n.global.t('settings.inlineSlashTriggerHint')).toBe(
       'Type / in a draft to open the skills list and insert a skill tag',
@@ -45,7 +45,7 @@ describe('createKimiI18n', () => {
   });
 
   it('renders effort switch confirmation titles in en and zh', () => {
-    const i18n = createKimiI18n({ locale: 'en' });
+    const i18n = createXYCodeI18n({ locale: 'en' });
     expect(i18n.global.t('model.switchEffortConfirmTitle', { from: 'high', to: 'max' })).toBe(
       'Confirm effort switch from high to max?',
     );
@@ -56,14 +56,14 @@ describe('createKimiI18n', () => {
   });
 
   it('renders the /goal description in full (pipe chars are escaped literals, not plural separators)', () => {
-    const i18n = createKimiI18n({ locale: 'en' });
+    const i18n = createXYCodeI18n({ locale: 'en' });
     expect(i18n.global.t('commands.goal.desc')).toBe(
       'Create/control a goal: /goal <objective>, /goal pause|resume|cancel',
     );
   });
 
   it('renders cron field labels in en and zh', () => {
-    const i18n = createKimiI18n({ locale: 'en' });
+    const i18n = createXYCodeI18n({ locale: 'en' });
     expect(i18n.global.t('tools.cron.field.id')).toBe('ID');
     expect(i18n.global.t('tools.cron.field.cron')).toBe('Cron expression');
     i18n.global.locale.value = 'zh';
@@ -72,14 +72,14 @@ describe('createKimiI18n', () => {
   });
 
   it('renders the worktree base row copy in en and zh', () => {
-    const i18n = createKimiI18n({ locale: 'en' });
+    const i18n = createXYCodeI18n({ locale: 'en' });
     expect(i18n.global.t('worktreeSession.createdFrom', { ref: 'origin/main' })).toBe('Worktree from origin/main');
     i18n.global.locale.value = 'zh';
     expect(i18n.global.t('worktreeSession.createdFrom', { ref: 'origin/main' })).toBe('工作树-基于 origin/main 创建');
   });
 
   it('renders workspace section heading and unnamed workspace fallback in en and zh', () => {
-    const i18n = createKimiI18n({ locale: 'en' });
+    const i18n = createXYCodeI18n({ locale: 'en' });
     expect(i18n.global.t('account.workspaceSection')).toBe('Workspace');
     expect(i18n.global.t('account.unnamedWorkspace')).toBe('Not set');
     i18n.global.locale.value = 'zh';
@@ -88,8 +88,8 @@ describe('createKimiI18n', () => {
   });
 });
 
-describe('useKimiI18n', () => {
-  it('prefers the app-provided KimiI18nKey over the global vue-i18n', () => {
+describe('useXYCodeI18n', () => {
+  it('prefers the app-provided XYCodeI18nKey over the global vue-i18n', () => {
     const globalI18n = createI18n({
       legacy: false,
       locale: 'en',
@@ -97,11 +97,11 @@ describe('useKimiI18n', () => {
     });
     const app = createApp({});
     app.use(globalI18n);
-    app.provide(KimiI18nKey, { t: (key: string) => `INJECTED:${key}` });
+    app.provide(XYCodeI18nKey, { t: (key: string) => `INJECTED:${key}` });
 
     let resolved = '';
     app.runWithContext(() => {
-      resolved = useKimiI18n().t('filePreview.copyCode');
+      resolved = useXYCodeI18n().t('filePreview.copyCode');
     });
     expect(resolved).toBe('INJECTED:filePreview.copyCode');
   });

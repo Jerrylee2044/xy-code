@@ -5,7 +5,7 @@ import type { ConversationStatus, PermissionMode } from '../../types';
 import type { AppModel, ManagedUserInfo, ManagedWorkspace, ThinkingLevel } from '../../api/types';
 import { showWorkspaceSwitchFailureToast } from '../../lib/workspaceSwitchToast';
 import type { ColorScheme, FontScale } from '@xy-code/app-client/client';
-import { toast, useKimiWebClient } from '@xy-code/app-client/client';
+import { toast, useXYCodeWebClient } from '@xy-code/app-client/client';
 import { effortSwitchStore } from '@xy-code/app-client/stores';
 import { useActivityRunFolding, useConfirmDialog, useInlineSlashTrigger, usePasteImageAutoMention, useRunningSendMode, useTurnFolding, type RunningSendMode, type SettingsHighlightKey } from '@xy-code/app-client/composables';
 import { track } from '../../lib/track';
@@ -39,7 +39,7 @@ function onRunningSendModeChange(mode: RunningSendMode): void {
   track('settings_changed', { key: 'running-send-mode', value: mode, source_panel: 'mobile_settings' });
 }
 
-const client = useKimiWebClient();
+const client = useXYCodeWebClient();
 const effortSwitchConfirmPending = computed(() => effortSwitchStore().pending);
 
 const props = withDefaults(

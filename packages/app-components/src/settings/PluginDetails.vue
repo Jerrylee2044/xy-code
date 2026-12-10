@@ -3,11 +3,11 @@ import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { Badge, Icon, IconButton, Link, Spinner } from '@xy-code/app-ui';
 import {
-  isKimiCuMacCapability,
-  isKimiCuPermissionMissing,
+  isXYCodeCuMacCapability,
+  isXYCodeCuPermissionMissing,
   isWebBridgeExtensionDisconnected,
   pluginUsesInstalledCapabilities,
-  readKimiCuPermissions,
+  readXYCodeCuPermissions,
   usePlugins,
   useMcpAuthorization,
   type PluginViewModel,
@@ -54,12 +54,12 @@ const officialBadge = computed(() => originLabel.value === t('settings.plugins.o
 const showWebBridgeBadge = computed(() => isWebBridgeExtensionDisconnected(props.row));
 const showCuWaitingBadge = computed(() =>
   props.cuPermissionWaiting &&
-  isKimiCuMacCapability(props.row) &&
+  isXYCodeCuMacCapability(props.row) &&
   props.row.installedPlugin?.enabled === true &&
-  !readKimiCuPermissions(props.row).granted,
+  !readXYCodeCuPermissions(props.row).granted,
 );
 const showCuPermissionBadge = computed(() =>
-  !showCuWaitingBadge.value && isKimiCuPermissionMissing(props.row),
+  !showCuWaitingBadge.value && isXYCodeCuPermissionMissing(props.row),
 );
 
 const capabilities = ref<AppPluginCapabilities>();

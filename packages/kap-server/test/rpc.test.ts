@@ -582,7 +582,7 @@ describe('server-v2 /api/v1/debug RPC', () => {
     try {
       await writeFile(join(pluginRoot, 'deploy.md'), '---\ndescription: Deploy\n---\n\nDeploy body', 'utf8');
       await writeFile(
-        join(pluginRoot, 'kimi.plugin.json'),
+        join(pluginRoot, 'xy-code.plugin.json'),
         JSON.stringify({ name: 'rpc-plugin', commands: ['./deploy.md'] }),
         'utf8',
       );

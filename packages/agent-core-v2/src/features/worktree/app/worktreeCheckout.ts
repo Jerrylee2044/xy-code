@@ -41,7 +41,7 @@ export async function resolveWorktreeCheckout(
     () => false,
     () => true,
   );
-  const kimiDir = await canonicalPath(fs, worktreesDirFor(homeDir, repoRoot));
-  const kind = sameDir(dirname(checkoutRoot), kimiDir) ? 'managed' : 'linked';
+  const xyCodeDir = await canonicalPath(fs, worktreesDirFor(homeDir, repoRoot));
+  const kind = sameDir(dirname(checkoutRoot), xyCodeDir) ? 'managed' : 'linked';
   return { repoRoot, checkoutRoot, relativePath, kind, bare };
 }

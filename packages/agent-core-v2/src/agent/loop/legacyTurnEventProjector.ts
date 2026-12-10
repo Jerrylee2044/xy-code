@@ -9,7 +9,7 @@ import { toErrorMessage } from '#/_base/errors/errorMessage';
 import { retryErrorFields } from '#/_base/utils/retry';
 import { USER_PROMPT_ORIGIN, type PromptOrigin } from '#/agent/contextMemory/types';
 import type { IEventBus } from '#/app/event/eventBus';
-import { ErrorCodes, Error2, fromErrorPayload, isCodedError, isError2, toKimiErrorPayload } from '#/errors';
+import { ErrorCodes, Error2, fromErrorPayload, isCodedError, isError2, toXYCodeErrorPayload } from '#/errors';
 
 import { CoreLoopEvent, coreTurnStart, turnOutcomeResult } from './coreLoopEvent';
 import { isMaxStepsExceededError, type LoopSnapshot } from './loop';
@@ -439,7 +439,7 @@ function stepInterruptionDetail(
   }
   const failure = outcome.type === 'failed' ? outcome.error : undefined;
   const error = (isError2(failure) ? failure : undefined)
-    ?? (isCodedError(failure) ? fromErrorPayload(toKimiErrorPayload(failure)) : undefined)
+    ?? (isCodedError(failure) ? fromErrorPayload(toXYCodeErrorPayload(failure)) : undefined)
     ?? failure
     ?? (outcome.type === 'blocked'
       ? new Error2(ErrorCodes.INTERNAL, outcome.cause.message ?? outcome.cause.reason)
@@ -476,7 +476,7 @@ function fallbackTurnEnded(
       ? turnInterruptReason({
           type: 'failed',
           steps: 0,
-          error: fromErrorPayload(error ?? toKimiErrorPayload(new Error('Turn failed'))),
+          error: fromErrorPayload(error ?? toXYCodeErrorPayload(new Error('Turn failed'))),
         })
       : 'blocked';
   return {

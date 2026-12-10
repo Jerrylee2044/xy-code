@@ -4,13 +4,13 @@ import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { KimiRegion } from '@xy-code/xy-code-oauth';
+import type { XYCodeRegion } from '@xy-code/xy-code-oauth';
 import { z } from 'zod';
 
 import { ClientConfigClient } from '#/client-configs/node/client-configs';
 import { clientUpgradePolicySchema, isUpgradeRequired, resolveUpgradeMinimumVersion } from '#/client-configs/node/upgrade-policy';
 
-let region: KimiRegion = 'mainland-cn';
+let region: XYCodeRegion = 'mainland-cn';
 let baseUrlOverride: string | undefined;
 let cacheDir: string | undefined;
 

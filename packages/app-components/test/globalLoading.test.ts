@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, reactive, type App } from 'vue';
 import { afterEach, describe, expect, it } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import type { BootStage, ConnectIssue } from '@xy-code/app-core/lib';
 
 import GlobalLoading from '../src/GlobalLoading.vue';
@@ -24,7 +24,7 @@ async function mountLoading(props: LoadingProps): Promise<HTMLElement> {
   const host = document.createElement('div');
   document.body.append(host);
   app = createApp({ render: () => h(GlobalLoading, props) });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.mount(host);
   await nextTick();
   const splash = document.querySelector<HTMLElement>('[role="status"][aria-label="Connecting…"]');

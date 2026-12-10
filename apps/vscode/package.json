@@ -46,7 +46,7 @@
   "pricing": "Free",
   "activationEvents": [],
   "main": "./dist/extension.js",
-  "icon": "resources/kimi-icon-storefront.png",
+  "icon": "resources/xy-code-icon-storefront.png",
   "contributes": {
     "configuration": {
       "title": "XY Code",
@@ -134,7 +134,7 @@
         "icon": "$(output)"
       },
       {
-        "command": "kimi.resetKimi",
+        "command": "kimi.resetXYCode",
         "title": "XY Code: Reset (in case of any issues/no response)",
         "icon": "$(refresh)"
       },
@@ -166,7 +166,7 @@
         {
           "id": "kimi-sidebar",
           "title": "XY Code",
-          "icon": "resources/kimi-icon.svg"
+          "icon": "resources/xy-code-icon.svg"
         }
       ]
     },
@@ -222,7 +222,7 @@
           "when": "true"
         },
         {
-          "command": "kimi.resetKimi",
+          "command": "kimi.resetXYCode",
           "when": "true"
         },
         {

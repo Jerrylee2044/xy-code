@@ -2,7 +2,7 @@
   "name": "@xy-code/xy-code-oauth",
   "version": "0.6.0",
   "private": true,
-  "description": "Kimi OAuth toolkit for managed XY Code authentication",
+  "description": "XYCode OAuth toolkit for managed XY Code authentication",
   "license": "MIT",
   "author": "Moonshot AI",
   "homepage": "https://github.com/Jerrylee2044/xy-code/tree/main/packages/oauth#readme",

@@ -1,6 +1,6 @@
 import { computed, ref, type ComputedRef, type Ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useKimiWebClient } from '@xy-code/app-client/client';
+import { useXYCodeWebClient } from '@xy-code/app-client/client';
 import { openWorktreeSettings } from '@xy-code/app-client/composables';
 import {
   createDecisionCardView,
@@ -16,7 +16,7 @@ export interface CreateCardActions {
 }
 
 export function useCreateCardActions(): CreateCardActions {
-  const client = useKimiWebClient();
+  const client = useXYCodeWebClient();
   const { t } = useI18n();
   const busyAction = ref<CreateCardActionId | null>(null);
 

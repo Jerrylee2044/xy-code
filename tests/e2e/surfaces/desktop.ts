@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { ELECTRON_BROWSER_PRELOAD, killProcessTree, NETWORK_GUARD_PRELOAD, networkGuardEnv, readNetworkViolations, repoPath, systemBrowserEnv, TIMEOUTS, until } from '@xy-code/testkit/fixtures';
 import { _electron, type ElectronApplication, type Page } from '@playwright/test';
 
-import { StartupFailure, type BrowserControl, type Diagnostic, type KimiAccount, type PageDialogAnswerer, type ReopenState, type SitePermissionSetting, type SurfaceDriver, type SurfaceLaunch, type TerminalCloseAnswer } from '../support/verbs';
+import { StartupFailure, type BrowserControl, type Diagnostic, type XYCodeAccount, type PageDialogAnswerer, type ReopenState, type SitePermissionSetting, type SurfaceDriver, type SurfaceLaunch, type TerminalCloseAnswer } from '../support/verbs';
 import { productEnv } from './environment';
 import { offlineStubs } from './offline';
 import { OFFLINE_NAMES, PageDriver, reasonOf } from './page-driver';
@@ -21,7 +21,7 @@ interface DesktopLaunch {
   readonly launch: number;
   readonly lastPrompt: string | undefined;
   readonly workspaceTrust: SurfaceLaunch['workspaceTrust'];
-  readonly account: KimiAccount | undefined;
+  readonly account: XYCodeAccount | undefined;
 }
 
 class DesktopDriver extends PageDriver {
@@ -275,7 +275,7 @@ class DesktopDriver extends PageDriver {
   }
 }
 
-export async function startDesktop({ home, reopen, workspaceTrust, kimiAccount }: SurfaceLaunch): Promise<SurfaceDriver<'desktop'>> {
+export async function startDesktop({ home, reopen, workspaceTrust, xyCodeAccount }: SurfaceLaunch): Promise<SurfaceDriver<'desktop'>> {
   const desktop = repoPath('apps', 'desktop');
   for (const built of [join(desktop, 'out', 'main.cjs'), join(desktop, 'desktop-dist', 'index.html')]) {
     if (!existsSync(built)) throw new Error(`${built} does not exist; build the Desktop app first with "pnpm --filter xy-code-app run build".`);
@@ -290,7 +290,7 @@ export async function startDesktop({ home, reopen, workspaceTrust, kimiAccount }
     args: ['-r', fileURLToPath(NETWORK_GUARD_PRELOAD), '-r', fileURLToPath(ELECTRON_BROWSER_PRELOAD), ...softwareRendering, desktop, `--user-data-dir=${join(home.root, 'user-data')}`, '--lang=en-US', ...workspace, OFFLINE_NAMES],
     cwd: home.workspace,
     env: {
-      ...productEnv(home, kimiAccount, {
+      ...productEnv(home, xyCodeAccount, {
         ...windowsHome,
         ELECTRON_RUN_AS_NODE: undefined,
         LANG: 'en_US.UTF-8',
@@ -304,7 +304,7 @@ export async function startDesktop({ home, reopen, workspaceTrust, kimiAccount }
     timeout: TIMEOUTS.server,
   });
   app.context().on('dialog', () => undefined);
-  const driver = new DesktopDriver(app, home.root, home.workspace, networkLog, { launch, lastPrompt: reopen?.lastPrompt, workspaceTrust, account: kimiAccount });
+  const driver = new DesktopDriver(app, home.root, home.workspace, networkLog, { launch, lastPrompt: reopen?.lastPrompt, workspaceTrust, account: xyCodeAccount });
   try {
     await driver.ready();
     const expectedBash = process.env['E2E_EXPECT_WINDOWS_BASH'];

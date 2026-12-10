@@ -6,7 +6,7 @@ import { Markdown } from '@xy-code/app-markdown';
 import { useUpdateStatus } from '@xy-code/app-client/composables';
 import { configStore } from '@xy-code/app-client/stores';
 import { createForcedUpgradeController, resolveForcedUpgradeChannel } from '../lib/forcedUpgrade';
-import { getKimiWebApi } from '../api';
+import { getXYCodeWebApi } from '../api';
 
 const emit = defineEmits<{ 'update:visible': [value: boolean] }>();
 const { t, locale } = useI18n();
@@ -24,7 +24,7 @@ const controller = createForcedUpgradeController({
   ready,
   status: update.status,
   channel,
-  fetchPolicy: () => getKimiWebApi().getClientConfig('client_upgrade_policy', { background: false }),
+  fetchPolicy: () => getXYCodeWebApi().getClientConfig('client_upgrade_policy', { background: false }),
   check: update.check,
   download: update.download,
   install: update.install,

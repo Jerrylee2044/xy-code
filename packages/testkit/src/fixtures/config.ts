@@ -24,7 +24,7 @@ export interface ModelConfig {
   readonly extra?: Readonly<Record<string, TomlValue>>;
 }
 
-export interface KimiConfig {
+export interface XYCodeConfig {
   readonly defaultModel?: string;
   readonly defaultPermissionMode?: 'manual' | 'auto' | 'yolo';
   readonly defaultPlanMode?: boolean;
@@ -36,7 +36,7 @@ export interface KimiConfig {
   readonly raw?: string;
 }
 
-export function kimiConfigToml(config: KimiConfig): string {
+export function xyCodeConfigToml(config: XYCodeConfig): string {
   const document: Record<string, TomlValue> = {};
   if (config.defaultModel !== undefined) document['default_model'] = config.defaultModel;
   if (config.defaultPermissionMode !== undefined) document['default_permission_mode'] = config.defaultPermissionMode;
@@ -51,13 +51,13 @@ export function kimiConfigToml(config: KimiConfig): string {
   return config.raw === undefined ? body : `${body}\n${config.raw}\n`;
 }
 
-export async function writeKimiConfig(dataDir: string, config: KimiConfig): Promise<string> {
+export async function writeXYCodeConfig(dataDir: string, config: XYCodeConfig): Promise<string> {
   const path = join(dataDir, 'config.toml');
-  await writeFile(path, kimiConfigToml(config), 'utf8');
+  await writeFile(path, xyCodeConfigToml(config), 'utf8');
   return path;
 }
 
-export function mergeKimiConfig(base: KimiConfig, override: KimiConfig): KimiConfig {
+export function mergeXYCodeConfig(base: XYCodeConfig, override: XYCodeConfig): XYCodeConfig {
   return {
     ...base,
     ...override,

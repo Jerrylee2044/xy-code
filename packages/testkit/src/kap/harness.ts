@@ -1,7 +1,7 @@
 import { join } from 'node:path';
 
 import { TestkitError } from '#/errors';
-import { mergeKimiConfig, writeKimiConfig, type KimiConfig } from '#/fixtures/config';
+import { mergeXYCodeConfig, writeXYCodeConfig, type XYCodeConfig } from '#/fixtures/config';
 import { testEnv } from '#/fixtures/env';
 import { createTestHome, type TestHome } from '#/fixtures/home';
 import { writeMcpConfig, type McpServerEntry } from '#/fixtures/mcp';
@@ -45,7 +45,7 @@ export interface StartKapOptions<O extends KapLaunchOptions, S extends KapRunnin
   readonly startServer: (options: O) => Promise<S>;
   readonly model?: FakeModel;
   readonly provider?: FakeProviderOptions;
-  readonly config?: KimiConfig;
+  readonly config?: XYCodeConfig;
   readonly mcpServers?: Readonly<Record<string, McpServerEntry>>;
   readonly env?: Readonly<Record<string, string | undefined>>;
   readonly serverOptions?: Partial<O>;
@@ -66,7 +66,7 @@ export interface RestartCheckPlan {
 
 export const TESTKIT_HOST_IDENTITY: KapHostIdentity = { productName: 'testkit', version: '0.0.0-test', platform: 'testkit' };
 
-const BASE_CONFIG: KimiConfig = {
+const BASE_CONFIG: XYCodeConfig = {
   extra: { model_catalog: { refresh_on_start: false, refresh_interval_ms: 0 } },
 };
 
@@ -102,9 +102,9 @@ export class KapHarness<S extends KapRunningServer = KapRunningServer> extends K
     const token = options.token ?? `testkit-${Math.random().toString(36).slice(2)}`;
     if (options.model !== undefined) await options.model.listen();
     const config = [BASE_CONFIG, options.model === undefined ? {} : fakeModelConfig(options.model, options.provider), options.config ?? {}].reduce(
-      (merged, next) => mergeKimiConfig(merged, next),
+      (merged, next) => mergeXYCodeConfig(merged, next),
     );
-    await writeKimiConfig(home.dataDir, config);
+    await writeXYCodeConfig(home.dataDir, config);
     if (options.mcpServers !== undefined) await writeMcpConfig(join(home.dataDir, 'mcp.json'), options.mcpServers);
     const restoreHome = options.isolateHome === false ? undefined : pointHomeAt(home.home);
     const generic = options as unknown as StartKapOptions<KapLaunchOptions, S>;
@@ -141,8 +141,8 @@ export class KapHarness<S extends KapRunningServer = KapRunningServer> extends K
     this.restartBreaks.push({ ...options, reason: requireReason('expectRestartBreak', reason) });
   }
 
-  async writeConfig(config: KimiConfig): Promise<void> {
-    await writeKimiConfig(this.home.dataDir, config);
+  async writeConfig(config: XYCodeConfig): Promise<void> {
+    await writeXYCodeConfig(this.home.dataDir, config);
   }
 
   async close(): Promise<void> {

@@ -1,6 +1,6 @@
 import { ErrorCodes, type ClientKind, type HostUiCapability } from '@xy-code/xy-code-sdk/lite';
 
-import { currentKimiManagedRuntimeAuth, currentKimiProfile } from '#/utils/region';
+import { currentXYCodeManagedRuntimeAuth, currentXYCodeProfile } from '#/utils/region';
 
 export const PRODUCT_NAME = 'XY Code';
 export const CLI_COMMAND_NAME = 'xycode';
@@ -50,7 +50,7 @@ export const OAUTH_LOGIN_REQUIRED_CODE = ErrorCodes.AUTH_LOGIN_REQUIRED;
 
 export const FEEDBACK_ISSUE_URL = 'https://github.com/Jerrylee2044/xy-code/issues';
 export function xyCodeSignupUrl(): string {
-  return `${currentKimiProfile().siteBase}/code`;
+  return `${currentXYCodeProfile().siteBase}/code`;
 }
 
 export const FEEDBACK_VERSION_PREFIX = 'xy-code-';
@@ -75,8 +75,8 @@ export {
   XY_CODE_PLUGIN_MARKETPLACE_URL_ENV,
 } from '@xy-code/xy-code-sdk/lite';
 export function xyCodePluginMarketplaceUrl(): string {
-  const auth = currentKimiManagedRuntimeAuth();
-  const baseUrl = (auth.baseUrl ?? currentKimiProfile().baseUrl).trim().replace(/\/+$/, '');
+  const auth = currentXYCodeManagedRuntimeAuth();
+  const baseUrl = (auth.baseUrl ?? currentXYCodeProfile().baseUrl).trim().replace(/\/+$/, '');
   return `${baseUrl}/plugins/marketplace`;
 }
 export const MARKETPLACE_VERSION_LOOKUP_TIMEOUT_MS = 5000;

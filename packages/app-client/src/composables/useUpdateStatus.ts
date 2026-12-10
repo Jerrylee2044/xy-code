@@ -167,7 +167,7 @@ let tracker: UpdateTracker | null = null;
 
 export function useUpdateStatus(): UpdateTracker {
   if (tracker === null) {
-    tracker = createUpdateTracker((window as { kimiDesktop?: UpdateBridge }).kimiDesktop);
+    tracker = createUpdateTracker((window as { xyCodeDesktop?: UpdateBridge }).xyCodeDesktop);
   }
   return tracker;
 }

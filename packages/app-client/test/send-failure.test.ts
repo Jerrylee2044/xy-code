@@ -2,8 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DaemonApiError } from '@xy-code/app-core/api';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 import { createSendFailureNotifier } from '../src/client/sendFailure';
 import { confirmSessionOccupied, retryWhileOccupied } from '../src/client/sessionOccupancy';
 import { submitWithNetworkRetry } from '../src/client/submitRetry';
@@ -42,14 +42,14 @@ describe('session occupancy notices', () => {
     useConfirmDialog().settle(false);
     sessionsStore().setActiveSessionId('s1');
     warningsStore().resetWarnings();
-    initClientApi(createFakeKimiWebApi());
-    setKimiClientDeps({ t: (key) => key });
+    initClientApi(createFakeXYCodeWebApi());
+    setXYCodeClientDeps({ t: (key) => key });
   });
 
   afterEach(() => {
     setProductTracker(noopProductTracker);
     resetClientApi();
-    resetKimiClientDeps();
+    resetXYCodeClientDeps();
   });
 
   it('falls back to a warning instead of replacing an open confirm dialog', async () => {
@@ -65,8 +65,8 @@ describe('session occupancy notices', () => {
   });
 
   it('shows the holder display name in the dialog and keeps client identity in telemetry', async () => {
-    initClientApi(createFakeKimiWebApi());
-    setKimiClientDeps({
+    initClientApi(createFakeXYCodeWebApi());
+    setXYCodeClientDeps({
       t: translateWithClient,
     });
     const decision = confirmSessionOccupied(
@@ -86,8 +86,8 @@ describe('session occupancy notices', () => {
   });
 
   it('shows the holder display name in occupied warnings', () => {
-    initClientApi(createFakeKimiWebApi());
-    setKimiClientDeps({
+    initClientApi(createFakeXYCodeWebApi());
+    setXYCodeClientDeps({
       t: translateWithClient,
     });
     createSendFailureNotifier({ pushOperationFailure })(
@@ -146,8 +146,8 @@ describe('session occupancy notices', () => {
     ['gives up without taking over', false],
   ] as const)('offers takeover once a retry is still occupied and %s', async (_label, confirmed) => {
     const takeoverSessionLock = vi.fn(async () => {});
-    initClientApi(createFakeKimiWebApi({ takeoverSessionLock } as never));
-    setKimiClientDeps({
+    initClientApi(createFakeXYCodeWebApi({ takeoverSessionLock } as never));
+    setXYCodeClientDeps({
       t: (key) => key,
     });
     const err = new DaemonApiError({

@@ -33,7 +33,7 @@ beforeEach(async () => {
   vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => { frames.push(callback); return frames.length; });
   action.mockResolvedValue(undefined);
   getGuide.mockResolvedValue({ ...initial });
-  Object.assign(window, { kimiDesktop: {
+  Object.assign(window, { xyCodeDesktop: {
     onScreenshotGuidance: (callback: typeof receive) => { receive = callback; return unsubscribe; },
     getScreenshotGuidance: getGuide, screenshotGuidanceAction: action,
   } });
@@ -47,7 +47,7 @@ beforeEach(async () => {
 afterEach(() => {
   app.unmount();
   host.remove();
-  Reflect.deleteProperty(window, 'kimiDesktop');
+  Reflect.deleteProperty(window, 'xyCodeDesktop');
 });
 
 describe('screenshot guidance', () => {

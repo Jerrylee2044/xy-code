@@ -1,5 +1,5 @@
 import { shallowRef, triggerRef } from 'vue';
-import type { KimiEventConnection } from '@xy-code/app-core/api';
+import type { XYCodeEventConnection } from '@xy-code/app-core/api';
 import { applyTaskOutputChunk, type TaskOutputBuffer } from '@xy-code/app-core/lib';
 
 export type TaskOutputState =
@@ -21,7 +21,7 @@ export interface UseTaskOutputStream {
 }
 
 export function useTaskOutputStream(deps: {
-  connection: () => KimiEventConnection | null;
+  connection: () => XYCodeEventConnection | null;
 }): UseTaskOutputStream {
   const entries = shallowRef(new Map<string, TaskOutputEntry>());
   let frameScheduled = false;

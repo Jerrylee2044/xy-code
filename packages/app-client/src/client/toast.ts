@@ -21,7 +21,7 @@ export function nextToastKey(): number {
   return ++lastToastKey;
 }
 
-export function createKimiToast(host: Component): Plugin {
+export function createXYCodeToast(host: Component): Plugin {
   return {
     install(app: App) {
       hostComponent = host;
@@ -35,7 +35,7 @@ function mountHost(): void {
   if (hostMounted || hostComponent === null || hostAppContext === null || typeof document === 'undefined') return;
   hostMounted = true;
   const container = document.createElement('div');
-  container.dataset.kimiToastHost = '';
+  container.dataset.xyCodeToastHost = '';
   document.body.appendChild(container);
   const vnode = h(hostComponent);
   vnode.appContext = hostAppContext;

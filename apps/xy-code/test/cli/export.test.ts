@@ -2,12 +2,12 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import type { createKimiDeviceId as createKimiDeviceIdFn } from '@xy-code/xy-code-oauth';
+import type { createXYCodeDeviceId as createXYCodeDeviceIdFn } from '@xy-code/xy-code-oauth';
 import { Command } from 'commander';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { handleExport, registerExportCommand } from '#/cli/sub/export';
-import { resetKimiRegionCache } from '#/utils/region';
+import { resetXYCodeRegionCache } from '#/utils/region';
 import type { ExportDeps } from '#/cli/sub/export';
 import type {
   ExportSessionInput,
@@ -18,10 +18,10 @@ import type {
 
 let tmp: string;
 
-type CreateKimiDeviceId = typeof createKimiDeviceIdFn;
+type CreateXYCodeDeviceId = typeof createXYCodeDeviceIdFn;
 
 const mocks = vi.hoisted(() => ({
-  kimiHarnessConstructor: vi.fn(),
+  xyCodeHarnessConstructor: vi.fn(),
   harnessEnsureConfigFile: vi.fn(),
   harnessGetConfig: vi.fn(async () => ({
     providers: {},
@@ -32,13 +32,13 @@ const mocks = vi.hoisted(() => ({
   harnessExportSession: vi.fn(),
   harnessClose: vi.fn(async () => {}),
   harnessTrack: vi.fn(),
-  createKimiDeviceId: vi.fn<CreateKimiDeviceId>(() => 'device-1'),
+  createXYCodeDeviceId: vi.fn<CreateXYCodeDeviceId>(() => 'device-1'),
   initializeTelemetry: vi.fn(),
   shutdownTelemetry: vi.fn(),
   telemetryTrack: vi.fn(),
   setTelemetryContext: vi.fn(),
   withTelemetryContext: vi.fn(),
-  resolveKimiHome: vi.fn((homeDir?: string) => homeDir ?? '/tmp/kimi-export-home'),
+  resolveXYCodeHome: vi.fn((homeDir?: string) => homeDir ?? '/tmp/kimi-export-home'),
   harnessCreatesDeviceIdOnConstruction: false,
 }));
 
@@ -47,7 +47,7 @@ vi.mock('@xy-code/xy-code-sdk', async (importOriginal) => {
   const createFakeHarness = (options: { readonly homeDir?: string } | undefined) => {
     const homeDir = options?.homeDir ?? '/tmp/kimi-export-home';
     if (mocks.harnessCreatesDeviceIdOnConstruction) {
-      mocks.createKimiDeviceId(homeDir);
+      mocks.createXYCodeDeviceId(homeDir);
     }
     return {
       homeDir,
@@ -63,8 +63,8 @@ vi.mock('@xy-code/xy-code-sdk', async (importOriginal) => {
   };
   return {
     ...actual,
-    createKimiHarness: (...args: unknown[]) => {
-      mocks.kimiHarnessConstructor(...args);
+    createXYCodeHarness: (...args: unknown[]) => {
+      mocks.xyCodeHarnessConstructor(...args);
       return createFakeHarness(args[0] as { readonly homeDir?: string } | undefined);
     },
   };
@@ -74,7 +74,7 @@ vi.mock('@xy-code/xy-code-sdk/lite', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@xy-code/xy-code-sdk/lite')>();
   return {
     ...actual,
-    resolveKimiHome: mocks.resolveKimiHome,
+    resolveXYCodeHome: mocks.resolveXYCodeHome,
   };
 });
 
@@ -84,7 +84,7 @@ vi.mock('@xy-code/xy-code-oauth', async () => {
   );
   return {
     ...actual,
-    createKimiDeviceId: mocks.createKimiDeviceId,
+    createXYCodeDeviceId: mocks.createXYCodeDeviceId,
     XY_CODE_PROVIDER_NAME: 'xy-code',
   };
 });
@@ -100,12 +100,12 @@ vi.mock('@xy-code/telemetry', () => ({
 
 beforeEach(() => {
   vi.stubEnv('XY_CODE_OAUTH_HOST', 'https://auth.kimi.com');
-  resetKimiRegionCache();
+  resetXYCodeRegionCache();
   tmp = mkdtempSync(join(tmpdir(), 'kimi-export-'));
 });
 
 afterEach(() => {
-  resetKimiRegionCache();
+  resetXYCodeRegionCache();
   rmSync(tmp, { recursive: true, force: true });
   vi.clearAllMocks();
   mocks.harnessGetConfig.mockResolvedValue({
@@ -113,8 +113,8 @@ afterEach(() => {
     defaultModel: 'k2',
     telemetry: true,
   });
-  mocks.createKimiDeviceId.mockImplementation(() => 'device-1');
-  mocks.resolveKimiHome.mockImplementation(
+  mocks.createXYCodeDeviceId.mockImplementation(() => 'device-1');
+  mocks.resolveXYCodeHome.mockImplementation(
     (homeDir?: string) => homeDir ?? '/tmp/kimi-export-home',
   );
   mocks.harnessCreatesDeviceIdOnConstruction = false;
@@ -398,7 +398,7 @@ describe('kimi export', () => {
       from: 'node',
     });
 
-    expect(mocks.kimiHarnessConstructor).toHaveBeenCalledWith(
+    expect(mocks.xyCodeHarnessConstructor).toHaveBeenCalledWith(
       expect.objectContaining({
         telemetry: {
           track: mocks.telemetryTrack,
@@ -410,7 +410,7 @@ describe('kimi export', () => {
     );
     expect(mocks.harnessEnsureConfigFile).toHaveBeenCalledOnce();
     expect(mocks.harnessGetConfig).toHaveBeenCalledOnce();
-    expect(mocks.createKimiDeviceId).toHaveBeenCalledWith(
+    expect(mocks.createXYCodeDeviceId).toHaveBeenCalledWith(
       '/tmp/kimi-export-home',
       expect.objectContaining({ onFirstLaunch: expect.any(Function) }),
     );
@@ -491,7 +491,7 @@ describe('kimi export', () => {
     const output = join(tmp, 'telemetry-first-launch.zip');
     mocks.harnessCreatesDeviceIdOnConstruction = true;
     const createdHomes = new Set<string>();
-    mocks.createKimiDeviceId.mockImplementation((homeDir, options) => {
+    mocks.createXYCodeDeviceId.mockImplementation((homeDir, options) => {
       const deviceId = `device-for-${homeDir}`;
       if (!createdHomes.has(homeDir)) {
         createdHomes.add(homeDir);
@@ -518,15 +518,15 @@ describe('kimi export', () => {
       from: 'node',
     });
 
-    expect(mocks.createKimiDeviceId).toHaveBeenNthCalledWith(
+    expect(mocks.createXYCodeDeviceId).toHaveBeenNthCalledWith(
       1,
       '/tmp/kimi-export-home',
       expect.objectContaining({ onFirstLaunch: expect.any(Function) }),
     );
-    expect(mocks.createKimiDeviceId.mock.invocationCallOrder[0]).toBeLessThan(
-      mocks.kimiHarnessConstructor.mock.invocationCallOrder[0]!,
+    expect(mocks.createXYCodeDeviceId.mock.invocationCallOrder[0]).toBeLessThan(
+      mocks.xyCodeHarnessConstructor.mock.invocationCallOrder[0]!,
     );
-    expect(mocks.kimiHarnessConstructor).toHaveBeenCalledWith(
+    expect(mocks.xyCodeHarnessConstructor).toHaveBeenCalledWith(
       expect.objectContaining({ homeDir: '/tmp/kimi-export-home' }),
     );
     expect(mocks.harnessTrack).toHaveBeenCalledWith('first_launch');
@@ -557,7 +557,7 @@ describe('kimi export', () => {
       from: 'node',
     });
 
-    expect(mocks.kimiHarnessConstructor).toHaveBeenCalledTimes(1);
+    expect(mocks.xyCodeHarnessConstructor).toHaveBeenCalledTimes(1);
     expect(mocks.harnessExportSession).toHaveBeenCalledWith(
       expect.objectContaining({ id: 'ses_engine', outputPath: output }),
     );

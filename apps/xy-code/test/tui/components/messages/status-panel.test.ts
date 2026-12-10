@@ -31,7 +31,7 @@ describe('status panel report lines', () => {
           provider: 'managed:xy-code',
           model: 'kimi-k2',
           maxContextSize: 10000,
-          displayName: 'Kimi K2',
+          displayName: 'XYCode K2',
         },
       },
       status: {
@@ -56,7 +56,7 @@ describe('status panel report lines', () => {
 
     const output = lines.join('\n');
     expect(output).toContain('>_ XY Code (v1.2.3)');
-    expect(output).toContain('Model        Kimi K2 (thinking high)');
+    expect(output).toContain('Model        XYCode K2 (thinking high)');
     expect(output).toContain('Directory    /tmp/project');
     expect(output).toContain('Permissions  Never Ask');
     expect(output).toContain('Plan mode    on');
@@ -210,7 +210,7 @@ describe('status panel report lines', () => {
           provider: 'managed:xy-code',
           model: 'kimi-k2',
           maxContextSize: 10000,
-          displayName: 'Kimi K2',
+          displayName: 'XYCode K2',
         },
       },
       managedWorkspace: {
@@ -364,7 +364,7 @@ describe('status panel report lines', () => {
           provider: 'managed:xy-code',
           model: 'kimi-k2',
           maxContextSize: 100_000,
-          displayName: 'Kimi K2',
+          displayName: 'XYCode K2',
         },
       },
       availableProviders: {},
@@ -484,7 +484,7 @@ describe('status panel report lines', () => {
               provider: 'managed:xy-code',
               model: 'kimi-k2',
               maxContextSize: 100_000,
-              displayName: 'Kimi K2',
+              displayName: 'XYCode K2',
             },
           },
           availableProviders: {},
@@ -531,7 +531,7 @@ describe('status panel report lines', () => {
           provider: 'managed:xy-code',
           model: 'kimi-k2',
           maxContextSize: 100_000,
-          displayName: 'Kimi K2',
+          displayName: 'XYCode K2',
         },
       },
       availableProviders: {},

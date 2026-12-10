@@ -1,13 +1,13 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import type { KimiRegionProfile } from '@xy-code/xy-code-oauth';
+import type { XYCodeRegionProfile } from '@xy-code/xy-code-oauth';
 
 import { handleDesktopCommand } from '#/tui/commands/desktop';
 import type { SlashCommandHost } from '#/tui/commands/dispatch';
 
 const mocks = vi.hoisted(() => ({
   openUrl: vi.fn(),
-  currentKimiProfile: vi.fn(() => ({ siteBase: 'https://example.com' }) as unknown as KimiRegionProfile),
+  currentXYCodeProfile: vi.fn(() => ({ siteBase: 'https://example.com' }) as unknown as XYCodeRegionProfile),
 }));
 
 vi.mock('#/utils/open-url', async (importOriginal) => {
@@ -17,7 +17,7 @@ vi.mock('#/utils/open-url', async (importOriginal) => {
 
 vi.mock('#/utils/region', async (importOriginal) => {
   const actual = await importOriginal<typeof import('#/utils/region')>();
-  return { ...actual, currentKimiProfile: mocks.currentKimiProfile };
+  return { ...actual, currentXYCodeProfile: mocks.currentXYCodeProfile };
 });
 
 describe('handleDesktopCommand', () => {

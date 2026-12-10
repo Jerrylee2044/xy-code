@@ -7,7 +7,7 @@ import { registerBrowserOverlayMenu } from '../../src/renderer/lib/browserOverla
 it.each([false, true])('requires an explicit host capability (%s)', supported => {
   const scope = effectScope();
   const open = vi.fn();
-  vi.stubGlobal('window', { kimiDesktop: {
+  vi.stubGlobal('window', { xyCodeDesktop: {
     browserOverlaySupported: supported,
     browserOverlayOpenMenu: open, browserOverlayCloseMenu: vi.fn(),
     onBrowserOverlayAction: () => () => {}, onBrowserOverlayClosed: () => () => {},
@@ -34,7 +34,7 @@ it('ignores callbacks from a replaced opening and keeps the new outside-dismiss 
   let onAction!: (payload: BrowserOverlayAction) => void;
   let onClosed!: (payload: BrowserOverlayClosed) => void;
   vi.stubGlobal('document', new EventTarget());
-  vi.stubGlobal('window', Object.assign(new EventTarget(), { kimiDesktop: {
+  vi.stubGlobal('window', Object.assign(new EventTarget(), { xyCodeDesktop: {
     browserOverlaySupported: true, browserOverlayOpenMenu: open, browserOverlayCloseMenu: close,
     onBrowserOverlayAction: (callback: typeof onAction) => { onAction = callback; return () => {}; },
     onBrowserOverlayClosed: (callback: typeof onClosed) => { onClosed = callback; return () => {}; },
@@ -67,7 +67,7 @@ it('keeps the menu open when outside content scrolls', () => {
   const scope = effectScope();
   const close = vi.fn();
   vi.stubGlobal('document', new EventTarget());
-  vi.stubGlobal('window', Object.assign(new EventTarget(), { kimiDesktop: {
+  vi.stubGlobal('window', Object.assign(new EventTarget(), { xyCodeDesktop: {
     browserOverlaySupported: true, browserOverlayOpenMenu: vi.fn(), browserOverlayCloseMenu: close,
     onBrowserOverlayAction: () => () => {}, onBrowserOverlayClosed: () => () => {},
   } }));

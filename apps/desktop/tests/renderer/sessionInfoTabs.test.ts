@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createApp, nextTick, type App } from 'vue';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import type { PanelTab } from '@xy-code/app-client/composables';
 
 import SessionInfoTabs from '../../src/renderer/components/chat/SessionInfoTabs.vue';
@@ -29,7 +29,7 @@ function mount(props: Record<string, unknown>): HTMLDivElement {
   host = document.createElement('div');
   document.body.append(host);
   app = createApp(SessionInfoTabs, props);
-  app.use(createKimiI18n({ locale: 'zh' }));
+  app.use(createXYCodeI18n({ locale: 'zh' }));
   app.mount(host);
   return host;
 }

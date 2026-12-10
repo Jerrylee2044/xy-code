@@ -7,23 +7,23 @@ import type { FetchStub } from '#/fixtures/network';
 import type { NodeCommand } from '#/fixtures/process';
 import { repoPath } from '#/fixtures/repo';
 
-export const KIMI_SERVICE_URL = 'http://kimi-services.example.test';
+export const KIMI_SERVICE_URL = 'http://xy-code-services.example.test';
 
 export const CLI_BUILD_ENV = 'TESTKIT_CLI_BUILD';
 
-export type KimiCliBuild = 'source' | 'dist';
+export type XYCodeCliBuild = 'source' | 'dist';
 
-export function kimiServiceStubs(): FetchStub[] {
+export function xyCodeServiceStubs(): FetchStub[] {
   return ['client_configs', 'resource_configs'].map((name) => ({ method: 'POST', url: `${KIMI_SERVICE_URL}/${name}`, status: 404 }));
 }
 
-export function kimiCliBuild(value: string | undefined = process.env[CLI_BUILD_ENV]): KimiCliBuild {
+export function xyCodeCliBuild(value: string | undefined = process.env[CLI_BUILD_ENV]): XYCodeCliBuild {
   if (value === undefined || value === '' || value === 'source') return 'source';
   if (value === 'dist') return 'dist';
   throw new TestkitError(`${CLI_BUILD_ENV} must be "source" or "dist", got ${JSON.stringify(value)}`);
 }
 
-export function kimiCliCommand(build: KimiCliBuild = kimiCliBuild()): NodeCommand {
+export function xyCodeCliCommand(build: XYCodeCliBuild = xyCodeCliBuild()): NodeCommand {
   if (build === 'dist') return { entry: repoPath('apps', 'xy-code', 'dist', 'main.mjs') };
   return {
     entry: repoPath('apps', 'xy-code', 'src', 'main.ts'),
@@ -35,7 +35,7 @@ export function kimiCliCommand(build: KimiCliBuild = kimiCliBuild()): NodeComman
   };
 }
 
-export function kimiCliEnv(home: TestHome, set: Readonly<Record<string, string | undefined>> = {}): Record<string, string> {
+export function xyCodeCliEnv(home: TestHome, set: Readonly<Record<string, string | undefined>> = {}): Record<string, string> {
   return testEnv({
     set: {
       ...osHomeEnv(home.home),

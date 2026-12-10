@@ -16,7 +16,7 @@ import {
   type ScopeSeed,
   TelemetryService,
 } from '@xy-code/agent-core-v2';
-import { readKimiDeviceId } from '@xy-code/xy-code-oauth';
+import { readXYCodeDeviceId } from '@xy-code/xy-code-oauth';
 import { removeDirectory } from '@xy-code/testkit/fixtures';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -81,7 +81,7 @@ describe('server telemetry', () => {
     const app = await bootCore();
     const telemetry = await initializeServerTelemetry(app, home as string);
     expect(telemetry.appender).toBeDefined();
-    expect(readKimiDeviceId(home as string)).not.toBeNull();
+    expect(readXYCodeDeviceId(home as string)).not.toBeNull();
     await shutdownServerTelemetry(telemetry);
   });
 
@@ -138,7 +138,7 @@ describe('server telemetry', () => {
       });
       const telemetry = await initializeServerTelemetry(app, home as string);
       expect(telemetry.appender).toBeUndefined();
-      expect(readKimiDeviceId(home as string)).toBeNull();
+      expect(readXYCodeDeviceId(home as string)).toBeNull();
       await shutdownServerTelemetry(telemetry);
     },
   );

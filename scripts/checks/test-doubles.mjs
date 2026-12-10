@@ -78,7 +78,7 @@ export const LEGACY_DOUBLES = [
   },
   {
     id: 'kimi-service-stub',
-    instead: `script session titles, feedback and client or resource configs with the testkit fake Kimi services (@xy-code/testkit/services): createKimiServices() answers through its fetch, startKimiServices() over HTTP, and verify() checks every request. Only the clients' own protocol tests listed in KIMI_CLIENT_PROTOCOL_TESTS write the wire format by hand`,
+    instead: `script session titles, feedback and client or resource configs with the testkit fake XYCode services (@xy-code/testkit/services): createXYCodeServices() answers through its fetch, startXYCodeServices() over HTTP, and verify() checks every request. Only the clients' own protocol tests listed in KIMI_CLIENT_PROTOCOL_TESTS write the wire format by hand`,
     applies: (file) => !isListed(KIMI_CLIENT_PROTOCOL_TESTS, file),
     count: (text) => occurrences(text, KIMI_SERVICE_PROTOCOL),
   },
@@ -96,7 +96,7 @@ export const LEGACY_DOUBLES = [
   },
   {
     id: 'plugin-marketplace-stub',
-    instead: 'script the catalog and plugin archives with the testkit fake Kimi services (@xy-code/testkit/services): pluginMarketplace() answers /plugins/marketplace, pluginArchive() hosts a zip built with zipArchive() from @xy-code/testkit/fixtures, and verify() checks both were requested. Only the clients\' own protocol tests listed in PLUGIN_MARKETPLACE_CLIENT_PROTOCOL_TESTS answer the catalog by hand',
+    instead: 'script the catalog and plugin archives with the testkit fake XYCode services (@xy-code/testkit/services): pluginMarketplace() answers /plugins/marketplace, pluginArchive() hosts a zip built with zipArchive() from @xy-code/testkit/fixtures, and verify() checks both were requested. Only the clients\' own protocol tests listed in PLUGIN_MARKETPLACE_CLIENT_PROTOCOL_TESTS answer the catalog by hand',
     applies: (file) => !isListed(PLUGIN_MARKETPLACE_CLIENT_PROTOCOL_TESTS, file),
     count: (text) => occurrences(text, PLUGIN_MARKETPLACE_REPLY),
   },
@@ -147,7 +147,7 @@ export function formatReport(changes) {
         `  ${change.rule} in ${change.file}: ${change.from} → ${change.to}`,
         `    instead: ${LEGACY_DOUBLES.find((candidate) => candidate.id === change.rule)?.instead ?? 'use @xy-code/testkit'}`,
       ]),
-      '  Why: every layer shares one scripted model, one set of fake Kimi services (plugin marketplace included), one fake Remote Control relay, one fake MCP server, one fake HTTP proxy and one fake model catalog, so new tests get the same scripts, holds and strict verify(). The legacy doubles stay only for existing tests until they migrate.',
+      '  Why: every layer shares one scripted model, one set of fake XYCode services (plugin marketplace included), one fake Remote Control relay, one fake MCP server, one fake HTTP proxy and one fake model catalog, so new tests get the same scripts, holds and strict verify(). The legacy doubles stay only for existing tests until they migrate.',
       `  What to do: write the new case with the testkit. If you only moved an existing case between files, run \`node ${CHECK_FILE} --update --allow-increase\` and say so in the PR.`,
     ],
     removed: (removed) => [

@@ -41,8 +41,8 @@ import { emptyUsage, grandTotal, inputTotal, type TokenUsage } from '@xy-code/co
 import { IEventBus } from '#/app/event/eventBus';
 import type { CompactionFailedEvent, CompactionFinishedEvent } from '#/app/telemetry/events';
 import { ITelemetryService } from '#/app/telemetry/telemetry';
-import { ErrorCodes, Error2, fromErrorPayload, isCodedError, isError2, toKimiErrorPayload, unwrapErrorCause } from "#/errors";
-import type { KimiErrorPayload } from "#/_base/errors/serialize";
+import { ErrorCodes, Error2, fromErrorPayload, isCodedError, isError2, toXYCodeErrorPayload, unwrapErrorCause } from "#/errors";
+import type { XYCodeErrorPayload } from "#/_base/errors/serialize";
 import { AgentErrorEvent } from '#/agent/mcp/mcpEvents';
 import { IEventDispatcher } from '#/state/eventDispatcher';
 import { ISessionRunGate } from '#/session/sessionActivity/sessionRunGate';
@@ -451,7 +451,7 @@ export class AgentFullCompactionService extends Service implements IAgentFullCom
     super.dispose();
   }
 
-  private cancelActive(active: ActiveCompaction, error?: KimiErrorPayload): boolean {
+  private cancelActive(active: ActiveCompaction, error?: XYCodeErrorPayload): boolean {
     if (this._compacting !== active) return false;
     void this.dispatcher.dispatch(new FullCompactionCancel({ agentId: this.agent.agentId, error }));
     this._compacting = null;
@@ -630,7 +630,7 @@ export class AgentFullCompactionService extends Service implements IAgentFullCom
         this.cancelActive(active);
         throw error;
       }
-      const payload = toKimiErrorPayload(error);
+      const payload = toXYCodeErrorPayload(error);
       this.cancelActive(active, payload);
       void this.dispatcher.dispatch(new AgentErrorEvent({ ...payload, agentId: this.agent.agentId }));
       throw error;
@@ -870,7 +870,7 @@ export class AgentFullCompactionService extends Service implements IAgentFullCom
       };
       this.telemetry.track2('compaction_failed', properties);
       if (isLlmErrorMessage(error) && error.kind === 'auth') {
-        throw fromErrorPayload(toKimiErrorPayload(error));
+        throw fromErrorPayload(toXYCodeErrorPayload(error));
       }
       if (
         isError2(error) &&

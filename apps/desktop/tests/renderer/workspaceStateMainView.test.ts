@@ -5,21 +5,21 @@ import { computed, ref } from 'vue';
 import { DaemonApiError, type AppSession } from '@xy-code/app-core/api';
 import { filesStore, promptStore, sessionsStore, warningsStore, workspacesStore } from '@xy-code/app-client/stores';
 import {
-  resetKimiClientDeps,
-  setKimiClientDeps, initClientApi, resetClientApi, getClientApi,
+  resetXYCodeClientDeps,
+  setXYCodeClientDeps, initClientApi, resetClientApi, getClientApi,
 } from '@xy-code/app-client/client';
-import { createFakeKimiWebApi, createWorkspaceRig } from '@xy-code/app-client/testing';
+import { createFakeXYCodeWebApi, createWorkspaceRig } from '@xy-code/app-client/testing';
 
 
 beforeEach(() => {
   sessionsStore().setSessions([]);
   sessionsStore().setActiveSessionId(undefined);
   warningsStore().resetWarnings();
-  setKimiClientDeps({ t: (key) => key });
+  setXYCodeClientDeps({ t: (key) => key });
 });
 afterEach(() => {
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
 });
 
 function startAt(initialPath: string) {
@@ -100,7 +100,7 @@ interface SetupOptions {
 function createState({ initialPath = '/', sessions = [], activeSessionId }: SetupOptions = {}) {
   const url = startAt(initialPath);
   const listSessions = vi.fn().mockResolvedValue({ items: sessions, hasMore: false });
-  initClientApi(createFakeKimiWebApi({
+  initClientApi(createFakeXYCodeWebApi({
     getAuth: vi.fn().mockResolvedValue({ modelsReady: true, providersCount: 0, managedProvider: null }),
     getHealth: vi.fn().mockResolvedValue(null),
     getMeta: vi.fn().mockResolvedValue(null),

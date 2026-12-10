@@ -5,9 +5,9 @@ import { setTimeout as delay } from "node:timers/promises";
 import { slashPathOf } from "@xy-code/testkit/fixtures";
 
 import {
-  createKimiHarness,
+  createXYCodeHarness,
   type Event,
-  type KimiHarness,
+  type XYCodeHarness,
   type Session,
 } from "@xy-code/xy-code-sdk";
 import { afterEach, describe, expect, it } from "vitest";
@@ -32,7 +32,7 @@ const MODEL_ALIAS = "vscode-replay-test";
 interface ReplayRig {
   readonly rootDir: string;
   readonly workDir: string;
-  readonly harness: KimiHarness;
+  readonly harness: XYCodeHarness;
   readonly provider: FakeModel;
   readonly replies: Lane;
 }
@@ -50,7 +50,7 @@ async function createReplayRig(): Promise<ReplayRig> {
   await Promise.all([mkdir(homeDir), mkdir(workDir)]);
   const provider = await startFakeModel();
   const replies = provider.route("replay", () => true);
-  const harness = createKimiHarness({
+  const harness = createXYCodeHarness({
     homeDir,
     identity: { productName: "xy-code-vscode", version: "test", platform: "xy_code_vscode" },
   });

@@ -1,6 +1,6 @@
 import { ref, watch } from 'vue';
 import { sessionReadScope } from '../../../../../packages/app-client/src/client/observationScope';
-import { useKimiWebClient as realClient } from '../../../../../packages/app-client/src/client/useKimiWebClient';
+import { useXYCodeWebClient as realClient } from '../../../../../packages/app-client/src/client/useXYCodeWebClient';
 export * from '../../../../../packages/app-client/src/client/index';
 
 export const turns = ref([]);
@@ -14,7 +14,7 @@ export const timing = { olderDelayMs: 120 };
 export function setOlder(value) { older = value; hasMore.value = true; }
 export const status = { model: 'Replay', modelId: '', ctxUsed: 0, ctxMax: 128000, permission: 'manual', branch: '', cwd: '/tmp/history-replay', isGitRepo: false };
 
-export function useKimiWebClient() {
+export function useXYCodeWebClient() {
   return {
     ...realClient(),
     resolveImageUrl: src => (globalThis.__resolveImageUrl ? globalThis.__resolveImageUrl(src) : Promise.resolve(src)),

@@ -85,7 +85,7 @@ function createHost(
   };
 }
 
-const kimiSections: Record<string, unknown> = {
+const xyCodeSections: Record<string, unknown> = {
   providers: {
     kimi: { type: 'kimi', apiKey: 'sk-test', baseUrl: 'https://api.moonshot.ai/v1' },
   },
@@ -104,7 +104,7 @@ beforeEach(() => {
 
 describe('Model assembly (pure data)', () => {
   it('assembles a kimi model: protocol resolves to the vendor base, never a vendor', () => {
-    const { host, catalog } = createHost(kimiSections);
+    const { host, catalog } = createHost(xyCodeSections);
     try {
       const model = catalog.get('k1');
       expect(model.id).toBe('k1');
@@ -124,7 +124,7 @@ describe('Model assembly (pure data)', () => {
   });
 
   it('the Model carries no morphs and no request driver — pure data only', () => {
-    const { host, catalog } = createHost(kimiSections);
+    const { host, catalog } = createHost(xyCodeSections);
     try {
       const model: Record<string, unknown> = { ...catalog.get('k1') };
       for (const [key, value] of Object.entries(model)) {
@@ -407,7 +407,7 @@ describe('Model assembly (pure data)', () => {
 
   it('falls back to defaultProvider when a model names no provider', () => {
     const { host, catalog } = createHost({
-      ...kimiSections,
+      ...xyCodeSections,
       defaultProvider: 'kimi',
       models: { inherited: { model: 'kimi-k2', maxContextSize: 1000 } },
     });
@@ -448,21 +448,21 @@ describe('Model assembly (pure data)', () => {
         host.dispose();
       }
     };
-    expectInvalid(kimiSections, 'nope');
+    expectInvalid(xyCodeSections, 'nope');
     expectInvalid({ models: { ghost: { provider: 'missing', model: 'm', maxContextSize: 1 } } }, 'ghost');
     expectInvalid(
       { models: { noname: { protocol: 'openai', baseUrl: 'https://x.test', maxContextSize: 1 } } },
       'noname',
     );
     expectInvalid(
-      { ...kimiSections, models: { noctx: { provider: 'kimi', model: 'm' } } },
+      { ...xyCodeSections, models: { noctx: { provider: 'kimi', model: 'm' } } },
       'noctx',
     );
   });
 
   it('findByName matches name, model, and aliases', () => {
     const { host, catalog } = createHost({
-      ...kimiSections,
+      ...xyCodeSections,
       models: {
         k1: { provider: 'kimi', model: 'kimi-k2', aliases: ['k2-latest'], maxContextSize: 1 },
         k2: { provider: 'kimi', name: 'shared-name', maxContextSize: 1 },
@@ -544,7 +544,7 @@ describe('Model assembly (pure data)', () => {
 
 describe('ProviderCatalogService caching and config-event invalidation', () => {
   it('caches per id and returns the same model metadata', () => {
-    const { host, catalog } = createHost(kimiSections);
+    const { host, catalog } = createHost(xyCodeSections);
     try {
       const model = catalog.get('k1');
       expect(catalog.get('k1')).toBe(model);
@@ -581,7 +581,7 @@ describe('ProviderCatalogService caching and config-event invalidation', () => {
   });
 
   it('keeps serving the stale Model on a silent registry write until notifyConfigChanged()', async () => {
-    const { host, catalog, models } = createHost(kimiSections);
+    const { host, catalog, models } = createHost(xyCodeSections);
     try {
       const before = catalog.get('k1');
 
@@ -630,7 +630,7 @@ const itWithModel = it.extend<ModelFixtures>(modelFixtures());
 
 describe('direct generate', () => {
   itWithModel('returns the streamed text and usage on a live success', async ({ model: fakeModel }) => {
-    const { host, catalog } = createHost(kimiSections, stubModelOAuthTokens());
+    const { host, catalog } = createHost(xyCodeSections, stubModelOAuthTokens());
     try {
       fakeModel.lane('side').script(withResponseId('msg-1', withUsage({ input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }, say('pong'))));
       const model = catalog.get('k1');
@@ -706,7 +706,7 @@ describe('direct generate', () => {
   });
 
   it('rejects with config.invalid for unknown models', async () => {
-    const { host, catalog } = createHost(kimiSections);
+    const { host, catalog } = createHost(xyCodeSections);
     try {
       expect(() => catalog.get('nope')).toThrowError(
         expect.objectContaining({ code: ConfigErrors.codes.CONFIG_INVALID }),
@@ -727,10 +727,10 @@ const catalogSections: Record<string, unknown> = {
       provider: 'kimi',
       model: 'kimi-k2',
       maxContextSize: 131072,
-      displayName: 'Kimi K2',
+      displayName: 'XYCode K2',
       capabilities: ['thinking'],
     },
-    turbo: { provider: 'kimi', model: 'kimi-turbo', maxContextSize: 32768, displayName: 'Kimi Turbo' },
+    turbo: { provider: 'kimi', model: 'kimi-turbo', maxContextSize: 32768, displayName: 'XYCode Turbo' },
     gpt4o: { provider: 'openai', model: 'gpt-4o', maxContextSize: 128000 },
   },
   defaultModel: 'k2',
@@ -744,7 +744,7 @@ describe('wire projection (pure)', () => {
       expect(toProtocolModel(catalog.get('k2'), record, 'kimi')).toEqual({
         provider: 'kimi',
         model: 'k2',
-        display_name: 'Kimi K2',
+        display_name: 'XYCode K2',
         max_context_size: 131072,
         capabilities: ['thinking'],
         support_efforts: undefined,
@@ -761,13 +761,13 @@ describe('wire projection (pure)', () => {
       provider: 'kimi',
       model: 'kimi-k2',
       maxContextSize: 131072,
-      displayName: 'Kimi K2',
+      displayName: 'XYCode K2',
       capabilities: ['thinking'],
     };
     expect(toProtocolModelFallback('k2', record, 'kimi')).toEqual({
       provider: 'kimi',
       model: 'k2',
-      display_name: 'Kimi K2',
+      display_name: 'XYCode K2',
       max_context_size: 131072,
       capabilities: ['thinking'],
       support_efforts: undefined,
@@ -859,11 +859,11 @@ describe('ProviderCatalogService enumeration', () => {
         {
           provider: 'kimi',
           model: 'k2',
-          display_name: 'Kimi K2',
+          display_name: 'XYCode K2',
           max_context_size: 131072,
           capabilities: ['thinking'],
         },
-        { provider: 'kimi', model: 'turbo', display_name: 'Kimi Turbo', max_context_size: 32768 },
+        { provider: 'kimi', model: 'turbo', display_name: 'XYCode Turbo', max_context_size: 32768 },
         { provider: 'openai', model: 'gpt4o', display_name: 'gpt-4o', max_context_size: 128000 },
       ]);
     } finally {
@@ -1024,7 +1024,7 @@ describe('ProviderCatalogService enumeration', () => {
     }
   });
 
-  it('does not project fallback efforts for unknown Kimi-managed Anthropic models', async () => {
+  it('does not project fallback efforts for unknown XYCode-managed Anthropic models', async () => {
     const sections = structuredClone(catalogSections);
     (sections['models'] as Record<string, ModelRecord>)['compatible'] = {
       provider: 'kimi',
@@ -1177,7 +1177,7 @@ describe('ProviderCatalogService setDefaultModel', () => {
         model: {
           provider: 'kimi',
           model: 'turbo',
-          display_name: 'Kimi Turbo',
+          display_name: 'XYCode Turbo',
           max_context_size: 32768,
         },
       });

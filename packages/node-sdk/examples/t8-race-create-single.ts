@@ -1,4 +1,4 @@
-import { createKimiHarness } from '@xy-code/xy-code-sdk';
+import { createXYCodeHarness } from '@xy-code/xy-code-sdk';
 
 const workDir = process.argv[2]!;
 const homeDir = process.argv[3]!;
@@ -6,7 +6,7 @@ const sessionId = process.argv[4]!;
 const label = process.argv[5] ?? 'P';
 
 const identity: any = { productName: 'xy-code-cli', version: '0.0.1-test', platform: 'xy_code_cli' };
-const h = createKimiHarness({ identity, homeDir });
+const h = createXYCodeHarness({ identity, homeDir });
 
 try {
   const s = await h.createSession({ workDir, id: sessionId, model: 'xy-code/kimi-for-coding' });

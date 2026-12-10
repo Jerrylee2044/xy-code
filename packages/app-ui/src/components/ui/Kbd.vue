@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { useKimiI18n } from '@xy-code/app-i18n';
+import { useXYCodeI18n } from '@xy-code/app-i18n';
 import { formatShortcutKeys, shortcutKeyNames, type ShortcutKeys } from '@xy-code/app-core/lib';
 import Icon from './Icon.vue';
 
@@ -10,7 +10,7 @@ const props = defineProps<{
   literal?: boolean;
 }>();
 
-const { t } = useKimiI18n();
+const { t } = useXYCodeI18n();
 
 interface KeyDisplay {
   id: string;

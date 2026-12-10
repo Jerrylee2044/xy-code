@@ -12,7 +12,7 @@ scenario(
   'offers the skill of a plugin installed from the marketplace in new sessions, and stops offering it once the user turns the plugin off or uninstalls it',
   {
     except: { acp: 'kimi acp publishes no /plugins command and ACP has no request that installs, turns off or removes a plugin.' },
-    kimiAccount: true,
+    xyCodeAccount: true,
   },
   async ({ product, model, kimi }) => {
     kimi.pluginMarketplace({ plugins: [publishPlugin(kimi, RELEASE_KIT)] });

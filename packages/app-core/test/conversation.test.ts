@@ -767,7 +767,7 @@ describe('conversationToTurns', () => {
         { type: 'file', fileId: 'f_doc', name: 'notes.md', mediaType: 'text/markdown', size: 4 },
         { type: 'image', source: { kind: 'sessionMedia', fileId: 'f_img' } },
       ],
-      metadata: { 'kimiWeb.promptId': 'p_new', 'kimiWeb.steered': true, 'kimiWeb.steerPhase': 'accepted' },
+      metadata: { 'xyCodeWeb.promptId': 'p_new', 'xyCodeWeb.steered': true, 'xyCodeWeb.steerPhase': 'accepted' },
     }, 3, { sessionId: 'session-1', getFileUrl: (id) => `/files/${id}`, getSessionMediaUrl: (sid, id) => `/sessions/${sid}/media/${id}` });
 
     expect(bubble).toMatchObject({ no: 3, steered: true, steerPhase: 'accepted', promptIds: ['p_new'] });

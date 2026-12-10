@@ -3,7 +3,7 @@ import type {
   AppConfig,
   AppSession,
   GitStatusEntry,
-  KimiClientState,
+  XYCodeClientState,
   ThinkingLevel,
 } from '@xy-code/app-core/api';
 import type { ComposerDocumentSnapshot } from '@xy-code/app-composer/model';
@@ -60,7 +60,7 @@ export interface QueuedPrompt extends PromptEnvelope {
 
 export type ManagedMembership = 'member' | 'free' | null;
 
-export interface ExtendedState extends KimiClientState {
+export interface ExtendedState extends XYCodeClientState {
   sessionStatusSettledBySession: Record<string, true>;
   unavailableModelBySession: Record<string, string>;
   serverVersion: string;

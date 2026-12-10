@@ -13,7 +13,7 @@ vi.mock('@xy-code/app-markdown', async () => {
   };
 });
 
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { IconResolverKey } from '@xy-code/app-ui';
 import type { UIQuestion } from '@xy-code/app-core/client/types';
 import QuestionCard from '../src/chat/QuestionCard.vue';
@@ -47,7 +47,7 @@ async function selectedLabels(input: UIQuestion): Promise<string[]> {
   host = document.createElement('div');
   document.body.append(host);
   app = createApp({ render: () => h(QuestionCard, { question: input }) });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.provide(IconResolverKey, (name: string) => ({ render: () => h('svg', { 'data-icon': name }) }));
   app.mount(host);
   await nextTick();

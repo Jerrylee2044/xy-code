@@ -4,7 +4,7 @@ import { expect, scenario } from '../../support/scenario';
 
 scenario(
   'refreshes an access token the account no longer accepts, and answers without asking the user to sign in again',
-  { kimiAccount: 'only' },
+  { xyCodeAccount: 'only' },
   async ({ product, model, kimi }) => {
     model.script(say('Before the token expired.'), say('After the token expired.'));
 

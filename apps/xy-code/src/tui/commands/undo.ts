@@ -1,6 +1,6 @@
 import type { Component } from '@xy-code/pi-tui';
 import type { ContextMessage } from '@xy-code/xy-code-sdk';
-import { isKimiError } from '@xy-code/xy-code-sdk/lite';
+import { isXYCodeError } from '@xy-code/xy-code-sdk/lite';
 
 import { WelcomeComponent } from '../components/chrome/welcome';
 import { CompactionComponent } from '../components/dialogs/compaction';
@@ -20,7 +20,7 @@ import { PluginCommandComponent } from '../components/messages/plugin-command';
 import { ThinkingComponent } from '../components/messages/thinking';
 import { ToolCallComponent } from '../components/messages/tool-call';
 import { UserMessageComponent } from '../components/messages/user-message';
-import { NO_ACTIVE_SESSION_MESSAGE, UNDO_LIMIT_STATUS_TURN_ID } from '../constant/kimi-tui';
+import { NO_ACTIVE_SESSION_MESSAGE, UNDO_LIMIT_STATUS_TURN_ID } from '../constant/xy-code-tui';
 import type { TranscriptEntry } from '../types';
 import { formatErrorMessage } from '../utils/event-payload';
 import { isSessionOccupiedError, isSessionStaleError } from '../utils/session-lock-errors';
@@ -408,7 +408,7 @@ function showUndoLimitStatus(host: SlashCommandHost, message: string): void {
 function undoLimitFromError(
   error: unknown,
 ): (UndoAvailability & { readonly requestedCount: number }) | undefined {
-  if (!isKimiError(error)) return undefined;
+  if (!isXYCodeError(error)) return undefined;
   const details = error.details;
   if (details?.['reason'] !== 'undo_limit') return undefined;
   const requestedCount = details['requestedCount'];

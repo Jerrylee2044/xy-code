@@ -1,7 +1,7 @@
 import { mkdirSync } from 'node:fs';
 import process from 'node:process';
 
-import { createKimiHarness, type Event } from '@xy-code/xy-code-sdk';
+import { createXYCodeHarness, type Event } from '@xy-code/xy-code-sdk';
 import { describe, expect, test } from 'vitest';
 
 import { createXYCodeHostIdentity } from '#/cli/host-identity';
@@ -16,7 +16,7 @@ type TurnEndedEvent = Extract<Event, { readonly type: 'turn.ended' }>;
 
 describe.skipIf(!ENABLED)('SDK e2e — real LLM smoke', () => {
   test(
-    'round-trips a single prompt through KimiHarness',
+    'round-trips a single prompt through XYCodeHarness',
     async () => {
       const workDir = process.env['KIMI_E2E_WORKDIR'] ?? DEFAULT_WORKDIR;
       const prompt = process.env['KIMI_E2E_PROMPT'] ?? DEFAULT_PROMPT;
@@ -29,7 +29,7 @@ describe.skipIf(!ENABLED)('SDK e2e — real LLM smoke', () => {
           `[smoke] prompt=${JSON.stringify(prompt)}\n`,
       );
 
-      const harness = createKimiHarness({
+      const harness = createXYCodeHarness({
         identity: createXYCodeHostIdentity(version),
       });
 

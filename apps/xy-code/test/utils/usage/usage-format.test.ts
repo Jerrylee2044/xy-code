@@ -154,7 +154,7 @@ describe('quotaUsageRows', () => {
         name: 'Monthly limit',
         usedRatio: 0.4,
         resetAt: '2026-10-01T00:00:00Z',
-        breakdown: { kimiRatio: 0.15, codeRatio: 0.25 },
+        breakdown: { xyCodeRatio: 0.15, codeRatio: 0.25 },
       },
     ]);
   });
@@ -171,7 +171,7 @@ describe('quotaUsageRows', () => {
         name: 'Monthly limit',
         usedRatio: 0.4,
         resetAt: undefined,
-        breakdown: { kimiRatio: 0.4, codeRatio: 0 },
+        breakdown: { xyCodeRatio: 0.4, codeRatio: 0 },
       },
     ]);
   });
@@ -184,6 +184,6 @@ describe('quotaUsageRows', () => {
       },
       extraUsage: null,
     });
-    expect(rows[0]?.breakdown).toEqual({ kimiRatio: 0, codeRatio: 0.25 });
+    expect(rows[0]?.breakdown).toEqual({ xyCodeRatio: 0, codeRatio: 0.25 });
   });
 });

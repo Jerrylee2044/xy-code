@@ -65,7 +65,7 @@ vi.mock('@xy-code/app-client/client', async (importOriginal) => {
   clientState.models = vue.ref<AppModel[]>(defaultModels());
   return {
     ...actual,
-    useKimiWebClient: () => ({
+    useXYCodeWebClient: () => ({
       activeSessionId: clientState.activeSessionId!,
       activeWorkspaceId: vue.ref('ws-1'),
       activity: vue.ref('running'),
@@ -117,8 +117,8 @@ vi.mock('@xy-code/app-client/client', async (importOriginal) => {
   };
 });
 
-import { createKimiI18n } from '@xy-code/app-i18n';
-import { createFakeKimiWebApi } from '@xy-code/app-client/testing';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
+import { createFakeXYCodeWebApi } from '@xy-code/app-client/testing';
 
 let app: App | undefined;
 let host: HTMLDivElement;
@@ -234,7 +234,7 @@ let composerInstance: { openModelMenu?: (targetSid?: string) => void } | undefin
 
 async function installFakeClientApi(): Promise<void> {
   const { initClientApi } = await import('../../app-client/src/client/api');
-  initClientApi(createFakeKimiWebApi());
+  initClientApi(createFakeXYCodeWebApi());
 }
 
 async function mountComposer(viewportWidth: number, viewportHeight: number): Promise<void> {
@@ -246,7 +246,7 @@ async function mountComposer(viewportWidth: number, viewportHeight: number): Pro
   app = createApp({
     render: () => h(Composer, { ref: (el) => { composerInstance = el as typeof composerInstance; } }),
   });
-  app.use(createKimiI18n({ locale: 'zh' }));
+  app.use(createXYCodeI18n({ locale: 'zh' }));
   app.mount(host);
   await nextTick();
 }
@@ -267,7 +267,7 @@ async function mountComposerWithNativeMenu(): Promise<{
   app = createApp({
     render: () => h(Composer, { ref: (el) => { composerInstance = el as typeof composerInstance; } }),
   });
-  app.use(createKimiI18n({ locale: 'zh' }));
+  app.use(createXYCodeI18n({ locale: 'zh' }));
   app.provide(ComposerNativeMenuHostKey, {
     register: (options) => {
       const open = ref(false);

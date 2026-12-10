@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { isAbsolute, resolve } from 'node:path';
 
-import type { KimiConfigValidationIssue } from '@xy-code/xy-code-sdk';
+import type { XYCodeConfigValidationIssue } from '@xy-code/xy-code-sdk';
 import { resolveConfigPath } from '@xy-code/xy-code-sdk/lite';
 import type { Command } from 'commander';
 import { z } from 'zod';
@@ -283,7 +283,7 @@ function formatErrorMessage(error: unknown, filePath: string): string {
   return error instanceof Error ? error.message : String(error);
 }
 
-function findValidationIssues(error: unknown): readonly KimiConfigValidationIssue[] | undefined {
+function findValidationIssues(error: unknown): readonly XYCodeConfigValidationIssue[] | undefined {
   if (!(error instanceof Error)) return undefined;
   const details = 'details' in error ? error.details : undefined;
   if (!isRecord(details)) return undefined;
@@ -291,11 +291,11 @@ function findValidationIssues(error: unknown): readonly KimiConfigValidationIssu
   return isValidationIssueArray(validationIssues) ? validationIssues : undefined;
 }
 
-function isValidationIssueArray(value: unknown): value is readonly KimiConfigValidationIssue[] {
+function isValidationIssueArray(value: unknown): value is readonly XYCodeConfigValidationIssue[] {
   return Array.isArray(value) && value.every(isValidationIssue);
 }
 
-function isValidationIssue(value: unknown): value is KimiConfigValidationIssue {
+function isValidationIssue(value: unknown): value is XYCodeConfigValidationIssue {
   if (!isRecord(value) || typeof value['message'] !== 'string') return false;
   const path = value['path'];
   return (

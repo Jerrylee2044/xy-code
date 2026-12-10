@@ -11,7 +11,7 @@ import {
   isAgentSwarmRejection,
 } from '../components/messages/agent-swarm-progress';
 import { modelDisplayName } from '../components/dialogs/model-selector';
-import { MAIN_AGENT_ID } from '../constant/kimi-tui';
+import { MAIN_AGENT_ID } from '../constant/xy-code-tui';
 import type {
   BackgroundAgentMetadata,
   BackgroundAgentStatusPhase,

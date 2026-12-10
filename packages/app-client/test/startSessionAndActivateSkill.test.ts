@@ -5,8 +5,8 @@ import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 
 import type { AppSession } from '@xy-code/app-core/api';
 import { DaemonApiError } from '@xy-code/app-core/api';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 import { createWorkspaceRig } from '../src/testing/workspaceRig';
 import { modelsStore } from '../src/stores/models';
 import { modeStore } from '../src/stores/mode';
@@ -161,7 +161,7 @@ function createWorkspaceState() {
     updateSession: vi.fn(async (..._args: unknown[]) => ({})),
     submitPrompt: vi.fn(async (_sid: string, input: { promptId?: string }) => ({ promptId: input.promptId!, userMessageId: input.promptId! })),
   };
-  initClientApi(createFakeKimiWebApi(api as never));
+  initClientApi(createFakeXYCodeWebApi(api as never));
 
   const setActiveSessionId = vi.fn((id: string | undefined) => {
     if (id !== undefined) seedAtSelection.thinking = rawState.thinkingBySession[id];
@@ -255,7 +255,7 @@ function createWorkspaceState() {
 describe('startSessionAndActivateSkill', () => {
   beforeEach(() => {
     resetStores();
-    setKimiClientDeps({ t: (key) => key });
+    setXYCodeClientDeps({ t: (key) => key });
     modelsStore().setModels([
       { id: 'kimi-k3', provider: 'managed:xy-code', model: 'kimi-k3', maxContextSize: 0 },
     ]);
@@ -267,7 +267,7 @@ describe('startSessionAndActivateSkill', () => {
 
   afterEach(() => {
     resetClientApi();
-    resetKimiClientDeps();
+    resetXYCodeClientDeps();
   });
 
   it('reuses the selected multi-root project when sending the first prompt', async () => {

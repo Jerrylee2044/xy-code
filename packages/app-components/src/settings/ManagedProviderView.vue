@@ -3,7 +3,7 @@ import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { AppProvider } from '@xy-code/app-core/api';
 import { providerModelRows } from '@xy-code/app-core/lib';
-import { useKimiWebClient } from '@xy-code/app-client/client';
+import { useXYCodeWebClient } from '@xy-code/app-client/client';
 import { Badge, Button, Icon, IconButton } from '@xy-code/app-ui';
 import ProviderBrandIcon from './ProviderBrandIcon.vue';
 
@@ -17,7 +17,7 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
-const client = useKimiWebClient();
+const client = useXYCodeWebClient();
 
 const signedIn = computed(() => client.managedProviderStatus.value === 'authenticated');
 const accountName = computed(() => {
@@ -63,7 +63,7 @@ function formatContext(size: string): string {
         <Icon name="arrow-left" size="sm" />
       </IconButton>
       <ProviderBrandIcon v-if="props.provider" :id="props.provider.id" size="sm" />
-      <span class="mpv-title">{{ t('providers.kimiSubscription') }}</span>
+      <span class="mpv-title">{{ t('providers.xyCodeSubscription') }}</span>
       <Badge variant="neutral" size="sm">{{ t('providers.managedBuiltin') }}</Badge>
       <Badge v-if="signedIn" variant="info" size="sm">{{ t('providers.managedBadge') }}</Badge>
     </div>

@@ -1,17 +1,17 @@
 import { markRaw, ref, shallowRef } from 'vue';
 import { defineStore } from 'pinia';
-import type { KimiEventConnection } from '@xy-code/app-core/api';
+import type { XYCodeEventConnection } from '@xy-code/app-core/api';
 import type { ConnectionState } from '@xy-code/app-core/client/types';
 import { logWarn } from '@xy-code/app-core/lib';
 import { clientPinia } from './pinia';
 
-const eventConn = shallowRef<KimiEventConnection | null>(null);
+const eventConn = shallowRef<XYCodeEventConnection | null>(null);
 
-export function getEventConn(): KimiEventConnection | null {
+export function getEventConn(): XYCodeEventConnection | null {
   return eventConn.value;
 }
 
-export function setEventConn(next: KimiEventConnection | null): void {
+export function setEventConn(next: XYCodeEventConnection | null): void {
   eventConn.value = next;
 }
 

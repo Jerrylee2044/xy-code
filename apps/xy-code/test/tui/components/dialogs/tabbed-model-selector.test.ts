@@ -32,7 +32,7 @@ function make(): {
   const onSelect = vi.fn();
   const component = new TabbedModelSelectorComponent({
     models: {
-      k2: model('Kimi K2', 'managed:xy-code'),
+      k2: model('XYCode K2', 'managed:xy-code'),
       gpt: model('GPT-5', 'openai'),
     },
     currentValue: 'k2',
@@ -102,7 +102,7 @@ describe('TabbedModelSelectorComponent', () => {
 
   it('opens on the All tab by default (showing every provider\'s models)', () => {
     const out = strip(make().component.render(120).join('\n'));
-    expect(out).toContain('Kimi K2');
+    expect(out).toContain('XYCode K2');
     expect(out).toContain('GPT-5');
   });
 
@@ -112,7 +112,7 @@ describe('TabbedModelSelectorComponent', () => {
     component.handleInput(TAB);
     const out = strip(component.render(120).join('\n'));
     expect(out).toContain('GPT-5');
-    expect(out).not.toContain('Kimi K2');
+    expect(out).not.toContain('XYCode K2');
   });
 
   it('forwards thinking toggle (←/→) and selection (Enter) to the active tab', () => {
@@ -144,7 +144,7 @@ describe('TabbedModelSelectorComponent', () => {
     expect(strip(make().component.render(120).join('\n'))).toContain('Select a model');
 
     const titled = new TabbedModelSelectorComponent({
-      models: { k2: model('Kimi K2', 'managed:xy-code') },
+      models: { k2: model('XYCode K2', 'managed:xy-code') },
       currentValue: 'k2',
       currentThinkingEffort: 'off',
       title: ' Choose a model for this task',
@@ -159,7 +159,7 @@ describe('TabbedModelSelectorComponent', () => {
   it('keeps the tab strip between hint and list when a warning line is present', () => {
     const component = new TabbedModelSelectorComponent({
       models: {
-        k2: model('Kimi K2', 'managed:xy-code'),
+        k2: model('XYCode K2', 'managed:xy-code'),
         gpt: model('GPT-5', 'openai'),
       },
       currentValue: 'k2',
@@ -175,7 +175,7 @@ describe('TabbedModelSelectorComponent', () => {
     const stripIdx = lines.findIndex((l) => l.includes('All') && l.includes('openai'));
     expect(stripIdx).toBe(hintIdx + 3);
     expect(lines[stripIdx + 1]).toBe('');
-    expect(lines.findIndex((l) => l.includes('Kimi K2'))).toBeGreaterThan(stripIdx);
+    expect(lines.findIndex((l) => l.includes('XYCode K2'))).toBeGreaterThan(stripIdx);
   });
 
   it('switches provider tabs, toggles thinking, and selects a model on mouse clicks in fullscreen', async () => {
@@ -184,11 +184,11 @@ describe('TabbedModelSelectorComponent', () => {
     const onSelect = vi.fn();
     const component = new TabbedModelSelectorComponent({
       models: {
-        k1: model('Kimi One', 'managed:xy-code'),
-        k2: model('Kimi Two', 'managed:xy-code'),
-        k3: model('Kimi Three', 'managed:xy-code'),
-        k4: model('Kimi Four', 'managed:xy-code'),
-        k5: model('Kimi Five', 'managed:xy-code'),
+        k1: model('XYCode One', 'managed:xy-code'),
+        k2: model('XYCode Two', 'managed:xy-code'),
+        k3: model('XYCode Three', 'managed:xy-code'),
+        k4: model('XYCode Four', 'managed:xy-code'),
+        k5: model('XYCode Five', 'managed:xy-code'),
         g1: model('GPT-4o', 'openai'),
         g2: model('GPT-4.1', 'openai'),
         g3: model('GPT-4.5', 'openai'),
@@ -220,7 +220,7 @@ describe('TabbedModelSelectorComponent', () => {
       await vt.waitForRender();
       screen = vt.getViewport().map(strip);
       expect(screen.join('\n')).toContain('GPT-5');
-      expect(screen.join('\n')).not.toContain('Kimi One');
+      expect(screen.join('\n')).not.toContain('XYCode One');
 
       vt.sendInput(`\u001B[<0;${String(allCol)};${String(tabRow + 1)}M`);
       vt.sendInput(`\u001B[<0;${String(allCol)};${String(tabRow + 1)}m`);
@@ -257,11 +257,11 @@ describe('TabbedModelSelectorComponent', () => {
     vi.spyOn(Date, 'now').mockImplementation(() => now);
     const component = new TabbedModelSelectorComponent({
       models: {
-        k1: model('Kimi One', 'managed:xy-code'),
-        k2: model('Kimi Two', 'managed:xy-code'),
-        k3: model('Kimi Three', 'managed:xy-code'),
-        k4: model('Kimi Four', 'managed:xy-code'),
-        k5: model('Kimi Five', 'managed:xy-code'),
+        k1: model('XYCode One', 'managed:xy-code'),
+        k2: model('XYCode Two', 'managed:xy-code'),
+        k3: model('XYCode Three', 'managed:xy-code'),
+        k4: model('XYCode Four', 'managed:xy-code'),
+        k5: model('XYCode Five', 'managed:xy-code'),
         gpt: model('GPT-5', 'openai'),
       },
       currentValue: 'k1',
@@ -303,11 +303,11 @@ describe('TabbedModelSelectorComponent', () => {
       );
       expect(tabRowAfter).toBe(tabRowBefore);
       expect(onOpenai.join('\n')).toContain('GPT-5');
-      expect(onOpenai.join('\n')).not.toContain('Kimi One');
+      expect(onOpenai.join('\n')).not.toContain('XYCode One');
 
       vt.sendInput(`\u001B[<65;${String(openaiCol)};${String(tabRowBefore + 1)}M`);
       await vt.waitForRender();
-      expect(vt.getViewport().map(strip).join('\n')).toContain('Kimi One');
+      expect(vt.getViewport().map(strip).join('\n')).toContain('XYCode One');
     } finally {
       ui.stop();
       vi.restoreAllMocks();

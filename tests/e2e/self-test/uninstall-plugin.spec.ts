@@ -11,7 +11,7 @@ const RELEASE_KIT: MarketplacePlugin = {
 selfTest('uninstallPlugin', {
   positive: {
     'uninstalls a plugin so that new sessions no longer offer its skill': {
-      kimiAccount: true,
+      xyCodeAccount: true,
       run: async ({ product, model, kimi }) => {
         kimi.pluginMarketplace({ plugins: [publishPlugin(kimi, RELEASE_KIT)] });
         model.script(say('The plugin is gone.'));
@@ -28,7 +28,7 @@ selfTest('uninstallPlugin', {
   },
   negative: {
     'fails for a plugin that is not installed': {
-      kimiAccount: true,
+      xyCodeAccount: true,
       run: async ({ product, model, kimi }) => {
         kimi.pluginMarketplace({ plugins: [publishPlugin(kimi, RELEASE_KIT)] });
         model.script(say('The plugin is here.'));

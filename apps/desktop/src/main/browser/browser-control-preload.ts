@@ -36,4 +36,4 @@ const bridge: BrowserControlSurfaceBridge = {
     return () => ipcRenderer.removeListener('kimi:browser-control-pointer', listener);
   },
 };
-contextBridge.exposeInMainWorld('kimiBrowserControl', bridge);
+contextBridge.exposeInMainWorld('xyCodeBrowserControl', bridge);

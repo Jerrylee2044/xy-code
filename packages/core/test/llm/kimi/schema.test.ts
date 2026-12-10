@@ -4,8 +4,8 @@ import Ajv2020 from 'ajv/dist/2020';
 import { describe, expect, it } from 'vitest';
 
 import { openAIProtocol, type OpenAIOptions } from '#/llm/builtin/protocol/openai/index';
-import { kimiOpenAIProtocol } from '#/llm/builtin/provider/kimi/protocol';
-import { derefJsonSchema, normalizeKimiToolSchema } from '#/llm/builtin/provider/kimi/schema';
+import { xyCodeOpenAIProtocol } from '#/llm/builtin/provider/kimi/protocol';
+import { derefJsonSchema, normalizeXYCodeToolSchema } from '#/llm/builtin/provider/kimi/schema';
 import { SyntaxRequestFormatError } from '#/llm/protocol/errors';
 
 import { testModule } from '../harness';
@@ -54,21 +54,21 @@ function assertRequiredSubsetOfProperties(node: unknown): void {
   }
 }
 
-describe('normalizeKimiToolSchema baseline contracts', () => {
+describe('normalizeXYCodeToolSchema baseline contracts', () => {
   it('rejects non-object roots', () => {
-    expect(() => normalizeKimiToolSchema([] as unknown as Schema)).toThrow(SyntaxRequestFormatError);
-    expect(() => normalizeKimiToolSchema(null as unknown as Schema)).toThrow(SyntaxRequestFormatError);
+    expect(() => normalizeXYCodeToolSchema([] as unknown as Schema)).toThrow(SyntaxRequestFormatError);
+    expect(() => normalizeXYCodeToolSchema(null as unknown as Schema)).toThrow(SyntaxRequestFormatError);
   });
 
   it('keeps empty and annotation-only roots without inventing a scalar type', () => {
-    expect(normalizeKimiToolSchema({})).toEqual({});
-    expect(normalizeKimiToolSchema({ description: 'no arguments' })).toEqual({
+    expect(normalizeXYCodeToolSchema({})).toEqual({});
+    expect(normalizeXYCodeToolSchema({ description: 'no arguments' })).toEqual({
       description: 'no arguments',
     });
   });
 
   it('infers missing property types from enum, const, and structural keywords', () => {
-    const result = normalizeKimiToolSchema({
+    const result = normalizeXYCodeToolSchema({
       type: 'object',
       properties: {
         mode: { enum: ['fast', 'slow'] },
@@ -90,7 +90,7 @@ describe('normalizeKimiToolSchema baseline contracts', () => {
   });
 
   it('reconciles contradictory type with single-type enum or const and strips irrelevant container keys', () => {
-    const result = normalizeKimiToolSchema({
+    const result = normalizeXYCodeToolSchema({
       type: 'object',
       properties: {
         fromEnum: {
@@ -113,26 +113,26 @@ describe('normalizeKimiToolSchema baseline contracts', () => {
 
   it('rejects non-JSON enum or const values', () => {
     expect(() =>
-      normalizeKimiToolSchema({ type: 'object', properties: { x: { enum: ['a', undefined] } } }),
+      normalizeXYCodeToolSchema({ type: 'object', properties: { x: { enum: ['a', undefined] } } }),
     ).toThrow(SyntaxRequestFormatError);
     expect(() =>
-      normalizeKimiToolSchema({ type: 'object', properties: { x: { const: 1n } } }),
+      normalizeXYCodeToolSchema({ type: 'object', properties: { x: { const: 1n } } }),
     ).toThrow(SyntaxRequestFormatError);
     expect(() =>
-      normalizeKimiToolSchema({ type: 'object', properties: { x: { enum: [Number.NaN, null] } } }),
+      normalizeXYCodeToolSchema({ type: 'object', properties: { x: { enum: [Number.NaN, null] } } }),
     ).toThrow(SyntaxRequestFormatError);
     expect(() =>
-      normalizeKimiToolSchema({ type: 'object', properties: { x: { enum: [Infinity] } } }),
+      normalizeXYCodeToolSchema({ type: 'object', properties: { x: { enum: [Infinity] } } }),
     ).toThrow(SyntaxRequestFormatError);
     expect(() =>
-      normalizeKimiToolSchema({ type: 'object', properties: { x: { const: -Infinity } } }),
+      normalizeXYCodeToolSchema({ type: 'object', properties: { x: { const: -Infinity } } }),
     ).toThrow(SyntaxRequestFormatError);
   });
 });
 
-describe('normalizeKimiToolSchema mixed enums and union types', () => {
+describe('normalizeXYCodeToolSchema mixed enums and union types', () => {
   it('splits mixed-type enum without type into typed anyOf branches', () => {
-    const result = normalizeKimiToolSchema({
+    const result = normalizeXYCodeToolSchema({
       type: 'object',
       properties: {
         mode: { description: 'mode', enum: ['auto', 0, 1, null] },
@@ -155,7 +155,7 @@ describe('normalizeKimiToolSchema mixed enums and union types', () => {
   });
 
   it('merges integer and number enum values into number', () => {
-    const result = normalizeKimiToolSchema({
+    const result = normalizeXYCodeToolSchema({
       type: 'object',
       properties: { n: { enum: [1, 2.5] } },
     });
@@ -163,7 +163,7 @@ describe('normalizeKimiToolSchema mixed enums and union types', () => {
   });
 
   it('intersects mixed enum with explicit type when values match and reconciles when none match', () => {
-    const result = normalizeKimiToolSchema({
+    const result = normalizeXYCodeToolSchema({
       type: 'object',
       properties: {
         matching: { type: 'string', enum: ['auto', 1, true] },
@@ -175,7 +175,7 @@ describe('normalizeKimiToolSchema mixed enums and union types', () => {
   });
 
   it('converts array type into anyOf and distributes type-specific constraints', () => {
-    const result = normalizeKimiToolSchema({
+    const result = normalizeXYCodeToolSchema({
       type: 'object',
       properties: {
         nullableName: { type: ['string', 'null'], description: 'name', minLength: 2 },
@@ -192,7 +192,7 @@ describe('normalizeKimiToolSchema mixed enums and union types', () => {
   });
 
   it('removes parent type beside anyOf at the tool schema root (Notion MCP shape)', () => {
-    const result = normalizeKimiToolSchema({
+    const result = normalizeXYCodeToolSchema({
       type: 'object',
       $schema: 'https://json-schema.org/draft/2020-12/schema',
       description: 'Provide exactly one variant',
@@ -217,7 +217,7 @@ describe('normalizeKimiToolSchema mixed enums and union types', () => {
   });
 
   it('filters incompatible union branches and propagates parent type to typeless branches', () => {
-    const result = normalizeKimiToolSchema({
+    const result = normalizeXYCodeToolSchema({
       type: 'object',
       properties: {
         text: { type: 'string', anyOf: [{ type: 'string', maxLength: 5 }, { type: 'null' }] },
@@ -235,7 +235,7 @@ describe('normalizeKimiToolSchema mixed enums and union types', () => {
 
 describe('derefJsonSchema and recursive schemas', () => {
   it('inlines local pointers, anchors, percent-encoded segments, and array indices', () => {
-    const result = normalizeKimiToolSchema({
+    const result = normalizeXYCodeToolSchema({
       type: 'object',
       properties: {
         direct: { $ref: '#/$defs/a~1b~0c' },
@@ -272,7 +272,7 @@ describe('derefJsonSchema and recursive schemas', () => {
         Base: { type: 'number', description: 'base description', anyOf: [{ minimum: 0 }] },
       },
     };
-    const result = normalizeKimiToolSchema(input);
+    const result = normalizeXYCodeToolSchema(input);
     const val = prop(result, 'val');
     expect(val['description']).toBe('overridden description');
     expect(val['type']).toBeUndefined();
@@ -303,7 +303,7 @@ describe('derefJsonSchema and recursive schemas', () => {
         },
       },
     };
-    const result = normalizeKimiToolSchema(input);
+    const result = normalizeXYCodeToolSchema(input);
     const original = compile2020(input);
     const normalized = compile2020(result);
     expect(original({ closed: { a: 1 } })).toBe(true);
@@ -313,7 +313,7 @@ describe('derefJsonSchema and recursive schemas', () => {
   });
 
   it('cuts off self-recursive refs without dangling refs or invalid required entries', () => {
-    const result = normalizeKimiToolSchema({
+    const result = normalizeXYCodeToolSchema({
       type: 'object',
       properties: { node: { $ref: '#/$defs/Node' } },
       $defs: {
@@ -337,7 +337,7 @@ describe('derefJsonSchema and recursive schemas', () => {
   });
 
   it('cuts off mutually recursive refs A -> B -> A with zero dangling refs', () => {
-    const result = normalizeKimiToolSchema({
+    const result = normalizeXYCodeToolSchema({
       type: 'object',
       properties: { root: { $ref: '#/$defs/A' } },
       $defs: {
@@ -351,7 +351,7 @@ describe('derefJsonSchema and recursive schemas', () => {
   });
 
   it('cuts off root self-references and indirect alias cycles', () => {
-    const result = normalizeKimiToolSchema({
+    const result = normalizeXYCodeToolSchema({
       type: 'object',
       properties: {
         self: { $ref: '#' },
@@ -376,7 +376,7 @@ describe('derefJsonSchema and recursive schemas', () => {
         Item: { type: 'string', minLength: 1, anyOf: [{ pattern: '^a' }, { pattern: '^b' }] },
       },
     };
-    const result = normalizeKimiToolSchema(input);
+    const result = normalizeXYCodeToolSchema(input);
     const validate = compile2020(result);
     expect(validate({ first: 'abcd', second: 'abc' })).toBe(true);
     expect(validate({ first: 'abcd', second: 'abcd' })).toBe(false);
@@ -394,7 +394,7 @@ describe('derefJsonSchema and recursive schemas', () => {
         multi: { type: 'integer', oneOf: [{ type: ['number', 'null'], maximum: 10 }] },
       },
     };
-    const result = normalizeKimiToolSchema(input);
+    const result = normalizeXYCodeToolSchema(input);
     expect(prop(result, 'count')).toEqual({ anyOf: [{ type: 'integer', minimum: 0 }] });
     expect(prop(result, 'multi')).toEqual({ oneOf: [{ type: 'integer', maximum: 10 }] });
     const original = compile2020(input);
@@ -407,7 +407,7 @@ describe('derefJsonSchema and recursive schemas', () => {
   });
 
   it('dereferences properties whose names collide with schema keywords', () => {
-    const result = normalizeKimiToolSchema({
+    const result = normalizeXYCodeToolSchema({
       type: 'object',
       required: ['default', '$defs'],
       properties: {
@@ -449,7 +449,7 @@ describe('derefJsonSchema and recursive schemas', () => {
   });
 
   it('scopes anchors and fragment pointers to embedded $id resources', () => {
-    const result = normalizeKimiToolSchema({
+    const result = normalizeXYCodeToolSchema({
       type: 'object',
       $defs: {
         Node: { $anchor: 'node', type: 'string' },
@@ -500,7 +500,7 @@ describe('derefJsonSchema and recursive schemas', () => {
         },
       },
     };
-    const result = normalizeKimiToolSchema(input);
+    const result = normalizeXYCodeToolSchema(input);
     expect(prop(result, 'val')['type']).toBeUndefined();
     const original = compile2020(input);
     const validate = compile2020(result);
@@ -545,8 +545,8 @@ describe('derefJsonSchema and recursive schemas', () => {
       };
     }
     const start = Date.now();
-    const unused = normalizeKimiToolSchema({ type: 'object', properties: { ok: { type: 'string' } }, $defs: defs });
-    const used = normalizeKimiToolSchema({
+    const unused = normalizeXYCodeToolSchema({ type: 'object', properties: { ok: { type: 'string' } }, $defs: defs });
+    const used = normalizeXYCodeToolSchema({
       type: 'object',
       properties: { deep: { $ref: '#/$defs/D24' } },
       $defs: defs,
@@ -559,9 +559,9 @@ describe('derefJsonSchema and recursive schemas', () => {
   });
 });
 
-describe('normalizeKimiToolSchema required and tuple normalization', () => {
+describe('normalizeXYCodeToolSchema required and tuple normalization', () => {
   it('drops required names that are not declared in properties', () => {
-    const result = normalizeKimiToolSchema({
+    const result = normalizeXYCodeToolSchema({
       type: 'object',
       required: ['ghost'],
       properties: {
@@ -584,7 +584,7 @@ describe('normalizeKimiToolSchema required and tuple normalization', () => {
     expect(result['required']).toBeUndefined();
     expect((prop(result, 'workFlow')['items'] as Schema)['required']).toEqual(['name']);
     expect(prop(result, 'emptyReq')['required']).toBeUndefined();
-    expect(normalizeKimiToolSchema({ type: 'object', required: ['value'] })).toEqual({
+    expect(normalizeXYCodeToolSchema({ type: 'object', required: ['value'] })).toEqual({
       type: 'object',
       required: ['value'],
     });
@@ -606,7 +606,7 @@ describe('normalizeKimiToolSchema required and tuple normalization', () => {
         },
       },
     };
-    const result = normalizeKimiToolSchema(input);
+    const result = normalizeXYCodeToolSchema(input);
     const pair = prop(result, 'pair');
     expect(Array.isArray(pair['items'])).toBe(false);
     expect(pair['prefixItems']).toEqual([{ type: 'string' }, { type: 'number' }]);
@@ -622,8 +622,8 @@ describe('normalizeKimiToolSchema required and tuple normalization', () => {
   });
 });
 
-describe('Kimi protocol schema isolation', () => {
-  it('normalizes only Kimi wire payloads without mutating shared tool parameters', () => {
+describe('XYCode protocol schema isolation', () => {
+  it('normalizes only XYCode wire payloads without mutating shared tool parameters', () => {
     const parameters = {
       type: 'object',
       properties: {
@@ -645,13 +645,13 @@ describe('Kimi protocol schema isolation', () => {
       .function.parameters;
     expect(openAiParams).toEqual(snapshot);
 
-    const kimiReq = kimiOpenAIProtocol.encode(mod);
-    const kimiParams = (kimiReq.params['tools'] as Array<{ function: { parameters: Schema } }>)[0]!
+    const xyCodeReq = xyCodeOpenAIProtocol.encode(mod);
+    const xyCodeParams = (xyCodeReq.params['tools'] as Array<{ function: { parameters: Schema } }>)[0]!
       .function.parameters;
-    expect(prop(kimiParams, 'payload')['type']).toBe('string');
-    expect(prop(kimiParams, 'mode')['anyOf']).toBeDefined();
-    expect(kimiParams['$defs']).toBeUndefined();
-    expect(collectRefs(kimiParams)).toEqual([]);
+    expect(prop(xyCodeParams, 'payload')['type']).toBe('string');
+    expect(prop(xyCodeParams, 'mode')['anyOf']).toBeDefined();
+    expect(xyCodeParams['$defs']).toBeUndefined();
+    expect(collectRefs(xyCodeParams)).toEqual([]);
     expect(parameters).toEqual(snapshot);
   });
 });

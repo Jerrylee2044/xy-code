@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, type App } from 'vue';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import Markdown from './Markdown.vue';
 import { CODE_WRAP_TOGGLE_CLASS } from './lib/codeWrap';
 
@@ -154,7 +154,7 @@ afterEach(() => {
 
 async function mountMarkdown(text: string): Promise<HTMLElement> {
   app = createApp({ render: () => h(Markdown, { text }) });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.mount(host);
   await vi.waitFor(
     async () => {

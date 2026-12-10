@@ -1,4 +1,4 @@
-import type { KimiEventConnection, TaskCommandResult } from '@xy-code/app-core/api';
+import type { XYCodeEventConnection, TaskCommandResult } from '@xy-code/app-core/api';
 import { getEventConn } from '../stores/connection';
 import { sessionsStore } from '../stores/sessions';
 import { tasksStore } from '../stores/tasks';
@@ -10,7 +10,7 @@ const TASK_NOT_FOUND_CODE = 40406;
 async function runTaskCommand(
   operation: 'cancelTask' | 'detachTask',
   sessionId: string,
-  send: (connection: KimiEventConnection) => Promise<TaskCommandResult>,
+  send: (connection: XYCodeEventConnection) => Promise<TaskCommandResult>,
 ): Promise<void> {
   const { pushOperationFailure } = useWarningActions();
   try {

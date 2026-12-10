@@ -124,7 +124,7 @@ function pasteEvent(files: File[], preventDefault = vi.fn()): ClipboardEvent {
 
 function stubBridge(): void {
   (globalThis as { window?: unknown }).window = {
-    kimiDesktop: { getPathForFile: (file: File) => `/abs/${file.name}` },
+    xyCodeDesktop: { getPathForFile: (file: File) => `/abs/${file.name}` },
   };
 }
 

@@ -4,7 +4,7 @@ import { hasUnresolvedSessionReferences, resolveSessionReferences, withSessionRe
 
 import { computed, watch, type ComputedRef } from 'vue';
 import { DaemonApiError, isSessionOccupiedError } from '@xy-code/app-core/api';
-import type { AddProviderInput, AppCatalogProvider, AppMessage, AppModel, AppProvider, AppProviderDetail, AppSession, DeleteProviderResult, ImportCatalogProviderInput, ImportCustomRegistryInput, KimiWebApi, ManagedQuotaResult, OAuthLoginStartResult, OAuthRegion, ProviderRefreshResult, ThinkingLevel, UpdateProviderInput } from '@xy-code/app-core/api';
+import type { AddProviderInput, AppCatalogProvider, AppMessage, AppModel, AppProvider, AppProviderDetail, AppSession, DeleteProviderResult, ImportCatalogProviderInput, ImportCustomRegistryInput, XYCodeWebApi, ManagedQuotaResult, OAuthLoginStartResult, OAuthRegion, ProviderRefreshResult, ThinkingLevel, UpdateProviderInput } from '@xy-code/app-core/api';
 import { logError, logWarn, providerDisplayName } from '@xy-code/app-core/lib';
 import { attachmentsToContent } from './attachmentsToContent';
 import { newPromptId } from './promptId';
@@ -44,7 +44,7 @@ export interface PersistSessionProfilePatch {
 }
 
 export interface UseModelProviderStateDeps {
-  api: () => KimiWebApi;
+  api: () => XYCodeWebApi;
   pushOperationFailure: (
     operation: string,
     err: unknown,
@@ -313,9 +313,9 @@ export function useModelProviderState(
         ],
         createdAt: new Date().toISOString(),
         metadata: {
-          ...(snapshot === undefined ? {} : { 'kimiWeb.composerSnapshot': snapshot }),
-          'kimiWeb.optimisticUserMessage': true,
-          'kimiWeb.promptId': promptId,
+          ...(snapshot === undefined ? {} : { 'xyCodeWeb.composerSnapshot': snapshot }),
+          'xyCodeWeb.optimisticUserMessage': true,
+          'xyCodeWeb.promptId': promptId,
           origin: {
             kind: 'skill_activation',
             trigger: 'user-slash',

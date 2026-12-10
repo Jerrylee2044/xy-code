@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, defineComponent, h, nextTick, type App } from 'vue';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import type { AppModel } from '@xy-code/app-core/api';
 import type { BrowserOverlayConfig, BrowserOverlayShown } from '../../src/shared/browser-overlay';
 
@@ -23,7 +23,7 @@ vi.mock('@xy-code/app-components', async () => {
 });
 
 const models: AppModel[] = [
-  { id: 'kimi/k2.5', provider: 'managed:xy-code', model: 'k2.5', displayName: 'Kimi K2.5', maxContextSize: 262144, supportEfforts: ['low', 'high'] },
+  { id: 'kimi/k2.5', provider: 'managed:xy-code', model: 'k2.5', displayName: 'XYCode K2.5', maxContextSize: 262144, supportEfforts: ['low', 'high'] },
   { id: 'openrouter/gpt', provider: 'openrouter', model: 'gpt', displayName: 'GPT-5.1', maxContextSize: 400 * 1024 },
 ];
 
@@ -43,7 +43,7 @@ function menuConfig(providerModels: AppModel[], activeProvider = 'managed:xy-cod
       recentModels: [models[0]!],
       providerModels,
       providers: [
-        { id: 'managed:xy-code', label: 'Kimi Subscription' },
+        { id: 'managed:xy-code', label: 'XYCode Subscription' },
         { id: 'openrouter', label: 'openrouter' },
       ],
       activeProvider,
@@ -75,7 +75,7 @@ describe('browser overlay model menu anchoring', () => {
     }));
     rendered.mockReset();
     Object.assign(window, {
-      kimiBrowserOverlay: {
+      xyCodeBrowserOverlay: {
         ready: vi.fn(),
         rendered,
         hidden: vi.fn(),
@@ -94,7 +94,7 @@ describe('browser overlay model menu anchoring', () => {
     app = undefined;
     host?.remove();
     host = undefined;
-    delete (window as { kimiBrowserOverlay?: unknown }).kimiBrowserOverlay;
+    delete (window as { xyCodeBrowserOverlay?: unknown }).xyCodeBrowserOverlay;
     vi.restoreAllMocks();
   });
 
@@ -104,7 +104,7 @@ describe('browser overlay model menu anchoring', () => {
     host = document.createElement('div');
     document.body.append(host);
     app = createApp(BrowserOverlayMenu);
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.provide(IconResolverKey, (name) => defineComponent({ setup: () => () => h('svg', { 'data-icon': name }) }));
     app.mount(host);
 

@@ -92,7 +92,7 @@ describe('useJumpList', () => {
 
   it('pushes the workspace list (capped at 9) once initialized', () => {
     const setJumpList = vi.fn();
-    vi.stubGlobal('window', { kimiDesktop: { setJumpList } });
+    vi.stubGlobal('window', { xyCodeDesktop: { setJumpList } });
     const many = Array.from({ length: 12 }, (_, i) => `/w${i}`);
     useJumpList(client(true, many), () => {});
     expect(setJumpList).toHaveBeenCalledTimes(1);
@@ -101,7 +101,7 @@ describe('useJumpList', () => {
 
   it('pushes Windows roots in native form so the jump list arguments stay the same whichever separators the server reports', () => {
     const setJumpList = vi.fn();
-    vi.stubGlobal('window', { kimiDesktop: { setJumpList } });
+    vi.stubGlobal('window', { xyCodeDesktop: { setJumpList } });
     useJumpList(client(true, ['C:/Users/me/app', 'C:\\Users\\me\\notes', '/home/me/app']), () => {});
     expect(setJumpList.mock.calls[0]![0]).toEqual([
       { name: 'w0', root: 'C:\\Users\\me\\app' },
@@ -112,7 +112,7 @@ describe('useJumpList', () => {
 
   it('holds the first push until the client initializes', () => {
     const setJumpList = vi.fn();
-    vi.stubGlobal('window', { kimiDesktop: { setJumpList } });
+    vi.stubGlobal('window', { xyCodeDesktop: { setJumpList } });
     useJumpList(client(false, ['/a']), () => {});
     expect(setJumpList).not.toHaveBeenCalled();
   });
@@ -120,7 +120,7 @@ describe('useJumpList', () => {
   it('routes launch actions when the bridge method exists', () => {
     const listeners = new Set<(payload: LaunchActionPayload) => void>();
     vi.stubGlobal('window', {
-      kimiDesktop: {
+      xyCodeDesktop: {
         onLaunchAction: (cb: (payload: LaunchActionPayload) => void) => {
           listeners.add(cb);
           return () => {};

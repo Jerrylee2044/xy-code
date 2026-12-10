@@ -1,8 +1,8 @@
 import {
   XY_CODE_PROVIDER_NAME,
-  KimiOAuthToolkit,
+  XYCodeOAuthToolkit,
   xyCodeBaseUrl,
-  kimiRegionProfile,
+  xyCodeRegionProfile,
   resolveXYCodeRuntimeAuth,
   type BearerTokenProvider,
 } from '@xy-code/xy-code-oauth';
@@ -179,7 +179,7 @@ export class PluginMarketplaceService implements IPluginMarketplaceService {
     if (configuredSource !== undefined) return { source: configuredSource, managed: false };
     await this.providers.ready;
     const provider = this.providers.getProviderConfig(XY_CODE_PROVIDER_NAME);
-    const regionBaseUrl = kimiRegionProfile(this.regions.current().region).baseUrl;
+    const regionBaseUrl = xyCodeRegionProfile(this.regions.current().region).baseUrl;
     const envBaseUrl = this.bootstrap.getEnv('XY_CODE_BASE_URL');
     const envOAuthHost =
       this.bootstrap.getEnv('XY_CODE_OAUTH_HOST') ?? this.bootstrap.getEnv('KIMI_OAUTH_HOST');
@@ -192,7 +192,7 @@ export class PluginMarketplaceService implements IPluginMarketplaceService {
       },
     });
     const baseUrl = (auth.baseUrl ?? xyCodeBaseUrl()).trim().replace(/\/+$/, '');
-    const tokenProvider = new KimiOAuthToolkit({ homeDir: this.bootstrap.homeDir }).tokenProvider(
+    const tokenProvider = new XYCodeOAuthToolkit({ homeDir: this.bootstrap.homeDir }).tokenProvider(
       XY_CODE_PROVIDER_NAME,
       auth.oauthRef,
     );

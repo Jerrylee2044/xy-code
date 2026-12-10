@@ -68,7 +68,7 @@ export interface NativeBrowserAutomationBridge {
 }
 
 function bridgeCandidate(): Partial<NativeBrowserBridge> | undefined {
-  return (window as { kimiDesktop?: Partial<NativeBrowserBridge> }).kimiDesktop;
+  return (window as { xyCodeDesktop?: Partial<NativeBrowserBridge> }).xyCodeDesktop;
 }
 
 export function getNativeBrowserBridge(): NativeBrowserBridge | null {
@@ -132,12 +132,12 @@ export interface LocalFileBrowserBridge {
 }
 
 export function getLocalFileBrowserBridge(): LocalFileBrowserBridge | null {
-  const bridge = (window as { kimiDesktop?: Partial<LocalFileBrowserBridge> }).kimiDesktop;
+  const bridge = (window as { xyCodeDesktop?: Partial<LocalFileBrowserBridge> }).xyCodeDesktop;
   return typeof bridge?.browserOpenLocalFile === 'function' ? bridge as LocalFileBrowserBridge : null;
 }
 
 export function getNativeBrowserAutomationBridge(): NativeBrowserAutomationBridge | null {
-  const bridge = (window as { kimiDesktop?: Partial<NativeBrowserAutomationBridge> }).kimiDesktop;
+  const bridge = (window as { xyCodeDesktop?: Partial<NativeBrowserAutomationBridge> }).xyCodeDesktop;
   if (
     typeof bridge?.onBrowserAutomationUiRequest !== 'function' ||
     typeof bridge.browserAutomationUiRespond !== 'function'

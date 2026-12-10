@@ -10,7 +10,7 @@ afterEach(() => { browserPermissionRequests.value = []; });
 it('shows a scoped keyboard-focused prompt, retains hidden requests, and routes explicit choices', async () => {
   const show = vi.fn(), close = vi.fn(), resolve = vi.fn(async () => true);
   let action: ((value: any) => void) | undefined;
-  vi.stubGlobal('window', { addEventListener: vi.fn(), removeEventListener: vi.fn(), kimiDesktop: {
+  vi.stubGlobal('window', { addEventListener: vi.fn(), removeEventListener: vi.fn(), xyCodeDesktop: {
     browserGetPermissionRequests: async () => [], browserResolvePermissionRequest: resolve,
     onBrowserOverlayClosed: () => () => {}, onBrowserOverlayDialogClosed: () => () => {},
     onBrowserOverlayDialogAction: (cb: typeof action) => { action = cb; return () => {}; },
@@ -47,7 +47,7 @@ it('shows a scoped keyboard-focused prompt, retains hidden requests, and routes 
 it('does not overwrite a live permission update with a stale initial snapshot', async () => {
   let deliver: ((value: typeof request[]) => void) | undefined;
   let finish!: (value: typeof request[]) => void;
-  vi.stubGlobal('window', { kimiDesktop: {
+  vi.stubGlobal('window', { xyCodeDesktop: {
     browserGetPermissionRequests: () => new Promise<typeof request[]>(resolve => { finish = resolve; }),
     onBrowserPermissionRequests: (cb: typeof deliver) => { deliver = cb; return () => {}; },
   } });
@@ -62,7 +62,7 @@ it('does not overwrite a live permission update with a stale initial snapshot', 
 it('lets a blocking alert or confirm take over the panel from a pending permission prompt', async () => {
   const { browserPageDialogPreemptsPermission, browserPageDialogs, useBrowserPageDialog } = await import('../../src/renderer/lib/browserPageDialogs');
   const show = vi.fn(), close = vi.fn();
-  vi.stubGlobal('window', { addEventListener: vi.fn(), removeEventListener: vi.fn(), kimiDesktop: {
+  vi.stubGlobal('window', { addEventListener: vi.fn(), removeEventListener: vi.fn(), xyCodeDesktop: {
     browserGetPermissionRequests: async () => [], browserResolvePermissionRequest: vi.fn(async () => true),
     browserGetPageDialogs: async () => [], browserAnswerPageDialog: vi.fn(async () => true),
     onBrowserOverlayClosed: () => () => {}, onBrowserOverlayDialogClosed: () => () => {}, onBrowserOverlayDialogAction: () => () => {},
@@ -106,7 +106,7 @@ it('keeps focus in the app UI unless the browser page had it, and always for age
   const show = vi.fn();
   let appFocused = true;
   vi.stubGlobal('document', { hasFocus: () => appFocused });
-  vi.stubGlobal('window', { addEventListener: vi.fn(), removeEventListener: vi.fn(), kimiDesktop: {
+  vi.stubGlobal('window', { addEventListener: vi.fn(), removeEventListener: vi.fn(), xyCodeDesktop: {
     browserGetPermissionRequests: async () => [], browserResolvePermissionRequest: vi.fn(async () => true),
     browserGetPageDialogs: async () => [], browserAnswerPageDialog: vi.fn(async () => true),
     onBrowserOverlayClosed: () => () => {}, onBrowserOverlayDialogClosed: () => () => {}, onBrowserOverlayDialogAction: () => () => {},

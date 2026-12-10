@@ -2,7 +2,7 @@
 import { createApp, h, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { IconResolverKey } from '@xy-code/app-ui';
 import RcDeviceSwitcher from '../src/sidebar/RcDeviceSwitcher.vue';
 
@@ -79,7 +79,7 @@ afterEach(() => {
 
 function mount(): HTMLElement {
   app = createApp({ render: () => h(RcDeviceSwitcher) });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.provide(IconResolverKey, (name: string) => ({
     render: () => h('svg', { 'data-icon': name }),
   }));

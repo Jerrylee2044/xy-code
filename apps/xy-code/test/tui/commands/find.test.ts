@@ -3,7 +3,7 @@ import { VirtualTerminal } from '@xy-code/pi-tui/testing';
 import { describe, expect, it, vi } from 'vitest';
 
 import { dispatchInput, type SlashCommandHost } from '#/tui/commands/dispatch';
-import { createTUIState, type KimiTUIOptions } from '#/tui/kimi-tui';
+import { createTUIState, type XYCodeTUIOptions } from '#/tui/xy-code-tui';
 import { mountFooter } from '#/tui/tui-state';
 import type { AppState } from '#/tui/types';
 
@@ -50,7 +50,7 @@ async function mountHost(
     skillCommandMap?: Map<string, string>;
   } = {},
 ) {
-  const opts: KimiTUIOptions = {
+  const opts: XYCodeTUIOptions = {
     initialAppState: {
       ...fakeInitialAppState(tuiMode),
       streamingPhase: options.streamingPhase ?? 'idle',

@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useKimiWebClient } from '@xy-code/app-client/client';
+import { useXYCodeWebClient } from '@xy-code/app-client/client';
 import { formatTokens } from '@xy-code/app-core/lib';
 import { Icon } from '@xy-code/app-ui';
 import { useSessionServerStats } from '../../composables/useSessionServerStats';
 
 const props = defineProps<{ sessionId?: string }>();
 const { t } = useI18n();
-const client = useKimiWebClient();
+const client = useXYCodeWebClient();
 const { stats: serverStats } = useSessionServerStats(() => props.sessionId);
 
 function formatCacheHitPercent(cacheRead: number, prompt: number): string | null {

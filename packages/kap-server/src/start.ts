@@ -28,16 +28,16 @@ import {
   PluginChanged,
   logSeed,
   resolveConfigPath,
-  resolveKimiHome,
+  resolveXYCodeHome,
   resolveLoggingConfig,
   type Scope,
   type ScopeSeed,
   type ClientKind,
 } from '@xy-code/agent-core-v2';
 import {
-  createKimiDefaultHeaders,
+  createXYCodeDefaultHeaders,
   XY_CODE_PROVIDER_NAME,
-  type KimiHostIdentity,
+  type XYCodeHostIdentity,
 } from '@xy-code/xy-code-oauth';
 import type { ServiceClassRecipe } from '@xy-code/agent-core-v2/_base/di/fiber';
 import { RemoteEnvironmentProviderFactory } from '@xy-code/agent-core-v2/remote';
@@ -110,7 +110,7 @@ import { createCredentialValidator } from './services/auth/credentials';
 import { resolvePasswordHash } from './services/auth/password';
 import { createTokenStore } from './services/auth/tokenStore';
 
-export interface ServerHostIdentity extends KimiHostIdentity {
+export interface ServerHostIdentity extends XYCodeHostIdentity {
   readonly displayName?: string;
   readonly replyStyleGuide?: string;
 }
@@ -168,7 +168,7 @@ const DEFAULT_PORT = 58627;
 export async function startServer(opts: ServerStartOptions): Promise<RunningServer> {
   const host = opts.host ?? DEFAULT_HOST;
   const port = opts.port ?? DEFAULT_PORT;
-  const homeDir = resolveKimiHome(opts.homeDir);
+  const homeDir = resolveXYCodeHome(opts.homeDir);
   const serverVersion = opts.serverVersion ?? getServerVersion();
   const idleReclaimMs = resolveSessionIdleReclaimMs(opts.env ?? process.env);
   const disableAuth = opts.disableAuth === true || opts.socketPath !== undefined;
@@ -243,7 +243,7 @@ export async function startServer(opts: ServerStartOptions): Promise<RunningServ
       env: baseBootstrapEnv,
       clientIdentity: opts.hostIdentity,
       args: {
-        requestHeaders: createKimiDefaultHeaders({ homeDir, ...opts.hostIdentity }),
+        requestHeaders: createXYCodeDefaultHeaders({ homeDir, ...opts.hostIdentity }),
         skillDirs: opts.skillDirs,
         displayName: opts.hostIdentity.displayName,
         replyStyleGuide: opts.hostIdentity.replyStyleGuide,

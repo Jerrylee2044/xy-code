@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { warningsStore } from '@xy-code/app-client/stores';
 import { dockHeightPx } from '@xy-code/app-client/lib';
 import AppToasts from '../src/AppToasts.vue';
@@ -25,7 +25,7 @@ afterEach(() => {
 
 function mountToasts(): HTMLElement {
   app = createApp({ render: () => h(AppToasts) });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.mount(host);
   const el = host.querySelector('.app-toasts');
   expect(el).not.toBeNull();

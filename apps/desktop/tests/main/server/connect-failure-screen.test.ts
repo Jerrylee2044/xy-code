@@ -5,7 +5,7 @@ import type { MainWindow } from '../../../src/main/window/main-window';
 const mocks = vi.hoisted(() => ({ error: vi.fn() }));
 
 vi.mock('electron', () => ({ app: { isPackaged: false } }));
-vi.mock('@xy-code/xy-code-sdk', () => ({ resolveKimiHome: vi.fn(() => '/tmp/kimi') }));
+vi.mock('@xy-code/xy-code-sdk', () => ({ resolveXYCodeHome: vi.fn(() => '/tmp/kimi') }));
 vi.mock('@xy-code/kap-server', () => ({ serverTokenPath: vi.fn(() => '/tmp/kimi/server-token') }));
 vi.mock('../../../src/main/server/embedded-server', () => ({ startDesktopServer: vi.fn() }));
 vi.mock('../../../src/main/server/server-auth', () => ({

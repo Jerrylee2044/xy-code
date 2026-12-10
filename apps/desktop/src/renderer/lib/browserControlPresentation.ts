@@ -24,10 +24,10 @@ export function watchBrowserControlPresentation(
   t: (key: string, named?: Record<string, string>) => string,
   onOwnership: (state: BrowserControlOwnership) => void,
 ): () => void {
-  const bridge = (window as { kimiDesktop?: {
+  const bridge = (window as { xyCodeDesktop?: {
     browserSetControls?: (config: BrowserControlConfig) => void;
     onBrowserControlOwnership?: (cb: (state: BrowserControlOwnership) => void) => () => void;
-  } }).kimiDesktop;
+  } }).xyCodeDesktop;
   if (!bridge?.browserSetControls) return () => {};
   const offOwnership = bridge.onBrowserControlOwnership?.(onOwnership);
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');

@@ -17,11 +17,11 @@ import {
   FileTokenStorage,
   OAuthUnauthorizedError,
   resolveXYCodeOAuthRef,
-  resolveKimiTokenStorageName,
+  resolveXYCodeTokenStorageName,
 } from '@xy-code/xy-code-oauth';
 import { installNetworkGuard } from '@xy-code/testkit/fixtures';
 import { agent, createFakeModel, held, say, type ReplyStep } from '@xy-code/testkit/model';
-import { createKimiServices, startHttpProxy, startKimiServices } from '@xy-code/testkit/services';
+import { createXYCodeServices, startHttpProxy, startXYCodeServices } from '@xy-code/testkit/services';
 import { afterAll, afterEach, assert, beforeAll, beforeEach, describe, expect, it, onTestFinished, type TestContext, vi } from 'vitest';
 
 import { ErrorCode } from '../src/protocol/error-codes';
@@ -56,7 +56,7 @@ vi.mock('node:timers/promises', async (importOriginal) => ({
 }));
 
 it('sends feedback to the configured managed deployment with its scoped OAuth credentials', async ({ onTestFinished }) => {
-  const kimi = await startKimiServices({ accessToken: token });
+  const kimi = await startXYCodeServices({ accessToken: token });
   onTestFinished(() => kimi.close());
   const network = installNetworkGuard();
   onTestFinished(() => { network.uninstall(); });
@@ -70,7 +70,7 @@ type = "kimi"
 base_url = "${baseUrl}"
 oauth = { storage = "file", key = "${ref.key}", oauth_host = "${oauthHost}" }
 `);
-  await new FileTokenStorage(join(home, 'credentials')).save(resolveKimiTokenStorageName({ oauthKey: ref.key }), {
+  await new FileTokenStorage(join(home, 'credentials')).save(resolveXYCodeTokenStorageName({ oauthKey: ref.key }), {
     accessToken: token, refreshToken: 'test-refresh', expiresAt: Math.floor(Date.now() / 1_000) + 3_600,
     expiresIn: 3_600, scope: '', tokenType: 'Bearer',
   });
@@ -90,7 +90,7 @@ oauth = { storage = "file", key = "${ref.key}", oauth_host = "${oauthHost}" }
 });
 
 it('wires feedbackProxy and export lock counters through upload telemetry, keeps loopback bypass unproxied, and classifies presign timeouts', async ({ onTestFinished }) => {
-  const kimi = await startKimiServices({ accessToken: token });
+  const kimi = await startXYCodeServices({ accessToken: token });
   onTestFinished(() => kimi.close());
   const home = await mkdtemp(join(tmpdir(), 'kimi-feedback-proxy-'));
   onTestFinished(() => rm(home, { recursive: true, force: true }));
@@ -210,7 +210,7 @@ it('wires feedbackProxy and export lock counters through upload telemetry, keeps
 });
 
 it('fails closed without direct requests when system proxy resolution rejects', async ({ onTestFinished }) => {
-  const kimi = await startKimiServices({ accessToken: token });
+  const kimi = await startXYCodeServices({ accessToken: token });
   onTestFinished(() => kimi.close());
   const home = await mkdtemp(join(tmpdir(), 'kimi-feedback-proxy-fail-closed-'));
   onTestFinished(() => rm(home, { recursive: true, force: true }));
@@ -290,7 +290,7 @@ it.each([
   { unreadable: 'deleted archive', code: 'ENOENT', asDirectory: false },
   { unreadable: 'archive replaced by a directory', code: 'EISDIR', asDirectory: true },
 ])('keeps a $unreadable failure during delayed storage proxy resolution inside part retries and fs telemetry', async ({ code, asDirectory }) => {
-  const kimi = await startKimiServices({ accessToken: token });
+  const kimi = await startXYCodeServices({ accessToken: token });
   const home = await mkdtemp(join(tmpdir(), 'kimi-feedback-unreadable-'));
   const pacScriptPath = join(home, 'proxy.pac');
   await writeFile(pacScriptPath, 'function FindProxyForURL() { return "DIRECT"; }');
@@ -408,7 +408,7 @@ describe('desktop feedback', () => {
   let server: RunningServer;
   let home: string;
   let signedIn = true;
-  const kimi = createKimiServices({ accessToken: token });
+  const kimi = createXYCodeServices({ accessToken: token });
   const created = () => kimi.feedback().map((feedback) => feedback.body);
   const updates = () => kimi.requests('feedback-update').map((request) => request.json);
   const completed = () => kimi.requests('upload-complete').map((request) => request.json);
@@ -528,7 +528,7 @@ default_model = "alternate"
     return await response.json() as { code: number; data: T };
   }
 
-  it('creates global feedback without a session and requires Kimi login', async () => {
+  it('creates global feedback without a session and requires XYCode login', async () => {
     const input = { kind: 'global', source: 'sidebar', category: 'bug', content: 'App issue' };
     signedIn = false;
     try {
@@ -644,7 +644,7 @@ default_model = "alternate"
     const path = join(home, 'slow-attachment.zip');
     await writeFile(path, 'session');
     const file = await readFeedbackFile('session.zip', path);
-    const slow = createKimiServices({ accessToken: token });
+    const slow = createXYCodeServices({ accessToken: token });
     vi.stubGlobal('fetch', slow.fetch);
     onTestFinished(async () => {
       await slow.close();
@@ -678,7 +678,7 @@ default_model = "alternate"
     const path = join(home, 'half-dead-attachment.zip');
     await writeFile(path, 'session');
     const file = await readFeedbackFile('session.zip', path);
-    const slow = createKimiServices({ accessToken: token });
+    const slow = createXYCodeServices({ accessToken: token });
     vi.stubGlobal('fetch', slow.fetch);
     onTestFinished(async () => {
       await slow.close();
@@ -714,7 +714,7 @@ default_model = "alternate"
     const path = join(home, 'complete-retry-attachment.zip');
     await writeFile(path, 'session');
     const file = await readFeedbackFile('session.zip', path);
-    const slow = createKimiServices({ accessToken: token });
+    const slow = createXYCodeServices({ accessToken: token });
     vi.stubGlobal('fetch', slow.fetch);
     onTestFinished(async () => {
       await slow.close();
@@ -747,7 +747,7 @@ default_model = "alternate"
     const path = join(home, 'complete-proxy-retry-attachment.zip');
     await writeFile(path, 'session');
     const file = await readFeedbackFile('session.zip', path);
-    const backend = await startKimiServices({ accessToken: token });
+    const backend = await startXYCodeServices({ accessToken: token });
     onTestFinished(() => backend.close());
     const submitted = await fetchSubmitFeedback(`${backend.baseUrl}/feedback`, token, { content: 'complete proxy retry', version: '1.0.0', os: 'darwin', model: null });
     assert(submitted.kind === 'ok');
@@ -839,7 +839,7 @@ default_model = "alternate"
     const path = join(home, 'stage-url-attachment.zip');
     await writeFile(path, 'session');
     const file = await readFeedbackFile('session.zip', path);
-    const backend = await startKimiServices({ accessToken: token });
+    const backend = await startXYCodeServices({ accessToken: token });
     onTestFinished(() => backend.close());
     const seen: Array<{ url: string; dispatcher?: unknown }> = [];
     const realFetch = globalThis.fetch;
@@ -887,7 +887,7 @@ default_model = "alternate"
     const path = join(home, 'proxied-attachment.zip');
     await writeFile(path, 'session');
     const file = await readFeedbackFile('session.zip', path);
-    const backend = createKimiServices({ accessToken: token });
+    const backend = createXYCodeServices({ accessToken: token });
     const seen: Array<{ url: string; dispatcher?: unknown }> = [];
     vi.stubGlobal('fetch', (input: Parameters<typeof fetch>[0], init?: RequestInit) => {
       seen.push({ url: String(input instanceof Request ? input.url : input), dispatcher: (init as RequestInit & { dispatcher?: unknown } | undefined)?.dispatcher });
@@ -920,7 +920,7 @@ default_model = "alternate"
     const path = join(home, 'pac-failover-attachment.zip');
     await writeFile(path, 'session');
     const file = await readFeedbackFile('session.zip', path);
-    const backend = createKimiServices({ accessToken: token });
+    const backend = createXYCodeServices({ accessToken: token });
     const seenDispatchers: unknown[] = [];
     vi.stubGlobal('fetch', (input: Parameters<typeof fetch>[0], init?: RequestInit) => {
       seenDispatchers.push((init as RequestInit & { dispatcher?: unknown } | undefined)?.dispatcher);
@@ -950,7 +950,7 @@ default_model = "alternate"
     const path = join(home, 'hanging-proxy-timeouts-attachment.zip');
     await writeFile(path, 'session');
     const file = await readFeedbackFile('session.zip', path);
-    const backend = await startKimiServices({ accessToken: token });
+    const backend = await startXYCodeServices({ accessToken: token });
     onTestFinished(() => backend.close());
     const submitted = await fetchSubmitFeedback(`${backend.baseUrl}/feedback`, token, { content: 'proxy timeouts', version: '1.0.0', os: 'darwin', model: null });
     assert(submitted.kind === 'ok');
@@ -1020,7 +1020,7 @@ default_model = "alternate"
     const path = join(home, 'hanging-part-proxy-attachment.zip');
     await writeFile(path, 'session');
     const file = await readFeedbackFile('session.zip', path);
-    const backend = await startKimiServices({ accessToken: token });
+    const backend = await startXYCodeServices({ accessToken: token });
     onTestFinished(() => backend.close());
     const submitted = await fetchSubmitFeedback(`${backend.baseUrl}/feedback`, token, { content: 'part proxy timeout', version: '1.0.0', os: 'darwin', model: null });
     assert(submitted.kind === 'ok');
@@ -1054,7 +1054,7 @@ default_model = "alternate"
     const path = join(home, 'abort-hanging-proxy-attachment.zip');
     await writeFile(path, 'session');
     const file = await readFeedbackFile('session.zip', path);
-    const backend = await startKimiServices({ accessToken: token });
+    const backend = await startXYCodeServices({ accessToken: token });
     onTestFinished(() => backend.close());
     const submitted = await fetchSubmitFeedback(`${backend.baseUrl}/feedback`, token, { content: 'abort proxy resolution', version: '1.0.0', os: 'darwin', model: null });
     assert(submitted.kind === 'ok');
@@ -1096,7 +1096,7 @@ default_model = "alternate"
     const path = join(home, 'proxy-usage-attachment.zip');
     await writeFile(path, 'session');
     const file = await readFeedbackFile('session.zip', path);
-    const backend = await startKimiServices({ accessToken: token });
+    const backend = await startXYCodeServices({ accessToken: token });
     onTestFinished(async () => { await backend.close(); });
 
     const proxy = await startHttpProxy();
@@ -1156,7 +1156,7 @@ default_model = "alternate"
     const path = join(home, 'scoped-proxy-usage-attachment.zip');
     await writeFile(path, 'session');
     const file = await readFeedbackFile('session.zip', path);
-    const backend = await startKimiServices({ accessToken: token });
+    const backend = await startXYCodeServices({ accessToken: token });
     onTestFinished(async () => { await backend.close(); });
 
     const proxy = await startHttpProxy();
@@ -1193,8 +1193,8 @@ default_model = "alternate"
 
   async function connectRemoteFeedbackHost({ onTestFinished }: TestContext) {
     const remoteToken = 'test-remote-feedback-access-token';
-    const remoteKimi = await startKimiServices({ accessToken: remoteToken });
-    onTestFinished(() => remoteKimi.close());
+    const remoteXYCode = await startXYCodeServices({ accessToken: remoteToken });
+    onTestFinished(() => remoteXYCode.close());
     const remoteHome = await mkdtemp(join(home, 'remote-'));
     const oauth: IOAuthService = {
       ...server.core.accessor.get(IOAuthService),
@@ -1204,7 +1204,7 @@ default_model = "alternate"
     const remote = await startServer({
       hostIdentity: TEST_HOST_IDENTITY, host: '127.0.0.1', port: 0, homeDir: remoteHome,
       configPath: join(home, 'config.toml'), logLevel: 'silent', skipInstanceRegistry: true,
-      env: { ...process.env, XY_CODE_FEEDBACK_BASE_URL: `${remoteKimi.baseUrl}/` },
+      env: { ...process.env, XY_CODE_FEEDBACK_BASE_URL: `${remoteXYCode.baseUrl}/` },
       seeds: [[IOAuthService, oauth]],
     });
     onTestFinished(() => remote.close());
@@ -1222,11 +1222,11 @@ default_model = "alternate"
       openWebSocket: () => { throw new Error('Unexpected WebSocket.'); },
     });
     onTestFinished(() => { connect.mockRestore(); });
-    return { remote, remoteHome, connect, forward, remoteKimi };
+    return { remote, remoteHome, connect, forward, remoteXYCode };
   }
 
   it('attaches a remote-only session to the global feedback created on this host', async context => {
-    const { remote, remoteHome, connect, forward, remoteKimi } = await connectRemoteFeedbackHost(context);
+    const { remote, remoteHome, connect, forward, remoteXYCode } = await connectRemoteFeedbackHost(context);
     const createdSession = await remote.app.inject({
       method: 'POST', url: '/api/v1/sessions', headers: authHeaders(remote), payload: { metadata: { cwd: remoteHome } },
     });
@@ -1278,7 +1278,7 @@ default_model = "alternate"
     expect(missing.code).toBe(ErrorCode.SESSION_NOT_FOUND);
     expect(forward).toHaveBeenCalledTimes(4);
     expect(uploads().length).toBe(previousUploads);
-    expect(remoteKimi.requests()).toEqual([]);
+    expect(remoteXYCode.requests()).toEqual([]);
     expect(lastUploadEvent()).toMatchObject({
       context: { session_id: 'missing-session' },
       properties: {
@@ -1289,7 +1289,7 @@ default_model = "alternate"
   });
 
   it('cancels the remote archive export when the feedback client disconnects', async context => {
-    const { remote, remoteKimi } = await connectRemoteFeedbackHost(context);
+    const { remote, remoteXYCode } = await connectRemoteFeedbackHost(context);
     const started = new Promise<AbortSignal>(resolve => {
       vi.spyOn(remote.core.accessor.get(ISessionExportService), 'export').mockImplementationOnce(async (_input, options) => {
         const signal = options?.signal;
@@ -1318,7 +1318,7 @@ default_model = "alternate"
     await expect(response).rejects.toMatchObject({ name: 'AbortError' });
     await stopped;
     expect(uploads().length).toBe(previousUploads);
-    expect(remoteKimi.requests()).toEqual([]);
+    expect(remoteXYCode.requests()).toEqual([]);
     await vi.waitFor(() => expect(lastUploadEvent()).toMatchObject({
       context: { session_id: 'example-session' },
       properties: {

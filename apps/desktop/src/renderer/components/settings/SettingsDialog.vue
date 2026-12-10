@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useKimiWebClient } from '@xy-code/app-client/client';
+import { useXYCodeWebClient } from '@xy-code/app-client/client';
 import type { AppSession } from '../../api/types';
 import { serverEndpointLabel } from '../../api/config';
 import { useDialogFocus } from '@xy-code/app-components';
@@ -297,8 +297,8 @@ const nativeTitleBar = ref(prefersNativeTitleBar);
 function nativeTitleBarBridge():
   | { setLinuxNativeTitleBar?: (enabled: boolean) => Promise<{ status: string }> }
   | undefined {
-  return (window as typeof window & { kimiDesktop?: { setLinuxNativeTitleBar?: (enabled: boolean) => Promise<{ status: string }> } })
-    .kimiDesktop;
+  return (window as typeof window & { xyCodeDesktop?: { setLinuxNativeTitleBar?: (enabled: boolean) => Promise<{ status: string }> } })
+    .xyCodeDesktop;
 }
 
 async function onNativeTitleBarChange(on: boolean): Promise<void> {
@@ -706,7 +706,7 @@ watch(activeTab, () => {
   globalAgentsMdSettingRef.value?.reset();
 });
 
-const client = useKimiWebClient();
+const client = useXYCodeWebClient();
 
 const archivedItems = ref<AppSession[]>([]);
 const archivedLoading = ref(false);

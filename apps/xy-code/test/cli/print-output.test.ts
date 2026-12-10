@@ -1,10 +1,10 @@
 import {
-  kimiCliCommand,
-  kimiCliEnv,
-  kimiServiceStubs,
+  xyCodeCliCommand,
+  xyCodeCliEnv,
+  xyCodeServiceStubs,
   TestProcess,
   type ProcessExit,
-  writeKimiConfig,
+  writeXYCodeConfig,
   type TestHome,
 } from '@xy-code/testkit/fixtures';
 import { bash, batch, fakeModelConfig, httpError, say, think } from '@xy-code/testkit/model';
@@ -16,12 +16,12 @@ const test = base.extend<HomeFixtures & ModelFixtures>({ ...homeFixtures(), ...m
 function startPrint(testHome: TestHome, args: readonly string[]): TestProcess {
   const cli = TestProcess.start({
     label: 'kimi -p output',
-    command: kimiCliCommand(),
+    command: xyCodeCliCommand(),
     args,
     cwd: testHome.workspace,
-    env: kimiCliEnv(testHome),
+    env: xyCodeCliEnv(testHome),
     logDir: testHome.root,
-    fetchStubs: kimiServiceStubs(),
+    fetchStubs: xyCodeServiceStubs(),
   });
   onTestFinished(async () => {
     await cli.forceKill();
@@ -48,7 +48,7 @@ test('kimi -p frames text replies and keeps thinking, tools and the resume hint 
     say('Final answer'),
   );
   await model.listen();
-  await writeKimiConfig(testHome.dataDir, fakeModelConfig(model));
+  await writeXYCodeConfig(testHome.dataDir, fakeModelConfig(model));
 
   const cli = startPrint(testHome, ['-p', 'Run the command and answer on two lines.']);
   const exit = await exitOf(cli);
@@ -69,7 +69,7 @@ test('kimi -p emits ordered JSON records for retries, assistant tool calls, resu
     say('Recovered answer'),
   );
   await model.listen();
-  await writeKimiConfig(testHome.dataDir, fakeModelConfig(model));
+  await writeXYCodeConfig(testHome.dataDir, fakeModelConfig(model));
 
   const cli = startPrint(testHome, ['-p', 'Run the command and report its result.', '--output-format', 'stream-json']);
   const exit = await exitOf(cli);
@@ -102,7 +102,7 @@ test('kimi -p emits ordered JSON records for retries, assistant tool calls, resu
 test('kimi -p exits with an error and no resume hint when the provider rejects authentication', { timeout: 90_000 }, async ({ model, testHome }) => {
   model.script(httpError(401, { message: 'invalid test credentials' }));
   await model.listen();
-  await writeKimiConfig(testHome.dataDir, fakeModelConfig(model));
+  await writeXYCodeConfig(testHome.dataDir, fakeModelConfig(model));
 
   const cli = startPrint(testHome, ['-p', 'hello', '--output-format', 'stream-json']);
   const exit = await exitOf(cli);
@@ -120,7 +120,7 @@ test.for([
   { input: 'an empty prompt', args: ['-p', ''], error: 'Prompt cannot be empty.' },
 ])('kimi -p rejects $input before requesting the model', { timeout: 90_000 }, async ({ args, error }, { model, testHome }) => {
   await model.listen();
-  await writeKimiConfig(testHome.dataDir, fakeModelConfig(model));
+  await writeXYCodeConfig(testHome.dataDir, fakeModelConfig(model));
 
   const cli = startPrint(testHome, args);
   const exit = await exitOf(cli);

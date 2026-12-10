@@ -40,7 +40,7 @@ import {
   OAuthUnauthorizedError,
   resolveXYCodeRuntimeAuth,
   type FetchSubmitFeedbackError,
-  type ManagedKimiOAuthRef,
+  type ManagedXYCodeOAuthRef,
   type SubmitFeedbackBody,
 } from '@xy-code/xy-code-oauth';
 import type { z } from 'zod';
@@ -156,17 +156,17 @@ export function classifyFeedbackUploadError(error: unknown): FeedbackUploadFailu
   return { error_class: 'unknown' };
 }
 
-export async function requireFeedbackToken(core: Scope, oauthRef?: ManagedKimiOAuthRef): Promise<string> {
+export async function requireFeedbackToken(core: Scope, oauthRef?: ManagedXYCodeOAuthRef): Promise<string> {
   const oauth = core.accessor.get(IOAuthService);
   const tokenProvider = oauth.resolveTokenProvider(XY_CODE_PROVIDER_NAME, oauthRef);
   if (tokenProvider === undefined) {
-    throw new FeedbackError(ErrorCode.AUTH_TOKEN_MISSING, 'Sign in to Kimi to send feedback.');
+    throw new FeedbackError(ErrorCode.AUTH_TOKEN_MISSING, 'Sign in to XYCode to send feedback.');
   }
   try {
     return await tokenProvider.getAccessToken();
   } catch (error) {
     if (error instanceof OAuthUnauthorizedError) {
-      throw new FeedbackError(ErrorCode.AUTH_TOKEN_MISSING, 'Sign in to Kimi to send feedback.');
+      throw new FeedbackError(ErrorCode.AUTH_TOKEN_MISSING, 'Sign in to XYCode to send feedback.');
     }
     throw error;
   }

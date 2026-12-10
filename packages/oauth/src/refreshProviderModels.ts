@@ -16,9 +16,9 @@ import {
   XY_CODE_PLATFORM_ID,
   XY_CODE_PROVIDER_NAME,
   resolveXYCodeRuntimeAuth,
-  type ManagedKimiConfigShape,
-  type ManagedKimiModelAlias,
-  type ManagedKimiOAuthRef,
+  type ManagedXYCodeConfigShape,
+  type ManagedXYCodeModelAlias,
+  type ManagedXYCodeOAuthRef,
 } from './managed-xy-code';
 import { isManagedXYCodeBaseUrl } from './managed-usage';
 import {
@@ -37,10 +37,10 @@ import {
 import { isRecord } from './utils';
 
 export interface RefreshProviderHost {
-  getConfig(): Promise<ManagedKimiConfigShape>;
-  removeProvider(providerId: string): Promise<ManagedKimiConfigShape>;
-  setConfig(patch: ManagedKimiConfigShape): Promise<ManagedKimiConfigShape>;
-  resolveOAuthToken(providerName: string, oauthRef?: ManagedKimiOAuthRef): Promise<string>;
+  getConfig(): Promise<ManagedXYCodeConfigShape>;
+  removeProvider(providerId: string): Promise<ManagedXYCodeConfigShape>;
+  setConfig(patch: ManagedXYCodeConfigShape): Promise<ManagedXYCodeConfigShape>;
+  resolveOAuthToken(providerName: string, oauthRef?: ManagedXYCodeOAuthRef): Promise<string>;
   readonly userAgent?: string;
 }
 
@@ -58,7 +58,7 @@ export interface RefreshResult {
   readonly retiredDefault?: {
     readonly from: string;
     readonly to: string;
-    readonly fromModel: ManagedKimiModelAlias;
+    readonly fromModel: ManagedXYCodeModelAlias;
   };
 }
 
@@ -74,7 +74,7 @@ interface ProviderView {
   readonly baseUrl?: string;
   readonly apiKey?: string;
   readonly apiKeyEnv?: unknown;
-  readonly oauth?: ManagedKimiOAuthRef;
+  readonly oauth?: ManagedXYCodeOAuthRef;
   readonly source?: unknown;
   readonly env?: unknown;
 }
@@ -107,7 +107,7 @@ function resolveProviderApiKey(provider: ProviderView, providerName: string): st
 }
 
 function readProvider(
-  config: ManagedKimiConfigShape,
+  config: ManagedXYCodeConfigShape,
   providerId: string,
 ): ProviderView | undefined {
   const provider = config.providers[providerId];
@@ -116,12 +116,12 @@ function readProvider(
 }
 
 function readModel(
-  config: ManagedKimiConfigShape,
+  config: ManagedXYCodeConfigShape,
   alias: string,
-): ManagedKimiModelAlias | undefined {
+): ManagedXYCodeModelAlias | undefined {
   const model = config.models?.[alias];
   if (model === undefined) return undefined;
-  return model as ManagedKimiModelAlias;
+  return model as ManagedXYCodeModelAlias;
 }
 
 function customRegistrySourceKey(source: CustomRegistrySource): string {
@@ -156,7 +156,7 @@ async function fetchCustomRegistryFromSources(
 }
 
 function collectModelIdsForAliases(
-  config: ManagedKimiConfigShape,
+  config: ManagedXYCodeConfigShape,
   aliasKeys: ReadonlySet<string>,
 ): Set<string> {
   const ids = new Set<string>();
@@ -169,22 +169,22 @@ function collectModelIdsForAliases(
   return ids;
 }
 
-function providerAliasKeys(config: ManagedKimiConfigShape, providerId: string): Set<string> {
+function providerAliasKeys(config: ManagedXYCodeConfigShape, providerId: string): Set<string> {
   const keys = new Set<string>();
   for (const [alias, raw] of Object.entries(config.models ?? {})) {
-    if ((raw as ManagedKimiModelAlias).provider === providerId) keys.add(alias);
+    if ((raw as ManagedXYCodeModelAlias).provider === providerId) keys.add(alias);
   }
   return keys;
 }
 
 function generatedProviderAliasKeys(
-  config: ManagedKimiConfigShape,
+  config: ManagedXYCodeConfigShape,
   providerId: string,
   aliasPrefix: string,
 ): Set<string> {
   const keys = new Set<string>();
   for (const [alias, raw] of Object.entries(config.models ?? {})) {
-    const model = raw as ManagedKimiModelAlias;
+    const model = raw as ManagedXYCodeModelAlias;
     if (model.provider === providerId && alias.startsWith(aliasPrefix)) {
       keys.add(alias);
     }
@@ -206,7 +206,7 @@ function computeChanges(oldIds: Set<string>, newIds: Set<string>): { added: numb
 
 interface ProviderModelSnapshot {
   readonly alias: string;
-  readonly model: ManagedKimiModelAlias;
+  readonly model: ManagedXYCodeModelAlias;
 }
 
 function sortKeysDeep(value: unknown): unknown {
@@ -220,7 +220,7 @@ function sortKeysDeep(value: unknown): unknown {
 }
 
 function providerModelSnapshot(
-  config: ManagedKimiConfigShape,
+  config: ManagedXYCodeConfigShape,
   providerId: string,
   aliasKeys: ReadonlySet<string>,
 ): string {
@@ -241,8 +241,8 @@ function providerModelSnapshot(
 }
 
 function providerModelsEqual(
-  config: ManagedKimiConfigShape,
-  nextConfig: ManagedKimiConfigShape,
+  config: ManagedXYCodeConfigShape,
+  nextConfig: ManagedXYCodeConfigShape,
   providerId: string,
   aliasKeys: ReadonlySet<string>,
 ): boolean {
@@ -252,21 +252,21 @@ function providerModelsEqual(
   );
 }
 
-function providerConfigSnapshot(config: ManagedKimiConfigShape, providerId: string): string {
+function providerConfigSnapshot(config: ManagedXYCodeConfigShape, providerId: string): string {
   return JSON.stringify(sortKeysDeep(config.providers[providerId] ?? null));
 }
 
 function providerConfigEqual(
-  config: ManagedKimiConfigShape,
-  nextConfig: ManagedKimiConfigShape,
+  config: ManagedXYCodeConfigShape,
+  nextConfig: ManagedXYCodeConfigShape,
   providerId: string,
 ): boolean {
   return providerConfigSnapshot(config, providerId) === providerConfigSnapshot(nextConfig, providerId);
 }
 
 function providerRefreshAliasKeys(
-  config: ManagedKimiConfigShape,
-  nextConfig: ManagedKimiConfigShape,
+  config: ManagedXYCodeConfigShape,
+  nextConfig: ManagedXYCodeConfigShape,
   providerId: string,
   aliasPrefix: string,
 ): Set<string> {
@@ -276,13 +276,13 @@ function providerRefreshAliasKeys(
 }
 
 function preserveUserProviderAliases(
-  config: ManagedKimiConfigShape,
+  config: ManagedXYCodeConfigShape,
   providerId: string,
   refreshedAliasKeys: ReadonlySet<string>,
-): Record<string, ManagedKimiModelAlias> {
-  const preserved: Record<string, ManagedKimiModelAlias> = {};
+): Record<string, ManagedXYCodeModelAlias> {
+  const preserved: Record<string, ManagedXYCodeModelAlias> = {};
   for (const [alias, raw] of Object.entries(config.models ?? {})) {
-    const model = raw as ManagedKimiModelAlias;
+    const model = raw as ManagedXYCodeModelAlias;
     if (model.provider !== providerId || refreshedAliasKeys.has(alias)) continue;
     preserved[alias] = structuredClone(model);
   }
@@ -290,8 +290,8 @@ function preserveUserProviderAliases(
 }
 
 function restoreProviderAliases(
-  config: ManagedKimiConfigShape,
-  aliases: Record<string, ManagedKimiModelAlias>,
+  config: ManagedXYCodeConfigShape,
+  aliases: Record<string, ManagedXYCodeModelAlias>,
 ): void {
   if (Object.keys(aliases).length === 0) return;
   config.models = {
@@ -301,7 +301,7 @@ function restoreProviderAliases(
 }
 
 function restoreDefaultSelection(
-  config: ManagedKimiConfigShape,
+  config: ManagedXYCodeConfigShape,
   defaultModel: string | undefined,
   defaultEnabled: boolean | undefined,
 ): void {
@@ -316,15 +316,15 @@ function restoreDefaultSelection(
 
 async function rebaseSelectionAfterFetch(
   host: RefreshProviderHost,
-  config: ManagedKimiConfigShape,
-): Promise<ManagedKimiConfigShape> {
+  config: ManagedXYCodeConfigShape,
+): Promise<ManagedXYCodeConfigShape> {
   const fresh = await host.getConfig();
   return { ...config, defaultModel: fresh.defaultModel, thinking: fresh.thinking };
 }
 
 function followRetiredDefault(
-  previous: ManagedKimiConfigShape,
-  next: ManagedKimiConfigShape,
+  previous: ManagedXYCodeConfigShape,
+  next: ManagedXYCodeConfigShape,
 ): RefreshResult['retiredDefault'] {
   const from = previous.defaultModel;
   if (from === undefined || readModel(next, from) !== undefined) return undefined;
@@ -337,7 +337,7 @@ function followRetiredDefault(
   return { from, to, fromModel };
 }
 
-function clampDanglingDefault(config: ManagedKimiConfigShape): void {
+function clampDanglingDefault(config: ManagedXYCodeConfigShape): void {
   if (config.defaultModel !== undefined && readModel(config, config.defaultModel) === undefined) {
     config.defaultModel = undefined;
     config.thinking = undefined;
@@ -345,7 +345,7 @@ function clampDanglingDefault(config: ManagedKimiConfigShape): void {
 }
 
 function clearDefaultThinkingWhenDefaultRemoved(
-  config: ManagedKimiConfigShape,
+  config: ManagedXYCodeConfigShape,
   previousDefaultModel: string | undefined,
 ): void {
   if (previousDefaultModel !== undefined && config.defaultModel === undefined) {
@@ -354,7 +354,7 @@ function clearDefaultThinkingWhenDefaultRemoved(
 }
 
 function pickDefaultModel(
-  config: ManagedKimiConfigShape,
+  config: ManagedXYCodeConfigShape,
   providerId: string,
   models: Array<{ id: string }>,
 ): string {

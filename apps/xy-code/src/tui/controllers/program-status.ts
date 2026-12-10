@@ -8,7 +8,7 @@ import type {
   TurnStartedEvent,
 } from '@xy-code/xy-code-sdk';
 
-import { PRODUCT_NAME } from '../constant/kimi-tui';
+import { PRODUCT_NAME } from '../constant/xy-code-tui';
 import type { AppState } from '../types';
 
 const MAX_CHILD_RECORDS = 63;

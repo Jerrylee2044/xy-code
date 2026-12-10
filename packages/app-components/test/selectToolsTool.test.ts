@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, reactive, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { IconResolverKey } from '@xy-code/app-ui';
 import { HistoryStateKey } from '@xy-code/app-core/contracts';
 import type { ToolCall } from '@xy-code/app-core/client/types';
@@ -36,7 +36,7 @@ function tool(over: Partial<ToolCall> = {}, names = ['mcp__demo__alpha']): ToolC
 
 function mount(target: ToolCall, locale: 'en' | 'zh' = 'en', history = new Map<string, unknown>()): HTMLElement {
   app = createApp({ render: () => h(SelectToolsTool, { tool: target }) });
-  app.use(createKimiI18n({ locale }));
+  app.use(createXYCodeI18n({ locale }));
   app.provide(HistoryStateKey, history);
   app.provide(IconResolverKey, (name: string) => ({ render: () => h('svg', { 'data-icon': name }) }));
   app.mount(host);

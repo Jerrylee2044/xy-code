@@ -204,7 +204,7 @@ describe('BannerComponent', () => {
     const width = 50;
     const lines = new BannerComponent(
       makeBannerState({
-        tag: 'Use Kimi K3 with High thinking effort',
+        tag: 'Use XYCode K3 with High thinking effort',
         mainText: '- for the best balance between token spend and capability',
         subText: 'Run /model to switch to K3 and set thinking effort to High',
       }),
@@ -212,7 +212,7 @@ describe('BannerComponent', () => {
     for (const line of lines) {
       expect(visibleWidth(line)).toBeLessThanOrEqual(width);
     }
-    expect(lines[0]).toContain('✦ Use Kimi K3 with High thinking effort');
+    expect(lines[0]).toContain('✦ Use XYCode K3 with High thinking effort');
     expect(lines[0]).not.toContain('- for');
     const joined = lines.join('\n');
     for (const word of ['balance', 'between', 'capability', 'thinking', 'effort']) {

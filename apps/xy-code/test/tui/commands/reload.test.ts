@@ -16,7 +16,7 @@ import {
   setExperimentalFeatures,
 } from '#/tui/commands/experimental-flags';
 import type { TuiMode } from '#/tui/config';
-import { TUI_MODE_SWITCH_BLOCKED_NOTICE } from '#/tui/constant/kimi-tui';
+import { TUI_MODE_SWITCH_BLOCKED_NOTICE } from '#/tui/constant/xy-code-tui';
 import type { TuiModeSwitchResult } from '#/tui/tui-renderer';
 import {
   createMarkdownOptions,
@@ -407,7 +407,7 @@ auto_install = false
 });
 
 async function writeTuiConfig(text: string): Promise<void> {
-  const dir = join(tmpdir(), `kimi-tui-reload-${Date.now()}-${Math.random().toString(36).slice(2)}`);
+  const dir = join(tmpdir(), `xy-code-tui-reload-${Date.now()}-${Math.random().toString(36).slice(2)}`);
   tempDirs.push(dir);
   await mkdir(dir, { recursive: true });
   vi.stubEnv('XY_CODE_HOME', dir);

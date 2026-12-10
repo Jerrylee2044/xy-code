@@ -92,7 +92,7 @@ export function registerMetaRoute(app: RouteHost, opts: MetaRouteOptions): void 
     '/kap.md',
     {
       schema: {
-        description: 'Get the built-in Kimi Agent Protocol (KAP) Markdown specification matching this server version',
+        description: 'Get the built-in XYCode Agent Protocol (KAP) Markdown specification matching this server version',
         tags: ['meta'],
         operationId: 'getKapSpec',
       },

@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, ref, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import WorkspaceEditDialog from '../src/dialogs/WorkspaceEditDialog.vue';
 import type { AppHost } from '@xy-code/app-core/api';
-import { resetKimiClientDeps, setKimiClientDeps, initClientApi, resetClientApi } from '@xy-code/app-client/client';
-import { createFakeKimiWebApi } from '@xy-code/app-client/testing';
+import { resetXYCodeClientDeps, setXYCodeClientDeps, initClientApi, resetClientApi } from '@xy-code/app-client/client';
+import { createFakeXYCodeWebApi } from '@xy-code/app-client/testing';
 import { hostsStore } from '@xy-code/app-client/stores';
 
 
@@ -14,8 +14,8 @@ let app: App | null = null;
 let host: HTMLDivElement;
 
 beforeEach(() => {
-  initClientApi(createFakeKimiWebApi({ listHostSshConfig: async () => ({ configPath: '', exists: false, hosts: [] }) } as never));
-  setKimiClientDeps({
+  initClientApi(createFakeXYCodeWebApi({ listHostSshConfig: async () => ({ configPath: '', exists: false, hosts: [] }) } as never));
+  setXYCodeClientDeps({
     t: (key) => key,
   });
   host = document.createElement('div');
@@ -29,7 +29,7 @@ afterEach(() => {
   app?.unmount();
   app = null;
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
   host.remove();
   document.body.innerHTML = '';
 });
@@ -71,7 +71,7 @@ function mountDialog(opts: MountOptions = {}) {
         onCancel: cancel,
       }),
   });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.mount(host);
   return { submit, cancel };
 }
@@ -127,11 +127,11 @@ describe('WorkspaceEditDialog create mode', () => {
   });
 
   it('keeps unconfigured SSH aliases out of the project source list', async () => {
-    initClientApi(createFakeKimiWebApi({
+    initClientApi(createFakeXYCodeWebApi({
         listHostSshConfig: async () => ({ configPath: '/home/me/.ssh/config', exists: true, hosts: [{ alias: 'test', hostName: 'example.test', user: 'dev', port: 22 }] }),
         connectHost: async (id: string) => sshHost(id, { status: 'ready' }),
       } as never));
-    setKimiClientDeps({
+    setXYCodeClientDeps({
       t: (key) => key,
     });
     const manageHosts = vi.fn();

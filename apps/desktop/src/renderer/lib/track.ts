@@ -11,7 +11,7 @@ export function track<K extends RendererEventName>(
   properties: RendererEventPayloads[K],
 ): void {
   try {
-    (window as { kimiDesktop?: TrackBridge }).kimiDesktop?.track?.(event, properties);
+    (window as { xyCodeDesktop?: TrackBridge }).xyCodeDesktop?.track?.(event, properties);
   } catch {}
 }
 

@@ -29,7 +29,7 @@ it.each([{ isComposing: true, keyCode: 27 }, { isComposing: false, keyCode: 229 
   class Textarea {}
   for (const name of ['HTMLButtonElement', 'HTMLAnchorElement', 'HTMLInputElement', 'HTMLSelectElement', 'HTMLTextAreaElement']) vi.stubGlobal(name, Textarea);
   vi.stubGlobal('navigator', { platform: 'MacIntel' });
-  vi.stubGlobal('window', { cancelAnimationFrame() {}, clearTimeout() {}, addEventListener() {}, removeEventListener() {}, kimiBrowserOverlay: { ready() {}, onConfig: () => () => {}, onShown: () => () => {}, onHide: () => () => {}, dismiss } });
+  vi.stubGlobal('window', { cancelAnimationFrame() {}, clearTimeout() {}, addEventListener() {}, removeEventListener() {}, xyCodeBrowserOverlay: { ready() {}, onConfig: () => () => {}, onShown: () => () => {}, onHide: () => () => {}, dismiss } });
   let state!: { config: { value: unknown }; onKeydown: (event: unknown) => void };
   const app = renderer.createApp(defineComponent(() => {
     state = (BrowserOverlayMenu as unknown as { setup: (props: unknown, context: unknown) => typeof state }).setup({}, { expose() {} });
@@ -47,7 +47,7 @@ it.each([{ isComposing: true, keyCode: 27 }, { isComposing: false, keyCode: 229 
 
 it('cycles keyboard focus inside a focused dialog', () => {
   vi.stubGlobal('navigator', { platform: 'MacIntel' });
-  vi.stubGlobal('window', { cancelAnimationFrame() {}, clearTimeout() {}, addEventListener() {}, removeEventListener() {}, kimiBrowserOverlay: { ready() {}, onConfig: () => () => {}, onShown: () => () => {}, onHide: () => () => {} } });
+  vi.stubGlobal('window', { cancelAnimationFrame() {}, clearTimeout() {}, addEventListener() {}, removeEventListener() {}, xyCodeBrowserOverlay: { ready() {}, onConfig: () => () => {}, onShown: () => () => {}, onHide: () => () => {} } });
   const buttons = Array.from({ length: 3 }, () => ({ focus: vi.fn(), getClientRects: () => [{}] }));
   const document = { activeElement: buttons[2] };
   vi.stubGlobal('document', document);
@@ -80,7 +80,7 @@ it('dismisses an opted-in menu with Ctrl/Cmd+Enter', () => {
     clearTimeout() {},
     addEventListener() {},
     removeEventListener() {},
-    kimiBrowserOverlay: { ready() {}, onConfig: () => () => {}, onShown: () => () => {}, onHide: () => () => {}, dismiss },
+    xyCodeBrowserOverlay: { ready() {}, onConfig: () => () => {}, onShown: () => () => {}, onHide: () => () => {}, dismiss },
   });
   let state!: { config: { value: unknown }; onKeydown: (event: unknown) => void };
   const app = renderer.createApp(defineComponent(() => {

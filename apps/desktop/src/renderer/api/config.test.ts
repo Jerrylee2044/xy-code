@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { EMBEDDED_UI_PREFERENCES_KEY, readKimiApiConfig, serverEndpointLabel, uiPreferencesServerKey } from './config';
+import { EMBEDDED_UI_PREFERENCES_KEY, readXYCodeApiConfig, serverEndpointLabel, uiPreferencesServerKey } from './config';
 
 function setWindowLocation(search: string, origin = 'app://renderer'): void {
   vi.stubGlobal('window', { location: { search, origin } });
@@ -22,11 +22,11 @@ function setWindowLocationWithSession(search: string, session: Record<string, st
 }
 
 describe('kimi_origin query injection (desktop app:// renderer)', () => {
-  it('readKimiApiConfig prefers the injected origin over env', () => {
+  it('readXYCodeApiConfig prefers the injected origin over env', () => {
     vi.stubEnv('VITE_KIMI_SERVER_HTTP_URL', 'http://10.0.0.5:9999');
     setWindowLocation('?kimi_origin=http%3A%2F%2F127.0.0.1%3A4242');
 
-    expect(readKimiApiConfig().serverHttpUrl).toBe('http://127.0.0.1:4242');
+    expect(readXYCodeApiConfig().serverHttpUrl).toBe('http://127.0.0.1:4242');
   });
 
   it('serverEndpointLabel reflects the injected origin', () => {
@@ -47,17 +47,17 @@ describe('kimi_origin query injection (desktop app:// renderer)', () => {
     vi.stubEnv('VITE_KIMI_SERVER_HTTP_URL', 'http://10.0.0.5:9999');
     setWindowLocation('');
 
-    expect(readKimiApiConfig().serverHttpUrl).toBe('http://10.0.0.5:9999');
+    expect(readXYCodeApiConfig().serverHttpUrl).toBe('http://10.0.0.5:9999');
     expect(serverEndpointLabel()).toBe('10.0.0.5:9999');
   });
 
   it('survives a reload that dropped the query string (sessionStorage cache)', () => {
     const session: Record<string, string> = {};
     setWindowLocationWithSession('?kimi_origin=http%3A%2F%2F127.0.0.1%3A4242', session);
-    expect(readKimiApiConfig().serverHttpUrl).toBe('http://127.0.0.1:4242');
+    expect(readXYCodeApiConfig().serverHttpUrl).toBe('http://127.0.0.1:4242');
     expect(session['kimi-desktop-server-origin']).toBe('http://127.0.0.1:4242');
     setWindowLocationWithSession('', session);
-    expect(readKimiApiConfig().serverHttpUrl).toBe('http://127.0.0.1:4242');
+    expect(readXYCodeApiConfig().serverHttpUrl).toBe('http://127.0.0.1:4242');
   });
 
   it('a fresh launch query overwrites the stored origin', () => {
@@ -65,7 +65,7 @@ describe('kimi_origin query injection (desktop app:// renderer)', () => {
       'kimi-desktop-server-origin': 'http://127.0.0.1:1111',
     };
     setWindowLocationWithSession('?kimi_origin=http%3A%2F%2F127.0.0.1%3A2222', session);
-    expect(readKimiApiConfig().serverHttpUrl).toBe('http://127.0.0.1:2222');
+    expect(readXYCodeApiConfig().serverHttpUrl).toBe('http://127.0.0.1:2222');
     expect(session['kimi-desktop-server-origin']).toBe('http://127.0.0.1:2222');
   });
 });

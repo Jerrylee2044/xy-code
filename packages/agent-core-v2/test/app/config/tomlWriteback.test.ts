@@ -256,7 +256,7 @@ describe('planConfigWriteback', () => {
 
   it('inserts a new root scalar before managed hook tables without detaching their comments', () => {
     const text = [
-      '# example-hook: managed Kimi hook - do not edit',
+      '# example-hook: managed XYCode hook - do not edit',
       '[[hooks]]',
       'event = "Stop"',
       'command = "example-hook run"',

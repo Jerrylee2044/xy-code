@@ -16,7 +16,7 @@ vi.mock('@xy-code/app-client/stores', () => ({
 }));
 vi.mock('@xy-code/app-markdown', async () => await import('../../app-markdown/src/lib/tableSelection'));
 
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { destroyTableSelections, ensureTableSelection } from '../../app-markdown/src/lib/tableSelection';
 import TableSelectionContextMenu from '../src/chat/TableSelectionContextMenu.vue';
 
@@ -89,7 +89,7 @@ beforeEach(() => {
   pointer(grid[2]![1]!, 'pointerup', { clientX: 80, clientY: 50 });
   assert.equal(selectedCount(), 4);
   app = createApp({ render: () => h(TableSelectionContextMenu, { ref: 'menu', onQuote: quote }) });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   vm = app.mount(document.createElement('div')) as unknown as NonNullable<typeof vm>;
 });
 
@@ -202,7 +202,7 @@ it('reports clipboard failures through the existing warnings store', async () =>
 it('hides quote action when selection actions are unavailable but keeps copy and select all', async () => {
   app?.unmount();
   app = createApp({ render: () => h(TableSelectionContextMenu, { ref: 'menu', allowQuote: false, onQuote: quote }) });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   vm = app.mount(document.createElement('div')) as unknown as NonNullable<typeof vm>;
   await openMenu();
   expect([...menuEl()!.querySelectorAll<HTMLElement>('.ui-menu-item')].map(el => el.textContent?.trim())).toEqual(['Copy', 'Copy as', 'Select entire table']);

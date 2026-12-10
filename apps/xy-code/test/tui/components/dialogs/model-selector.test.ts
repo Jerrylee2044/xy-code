@@ -49,7 +49,7 @@ function text(component: ModelSelectorComponent, width = 120): string {
 describe('ModelSelectorComponent', () => {
   it('lays out the provider as a right column and marks the current model', () => {
     const picker = new ModelSelectorComponent({
-      models: { kimi: model('Kimi K2') },
+      models: { kimi: model('XYCode K2') },
       currentValue: 'kimi',
       currentThinkingEffort: 'on',
       onSelect: vi.fn(),
@@ -57,14 +57,14 @@ describe('ModelSelectorComponent', () => {
     });
 
     const out = text(picker);
-    expect(out).toMatch(/❯ Kimi K2\s+XY Code ← current/);
-    expect(out).not.toContain('Kimi K2 (XY Code)');
+    expect(out).toMatch(/❯ XYCode K2\s+XY Code ← current/);
+    expect(out).not.toContain('XYCode K2 (XY Code)');
   });
 
   it('toggles thinking with Left/Right (not with "/")', () => {
     const onSelect = vi.fn();
     const picker = new ModelSelectorComponent({
-      models: { kimi: model('Kimi K2', ['thinking']) },
+      models: { kimi: model('XYCode K2', ['thinking']) },
       currentValue: 'kimi',
       currentThinkingEffort: 'on',
       onSelect,
@@ -86,7 +86,7 @@ describe('ModelSelectorComponent', () => {
 
   it('shows the Left/Right thinking hint only for toggleable models', () => {
     const picker = new ModelSelectorComponent({
-      models: { kimi: model('Kimi K2', ['thinking']) },
+      models: { kimi: model('XYCode K2', ['thinking']) },
       currentValue: 'kimi',
       currentThinkingEffort: 'off',
       onSelect: vi.fn(),
@@ -97,7 +97,7 @@ describe('ModelSelectorComponent', () => {
 
   it('hides the Thinking footer when thinkingControl is false', () => {
     const picker = new ModelSelectorComponent({
-      models: { kimi: model('Kimi K2', ['thinking']) },
+      models: { kimi: model('XYCode K2', ['thinking']) },
       currentValue: 'kimi',
       currentThinkingEffort: 'on',
       thinkingControl: false,
@@ -111,7 +111,7 @@ describe('ModelSelectorComponent', () => {
   it('ignores Left/Right when thinkingControl is false', () => {
     const onSelect = vi.fn();
     const picker = new ModelSelectorComponent({
-      models: { kimi: model('Kimi K2', ['thinking']) },
+      models: { kimi: model('XYCode K2', ['thinking']) },
       currentValue: 'kimi',
       currentThinkingEffort: 'on',
       thinkingControl: false,
@@ -131,8 +131,8 @@ describe('ModelSelectorComponent', () => {
     const onSelect = vi.fn();
     const picker = new ModelSelectorComponent({
       models: {
-        always: model('Kimi Thinking', ['always_thinking']),
-        plain: model('Kimi Plain', ['tool_use']),
+        always: model('XYCode Thinking', ['always_thinking']),
+        plain: model('XYCode Plain', ['tool_use']),
       },
       currentValue: 'always',
       currentThinkingEffort: 'off',
@@ -160,8 +160,8 @@ describe('ModelSelectorComponent', () => {
     const onSelect = vi.fn();
     const picker = new ModelSelectorComponent({
       models: {
-        always: model('Kimi Thinking', ['always_thinking']),
-        plain: model('Kimi Plain', ['tool_use']),
+        always: model('XYCode Thinking', ['always_thinking']),
+        plain: model('XYCode Plain', ['tool_use']),
       },
       currentValue: 'always',
       currentThinkingEffort: 'on',
@@ -181,7 +181,7 @@ describe('ModelSelectorComponent', () => {
 
   it('renders the unavailable thinking segment muted', () => {
     const picker = new ModelSelectorComponent({
-      models: { always: model('Kimi Thinking', ['always_thinking']) },
+      models: { always: model('XYCode Thinking', ['always_thinking']) },
       currentValue: 'always',
       currentThinkingEffort: 'on',
       onSelect: vi.fn(),
@@ -196,8 +196,8 @@ describe('ModelSelectorComponent', () => {
     const onSelect = vi.fn();
     const picker = new ModelSelectorComponent({
       models: {
-        plain: model('Kimi Plain', ['tool_use']),
-        thinking: model('Kimi Thinking', ['thinking']),
+        plain: model('XYCode Plain', ['tool_use']),
+        thinking: model('XYCode Thinking', ['thinking']),
       },
       currentValue: 'plain',
       currentThinkingEffort: 'off',
@@ -218,8 +218,8 @@ describe('ModelSelectorComponent', () => {
     const onSelect = vi.fn();
     const picker = new ModelSelectorComponent({
       models: {
-        current: model('Kimi Current', ['thinking']),
-        other: model('Kimi Other', ['thinking']),
+        current: model('XYCode Current', ['thinking']),
+        other: model('XYCode Other', ['thinking']),
       },
       currentValue: 'current',
       currentThinkingEffort: 'off',
@@ -237,7 +237,7 @@ describe('ModelSelectorComponent', () => {
   it('fuzzy-filters by typing and reports a match count', () => {
     const onCancel = vi.fn();
     const picker = new ModelSelectorComponent({
-      models: { k2: model('Kimi K2'), turbo: model('Kimi Turbo') },
+      models: { k2: model('XYCode K2'), turbo: model('XYCode Turbo') },
       currentValue: 'k2',
       currentThinkingEffort: 'off',
       searchable: true,
@@ -249,8 +249,8 @@ describe('ModelSelectorComponent', () => {
     picker.handleInput('u');
     const out = text(picker);
     expect(out).toContain('Search: tu');
-    expect(out).toContain('Kimi Turbo');
-    expect(out).not.toContain('Kimi K2');
+    expect(out).toContain('XYCode Turbo');
+    expect(out).not.toContain('XYCode K2');
     expect(out).toContain('1 / 2');
 
     picker.handleInput(ESC);
@@ -298,7 +298,7 @@ describe('ModelSelectorComponent', () => {
     const onSelect = vi.fn();
     const onSessionOnlySelect = vi.fn();
     const picker = new ModelSelectorComponent({
-      models: { kimi: model('Kimi K2', ['thinking']) },
+      models: { kimi: model('XYCode K2', ['thinking']) },
       currentValue: 'kimi',
       currentThinkingEffort: 'on',
       onSelect,
@@ -315,7 +315,7 @@ describe('ModelSelectorComponent', () => {
   it('ignores Alt+S and hides its hint when onSessionOnlySelect is not provided', () => {
     const onSelect = vi.fn();
     const picker = new ModelSelectorComponent({
-      models: { kimi: model('Kimi K2') },
+      models: { kimi: model('XYCode K2') },
       currentValue: 'kimi',
       currentThinkingEffort: 'on',
       onSelect,
@@ -329,7 +329,7 @@ describe('ModelSelectorComponent', () => {
 
   it('shows the Alt+S session-only hint when onSessionOnlySelect is provided', () => {
     const picker = new ModelSelectorComponent({
-      models: { kimi: model('Kimi K2') },
+      models: { kimi: model('XYCode K2') },
       currentValue: 'kimi',
       currentThinkingEffort: 'on',
       onSelect: vi.fn(),
@@ -341,7 +341,7 @@ describe('ModelSelectorComponent', () => {
 
   it('renders effort segments with the default effort highlighted', () => {
     const picker = new ModelSelectorComponent({
-      models: { kimi: effortModel('Kimi K2', ['low', 'high', 'max'], 'high') },
+      models: { kimi: effortModel('XYCode K2', ['low', 'high', 'max'], 'high') },
       currentValue: 'kimi',
       currentThinkingEffort: 'high',
       onSelect: vi.fn(),
@@ -408,7 +408,7 @@ describe('ModelSelectorComponent', () => {
   it('cycles efforts with Left/Right and clamps at the ends', () => {
     const onSelect = vi.fn();
     const picker = new ModelSelectorComponent({
-      models: { kimi: effortModel('Kimi K2', ['low', 'high', 'max'], 'high') },
+      models: { kimi: effortModel('XYCode K2', ['low', 'high', 'max'], 'high') },
       currentValue: 'kimi',
       currentThinkingEffort: 'high',
       onSelect,
@@ -432,7 +432,7 @@ describe('ModelSelectorComponent', () => {
     const onSelect = vi.fn();
     const picker = new ModelSelectorComponent({
       models: {
-        kimi: effortModel('Kimi K2', ['low', 'high', 'max'], 'high', ['always_thinking']),
+        kimi: effortModel('XYCode K2', ['low', 'high', 'max'], 'high', ['always_thinking']),
       },
       currentValue: 'kimi',
       currentThinkingEffort: 'high',
@@ -454,7 +454,7 @@ describe('ModelSelectorComponent', () => {
     const onSelect = vi.fn();
     const picker = new ModelSelectorComponent({
       models: {
-        other: effortModel('Kimi Other', ['low', 'high', 'max'], 'max'),
+        other: effortModel('XYCode Other', ['low', 'high', 'max'], 'max'),
       },
       currentValue: 'current',
       currentThinkingEffort: 'off',
@@ -470,7 +470,7 @@ describe('ModelSelectorComponent', () => {
   it('falls back to the middle effort when an effort model has no defaultEffort', () => {
     const picker = new ModelSelectorComponent({
       models: {
-        other: effortModel('Kimi Other', ['low', 'medium', 'high']),
+        other: effortModel('XYCode Other', ['low', 'medium', 'high']),
       },
       currentValue: 'current',
       currentThinkingEffort: 'off',
@@ -483,7 +483,7 @@ describe('ModelSelectorComponent', () => {
 
   it('renders the warning line directly below the key-hint line when provided', () => {
     const picker = new ModelSelectorComponent({
-      models: { kimi: model('Kimi K2') },
+      models: { kimi: model('XYCode K2') },
       currentValue: 'kimi',
       currentThinkingEffort: 'on',
       warning: 'Switching may increase token usage.',
@@ -495,14 +495,14 @@ describe('ModelSelectorComponent', () => {
     const hintIdx = lines.findIndex((l) => l.includes('↑↓ navigate'));
     expect(hintIdx).toBeGreaterThanOrEqual(0);
     expect(lines[hintIdx + 1]).toContain('Switching may increase token usage.');
-    expect(lines.findIndex((l) => l.includes('Kimi K2'))).toBeGreaterThan(hintIdx + 1);
+    expect(lines.findIndex((l) => l.includes('XYCode K2'))).toBeGreaterThan(hintIdx + 1);
   });
 
   it('wraps a warning longer than the width instead of truncating it', () => {
     const warning =
       'Note: Switching models invalidates the existing prompt cache. Use /new to avoid extra token costs.';
     const picker = new ModelSelectorComponent({
-      models: { kimi: model('Kimi K2') },
+      models: { kimi: model('XYCode K2') },
       currentValue: 'kimi',
       currentThinkingEffort: 'on',
       warning,
@@ -523,7 +523,7 @@ describe('ModelSelectorComponent effort descriptions', () => {
   it('updates descriptions for the highlighted effort and hides them for other providers', () => {
     const picker = new ModelSelectorComponent({
       models: {
-        kimi: effortModel('Kimi K3', ['low', 'high', 'max'], 'high'),
+        kimi: effortModel('XYCode K3', ['low', 'high', 'max'], 'high'),
         custom: { ...effortModel('Custom K3', ['low', 'high', 'max'], 'high'), provider: 'custom' },
       },
       currentValue: 'kimi',
@@ -609,7 +609,7 @@ describe('ModelSelectorComponent overrides', () => {
     const picker = new ModelSelectorComponent({
       models: {
         kimi: {
-          ...effortModel('Kimi K2', ['low', 'high', 'max'], 'max'),
+          ...effortModel('XYCode K2', ['low', 'high', 'max'], 'max'),
           overrides: { supportEfforts: ['low', 'high'] },
         },
       },

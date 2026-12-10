@@ -27,7 +27,7 @@ describe('ICONS registry', () => {
     }
   });
 
-  it('uses Kimi Design artwork for MCP, plugin, and skill', () => {
+  it('uses XYCode Design artwork for MCP, plugin, and skill', () => {
     expect(ICONS.mcp.svg).toContain('M12.4745 3.09473');
     expect(ICONS.plugin.svg).toContain('M15.3128 3.17132');
     expect(ICONS.skill.svg).toContain('M16.5001 8.2002');

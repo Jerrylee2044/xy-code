@@ -6,7 +6,7 @@ import { browserControlDuration, type BrowserControlActivity, type BrowserContro
 import type { BrowserDialogRecord } from '../../../shared/browser-dialogs';
 import { browserDialogRecordIcon } from '../../lib/browserDialogRecords';
 
-const bridge = (window as { kimiBrowserControl?: BrowserControlSurfaceBridge }).kimiBrowserControl;
+const bridge = (window as { xyCodeBrowserControl?: BrowserControlSurfaceBridge }).xyCodeBrowserControl;
 const surface = ref<BrowserControlSurface | null>(null);
 const pointer = ref<{ x: number; y: number; kind: BrowserControlPointer['kind']; instant: boolean } | null>(null);
 const pressed = ref(false);

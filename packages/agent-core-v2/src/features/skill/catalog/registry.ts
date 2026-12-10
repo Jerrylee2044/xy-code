@@ -129,7 +129,7 @@ export class InMemorySkillCatalog implements SkillCatalog {
     return [...this.skipped];
   }
 
-  getKimiSkillsDescription(): string {
+  getXYCodeSkillsDescription(): string {
     const rendered = renderGroupedSkills(this.listSkills(), formatFullSkill);
     return rendered.length === 0 ? 'No skills' : rendered;
   }

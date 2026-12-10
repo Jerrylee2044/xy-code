@@ -3,7 +3,7 @@ import { computed, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { FilePreviewRequest } from '@xy-code/app-core/client';
 import { isAbsoluteLocalPath, safeGetString, safeSetString } from '@xy-code/app-core/lib';
-import { useKimiWebClient } from '@xy-code/app-client/client';
+import { useXYCodeWebClient } from '@xy-code/app-client/client';
 import { useFilePreview } from '@xy-code/app-client/composables';
 import { filesStore, workspacesStore } from '@xy-code/app-client/stores';
 import { EmptyState, Icon, IconButton, PanelHeader } from '@xy-code/app-ui';
@@ -17,7 +17,7 @@ import { useFileTreePosition } from './composables/useFileTreePosition';
 
 const { t } = useI18n();
 
-const client = useKimiWebClient();
+const client = useXYCodeWebClient();
 const sessionId = computed(() => client.activeSessionId.value || null);
 const workspace = computed(() => {
   const id = client.activeWorkspaceId.value;

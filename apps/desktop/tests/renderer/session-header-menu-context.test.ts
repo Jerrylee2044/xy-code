@@ -10,7 +10,7 @@ vi.mock('@xy-code/app-core/lib',async(importOriginal)=>({sessionLink:(await impo
 vi.mock('@xy-code/app-core/composables',()=>({useSidebarTabs:()=>({sidebarTabs:ref(false)})}));
 vi.mock('@xy-code/app-components',()=>({OpenInMenu:{}}));
 vi.mock('@xy-code/app-client/contracts',()=>({track(){}}));
-vi.mock('@xy-code/app-client/client',()=>({useKimiWebClient:()=>mocks.client}));
+vi.mock('@xy-code/app-client/client',()=>({useXYCodeWebClient:()=>mocks.client}));
 vi.mock('@xy-code/app-client/stores',()=>({sessionViewsStore:()=>({activeSessionTitle:'A',activeSessionPinned:false}),workspacesStore:()=>({isLocalWorkspace:true})}));
 vi.mock('@xy-code/app-client/panel',()=>({panelApiKey:Symbol()}));
 vi.mock('../../src/renderer/composables/useNativeTerminal',()=>({useNativeTerminal:()=>({})}));

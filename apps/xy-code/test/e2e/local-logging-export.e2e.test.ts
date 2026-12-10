@@ -8,7 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { registerExportCommand } from '#/cli/sub/export';
 import { createXYCodeHostIdentity } from '#/cli/host-identity';
-import { createKimiHarness } from '@xy-code/xy-code-sdk';
+import { createXYCodeHarness } from '@xy-code/xy-code-sdk';
 
 const GLOBAL_LOG = 'logs/global/xy-code.log';
 const MAIN_WIRE = 'agents/main/wire.jsonl';
@@ -31,7 +31,7 @@ afterEach(async () => {
 
 describe.skipIf(!ENABLED)('local logging export e2e', () => {
   it('exports the main wire and global log by default, and allows skipping global log', async () => {
-    const harness = createKimiHarness({
+    const harness = createXYCodeHarness({
       homeDir,
       identity: createXYCodeHostIdentity('0.1.1'),
     });
@@ -60,7 +60,7 @@ describe.skipIf(!ENABLED)('local logging export e2e', () => {
       });
 
       const defaultZip = join(workDir, 'default.zip');
-      await runKimiExport([session.id, '-o', defaultZip]);
+      await runXYCodeExport([session.id, '-o', defaultZip]);
       const defaultEntries = readZipEntries(await readFile(defaultZip));
       expect(defaultEntries.has(MAIN_WIRE)).toBe(true);
       expect(defaultEntries.has(GLOBAL_LOG)).toBe(true);
@@ -71,7 +71,7 @@ describe.skipIf(!ENABLED)('local logging export e2e', () => {
       expect(defaultManifest['globalLogPath']).toBe(GLOBAL_LOG);
 
       const noGlobalZip = join(workDir, 'no-global.zip');
-      await runKimiExport([session.id, '-o', noGlobalZip, '--no-include-global-log']);
+      await runXYCodeExport([session.id, '-o', noGlobalZip, '--no-include-global-log']);
       const noGlobalEntries = readZipEntries(await readFile(noGlobalZip));
       expect(noGlobalEntries.has(GLOBAL_LOG)).toBe(false);
       const noGlobalManifest = JSON.parse(
@@ -84,7 +84,7 @@ describe.skipIf(!ENABLED)('local logging export e2e', () => {
   }, 15_000);
 });
 
-async function runKimiExport(args: string[]): Promise<void> {
+async function runXYCodeExport(args: string[]): Promise<void> {
   const program = new Command('kimi');
   const stdout: string[] = [];
   const stderr: string[] = [];

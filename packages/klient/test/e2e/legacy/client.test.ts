@@ -580,7 +580,7 @@ function testModel(overrides: Partial<ModelCatalogItem> = {}): ModelCatalogItem 
   return {
     provider: 'kimi',
     model: 'k2',
-    display_name: 'Kimi K2',
+    display_name: 'XYCode K2',
     max_context_size: 131_072,
     ...overrides,
   };

@@ -41,7 +41,7 @@ export function ratioSeverity(ratio: number): 'ok' | 'warn' | 'danger' {
 }
 
 export interface MonthlyUsageBreakdown {
-  readonly kimiRatio: number;
+  readonly xyCodeRatio: number;
   readonly codeRatio: number;
 }
 
@@ -72,6 +72,6 @@ function monthlyBreakdown(quota: ManagedQuota): MonthlyUsageBreakdown | undefine
   const total = quota.usages.monthTotal;
   if (total === undefined) return undefined;
   const codeRatio = safeUsageRatio(quota.usages.monthCode?.usedRatio ?? 0);
-  const kimiRatio = safeUsageRatio(Math.round((total.usedRatio - codeRatio) * 1e6) / 1e6);
-  return { kimiRatio, codeRatio };
+  const xyCodeRatio = safeUsageRatio(Math.round((total.usedRatio - codeRatio) * 1e6) / 1e6);
+  return { xyCodeRatio, codeRatio };
 }

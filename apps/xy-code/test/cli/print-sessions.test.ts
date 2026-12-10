@@ -1,11 +1,11 @@
 import {
-  kimiCliCommand,
-  kimiCliEnv,
-  kimiServiceStubs,
+  xyCodeCliCommand,
+  xyCodeCliEnv,
+  xyCodeServiceStubs,
   TestProcess,
   type ProcessExit,
   TIMEOUTS,
-  writeKimiConfig,
+  writeXYCodeConfig,
   type TestHome,
 } from '@xy-code/testkit/fixtures';
 import { batch, fakeModelConfig, held, say, updateGoal } from '@xy-code/testkit/model';
@@ -17,12 +17,12 @@ const test = base.extend<HomeFixtures & ModelFixtures>({ ...homeFixtures(), ...m
 function startPrint(testHome: TestHome, args: readonly string[]): TestProcess {
   const cli = TestProcess.start({
     label: 'xycode -p sessions',
-    command: kimiCliCommand(),
+    command: xyCodeCliCommand(),
     args: [...args, '--output-format', 'stream-json'],
     cwd: testHome.workspace,
-    env: kimiCliEnv(testHome),
+    env: xyCodeCliEnv(testHome),
     logDir: testHome.root,
-    fetchStubs: kimiServiceStubs(),
+    fetchStubs: xyCodeServiceStubs(),
   });
   onTestFinished(async () => {
     await cli.forceKill();
@@ -46,7 +46,7 @@ function records(cli: TestProcess): Record<string, unknown>[] {
 test('xycode -p chains saved exchanges with -S and -c and rejects a concurrent writer without calling the model', { timeout: TIMEOUTS.server * 4 }, async ({ model, testHome }) => {
   model.script(say('First answer'), held('answer', say('Second answer')), say('Third answer'));
   await model.listen();
-  await writeKimiConfig(testHome.dataDir, fakeModelConfig(model));
+  await writeXYCodeConfig(testHome.dataDir, fakeModelConfig(model));
 
   const first = startPrint(testHome, ['-p', 'Remember the first exchange.']);
   expect((await exitOf(first)).code, first.stderrTail()).toBe(0);
@@ -106,7 +106,7 @@ test.for([
   const objective = 'Evaluate the requested objective.';
   model.script(batch(say('Evaluating objective'), updateGoal(status, { id: 'goal-outcome' })), say('Goal outcome explanation'));
   await model.listen();
-  await writeKimiConfig(testHome.dataDir, fakeModelConfig(model));
+  await writeXYCodeConfig(testHome.dataDir, fakeModelConfig(model));
 
   const cli = startPrint(testHome, ['-p', `/goal ${objective}`]);
   const exit = await exitOf(cli);

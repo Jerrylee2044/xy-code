@@ -129,7 +129,7 @@ vi.mock("@xy-code/xy-code-sdk", async (importOriginal) => {
   const original = await importOriginal<typeof import("@xy-code/xy-code-sdk")>();
   return {
     ...original,
-    createKimiHarness: () => ({
+    createXYCodeHarness: () => ({
       homeDir: "/tmp/xy-code-test-home",
       close: vi.fn(),
     }),

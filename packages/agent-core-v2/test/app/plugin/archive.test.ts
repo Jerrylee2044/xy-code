@@ -22,13 +22,13 @@ describe('plugin archive extraction', () => {
     const zipPath = join(dir, 'plugin.zip');
     await writeFile(zipPath, zipArchive({
       'plugin/': '',
-      'plugin/kimi.plugin.json': JSON.stringify({ name: 'zip-demo' }),
+      'plugin/xy-code.plugin.json': JSON.stringify({ name: 'zip-demo' }),
     }));
 
     const outDir = join(dir, 'out');
     const detectedRoot = await extractZip(await readFile(zipPath), outDir);
 
     expect(detectedRoot).toBe(join(outDir, 'plugin'));
-    await expect(readFile(join(detectedRoot, 'kimi.plugin.json'), 'utf8')).resolves.toContain('zip-demo');
+    await expect(readFile(join(detectedRoot, 'xy-code.plugin.json'), 'utf8')).resolves.toContain('zip-demo');
   });
 });

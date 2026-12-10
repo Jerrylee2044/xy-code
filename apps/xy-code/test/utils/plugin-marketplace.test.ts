@@ -188,7 +188,7 @@ describe('loadPluginMarketplace', () => {
         plugins: [
           catalogEntry({
             id: 'kimi-datasource',
-            displayName: 'Kimi Datasource',
+            displayName: 'XYCode Datasource',
             source: './kimi-datasource.zip',
             distribution: { category: 'official', weight: 1 },
           }),

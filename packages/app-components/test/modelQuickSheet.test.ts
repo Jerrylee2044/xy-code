@@ -3,15 +3,15 @@ import { createApp, h, nextTick, reactive, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AppModel } from '@xy-code/app-core/api';
 import type { QuickModelMenuAction, QuickModelMenuPayload } from '@xy-code/app-core/quick-model-menu';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { IconResolverKey } from '@xy-code/app-ui';
 import { getIcon, type IconName } from '@xy-code/app-ui/icons';
 import ModelQuickSheet from '../src/composer/ModelQuickSheet.vue';
 
-const kimiModels: AppModel[] = [
-  { id: 'kimi/k2.5', provider: 'managed:xy-code', model: 'k2.5', displayName: 'Kimi K2.5', maxContextSize: 262144, capabilities: ['thinking', 'tool_use', 'image_in'], supportEfforts: ['low', 'high'], defaultEffort: 'high' },
-  { id: 'kimi/turbo', provider: 'managed:xy-code', model: 'turbo', displayName: 'Kimi K2 Turbo', maxContextSize: 262144, capabilities: ['tool_use'] },
-  { id: 'kimi/long', provider: 'managed:xy-code', model: 'long', displayName: 'Kimi Very Long Model Name For Truncation Check', maxContextSize: 262144, capabilities: ['tool_use', 'image_in'] },
+const xyCodeModels: AppModel[] = [
+  { id: 'kimi/k2.5', provider: 'managed:xy-code', model: 'k2.5', displayName: 'XYCode K2.5', maxContextSize: 262144, capabilities: ['thinking', 'tool_use', 'image_in'], supportEfforts: ['low', 'high'], defaultEffort: 'high' },
+  { id: 'kimi/turbo', provider: 'managed:xy-code', model: 'turbo', displayName: 'XYCode K2 Turbo', maxContextSize: 262144, capabilities: ['tool_use'] },
+  { id: 'kimi/long', provider: 'managed:xy-code', model: 'long', displayName: 'XYCode Very Long Model Name For Truncation Check', maxContextSize: 262144, capabilities: ['tool_use', 'image_in'] },
 ];
 
 const otherModels: AppModel[] = [
@@ -28,15 +28,15 @@ let state: ReturnType<typeof reactive<{ open: boolean; payload: QuickModelMenuPa
 
 function initialState(overrides: Partial<QuickModelMenuPayload> = {}): QuickModelMenuPayload {
   return {
-    models: [...kimiModels, ...otherModels],
-    recentModels: [kimiModels[0]!, otherModels[0]!, otherModels[1]!, kimiModels[1]!, otherModels[2]!],
-    providerModels: kimiModels,
+    models: [...xyCodeModels, ...otherModels],
+    recentModels: [xyCodeModels[0]!, otherModels[0]!, otherModels[1]!, xyCodeModels[1]!, otherModels[2]!],
+    providerModels: xyCodeModels,
     providers: [
-      { id: 'managed:xy-code', label: 'Kimi 订阅' },
+      { id: 'managed:xy-code', label: 'XYCode 订阅' },
       { id: 'openrouter', label: 'openrouter' },
     ],
     activeProvider: 'managed:xy-code',
-    activeProviderLabel: 'Kimi 订阅',
+    activeProviderLabel: 'XYCode 订阅',
     currentModelId: 'kimi/k2.5',
     currentEffort: 'high',
     ...overrides,
@@ -57,7 +57,7 @@ function mountSheet(overrides: Partial<QuickModelMenuPayload> = {}): void {
         onDismiss: () => { dismissed += 1; },
       }),
   });
-  app.use(createKimiI18n({ locale: 'zh' }));
+  app.use(createXYCodeI18n({ locale: 'zh' }));
   app.provide(IconResolverKey, (name) => getIcon(name as IconName)?.component);
   app.mount(host);
 }
@@ -113,10 +113,10 @@ describe('ModelQuickSheet main page', () => {
     expect(host.querySelector('.mqs-search-wrap .mqs-search-input')).not.toBeNull();
     expect(host.querySelector<HTMLElement>('.sheet-panel')!.style.maxHeight).toBe('calc(var(--app-height, 100dvh) * 0.9)');
     const labels = [...host.querySelectorAll('.mqs-label')].map((el) => el.textContent?.trim());
-    expect(labels).toEqual(['最近使用', 'Kimi 订阅']);
+    expect(labels).toEqual(['最近使用', 'XYCode 订阅']);
     const recentRows = [...host.querySelectorAll<HTMLElement>('[data-row-key^="recent:"]')];
     expect(recentRows).toHaveLength(3);
-    expect(recentRows[0]?.querySelector('.mqs-provider')?.textContent).toBe('Kimi 订阅');
+    expect(recentRows[0]?.querySelector('.mqs-provider')?.textContent).toBe('XYCode 订阅');
     expect(recentRows[0]?.getAttribute('aria-checked')).toBe('true');
     expect(host.querySelector('.mqs-recent-scroll [data-row-key^="recent:"]')).not.toBeNull();
     expect(host.querySelector('.mqs-provider-scroll [data-row-key^="recent:"]')).toBeNull();
@@ -409,7 +409,7 @@ describe('ModelQuickSheet search and detail', () => {
     pointer(truncated, 'pointerdown', { clientX: 20, clientY: 20 });
     await vi.advanceTimersByTimeAsync(501);
     await nextTick();
-    expect(host.querySelector('.sheet-title')?.textContent).toBe('Kimi Very Long Model Name For Truncation Check');
+    expect(host.querySelector('.sheet-title')?.textContent).toBe('XYCode Very Long Model Name For Truncation Check');
     window.dispatchEvent(new MouseEvent('pointerup'));
 
     host.querySelector<HTMLElement>('.sheet-back')!.click();
@@ -531,7 +531,7 @@ describe('BottomSheet gestures, focus, and accessibility', () => {
           ],
         }),
     });
-    dialogApp.use(createKimiI18n({ locale: 'zh' }));
+    dialogApp.use(createXYCodeI18n({ locale: 'zh' }));
     dialogApp.mount(document.createElement('div'));
     await nextTick();
     await nextTick();

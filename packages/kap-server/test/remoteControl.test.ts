@@ -5,10 +5,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import {
-  createKimiDeviceId,
+  createXYCodeDeviceId,
   FileTokenStorage,
   XY_CODE_PROVIDER_NAME,
-  resolveKimiTokenStorageName,
+  resolveXYCodeTokenStorageName,
   type TokenInfo,
 } from '@xy-code/xy-code-oauth';
 import {
@@ -109,7 +109,7 @@ describe('server-v2 /api/v1/remote-control', () => {
   beforeAll(async () => {
     home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-rc-'));
     await new FileTokenStorage(join(home, 'credentials')).save(
-      resolveKimiTokenStorageName({ providerName: XY_CODE_PROVIDER_NAME }),
+      resolveXYCodeTokenStorageName({ providerName: XY_CODE_PROVIDER_NAME }),
       TOKEN,
     );
     server = await startServer({
@@ -433,7 +433,7 @@ describe('server-v2 /api/v1/remote-control', () => {
       `${cloud.origin}/coding-relay/`,
     );
 
-    const deviceId = createKimiDeviceId(home as string);
+    const deviceId = createXYCodeDeviceId(home as string);
     await mkdir(join(home as string, 'server'), { recursive: true });
     await writeFile(
       remoteControlLockPath(home as string),
@@ -477,7 +477,7 @@ describe('server-v2 /api/v1/remote-control', () => {
       `${cloud.origin}/coding-relay/`,
     );
 
-    const deviceId = createKimiDeviceId(home as string);
+    const deviceId = createXYCodeDeviceId(home as string);
     await mkdir(join(home as string, 'server'), { recursive: true });
     await writeFile(
       remoteControlLockPath(home as string),
@@ -554,7 +554,7 @@ describe('server-v2 /api/v1/remote-control', () => {
 
     let payload: unknown;
     await handler!(
-      { id: 'req-1', params: { id: createKimiDeviceId(homeDir) } },
+      { id: 'req-1', params: { id: createXYCodeDeviceId(homeDir) } },
       {
         send: (value: unknown) => {
           payload = value;
@@ -620,7 +620,7 @@ describe('server-v2 /api/v1/remote-control', () => {
         await expect(
           acquireRemoteControlLock(homeDir, {
             localOrigin: 'http://127.0.0.1:58627',
-            deviceId: createKimiDeviceId(homeDir),
+            deviceId: createXYCodeDeviceId(homeDir),
             url: 'https://code-rc.kimi.com/devices/x/',
           }),
         ).rejects.toBeInstanceOf(RemoteControlAlreadyRunningError);
@@ -639,7 +639,7 @@ describe('server-v2 /api/v1/remote-control', () => {
 
     let payload: unknown;
     await handler!(
-      { id: 'req-1', params: { id: createKimiDeviceId(homeDir) } },
+      { id: 'req-1', params: { id: createXYCodeDeviceId(homeDir) } },
       {
         send: (value: unknown) => {
           payload = value;
@@ -736,7 +736,7 @@ describe('server-v2 /api/v1/remote-control', () => {
 
     let payload: unknown;
     await handler!(
-      { id: 'req-1', params: { id: createKimiDeviceId(homeDir) } },
+      { id: 'req-1', params: { id: createXYCodeDeviceId(homeDir) } },
       {
         send: (value: unknown) => {
           payload = value;
@@ -771,7 +771,7 @@ describe('server-v2 /api/v1/remote-control', () => {
     await registration.reached();
     expect(await currentState()).toBe('starting');
 
-    const deviceId = createKimiDeviceId(home as string);
+    const deviceId = createXYCodeDeviceId(home as string);
     const startedAt = Date.now();
     const res = await authedFetch(
       server as RunningServer,
@@ -847,7 +847,7 @@ describe('remote-control registration identity', () => {
     let cliServer: RunningServer | undefined;
     try {
       await new FileTokenStorage(join(cliHome, 'credentials')).save(
-        resolveKimiTokenStorageName({ providerName: XY_CODE_PROVIDER_NAME }),
+        resolveXYCodeTokenStorageName({ providerName: XY_CODE_PROVIDER_NAME }),
         TOKEN,
       );
       cliServer = await startServer({
@@ -1163,7 +1163,7 @@ describe('oauth logout remote-control cleanup', () => {
     expect(clearCalled).toBe(false);
   });
 
-  it('serializes concurrent Kimi logouts so repeated logout stays idempotent', async () => {
+  it('serializes concurrent XYCode logouts so repeated logout stays idempotent', async () => {
     const events: string[] = [];
     const remoteControl = {
       status: () => {
@@ -1344,7 +1344,7 @@ describe('oauth logout remote-control cleanup', () => {
       device_id?: string;
     };
     expect(gateHolder.local_origin).toBe('logout in progress');
-    expect(gateHolder.device_id).toBe(createKimiDeviceId(homeDir));
+    expect(gateHolder.device_id).toBe(createXYCodeDeviceId(homeDir));
     await gate.release();
     expect(existsSync(remoteControlLockPath(homeDir))).toBe(false);
     await rm(homeDir, { recursive: true, force: true });
@@ -1359,7 +1359,7 @@ describe('oauth logout remote-control cleanup', () => {
         pid: process.pid,
         nonce: 'gate',
         local_origin: 'logout in progress',
-        device_id: createKimiDeviceId(homeDir),
+        device_id: createXYCodeDeviceId(homeDir),
         url: '',
         started_at: Date.now(),
       }),
@@ -1406,7 +1406,7 @@ describe('oauth logout remote-control cleanup', () => {
         pid: process.pid,
         nonce: 'gate',
         local_origin: 'logout in progress',
-        device_id: createKimiDeviceId(homeDir),
+        device_id: createXYCodeDeviceId(homeDir),
         url: '',
         started_at: Date.now(),
       }),

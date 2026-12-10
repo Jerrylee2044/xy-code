@@ -3,18 +3,18 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import type { createKimiDeviceId as createKimiDeviceIdFn } from '@xy-code/xy-code-oauth';
+import type { createXYCodeDeviceId as createXYCodeDeviceIdFn } from '@xy-code/xy-code-oauth';
 import { normalize } from 'pathe';
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 
 import { runShell } from '#/cli/run-shell';
 import type { WorktreeExitOutcome } from '#/tui/controllers/worktree-exit';
-import { resetKimiRegionCache } from '#/utils/region';
+import { resetXYCodeRegionCache } from '#/utils/region';
 import { quoteShellArg } from '#/utils/shell-quote';
 
 import { captureProcessWrite, ExitCalled, mockProcessExit } from '../helpers/process';
 
-type CreateKimiDeviceId = typeof createKimiDeviceIdFn;
+type CreateXYCodeDeviceId = typeof createXYCodeDeviceIdFn;
 
 const mocks = vi.hoisted(() => {
   type TuiConfigFallback = {
@@ -37,7 +37,7 @@ const mocks = vi.hoisted(() => {
   return {
     loadTuiConfig: vi.fn(),
     detectTerminalTheme: vi.fn(),
-    kimiHarnessConstructor: vi.fn(),
+    xyCodeHarnessConstructor: vi.fn(),
     harnessEnsureConfigFile: vi.fn(),
     harnessGetConfig: vi.fn(async () => ({
       providers: {},
@@ -58,13 +58,13 @@ const mocks = vi.hoisted(() => {
     harnessClose: vi.fn(),
     detectPendingMigration: vi.fn<() => Promise<unknown>>(async () => null),
     harnessTrack: vi.fn(),
-    kimiTuiConstructor: vi.fn(),
+    xyCodeTuiConstructor: vi.fn(),
     tuiStart: vi.fn(),
     tuiGetStartupMcpMs: vi.fn(async () => 0),
     tuiGetCurrentSessionId: vi.fn(() => ''),
     tuiHasSessionContent: vi.fn(() => false),
     tuiPromptSshPassword: vi.fn(async () => 'secret'),
-    createKimiDeviceId: vi.fn<CreateKimiDeviceId>(() => 'device-1'),
+    createXYCodeDeviceId: vi.fn<CreateXYCodeDeviceId>(() => 'device-1'),
     initializeTelemetry: vi.fn(),
     setCrashPhase: vi.fn(),
     flushTelemetry: vi.fn(async () => {}),
@@ -75,7 +75,7 @@ const mocks = vi.hoisted(() => {
     withTelemetryContext: vi.fn(() => ({
       track: lifecycleTrack,
     })),
-    resolveKimiHome: vi.fn((homeDir?: string) => homeDir ?? '/tmp/xy-code-test-home'),
+    resolveXYCodeHome: vi.fn((homeDir?: string) => homeDir ?? '/tmp/xy-code-test-home'),
     flushDiagnosticLogsSync: vi.fn(),
     harnessCreatesDeviceIdOnConstruction: false,
     execFileSync: vi.fn<(_cmd: string) => string>(() => ''),
@@ -106,13 +106,13 @@ vi.mock('@xy-code/xy-code-sdk', async (importOriginal) => {
   };
   return {
     ...actual,
-    createKimiHarness: (...args: unknown[]) => {
+    createXYCodeHarness: (...args: unknown[]) => {
       const options = args[0] as { readonly homeDir?: string } | undefined;
       const homeDir = options?.homeDir ?? '/tmp/xy-code-test-home';
       if (mocks.harnessCreatesDeviceIdOnConstruction) {
-        mocks.createKimiDeviceId(homeDir);
+        mocks.createXYCodeDeviceId(homeDir);
       }
-      mocks.kimiHarnessConstructor(...args);
+      mocks.xyCodeHarnessConstructor(...args);
       return makeHarnessStub(args);
     },
   };
@@ -122,7 +122,7 @@ vi.mock('@xy-code/xy-code-sdk/lite', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@xy-code/xy-code-sdk/lite')>();
   return {
     ...actual,
-    resolveKimiHome: mocks.resolveKimiHome,
+    resolveXYCodeHome: mocks.resolveXYCodeHome,
     flushDiagnosticLogsSync: mocks.flushDiagnosticLogsSync,
   };
 });
@@ -133,7 +133,7 @@ vi.mock('@xy-code/xy-code-oauth', async () => {
   );
   return {
     ...actual,
-    createKimiDeviceId: mocks.createKimiDeviceId,
+    createXYCodeDeviceId: mocks.createXYCodeDeviceId,
     XY_CODE_PROVIDER_NAME: 'xy-code',
   };
 });
@@ -155,7 +155,7 @@ vi.mock('../../src/tui/config', async (importOriginal) => ({
 }));
 
 vi.mock('../../src/tui/index', () => ({
-  KimiTUI: class {
+  XYCodeTUI: class {
     onExit?: () => Promise<void>;
 
     readonly state = { ui: { mode: 'regular' as const } };
@@ -163,7 +163,7 @@ vi.mock('../../src/tui/index', () => ({
     readonly worktreeExit: { outcome?: unknown } = {};
 
     constructor(...args: unknown[]) {
-      mocks.kimiTuiConstructor(this, ...args);
+      mocks.xyCodeTuiConstructor(this, ...args);
     }
 
     start = mocks.tuiStart;
@@ -201,12 +201,12 @@ describe('runShell', () => {
     vi.stubEnv('TERM', 'xterm-256color');
     vi.stubEnv('TERMUX_VERSION', '');
     vi.stubEnv('TMUX', '');
-    resetKimiRegionCache();
+    resetXYCodeRegionCache();
   });
 
   afterEach(() => {
     vi.clearAllMocks();
-    resetKimiRegionCache();
+    resetXYCodeRegionCache();
     mocks.harnessGetConfig.mockResolvedValue({
       providers: {},
       defaultModel: 'k2',
@@ -215,8 +215,8 @@ describe('runShell', () => {
     mocks.tuiGetStartupMcpMs.mockResolvedValue(0);
     mocks.tuiGetCurrentSessionId.mockReturnValue('');
     mocks.tuiHasSessionContent.mockReturnValue(false);
-    mocks.createKimiDeviceId.mockImplementation(() => 'device-1');
-    mocks.resolveKimiHome.mockImplementation(
+    mocks.createXYCodeDeviceId.mockImplementation(() => 'device-1');
+    mocks.resolveXYCodeHome.mockImplementation(
       (homeDir?: string) => homeDir ?? '/tmp/xy-code-test-home',
     );
     mocks.resolveCommandPath.mockImplementation(() => '/bin/stty');
@@ -256,13 +256,13 @@ describe('runShell', () => {
   it('builds the harness through the SDK factory', async () => {
     stubTuiStartup();
     await runShell(minimalCliOptions, '1.2.3-test');
-    expect(mocks.kimiHarnessConstructor).toHaveBeenCalledTimes(1);
+    expect(mocks.xyCodeHarnessConstructor).toHaveBeenCalledTimes(1);
   });
 
   it('routes SSH password requests to the TUI after startup', async () => {
     stubTuiStartup();
     await runShell(minimalCliOptions, '1.2.3-test');
-    const options = mocks.kimiHarnessConstructor.mock.calls[0]![0] as {
+    const options = mocks.xyCodeHarnessConstructor.mock.calls[0]![0] as {
       sshPassword: {
         prompt: (environmentId: string) => Promise<string | undefined>;
         askpassCommand: readonly string[];
@@ -277,7 +277,7 @@ describe('runShell', () => {
     ]);
   });
 
-  it('constructs KimiHarness and KimiTUI with startup input', async () => {
+  it('constructs XYCodeHarness and XYCodeTUI with startup input', async () => {
     mocks.loadTuiConfig.mockResolvedValue({
       theme: 'dark',
       editorCommand: null,
@@ -305,7 +305,7 @@ describe('runShell', () => {
 
     await runShell(cliOptions, '1.2.3-test');
 
-    expect(mocks.kimiHarnessConstructor).toHaveBeenCalledWith(
+    expect(mocks.xyCodeHarnessConstructor).toHaveBeenCalledWith(
       expect.objectContaining({
         identity: expect.objectContaining({
           productName: 'xy-code-cli',
@@ -325,8 +325,8 @@ describe('runShell', () => {
     } else {
       expect(execFileSync).not.toHaveBeenCalled();
     }
-    expect(mocks.kimiTuiConstructor).toHaveBeenCalledTimes(1);
-    expect(mocks.createKimiDeviceId).toHaveBeenCalledWith(
+    expect(mocks.xyCodeTuiConstructor).toHaveBeenCalledTimes(1);
+    expect(mocks.createXYCodeDeviceId).toHaveBeenCalledWith(
       '/tmp/xy-code-test-home',
       expect.any(Object),
     );
@@ -352,7 +352,7 @@ describe('runShell', () => {
     expect(telemetryOptions.endpoint()).toBe('https://telemetry-logs.kimi.com/v1/event');
     expect(mocks.setCrashPhase).toHaveBeenCalledWith('runtime');
 
-    const [, harness, startupInput] = mocks.kimiTuiConstructor.mock.calls[0]!;
+    const [, harness, startupInput] = mocks.xyCodeTuiConstructor.mock.calls[0]!;
     expect(harness).toBeTypeOf('object');
     expect(startupInput).toMatchObject({
       cliOptions,
@@ -380,7 +380,7 @@ describe('runShell', () => {
     });
   });
 
-  it('passes resolved worktree location metadata to the TUI when launched inside a Kimi worktree', async () => {
+  it('passes resolved worktree location metadata to the TUI when launched inside a XYCode worktree', async () => {
     stubTuiStartup();
     const worktree = {
       root: '/home/me/.xy-code/worktrees/wd_repo/fix-login',
@@ -397,7 +397,7 @@ describe('runShell', () => {
     await runShell(minimalCliOptions, '1.2.3-test');
 
     expect(mocks.harnessResolveWorkLocation).toHaveBeenCalledExactlyOnceWith(process.cwd());
-    const [, , startupInput] = mocks.kimiTuiConstructor.mock.calls[0]!;
+    const [, , startupInput] = mocks.xyCodeTuiConstructor.mock.calls[0]!;
     expect(startupInput).toMatchObject({
       workDir: `${worktree.root}/pkg`,
       projectRoot: '/home/me/repo',
@@ -410,7 +410,7 @@ describe('runShell', () => {
     stubTuiStartup();
 
     await runShell({ ...minimalCliOptions, worktree: '', worktreeBase: 'v1.2.0' }, '1.2.3-test');
-    const [, , startupInput] = mocks.kimiTuiConstructor.mock.calls[0]!;
+    const [, , startupInput] = mocks.xyCodeTuiConstructor.mock.calls[0]!;
     expect(startupInput).toMatchObject({ cliOptions: { worktree: '', worktreeBase: 'v1.2.0' } });
 
     mocks.harnessGetExperimentalFeatures.mockClear();
@@ -431,7 +431,7 @@ describe('runShell', () => {
         { ...minimalCliOptions, worktree: 'fix-login', agentFiles: ['./local.md'] },
         '1.2.3-test',
       );
-      const [, , startupInput] = mocks.kimiTuiConstructor.mock.calls[0]!;
+      const [, , startupInput] = mocks.xyCodeTuiConstructor.mock.calls[0]!;
       expect(startupInput).toMatchObject({
         agentProfile: 'local-agent',
         cliOptions: {
@@ -452,7 +452,7 @@ describe('runShell', () => {
     const exitSpy = mockProcessExit();
     try {
       await runShell(minimalCliOptions, '1.2.3-test');
-      const [tui] = mocks.kimiTuiConstructor.mock.calls[0]! as [
+      const [tui] = mocks.xyCodeTuiConstructor.mock.calls[0]! as [
         { exitError?: string; onExit: (code?: number) => Promise<void> },
       ];
       tui.exitError = 'error: A worktree already exists at /wt/fix-login.';
@@ -476,7 +476,7 @@ describe('runShell', () => {
     try {
       await withEnv({ HOME: '/home/user', USERPROFILE: '/home/user' }, async () => {
         await runShell(minimalCliOptions, '1.2.3-test');
-        const [tui] = mocks.kimiTuiConstructor.mock.calls[0]! as [
+        const [tui] = mocks.xyCodeTuiConstructor.mock.calls[0]! as [
           { worktreeExit: { outcome?: WorktreeExitOutcome }; onExit: () => Promise<void> },
         ];
         tui.worktreeExit.outcome = {
@@ -557,7 +557,7 @@ describe('runShell', () => {
       '1.2.3-test',
     );
 
-    const [, , startupInput] = mocks.kimiTuiConstructor.mock.calls[0]!;
+    const [, , startupInput] = mocks.xyCodeTuiConstructor.mock.calls[0]!;
     expect(startupInput).toMatchObject({ agentProfile: 'reviewer' });
   });
 
@@ -571,7 +571,7 @@ describe('runShell', () => {
 
     await runShell(minimalCliOptions, '1.2.3-test');
 
-    const [, , startupInput] = mocks.kimiTuiConstructor.mock.calls[0]!;
+    const [, , startupInput] = mocks.xyCodeTuiConstructor.mock.calls[0]!;
     expect(startupInput).toMatchObject({ telemetryDisabled: true });
   });
 
@@ -580,7 +580,7 @@ describe('runShell', () => {
 
     await runShell(minimalCliOptions, '1.2.3-test');
 
-    const [harnessOptions] = mocks.kimiHarnessConstructor.mock.calls[0]!;
+    const [harnessOptions] = mocks.xyCodeHarnessConstructor.mock.calls[0]!;
     await harnessOptions.telemetry.flush();
     expect(mocks.flushTelemetry).toHaveBeenCalledOnce();
   });
@@ -611,7 +611,7 @@ describe('runShell', () => {
       '1.2.3-test',
     );
 
-    expect(mocks.kimiHarnessConstructor).toHaveBeenCalledWith(
+    expect(mocks.xyCodeHarnessConstructor).toHaveBeenCalledWith(
       expect.objectContaining({ skillDirs: ['/skills'] }),
     );
   });
@@ -652,7 +652,7 @@ describe('runShell', () => {
       await rm(repository, { recursive: true, force: true });
     }
 
-    expect(mocks.kimiHarnessConstructor).toHaveBeenCalledWith(
+    expect(mocks.xyCodeHarnessConstructor).toHaveBeenCalledWith(
       expect.objectContaining({ skillDirs: [normalize(join(repository, 'local-skills'))] }),
     );
   });
@@ -664,7 +664,7 @@ describe('runShell', () => {
       notifications: { enabled: true, condition: 'unfocused' },
     });
     mocks.tuiStart.mockResolvedValue(undefined);
-    mocks.createKimiDeviceId.mockImplementationOnce((homeDir, options) => {
+    mocks.createXYCodeDeviceId.mockImplementationOnce((homeDir, options) => {
       const deviceId = `device-for-${homeDir}`;
       options?.onFirstLaunch?.(deviceId);
       return deviceId;
@@ -688,7 +688,7 @@ describe('runShell', () => {
       '1.2.3-test',
     );
 
-    expect(mocks.createKimiDeviceId).toHaveBeenCalledWith(
+    expect(mocks.createXYCodeDeviceId).toHaveBeenCalledWith(
       '/tmp/xy-code-test-home',
       expect.objectContaining({ onFirstLaunch: expect.any(Function) }),
     );
@@ -704,7 +704,7 @@ describe('runShell', () => {
     mocks.tuiStart.mockResolvedValue(undefined);
     mocks.harnessCreatesDeviceIdOnConstruction = true;
     const createdHomes = new Set<string>();
-    mocks.createKimiDeviceId.mockImplementation((homeDir, options) => {
+    mocks.createXYCodeDeviceId.mockImplementation((homeDir, options) => {
       const deviceId = `device-for-${homeDir}`;
       if (!createdHomes.has(homeDir)) {
         createdHomes.add(homeDir);
@@ -731,15 +731,15 @@ describe('runShell', () => {
       '1.2.3-test',
     );
 
-    expect(mocks.createKimiDeviceId).toHaveBeenNthCalledWith(
+    expect(mocks.createXYCodeDeviceId).toHaveBeenNthCalledWith(
       1,
       '/tmp/xy-code-test-home',
       expect.objectContaining({ onFirstLaunch: expect.any(Function) }),
     );
-    expect(mocks.createKimiDeviceId.mock.invocationCallOrder[0]).toBeLessThan(
-      mocks.kimiHarnessConstructor.mock.invocationCallOrder[0]!,
+    expect(mocks.createXYCodeDeviceId.mock.invocationCallOrder[0]).toBeLessThan(
+      mocks.xyCodeHarnessConstructor.mock.invocationCallOrder[0]!,
     );
-    expect(mocks.kimiHarnessConstructor).toHaveBeenCalledWith(
+    expect(mocks.xyCodeHarnessConstructor).toHaveBeenCalledWith(
       expect.objectContaining({ homeDir: '/tmp/xy-code-test-home' }),
     );
     expect(mocks.harnessTrack).toHaveBeenCalledWith('first_launch');
@@ -816,7 +816,7 @@ describe('runShell', () => {
       '1.2.3-test',
     );
 
-    const [harnessOptions] = mocks.kimiHarnessConstructor.mock.calls[0] as [
+    const [harnessOptions] = mocks.xyCodeHarnessConstructor.mock.calls[0] as [
       {
         readonly onOAuthRefresh: (
           outcome:
@@ -871,7 +871,7 @@ describe('runShell', () => {
     );
 
     expect(mocks.detectTerminalTheme).toHaveBeenCalledOnce();
-    const [, , startupInput] = mocks.kimiTuiConstructor.mock.calls[0]!;
+    const [, , startupInput] = mocks.xyCodeTuiConstructor.mock.calls[0]!;
     expect(startupInput).toMatchObject({
       startupNotice: 'Invalid TUI config in ~/.xy-code/tui.toml; using defaults.',
       tuiConfig: {
@@ -899,7 +899,7 @@ describe('runShell', () => {
 
     await runShell(minimalCliOptions, '1.2.3-test');
 
-    const [, , startupInput] = mocks.kimiTuiConstructor.mock.calls[0]!;
+    const [, , startupInput] = mocks.xyCodeTuiConstructor.mock.calls[0]!;
     expect(startupInput).toMatchObject({
       startupNotice:
         '[tui.toml] ignoring invalid wheel_scroll_lines value: 0.5 (expected "auto" or a positive integer)',
@@ -933,7 +933,7 @@ describe('runShell', () => {
       '1.2.3-test',
     );
 
-    const [, , startupInput] = mocks.kimiTuiConstructor.mock.calls[0]!;
+    const [, , startupInput] = mocks.xyCodeTuiConstructor.mock.calls[0]!;
     expect(startupInput).toMatchObject({ animationFrameRate: 25, startupNotice: undefined });
   });
 
@@ -966,7 +966,7 @@ describe('runShell', () => {
       '1.2.3-test',
     );
 
-    const [, , startupInput] = mocks.kimiTuiConstructor.mock.calls[0]!;
+    const [, , startupInput] = mocks.xyCodeTuiConstructor.mock.calls[0]!;
     expect(startupInput).toMatchObject({
       animationFrameRate: undefined,
       startupNotice: 'Invalid TUI config in ~/.xy-code/tui.toml; using defaults.\n' +
@@ -1003,7 +1003,7 @@ describe('runShell', () => {
       '1.2.3-test',
     );
 
-    const [, , startupInput] = mocks.kimiTuiConstructor.mock.calls[0]!;
+    const [, , startupInput] = mocks.xyCodeTuiConstructor.mock.calls[0]!;
     expect(startupInput).toMatchObject({
       startupNotice: undefined,
     });
@@ -1178,7 +1178,7 @@ describe('runShell', () => {
         },
         '1.2.3-test',
       );
-      const [tui] = mocks.kimiTuiConstructor.mock.calls[0]!;
+      const [tui] = mocks.xyCodeTuiConstructor.mock.calls[0]!;
       mocks.harnessTrack.mockClear();
       mocks.lifecycleTrack.mockClear();
       mocks.withTelemetryContext.mockClear();
@@ -1238,7 +1238,7 @@ describe('runShell', () => {
         },
         '1.2.3-test',
       );
-      const [tui] = mocks.kimiTuiConstructor.mock.calls[0]!;
+      const [tui] = mocks.xyCodeTuiConstructor.mock.calls[0]!;
       const openedUrl = 'http://127.0.0.1:58627/sessions/ses-1#token=tok-1';
       (tui as { exitOpenUrl?: string }).exitOpenUrl = openedUrl;
 
@@ -1264,7 +1264,7 @@ describe('runShell', () => {
     stubTuiStartup();
     await runShell(minimalCliOptions, '1.2.3-test');
 
-    const [, , startupInput] = mocks.kimiTuiConstructor.mock.calls[0]!;
+    const [, , startupInput] = mocks.xyCodeTuiConstructor.mock.calls[0]!;
     expect(startupInput).toMatchObject({ resolvedTuiMode: 'fullscreen' });
     expect(mocks.harnessTrack).toHaveBeenCalledWith(
       'startup_perf',
@@ -1286,7 +1286,7 @@ describe('runShell', () => {
 
     await runShell(minimalCliOptions, '1.2.3-test');
 
-    const [, , startupInput] = mocks.kimiTuiConstructor.mock.calls[0]!;
+    const [, , startupInput] = mocks.xyCodeTuiConstructor.mock.calls[0]!;
     expect(startupInput).toMatchObject({ resolvedTuiMode: 'regular' });
     expect(mocks.harnessTrack).toHaveBeenCalledWith(
       'startup_perf',
@@ -1326,7 +1326,7 @@ describe('runShell', () => {
       },
     );
 
-    const [, , startupInput] = mocks.kimiTuiConstructor.mock.calls[0]!;
+    const [, , startupInput] = mocks.xyCodeTuiConstructor.mock.calls[0]!;
     expect(startupInput).toMatchObject({ resolvedTuiMode: 'regular' });
     expect(mocks.harnessTrack).toHaveBeenCalledWith(
       'startup_perf',
@@ -1338,19 +1338,19 @@ describe('runShell', () => {
     );
   });
 
-  it('forwards programResumeToken to KimiTUI only when provided', async () => {
+  it('forwards programResumeToken to XYCodeTUI only when provided', async () => {
     stubTuiStartup();
     await runShell(minimalCliOptions, '1.2.3-test');
-    const [, , defaultStartupInput] = mocks.kimiTuiConstructor.mock.calls[0]! as [
+    const [, , defaultStartupInput] = mocks.xyCodeTuiConstructor.mock.calls[0]! as [
       unknown,
       unknown,
       Record<string, unknown>,
     ];
     expect('programResumeToken' in defaultStartupInput).toBe(false);
 
-    mocks.kimiTuiConstructor.mockClear();
+    mocks.xyCodeTuiConstructor.mockClear();
     await runShell(minimalCliOptions, '1.2.3-test', { programResumeToken: 'shell-token' });
-    const [, , tokenStartupInput] = mocks.kimiTuiConstructor.mock.calls[0]! as [
+    const [, , tokenStartupInput] = mocks.xyCodeTuiConstructor.mock.calls[0]! as [
       unknown,
       unknown,
       Record<string, unknown>,

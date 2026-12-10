@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { computed, createApp, defineComponent, h, nextTick, ref, type App, type Ref } from 'vue';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { IconResolverKey } from '@xy-code/app-ui';
 import { clientPinia, type SwitchManagedWorkspaceOutcome } from '@xy-code/app-client/stores';
 import { BUSINESS_WORKSPACE_DISABLED_ERROR_CODE } from '@xy-code/app-core/api';
@@ -33,7 +33,7 @@ const mockNotify = vi.fn();
 
 vi.mock('@xy-code/app-client/client', () => ({
   toast: (...args: unknown[]) => mockToast(...args),
-  useKimiWebClient: () => ({
+  useXYCodeWebClient: () => ({
     config: mockConfig,
     managedProviderStatus: mockManagedProviderStatus,
     managedUserInfo: mockManagedUserInfo,
@@ -134,7 +134,7 @@ function mountMobileSettingsSheet(locale: 'zh' | 'en' = 'zh', initialOpen = true
         managedUserInfo: mockManagedUserInfo.value,
       }),
   });
-  app.use(createKimiI18n({ locale }));
+  app.use(createXYCodeI18n({ locale }));
   app.use(clientPinia);
   app.provide(IconResolverKey, (name: string) =>
     defineComponent({

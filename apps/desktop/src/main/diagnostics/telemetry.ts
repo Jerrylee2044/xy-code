@@ -12,7 +12,7 @@ import {
 } from '@xy-code/agent-core-v2';
 import { ISessionIndex } from '@xy-code/agent-core-v2/app/sessionIndex/sessionIndex';
 import { IProjectService } from '@xy-code/agent-core-v2/app/project/project';
-import { resolveKimiHome } from '@xy-code/xy-code-sdk';
+import { resolveXYCodeHome } from '@xy-code/xy-code-sdk';
 
 import { DESKTOP_PRODUCT_NAME, DESKTOP_UI_MODE } from '../../shared/identity';
 import { launchChannel, launchId, log } from './log';
@@ -51,7 +51,7 @@ function readDaysSinceInstall(): number | undefined {
   }
   let value: number | undefined;
   try {
-    const { birthtimeMs } = statSync(join(resolveKimiHome(), 'device_id'));
+    const { birthtimeMs } = statSync(join(resolveXYCodeHome(), 'device_id'));
     if (birthtimeMs > 0) value = daysSince(birthtimeMs, now);
   } catch {
     value = undefined;

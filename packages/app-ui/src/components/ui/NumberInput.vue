@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
-import { useKimiI18n } from '@xy-code/app-i18n';
+import { useXYCodeI18n } from '@xy-code/app-i18n';
 import Icon from './Icon.vue';
 import TooltipBubble from './TooltipBubble.vue';
 
@@ -25,7 +25,7 @@ const emit = defineEmits<{
   'update:modelValue': [value: number | null];
 }>();
 
-const { t } = useKimiI18n();
+const { t } = useXYCodeI18n();
 
 const el = ref<HTMLInputElement>();
 const decEl = ref<HTMLButtonElement>();

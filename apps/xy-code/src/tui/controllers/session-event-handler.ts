@@ -51,7 +51,7 @@ import {
   PROMPT_HOOK_BLOCKED_TURN_STOPPED_NOTICE,
   PROVIDER_FILTERED_TURN_STOPPED_NOTICE,
   TURN_INTERRUPTED_BY_USER_NOTICE,
-} from '../constant/kimi-tui';
+} from '../constant/xy-code-tui';
 import { buildGoalCompletionMessage } from '../utils/goal-completion';
 import { revokeCliBusinessMembership } from '../utils/business-membership';
 import {

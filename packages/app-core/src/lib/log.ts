@@ -6,7 +6,7 @@ type LogBridge = {
 };
 
 function bridge(): LogBridge | undefined {
-  return (window as { kimiDesktop?: LogBridge }).kimiDesktop;
+  return (window as { xyCodeDesktop?: LogBridge }).xyCodeDesktop;
 }
 
 function forward(level: LogLevel, message: string, rest: unknown[]): void {

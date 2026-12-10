@@ -2,7 +2,7 @@ import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import type { ClientCapabilities, SessionNotification } from '@agentclientprotocol/sdk';
-import { mergeKimiConfig, writeKimiConfig, type KimiConfig } from '@xy-code/testkit/fixtures';
+import { mergeXYCodeConfig, writeXYCodeConfig, type XYCodeConfig } from '@xy-code/testkit/fixtures';
 import { agent, fakeModelConfig, finishWith, held, httpError, read, say } from '@xy-code/testkit/model';
 import {
   homeFixtures,
@@ -23,12 +23,12 @@ const test = base.extend<Fixtures>({ ...homeFixtures(), ...modelFixtures() });
 
 async function inAcpSession(
   fixtures: Fixtures,
-  config: KimiConfig,
+  config: XYCodeConfig,
   run: (client: TestClient, sessionId: string) => Promise<void>,
   clientCapabilities: ClientCapabilities = {},
 ): Promise<void> {
   await fixtures.model.listen();
-  await writeKimiConfig(fixtures.testHome.dataDir, mergeKimiConfig(fakeModelConfig(fixtures.model), config));
+  await writeXYCodeConfig(fixtures.testHome.dataDir, mergeXYCodeConfig(fakeModelConfig(fixtures.model), config));
   const client = await createTestClient({ homeDir: fixtures.testHome.dataDir });
   try {
     await client.send('initialize', { protocolVersion: 1, clientCapabilities });

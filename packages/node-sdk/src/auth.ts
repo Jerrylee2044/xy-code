@@ -3,7 +3,7 @@ import {
   readConfigFile,
   readConfigFileForUpdate,
   writeConfigFile,
-  type KimiConfig,
+  type XYCodeConfig,
   type OAuthRef,
 } from '#/config/index';
 import { timeoutOutcome } from '@xy-code/agent-core-v2/_base/utils/promise';
@@ -14,8 +14,8 @@ import {
   DeviceCodeExpiredError,
   DeviceCodeTimeoutError,
   XY_CODE_PROVIDER_NAME,
-  KimiOAuthToolkit,
-  kimiRegionLoginHosts,
+  XYCodeOAuthToolkit,
+  xyCodeRegionLoginHosts,
   OAuthError,
   resolveXYCodeLoginAuth,
   resolveXYCodeRuntimeAuth,
@@ -24,13 +24,13 @@ import {
   type AuthStatus,
   type BearerTokenProvider,
   type DeviceAuthorization,
-  type KimiHostIdentity,
-  type KimiOAuthLoginOptions,
-  type KimiRegion,
+  type XYCodeHostIdentity,
+  type XYCodeOAuthLoginOptions,
+  type XYCodeRegion,
   type ManagedAccountProfile,
-  type ManagedKimiConfigAdapter,
+  type ManagedXYCodeConfigAdapter,
   type ManagedAccountProfileResult,
-  type ManagedKimiConfigShape,
+  type ManagedXYCodeConfigShape,
   type ManagedWorkspacesResult,
   type OAuthRefreshOutcome,
   type WorkspaceTarget,
@@ -39,7 +39,7 @@ import {
 import { mapOAuthTokenError } from '#/oauth-error';
 import type { TelemetryClient } from '#/telemetry';
 
-export type KimiAuthLoginOptions = Omit<KimiOAuthLoginOptions, 'provisionConfig'> & {
+export type XYCodeAuthLoginOptions = Omit<XYCodeOAuthLoginOptions, 'provisionConfig'> & {
   /**
    * Explicit region choice from the login UI ('mainland-cn' / 'global'). Maps
    * to the region profile's OAuth/API hosts — including for 'mainland-cn', so
@@ -47,10 +47,10 @@ export type KimiAuthLoginOptions = Omit<KimiOAuthLoginOptions, 'provisionConfig'
    * `XY_CODE_OAUTH_HOST` / `XY_CODE_BASE_URL` env overrides and to
    * explicit `oauthHost` / `baseUrl` options.
    */
-  readonly region?: KimiRegion;
+  readonly region?: XYCodeRegion;
 };
 
-export interface KimiAuthLoginResult {
+export interface XYCodeAuthLoginResult {
   readonly providerName: string;
   readonly ok: true;
   readonly defaultModel: string;
@@ -58,12 +58,12 @@ export interface KimiAuthLoginResult {
   readonly configPath?: string | undefined;
 }
 
-export interface KimiAuthLogoutResult {
+export interface XYCodeAuthLogoutResult {
   readonly providerName: string;
   readonly ok: true;
 }
 
-export interface KimiAuthWorkspaceSwitchResult {
+export interface XYCodeAuthWorkspaceSwitchResult {
   readonly providerName: string;
   readonly ok: true;
   readonly target: WorkspaceTarget;
@@ -74,41 +74,41 @@ export interface KimiAuthWorkspaceSwitchResult {
   readonly warning?: string;
 }
 
-export type KimiAuthIdentityChange =
+export type XYCodeAuthIdentityChange =
   | { readonly providerName: string; readonly kind: 'authenticated' }
   | { readonly providerName: string; readonly kind: 'logged_out' };
 
-export type KimiAuthConfigStore = Pick<
-  ManagedKimiConfigAdapter<ManagedKimiConfigShape>,
+export type XYCodeAuthConfigStore = Pick<
+  ManagedXYCodeConfigAdapter<ManagedXYCodeConfigShape>,
   'read' | 'write'
 >;
 
-export interface KimiAuthFacadeOptions {
+export interface XYCodeAuthFacadeOptions {
   readonly homeDir: string;
   readonly configPath: string;
-  readonly configStore?: KimiAuthConfigStore;
-  readonly identity?: KimiHostIdentity | undefined;
-  readonly onConfigUpdated?: ((config: KimiConfig) => void) | undefined;
+  readonly configStore?: XYCodeAuthConfigStore;
+  readonly identity?: XYCodeHostIdentity | undefined;
+  readonly onConfigUpdated?: ((config: XYCodeConfig) => void) | undefined;
   readonly onRefresh?: ((outcome: OAuthRefreshOutcome) => void) | undefined;
-  readonly onIdentityChanged?: ((change: KimiAuthIdentityChange) => void) | undefined;
+  readonly onIdentityChanged?: ((change: XYCodeAuthIdentityChange) => void) | undefined;
   readonly telemetry?: TelemetryClient;
 }
 
-type SDKManagedConfig = KimiConfig & ManagedKimiConfigShape;
+type SDKManagedConfig = XYCodeConfig & ManagedXYCodeConfigShape;
 
 const LOGOUT_TELEMETRY_FLUSH_TIMEOUT_MS = 1_500;
 
-export class KimiAuthFacade {
-  private readonly toolkit: KimiOAuthToolkit<ManagedKimiConfigShape>;
+export class XYCodeAuthFacade {
+  private readonly toolkit: XYCodeOAuthToolkit<ManagedXYCodeConfigShape>;
 
-  constructor(private readonly options: KimiAuthFacadeOptions) {
-    const store: KimiAuthConfigStore = options.configStore ?? {
+  constructor(private readonly options: XYCodeAuthFacadeOptions) {
+    const store: XYCodeAuthConfigStore = options.configStore ?? {
       read: () => readConfigFileForUpdate(options.configPath) as SDKManagedConfig,
       write: async (config) => {
         await writeConfigFile(options.configPath, config as SDKManagedConfig);
       },
     };
-    this.toolkit = new KimiOAuthToolkit<ManagedKimiConfigShape>({
+    this.toolkit = new XYCodeOAuthToolkit<ManagedXYCodeConfigShape>({
       homeDir: options.homeDir,
       identity: options.identity,
       onRefresh: options.onRefresh,
@@ -128,10 +128,10 @@ export class KimiAuthFacade {
 
   async login(
     providerName: string | undefined = XY_CODE_PROVIDER_NAME,
-    options: KimiAuthLoginOptions = {},
-  ): Promise<KimiAuthLoginResult> {
+    options: XYCodeAuthLoginOptions = {},
+  ): Promise<XYCodeAuthLoginResult> {
     const { region, ...loginOptions } = options;
-    const regionHosts = region === undefined ? undefined : kimiRegionLoginHosts(region);
+    const regionHosts = region === undefined ? undefined : xyCodeRegionLoginHosts(region);
     const auth = this.resolveManagedAuth(providerName);
     const loginAuth = resolveXYCodeLoginAuth({
       configuredBaseUrl: auth.baseUrl,
@@ -189,7 +189,7 @@ export class KimiAuthFacade {
       already_logged_in: !deviceFlowStarted,
     });
     if (result.provision === undefined) {
-      throw new Error('Kimi auth login did not provision model config.');
+      throw new Error('XYCode auth login did not provision model config.');
     }
     this.notifyConfigUpdated();
     this.options.onIdentityChanged?.({
@@ -208,7 +208,7 @@ export class KimiAuthFacade {
   async logout(
     providerName?: string,
     options?: { readonly reason?: 'revoked' },
-  ): Promise<KimiAuthLogoutResult> {
+  ): Promise<XYCodeAuthLogoutResult> {
     const oauthRef = this.resolveRuntimeManagedAuth(providerName).oauthRef;
     const telemetry = this.options.telemetry;
     if (
@@ -275,7 +275,7 @@ export class KimiAuthFacade {
   async switchWorkspace(
     target: WorkspaceTarget,
     providerName: string | undefined = XY_CODE_PROVIDER_NAME,
-  ): Promise<KimiAuthWorkspaceSwitchResult> {
+  ): Promise<XYCodeAuthWorkspaceSwitchResult> {
     const startedAt = Date.now();
     const auth = this.resolveRuntimeManagedAuth(providerName);
     let result: Awaited<ReturnType<typeof this.toolkit.switchWorkspace>>;

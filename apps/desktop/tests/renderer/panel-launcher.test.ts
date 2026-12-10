@@ -21,7 +21,7 @@ const allOpen = { diff: true, browser: true, term: true, btw: true, files: true 
 describe('panelLauncherShortcutKeys', () => {
   it('renders the resolved macOS glyphs for each launcher entry', () => {
     stubPlatform('MacIntel');
-    vi.stubGlobal('kimiDesktop', {});
+    vi.stubGlobal('xyCodeDesktop', {});
     expect(formatShortcutText(panelLauncherShortcutKeys('diff'))).toEqual(['⌃', '⇧', 'G']);
     expect(formatShortcutText(panelLauncherShortcutKeys('browser'))).toEqual(['⌘', 'T']);
     expect(formatShortcutText(panelLauncherShortcutKeys('term'))).toEqual(['⌃', '`']);
@@ -31,7 +31,7 @@ describe('panelLauncherShortcutKeys', () => {
 
   it('renders modifier names on non-Apple platforms', () => {
     stubPlatform('Win32');
-    vi.stubGlobal('kimiDesktop', {});
+    vi.stubGlobal('xyCodeDesktop', {});
     expect(formatShortcutText(panelLauncherShortcutKeys('diff'))).toEqual(['Ctrl', 'Shift', 'G']);
     expect(formatShortcutText(panelLauncherShortcutKeys('browser'))).toEqual(['Ctrl', 'T']);
     expect(formatShortcutText(panelLauncherShortcutKeys('term'))).toEqual(['Ctrl', '`']);
@@ -41,7 +41,7 @@ describe('panelLauncherShortcutKeys', () => {
 
   it('follows user shortcut overrides', () => {
     stubPlatform('MacIntel');
-    vi.stubGlobal('kimiDesktop', {});
+    vi.stubGlobal('xyCodeDesktop', {});
     setShortcutBinding('openDiffTab', 'ctrl+shift+j');
     expect(formatShortcutText(panelLauncherShortcutKeys('diff'))).toEqual(['⌃', '⇧', 'J']);
   });
@@ -49,7 +49,7 @@ describe('panelLauncherShortcutKeys', () => {
 
 describe('panelLauncherItems', () => {
   it('orders entries as diff, browser, term, files, btw and applies availability', () => {
-    vi.stubGlobal('kimiDesktop', {});
+    vi.stubGlobal('xyCodeDesktop', {});
     const items = panelLauncherItems({ ...allOpen, term: false }, t);
     expect(items.map((item) => item.type)).toEqual(['diff', 'browser', 'term', 'files', 'btw']);
     expect(items.map((item) => item.disabled)).toEqual([false, false, true, false, false]);
@@ -64,7 +64,7 @@ describe('panelLauncherItems', () => {
 
   it('carries a shortcut hint for every entry', () => {
     stubPlatform('MacIntel');
-    vi.stubGlobal('kimiDesktop', {});
+    vi.stubGlobal('xyCodeDesktop', {});
     for (const item of panelLauncherItems(allOpen, t)) {
       expect(item.keys.length, item.type).toBeGreaterThan(0);
     }
@@ -87,7 +87,7 @@ describe('panelLauncherItems', () => {
   });
 
   it('lists the inspector last only while debug mode is on', () => {
-    vi.stubGlobal('kimiDesktop', {});
+    vi.stubGlobal('xyCodeDesktop', {});
     setTraceEnabled(true);
     try {
       const items = panelLauncherItems(allOpen, t);

@@ -1,6 +1,6 @@
 import { join } from 'node:path';
 
-import { KIMI_REGION_PROFILES, type KimiRegion } from '@xy-code/xy-code-oauth';
+import { KIMI_REGION_PROFILES, type XYCodeRegion } from '@xy-code/xy-code-oauth';
 import { z } from 'zod';
 
 import { readJsonFile, writeJsonFile } from '#/shared/node/json-file';
@@ -12,7 +12,7 @@ const CONFIG_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 const FETCH_TIMEOUT_MS = 5000;
 
 export interface ClientConfigEnvironment {
-  readonly region: () => KimiRegion;
+  readonly region: () => XYCodeRegion;
   readonly baseUrlOverride: () => string | undefined;
   readonly cacheDir: () => string | undefined;
 }
@@ -42,7 +42,7 @@ export class ClientConfigClient {
 
   constructor(private readonly environment: ClientConfigEnvironment) {}
 
-  region(): KimiRegion {
+  region(): XYCodeRegion {
     return this.environment.region();
   }
 

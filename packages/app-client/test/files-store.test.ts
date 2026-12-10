@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { KimiWebApi } from '@xy-code/app-core/api';
+import type { XYCodeWebApi } from '@xy-code/app-core/api';
 import { DaemonApiError } from '@xy-code/app-core/api';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 import { noopProductTracker, setProductTracker } from '../src/contracts';
 import { useWorkspaceFiles } from '../src/composables/useWorkspaceFiles';
 import { useFileDiffs } from '../src/composables/useFileDiffs';
@@ -59,12 +59,12 @@ function resetStores(): void {
 beforeEach(() => {
   resetStores();
   for (const mock of Object.values(apiMock)) mock.mockReset();
-  initClientApi(createFakeKimiWebApi(apiMock as unknown as KimiWebApi));
+  initClientApi(createFakeXYCodeWebApi(apiMock as unknown as XYCodeWebApi));
 });
 
 afterEach(() => {
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
   setProductTracker(noopProductTracker);
 });
 
@@ -839,8 +839,8 @@ describe('filesStore searchFiles', () => {
 
     it('asks the SSH host that runs the session', async () => {
       const remote = { suggestFilesAtRoots: vi.fn().mockResolvedValue(atRoots) };
-      initClientApi(createFakeKimiWebApi({ ...apiMock, deviceApi: (hostId?: string) => (hostId === 'devbox' ? remote : apiMock) } as never));
-      setKimiClientDeps({
+      initClientApi(createFakeXYCodeWebApi({ ...apiMock, deviceApi: (hostId?: string) => (hostId === 'devbox' ? remote : apiMock) } as never));
+      setXYCodeClientDeps({
         t: (key) => key,
       });
       workspacesStore().workspaces = [

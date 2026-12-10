@@ -34,12 +34,12 @@ describe('composer placeholder overlay', () => {
   });
 
   it('builds hidden, aria-hidden chrome outside the editor', () => {
-    const el = buildComposerPlaceholderOverlay('Ask Kimi') as unknown as FakeEl;
+    const el = buildComposerPlaceholderOverlay('Ask XYCode') as unknown as FakeEl;
     expect(el.tagName).toBe('SPAN');
     expect(el.className).toBe('composer-placeholder-overlay');
     expect(el.getAttribute('aria-hidden')).toBe('true');
     expect(el.hidden).toBe(true);
-    expect(el.innerHTML).toBe('Ask Kimi');
+    expect(el.innerHTML).toBe('Ask XYCode');
 
     const prediction = buildComposerPlaceholderOverlay('Fix <tests>') as unknown as FakeEl;
     expect(prediction.tagName).toBe('SPAN');

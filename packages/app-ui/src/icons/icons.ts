@@ -1,9 +1,9 @@
-import KimiTabNewRight from '~icons/kimi/tab-new-right';
-import RawKimiTabNewRight from '~icons/kimi/tab-new-right?raw';
-import KimiTabCloseOthers from '~icons/kimi/tab-close-others';
-import RawKimiTabCloseOthers from '~icons/kimi/tab-close-others?raw';
-import KimiTabCloseRight from '~icons/kimi/tab-close-right';
-import RawKimiTabCloseRight from '~icons/kimi/tab-close-right?raw';
+import XYCodeTabNewRight from '~icons/kimi/tab-new-right';
+import RawXYCodeTabNewRight from '~icons/kimi/tab-new-right?raw';
+import XYCodeTabCloseOthers from '~icons/kimi/tab-close-others';
+import RawXYCodeTabCloseOthers from '~icons/kimi/tab-close-others?raw';
+import XYCodeTabCloseRight from '~icons/kimi/tab-close-right';
+import RawXYCodeTabCloseRight from '~icons/kimi/tab-close-right?raw';
 import RiVolumeMuteLine from '~icons/ri/volume-mute-line';
 import RiVolumeUpLine from '~icons/ri/volume-up-line';
 import RawVolumeMuteLine from '~icons/ri/volume-mute-line?raw';
@@ -13,109 +13,109 @@ import type { Component } from 'vue';
 import { SIZE_PX, type IconSize } from '../iconResolver';
 
 
-import KimiAdd from '~icons/kimi/add';
-import KimiAddConversation from '~icons/kimi/add-conversation';
-import KimiArchive from '~icons/kimi/archive';
-import KimiBrowser from '~icons/kimi/browser';
-import KimiAt from '~icons/kimi/at';
-import KimiArrowDown from '~icons/kimi/arrow-down';
-import KimiArrowLeft from '~icons/kimi/arrow-left';
-import KimiArrowRight from '~icons/kimi/arrow-right';
-import KimiArrowUp from '~icons/kimi/arrow-up';
-import KimiCheck from '~icons/kimi/check';
-import KimiCheckCheck from '~icons/kimi/check-check';
-import KimiChevronDown from '~icons/kimi/chevron-down';
-import KimiChevronRight from '~icons/kimi/chevron-right';
-import KimiChevronUp from '~icons/kimi/chevron-up';
-import KimiCircleCheck from '~icons/kimi/circle-check';
-import KimiCircleCheckFilled from '~icons/kimi/circle-check-filled';
-import KimiCircleEmpty from '~icons/kimi/circle-empty';
-import KimiKeyArrowDown from '~icons/kimi/key-arrow-down';
-import KimiKeyArrowLeft from '~icons/kimi/key-arrow-left';
-import KimiKeyArrowRight from '~icons/kimi/key-arrow-right';
-import KimiKeyArrowUp from '~icons/kimi/key-arrow-up';
-import KimiKeyBackspace from '~icons/kimi/key-backspace';
-import KimiKeyCommand from '~icons/kimi/key-command';
-import KimiKeyControl from '~icons/kimi/key-control';
-import KimiKeyEnter from '~icons/kimi/key-enter';
-import KimiKeyOption from '~icons/kimi/key-option';
-import KimiKeyPlus from '~icons/kimi/key-plus';
-import KimiKeyShift from '~icons/kimi/key-shift';
-import KimiKeyTab from '~icons/kimi/key-tab';
-import KimiCheckboxChecked from '~icons/kimi/checkbox-checked';
-import KimiClock from '~icons/kimi/clock';
-import KimiClose from '~icons/kimi/close';
-import KimiCollapse from '~icons/kimi/collapse';
-import KimiComment from '~icons/kimi/comment';
-import KimiCopy from '~icons/kimi/copy';
-import KimiDarkMode from '~icons/kimi/dark-mode';
-import KimiDownload from '~icons/kimi/download';
-import KimiEdit from '~icons/kimi/edit';
-import KimiExpand from '~icons/kimi/expand';
-import KimiFile from '~icons/kimi/file';
-import KimiFileText from '~icons/kimi/file-text';
-import KimiFolder from '~icons/kimi/folder';
-import KimiFolderJump from '~icons/kimi/folder-jump';
-import KimiFolderOpen from '~icons/kimi/folder-open';
-import KimiFolderTree from '~icons/kimi/folder-tree';
-import KimiGenTitle from '~icons/kimi/gen-title';
-import KimiAddFolder from '~icons/kimi/folder-plus';
-import KimiFollowSystem from '~icons/kimi/follow-system';
-import KimiFullAccess from '~icons/kimi/full-access';
-import KimiGlobe from '~icons/kimi/globe';
-import KimiGrip from '~icons/kimi/grip';
-import KimiHand from '~icons/kimi/hand';
-import KimiHistogram from '~icons/kimi/histogram';
-import KimiImage from '~icons/kimi/image';
-import KimiImageFailed from '~icons/kimi/image-failed';
-import KimiInfo from '~icons/kimi/info';
-import KimiKeyboard from '~icons/kimi/keyboard';
-import KimiLeftBar from '~icons/kimi/left-panel';
-import KimiLeftPanelExpand from '~icons/kimi/left-panel-expand';
-import KimiRightPanel from '~icons/kimi/right-panel';
-import KimiRightPanelExpand from '~icons/kimi/right-panel-expand';
-import KimiLightMode from '~icons/kimi/light-mode';
-import KimiLink from '~icons/kimi/link';
-import KimiList from '~icons/kimi/list';
-import KimiMail from '~icons/kimi/mail';
-import KimiMcp from '~icons/kimi/mcp';
-import KimiPlugin from '~icons/kimi/plugin';
-import KimiSkill from '~icons/kimi/skill';
-import KimiSessionInfo from '~icons/kimi/session-info';
-import KimiMinus from '~icons/kimi/minus';
-import KimiMicroscope from '~icons/kimi/microscope';
-import KimiModel from '~icons/kimi/model';
-import KimiMore from '~icons/kimi/more';
-import KimiMusic from '~icons/kimi/music';
-import KimiPause from '~icons/kimi/pause';
-import KimiPencil from '~icons/kimi/pencil';
-import KimiPlay from '~icons/kimi/play';
-import KimiPower from '~icons/kimi/power';
-import KimiQuestion from '~icons/kimi/question';
-import KimiBrowserPointer from '~icons/kimi/browser-pointer';
-import KimiRobot from '~icons/kimi/robot';
-import KimiScreenshot from '~icons/kimi/screenshot';
-import KimiSearch from '~icons/kimi/search';
-import KimiSend from '~icons/kimi/send';
-import KimiSetting from '~icons/kimi/setting';
-import KimiShieldQuestion from '~icons/kimi/shield-question';
-import KimiSideChat from '~icons/kimi/side-chat';
-import KimiSignIn from '~icons/kimi/sign-in';
-import KimiSignOut from '~icons/kimi/sign-out';
-import KimiSliders from '~icons/kimi/sliders';
-import KimiStop from '~icons/kimi/stop';
-import KimiTarget from '~icons/kimi/target';
-import KimiTask from '~icons/kimi/task';
-import KimiTerminal from '~icons/kimi/terminal';
-import KimiServer from '~icons/kimi/server';
-import KimiThinking from '~icons/kimi/thinking';
-import KimiTodo from '~icons/kimi/todo';
-import KimiTranslate from '~icons/kimi/translate';
-import KimiTrash from '~icons/kimi/trash';
-import KimiUndo from '~icons/kimi/undo';
-import KimiUser from '~icons/kimi/user';
-import KimiViewSwitch from '~icons/kimi/view-switch';
-import KimiWarning from '~icons/kimi/warning';
+import XYCodeAdd from '~icons/kimi/add';
+import XYCodeAddConversation from '~icons/kimi/add-conversation';
+import XYCodeArchive from '~icons/kimi/archive';
+import XYCodeBrowser from '~icons/kimi/browser';
+import XYCodeAt from '~icons/kimi/at';
+import XYCodeArrowDown from '~icons/kimi/arrow-down';
+import XYCodeArrowLeft from '~icons/kimi/arrow-left';
+import XYCodeArrowRight from '~icons/kimi/arrow-right';
+import XYCodeArrowUp from '~icons/kimi/arrow-up';
+import XYCodeCheck from '~icons/kimi/check';
+import XYCodeCheckCheck from '~icons/kimi/check-check';
+import XYCodeChevronDown from '~icons/kimi/chevron-down';
+import XYCodeChevronRight from '~icons/kimi/chevron-right';
+import XYCodeChevronUp from '~icons/kimi/chevron-up';
+import XYCodeCircleCheck from '~icons/kimi/circle-check';
+import XYCodeCircleCheckFilled from '~icons/kimi/circle-check-filled';
+import XYCodeCircleEmpty from '~icons/kimi/circle-empty';
+import XYCodeKeyArrowDown from '~icons/kimi/key-arrow-down';
+import XYCodeKeyArrowLeft from '~icons/kimi/key-arrow-left';
+import XYCodeKeyArrowRight from '~icons/kimi/key-arrow-right';
+import XYCodeKeyArrowUp from '~icons/kimi/key-arrow-up';
+import XYCodeKeyBackspace from '~icons/kimi/key-backspace';
+import XYCodeKeyCommand from '~icons/kimi/key-command';
+import XYCodeKeyControl from '~icons/kimi/key-control';
+import XYCodeKeyEnter from '~icons/kimi/key-enter';
+import XYCodeKeyOption from '~icons/kimi/key-option';
+import XYCodeKeyPlus from '~icons/kimi/key-plus';
+import XYCodeKeyShift from '~icons/kimi/key-shift';
+import XYCodeKeyTab from '~icons/kimi/key-tab';
+import XYCodeCheckboxChecked from '~icons/kimi/checkbox-checked';
+import XYCodeClock from '~icons/kimi/clock';
+import XYCodeClose from '~icons/kimi/close';
+import XYCodeCollapse from '~icons/kimi/collapse';
+import XYCodeComment from '~icons/kimi/comment';
+import XYCodeCopy from '~icons/kimi/copy';
+import XYCodeDarkMode from '~icons/kimi/dark-mode';
+import XYCodeDownload from '~icons/kimi/download';
+import XYCodeEdit from '~icons/kimi/edit';
+import XYCodeExpand from '~icons/kimi/expand';
+import XYCodeFile from '~icons/kimi/file';
+import XYCodeFileText from '~icons/kimi/file-text';
+import XYCodeFolder from '~icons/kimi/folder';
+import XYCodeFolderJump from '~icons/kimi/folder-jump';
+import XYCodeFolderOpen from '~icons/kimi/folder-open';
+import XYCodeFolderTree from '~icons/kimi/folder-tree';
+import XYCodeGenTitle from '~icons/kimi/gen-title';
+import XYCodeAddFolder from '~icons/kimi/folder-plus';
+import XYCodeFollowSystem from '~icons/kimi/follow-system';
+import XYCodeFullAccess from '~icons/kimi/full-access';
+import XYCodeGlobe from '~icons/kimi/globe';
+import XYCodeGrip from '~icons/kimi/grip';
+import XYCodeHand from '~icons/kimi/hand';
+import XYCodeHistogram from '~icons/kimi/histogram';
+import XYCodeImage from '~icons/kimi/image';
+import XYCodeImageFailed from '~icons/kimi/image-failed';
+import XYCodeInfo from '~icons/kimi/info';
+import XYCodeKeyboard from '~icons/kimi/keyboard';
+import XYCodeLeftBar from '~icons/kimi/left-panel';
+import XYCodeLeftPanelExpand from '~icons/kimi/left-panel-expand';
+import XYCodeRightPanel from '~icons/kimi/right-panel';
+import XYCodeRightPanelExpand from '~icons/kimi/right-panel-expand';
+import XYCodeLightMode from '~icons/kimi/light-mode';
+import XYCodeLink from '~icons/kimi/link';
+import XYCodeList from '~icons/kimi/list';
+import XYCodeMail from '~icons/kimi/mail';
+import XYCodeMcp from '~icons/kimi/mcp';
+import XYCodePlugin from '~icons/kimi/plugin';
+import XYCodeSkill from '~icons/kimi/skill';
+import XYCodeSessionInfo from '~icons/kimi/session-info';
+import XYCodeMinus from '~icons/kimi/minus';
+import XYCodeMicroscope from '~icons/kimi/microscope';
+import XYCodeModel from '~icons/kimi/model';
+import XYCodeMore from '~icons/kimi/more';
+import XYCodeMusic from '~icons/kimi/music';
+import XYCodePause from '~icons/kimi/pause';
+import XYCodePencil from '~icons/kimi/pencil';
+import XYCodePlay from '~icons/kimi/play';
+import XYCodePower from '~icons/kimi/power';
+import XYCodeQuestion from '~icons/kimi/question';
+import XYCodeBrowserPointer from '~icons/kimi/browser-pointer';
+import XYCodeRobot from '~icons/kimi/robot';
+import XYCodeScreenshot from '~icons/kimi/screenshot';
+import XYCodeSearch from '~icons/kimi/search';
+import XYCodeSend from '~icons/kimi/send';
+import XYCodeSetting from '~icons/kimi/setting';
+import XYCodeShieldQuestion from '~icons/kimi/shield-question';
+import XYCodeSideChat from '~icons/kimi/side-chat';
+import XYCodeSignIn from '~icons/kimi/sign-in';
+import XYCodeSignOut from '~icons/kimi/sign-out';
+import XYCodeSliders from '~icons/kimi/sliders';
+import XYCodeStop from '~icons/kimi/stop';
+import XYCodeTarget from '~icons/kimi/target';
+import XYCodeTask from '~icons/kimi/task';
+import XYCodeTerminal from '~icons/kimi/terminal';
+import XYCodeServer from '~icons/kimi/server';
+import XYCodeThinking from '~icons/kimi/thinking';
+import XYCodeTodo from '~icons/kimi/todo';
+import XYCodeTranslate from '~icons/kimi/translate';
+import XYCodeTrash from '~icons/kimi/trash';
+import XYCodeUndo from '~icons/kimi/undo';
+import XYCodeUser from '~icons/kimi/user';
+import XYCodeViewSwitch from '~icons/kimi/view-switch';
+import XYCodeWarning from '~icons/kimi/warning';
 
 import TablerPointer from '~icons/tabler/pointer';
 import TablerMapPin from '~icons/tabler/map-pin';
@@ -173,9 +173,9 @@ import RiSparklingLine from '~icons/ri/sparkling-line';
 import RiFolderFill from '~icons/ri/folder-fill';
 import RiGitBranchLine from '~icons/ri/git-branch-line';
 import RiGitForkLine from '~icons/ri/git-fork-line';
-import KimiGitBranchCloud from '~icons/kimi/git-branch-cloud';
-import KimiGitForkCloud from '~icons/kimi/git-fork-cloud';
-import KimiGitForkOff from '~icons/kimi/git-fork-off';
+import XYCodeGitBranchCloud from '~icons/kimi/git-branch-cloud';
+import XYCodeGitForkCloud from '~icons/kimi/git-fork-cloud';
+import XYCodeGitForkOff from '~icons/kimi/git-fork-off';
 import RiGitMergeLine from '~icons/ri/git-merge-line';
 import RiGitPullRequestLine from '~icons/ri/git-pull-request-line';
 import RiNodeTree from '~icons/ri/node-tree';
@@ -262,109 +262,109 @@ import RawTablerFileSymlink from '~icons/tabler/file-symlink?raw';
 import RawTablerFileDiff from '~icons/tabler/file-diff?raw';
 import RawTablerFolderSymlink from '~icons/tabler/folder-symlink?raw';
 
-import RawKimiAdd from '~icons/kimi/add?raw';
-import RawKimiAddConversation from '~icons/kimi/add-conversation?raw';
-import RawKimiArchive from '~icons/kimi/archive?raw';
-import RawKimiBrowser from '~icons/kimi/browser?raw';
-import RawKimiAt from '~icons/kimi/at?raw';
-import RawKimiArrowDown from '~icons/kimi/arrow-down?raw';
-import RawKimiArrowLeft from '~icons/kimi/arrow-left?raw';
-import RawKimiArrowRight from '~icons/kimi/arrow-right?raw';
-import RawKimiArrowUp from '~icons/kimi/arrow-up?raw';
-import RawKimiCheck from '~icons/kimi/check?raw';
-import RawKimiCheckCheck from '~icons/kimi/check-check?raw';
-import RawKimiChevronDown from '~icons/kimi/chevron-down?raw';
-import RawKimiChevronRight from '~icons/kimi/chevron-right?raw';
-import RawKimiChevronUp from '~icons/kimi/chevron-up?raw';
-import RawKimiCircleCheck from '~icons/kimi/circle-check?raw';
-import RawKimiCircleCheckFilled from '~icons/kimi/circle-check-filled?raw';
-import RawKimiCircleEmpty from '~icons/kimi/circle-empty?raw';
-import RawKimiKeyArrowDown from '~icons/kimi/key-arrow-down?raw';
-import RawKimiKeyArrowLeft from '~icons/kimi/key-arrow-left?raw';
-import RawKimiKeyArrowRight from '~icons/kimi/key-arrow-right?raw';
-import RawKimiKeyArrowUp from '~icons/kimi/key-arrow-up?raw';
-import RawKimiKeyBackspace from '~icons/kimi/key-backspace?raw';
-import RawKimiKeyCommand from '~icons/kimi/key-command?raw';
-import RawKimiKeyControl from '~icons/kimi/key-control?raw';
-import RawKimiKeyEnter from '~icons/kimi/key-enter?raw';
-import RawKimiKeyOption from '~icons/kimi/key-option?raw';
-import RawKimiKeyPlus from '~icons/kimi/key-plus?raw';
-import RawKimiKeyShift from '~icons/kimi/key-shift?raw';
-import RawKimiKeyTab from '~icons/kimi/key-tab?raw';
-import RawKimiCheckboxChecked from '~icons/kimi/checkbox-checked?raw';
-import RawKimiClock from '~icons/kimi/clock?raw';
-import RawKimiClose from '~icons/kimi/close?raw';
-import RawKimiCollapse from '~icons/kimi/collapse?raw';
-import RawKimiComment from '~icons/kimi/comment?raw';
-import RawKimiCopy from '~icons/kimi/copy?raw';
-import RawKimiDarkMode from '~icons/kimi/dark-mode?raw';
-import RawKimiDownload from '~icons/kimi/download?raw';
-import RawKimiEdit from '~icons/kimi/edit?raw';
-import RawKimiExpand from '~icons/kimi/expand?raw';
-import RawKimiFile from '~icons/kimi/file?raw';
-import RawKimiFileText from '~icons/kimi/file-text?raw';
-import RawKimiFolder from '~icons/kimi/folder?raw';
-import RawKimiFolderJump from '~icons/kimi/folder-jump?raw';
-import RawKimiFolderOpen from '~icons/kimi/folder-open?raw';
-import RawKimiFolderTree from '~icons/kimi/folder-tree?raw';
-import RawKimiGenTitle from '~icons/kimi/gen-title?raw';
-import RawKimiAddFolder from '~icons/kimi/folder-plus?raw';
-import RawKimiFollowSystem from '~icons/kimi/follow-system?raw';
-import RawKimiFullAccess from '~icons/kimi/full-access?raw';
-import RawKimiGlobe from '~icons/kimi/globe?raw';
-import RawKimiGrip from '~icons/kimi/grip?raw';
-import RawKimiHand from '~icons/kimi/hand?raw';
-import RawKimiHistogram from '~icons/kimi/histogram?raw';
-import RawKimiImage from '~icons/kimi/image?raw';
-import RawKimiImageFailed from '~icons/kimi/image-failed?raw';
-import RawKimiInfo from '~icons/kimi/info?raw';
-import RawKimiKeyboard from '~icons/kimi/keyboard?raw';
-import RawKimiLeftBar from '~icons/kimi/left-panel?raw';
-import RawKimiLeftPanelExpand from '~icons/kimi/left-panel-expand?raw';
-import RawKimiRightPanel from '~icons/kimi/right-panel?raw';
-import RawKimiRightPanelExpand from '~icons/kimi/right-panel-expand?raw';
-import RawKimiLightMode from '~icons/kimi/light-mode?raw';
-import RawKimiLink from '~icons/kimi/link?raw';
-import RawKimiList from '~icons/kimi/list?raw';
-import RawKimiMail from '~icons/kimi/mail?raw';
-import RawKimiMcp from '~icons/kimi/mcp?raw';
-import RawKimiPlugin from '~icons/kimi/plugin?raw';
-import RawKimiSkill from '~icons/kimi/skill?raw';
-import RawKimiSessionInfo from '~icons/kimi/session-info?raw';
-import RawKimiMinus from '~icons/kimi/minus?raw';
-import RawKimiMicroscope from '~icons/kimi/microscope?raw';
-import RawKimiModel from '~icons/kimi/model?raw';
-import RawKimiMore from '~icons/kimi/more?raw';
-import RawKimiMusic from '~icons/kimi/music?raw';
-import RawKimiPause from '~icons/kimi/pause?raw';
-import RawKimiPencil from '~icons/kimi/pencil?raw';
-import RawKimiPlay from '~icons/kimi/play?raw';
-import RawKimiPower from '~icons/kimi/power?raw';
-import RawKimiQuestion from '~icons/kimi/question?raw';
-import RawKimiBrowserPointer from '~icons/kimi/browser-pointer?raw';
-import RawKimiRobot from '~icons/kimi/robot?raw';
-import RawKimiScreenshot from '~icons/kimi/screenshot?raw';
-import RawKimiSearch from '~icons/kimi/search?raw';
-import RawKimiSend from '~icons/kimi/send?raw';
-import RawKimiSetting from '~icons/kimi/setting?raw';
-import RawKimiShieldQuestion from '~icons/kimi/shield-question?raw';
-import RawKimiSideChat from '~icons/kimi/side-chat?raw';
-import RawKimiSignIn from '~icons/kimi/sign-in?raw';
-import RawKimiSignOut from '~icons/kimi/sign-out?raw';
-import RawKimiSliders from '~icons/kimi/sliders?raw';
-import RawKimiStop from '~icons/kimi/stop?raw';
-import RawKimiTarget from '~icons/kimi/target?raw';
-import RawKimiTask from '~icons/kimi/task?raw';
-import RawKimiTerminal from '~icons/kimi/terminal?raw';
-import RawKimiServer from '~icons/kimi/server?raw';
-import RawKimiThinking from '~icons/kimi/thinking?raw';
-import RawKimiTodo from '~icons/kimi/todo?raw';
-import RawKimiTranslate from '~icons/kimi/translate?raw';
-import RawKimiTrash from '~icons/kimi/trash?raw';
-import RawKimiUndo from '~icons/kimi/undo?raw';
-import RawKimiUser from '~icons/kimi/user?raw';
-import RawKimiViewSwitch from '~icons/kimi/view-switch?raw';
-import RawKimiWarning from '~icons/kimi/warning?raw';
+import RawXYCodeAdd from '~icons/kimi/add?raw';
+import RawXYCodeAddConversation from '~icons/kimi/add-conversation?raw';
+import RawXYCodeArchive from '~icons/kimi/archive?raw';
+import RawXYCodeBrowser from '~icons/kimi/browser?raw';
+import RawXYCodeAt from '~icons/kimi/at?raw';
+import RawXYCodeArrowDown from '~icons/kimi/arrow-down?raw';
+import RawXYCodeArrowLeft from '~icons/kimi/arrow-left?raw';
+import RawXYCodeArrowRight from '~icons/kimi/arrow-right?raw';
+import RawXYCodeArrowUp from '~icons/kimi/arrow-up?raw';
+import RawXYCodeCheck from '~icons/kimi/check?raw';
+import RawXYCodeCheckCheck from '~icons/kimi/check-check?raw';
+import RawXYCodeChevronDown from '~icons/kimi/chevron-down?raw';
+import RawXYCodeChevronRight from '~icons/kimi/chevron-right?raw';
+import RawXYCodeChevronUp from '~icons/kimi/chevron-up?raw';
+import RawXYCodeCircleCheck from '~icons/kimi/circle-check?raw';
+import RawXYCodeCircleCheckFilled from '~icons/kimi/circle-check-filled?raw';
+import RawXYCodeCircleEmpty from '~icons/kimi/circle-empty?raw';
+import RawXYCodeKeyArrowDown from '~icons/kimi/key-arrow-down?raw';
+import RawXYCodeKeyArrowLeft from '~icons/kimi/key-arrow-left?raw';
+import RawXYCodeKeyArrowRight from '~icons/kimi/key-arrow-right?raw';
+import RawXYCodeKeyArrowUp from '~icons/kimi/key-arrow-up?raw';
+import RawXYCodeKeyBackspace from '~icons/kimi/key-backspace?raw';
+import RawXYCodeKeyCommand from '~icons/kimi/key-command?raw';
+import RawXYCodeKeyControl from '~icons/kimi/key-control?raw';
+import RawXYCodeKeyEnter from '~icons/kimi/key-enter?raw';
+import RawXYCodeKeyOption from '~icons/kimi/key-option?raw';
+import RawXYCodeKeyPlus from '~icons/kimi/key-plus?raw';
+import RawXYCodeKeyShift from '~icons/kimi/key-shift?raw';
+import RawXYCodeKeyTab from '~icons/kimi/key-tab?raw';
+import RawXYCodeCheckboxChecked from '~icons/kimi/checkbox-checked?raw';
+import RawXYCodeClock from '~icons/kimi/clock?raw';
+import RawXYCodeClose from '~icons/kimi/close?raw';
+import RawXYCodeCollapse from '~icons/kimi/collapse?raw';
+import RawXYCodeComment from '~icons/kimi/comment?raw';
+import RawXYCodeCopy from '~icons/kimi/copy?raw';
+import RawXYCodeDarkMode from '~icons/kimi/dark-mode?raw';
+import RawXYCodeDownload from '~icons/kimi/download?raw';
+import RawXYCodeEdit from '~icons/kimi/edit?raw';
+import RawXYCodeExpand from '~icons/kimi/expand?raw';
+import RawXYCodeFile from '~icons/kimi/file?raw';
+import RawXYCodeFileText from '~icons/kimi/file-text?raw';
+import RawXYCodeFolder from '~icons/kimi/folder?raw';
+import RawXYCodeFolderJump from '~icons/kimi/folder-jump?raw';
+import RawXYCodeFolderOpen from '~icons/kimi/folder-open?raw';
+import RawXYCodeFolderTree from '~icons/kimi/folder-tree?raw';
+import RawXYCodeGenTitle from '~icons/kimi/gen-title?raw';
+import RawXYCodeAddFolder from '~icons/kimi/folder-plus?raw';
+import RawXYCodeFollowSystem from '~icons/kimi/follow-system?raw';
+import RawXYCodeFullAccess from '~icons/kimi/full-access?raw';
+import RawXYCodeGlobe from '~icons/kimi/globe?raw';
+import RawXYCodeGrip from '~icons/kimi/grip?raw';
+import RawXYCodeHand from '~icons/kimi/hand?raw';
+import RawXYCodeHistogram from '~icons/kimi/histogram?raw';
+import RawXYCodeImage from '~icons/kimi/image?raw';
+import RawXYCodeImageFailed from '~icons/kimi/image-failed?raw';
+import RawXYCodeInfo from '~icons/kimi/info?raw';
+import RawXYCodeKeyboard from '~icons/kimi/keyboard?raw';
+import RawXYCodeLeftBar from '~icons/kimi/left-panel?raw';
+import RawXYCodeLeftPanelExpand from '~icons/kimi/left-panel-expand?raw';
+import RawXYCodeRightPanel from '~icons/kimi/right-panel?raw';
+import RawXYCodeRightPanelExpand from '~icons/kimi/right-panel-expand?raw';
+import RawXYCodeLightMode from '~icons/kimi/light-mode?raw';
+import RawXYCodeLink from '~icons/kimi/link?raw';
+import RawXYCodeList from '~icons/kimi/list?raw';
+import RawXYCodeMail from '~icons/kimi/mail?raw';
+import RawXYCodeMcp from '~icons/kimi/mcp?raw';
+import RawXYCodePlugin from '~icons/kimi/plugin?raw';
+import RawXYCodeSkill from '~icons/kimi/skill?raw';
+import RawXYCodeSessionInfo from '~icons/kimi/session-info?raw';
+import RawXYCodeMinus from '~icons/kimi/minus?raw';
+import RawXYCodeMicroscope from '~icons/kimi/microscope?raw';
+import RawXYCodeModel from '~icons/kimi/model?raw';
+import RawXYCodeMore from '~icons/kimi/more?raw';
+import RawXYCodeMusic from '~icons/kimi/music?raw';
+import RawXYCodePause from '~icons/kimi/pause?raw';
+import RawXYCodePencil from '~icons/kimi/pencil?raw';
+import RawXYCodePlay from '~icons/kimi/play?raw';
+import RawXYCodePower from '~icons/kimi/power?raw';
+import RawXYCodeQuestion from '~icons/kimi/question?raw';
+import RawXYCodeBrowserPointer from '~icons/kimi/browser-pointer?raw';
+import RawXYCodeRobot from '~icons/kimi/robot?raw';
+import RawXYCodeScreenshot from '~icons/kimi/screenshot?raw';
+import RawXYCodeSearch from '~icons/kimi/search?raw';
+import RawXYCodeSend from '~icons/kimi/send?raw';
+import RawXYCodeSetting from '~icons/kimi/setting?raw';
+import RawXYCodeShieldQuestion from '~icons/kimi/shield-question?raw';
+import RawXYCodeSideChat from '~icons/kimi/side-chat?raw';
+import RawXYCodeSignIn from '~icons/kimi/sign-in?raw';
+import RawXYCodeSignOut from '~icons/kimi/sign-out?raw';
+import RawXYCodeSliders from '~icons/kimi/sliders?raw';
+import RawXYCodeStop from '~icons/kimi/stop?raw';
+import RawXYCodeTarget from '~icons/kimi/target?raw';
+import RawXYCodeTask from '~icons/kimi/task?raw';
+import RawXYCodeTerminal from '~icons/kimi/terminal?raw';
+import RawXYCodeServer from '~icons/kimi/server?raw';
+import RawXYCodeThinking from '~icons/kimi/thinking?raw';
+import RawXYCodeTodo from '~icons/kimi/todo?raw';
+import RawXYCodeTranslate from '~icons/kimi/translate?raw';
+import RawXYCodeTrash from '~icons/kimi/trash?raw';
+import RawXYCodeUndo from '~icons/kimi/undo?raw';
+import RawXYCodeUser from '~icons/kimi/user?raw';
+import RawXYCodeViewSwitch from '~icons/kimi/view-switch?raw';
+import RawXYCodeWarning from '~icons/kimi/warning?raw';
 
 import RawTablerPointer from '~icons/tabler/pointer?raw';
 import RawTablerMapPin from '~icons/tabler/map-pin?raw';
@@ -416,9 +416,9 @@ import RawSparklingLine from '~icons/ri/sparkling-line?raw';
 import RawFolderFill from '~icons/ri/folder-fill?raw';
 import RawGitBranchLine from '~icons/ri/git-branch-line?raw';
 import RawGitForkLine from '~icons/ri/git-fork-line?raw';
-import RawKimiGitBranchCloud from '~icons/kimi/git-branch-cloud?raw';
-import RawKimiGitForkCloud from '~icons/kimi/git-fork-cloud?raw';
-import RawKimiGitForkOff from '~icons/kimi/git-fork-off?raw';
+import RawXYCodeGitBranchCloud from '~icons/kimi/git-branch-cloud?raw';
+import RawXYCodeGitForkCloud from '~icons/kimi/git-fork-cloud?raw';
+import RawXYCodeGitForkOff from '~icons/kimi/git-fork-off?raw';
 import RawGitMergeLine from '~icons/ri/git-merge-line?raw';
 import RawGitPullRequestLine from '~icons/ri/git-pull-request-line?raw';
 import RawNodeTree from '~icons/ri/node-tree?raw';
@@ -759,39 +759,39 @@ function entry(component: Component, svg: string): IconEntry {
 export const ICONS: Record<IconName, IconEntry> = {
   'volume-off': entry(RiVolumeMuteLine, RawVolumeMuteLine),
   volume: entry(RiVolumeUpLine, RawVolumeUpLine),
-  plus: entry(KimiAdd, RawKimiAdd),
-  'chat-new': entry(KimiAddConversation, RawKimiAddConversation),
+  plus: entry(XYCodeAdd, RawXYCodeAdd),
+  'chat-new': entry(XYCodeAddConversation, RawXYCodeAddConversation),
   'calendar-close': entry(RiCalendarCloseLine, RawCalendarCloseLine),
   'calendar-schedule': entry(RiCalendarScheduleLine, RawCalendarScheduleLine),
   'calendar-todo': entry(RiCalendarTodoLine, RawCalendarTodoLine),
-  'tab-close-others': entry(KimiTabCloseOthers, RawKimiTabCloseOthers),
-  'tab-close-right': entry(KimiTabCloseRight, RawKimiTabCloseRight),
+  'tab-close-others': entry(XYCodeTabCloseOthers, RawXYCodeTabCloseOthers),
+  'tab-close-right': entry(XYCodeTabCloseRight, RawXYCodeTabCloseRight),
   'tab-close': entry(TablerSquareX, RawTablerSquareX),
   'tabs-close-all': entry(TablerCopyX, RawTablerCopyX),
-  close: entry(KimiClose, RawKimiClose),
-  check: entry(KimiCheck, RawKimiCheck),
-  'check-check': entry(KimiCheckCheck, RawKimiCheckCheck),
-  'circle-check': entry(KimiCircleCheck, RawKimiCircleCheck),
-  'circle-check-filled': entry(KimiCircleCheckFilled, RawKimiCircleCheckFilled),
-  'circle-empty': entry(KimiCircleEmpty, RawKimiCircleEmpty),
-  'key-arrow-down': entry(KimiKeyArrowDown, RawKimiKeyArrowDown),
-  'key-arrow-left': entry(KimiKeyArrowLeft, RawKimiKeyArrowLeft),
-  'key-arrow-right': entry(KimiKeyArrowRight, RawKimiKeyArrowRight),
-  'key-arrow-up': entry(KimiKeyArrowUp, RawKimiKeyArrowUp),
-  'key-backspace': entry(KimiKeyBackspace, RawKimiKeyBackspace),
-  'key-command': entry(KimiKeyCommand, RawKimiKeyCommand),
-  'key-control': entry(KimiKeyControl, RawKimiKeyControl),
-  'key-enter': entry(KimiKeyEnter, RawKimiKeyEnter),
-  'key-option': entry(KimiKeyOption, RawKimiKeyOption),
-  'key-plus': entry(KimiKeyPlus, RawKimiKeyPlus),
-  'key-shift': entry(KimiKeyShift, RawKimiKeyShift),
-  'key-tab': entry(KimiKeyTab, RawKimiKeyTab),
-  'checkbox-checked': entry(KimiCheckboxChecked, RawKimiCheckboxChecked),
+  close: entry(XYCodeClose, RawXYCodeClose),
+  check: entry(XYCodeCheck, RawXYCodeCheck),
+  'check-check': entry(XYCodeCheckCheck, RawXYCodeCheckCheck),
+  'circle-check': entry(XYCodeCircleCheck, RawXYCodeCircleCheck),
+  'circle-check-filled': entry(XYCodeCircleCheckFilled, RawXYCodeCircleCheckFilled),
+  'circle-empty': entry(XYCodeCircleEmpty, RawXYCodeCircleEmpty),
+  'key-arrow-down': entry(XYCodeKeyArrowDown, RawXYCodeKeyArrowDown),
+  'key-arrow-left': entry(XYCodeKeyArrowLeft, RawXYCodeKeyArrowLeft),
+  'key-arrow-right': entry(XYCodeKeyArrowRight, RawXYCodeKeyArrowRight),
+  'key-arrow-up': entry(XYCodeKeyArrowUp, RawXYCodeKeyArrowUp),
+  'key-backspace': entry(XYCodeKeyBackspace, RawXYCodeKeyBackspace),
+  'key-command': entry(XYCodeKeyCommand, RawXYCodeKeyCommand),
+  'key-control': entry(XYCodeKeyControl, RawXYCodeKeyControl),
+  'key-enter': entry(XYCodeKeyEnter, RawXYCodeKeyEnter),
+  'key-option': entry(XYCodeKeyOption, RawXYCodeKeyOption),
+  'key-plus': entry(XYCodeKeyPlus, RawXYCodeKeyPlus),
+  'key-shift': entry(XYCodeKeyShift, RawXYCodeKeyShift),
+  'key-tab': entry(XYCodeKeyTab, RawXYCodeKeyTab),
+  'checkbox-checked': entry(XYCodeCheckboxChecked, RawXYCodeCheckboxChecked),
   'state-open': entry(TablerCircleDashed, RawTablerCircleDashed),
   'state-done': entry(TablerCircleCheck, RawTablerCircleCheck),
-  archive: entry(KimiArchive, RawKimiArchive),
-  browser: entry(KimiBrowser, RawKimiBrowser),
-  at: entry(KimiAt, RawKimiAt),
+  archive: entry(XYCodeArchive, RawXYCodeArchive),
+  browser: entry(XYCodeBrowser, RawXYCodeBrowser),
+  at: entry(XYCodeAt, RawXYCodeAt),
   pointer: entry(TablerPointer, RawTablerPointer),
   'shape-square': entry(TablerSquare, RawTablerSquare),
   'shape-circle': entry(TablerCircle, RawTablerCircle),
@@ -803,20 +803,20 @@ export const ICONS: Record<IconName, IconEntry> = {
   blur: entry(TablerBlur, RawTablerBlur),
   eraser: entry(TablerEraser, RawTablerEraser),
   redo: entry(TablerArrowForwardUp, RawTablerArrowForwardUp),
-  screenshot: entry(KimiScreenshot, RawKimiScreenshot),
-  search: entry(KimiSearch, RawKimiSearch),
-  'session-info': entry(KimiSessionInfo, RawKimiSessionInfo),
-  copy: entry(KimiCopy, RawKimiCopy),
-  'tab-new-right': entry(KimiTabNewRight, RawKimiTabNewRight),
+  screenshot: entry(XYCodeScreenshot, RawXYCodeScreenshot),
+  search: entry(XYCodeSearch, RawXYCodeSearch),
+  'session-info': entry(XYCodeSessionInfo, RawXYCodeSessionInfo),
+  copy: entry(XYCodeCopy, RawXYCodeCopy),
+  'tab-new-right': entry(XYCodeTabNewRight, RawXYCodeTabNewRight),
 
   'text-wrap': entry(TablerTextWrap, RawTablerTextWrap),
   'text-wrap-disabled': entry(TablerTextWrapDisabled, RawTablerTextWrapDisabled),
   'list-numbers': entry(TablerListNumbers, RawTablerListNumbers),
   'refresh': entry(TablerRefresh, RawTablerRefresh),
-  link: entry(KimiLink, RawKimiLink),
+  link: entry(XYCodeLink, RawXYCodeLink),
   'external-link': entry(RiExternalLinkLine, RawExternalLinkLine),
   pip: entry(TablerPictureInPicture, RawTablerPictureInPicture),
-  download: entry(KimiDownload, RawKimiDownload),
+  download: entry(XYCodeDownload, RawXYCodeDownload),
   'map-pin': entry(TablerMapPin, RawTablerMapPin),
   'camera': entry(TablerCamera, RawTablerCamera),
   'microphone': entry(TablerMicrophone, RawTablerMicrophone),
@@ -825,114 +825,114 @@ export const ICONS: Record<IconName, IconEntry> = {
   'zoom-scan': entry(TablerZoomScan, RawTablerZoomScan),
   crosshair: entry(TablerCrosshair, RawTablerCrosshair),
   history: entry(TablerHistory, RawTablerHistory),
-  undo: entry(KimiUndo, RawKimiUndo),
-  send: entry(KimiSend, RawKimiSend),
-  image: entry(KimiImage, RawKimiImage),
-  settings: entry(KimiSetting, RawKimiSetting),
-  sliders: entry(KimiSliders, RawKimiSliders),
-  'light-mode': entry(KimiLightMode, RawKimiLightMode),
-  'dark-mode': entry(KimiDarkMode, RawKimiDarkMode),
-  'follow-system': entry(KimiFollowSystem, RawKimiFollowSystem),
-  'log-in': entry(KimiSignIn, RawKimiSignIn),
-  'log-out': entry(KimiSignOut, RawKimiSignOut),
-  hand: entry(KimiHand, RawKimiHand),
-  'full-access': entry(KimiFullAccess, RawKimiFullAccess),
-  'shield-question': entry(KimiShieldQuestion, RawKimiShieldQuestion),
-  'side-chat': entry(KimiSideChat, RawKimiSideChat),
-  'chevron-down': entry(KimiChevronDown, RawKimiChevronDown),
-  'chevron-right': entry(KimiChevronRight, RawKimiChevronRight),
+  undo: entry(XYCodeUndo, RawXYCodeUndo),
+  send: entry(XYCodeSend, RawXYCodeSend),
+  image: entry(XYCodeImage, RawXYCodeImage),
+  settings: entry(XYCodeSetting, RawXYCodeSetting),
+  sliders: entry(XYCodeSliders, RawXYCodeSliders),
+  'light-mode': entry(XYCodeLightMode, RawXYCodeLightMode),
+  'dark-mode': entry(XYCodeDarkMode, RawXYCodeDarkMode),
+  'follow-system': entry(XYCodeFollowSystem, RawXYCodeFollowSystem),
+  'log-in': entry(XYCodeSignIn, RawXYCodeSignIn),
+  'log-out': entry(XYCodeSignOut, RawXYCodeSignOut),
+  hand: entry(XYCodeHand, RawXYCodeHand),
+  'full-access': entry(XYCodeFullAccess, RawXYCodeFullAccess),
+  'shield-question': entry(XYCodeShieldQuestion, RawXYCodeShieldQuestion),
+  'side-chat': entry(XYCodeSideChat, RawXYCodeSideChat),
+  'chevron-down': entry(XYCodeChevronDown, RawXYCodeChevronDown),
+  'chevron-right': entry(XYCodeChevronRight, RawXYCodeChevronRight),
   'chevron-left': entry(TablerChevronLeft, RawTablerChevronLeft),
-  'chevron-up': entry(KimiChevronUp, RawKimiChevronUp),
-  'arrow-up': entry(KimiArrowUp, RawKimiArrowUp),
-  'arrow-down': entry(KimiArrowDown, RawKimiArrowDown),
-  'arrow-right': entry(KimiArrowRight, RawKimiArrowRight),
-  'arrow-left': entry(KimiArrowLeft, RawKimiArrowLeft),
-  minus: entry(KimiMinus, RawKimiMinus),
-  microscope: entry(KimiMicroscope, RawKimiMicroscope),
+  'chevron-up': entry(XYCodeChevronUp, RawXYCodeChevronUp),
+  'arrow-up': entry(XYCodeArrowUp, RawXYCodeArrowUp),
+  'arrow-down': entry(XYCodeArrowDown, RawXYCodeArrowDown),
+  'arrow-right': entry(XYCodeArrowRight, RawXYCodeArrowRight),
+  'arrow-left': entry(XYCodeArrowLeft, RawXYCodeArrowLeft),
+  minus: entry(XYCodeMinus, RawXYCodeMinus),
+  microscope: entry(XYCodeMicroscope, RawXYCodeMicroscope),
   flask: entry(TablerFlask, RawTablerFlask),
-  'panel-collapse': entry(KimiLeftBar, RawKimiLeftBar),
-  'panel-collapse-right': entry(KimiRightPanel, RawKimiRightPanel),
-  'panel-expand': entry(KimiLeftPanelExpand, RawKimiLeftPanelExpand),
-  'panel-expand-right': entry(KimiRightPanelExpand, RawKimiRightPanelExpand),
-  expand: entry(KimiExpand, RawKimiExpand),
-  collapse: entry(KimiCollapse, RawKimiCollapse),
-  list: entry(KimiList, RawKimiList),
-  'view-switch': entry(KimiViewSwitch, RawKimiViewSwitch),
+  'panel-collapse': entry(XYCodeLeftBar, RawXYCodeLeftBar),
+  'panel-collapse-right': entry(XYCodeRightPanel, RawXYCodeRightPanel),
+  'panel-expand': entry(XYCodeLeftPanelExpand, RawXYCodeLeftPanelExpand),
+  'panel-expand-right': entry(XYCodeRightPanelExpand, RawXYCodeRightPanelExpand),
+  expand: entry(XYCodeExpand, RawXYCodeExpand),
+  collapse: entry(XYCodeCollapse, RawXYCodeCollapse),
+  list: entry(XYCodeList, RawXYCodeList),
+  'view-switch': entry(XYCodeViewSwitch, RawXYCodeViewSwitch),
   'tree-view': entry(RiNodeTree, RawNodeTree),
   sort: entry(RiSortDesc, RawSortDesc),
-  grip: entry(KimiGrip, RawKimiGrip),
+  grip: entry(XYCodeGrip, RawXYCodeGrip),
   'session-admin': entry(TablerAdjustmentsHorizontal, RawTablerAdjustmentsHorizontal),
-  folder: entry(KimiFolderOpen, RawKimiFolderOpen),
-  'folder-closed': entry(KimiFolder, RawKimiFolder),
-  'folder-jump': entry(KimiFolderJump, RawKimiFolderJump),
-  'folder-plus': entry(KimiAddFolder, RawKimiAddFolder),
+  folder: entry(XYCodeFolderOpen, RawXYCodeFolderOpen),
+  'folder-closed': entry(XYCodeFolder, RawXYCodeFolder),
+  'folder-jump': entry(XYCodeFolderJump, RawXYCodeFolderJump),
+  'folder-plus': entry(XYCodeAddFolder, RawXYCodeAddFolder),
   'folder-solid': entry(RiFolderFill, RawFolderFill),
-  'folder-tree': entry(KimiFolderTree, RawKimiFolderTree),
+  'folder-tree': entry(XYCodeFolderTree, RawXYCodeFolderTree),
   'folder-symlink': entry(TablerFolderSymlink, RawTablerFolderSymlink),
-  file: entry(KimiFile, RawKimiFile),
+  file: entry(XYCodeFile, RawXYCodeFile),
   'file-symlink': entry(TablerFileSymlink, RawTablerFileSymlink),
   'file-diff': entry(TablerFileDiff, RawTablerFileDiff),
-  'file-text': entry(KimiFileText, RawKimiFileText),
-  'file-edit': entry(KimiEdit, RawKimiEdit),
+  'file-text': entry(XYCodeFileText, RawXYCodeFileText),
+  'file-edit': entry(XYCodeEdit, RawXYCodeEdit),
   'file-plus': entry(RiFileAddLine, RawFileAddLine),
-  'file-off': entry(KimiFile, RawKimiFile),
+  'file-off': entry(XYCodeFile, RawXYCodeFile),
   attachment: entry(TablerPaperclip, RawTablerPaperclip),
-  'image-off': entry(KimiImageFailed, RawKimiImageFailed),
+  'image-off': entry(XYCodeImageFailed, RawXYCodeImageFailed),
   eye: entry(RiEyeLine, RawEyeLine),
   'eye-off': entry(RiEyeOffLine, RawEyeOffLine),
   code: entry(RiCodeLine, RawCodeLine),
-  terminal: entry(KimiTerminal, RawKimiTerminal),
-  server: entry(KimiServer, RawKimiServer),
+  terminal: entry(XYCodeTerminal, RawXYCodeTerminal),
+  server: entry(XYCodeServer, RawXYCodeServer),
   'device-desktop': entry(TablerDeviceDesktop, RawTablerDeviceDesktop),
   'device-mobile': entry(TablerDeviceMobile, RawTablerDeviceMobile),
   'device-rotate': entry(TablerDeviceMobileRotated, RawTablerDeviceMobileRotated),
-  pencil: entry(KimiPencil, RawKimiPencil),
+  pencil: entry(XYCodePencil, RawXYCodePencil),
   tool: entry(RiToolsLine, RawToolsLine),
   glob: entry(RiBracesLine, RawBracesLine),
-  globe: entry(KimiGlobe, RawKimiGlobe),
-  translate: entry(KimiTranslate, RawKimiTranslate),
-  'check-list': entry(KimiTodo, RawKimiTodo),
-  mcp: entry(KimiMcp, RawKimiMcp),
-  plugin: entry(KimiPlugin, RawKimiPlugin),
-  skill: entry(KimiSkill, RawKimiSkill),
+  globe: entry(XYCodeGlobe, RawXYCodeGlobe),
+  translate: entry(XYCodeTranslate, RawXYCodeTranslate),
+  'check-list': entry(XYCodeTodo, RawXYCodeTodo),
+  mcp: entry(XYCodeMcp, RawXYCodeMcp),
+  plugin: entry(XYCodePlugin, RawXYCodePlugin),
+  skill: entry(XYCodeSkill, RawXYCodeSkill),
   bolt: entry(RiFlashlightLine, RawFlashlightLine),
   sparkling: entry(RiSparklingLine, RawSparklingLine),
-  keyboard: entry(KimiKeyboard, RawKimiKeyboard),
-  trash: entry(KimiTrash, RawKimiTrash),
+  keyboard: entry(XYCodeKeyboard, RawXYCodeKeyboard),
+  trash: entry(XYCodeTrash, RawXYCodeTrash),
   'git-fork': entry(RiGitForkLine, RawGitForkLine),
-  'git-fork-cloud': entry(KimiGitForkCloud, RawKimiGitForkCloud),
-  'git-fork-off': entry(KimiGitForkOff, RawKimiGitForkOff),
-  'git-branch-cloud': entry(KimiGitBranchCloud, RawKimiGitBranchCloud),
+  'git-fork-cloud': entry(XYCodeGitForkCloud, RawXYCodeGitForkCloud),
+  'git-fork-off': entry(XYCodeGitForkOff, RawXYCodeGitForkOff),
+  'git-branch-cloud': entry(XYCodeGitBranchCloud, RawXYCodeGitBranchCloud),
   'worktree-branch': entry(RiGitBranchLine, RawGitBranchLine),
   'git-merge': entry(RiGitMergeLine, RawGitMergeLine),
   'git-pull-request': entry(RiGitPullRequestLine, RawGitPullRequestLine),
-  message: entry(KimiComment, RawKimiComment),
-  mail: entry(KimiMail, RawKimiMail),
-  user: entry(KimiUser, RawKimiUser),
-  info: entry(KimiInfo, RawKimiInfo),
-  'help-circle': entry(KimiQuestion, RawKimiQuestion),
-  'alert-triangle': entry(KimiWarning, RawKimiWarning),
-  clock: entry(KimiClock, RawKimiClock),
-  'browser-pointer': entry(KimiBrowserPointer, RawKimiBrowserPointer),
-  robot: entry(KimiRobot, RawKimiRobot),
-  sparkles: entry(KimiTask, RawKimiTask),
+  message: entry(XYCodeComment, RawXYCodeComment),
+  mail: entry(XYCodeMail, RawXYCodeMail),
+  user: entry(XYCodeUser, RawXYCodeUser),
+  info: entry(XYCodeInfo, RawXYCodeInfo),
+  'help-circle': entry(XYCodeQuestion, RawXYCodeQuestion),
+  'alert-triangle': entry(XYCodeWarning, RawXYCodeWarning),
+  clock: entry(XYCodeClock, RawXYCodeClock),
+  'browser-pointer': entry(XYCodeBrowserPointer, RawXYCodeBrowserPointer),
+  robot: entry(XYCodeRobot, RawXYCodeRobot),
+  sparkles: entry(XYCodeTask, RawXYCodeTask),
   tower: entry(TablerTower, RawTablerTower),
-  'gen-title': entry(KimiGenTitle, RawKimiGenTitle),
-  histogram: entry(KimiHistogram, RawKimiHistogram),
-  music: entry(KimiMusic, RawKimiMusic),
+  'gen-title': entry(XYCodeGenTitle, RawXYCodeGenTitle),
+  histogram: entry(XYCodeHistogram, RawXYCodeHistogram),
+  music: entry(XYCodeMusic, RawXYCodeMusic),
   emoji: entry(RiEmotionLine, RawEmotionLine),
-  target: entry(KimiTarget, RawKimiTarget),
-  pause: entry(KimiPause, RawKimiPause),
-  play: entry(KimiPlay, RawKimiPlay),
-  power: entry(KimiPower, RawKimiPower),
+  target: entry(XYCodeTarget, RawXYCodeTarget),
+  pause: entry(XYCodePause, RawXYCodePause),
+  play: entry(XYCodePlay, RawXYCodePlay),
+  power: entry(XYCodePower, RawXYCodePower),
   pin: entry(RiPushpinLine, RawPushpinLine),
-  stop: entry(KimiStop, RawKimiStop),
+  stop: entry(XYCodeStop, RawXYCodeStop),
   star: entry(RiStarFill, RawStarFill),
   'star-outline': entry(RiStarLine, RawStarLine),
   unpin: entry(RiUnpinLine, RawUnpinLine),
-  'dots-horizontal': entry(KimiMore, RawKimiMore),
-  model: entry(KimiModel, RawKimiModel),
-  thinking: entry(KimiThinking, RawKimiThinking),
+  'dots-horizontal': entry(XYCodeMore, RawXYCodeMore),
+  model: entry(XYCodeModel, RawXYCodeModel),
+  thinking: entry(XYCodeThinking, RawXYCodeThinking),
   'ft-typescript': entry(FtTypescript, RawFtTypescript),
   'ft-javascript': entry(FtJavascript, RawFtJavascript),
   'ft-vue': entry(FtVue, RawFtVue),

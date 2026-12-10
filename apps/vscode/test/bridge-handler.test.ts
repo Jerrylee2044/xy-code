@@ -12,7 +12,7 @@ import {
   BusinessMembershipRevokedError,
   OAuthWorkspaceSwitchError,
 } from "@xy-code/xy-code-oauth";
-import { KimiError, type Event } from "@xy-code/xy-code-sdk";
+import { XYCodeError, type Event } from "@xy-code/xy-code-sdk";
 import { Events, Methods } from "../shared/bridge";
 import { BUSINESS_MEMBERSHIP_REVOKED_MESSAGE } from "../shared/errors";
 import { BridgeHandler } from "../src/bridge-handler";
@@ -70,7 +70,7 @@ const host = vi.hoisted(() => {
     Uri,
     watcher,
     harness,
-    createKimiHarness: vi.fn(() => harness),
+    createXYCodeHarness: vi.fn(() => harness),
     showWarningMessage,
     executeCommand,
     track,
@@ -105,7 +105,7 @@ vi.mock("@xy-code/xy-code-sdk", async (importOriginal) => {
   const original = await importOriginal<typeof import("@xy-code/xy-code-sdk")>();
   return {
     ...original,
-    createKimiHarness: () => host.createKimiHarness(),
+    createXYCodeHarness: () => host.createXYCodeHarness(),
   };
 });
 
@@ -135,7 +135,7 @@ beforeEach(async () => {
   host.harness.auth.getAccountProfile.mockReset();
   host.harness.auth.switchWorkspace.mockReset();
   host.track.mockReset();
-  host.createKimiHarness.mockImplementation(() => host.harness);
+  host.createXYCodeHarness.mockImplementation(() => host.harness);
   host.showWarningMessage.mockReset();
   host.showWarningMessage.mockResolvedValue(undefined);
   workspaceState = { get: vi.fn((_key, fallback) => fallback), update: vi.fn() };
@@ -168,11 +168,11 @@ describe("Engine startup", () => {
   }
 
   it("surfaces the failure when the engine cannot start", () => {
-    host.createKimiHarness.mockImplementationOnce(() => {
+    host.createXYCodeHarness.mockImplementationOnce(() => {
       throw new Error("engine boom");
     });
 
-    expect(constructBridge).toThrow(/^Failed to start the Kimi engine: engine boom\.$/);
+    expect(constructBridge).toThrow(/^Failed to start the XYCode engine: engine boom\.$/);
   });
 });
 
@@ -384,7 +384,7 @@ describe("Webview RPC boundary (validates requests before host dispatch)", () =>
     ] as never);
 
     const result = await bridge.handle(
-      { id: "rpc-1", method: Methods.GetKimiSessions },
+      { id: "rpc-1", method: Methods.GetXYCodeSessions },
       "view-1",
     );
 
@@ -414,7 +414,7 @@ describe("Webview RPC boundary (validates requests before host dispatch)", () =>
     const result = await bridge.handle(
       {
         id: "rpc-1",
-        method: Methods.ForkKimiSession,
+        method: Methods.ForkXYCodeSession,
         params: { sessionId: "session-1", turnIndex: 0 },
       },
       "view-1",
@@ -447,7 +447,7 @@ describe("Webview RPC boundary (validates requests before host dispatch)", () =>
     const result = await bridge.handle(
       {
         id: "rpc-1",
-        method: Methods.ForkKimiSession,
+        method: Methods.ForkXYCodeSession,
         params: { sessionId: "session-1", turnIndex: 0 },
       },
       "view-1",
@@ -472,7 +472,7 @@ describe("Webview RPC boundary (validates requests before host dispatch)", () =>
     const result = await bridge.handle(
       {
         id: "rpc-1",
-        method: Methods.ForkKimiSession,
+        method: Methods.ForkXYCodeSession,
         params: { sessionId: "session-1", turnIndex: 0 },
       },
       "view-1",
@@ -506,8 +506,8 @@ describe("Webview RPC boundary (validates requests before host dispatch)", () =>
     const result = await bridge.handle(
       {
         id: "rpc-1",
-        method: Methods.LoadKimiSessionHistory,
-        params: { kimiSessionId: "session-1" },
+        method: Methods.LoadXYCodeSessionHistory,
+        params: { xyCodeSessionId: "session-1" },
       },
       "view-1",
     );
@@ -532,8 +532,8 @@ describe("Webview RPC boundary (validates requests before host dispatch)", () =>
     const failed = await bridge.handle(
       {
         id: "rpc-1",
-        method: Methods.LoadKimiSessionHistory,
-        params: { kimiSessionId: "session-1" },
+        method: Methods.LoadXYCodeSessionHistory,
+        params: { xyCodeSessionId: "session-1" },
       },
       "view-1",
     );
@@ -1390,7 +1390,7 @@ describe("Enterprise workspace RPC and membership revocation", () => {
     };
   }
 
-  function mockManagedKimiConfig() {
+  function mockManagedXYCodeConfig() {
     host.harness.getConfig.mockResolvedValue({
       defaultModel: "xy-code/kimi-for-coding",
       providers: { "managed:xy-code": { type: "kimi", apiKey: "" } },
@@ -1769,7 +1769,7 @@ describe("Enterprise workspace RPC and membership revocation", () => {
     });
     const expectedAcme =
       "You have been removed from Acme AI. Sign in to another workspace, or contact your workspace administrator.";
-    mockManagedKimiConfig();
+    mockManagedXYCodeConfig();
 
     await seedProfile(acmeProfile);
     let emitSdkEvent: ((event: Event) => void) | undefined;
@@ -1859,7 +1859,7 @@ describe("Enterprise workspace RPC and membership revocation", () => {
         permission: "manual",
       })),
       prompt: vi.fn(async () => {
-        throw new KimiError("provider.auth_error", "Removed from workspace", {
+        throw new XYCodeError("provider.auth_error", "Removed from workspace", {
           details: { providerErrorCode: "REASON_BUSINESS_MEMBER_REMOVED" },
         });
       }),
@@ -1893,7 +1893,7 @@ describe("Enterprise workspace RPC and membership revocation", () => {
     await seedProfile(acmeProfile);
     broadcast.mockClear();
     host.harness.createSession.mockRejectedValueOnce(
-      new KimiError("provider.auth_error", "Removed from workspace", {
+      new XYCodeError("provider.auth_error", "Removed from workspace", {
         details: { providerErrorCode: "REASON_BUSINESS_MEMBER_REMOVED" },
       }),
     );

@@ -12,7 +12,7 @@ import { IReadTool, ReadInputSchema, type ReadInput } from '@xy-code/agent-core-
 
 import { bashPathOf, createGitWorktree, deferred, FAKE_MCP_SERVER, fakeMcpServer, removeDirectory, slashPathOf } from '@xy-code/testkit/fixtures';
 import type { KapFrame, KapHarness, KapItem } from '@xy-code/testkit/kap';
-import { startKimiServices } from '@xy-code/testkit/services';
+import { startXYCodeServices } from '@xy-code/testkit/services';
 import {
   agent,
   bash,
@@ -1490,7 +1490,7 @@ describe('server-v2 /api/v1/sessions', () => {
   });
 
   it('generates and persists a title through the public REST path', async () => {
-    const kimi = await startKimiServices({ accessToken: 'test-token' });
+    const kimi = await startXYCodeServices({ accessToken: 'test-token' });
     onTestFinished(() => kimi.close());
     kimi.title(...Array.from({ length: 4 }, () => 'generated from REST'));
     await server?.close();
@@ -4310,7 +4310,7 @@ describe('server-v2 /api/v1/sessions status context window', () => {
         'provider = "kimi"',
         'model = "kimi-k2"',
         'max_context_size = 131072',
-        'display_name = "Kimi K2"',
+        'display_name = "XYCode K2"',
         '',
       ].join('\n'),
       'utf-8',

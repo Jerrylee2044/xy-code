@@ -1,3 +1,3 @@
-export { KimiTUI } from './kimi-tui';
-export type { KimiTUIStartupInput } from './kimi-tui';
-export type { KimiTUIOptions } from './types';
+export { XYCodeTUI } from './xy-code-tui';
+export type { XYCodeTUIStartupInput } from './xy-code-tui';
+export type { XYCodeTUIOptions } from './types';

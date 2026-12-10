@@ -10,11 +10,11 @@ import type { SlashCommandHost } from './dispatch';
 
 export function handleImportSessionsCommand(host: SlashCommandHost): void {
   const now = Date.now();
-  const kimiHome = host.harness.homeDir;
+  const xyCodeHome = host.harness.homeDir;
   const homes = sourceHomes();
   const screen = new ImportSessionsScreenComponent({
     now,
-    scan: () => scanImportableSessions({ kimiHome, ...homes, now }),
+    scan: () => scanImportableSessions({ xyCodeHome, ...homes, now }),
     run: async (candidates, hooks) => {
       const budget = importBudget(await host.harness.getConfig().catch(() => ({})));
       const report = await importSessions(candidates, { harness: host.harness, ...budget, now, ...hooks });

@@ -45,7 +45,7 @@ function bridge(): {
     y: number;
   }) => Promise<{ opened: boolean }>;
 } | undefined {
-  return (window as typeof window & { kimiDesktop?: ReturnType<typeof bridge> }).kimiDesktop;
+  return (window as typeof window & { xyCodeDesktop?: ReturnType<typeof bridge> }).xyCodeDesktop;
 }
 
 async function popup(id: MenuId): Promise<void> {

@@ -22,7 +22,7 @@ type DeepSeekAccountClient = {
 };
 
 function client(): DeepSeekAccountClient | undefined {
-  return (window as unknown as { kimiDesktop?: { deepseekAccount?: DeepSeekAccountClient } }).kimiDesktop
+  return (window as unknown as { xyCodeDesktop?: { deepseekAccount?: DeepSeekAccountClient } }).xyCodeDesktop
     ?.deepseekAccount;
 }
 
@@ -83,8 +83,8 @@ function barTitle(time: number, cost: number): string {
 }
 
 function openTopUp(): void {
-  const bridge = (window as unknown as { kimiDesktop?: { openExternal?: (url: string) => Promise<void> } })
-    .kimiDesktop;
+  const bridge = (window as unknown as { xyCodeDesktop?: { openExternal?: (url: string) => Promise<void> } })
+    .xyCodeDesktop;
   void bridge?.openExternal?.('https://platform.deepseek.com/top_up');
 }
 
@@ -238,8 +238,8 @@ function onRangeChange(value: string): void {
 }
 
 function openHarness(): void {
-  const bridge = (window as unknown as { kimiDesktop?: { openExternal?: (url: string) => Promise<void> } })
-    .kimiDesktop;
+  const bridge = (window as unknown as { xyCodeDesktop?: { openExternal?: (url: string) => Promise<void> } })
+    .xyCodeDesktop;
   void bridge?.openExternal?.('http://127.0.0.1:3081');
 }
 </script>

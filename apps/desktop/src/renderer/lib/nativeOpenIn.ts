@@ -64,7 +64,7 @@ interface DesktopOpenInBridge {
 }
 
 function bridge(): DesktopOpenInBridge | undefined {
-  return (window as { kimiDesktop?: DesktopOpenInBridge }).kimiDesktop;
+  return (window as { xyCodeDesktop?: DesktopOpenInBridge }).xyCodeDesktop;
 }
 
 export function canOpenInNative(): boolean {

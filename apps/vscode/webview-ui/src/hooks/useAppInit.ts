@@ -122,12 +122,12 @@ export function useAppInit(): AppInitState {
         setExtensionConfig(extensionConfig);
         setWireSlashCommands(slashCommands);
 
-        const [loginStatus, kimiConfig] = await Promise.all([bridge.checkLoginStatus(), bridge.getModels()]);
+        const [loginStatus, xyCodeConfig] = await Promise.all([bridge.checkLoginStatus(), bridge.getModels()]);
         if (cancelled) {
           return;
         }
 
-        console.log("[AppInit] Login status:", loginStatus, "kimiConfig:", kimiConfig);
+        console.log("[AppInit] Login status:", loginStatus, "xyCodeConfig:", xyCodeConfig);
 
         setIsLoggedIn(loginStatus.loggedIn);
         if (loginStatus.loggedIn) {
@@ -135,10 +135,10 @@ export function useAppInit(): AppInitState {
         }
         const currentStore = useSettingsStore.getState();
         initModels(
-          catalogApplied.current ? currentStore.models : kimiConfig.models,
-          catalogApplied.current ? currentStore.defaultModel : kimiConfig.defaultModel,
-          catalogApplied.current ? currentStore.defaultThinking : kimiConfig.defaultThinking,
-          catalogApplied.current ? currentStore.defaultThinkingEffort : kimiConfig.defaultThinkingEffort,
+          catalogApplied.current ? currentStore.models : xyCodeConfig.models,
+          catalogApplied.current ? currentStore.defaultModel : xyCodeConfig.defaultModel,
+          catalogApplied.current ? currentStore.defaultThinking : xyCodeConfig.defaultThinking,
+          catalogApplied.current ? currentStore.defaultThinkingEffort : xyCodeConfig.defaultThinkingEffort,
         );
 
         const modelsCount = useSettingsStore.getState().models.length;
@@ -153,7 +153,7 @@ export function useAppInit(): AppInitState {
           return;
         }
 
-        if (requiresManagedProviderLogin(kimiConfig.models, kimiConfig.defaultModel, loginStatus.loggedIn)) {
+        if (requiresManagedProviderLogin(xyCodeConfig.models, xyCodeConfig.defaultModel, loginStatus.loggedIn)) {
           setState({ status: "not-logged-in", errorMessage: null, modelsCount });
           return;
         }

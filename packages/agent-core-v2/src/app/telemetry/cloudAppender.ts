@@ -2,8 +2,8 @@ import { randomUUID } from 'node:crypto';
 import { release } from 'node:os';
 
 import {
-  kimiRegionProfile,
-  type KimiRegionResolution,
+  xyCodeRegionProfile,
+  type XYCodeRegionResolution,
 } from '@xy-code/xy-code-oauth';
 
 import type { ServicesAccessor } from '#/_base/di/instantiation';
@@ -28,7 +28,7 @@ import { cleanTelemetryProperties } from './privacy';
 export interface CloudAppenderOptions {
   readonly storage: IFileSystemStorageService;
   readonly bootstrap: IBootstrapService;
-  readonly resolveRegion: () => KimiRegionResolution;
+  readonly resolveRegion: () => XYCodeRegionResolution;
   readonly deviceId: string;
   readonly sessionId?: string;
   readonly appName: string;
@@ -77,7 +77,7 @@ const DEFAULT_FLUSH_INTERVAL_MS = 30_000;
 export class CloudAppender implements ITelemetryAppender {
   private readonly transport: CloudTransport;
   private readonly context: CloudContext;
-  private readonly resolveRegion: () => KimiRegionResolution;
+  private readonly resolveRegion: () => XYCodeRegionResolution;
   private readonly flushThreshold: number;
   private readonly flushIntervalMs: number;
   private deviceId: string;
@@ -99,7 +99,7 @@ export class CloudAppender implements ITelemetryAppender {
       endpoint: options.endpoint,
       resolveEndpoint:
         options.endpoint === undefined
-          ? () => kimiRegionProfile(this.resolveRegion().region).telemetryEndpoint
+          ? () => xyCodeRegionProfile(this.resolveRegion().region).telemetryEndpoint
           : undefined,
       getAccessToken: options.getAccessToken,
       fetchImpl: options.fetchImpl,

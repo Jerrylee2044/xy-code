@@ -8,7 +8,7 @@ const files = {
   'packages/a/test/setup.ts': PRESET,
   'packages/b/test/setup.ts': "import { useIsolatedTestProcess } from '@xy-code/testkit/vitest/preset';\n\nuseIsolatedTestProcess({ set: { KIMI_LOG_LEVEL: 'off' } });\n",
   'packages/d/test/setup.ts': "import { useIsolatedTestProcess } from '@xy-code/testkit/vitest';\n\nuseIsolatedTestProcess();\n",
-  'packages/e/test/setup.ts': "import { useIsolatedTestProcess } from '@xy-code/testkit/vitest/preset';\nimport {\n  useKimiServices,\n} from '@xy-code/testkit/vitest';\nimport type { KapFixtures } from '@xy-code/testkit/vitest';\n\nuseIsolatedTestProcess();\nuseKimiServices();\n",
+  'packages/e/test/setup.ts': "import { useIsolatedTestProcess } from '@xy-code/testkit/vitest/preset';\nimport {\n  useXYCodeServices,\n} from '@xy-code/testkit/vitest';\nimport type { KapFixtures } from '@xy-code/testkit/vitest';\n\nuseIsolatedTestProcess();\nuseXYCodeServices();\n",
   'packages/c/test/setup.ts': "import { cleanup } from '@testing-library/react';\n",
   'packages/f/test/setup.ts': "import { useIsolatedTestProcess } from '@xy-code/testkit/vitest/preset';\nimport type { KapFixtures } from '@xy-code/testkit/vitest';\n\nuseIsolatedTestProcess();\n",
 };

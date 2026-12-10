@@ -4,10 +4,10 @@ import { anthropicProtocol, type AnthropicNativeMessage } from '#/llm/builtin/pr
 import { openAIProtocol } from '#/llm/builtin/protocol/openai/index';
 import {
   KIMI_DEFAULT_BASE_URL,
-  kimiAnthropicRequester,
+  xyCodeAnthropicRequester,
 } from '#/llm/builtin/provider/kimi/index';
-import { kimiAnthropicFiles, kimiFiles } from '#/llm/builtin/provider/kimi/files';
-import { kimiOpenAIProtocol } from '#/llm/builtin/provider/kimi/protocol';
+import { xyCodeAnthropicFiles, xyCodeFiles } from '#/llm/builtin/provider/kimi/files';
+import { xyCodeOpenAIProtocol } from '#/llm/builtin/provider/kimi/protocol';
 import {
   createAssistantMessage,
   createToolMessage,
@@ -126,9 +126,9 @@ describe('capability traits', () => {
   });
 });
 
-describe('Kimi media traits', () => {
+describe('XYCode media traits', () => {
   it('rejects a non-video mime type', async () => {
-    await expect(kimiFiles.upload(
+    await expect(xyCodeFiles.upload(
       { data: new Uint8Array([1]), kind: 'video', mimeType: 'image/png' },
       { endpoint: {}, signal: new AbortController().signal },
     )).rejects.toThrow('Expected a video mime type');
@@ -144,7 +144,7 @@ describe('Kimi media traits', () => {
         error: { message: 'video key rejected by server', code: 'invalid_api_key' },
       }, { status: 401 });
     });
-    await expect(kimiFiles.upload(
+    await expect(xyCodeFiles.upload(
       { data: new Uint8Array([1]), kind: 'video', mimeType: 'video/mp4' },
       { endpoint: { baseUrl: 'https://example.test/v1', fetch }, signal: new AbortController().signal },
     )).rejects.toMatchObject({
@@ -164,7 +164,7 @@ describe('Kimi media traits', () => {
         error: { message: 'image key rejected by server', code: 'invalid_api_key' },
       }, { status: 401 });
     });
-    await expect(kimiFiles.upload(
+    await expect(xyCodeFiles.upload(
       { data: new Uint8Array([1]), kind: 'image', mimeType: 'image/png' },
       { endpoint: { baseUrl: 'https://example.test/v1', fetch }, signal: new AbortController().signal },
     )).rejects.toMatchObject({
@@ -187,12 +187,12 @@ describe('Kimi media traits', () => {
       'https://api.example.test/v1',
       'https://api.example.test/',
     ]) {
-      await kimiAnthropicFiles.upload(
+      await xyCodeAnthropicFiles.upload(
         { data: new Uint8Array([1]), kind: 'image', mimeType: 'image/png' },
         { endpoint: { baseUrl, apiKey: 'test-key', fetch }, signal: new AbortController().signal },
       );
     }
-    await kimiFiles.upload(
+    await xyCodeFiles.upload(
       { data: new Uint8Array([1]), kind: 'image', mimeType: 'image/png' },
       {
         endpoint: { baseUrl: 'https://api.example.test', apiKey: 'test-key', fetch },
@@ -206,13 +206,13 @@ describe('Kimi media traits', () => {
       'https://api.example.test/v1/files',
       'https://api.example.test/files',
     ]);
-    expect(contentsOf(kimiAnthropicRequester).endpoint?.defaultBaseUrl).toBe(KIMI_DEFAULT_BASE_URL);
+    expect(contentsOf(xyCodeAnthropicRequester).endpoint?.defaultBaseUrl).toBe(KIMI_DEFAULT_BASE_URL);
   });
 });
 
 describe('endpoint and tool traits', () => {
   it('normalizes tool schemas for kimi', () => {
-    const request = kimiOpenAIProtocol.encode(moduleWith({
+    const request = xyCodeOpenAIProtocol.encode(moduleWith({
       profile: {
         tools: [{
           name: 'weather',

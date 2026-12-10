@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@xy-code/app-core/lib', () => ({
   isDesktop: true,
-  hasDesktopBridge: () => (globalThis as { kimiDesktop?: unknown }).kimiDesktop !== undefined,
+  hasDesktopBridge: () => (globalThis as { xyCodeDesktop?: unknown }).xyCodeDesktop !== undefined,
 }));
 
 import { FAVICON_KEYFRAMES, usePageTitle } from '../src/composables/usePageTitle';
@@ -67,7 +67,7 @@ afterEach(() => {
 describe('usePageTitle', () => {
   it('keeps the static title inside the desktop shell without touching favicon', async () => {
     vi.useFakeTimers();
-    vi.stubGlobal('kimiDesktop', {});
+    vi.stubGlobal('xyCodeDesktop', {});
     const link = document.createElement('link');
     link.rel = 'icon';
     link.setAttribute('href', '/favicon.ico');
@@ -85,7 +85,7 @@ describe('usePageTitle', () => {
 
   it('prerenders 4 frames once and steps through calm ambient keyframes with zero ongoing canvas work', async () => {
     vi.useFakeTimers();
-    vi.stubGlobal('kimiDesktop', undefined);
+    vi.stubGlobal('xyCodeDesktop', undefined);
     const { getContextSpy, toDataUrlSpy } = stubCanvas2D();
 
     const link = document.createElement('link');
@@ -136,7 +136,7 @@ describe('usePageTitle', () => {
 
   it('stretches rest intervals in hidden tabs and schedules zero timers under prefers-reduced-motion', async () => {
     vi.useFakeTimers();
-    vi.stubGlobal('kimiDesktop', undefined);
+    vi.stubGlobal('xyCodeDesktop', undefined);
     stubCanvas2D();
     Object.defineProperty(document, 'hidden', { configurable: true, value: true });
 

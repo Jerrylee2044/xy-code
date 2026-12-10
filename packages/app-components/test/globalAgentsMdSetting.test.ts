@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { IconResolverKey } from '@xy-code/app-ui';
 
 const fakes = vi.hoisted(() => ({
@@ -12,7 +12,7 @@ const fakes = vi.hoisted(() => ({
 }));
 
 vi.mock('@xy-code/app-client/client', () => ({
-  useKimiWebClient: () => ({
+  useXYCodeWebClient: () => ({
     loadServerHome: async () => '/home/.xy-code',
     readHostTextFile: fakes.readHostTextFile,
     writeHostTextFile: fakes.writeHostTextFile,
@@ -66,7 +66,7 @@ async function mountSetting() {
   document.body.append(host);
   app = createApp({ render: () => h(GlobalAgentsMdSetting) });
   app.provide(IconResolverKey, (name) => ({ render: () => h('svg', { 'data-icon': name }) }));
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.mount(host);
   await flush();
   const root = host;

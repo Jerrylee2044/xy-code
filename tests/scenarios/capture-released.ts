@@ -5,7 +5,7 @@ import { homedir } from 'node:os';
 import { basename, dirname, join, relative, sep } from 'node:path';
 import { parseArgs } from 'node:util';
 
-import { createTestHome, kimiCliEnv, kimiServiceStubs, TestProcess, TIMEOUTS, until, writeKimiConfig, type TestHome } from '@xy-code/testkit/fixtures';
+import { createTestHome, xyCodeCliEnv, xyCodeServiceStubs, TestProcess, TIMEOUTS, until, writeXYCodeConfig, type TestHome } from '@xy-code/testkit/fixtures';
 import { KapProcess } from '@xy-code/testkit/kap';
 import {
   agent,
@@ -104,9 +104,9 @@ async function runPrint(spec: string, entry: string, work: TestHome, workspace: 
     command: { entry },
     args,
     cwd: workspace,
-    env: kimiCliEnv(work, writerEnv(work)),
+    env: xyCodeCliEnv(work, writerEnv(work)),
     logDir: work.root,
-    fetchStubs: kimiServiceStubs(),
+    fetchStubs: xyCodeServiceStubs(),
   });
   const timer = setTimeout(() => void cli.forceKill(), TIMEOUTS.server);
   const exit = await cli.closed.finally(() => clearTimeout(timer));
@@ -179,7 +179,7 @@ try {
 
   await model.listen();
   scriptRichSession(model);
-  await writeKimiConfig(work.dataDir, fakeModelConfig(model, { type: 'openai' }));
+  await writeXYCodeConfig(work.dataDir, fakeModelConfig(model, { type: 'openai' }));
   const workspace = join(work.root, RELEASED_WORKSPACE);
   await mkdir(workspace);
   await mkdir(writerEnv(work).TMPDIR);

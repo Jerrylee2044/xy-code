@@ -16,10 +16,10 @@ import { formatReadyBanner, startServerForeground } from '#/cli/sub/web/run';
 import { parseServerOptions, tryResolveServerToken } from '#/cli/sub/web/shared';
 import { openUrl } from '#/utils/open-url';
 import { getDataDir } from '#/utils/paths';
-import { persistedKimiOAuthRef } from '#/utils/region';
+import { persistedXYCodeOAuthRef } from '#/utils/region';
 import { generateRemoteControlQr } from '#/utils/remote-control-qr';
 
-import { NO_ACTIVE_SESSION_MESSAGE } from '../constant/kimi-tui';
+import { NO_ACTIVE_SESSION_MESSAGE } from '../constant/xy-code-tui';
 import { darkColors } from '../theme/colors';
 import { formatErrorMessage } from '../utils/event-payload';
 import type { SlashCommandHost } from './dispatch';
@@ -54,7 +54,7 @@ export async function handleRemoteControlCommand(host: SlashCommandHost): Promis
           const dataDir = getDataDir();
           const token = tryResolveServerToken(dataDir);
           if (token === undefined) throw new Error('Unable to read the local server token.');
-          const persisted = persistedKimiOAuthRef();
+          const persisted = persistedXYCodeOAuthRef();
           let outputReady = false;
           const pendingStatuses: string[] = [];
           const onStatus = (status: RemoteControlStatus): void => {

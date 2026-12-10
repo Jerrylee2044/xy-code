@@ -1,10 +1,10 @@
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useKimiWebClient } from '@xy-code/app-client/client';
+import { useXYCodeWebClient } from '@xy-code/app-client/client';
 import { planAdminBatchToast, type SessionAdminBatchDirection } from '@xy-code/app-client/client';
 
 export function useSessionAdminBatch() {
-  const client = useKimiWebClient();
+  const client = useXYCodeWebClient();
   const { t } = useI18n();
 
   const sessionAdminBatchRunning = ref<SessionAdminBatchDirection | null>(null);

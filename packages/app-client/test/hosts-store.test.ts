@@ -2,8 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AppHost } from '@xy-code/app-core/api';
 
 import { initClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { setXYCodeClientDeps } from '../src/client/deps';
 import { hostsStore, setHostsHooks } from '../src/stores/hosts';
 import { modelsStore } from '../src/stores/models';
 
@@ -47,8 +47,8 @@ beforeEach(() => {
   remote.listModels.mockResolvedValue([]);
   remote.getConfig.mockResolvedValue({});
   remote.listProviders.mockResolvedValue([]);
-  initClientApi(createFakeKimiWebApi(api as never));
-  setKimiClientDeps({ t: (key) => key });
+  initClientApi(createFakeXYCodeWebApi(api as never));
+  setXYCodeClientDeps({ t: (key) => key });
   setHostsHooks(null);
   const store = hostsStore();
   store.applySnapshot([]);
@@ -284,7 +284,7 @@ describe('hosts store', () => {
     expect(api.listHosts).toHaveBeenCalledTimes(2);
   });
 
-  it('reads the Kimi account of a host once it is ready and forgets it when the host drops', async () => {
+  it('reads the XYCode account of a host once it is ready and forgets it when the host drops', async () => {
     remote.getAuth.mockResolvedValue(auth('authenticated'));
     const store = hostsStore();
     store.applySnapshot([host('devbox', { status: 'ready' })]);

@@ -1,33 +1,33 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { AppSession, KimiEventHandlers } from '@xy-code/app-core/api';
+import type { AppSession, XYCodeEventHandlers } from '@xy-code/app-core/api';
 import { DaemonApiError } from '@xy-code/app-core/api';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 import { browserReferenceNode, composerSchema, createComposerSnapshot, docToText } from '@xy-code/app-composer/model';
 import type { BrowserCapture } from '@xy-code/app-core/browser-reference';
 
 const clientApiMock: Record<string, unknown> = {};
 
 beforeEach(() => {
-  initClientApi(createFakeKimiWebApi(clientApiMock as never));
-  setKimiClientDeps({ t: (key) => key });
+  initClientApi(createFakeXYCodeWebApi(clientApiMock as never));
+  setXYCodeClientDeps({ t: (key) => key });
   for (const key of Object.keys(clientApiMock)) delete clientApiMock[key];
   clientApiMock.getWorkspaceTrust = vi.fn(async () => ({ trusted: true }));
 });
 
 afterEach(() => {
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
 });
 
 type Facade = Awaited<ReturnType<typeof freshFacade>>;
 
-let eventHandlers: KimiEventHandlers | undefined;
+let eventHandlers: XYCodeEventHandlers | undefined;
 
 function stubEventConnection(): void {
   eventHandlers = undefined;
-  clientApiMock.connectEvents = vi.fn((handlers: KimiEventHandlers) => {
+  clientApiMock.connectEvents = vi.fn((handlers: XYCodeEventHandlers) => {
     eventHandlers = handlers;
     return {
       subscribeConversation: vi.fn(),
@@ -53,14 +53,14 @@ async function freshFacade() {
   vi.stubGlobal('WebSocket', class {});
   vi.resetModules();
   const { initClientApi: initFreshClientApi } = await import('../src/client/api');
-  initFreshClientApi(createFakeKimiWebApi(clientApiMock as never));
-  const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
+  initFreshClientApi(createFakeXYCodeWebApi(clientApiMock as never));
+  const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
   const { authStore } = await import('../src/stores/auth');
   const { modelsStore } = await import('../src/stores/models');
   const { sessionsStore } = await import('../src/stores/sessions');
   const { DaemonApiError, DaemonNetworkError } = await import('@xy-code/app-core/api');
   return {
-    client: useKimiWebClient(),
+    client: useXYCodeWebClient(),
     auth: authStore(),
     models: modelsStore(),
     sessions: sessionsStore(),
@@ -481,7 +481,7 @@ describe('ensureChatReady — the §2.3 decision flow', () => {
     clientApiMock.listModels = vi.fn(async () => []);
     clientApiMock.getConfig = vi.fn(async () => ({ providers: {}, defaultModel: 'openai/gpt-4o' }));
     clientApiMock.refreshOAuthProviderModels = vi.fn(async () => ({
-      changed: [{ providerId: 'managed:xy-code', providerName: 'Kimi', added: 1, removed: 0 }],
+      changed: [{ providerId: 'managed:xy-code', providerName: 'XYCode', added: 1, removed: 0 }],
       unchanged: [],
       failed: [],
     }));
@@ -511,7 +511,7 @@ describe('ensureChatReady — the §2.3 decision flow', () => {
       userInfo: { userId: 'u', nickname: 'n', status: 'active', region: 'global', userLevel: 30, userLevelName: 'Vivace', domain: 1, domainName: 'd' },
     }));
     clientApiMock.refreshOAuthProviderModels = vi.fn(async () => ({
-      changed: [{ providerId: 'managed:xy-code', providerName: 'Kimi', added: 1, removed: 0 }],
+      changed: [{ providerId: 'managed:xy-code', providerName: 'XYCode', added: 1, removed: 0 }],
       unchanged: [],
       failed: [],
     }));
@@ -628,10 +628,10 @@ describe('model picker default persistence', () => {
   }
 
   it.each([
-    ['the model default for an effort above the default of a Kimi subscription model', SUBSCRIPTION_MODEL, 'max', { enabled: true, effort: 'high' }],
-    ['the model default when the default effort of a Kimi subscription model is picked', SUBSCRIPTION_MODEL, 'high', { enabled: true, effort: 'high' }],
-    ['an effort below the default of a Kimi subscription model as picked', SUBSCRIPTION_MODEL, 'low', { enabled: true, effort: 'low' }],
-    ['thinking off for a Kimi subscription model as picked', SUBSCRIPTION_MODEL, 'off', { enabled: false }],
+    ['the model default for an effort above the default of a XYCode subscription model', SUBSCRIPTION_MODEL, 'max', { enabled: true, effort: 'high' }],
+    ['the model default when the default effort of a XYCode subscription model is picked', SUBSCRIPTION_MODEL, 'high', { enabled: true, effort: 'high' }],
+    ['an effort below the default of a XYCode subscription model as picked', SUBSCRIPTION_MODEL, 'low', { enabled: true, effort: 'low' }],
+    ['thinking off for a XYCode subscription model as picked', SUBSCRIPTION_MODEL, 'off', { enabled: false }],
     ['an effort above the default of another provider model as picked', OTHER_MODEL, 'max', { enabled: true, effort: 'max' }],
   ])('saves %s together with the model', async (_label, model, level, thinking) => {
     const { client } = await localFacade();

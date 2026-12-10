@@ -2,36 +2,36 @@ import { resolveConfigPath } from '@xy-code/agent-core-v2';
 import { z } from 'zod';
 
 import { parseConfigString } from '#/config/index';
-import { ErrorCodes, KimiError } from '#/errors';
+import { ErrorCodes, XYCodeError } from '#/errors';
 
-export type KimiConfigValidationPathSegment = string | number;
+export type XYCodeConfigValidationPathSegment = string | number;
 
-export interface KimiConfigValidationIssue {
-  readonly path: readonly KimiConfigValidationPathSegment[];
+export interface XYCodeConfigValidationIssue {
+  readonly path: readonly XYCodeConfigValidationPathSegment[];
   readonly message: string;
 }
 
-export interface ResolveKimiConfigPathInput {
+export interface ResolveXYCodeConfigPathInput {
   readonly homeDir?: string | undefined;
   readonly configPath?: string | undefined;
 }
 
-export interface ValidateKimiConfigTomlInput {
+export interface ValidateXYCodeConfigTomlInput {
   readonly text: string;
   readonly filePath?: string | undefined;
 }
 
-export interface KimiConfigRpc {
-  resolveConfigPath(input?: ResolveKimiConfigPathInput): Promise<string>;
-  validateConfigToml(input: ValidateKimiConfigTomlInput): Promise<void>;
+export interface XYCodeConfigRpc {
+  resolveConfigPath(input?: ResolveXYCodeConfigPathInput): Promise<string>;
+  validateConfigToml(input: ValidateXYCodeConfigTomlInput): Promise<void>;
 }
 
-export class KimiConfigRpcClient implements KimiConfigRpc {
-  async resolveConfigPath(input: ResolveKimiConfigPathInput = {}): Promise<string> {
+export class XYCodeConfigRpcClient implements XYCodeConfigRpc {
+  async resolveConfigPath(input: ResolveXYCodeConfigPathInput = {}): Promise<string> {
     return resolveConfigPath(input);
   }
 
-  async validateConfigToml(input: ValidateKimiConfigTomlInput): Promise<void> {
+  async validateConfigToml(input: ValidateXYCodeConfigTomlInput): Promise<void> {
     try {
       parseConfigString(input.text, input.filePath);
     } catch (error) {
@@ -44,28 +44,28 @@ export class KimiConfigRpcClient implements KimiConfigRpc {
   }
 }
 
-export function createKimiConfigRpc(): KimiConfigRpc {
-  return new KimiConfigRpcClient();
+export function createXYCodeConfigRpc(): XYCodeConfigRpc {
+  return new XYCodeConfigRpcClient();
 }
 
 function toConfigValidationError(
   error: unknown,
-  validationIssues: readonly KimiConfigValidationIssue[],
-): KimiError {
+  validationIssues: readonly XYCodeConfigValidationIssue[],
+): XYCodeError {
   const details =
-    error instanceof KimiError && error.details !== undefined
+    error instanceof XYCodeError && error.details !== undefined
       ? { ...error.details, validationIssues }
       : { validationIssues };
 
-  if (error instanceof KimiError) {
-    return new KimiError(error.code, error.message, { details });
+  if (error instanceof XYCodeError) {
+    return new XYCodeError(error.code, error.message, { details });
   }
 
   const message = error instanceof Error ? error.message : String(error);
-  return new KimiError(ErrorCodes.CONFIG_INVALID, message, { details });
+  return new XYCodeError(ErrorCodes.CONFIG_INVALID, message, { details });
 }
 
-function extractValidationIssues(error: unknown): readonly KimiConfigValidationIssue[] | undefined {
+function extractValidationIssues(error: unknown): readonly XYCodeConfigValidationIssue[] | undefined {
   const zodError = findZodError(error);
   if (zodError === undefined) return undefined;
   return zodError.issues.map((issue) => ({

@@ -1,7 +1,7 @@
 export default {
   new: { desc: 'Create a new session' },
   clear: { desc: 'Clear and start a new session' },
-  login: { desc: 'Sign in to Kimi in the browser' },
+  login: { desc: 'Sign in to XYCode in the browser' },
   plan: { desc: 'Toggle plan mode on/off' },
   swarm: { desc: 'Toggle swarm mode; /swarm <task> runs a task in swarm' },
   tower: { desc: 'Toggle tower mode; /tower <base-branch> turns it on with a base branch' },

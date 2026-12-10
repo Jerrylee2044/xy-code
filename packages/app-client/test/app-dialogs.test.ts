@@ -1,5 +1,5 @@
 import { beforeEach, expect, it, vi } from 'vitest';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
 import { nextTick, ref } from 'vue';
 import { openAgentSettings, useAppDialogs } from '../src/composables/useAppDialogs';
 import { useWorkspaceFolderPicker } from '../src/composables/useWorkspaceFolderPicker';
@@ -25,7 +25,7 @@ const client = vi.hoisted(() => ({
   selectSession: vi.fn(),
 }));
 
-vi.mock('../src/client', () => ({ useKimiWebClient: () => client }));
+vi.mock('../src/client', () => ({ useXYCodeWebClient: () => client }));
 vi.mock('../src/composables/useIsMobile', () => ({ useIsMobile: () => ref(false) }));
 
 beforeEach(() => {
@@ -220,7 +220,7 @@ async function dialogsOnFreshServer(serverValues: Record<string, unknown>) {
   lib.uiPreferences.bind('http://127.0.0.1:58627');
   onboardedSource.read = () => lib.loadOnboarded();
   const clientApi = await import('../src/client/api');
-  clientApi.initClientApi(createFakeKimiWebApi({ getUiPreferences: async () => ({ revision: 3, values: serverValues }) } as never));
+  clientApi.initClientApi(createFakeXYCodeWebApi({ getUiPreferences: async () => ({ revision: 3, values: serverValues }) } as never));
   const { useAppDialogs: freshAppDialogs } = await import('../src/composables/useAppDialogs');
   const { uiPreferencesStore } = await import('../src/stores/uiPreferences');
   return { dialogs: freshAppDialogs(), sync: () => uiPreferencesStore().refresh(), done: () => clientApi.resetClientApi() };

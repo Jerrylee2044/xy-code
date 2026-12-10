@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, ref, type App } from 'vue';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { HistoryStateKey, PinScrollKey } from '@xy-code/app-core/contracts';
 import Markdown from './Markdown.vue';
 
@@ -32,7 +32,7 @@ afterEach(() => {
 function mount(render: () => ReturnType<typeof h>, state?: Map<string, unknown>, pin?: (el: HTMLElement, ms?: number) => void): void {
   app?.unmount();
   app = createApp({ render });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   if (state) app.provide(HistoryStateKey, state);
   if (pin) app.provide(PinScrollKey, pin);
   app.mount(host);

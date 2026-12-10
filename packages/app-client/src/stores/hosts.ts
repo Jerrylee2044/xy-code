@@ -1,7 +1,7 @@
 import { getClientApi, getDeviceApi } from '../client/api';
 import { computed, ref, shallowReactive } from 'vue';
 import { defineStore } from 'pinia';
-import type { AppHost, AppHostDefinition, AppHostTestResult, AppProviderCopyResult, AppSshConfigHosts, KimiWebApi, OAuthLoginStartResult, OAuthRegion } from '@xy-code/app-core/api';
+import type { AppHost, AppHostDefinition, AppHostTestResult, AppProviderCopyResult, AppSshConfigHosts, XYCodeWebApi, OAuthLoginStartResult, OAuthRegion } from '@xy-code/app-core/api';
 import { hostDisplayName, hostDisplayState, isHostBlocked, logWarn, type HostDisplayState } from '@xy-code/app-core/lib';
 import { modelsStore } from './models';
 import { clientPinia } from './pinia';
@@ -193,7 +193,7 @@ export const useHostsStore = defineStore('kimi.hosts', () => {
       }
       setAccount(hostId, { status: 'signedIn', modelsReady: auth.modelsReady });
     } catch (err) {
-      logWarn('[xy-code] loading the Kimi account of SSH host failed', hostId, err);
+      logWarn('[xy-code] loading the XYCode account of SSH host failed', hostId, err);
     }
   }
 
@@ -213,7 +213,7 @@ export const useHostsStore = defineStore('kimi.hosts', () => {
     loginHostId.value = null;
   }
 
-  function requireLoginApi(): KimiWebApi {
+  function requireLoginApi(): XYCodeWebApi {
     if (loginHostId.value === null) throw new Error('No SSH host is signing in');
     return getDeviceApi(loginHostId.value);
   }
@@ -222,7 +222,7 @@ export const useHostsStore = defineStore('kimi.hosts', () => {
     return requireLoginApi().startOAuthLogin(region);
   }
 
-  async function pollLogin(): ReturnType<KimiWebApi['pollOAuthLogin']> {
+  async function pollLogin(): ReturnType<XYCodeWebApi['pollOAuthLogin']> {
     return requireLoginApi().pollOAuthLogin();
   }
 

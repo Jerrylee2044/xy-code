@@ -31,7 +31,7 @@ import { BtwPanelComponent } from '#/tui/components/panes/btw-panel';
 import { CHROME_GUTTER } from '#/tui/constant/rendering';
 import { ENABLE_TERMINAL_FOCUS_REPORTING } from '#/tui/constant/terminal';
 import { TRANSCRIPT_GROUPING_TIP } from '#/tui/constant/tips';
-import { createTUIState, KimiTUI, type KimiTUIOptions, type KimiTUIStartupInput } from '#/tui/kimi-tui';
+import { createTUIState, XYCodeTUI, type XYCodeTUIOptions, type XYCodeTUIStartupInput } from '#/tui/xy-code-tui';
 import { ApprovalPanelComponent } from '#/tui/components/dialogs/approval-panel';
 import { ChoicePickerComponent } from '#/tui/components/dialogs/choice-picker';
 import { GoalStartPermissionPromptComponent } from '#/tui/components/dialogs/goal-start-permission-prompt';
@@ -111,7 +111,7 @@ async function mountFullscreen(height = HEIGHT): Promise<{
   state: ReturnType<typeof createTUIState>;
   vt: VirtualTerminal;
 }> {
-  const opts: KimiTUIOptions = {
+  const opts: XYCodeTUIOptions = {
     initialAppState: { ...fakeInitialAppState(), tuiMode: 'fullscreen' },
     startup: { continueLast: false, yolo: false, auto: false, plan: false },
   };
@@ -139,10 +139,10 @@ function editorReplacementHost(state: ReturnType<typeof createTUIState>): SlashC
     modelMigration: { retry: () => {} },
     tuiModePrompt: { retry: () => {} },
     mountEditorReplacement(panel: Component & Focusable) {
-      KimiTUI.prototype.mountEditorReplacement.call(host, panel);
+      XYCodeTUI.prototype.mountEditorReplacement.call(host, panel);
     },
     restoreEditor() {
-      KimiTUI.prototype.restoreEditor.call(host);
+      XYCodeTUI.prototype.restoreEditor.call(host);
     },
   } as unknown as SlashCommandHost;
   return host;
@@ -154,8 +154,8 @@ function updateQueueDisplay(state: ReturnType<typeof createTUIState>): void {
     deferUserMessages: false,
     isSteeringQueuedMessages: () => false,
     promptPredictionController: {},
-  } as unknown as KimiTUI;
-  KimiTUI.prototype.updateQueueDisplay.call(host);
+  } as unknown as XYCodeTUI;
+  XYCodeTUI.prototype.updateQueueDisplay.call(host);
 }
 
 function pendingApproval(): NonNullable<ReturnType<typeof createTUIState>['livePane']['pendingApproval']> {
@@ -220,8 +220,8 @@ interface ActivityDockDriver {
   beginSessionRequest(): void;
 }
 
-function mountFullscreenKimiTui(): { driver: ActivityDockDriver; vt: VirtualTerminal } {
-  const input: KimiTUIStartupInput = {
+function mountFullscreenXYCodeTui(): { driver: ActivityDockDriver; vt: VirtualTerminal } {
+  const input: XYCodeTUIStartupInput = {
     cliOptions: {
       session: undefined,
       continue: false,
@@ -248,7 +248,7 @@ function mountFullscreenKimiTui(): { driver: ActivityDockDriver; vt: VirtualTerm
     version: '0.0.0-test',
     workDir: '/tmp/kimi-test',
   };
-  const driver = new KimiTUI(
+  const driver = new XYCodeTUI(
     { onConfigSectionChanged: () => () => {}, onConfigDiagnosticsChanged: () => () => {} } as never,
     input,
   ) as unknown as ActivityDockDriver;
@@ -718,7 +718,7 @@ describe('fullscreen layout', () => {
   });
 
   it('keeps the editor on the same row from idle through a working turn to its summary', async () => {
-    const { driver, vt } = mountFullscreenKimiTui();
+    const { driver, vt } = mountFullscreenXYCodeTui();
     const emit = (event: Record<string, unknown>): void => {
       driver.sessionEventHandler.handleEvent(
         { agentId: 'main', sessionId: 'ses-1', turnId: 1, ...event },
@@ -1401,13 +1401,13 @@ describe('fullscreen layout', () => {
       track: vi.fn(),
       sendNormalUserInput: vi.fn(),
       mountEditorReplacement(panel: Component & Focusable, onDisplaced?: () => void) {
-        KimiTUI.prototype.mountEditorReplacement.call(host, panel, onDisplaced);
+        XYCodeTUI.prototype.mountEditorReplacement.call(host, panel, onDisplaced);
       },
       restoreEditor() {
-        KimiTUI.prototype.restoreEditor.call(host);
+        XYCodeTUI.prototype.restoreEditor.call(host);
       },
       restoreInputText() {
-        KimiTUI.prototype.restoreEditor.call(host);
+        XYCodeTUI.prototype.restoreEditor.call(host);
       },
     } as unknown as SlashCommandHost;
     await handleGoalCommand(host, 'Ship feature X');
@@ -1581,8 +1581,8 @@ describe('fullscreen layout', () => {
       surveyController: { notifyDisplaced: () => {} },
       promptPredictionController: {},
       disposeEditorReplacement() {},
-    } as unknown as KimiTUI;
-    KimiTUI.prototype.mountEditorReplacement.call(host, picker);
+    } as unknown as XYCodeTUI;
+    XYCodeTUI.prototype.mountEditorReplacement.call(host, picker);
     await vt.waitForRender();
 
     vi.setSystemTime(10_300);
@@ -1652,7 +1652,7 @@ describe('fullscreen layout', () => {
       disposeEditorReplacement() {},
       modelMigration: { retry: () => {} },
       tuiModePrompt: { retry: () => {} },
-    } as unknown as KimiTUI;
+    } as unknown as XYCodeTUI;
     const notifications = new NotifyController(state);
     notifications.setEnabled(true);
     state.notifyPanel.upsert({ id: 'n1', agentId: 'main', time: 0, title: 'Running the tests', text: 'main body' });
@@ -1674,7 +1674,7 @@ describe('fullscreen layout', () => {
     });
     state.livePane.pendingApproval = pending;
     notifications.setPrompt(true);
-    KimiTUI.prototype.mountEditorReplacement.call(host, panel);
+    XYCodeTUI.prototype.mountEditorReplacement.call(host, panel);
     await vt.waitForRender();
 
     let rows = screenRows(vt);
@@ -1784,8 +1784,8 @@ describe('fullscreen layout', () => {
       surveyController: { notifyDisplaced: () => {} },
       promptPredictionController: {},
       disposeEditorReplacement() {},
-    } as unknown as KimiTUI;
-    KimiTUI.prototype.mountEditorReplacement.call(host, selector);
+    } as unknown as XYCodeTUI;
+    XYCodeTUI.prototype.mountEditorReplacement.call(host, selector);
     await vt.waitForRender();
 
     vi.setSystemTime(10_500);
@@ -1823,15 +1823,15 @@ describe('fullscreen layout', () => {
 });
 
 describe('runtime TUI mode switching', () => {
-  function mountKimiTui(
+  function mountXYCodeTui(
     initialMode: 'regular' | 'fullscreen',
     options: { copyOnSelect?: boolean; height?: number; wheelScrollLines?: WheelScrollLines } = {},
   ): {
-    tui: KimiTUI;
+    tui: XYCodeTUI;
     vt: VirtualTerminal;
     setProgress: ReturnType<typeof vi.spyOn>;
   } {
-    const input: KimiTUIStartupInput = {
+    const input: XYCodeTUIStartupInput = {
       cliOptions: {
         session: undefined,
         continue: false,
@@ -1860,7 +1860,7 @@ describe('runtime TUI mode switching', () => {
       version: '0.0.0-test',
       workDir: '/tmp/kimi-test',
     };
-    const tui = new KimiTUI(
+    const tui = new XYCodeTUI(
       { onConfigSectionChanged: () => () => {}, onConfigDiagnosticsChanged: () => () => {}, track: () => {} } as never,
       input,
     );
@@ -1877,7 +1877,7 @@ describe('runtime TUI mode switching', () => {
     return { tui, vt, setProgress };
   }
 
-  function footerEverShowsGroupingTip(tui: KimiTUI): boolean {
+  function footerEverShowsGroupingTip(tui: XYCodeTUI): boolean {
     vi.useFakeTimers({ toFake: ['Date'] });
     try {
       for (let tick = 0; tick < 60; tick++) {
@@ -1897,7 +1897,7 @@ describe('runtime TUI mode switching', () => {
       setExperimentalFeatures([]);
     });
 
-    const { tui, vt } = mountKimiTui('regular');
+    const { tui, vt } = mountXYCodeTui('regular');
     const stableUi = tui.state.ui;
     const stableQueueContainer = tui.state.queueContainer;
     const stableNotifyContainer = tui.state.notifyPanelContainer;
@@ -2017,7 +2017,7 @@ describe('runtime TUI mode switching', () => {
 
   it('activates EditorKeyboardController selection copy after cold-starting in regular and switching to fullscreen', async () => {
     clipboardText.copyTextToClipboard.mockResolvedValueOnce('native');
-    const { tui, vt } = mountKimiTui('regular', { copyOnSelect: false });
+    const { tui, vt } = mountXYCodeTui('regular', { copyOnSelect: false });
     tui.state.transcriptContainer.addChild(new Text('selectable phrase', 0, 0));
     await vt.waitForRender();
 
@@ -2044,7 +2044,7 @@ describe('runtime TUI mode switching', () => {
   });
 
   it('re-enables DECSET 1004 after fullscreen -> regular while preserving listener order (ClipboardImageHint before TerminalFocus)', async () => {
-    const { tui, vt } = mountKimiTui('fullscreen');
+    const { tui, vt } = mountXYCodeTui('fullscreen');
     const internal = tui as unknown as {
       terminalFocusTrackingDispose: (() => void) | undefined;
     };
@@ -2090,7 +2090,7 @@ describe('runtime TUI mode switching', () => {
   });
 
   it('restores active OSC 9;4 terminal progress after switching mode while busy', async () => {
-    const { tui, vt, setProgress } = mountKimiTui('regular');
+    const { tui, vt, setProgress } = mountXYCodeTui('regular');
     tui.state.terminalState.supportsProgress = true;
     tui.state.livePane.mode = 'waiting';
     tui.state.appState.streamingPhase = 'waiting';
@@ -2109,7 +2109,7 @@ describe('runtime TUI mode switching', () => {
   });
 
   it('blocks switching during screen takeover, editor replacement, or active dialog without mutating layout', async () => {
-    const { tui, vt } = mountKimiTui('regular');
+    const { tui, vt } = mountXYCodeTui('regular');
     await vt.waitForRender();
 
     const viewer = new Text('screen takeover viewer', 0, 0);
@@ -2152,7 +2152,7 @@ describe('runtime TUI mode switching', () => {
     vi.stubEnv('TERMUX_VERSION', '');
     vi.stubEnv('TMUX', '');
 
-    const { tui, vt } = mountKimiTui('regular', { height: 12 });
+    const { tui, vt } = mountXYCodeTui('regular', { height: 12 });
     const host = tui as unknown as SlashCommandHost;
     for (let index = 1; index <= 18; index++) {
       const label = `RELOAD_ROW_${String(index).padStart(2, '0')}`;
@@ -2184,7 +2184,7 @@ describe('runtime TUI mode switching', () => {
   });
 
   it('refreshes /find autocomplete, wheelScrollLines, and active BtwPanelComponent across live mode switches', async () => {
-    const { tui, vt } = mountKimiTui('regular', { height: 18, wheelScrollLines: 4 });
+    const { tui, vt } = mountXYCodeTui('regular', { height: 18, wheelScrollLines: 4 });
     tui.refreshSlashCommandAutocomplete();
     const stableBtwContainer = tui.state.btwPanelContainer;
     tui.state.transcriptContainer.addChild(

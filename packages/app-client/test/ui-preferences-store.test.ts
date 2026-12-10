@@ -9,7 +9,7 @@ import {
   uiPreferences,
 } from '@xy-code/app-core/lib';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
 import { sessionsStore } from '../src/stores/sessions';
 import { uiPreferencesStore } from '../src/stores/uiPreferences';
 
@@ -44,7 +44,7 @@ function fakeServer(initial: Record<string, unknown> = {}) {
       return { revision: state.revision, changed };
     }),
   };
-  initClientApi(createFakeKimiWebApi(api as never));
+  initClientApi(createFakeXYCodeWebApi(api as never));
   return { api, state };
 }
 

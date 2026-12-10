@@ -49,14 +49,14 @@ function rawIconPlugin(icons: Plugin): Plugin {
   };
 }
 
-export interface KimiRendererViteOptions {
+export interface XYCodeRendererViteOptions {
   readonly root: string;
   readonly iconsDir: string;
   readonly defines?: Record<string, string>;
   readonly target?: string;
 }
 
-export function kimiRendererViteConfig(opts: KimiRendererViteOptions): UserConfig {
+export function xyCodeRendererViteConfig(opts: XYCodeRendererViteOptions): UserConfig {
   const { root, iconsDir, defines, target = 'es2022' } = opts;
   const iconPlugins = [
     Icons({

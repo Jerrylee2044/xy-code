@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { UNDO_LIMIT_STATUS_TURN_ID } from '#/tui/constant/kimi-tui';
+import { UNDO_LIMIT_STATUS_TURN_ID } from '#/tui/constant/xy-code-tui';
 import {
   hasResumableTranscriptContent,
   ProgramResumeController,

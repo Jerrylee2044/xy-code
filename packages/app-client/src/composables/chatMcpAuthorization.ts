@@ -12,7 +12,7 @@ export function chatMcpOpenBlocked(waitId: string): boolean {
 }
 
 export function hasChatMcpDesktopOpener(): boolean {
-  return typeof window !== 'undefined' && typeof (window as { kimiDesktop?: { openExternal?: unknown } }).kimiDesktop?.openExternal === 'function';
+  return typeof window !== 'undefined' && typeof (window as { xyCodeDesktop?: { openExternal?: unknown } }).xyCodeDesktop?.openExternal === 'function';
 }
 
 export async function openChatMcpAuthorization(request: McpAuthRequest): Promise<void> {

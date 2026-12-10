@@ -76,8 +76,8 @@ const quoteBridge = useTerminalSelectionQuote({
 });
 
 function setTerminalMenuFocus(focused: boolean): void {
-  const bridge = (window as { kimiDesktop?: { setTerminalMenuFocus?: (flag: boolean) => void } })
-    .kimiDesktop;
+  const bridge = (window as { xyCodeDesktop?: { setTerminalMenuFocus?: (flag: boolean) => void } })
+    .xyCodeDesktop;
   if (typeof bridge?.setTerminalMenuFocus !== 'function') return;
   if (menuFocusSetByUs === focused) return;
   menuFocusSetByUs = focused;

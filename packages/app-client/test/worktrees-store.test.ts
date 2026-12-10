@@ -4,8 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AppWorktree, RemoveWorktreeResult, WorktreeList } from '@xy-code/app-core/api';
 import { STORAGE_KEYS, WORKTREE_DISK_REMINDER_STEP_BYTES as GB } from '@xy-code/app-core/lib';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 import {
   WORKTREE_SIZE_BACKFILL_DELAY_MS,
   WORKTREE_SIZE_BACKFILL_MAX_ATTEMPTS,
@@ -50,13 +50,13 @@ beforeEach(() => {
   for (const mock of Object.values(api)) mock.mockReset();
   api.listWorktrees.mockResolvedValue(list([item('a'), item('b'), item('c')], 3 * GB));
   api.removeWorktree.mockResolvedValue({ removed: true, branchDeleted: false });
-  initClientApi(createFakeKimiWebApi(api as never));
-  setKimiClientDeps({ t: (key) => key });
+  initClientApi(createFakeXYCodeWebApi(api as never));
+  setXYCodeClientDeps({ t: (key) => key });
 });
 
 afterEach(() => {
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
   vi.useRealTimers();
 });
 

@@ -2,13 +2,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type {
   AppSession,
-  KimiEventConnection,
-  KimiEventHandlers,
-  KimiWebApi,
+  XYCodeEventConnection,
+  XYCodeEventHandlers,
+  XYCodeWebApi,
 } from '@xy-code/app-core/api';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 
 function listedOf(s: AppSession): AppSession {
   return { ...s, lastPrompt: s.lastPrompt ?? 'prompt' };
@@ -17,13 +17,13 @@ function listedOf(s: AppSession): AppSession {
 const clientApiMock: Record<string, unknown> = {};
 
 beforeEach(() => {
-  initClientApi(createFakeKimiWebApi(clientApiMock as never));
-  setKimiClientDeps({ t: (key) => key });
+  initClientApi(createFakeXYCodeWebApi(clientApiMock as never));
+  setXYCodeClientDeps({ t: (key) => key });
 });
 
 afterEach(() => {
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
 });
 
 const sessionId = 'session-1';
@@ -51,19 +51,19 @@ const session: AppSession = {
   workspaceId: 'workspace-1',
 };
 
-describe('useKimiWebClient (applyEvent slice isolation)', () => {
+describe('useXYCodeWebClient (applyEvent slice isolation)', () => {
   it('an event that changes no session leaves sidebar computeds untouched', async () => {
     vi.stubGlobal('WebSocket', class {});
 
-    let handlers: KimiEventHandlers | undefined;
-    const connection: KimiEventConnection = {
+    let handlers: XYCodeEventHandlers | undefined;
+    const connection: XYCodeEventConnection = {
       subscribeConversation: vi.fn(),
       unsubscribeConversation: vi.fn(),
       health: () => ({ connected: true, open: true, stale: false }),
       reconnect: vi.fn(),
       close: vi.fn(),
     };
-    const api: Partial<KimiWebApi> = {
+    const api: Partial<XYCodeWebApi> = {
       getAuth: vi.fn(async () => ({ modelsReady: true, providersCount: 1, managedProvider: null })),
       getHealth: vi.fn(async () => ({ status: 'ok', uptimeSec: 1 })),
       getMeta: vi.fn(async () => ({
@@ -119,8 +119,8 @@ describe('useKimiWebClient (applyEvent slice isolation)', () => {
     Object.assign(clientApiMock, api);
 
     try {
-      const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
-      const client = useKimiWebClient();
+      const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
+      const client = useXYCodeWebClient();
       await client.load();
       expect(handlers).toBeDefined();
       await new Promise((resolve) => setTimeout(resolve, 120));
@@ -155,17 +155,17 @@ describe('useKimiWebClient (applyEvent slice isolation)', () => {
     vi.stubGlobal('WebSocket', class {});
     vi.resetModules();
     const { initClientApi: initFreshClientApi } = await import('../src/client/api');
-    initFreshClientApi(createFakeKimiWebApi(clientApiMock as never));
+    initFreshClientApi(createFakeXYCodeWebApi(clientApiMock as never));
 
-    let handlers: KimiEventHandlers | undefined;
-    const connection: KimiEventConnection = {
+    let handlers: XYCodeEventHandlers | undefined;
+    const connection: XYCodeEventConnection = {
       subscribeConversation: vi.fn(),
       unsubscribeConversation: vi.fn(),
       health: () => ({ connected: true, open: true, stale: false }),
       reconnect: vi.fn(),
       close: vi.fn(),
     };
-    const api: Partial<KimiWebApi> = {
+    const api: Partial<XYCodeWebApi> = {
       getAuth: vi.fn(async () => ({ modelsReady: true, providersCount: 1, managedProvider: null })),
       getHealth: vi.fn(async () => ({ status: 'ok', uptimeSec: 1 })),
       getMeta: vi.fn(async () => ({
@@ -222,8 +222,8 @@ describe('useKimiWebClient (applyEvent slice isolation)', () => {
     Object.assign(clientApiMock, api);
 
     try {
-      const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
-      const client = useKimiWebClient();
+      const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
+      const client = useXYCodeWebClient();
       await client.load();
       expect(handlers).toBeDefined();
       await new Promise((resolve) => setTimeout(resolve, 120));

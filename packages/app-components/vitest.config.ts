@@ -1,8 +1,8 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
-import { kimiRendererViteConfig } from '@xy-code/vite-preset';
+import { xyCodeRendererViteConfig } from '@xy-code/vite-preset';
 
-const preset = kimiRendererViteConfig({
+const preset = xyCodeRendererViteConfig({
   root: fileURLToPath(new URL('.', import.meta.url)),
   iconsDir: fileURLToPath(
     new URL('./src/icons/kimi', import.meta.resolve('@xy-code/app-ui/package.json')),

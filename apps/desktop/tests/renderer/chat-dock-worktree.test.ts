@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, ref, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { IconResolverKey } from '@xy-code/app-ui';
 import type { AppSessionWorktree } from '@xy-code/app-core/api';
 
@@ -17,7 +17,7 @@ vi.mock('@xy-code/app-client/client', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@xy-code/app-client/client')>();
   return {
     ...actual,
-    useKimiWebClient: () => ({
+    useXYCodeWebClient: () => ({
       goal: ref(null),
       planMode: ref(false),
       planArmed: ref(false),
@@ -77,7 +77,7 @@ async function mountDock(): Promise<void> {
         todos: [],
       }),
   });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.provide(IconResolverKey, (name: string) => ({ render: () => h('svg', { 'data-icon': name }) }));
   app.provide(panelApiKey, undefined);
   app.mount(host);

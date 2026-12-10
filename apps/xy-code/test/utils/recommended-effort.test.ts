@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { KimiConfig, KimiConfigPatch, ModelAlias } from '@xy-code/xy-code-sdk';
+import type { XYCodeConfig, XYCodeConfigPatch, ModelAlias } from '@xy-code/xy-code-sdk';
 
 import { applyRecommendedEffort } from '#/utils/recommended-effort';
 import type { RecommendedEffortConfig } from '#/utils/recommended-effort-config';
@@ -26,7 +26,7 @@ function makeModelEntry(overrides: Partial<ModelAlias> = {}): ModelAlias {
   };
 }
 
-function makeConfig(overrides: Partial<KimiConfig> = {}): KimiConfig {
+function makeConfig(overrides: Partial<XYCodeConfig> = {}): XYCodeConfig {
   return {
     providers: {
       'managed:xy-code': { type: 'kimi', baseUrl: OFFICIAL_COM },
@@ -39,11 +39,11 @@ function makeConfig(overrides: Partial<KimiConfig> = {}): KimiConfig {
 }
 
 function makeHarness(
-  config: KimiConfig,
+  config: XYCodeConfig,
   cloud: RecommendedEffortConfig | undefined,
   stateFile: string,
 ) {
-  const setConfig = vi.fn(async (_patch: KimiConfigPatch) => ({}) as KimiConfig);
+  const setConfig = vi.fn(async (_patch: XYCodeConfigPatch) => ({}) as XYCodeConfig);
   const track = vi.fn();
   const fetchConfig = vi.fn(async () => cloud);
   const getConfig = vi.fn(async () => config);

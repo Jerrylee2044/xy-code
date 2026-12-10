@@ -36,7 +36,7 @@ import {
   parseAgentFileText,
   resolveAgentPath,
   resolveAgentTaskConfig,
-  resolveKimiHome,
+  resolveXYCodeHome,
   resolvePrintBackgroundMode,
   setClampedTimeout,
   subscribeLegacyTurnEvents,
@@ -50,7 +50,7 @@ import {
   type ServicesAccessor,
 } from '@xy-code/agent-core-v2';
 import {
-  createKimiDeviceId,
+  createXYCodeDeviceId,
   XY_CODE_PROVIDER_NAME,
 } from '@xy-code/xy-code-oauth';
 import { SDKRpcClientV2, type CreatedWorktree, type WorkspaceTrustMcpServerInfo } from '@xy-code/xy-code-sdk';
@@ -80,7 +80,7 @@ import {
   PROMPT_CLEANUP_TIMEOUT_MS,
 } from '#/constant/app';
 import { WORKTREE_LISTED_FILES, WORKTREE_SHORT_SHA_LENGTH } from '#/constant/worktree';
-import { currentKimiProfile, currentKimiRegionResolution } from '#/utils/region';
+import { currentXYCodeProfile, currentXYCodeRegionResolution } from '#/utils/region';
 import { isDirectory, resumeElsewhereHint } from '#/utils/session-directory';
 
 import {
@@ -130,9 +130,9 @@ export async function runV2Print(
 
   writeExperimentalVersion(version, outputFormat, stdout, stderr);
 
-  const homeDir = resolveKimiHome();
+  const homeDir = resolveXYCodeHome();
   let firstLaunch = false;
-  const deviceId = createKimiDeviceId(homeDir, {
+  const deviceId = createXYCodeDeviceId(homeDir, {
     onFirstLaunch: () => {
       firstLaunch = true;
     },
@@ -212,7 +212,7 @@ export async function runV2Print(
           getAccessToken: async () => (await auth.getCachedAccessToken()) ?? null,
         }),
       );
-      const regionResolution = currentKimiRegionResolution();
+      const regionResolution = currentXYCodeRegionResolution();
       initializeTelemetry({
         homeDir,
         deviceId,
@@ -222,8 +222,8 @@ export async function runV2Print(
         model: opts.model ?? defaultModel,
         region: regionResolution.region,
         regionSource: regionResolution.source,
-        resolveRegion: () => currentKimiRegionResolution(),
-        endpoint: () => currentKimiProfile().telemetryEndpoint,
+        resolveRegion: () => currentXYCodeRegionResolution(),
+        endpoint: () => currentXYCodeProfile().telemetryEndpoint,
         getAccessToken: async () =>
           (await auth.getCachedAccessToken(XY_CODE_PROVIDER_NAME)) ?? null,
         onUnexpectedError: (error) => console.error('[unexpected]', error),

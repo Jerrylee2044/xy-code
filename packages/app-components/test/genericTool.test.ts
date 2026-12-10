@@ -13,9 +13,9 @@ vi.mock('@xy-code/app-markdown', async () => {
   };
 });
 
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { IconResolverKey } from '@xy-code/app-ui';
-import { resetKimiClientDeps, setKimiClientDeps } from '@xy-code/app-client/client';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '@xy-code/app-client/client';
 import { panelApiKey } from '@xy-code/app-client/panel';
 import type { ToolCall } from '@xy-code/app-core/client/types';
 import ActivityRun from '../src/chat/ActivityRun.vue';
@@ -28,8 +28,8 @@ let app: App | null = null;
 let host: HTMLDivElement;
 
 function mount(tool: Partial<ToolCall>, locale: 'en' | 'zh', component: Component = GenericTool) {
-  const i18n = createKimiI18n({ locale });
-  setKimiClientDeps({
+  const i18n = createXYCodeI18n({ locale });
+  setXYCodeClientDeps({
     t: (key: string, params?: Record<string, unknown>) =>
       params === undefined ? i18n.global.t(key) : i18n.global.t(key, params),
   } as never);
@@ -54,7 +54,7 @@ afterEach(() => {
   app?.unmount();
   app = null;
   host.remove();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
 });
 
 describe('MCP authorization card', () => {
@@ -84,7 +84,7 @@ describe('MCP authorization card', () => {
     const request = { serverName: 'example', waitId: 'wait-1', expiresAt: Date.now() + 1000, authorizationUrl: 'https://auth.example.test/authorize?state=test' };
     const open = vi.spyOn(window, 'open').mockReturnValue(null);
     const copy = vi.fn<(text: string) => Promise<boolean>>().mockResolvedValue(true);
-    vi.stubGlobal('kimiDesktop', { writeClipboardText: copy });
+    vi.stubGlobal('xyCodeDesktop', { writeClipboardText: copy });
     try {
       const tool: ToolCall = { id: 'call', name: 'mcp__example__authenticate', arg: '{}', status: 'running', mcpAuth: { serverName: 'example', phase: 'waiting', request } };
       mount(tool, 'zh', resolveToolRenderer(tool));
@@ -172,8 +172,8 @@ describe('GenericTool computer use row', () => {
 
   it('merges the group header and hides raw args in the mounted activity run', async () => {
     vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
-    const i18n = createKimiI18n({ locale: 'en' });
-    setKimiClientDeps({
+    const i18n = createXYCodeI18n({ locale: 'en' });
+    setXYCodeClientDeps({
       t: (key: string, params?: Record<string, unknown>) =>
         params === undefined ? i18n.global.t(key) : i18n.global.t(key, params),
     } as never);
@@ -194,8 +194,8 @@ describe('GenericTool computer use row', () => {
 
   it('keeps the activity run open between steps and folds when the run settles', async () => {
     vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
-    const i18n = createKimiI18n({ locale: 'en' });
-    setKimiClientDeps({
+    const i18n = createXYCodeI18n({ locale: 'en' });
+    setXYCodeClientDeps({
       t: (key: string, params?: Record<string, unknown>) =>
         params === undefined ? i18n.global.t(key) : i18n.global.t(key, params),
     } as never);

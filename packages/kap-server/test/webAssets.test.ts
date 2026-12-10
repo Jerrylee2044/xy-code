@@ -15,7 +15,7 @@ describe('web asset cache policy', () => {
     assetsDir = await mkdtemp(join(tmpdir(), 'kimi-web-assets-'));
     await mkdir(join(assetsDir, 'assets'));
     await Promise.all([
-      writeFile(join(assetsDir, 'index.html'), '<main>Kimi</main>'),
+      writeFile(join(assetsDir, 'index.html'), '<main>XYCode</main>'),
       writeFile(join(assetsDir, 'assets', 'index-Dy7xs5tu.js'), 'export {};'),
       writeFile(join(assetsDir, 'assets', 'application-configuration.json'), '{}'),
       writeFile(join(assetsDir, 'favicon.svg'), '<svg></svg>'),

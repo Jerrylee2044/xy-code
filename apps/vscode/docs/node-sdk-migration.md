@@ -6,7 +6,7 @@ Last updated: 2026-07-16
 
 ## Context
 
-The `0.5.x` VS Code extension launched a separately installed Python Kimi CLI
+The `0.5.x` VS Code extension launched a separately installed Python XYCode CLI
 and communicated with it over stdio. That architecture duplicated runtime
 installation, configuration, authentication, and session behavior between the
 editor and XY Code.
@@ -58,7 +58,7 @@ capabilities exposed by the v1 configuration.
 flowchart LR
   UI["React Webview<br/>browser sandbox"]
   Host["VS Code Extension Host<br/>Node process"]
-  SDK["@xy-code/xy-code-sdk<br/>KimiHarness and Session"]
+  SDK["@xy-code/xy-code-sdk<br/>XYCodeHarness and Session"]
   Core["agent-core-v2"]
   Home["XY Code home<br/>config, auth, MCP, sessions"]
 
@@ -102,9 +102,9 @@ into runtime code or packaging scripts.
 | Area | Primary implementation |
 |---|---|
 | Activation and VS Code commands | `apps/vscode/src/extension.ts` |
-| Webview lifecycle | `apps/vscode/src/KimiWebviewProvider.ts` |
+| Webview lifecycle | `apps/vscode/src/XYCodeWebviewProvider.ts` |
 | Webview RPC boundary | `apps/vscode/src/bridge-handler.ts`, `apps/vscode/src/handlers` |
-| SDK host | `apps/vscode/src/runtime/kimi-runtime.ts` |
+| SDK host | `apps/vscode/src/runtime/xy-code-runtime.ts` |
 | Session lifecycle and event routing | `apps/vscode/src/runtime/session-runtime.ts` |
 | SDK-to-Webview event conversion | `apps/vscode/src/runtime/event-adapter.ts` |
 | Session replay | `apps/vscode/src/runtime/replay-adapter.ts` |

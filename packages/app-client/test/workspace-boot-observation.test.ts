@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
 import type { AppSession, AppSkill, ReadRequestOptions, SessionGroupsPage } from '@xy-code/app-core/api';
 
 function deferred<T>() {
@@ -28,7 +28,7 @@ afterEach(() => {
 
 it('restarts same-session and same-workspace observations after boot', async () => {
   vi.resetModules();
-  const { setKimiClientDeps, resetKimiClientDeps } = await import('../src/client/deps');
+  const { setXYCodeClientDeps, resetXYCodeClientDeps } = await import('../src/client/deps');
   const { initClientApi, resetClientApi } = await import('../src/client/api');
   const { sessionsStore } = await import('../src/stores/sessions');
   const { sessionListStore } = await import('../src/stores/sessionList');
@@ -66,14 +66,14 @@ it('restarts same-session and same-workspace observations after boot', async () 
     listSkills: vi.fn().mockReturnValueOnce(oldSessionSkills.promise).mockReturnValueOnce(newSessionSkills.promise),
     listSkillsForWorkspace: vi.fn().mockReturnValueOnce(oldWorkspaceSkills.promise).mockReturnValueOnce(newWorkspaceSkills.promise),
   };
-  initClientApi(createFakeKimiWebApi(api as never));
-  setKimiClientDeps({ t: key => key });
+  initClientApi(createFakeXYCodeWebApi(api as never));
+  setXYCodeClientDeps({ t: key => key });
   cleanups.push(() => {
     sessionsStore().setActiveSessionId(undefined);
     sessionListStore().cancelBackgroundReads();
     sessionViewsStore().stopSessionTimeClock();
     resetClientApi();
-    resetKimiClientDeps();
+    resetXYCodeClientDeps();
   });
   sessionsStore().setSessions([session]);
   workspacesStore().workspaces = [{ id: 'ws1', root: '/workspace', name: 'workspace', sessionCount: 1 }];
@@ -84,8 +84,8 @@ it('restarts same-session and same-workspace observations after boot', async () 
   vi.spyOn(warningsStore(), 'pushOperationFailure').mockImplementation(() => {});
   const git = api.getGitStatus;
   const warnings = api.getSessionWarnings;
-  const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
-  const client = useKimiWebClient();
+  const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
+  const client = useXYCodeWebClient();
   await client.selectSession('same');
   await vi.waitFor(() => {
     expect(api.listSkills).toHaveBeenCalledOnce();
@@ -143,7 +143,7 @@ it('restarts same-session and same-workspace observations after boot', async () 
 
 it('loads workspace skills only for a current trusted workspace', async () => {
   vi.resetModules();
-  const { setKimiClientDeps, resetKimiClientDeps } = await import('../src/client/deps');
+  const { setXYCodeClientDeps, resetXYCodeClientDeps } = await import('../src/client/deps');
   const { initClientApi, resetClientApi } = await import('../src/client/api');
   const { workspacesStore } = await import('../src/stores/workspaces');
   const { sessionListStore } = await import('../src/stores/sessionList');
@@ -163,8 +163,8 @@ it('loads workspace skills only for a current trusted workspace', async () => {
     listSkillsForWorkspace,
     trustWorkspace,
   };
-  initClientApi(createFakeKimiWebApi(api as never));
-  setKimiClientDeps({ t: key => key });
+  initClientApi(createFakeXYCodeWebApi(api as never));
+  setXYCodeClientDeps({ t: key => key });
   vi.spyOn(warningsStore(), 'pushOperationFailure').mockImplementation(() => {});
   const store = workspacesStore();
   store.workspaces = ['ws1', 'ws2', 'ws3', 'ws4'].map(id => ({
@@ -179,10 +179,10 @@ it('loads workspace skills only for a current trusted workspace', async () => {
     sessionListStore().cancelBackgroundReads();
     sessionViewsStore().stopSessionTimeClock();
     resetClientApi();
-    resetKimiClientDeps();
+    resetXYCodeClientDeps();
   });
-  const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
-  const client = useKimiWebClient();
+  const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
+  const client = useXYCodeWebClient();
 
   await vi.waitFor(() => expect(api.getWorkspaceTrust).toHaveBeenCalledWith('ws1', expect.anything()));
   reads.get('ws1')!.resolve({ trusted: false });

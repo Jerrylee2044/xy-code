@@ -159,7 +159,7 @@ export type { VideoUploadInput } from '#human/media/upload';
 export type { ToolCallIdPolicy } from '@xy-code/core/llm/protocol/rules/tool-call-ids';
 export type { LlmSampling as SamplingOptions } from '@xy-code/core/llm/request';
 export type { LLMRequestTrace } from '#/agent/loop/requestObservation';
-export type { KimiThinkingConfig } from '@xy-code/core/llm/builtin/provider/kimi/protocol';
+export type { XYCodeThinkingConfig } from '@xy-code/core/llm/builtin/provider/kimi/protocol';
 
 export * from '#/app/sessionIndex/flag';
 export * from '#/app/sessionIndex/sessionIndex';

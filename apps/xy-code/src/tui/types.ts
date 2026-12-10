@@ -363,7 +363,7 @@ export interface TUIStartupOptions {
 
 export type TUIStartupState = 'pending' | 'ready' | 'picker';
 
-export interface KimiTUIOptions {
+export interface XYCodeTUIOptions {
   initialAppState: AppState;
   startup: TUIStartupOptions;
   resolvedTuiMode?: TuiMode;

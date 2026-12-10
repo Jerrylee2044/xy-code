@@ -28,7 +28,7 @@ let stateFile: string;
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['setImmediate'] });
-  home = mkdtempSync(join(tmpdir(), 'kimi-tui-mode-prompt-'));
+  home = mkdtempSync(join(tmpdir(), 'xy-code-tui-mode-prompt-'));
   stateFile = join(home, 'tui-mode-prompt.json');
   vi.stubEnv('XY_CODE_HOME', home);
   vi.stubEnv('XY_CODE_TUI_FULL_SCREEN', '');

@@ -860,7 +860,7 @@ describe('ToolCallComponent', () => {
 
     it('lets a long Bash command fill a wide terminal and keeps the chip', () => {
       const command =
-        'git log --oneline -5 origin/main -- apps/xy-code/test/tui/kimi-tui-message-flow.test.ts';
+        'git log --oneline -5 origin/main -- apps/xy-code/test/tui/xy-code-tui-message-flow.test.ts';
       const component = new ToolCallComponent(
         { id: 'call_bash_wide', name: 'Bash', args: { command } },
         { tool_call_id: 'call_bash_wide', output: 'ok\nok\nok\nok', is_error: false },
@@ -1659,13 +1659,13 @@ describe('ToolCallComponent', () => {
 
     let out = strip(component.render(120).join('\n'));
     expect(out).toContain('Explore Agent Queued (explore project) · 0 tools');
-    expect(out).not.toContain('Kimi K2.5');
+    expect(out).not.toContain('XYCode K2.5');
 
-    component.updateSubagentMetrics({ modelDisplay: 'Kimi K2.5' });
+    component.updateSubagentMetrics({ modelDisplay: 'XYCode K2.5' });
 
     out = strip(component.render(120).join('\n'));
-    expect(out).toContain('Explore Agent Queued (explore project) · Kimi K2.5 · 0 tools');
-    expect(component.getSubagentSnapshot().model).toBe('Kimi K2.5');
+    expect(out).toContain('Explore Agent Queued (explore project) · XYCode K2.5 · 0 tools');
+    expect(component.getSubagentSnapshot().model).toBe('XYCode K2.5');
   });
 
   it('shows Backgrounded after a foreground subagent is detached, even after setResult', () => {

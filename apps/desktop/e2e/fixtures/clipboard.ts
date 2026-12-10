@@ -7,7 +7,7 @@ export async function captureClipboardWrites(app: DesktopApp): Promise<() => Pro
     clipboard.writeText = async (text: string) => { writes.push(text); };
   });
   await app.window.evaluate(() => {
-    const bridge = (globalThis as unknown as { kimiDesktop: { writeClipboardText: (text: string) => Promise<boolean> } }).kimiDesktop;
+    const bridge = (globalThis as unknown as { xyCodeDesktop: { writeClipboardText: (text: string) => Promise<boolean> } }).xyCodeDesktop;
     Object.defineProperty(navigator.clipboard, 'writeText', {
       configurable: true,
       value: async (text: string) => { await bridge.writeClipboardText(text); },

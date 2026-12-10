@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createInitialState } from '@xy-code/app-core/api';
-import type { AppSession, KimiWebApi, ReadRequestOptions, SessionGroupsPage } from '@xy-code/app-core/api';
+import type { AppSession, XYCodeWebApi, ReadRequestOptions, SessionGroupsPage } from '@xy-code/app-core/api';
 import { sessionUrl, STORAGE_KEYS, UI_PREFERENCE_KEYS, uiPreferences } from '@xy-code/app-core/lib';
 import { createWorkspaceBoot, type WorkspaceBootDeps, type UseWorkspaceBoot } from '../src/client/boot';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 import { sessionReadScope, workspaceReadScope } from '../src/client/observationScope';
 import type { ExtendedState } from '../src/client/types';
 import { authStore } from '../src/stores/auth';
@@ -104,7 +104,7 @@ const api = {
   getHealth: vi.fn(),
   getMeta: vi.fn(),
   getSession: vi.fn(),
-  getSessionWarnings: vi.fn<KimiWebApi['getSessionWarnings']>().mockResolvedValue([]),
+  getSessionWarnings: vi.fn<XYCodeWebApi['getSessionWarnings']>().mockResolvedValue([]),
   listSessionGroups: vi.fn(),
   listSessions: vi.fn(),
   listWorkspaces: vi.fn(),
@@ -144,8 +144,8 @@ beforeEach(() => {
     setItem: (key: string, value: string) => storage.set(key, value),
     removeItem: (key: string) => storage.delete(key),
   });
-  initClientApi(createFakeKimiWebApi(api as never));
-  setKimiClientDeps({ t: (key) => key });
+  initClientApi(createFakeXYCodeWebApi(api as never));
+  setXYCodeClientDeps({ t: (key) => key });
   sessionListStore().resetSessionList();
   sessionsStore().setSessions([]);
   sessionsStore().setActiveSessionId(undefined);
@@ -179,7 +179,7 @@ afterEach(() => {
   sessionListStore().resetSessionList();
   setSessionListHooks(null);
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
   vi.restoreAllMocks();
 });
 

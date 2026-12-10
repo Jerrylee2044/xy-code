@@ -34,7 +34,7 @@
 
 | 目录 | 保障什么 |
 |---|---|
-| [`account/`](scenarios/account/README.md) | 用 Kimi 账号登录后用账号的模型聊天，重启、令牌过期、退出再登录之后对话接得上 |
+| [`account/`](scenarios/account/README.md) | 用 XYCode 账号登录后用账号的模型聊天，重启、令牌过期、退出再登录之后对话接得上 |
 | [`agents/`](scenarios/agents/README.md) | 后台子 agent 并行、等审批、各自交回结果 |
 | [`approval/`](scenarios/approval/README.md) | 审批前看得到要做什么，批准、拒绝、停止的结果和用户选的一样，权限模式生效且保留 |
 | [`browser/`](scenarios/browser/README.md) | 用户接管后 agent 的下一步被拒绝，工作区外文件上传须经用户批准，拒绝时页面收不到文件 |

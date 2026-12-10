@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 import { VirtualTerminal } from '@xy-code/pi-tui/testing';
 import {
   killProcessTree,
-  kimiCliCommand,
+  xyCodeCliCommand,
   NETWORK_GUARD_PRELOAD,
   networkGuardEnv,
   readNetworkViolations,
@@ -48,7 +48,7 @@ import {
   type PermissionMode,
   type GoalAction,
   type GoalState,
-  type KimiAccount,
+  type XYCodeAccount,
   type PlanModeState,
   type ReopenState,
   type SurfaceDriver,
@@ -1513,7 +1513,7 @@ class TuiDriver implements SurfaceDriver<'tui'> {
   private readonly fullscreen: boolean;
   private readonly models: readonly string[];
   private readonly clipboard: string | undefined;
-  private readonly account: KimiAccount | undefined;
+  private readonly account: XYCodeAccount | undefined;
   private readonly browser: StandInBrowser | undefined;
   private keyboardFlags = 0;
   private recalled: string | undefined;
@@ -1538,7 +1538,7 @@ class TuiDriver implements SurfaceDriver<'tui'> {
       readonly fullscreen: boolean;
       readonly models: readonly string[];
       readonly clipboard: string | undefined;
-      readonly account: KimiAccount | undefined;
+      readonly account: XYCodeAccount | undefined;
       readonly browser: StandInBrowser | undefined;
     },
   ) {
@@ -3016,8 +3016,8 @@ class TuiDriver implements SurfaceDriver<'tui'> {
     );
   }
 
-  private signInAccount(verb: string): KimiAccount {
-    if (this.account === undefined) throw new Error(`${verb} needs the fake Kimi account; give the scenario the kimiAccount option.`);
+  private signInAccount(verb: string): XYCodeAccount {
+    if (this.account === undefined) throw new Error(`${verb} needs the fake XYCode account; give the scenario the xyCodeAccount option.`);
     return this.account;
   }
 
@@ -3747,8 +3747,8 @@ async function standInClipboard(root: string): Promise<StandInClipboard | undefi
   return { file, env: (path) => ({ ...reader.env, PATH: [bin, path].join(delimiter) }) };
 }
 
-export async function startTui({ home, reopen, variant, workspaceTrust, kimiAccount, args: given = [] }: SurfaceLaunch): Promise<SurfaceDriver<'tui'>> {
-  const command = kimiCliCommand();
+export async function startTui({ home, reopen, variant, workspaceTrust, xyCodeAccount, args: given = [] }: SurfaceLaunch): Promise<SurfaceDriver<'tui'>> {
+  const command = xyCodeCliCommand();
   if (!existsSync(command.entry)) {
     throw new Error(`The CLI entry ${command.entry} does not exist; build the CLI before running against its bundle.`);
   }
@@ -3759,7 +3759,7 @@ export async function startTui({ home, reopen, variant, workspaceTrust, kimiAcco
   const args = [...preloads, command.entry, ...(reopen === undefined ? given : ['--continue'])];
   const { spawn } = await loadNodePty();
   const size = reopen?.state.size ?? 'normal';
-  const env = productEnv(home, kimiAccount, {
+  const env = productEnv(home, xyCodeAccount, {
     TERM: TERMINAL_NAME,
     TERM_PROGRAM: undefined,
     LC_TERMINAL: undefined,
@@ -3770,7 +3770,7 @@ export async function startTui({ home, reopen, variant, workspaceTrust, kimiAcco
   });
   const clipboard = await standInClipboard(home.root);
   if (clipboard !== undefined) Object.assign(env, clipboard.env(env['PATH'] ?? ''));
-  const browser = kimiAccount === undefined ? undefined : await standInBrowser(home.root);
+  const browser = xyCodeAccount === undefined ? undefined : await standInBrowser(home.root);
   if (browser !== undefined) Object.assign(env, browser.env(env));
   const options = {
     name: TERMINAL_NAME,
@@ -3790,7 +3790,7 @@ export async function startTui({ home, reopen, variant, workspaceTrust, kimiAcco
   }
   const flagged = modelFlag(given);
   const models = [...(reopen?.state.models ?? []), ...(flagged === undefined ? [] : [flagged])];
-  const driver = new TuiDriver(pty, networkLog, exitMarker, { workspace: home.workspace, lastPrompt: reopen?.lastPrompt, size, kitty: variant === 'kitty-keyboard', fullscreen: variant !== 'regular', models, clipboard: clipboard?.file, account: kimiAccount, browser });
+  const driver = new TuiDriver(pty, networkLog, exitMarker, { workspace: home.workspace, lastPrompt: reopen?.lastPrompt, size, kitty: variant === 'kitty-keyboard', fullscreen: variant !== 'regular', models, clipboard: clipboard?.file, account: xyCodeAccount, browser });
   try {
     await driver.ready(reopen === undefined ? workspaceTrust : undefined);
   } catch (error) {

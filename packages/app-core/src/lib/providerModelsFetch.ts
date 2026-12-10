@@ -141,7 +141,7 @@ interface ProviderModelsFetchBridge {
 
 function desktopBridgeImpl(): ModelsFetchImpl | undefined {
   if (typeof window === 'undefined') return undefined;
-  const bridge = (window as { kimiDesktop?: ProviderModelsFetchBridge }).kimiDesktop;
+  const bridge = (window as { xyCodeDesktop?: ProviderModelsFetchBridge }).xyCodeDesktop;
   if (typeof bridge?.fetchProviderModels !== 'function') return undefined;
   const fetchProviderModels = bridge.fetchProviderModels.bind(bridge);
   return async (req) => {

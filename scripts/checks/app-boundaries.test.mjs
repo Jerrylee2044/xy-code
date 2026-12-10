@@ -105,7 +105,7 @@ await test('extractImports accepts Vue generic script attributes with > inside q
 });
 
 await test('packageOfFile recognizes app-i18n and enforces its upward boundary while allowing self-imports', () => {
-  const file = 'packages/app-i18n/src/createKimiI18n.ts';
+  const file = 'packages/app-i18n/src/createXYCodeI18n.ts';
   assert.equal(packageOfFile(file), 'app-i18n');
   const counts = measure({
     [file]: 'import { sessionsStore } from "@xy-code/app-client/stores";\nimport { zh } from "@xy-code/app-i18n";',
@@ -163,7 +163,7 @@ await test('lower-level packages and main/shared processes cannot import upper-l
     [TOAST_TYPES]: 'import type { AppNoticeDetail } from "@xy-code/app-core/api";\nimport { copyTextToClipboard } from "@xy-code/app-core/lib";',
     [MENU]: 'import { Composer } from "@xy-code/app-components";',
     'apps/desktop/src/shared/browser-panel-state.ts': 'import type { BrowserPanelSession } from "@xy-code/app-core/browser-panel-state";',
-    [CHAT_PANE]: '<script setup lang="ts">import { useKimiWebClient } from "@xy-code/app-client/client";\nimport { formatTokens } from "@xy-code/app-core/lib";</script>',
+    [CHAT_PANE]: '<script setup lang="ts">import { useXYCodeWebClient } from "@xy-code/app-client/client";\nimport { formatTokens } from "@xy-code/app-core/lib";</script>',
   });
   assert.deepEqual(counts, {
     'upward-package-import': {
@@ -180,7 +180,7 @@ await test('stores cannot import each other, while stores/index.ts, stores/pinia
     [WORKSPACES_STORE]: 'export const workspacesStore = () => ({});',
     [PINIA_STORE]: 'export const clientPinia = {};',
     'packages/app-client/src/stores/index.ts': 'export { useSessionsStore } from "./sessions";\nexport { useWorkspacesStore } from "./workspaces";',
-    'packages/app-client/src/client/useKimiWebClient.ts': 'import { sessionsStore } from "../stores/sessions";',
+    'packages/app-client/src/client/useXYCodeWebClient.ts': 'import { sessionsStore } from "../stores/sessions";',
   });
   assert.deepEqual(counts, { 'store-cross-import': { [SESSIONS_STORE]: 1 } });
 });
@@ -197,15 +197,15 @@ await test('non-browser Vue components count every direct API call and IPC acces
   const counts = measure({
     [CONVERSATION]: [
       '<script setup lang="ts">',
-      'const api = getKimiWebApi();',
+      'const api = getXYCodeWebApi();',
       'const client = getClientApi();',
-      'const next = getKimiWebApi();',
-      'window.kimiDesktop?.show();',
-      'window.kimiDesktop?.hide();',
+      'const next = getXYCodeWebApi();',
+      'window.xyCodeDesktop?.show();',
+      'window.xyCodeDesktop?.hide();',
       '</script>',
     ].join('\n'),
     'packages/app-components/src/chat/AuthMedia.vue': '<script setup lang="ts">await fetch(url); await fetch(other); model.fetch(input); model.getClientApi();</script>',
-    [BROWSER_TAB]: '<script setup lang="ts">window.kimiDesktop?.browserFocus(id); fetch(url); getClientApi();</script>',
+    [BROWSER_TAB]: '<script setup lang="ts">window.xyCodeDesktop?.browserFocus(id); fetch(url); getClientApi();</script>',
   });
   assert.deepEqual(counts, {
     'view-direct-api': {

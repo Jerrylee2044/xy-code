@@ -26,7 +26,7 @@ import {
   type UpdateManifest,
 } from '#/cli/update/types';
 import type { TuiConfig } from '#/tui/config';
-import { resetKimiRegionCache } from '#/utils/region';
+import { resetXYCodeRegionCache } from '#/utils/region';
 
 const mocks = vi.hoisted(() => ({
   readUpdateCache: vi.fn(),
@@ -264,7 +264,7 @@ describe('runUpdatePreflight', () => {
     vi.stubEnv('XY_CODE_EXPERIMENTAL_FLAG', '');
     vi.stubEnv('XY_CODE_UPDATE_CHANNEL', '');
     vi.stubEnv('XY_CODE_OAUTH_HOST', 'https://auth.kimi.com');
-    resetKimiRegionCache();
+    resetXYCodeRegionCache();
     mocks.readUpdateInstallState.mockResolvedValue(emptyUpdateInstallState());
     mocks.writeUpdateInstallState.mockResolvedValue(undefined);
     mocks.loadTuiConfig.mockResolvedValue(tuiConfig());
@@ -278,7 +278,7 @@ describe('runUpdatePreflight', () => {
     mocks.resolveCommandPath.mockImplementation((cmd: string) => cmd);
   });
 
-  afterEach(() => { vi.clearAllMocks(); resetKimiRegionCache(); });
+  afterEach(() => { vi.clearAllMocks(); resetXYCodeRegionCache(); });
 
   it('skips all update work when XY_CODE_NO_AUTO_UPDATE is set', async () => {
     vi.stubEnv('XY_CODE_NO_AUTO_UPDATE', '1');

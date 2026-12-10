@@ -5,7 +5,7 @@ export const DEFAULT_CONFIG_FILE_TEXT =
   '# ~/.xy-code/config.toml\n' +
   '# Runtime settings for XY Code.\n' +
   '# This file starts empty so built-in defaults can apply.\n' +
-  '# Login will populate managed Kimi provider and model entries.\n';
+  '# Login will populate managed XYCode provider and model entries.\n';
 
 export const DEFAULT_TUI_RENDER =
   '# ~/.xy-code/tui.toml\n' +

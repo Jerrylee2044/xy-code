@@ -28,7 +28,7 @@ Fetch pages with **FetchURL** before answering. All page links below are relativ
 | Product news and recent changes | `xy-code/whats-new.html` |
 | Community guidelines; contact and feedback | `xy-code/community-guidelines.html`, `xy-code/contact-and-feedback.html` |
 | `config.toml` fields, providers/models, environment variables, data locations, config overrides | `xy-code-cli/configuration/` — `config-files.html`, `providers.html`, `env-vars.html`, `data-locations.html`, `overrides.html` |
-| Skills, MCP, hooks, plugins, themes, agents/sub-agents, Kimi Datasource | `xy-code-cli/customization/` — `skills.html`, `mcp.html`, `hooks.html`, `plugins.html`, `themes.html`, `agents.html`; Kimi Datasource lives at `plugins.html#kimi-datasource` |
+| Skills, MCP, hooks, plugins, themes, agents/sub-agents, XYCode Datasource | `xy-code-cli/customization/` — `skills.html`, `mcp.html`, `hooks.html`, `plugins.html`, `themes.html`, `agents.html`; XYCode Datasource lives at `plugins.html#kimi-datasource` |
 | Getting started, sessions and context, goals, interaction and input, IDEs, migration, use cases | `xy-code-cli/guides/` — `getting-started.html`, `sessions.html`, `goals.html`, `interaction.html`, `ides.html`, `migration.html`, `use-cases.html` |
 | Slash commands, keyboard shortcuts, builtin tools, `kimi` command flags, ACP | `xy-code-cli/reference/` — `slash-commands.html`, `keyboard.html`, `tools.html`, `kimi-command.html`, `kimi-acp.html` |
 | CLI changelog | `xy-code-cli/release-notes/changelog.html` |

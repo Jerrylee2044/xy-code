@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { Badge, Card } from '@xy-code/app-ui';
-import { useKimiI18n } from '@xy-code/app-i18n';
+import { useXYCodeI18n } from '@xy-code/app-i18n';
 import { frontmatterMetadata } from './lib/frontmatterMetadata';
 
 const props = defineProps<{ source: string }>();
-const { t } = useKimiI18n();
+const { t } = useXYCodeI18n();
 const entries = computed(() => frontmatterMetadata(props.source));
 </script>
 

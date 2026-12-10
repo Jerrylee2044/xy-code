@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, defineComponent, h, nextTick, type App } from 'vue';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { IconResolverKey } from '@xy-code/app-ui';
 import WorkspaceTrustDialog from '../src/chat/WorkspaceTrustDialog.vue';
 
@@ -13,7 +13,7 @@ async function trustKeys(platform: string): Promise<(string | null | undefined)[
   host = document.createElement('div');
   document.body.appendChild(host);
   app = createApp({ setup: () => () => h(WorkspaceTrustDialog, { open: true }) });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.provide(IconResolverKey, (name) => defineComponent({ setup: () => () => h('svg', { 'data-icon': name }) }));
   app.mount(host);
   await nextTick();

@@ -124,7 +124,7 @@ export async function fetchManagedUserInfo(
 ): Promise<FetchManagedUserInfoResult | FetchManagedUserInfoError> {
   const response = await fetchManagedJson(url, accessToken, 'profile', {
     ...opts,
-    status404Message: 'Profile endpoint not available. Try Kimi For Coding.',
+    status404Message: 'Profile endpoint not available. Try XYCode For Coding.',
   });
   if (response.kind === 'error') return response;
   const me = parseManagedUserInfoPayload(response.payload);

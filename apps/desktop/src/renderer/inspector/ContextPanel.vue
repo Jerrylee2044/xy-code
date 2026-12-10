@@ -2,7 +2,7 @@
 import { computed, ref, shallowRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { Button, EmptyState, Icon, IconButton, ScrollArea, Spinner, Tooltip } from '@xy-code/app-ui';
-import { getClientApi, sessionObservationOptions, useKimiWebClient } from '@xy-code/app-client/client';
+import { getClientApi, sessionObservationOptions, useXYCodeWebClient } from '@xy-code/app-client/client';
 import { ContextComposition } from '@xy-code/app-components/support';
 import { formatTokenEstimate } from '@xy-code/app-core/lib';
 import type {
@@ -17,7 +17,7 @@ type FetchMode = 'reset' | 'more' | 'refresh';
 
 const props = defineProps<{ sessionId: string }>();
 const { t } = useI18n();
-const client = useKimiWebClient();
+const client = useXYCodeWebClient();
 
 const PAGE_LIMIT = 100;
 const MAX_REQUEST_LIMIT = 500;

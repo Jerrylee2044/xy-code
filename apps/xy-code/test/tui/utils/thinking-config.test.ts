@@ -27,7 +27,7 @@ describe('thinkingEffortToConfig', () => {
     ['max', { enabled: true, effort: 'high' }],
     ['off', { enabled: false }],
   ] as const)(
-    'maps %s → %o for a Kimi subscription model with default high',
+    'maps %s → %o for a XYCode subscription model with default high',
     (effort, expected) => {
       expect(
         thinkingEffortToConfig(effort, {
@@ -39,7 +39,7 @@ describe('thinkingEffortToConfig', () => {
     },
   );
 
-  it('persists the top tier when it is the declared default of a Kimi subscription model', () => {
+  it('persists the top tier when it is the declared default of a XYCode subscription model', () => {
     expect(
       thinkingEffortToConfig('max', {
         provider: SUBSCRIPTION,
@@ -49,7 +49,7 @@ describe('thinkingEffortToConfig', () => {
     ).toEqual({ enabled: true, effort: 'max' });
   });
 
-  it('uses the middle tier as the default when a Kimi subscription model declares none or an unlisted one', () => {
+  it('uses the middle tier as the default when a XYCode subscription model declares none or an unlisted one', () => {
     const efforts = ['low', 'medium', 'high', 'xhigh', 'max'];
     expect(thinkingEffortToConfig('max', { provider: SUBSCRIPTION, supportEfforts: efforts })).toEqual({
       enabled: true,
@@ -68,7 +68,7 @@ describe('thinkingEffortToConfig', () => {
     ).toEqual({ enabled: true, effort: 'high' });
   });
 
-  it('keeps an effort the Kimi subscription model does not list as picked', () => {
+  it('keeps an effort the XYCode subscription model does not list as picked', () => {
     expect(
       thinkingEffortToConfig('ultra', {
         provider: SUBSCRIPTION,

@@ -1,8 +1,8 @@
 import type {
   ConfigDiagnostics,
   CreateSessionOptions,
-  KimiAuthFacade,
-  KimiConfig,
+  XYCodeAuthFacade,
+  XYCodeConfig,
   ListSessionsOptions,
   ResumeSessionInput,
   Session,
@@ -12,12 +12,12 @@ import type {
 
 export interface PromptHarness {
   readonly homeDir: string;
-  readonly auth: KimiAuthFacade;
+  readonly auth: XYCodeAuthFacade;
 
   track(event: string, properties?: TelemetryProperties): void;
 
   ensureConfigFile(): Promise<void>;
-  getConfig(): Promise<Pick<KimiConfig, 'defaultModel' | 'telemetry'>>;
+  getConfig(): Promise<Pick<XYCodeConfig, 'defaultModel' | 'telemetry'>>;
   getConfigDiagnostics(): Promise<ConfigDiagnostics>;
   listSessions(options: ListSessionsOptions): Promise<readonly SessionSummary[]>;
   createSession(options: CreateSessionOptions): Promise<Session>;

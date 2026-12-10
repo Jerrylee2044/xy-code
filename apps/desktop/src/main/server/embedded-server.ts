@@ -7,7 +7,7 @@ import {
 } from '@xy-code/kap-server';
 import {
   installGlobalProxyDispatcher,
-  resolveKimiHome,
+  resolveXYCodeHome,
 } from '@xy-code/xy-code-sdk';
 
 import {
@@ -52,7 +52,7 @@ export async function startDesktopServer(
   const bashEnv = await resolveWindowsBashEnv();
   const envProxyInstalled = installGlobalProxyDispatcher();
   const feedbackProxy = envProxyInstalled ? undefined : createDesktopFeedbackProxyResolver();
-  const homeDir = resolveKimiHome();
+  const homeDir = resolveXYCodeHome();
   const host = resolveDesktopHostIdentity(homeDir);
 
   process.env['XY_CODE_REGION_MARKER'] = 'off';

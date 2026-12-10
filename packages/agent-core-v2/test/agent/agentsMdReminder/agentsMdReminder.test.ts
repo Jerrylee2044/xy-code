@@ -421,7 +421,7 @@ describe('agentsMdReminder path-carrying tools', () => {
   it('discovers the .xy-code/AGENTS.md variant alongside the plain one', async () => {
     const h = createHarness();
     const subDir = join(workDir, 'packages', 'kap-server');
-    const dotKimi = normalize(join(subDir, '.xy-code', 'AGENTS.md'));
+    const dotXYCode = normalize(join(subDir, '.xy-code', 'AGENTS.md'));
     await writeAgentsMd(join(subDir, '.xy-code'), 'dot kimi instructions');
     const plain = await writeAgentsMd(subDir);
 
@@ -429,7 +429,7 @@ describe('agentsMdReminder path-carrying tools', () => {
 
     expect(outputText(result)).toBe('original result');
     const text = reminderText(h);
-    expect(text).toContain(dotKimi);
+    expect(text).toContain(dotXYCode);
     expect(text).toContain(plain);
   });
 

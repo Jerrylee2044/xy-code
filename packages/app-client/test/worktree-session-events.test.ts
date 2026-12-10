@@ -1,13 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
 import type {
   AppSession,
-  KimiEventConnection,
-  KimiEventHandlers,
-  KimiWebApi,
+  XYCodeEventConnection,
+  XYCodeEventHandlers,
+  XYCodeWebApi,
   PromptSubmission,
 } from '@xy-code/app-core/api';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 import {
   appSession,
   appWorkspace,
@@ -36,17 +36,17 @@ function session(overrides: Partial<AppSession> = {}): AppSession {
 }
 
 afterEach(() => {
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
 });
 
-describe('useKimiWebClient worktree session', () => {
+describe('useXYCodeWebClient worktree session', () => {
   it('shows the prompt the server holds until the session update reports a ready worktree', { timeout: 30_000 }, async () => {
     vi.stubGlobal('WebSocket', class { close(): void {} });
     vi.stubGlobal('localStorage', memoryStorage());
     vi.resetModules();
 
-    let handlers: KimiEventHandlers | undefined;
-    const connection: KimiEventConnection = {
+    let handlers: XYCodeEventHandlers | undefined;
+    const connection: XYCodeEventConnection = {
       subscribeConversation: vi.fn((sid: string, agentId: string) => {
         queueMicrotask(() => handlers?.onConversation?.(sid, agentId, { type: 'turns', turns: [], has_more: false }));
       }),
@@ -74,7 +74,7 @@ describe('useKimiWebClient worktree session', () => {
       deletions: 0,
       pullRequest: null,
     }));
-    const api: Partial<KimiWebApi> = {
+    const api: Partial<XYCodeWebApi> = {
       getAuth: vi.fn(async () => ({ modelsReady: true, providersCount: 1, managedProvider: null })),
       getMeta: vi.fn(async () => ({
         protocolVersion: '1',
@@ -104,14 +104,14 @@ describe('useKimiWebClient worktree session', () => {
       }),
     };
     const fresh = await import('../src/client/api');
-    fresh.initClientApi(createFakeKimiWebApi(api as KimiWebApi));
-    setKimiClientDeps({ t: (key) => key });
+    fresh.initClientApi(createFakeXYCodeWebApi(api as XYCodeWebApi));
+    setXYCodeClientDeps({ t: (key) => key });
 
-    const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
+    const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
     const { useNewSessionEnvironment } = await import('../src/composables/useNewSessionEnvironment');
     const { promptStore } = await import('../src/stores/prompt');
     const { workspacesStore } = await import('../src/stores/workspaces');
-    const client = useKimiWebClient();
+    const client = useXYCodeWebClient();
     await client.load();
     useNewSessionEnvironment().selectEnvironment('worktree');
     await useNewSessionEnvironment().ensureBranches('workspace-1');

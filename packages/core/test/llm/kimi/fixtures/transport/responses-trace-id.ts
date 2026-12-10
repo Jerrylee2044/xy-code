@@ -1,8 +1,8 @@
 import { testModule } from '../../../harness';
-import type { KimiResponsesTransportFixture } from '../types';
+import type { XYCodeResponsesTransportFixture } from '../types';
 
 export default {
-  name: 'as a Kimi Responses user, I want trace ids preserved from streaming responses',
+  name: 'as a XYCode Responses user, I want trace ids preserved from streaming responses',
   module: testModule(),
   endpoint: { baseUrl: 'https://example.test/v1', apiKey: 'test-key' },
   response: {
@@ -31,4 +31,4 @@ export default {
       messageId: 'resp-kimi',
     },
   },
-} satisfies KimiResponsesTransportFixture;
+} satisfies XYCodeResponsesTransportFixture;

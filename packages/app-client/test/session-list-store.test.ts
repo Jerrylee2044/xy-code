@@ -6,8 +6,8 @@ import { connectionStore } from '../src/stores/connection';
 import { filesStore } from '../src/stores/files';
 import { workspacesStore } from '../src/stores/workspaces';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 import { configStore } from '../src/stores/config';
 import { sessionListStore, setSessionListHooks } from '../src/stores/sessionList';
 import { sessionsStore } from '../src/stores/sessions';
@@ -130,8 +130,8 @@ describe('sessionListStore title domain', () => {
   const failureMock = vi.fn();
 
   beforeEach(() => {
-    initClientApi(createFakeKimiWebApi(apiMock as never));
-    setKimiClientDeps({ t: (key) => key });
+    initClientApi(createFakeXYCodeWebApi(apiMock as never));
+    setXYCodeClientDeps({ t: (key) => key });
     setSessionListHooks({
       pushOperationFailure: failureMock,
       notify: notifyMock,
@@ -141,7 +141,7 @@ describe('sessionListStore title domain', () => {
 
   afterEach(() => {
     resetClientApi();
-    resetKimiClientDeps();
+    resetXYCodeClientDeps();
     setSessionListHooks(null);
   });
 
@@ -276,15 +276,15 @@ describe('sessionListStore cancellable background reads', () => {
     sessionsStore().setActiveSessionId('active');
     connectionStore().eventCountBySession.clear();
     workspacesStore().workspaces = [{ id: 'ws1', root: '/workspace', name: 'workspace', sessionCount: 1 }];
-    initClientApi(createFakeKimiWebApi({ getSession, listSessions, listSessionGroups } as never));
-    setKimiClientDeps({ t: (key) => key });
+    initClientApi(createFakeXYCodeWebApi({ getSession, listSessions, listSessionGroups } as never));
+    setXYCodeClientDeps({ t: (key) => key });
     setSessionListHooks({ pushOperationFailure: failure });
   });
 
   afterEach(() => {
     sessionListStore().cancelBackgroundReads();
     resetClientApi();
-    resetKimiClientDeps();
+    resetXYCodeClientDeps();
     setSessionListHooks(null);
   });
 
@@ -557,8 +557,8 @@ describe('session directories after a project moves', () => {
     listDirectory.mockReset().mockResolvedValue({ items: [], truncated: false });
     getGitStatus.mockReset().mockResolvedValue({ pullRequest: null });
     setWorkspacePrimary.mockReset().mockImplementation(async (_id: string, path: string) => project(path));
-    initClientApi(createFakeKimiWebApi({ listDirectory, getGitStatus, setWorkspacePrimary } as never));
-    setKimiClientDeps({ t: (key) => key });
+    initClientApi(createFakeXYCodeWebApi({ listDirectory, getGitStatus, setWorkspacePrimary } as never));
+    setXYCodeClientDeps({ t: (key) => key });
     workspacesStore().hiddenWorkspaceIds = [];
     workspacesStore().workspaces = [project('/m1'), { ...project('/m1'), id: 'wm_other' }];
     workspacesStore().selectWorkspace('wm_m');
@@ -579,7 +579,7 @@ describe('session directories after a project moves', () => {
     sessionsStore().setSessions([]);
     workspacesStore().workspaces = [];
     resetClientApi();
-    resetKimiClientDeps();
+    resetXYCodeClientDeps();
   });
 
   it.each(['an event', 'a list refresh'])('moves the sessions at the project root and no others after %s', async (source) => {
@@ -642,8 +642,8 @@ describe('facade bridge (rawState accessors → sessionList store)', () => {
   const clientApiMock: Record<string, unknown> = {};
 
   beforeEach(() => {
-    initClientApi(createFakeKimiWebApi(clientApiMock as never));
-    setKimiClientDeps({ t: (key) => key });
+    initClientApi(createFakeXYCodeWebApi(clientApiMock as never));
+    setXYCodeClientDeps({ t: (key) => key });
     clientApiMock.connectEvents = vi.fn(() => ({
       subscribeConversation: vi.fn(),
       unsubscribeConversation: vi.fn(),
@@ -654,16 +654,16 @@ describe('facade bridge (rawState accessors → sessionList store)', () => {
 
   afterEach(() => {
     resetClientApi();
-    resetKimiClientDeps();
+    resetXYCodeClientDeps();
   });
 
   it('facade computeds track store pagination state (read direction)', async () => {
     vi.resetModules();
     const { initClientApi: initFreshClientApi } = await import('../src/client/api');
-    initFreshClientApi(createFakeKimiWebApi(clientApiMock as never));
-    const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
+    initFreshClientApi(createFakeXYCodeWebApi(clientApiMock as never));
+    const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
     const { sessionListStore: freshSessionListStore } = await import('../src/stores/sessionList');
-    const client = useKimiWebClient();
+    const client = useXYCodeWebClient();
 
     expect(client.flatSessionsHasMore.value).toBe(true);
     expect(client.flatSessionsLoadingMore.value).toBe(false);
@@ -678,10 +678,10 @@ describe('facade bridge (rawState accessors → sessionList store)', () => {
   it('facade renameSession writes doneSessions through to the store (write direction)', async () => {
     vi.resetModules();
     const { initClientApi: initFreshClientApi } = await import('../src/client/api');
-    initFreshClientApi(createFakeKimiWebApi(clientApiMock as never));
-    const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
+    initFreshClientApi(createFakeXYCodeWebApi(clientApiMock as never));
+    const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
     const { sessionListStore: freshSessionListStore } = await import('../src/stores/sessionList');
-    const client = useKimiWebClient();
+    const client = useXYCodeWebClient();
 
     clientApiMock.updateSession = vi.fn().mockResolvedValue({});
     freshSessionListStore().doneSessions = [makeSession('a', '2026-01-01T00:00:00.000Z')];

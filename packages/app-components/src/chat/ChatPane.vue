@@ -26,7 +26,7 @@ import BrowserSources from './tool-calls/browser/BrowserSources.vue';
 import NotificationCard from './NotificationCard.vue';
 import { createHistoryImageCache, HistoryImageCacheKey, Markdown, tableSelectionContextText } from '@xy-code/app-markdown';
 import { FetchTurnFileChangesKey, LatestNotifyToolCallIdKey, NotifyUserEnabledKey, SelectionContextMenuKey, SessionRatingKey } from '@xy-code/app-client/contracts';
-import { useKimiWebClient } from '@xy-code/app-client/client';
+import { useXYCodeWebClient } from '@xy-code/app-client/client';
 import { useTurnFileStats } from './useTurnFileStats';
 import { editedFileCount } from '../lib/fileStaleness';
 import type { TurnFileChange } from '@xy-code/app-core/client/types';
@@ -86,7 +86,7 @@ const pastedTextMeta = (lineCount: number): string => t('composer.pastedTextLine
 const isMobile = useIsMobile();
 const queueSteerLabel = computed(() => t(isMobile.value ? 'composer.queueSteerMobile' : 'composer.queueSteer'));
 
-const client = useKimiWebClient();
+const client = useXYCodeWebClient();
 const browserReferenceHost = useComposerBrowserReferenceHost();
 
 const { confirm } = useConfirmDialog();

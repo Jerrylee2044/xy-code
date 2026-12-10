@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { OpenInServiceKey, OpenWithDefaultAppKey } from '@xy-code/app-client/contracts';
 import type { FileData } from '@xy-code/app-core/client/types';
 import FilePreview from '../src/FilePreview.vue';
@@ -33,7 +33,7 @@ function binaryFile(path: string): FileData {
 
 function mount(file: FileData | null, openWithDefaultApp?: (path: string) => Promise<boolean>, extra: { error?: string; displayPath?: string } = {}) {
   app = createApp({ render: () => h(FilePreview, { file, loading: false, ...extra }) });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.provide(OpenInServiceKey, undefined);
   if (openWithDefaultApp !== undefined) app.provide(OpenWithDefaultAppKey, openWithDefaultApp);
   app.mount(host);

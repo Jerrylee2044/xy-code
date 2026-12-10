@@ -1,14 +1,14 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, ref, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { IconResolverKey } from '@xy-code/app-ui';
 
 vi.mock('@xy-code/app-client/client', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@xy-code/app-client/client')>();
   return {
     ...actual,
-    useKimiWebClient: () => ({
+    useXYCodeWebClient: () => ({
       goal: ref(null),
       activeSessionId: ref(undefined),
       activeSessionWorktree: ref(undefined),
@@ -97,7 +97,7 @@ describe('ChatDock pending approvals', () => {
         onApproval: (...args: unknown[]) => decisions.push(args),
       }),
     });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.provide(IconResolverKey, name => ({ render: () => h('svg', { 'data-icon': name }) }));
     app.provide(panelApiKey, undefined);
     app.mount(host);

@@ -5,9 +5,9 @@ import { fileURLToPath } from 'node:url';
 import { resolveServerInstancesDir } from '@xy-code/kap-server';
 import {
   createTestHome,
-  kimiCliCommand,
-  kimiCliEnv,
-  kimiServiceStubs,
+  xyCodeCliCommand,
+  xyCodeCliEnv,
+  xyCodeServiceStubs,
   TestProcess,
   TIMEOUTS,
   until,
@@ -41,7 +41,7 @@ describe('kimi web foreground shutdown', () => {
       let server: TestProcess | undefined;
       try {
         const failingHook = failure === 'hook';
-        const command = failingHook ? kimiCliCommand('source') : kimiCliCommand();
+        const command = failingHook ? xyCodeCliCommand('source') : xyCodeCliCommand();
         server = TestProcess.start({
           label: 'kimi web',
           command: {
@@ -51,9 +51,9 @@ describe('kimi web foreground shutdown', () => {
           },
           args: failingHook ? [] : ['web', '--port', '0', '--no-open'],
           cwd: home.workspace,
-          env: kimiCliEnv(home, { FORCE_COLOR: '0' }),
+          env: xyCodeCliEnv(home, { FORCE_COLOR: '0' }),
           logDir: home.root,
-          fetchStubs: kimiServiceStubs(),
+          fetchStubs: xyCodeServiceStubs(),
           stdin: useSignalPreload,
         });
         await server.waitForLine((line) => /^\s*Local:\s+http:\/\/127\.0\.0\.1:\d+/.test(line));
@@ -97,7 +97,7 @@ describe('kimi web foreground shutdown', () => {
       const home = await createTestHome('web-shutdown-forced');
       let server: TestProcess | undefined;
       try {
-        const command = kimiCliCommand('source');
+        const command = xyCodeCliCommand('source');
         server = TestProcess.start({
           label: 'kimi web',
           command: {
@@ -107,9 +107,9 @@ describe('kimi web foreground shutdown', () => {
           },
           args: [],
           cwd: home.workspace,
-          env: kimiCliEnv(home, { FORCE_COLOR: '0' }),
+          env: xyCodeCliEnv(home, { FORCE_COLOR: '0' }),
           logDir: home.root,
-          fetchStubs: kimiServiceStubs(),
+          fetchStubs: xyCodeServiceStubs(),
           stdin: useSignalPreload,
         });
         await server.waitForLine((line) => /^\s*Local:\s+http:\/\/127\.0\.0\.1:\d+/.test(line));

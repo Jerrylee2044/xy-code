@@ -299,7 +299,7 @@ describe('image blocks with invalid data', () => {
     }
   }, 60_000);
 
-  it('a data-URL image in a Kimi-only format reaches a Kimi model but is replaced elsewhere (l2)', async () => {
+  it('a data-URL image in a XYCode-only format reaches a XYCode model but is replaced elsewhere (l2)', async () => {
     const cases = [
       { label: 'bmp-kimi', kind: 'kimi', accepted: true },
       { label: 'bmp-openai', kind: 'openai', accepted: false },
@@ -697,12 +697,12 @@ describe('tool exchange structure', () => {
     });
     expect(trailingContent.some((part) => part.type === 'image_url')).toBe(true);
 
-    const kimiWire = await runMediaToolResultCase('kimi', 'media-result-kimi');
-    const kimiTool = kimiWire.find((message) => message['role'] === 'tool');
-    const kimiContent = kimiTool?.['content'] as { type: string }[];
-    expect(Array.isArray(kimiContent)).toBe(true);
-    expect(kimiContent.some((part) => part.type === 'image_url')).toBe(true);
-    expect(kimiWire.at(-1)?.['role']).toBe('tool');
+    const xyCodeWire = await runMediaToolResultCase('kimi', 'media-result-kimi');
+    const xyCodeTool = xyCodeWire.find((message) => message['role'] === 'tool');
+    const xyCodeContent = xyCodeTool?.['content'] as { type: string }[];
+    expect(Array.isArray(xyCodeContent)).toBe(true);
+    expect(xyCodeContent.some((part) => part.type === 'image_url')).toBe(true);
+    expect(xyCodeWire.at(-1)?.['role']).toBe('tool');
   }, 60_000);
 
   it('tool call ids are sanitized (64-char, safe charset) consistently across call and result', async () => {

@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { XY_CODE_PROVIDER_NAME } from '@xy-code/xy-code-oauth';
-import { createKimiServices, type KimiServices } from '@xy-code/testkit/services';
+import { createXYCodeServices, type XYCodeServices } from '@xy-code/testkit/services';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { FeedbackService } from '#/features/feedback/feedbackService';
@@ -54,11 +54,11 @@ function service(options: {
 }
 
 describe('FeedbackService', () => {
-  let services: KimiServices;
+  let services: XYCodeServices;
   const at = (path: string): string => `${services.origin}${path}`;
 
   beforeEach(() => {
-    services = createKimiServices();
+    services = createXYCodeServices();
     vi.stubGlobal('fetch', services.fetch);
   });
 

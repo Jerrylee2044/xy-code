@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { computed, createApp, h, nextTick, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import type { ToolCall } from '@xy-code/app-core/client/types';
 import { BrowserReceiptReaderKey, loadBrowserReceipt, type BrowserReceiptImage, type BrowserReceiptReader } from '../src/chat/tool-calls/browserReceipts';
 import BrowserReceiptThumb from '../src/chat/tool-calls/browser/BrowserReceiptThumb.vue';
@@ -29,7 +29,7 @@ afterEach(() => {
 
 function mount(render: () => ReturnType<typeof h>, reader?: BrowserReceiptReader, provide?: (target: App) => void): HTMLElement {
   app = createApp({ render });
-  app.use(createKimiI18n({ locale: 'zh' }));
+  app.use(createXYCodeI18n({ locale: 'zh' }));
   if (reader) app.provide(BrowserReceiptReaderKey, reader);
   provide?.(app);
   app.mount(host);

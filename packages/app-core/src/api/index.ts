@@ -1,9 +1,9 @@
 
-export { DaemonKimiWebApi } from './daemon/client';
-export type { DaemonKimiWebApiOptions } from './daemon/client';
-export { createKimiWebApi } from './createKimiWebApi';
+export { DaemonXYCodeWebApi } from './daemon/client';
+export type { DaemonXYCodeWebApiOptions } from './daemon/client';
+export { createXYCodeWebApi } from './createXYCodeWebApi';
 export type { HostRoutingControls } from './hostRouting';
-export type { CreateKimiWebApiDeps } from './createKimiWebApi';
+export type { CreateXYCodeWebApiDeps } from './createXYCodeWebApi';
 export { DaemonHttpClient, KIMI_AUTH_REQUIRED_CODE, KIMI_AUTH_REJECTED_CODE, SERVER_AUTH_UNAUTHORIZED_CODE } from './daemon/http';
 export type { DaemonHttpClientOptions } from './daemon/http';
 export { DaemonEventSocket } from './daemon/ws';
@@ -17,7 +17,7 @@ export {
   isModelTurnErrorNotice,
   type CompactionStatus,
   type EventMeta,
-  type KimiClientState,
+  type XYCodeClientState,
   type ReduceContext,
 } from './daemon/eventReducer';
 export { shallowEqualArray, shallowEqualRecord } from './daemon/sliceEquality';

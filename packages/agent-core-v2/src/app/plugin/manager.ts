@@ -47,7 +47,7 @@ import {
 } from './types';
 
 export interface PluginManagerOptions {
-  readonly kimiHomeDir: string;
+  readonly xyCodeHomeDir: string;
   readonly client?: 'desktop' | 'cli';
   readonly platform?: NodeJS.Platform;
   readonly availability?: PluginAvailabilityStore;
@@ -97,7 +97,7 @@ type PluginInspection = Pick<
 const INSPECTION_CACHE_LIMIT = 20;
 
 export class PluginManager {
-  private readonly kimiHomeDir: string;
+  private readonly xyCodeHomeDir: string;
   private readonly client: 'desktop' | 'cli';
   private readonly platform: NodeJS.Platform;
   private readonly availability: PluginAvailabilityStore;
@@ -111,20 +111,20 @@ export class PluginManager {
   private managedRecords = new Map<string, PluginRecord>();
 
   constructor(options: PluginManagerOptions) {
-    this.kimiHomeDir = options.kimiHomeDir;
+    this.xyCodeHomeDir = options.xyCodeHomeDir;
     this.client = options.client ?? 'cli';
     this.platform = options.platform ?? process.platform;
-    this.availability = options.availability ?? new PluginAvailabilityStore(options.kimiHomeDir);
+    this.availability = options.availability ?? new PluginAvailabilityStore(options.xyCodeHomeDir);
     this.discoverSkills = options.discoverSkills ?? discoverFileSkills;
     this.managedPlugins = options.managedPlugins ?? (() => []);
     this.pluginsPolicy = options.pluginsPolicy ?? (() => ({}));
-    this.packages = new PluginPackageCache(options.kimiHomeDir);
+    this.packages = new PluginPackageCache(options.xyCodeHomeDir);
   }
 
   async load(): Promise<void> {
     await this.availability.refresh();
     const [file, managed] = await Promise.all([
-      readInstalled(this.kimiHomeDir),
+      readInstalled(this.xyCodeHomeDir),
       this.loadManagedRecords(),
     ]);
     const next = new Map<string, PluginRecord>();
@@ -342,7 +342,7 @@ export class PluginManager {
         );
       }
       this.assertMutablePlugin(id);
-      managedCopy = await copyPluginToManagedRoot(this.kimiHomeDir, id, sourceRoot);
+      managedCopy = await copyPluginToManagedRoot(this.xyCodeHomeDir, id, sourceRoot);
       const normalizedRoot = managedCopy.root;
       const managedParsed = await parseManifest(normalizedRoot);
       const existing = this.userRecords.get(id);
@@ -521,7 +521,7 @@ export class PluginManager {
     const prevIds = new Set(this.list().map((record) => record.id));
     await this.availability.refresh();
     const [file, managed] = await Promise.all([
-      readInstalled(this.kimiHomeDir),
+      readInstalled(this.xyCodeHomeDir),
       this.loadManagedRecords(),
     ]);
     const next = new Map<string, PluginRecord>();
@@ -559,7 +559,7 @@ export class PluginManager {
           ...hook,
           cwd: record.root,
           env: {
-            XY_CODE_HOME: this.kimiHomeDir,
+            XY_CODE_HOME: this.xyCodeHomeDir,
             KIMI_PLUGIN_ROOT: record.root,
           },
         });
@@ -658,7 +658,7 @@ export class PluginManager {
         out[pluginMcpRuntimeName(record.id, name)] = withPluginMcpRuntime(
           withMcpServerEnabled(config, true),
           record.root,
-          this.kimiHomeDir,
+          this.xyCodeHomeDir,
         );
       }
     }
@@ -678,7 +678,7 @@ export class PluginManager {
         const effective = withPluginMcpRuntime(
           withMcpServerEnabled(config, enabled),
           record.root,
-          this.kimiHomeDir,
+          this.xyCodeHomeDir,
         );
         out.push({
           name: pluginMcpRuntimeName(record.id, name),
@@ -816,7 +816,7 @@ export class PluginManager {
       capabilities: record.capabilities,
       github: record.github,
     }));
-    await writeInstalled(this.kimiHomeDir, { version: 1, plugins: installed });
+    await writeInstalled(this.xyCodeHomeDir, { version: 1, plugins: installed });
   }
 
   private async materialize(
@@ -951,11 +951,11 @@ async function normalizeInstallRoot(rootPath: string): Promise<string> {
 }
 
 async function copyPluginToManagedRoot(
-  kimiHomeDir: string,
+  xyCodeHomeDir: string,
   id: string,
   sourceRoot: string,
 ): Promise<ManagedPluginCopy> {
-  const managedRoot = path.join(kimiHomeDir, 'plugins', 'managed', id);
+  const managedRoot = path.join(xyCodeHomeDir, 'plugins', 'managed', id);
   const managedDir = path.dirname(managedRoot);
   await mkdir(managedDir, { recursive: true });
   const stagingRoot = await mkdtemp(path.join(managedDir, `${id}-`));
@@ -1227,13 +1227,13 @@ function withMcpServerEnabled(config: McpServerConfig, enabled: boolean): McpSer
 function withPluginMcpRuntime(
   config: McpServerConfig,
   pluginRoot: string,
-  kimiHomeDir: string,
+  xyCodeHomeDir: string,
 ): McpServerConfig {
   if (config.transport === 'http' || config.transport === 'sse') return config;
 
   const env = {
     ...config.env,
-    XY_CODE_HOME: kimiHomeDir,
+    XY_CODE_HOME: xyCodeHomeDir,
     KIMI_PLUGIN_ROOT: pluginRoot,
   };
 
@@ -1247,7 +1247,7 @@ function withPluginMcpRuntime(
     };
   }
 
-  if (config.command === 'node' && isKimiNativeBinary()) {
+  if (config.command === 'node' && isXYCodeNativeBinary()) {
     return {
       ...config,
       command: process.execPath,
@@ -1264,7 +1264,7 @@ function isElectron(): boolean {
   return typeof process.versions['electron'] === 'string';
 }
 
-function isKimiNativeBinary(): boolean {
+function isXYCodeNativeBinary(): boolean {
   return !path.basename(process.execPath).toLowerCase().startsWith('node');
 }
 

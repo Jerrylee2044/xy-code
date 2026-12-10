@@ -7,7 +7,7 @@ const NO_SIGN_IN_WITH_A_MODEL_OVER_ACP = 'An ACP editor signs in only after kimi
 selfTest('signIn', {
   positive: {
     'signs a new install in, and the product chats with the model the account offers': {
-      kimiAccount: 'only',
+      xyCodeAccount: 'only',
       run: async ({ product, model, kimi }) => {
         model.script(say('Signed in and ready.'));
         await product.signIn();
@@ -19,7 +19,7 @@ selfTest('signIn', {
       },
     },
     'signs in while another model is configured, and the conversation goes on': {
-      kimiAccount: true,
+      xyCodeAccount: true,
       except: { acp: NO_SIGN_IN_WITH_A_MODEL_OVER_ACP },
       run: async ({ product, model, kimi }) => {
         model.script(say('Before signing in.'), say('After signing in.'));
@@ -36,7 +36,7 @@ selfTest('signIn', {
       },
     },
     'signs in again after the user signed out, and the conversation goes on': {
-      kimiAccount: 'only',
+      xyCodeAccount: 'only',
       except: {
         acp: 'Product gap: after logout and a sign-in from the terminal, kimi acp keeps answering the session the editor already had with "Model … is not configured in config.toml"; only a new session picks up the account again.',
       },
@@ -57,14 +57,14 @@ selfTest('signIn', {
     'fails when the scenario gave the product no account to sign in to': {
       run: async ({ product, model }) => {
         model.script(say('Still on the configured model.'));
-        await expect(product.signIn()).rejects.toThrow('kimiAccount option');
+        await expect(product.signIn()).rejects.toThrow('xyCodeAccount option');
         await product.send('Hello.');
         await product.waitIdle();
         await product.expectReply('Still on the configured model.');
       },
     },
     'fails when the user declines the sign-in in the browser, and signs in on the next try': {
-      kimiAccount: 'only',
+      xyCodeAccount: 'only',
       run: async ({ product, model, kimi }) => {
         model.script(say('Signed in on the second try.'));
         kimi.declineNextSignIn();
@@ -77,7 +77,7 @@ selfTest('signIn', {
       },
     },
     'fails when someone is signed in already': {
-      kimiAccount: 'only',
+      xyCodeAccount: 'only',
       run: async ({ product, model, kimi }) => {
         model.script(say('Signed in once.'));
         await product.signIn();

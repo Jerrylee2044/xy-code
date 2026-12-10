@@ -20,7 +20,7 @@ export type PickDirectoryResult =
 
 export async function pickWorkspaceDirectory(opts: { title: string }): Promise<PickDirectoryResult> {
   try {
-    const result = await (window as unknown as { kimiDesktop: DesktopBridge }).kimiDesktop.showOpenDialog({
+    const result = await (window as unknown as { xyCodeDesktop: DesktopBridge }).xyCodeDesktop.showOpenDialog({
       title: opts.title,
       properties: ['openDirectory', 'createDirectory', 'multiSelections'],
     });
@@ -32,7 +32,7 @@ export async function pickWorkspaceDirectory(opts: { title: string }): Promise<P
 }
 
 export async function pickNativeFile(opts: { title: string; defaultPath?: string }): Promise<string | undefined> {
-  const result = await (window as unknown as { kimiDesktop: DesktopBridge }).kimiDesktop.showOpenDialog({
+  const result = await (window as unknown as { xyCodeDesktop: DesktopBridge }).xyCodeDesktop.showOpenDialog({
     title: opts.title,
     defaultPath: opts.defaultPath,
     properties: ['openFile', 'showHiddenFiles'],

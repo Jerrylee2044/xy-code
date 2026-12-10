@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, defineComponent, effectScope, h, nextTick, provide, ref, shallowRef, type App, type EffectScope } from 'vue';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { DaemonNetworkError } from '@xy-code/app-core/api';
 
 import TurnFeedbackActions from '../../src/renderer/components/feedback/TurnFeedbackActions.vue';
@@ -19,7 +19,7 @@ const { api, getClientConfig, track } = vi.hoisted(() => ({
   getClientConfig: vi.fn(),
   track: vi.fn(),
 }));
-vi.mock('../../src/renderer/api', () => ({ getKimiWebApi: () => api }));
+vi.mock('../../src/renderer/api', () => ({ getXYCodeWebApi: () => api }));
 vi.mock('../../src/renderer/lib/track', () => ({ track }));
 vi.mock('@xy-code/app-client/client', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@xy-code/app-client/client')>();
@@ -110,7 +110,7 @@ describe('TurnFeedbackActions and TurnFeedbackPopover', () => {
         return () => h(TurnFeedbackActions, { target });
       },
     }));
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(container);
     await nextTick();
 
@@ -141,7 +141,7 @@ describe('TurnFeedbackActions and TurnFeedbackPopover', () => {
           return () => h(TurnFeedbackActions, { target });
         },
       }));
-      app.use(createKimiI18n({ locale: 'en' }));
+      app.use(createXYCodeI18n({ locale: 'en' }));
       app.mount(container);
       await nextTick();
 
@@ -194,7 +194,7 @@ describe('TurnFeedbackActions and TurnFeedbackPopover', () => {
         return () => h(TurnFeedbackPopover, { anchor, target, saving: false, updating: false });
       },
     }));
-    app.use(createKimiI18n({ locale: 'zh' }));
+    app.use(createXYCodeI18n({ locale: 'zh' }));
     app.mount(container);
     await nextTick();
 
@@ -242,7 +242,7 @@ describe('TurnFeedbackActions and TurnFeedbackPopover', () => {
         return () => h(TurnFeedbackPopover, { anchor, target, saving: false, updating: false });
       },
     }));
-    app.use(createKimiI18n({ locale: 'zh' }));
+    app.use(createXYCodeI18n({ locale: 'zh' }));
     app.mount(container);
     await nextTick();
 
@@ -275,7 +275,7 @@ describe('TurnFeedbackActions and TurnFeedbackPopover', () => {
         return () => h(TurnFeedbackPopover, { anchor, target, saving: false, updating: false });
       },
     }));
-    app.use(createKimiI18n({ locale: 'zh' }));
+    app.use(createXYCodeI18n({ locale: 'zh' }));
     app.mount(container);
     await nextTick();
 
@@ -348,7 +348,7 @@ describe('reply_feedback_popover_closed telemetry', () => {
         return () => showActions.value ? h(TurnFeedbackActions, { target: currentTarget.value }) : null;
       },
     }));
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(container);
     const nextTurn = async (): Promise<void> => {
       replySeq += 1;

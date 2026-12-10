@@ -1,7 +1,7 @@
 import { flushTelemetry, setTelemetryContext, track, withTelemetryContext } from '@xy-code/telemetry';
 import {
-  createKimiHarness,
-  type KimiHarness,
+  createXYCodeHarness,
+  type XYCodeHarness,
   type ListSessionsOptions,
   type SessionSummary,
   type TelemetryClient,
@@ -88,7 +88,7 @@ export function registerSessionCommand(parent: Command, deps?: Partial<SessionLi
 function createDefaultSessionListDeps(
   overrides: Partial<SessionListDeps> = {},
 ): SessionListDeps & { readonly close: () => Promise<void> } {
-  let harness: KimiHarness | undefined;
+  let harness: XYCodeHarness | undefined;
   const identity = createXYCodeHostIdentity();
   const telemetryClient: TelemetryClient = {
     track,
@@ -96,8 +96,8 @@ function createDefaultSessionListDeps(
     setContext: setTelemetryContext,
     flush: () => flushTelemetry(),
   };
-  const getHarness = (): KimiHarness => {
-    harness ??= createKimiHarness({
+  const getHarness = (): XYCodeHarness => {
+    harness ??= createXYCodeHarness({
       homeDir: createCliTelemetryBootstrap().homeDir,
       identity,
       clientKind: CLI_CLIENT_KIND,

@@ -9,12 +9,12 @@ import { foldDaemonThinkingLevel } from '@xy-code/app-core/lib';
 import { loadWorkspaceNameOverridesById, saveWorkspaceNameOverridesById } from '@xy-code/app-core/lib';
 import { insertSessionByRecency } from '@xy-code/app-core/lib';
 import { safeRemove, STORAGE_KEYS } from '@xy-code/app-core/lib';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { createComposerSnapshot, textToDoc } from '@xy-code/app-composer/model';
 import type { Translator } from '@xy-code/app-core/contracts';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 import { approvalsStore } from '../src/stores/approvals';
 import { authStore } from '../src/stores/auth';
 import { modelsStore } from '../src/stores/models';
@@ -85,7 +85,7 @@ function sentPromptId(index = 0): string {
   return (apiMock.submitPrompt.mock.calls[index]![1] as PromptSubmission).promptId!;
 }
 
-const i18n = createKimiI18n({ locale: 'en' });
+const i18n = createXYCodeI18n({ locale: 'en' });
 const t: Translator = (key, params) => (params === undefined ? i18n.global.t(key) : i18n.global.t(key, params));
 const { addWorkspaceByPath, createWorkspace, renameWorkspace } = useWorkspaceActions({ t, refreshWorkspaceSkills: vi.fn() });
 
@@ -195,8 +195,8 @@ function resetSessionRuntimeStore(): void {
 }
 const pushFailureSpy = vi.spyOn(warningsStore(), 'pushOperationFailure');
 beforeEach(() => {
-  initClientApi(createFakeKimiWebApi(apiMock as never));
-  setKimiClientDeps({ t });
+  initClientApi(createFakeXYCodeWebApi(apiMock as never));
+  setXYCodeClientDeps({ t });
   pushFailureSpy.mockClear();
   warningsStore().resetWarnings();
   resetWorkspacesStore();
@@ -218,7 +218,7 @@ beforeEach(() => {
 
 afterEach(() => {
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
   setModeHooks(null);
   setPermissionsHooks(null);
 });
@@ -519,8 +519,8 @@ describe('useWorkspaceState — abortCurrentPrompt', () => {
   it('does not fall back when prompt abort succeeds, and drops the aborted prompt bubble', async () => {
     apiMock.abortPrompt.mockResolvedValue({ aborted: true });
     promptStore().setOptimisticMessages('sess_1', [
-      { id: 'm1', sessionId: 'sess_1', role: 'user', content: [], createdAt: '', metadata: { 'kimiWeb.promptId': 'prompt_live' } },
-      { id: 'm2', sessionId: 'sess_1', role: 'user', content: [], createdAt: '', metadata: { 'kimiWeb.promptId': 'prompt_next' } },
+      { id: 'm1', sessionId: 'sess_1', role: 'user', content: [], createdAt: '', metadata: { 'xyCodeWeb.promptId': 'prompt_live' } },
+      { id: 'm2', sessionId: 'sess_1', role: 'user', content: [], createdAt: '', metadata: { 'xyCodeWeb.promptId': 'prompt_next' } },
     ]);
     const workspace = createWorkspaceRig(createState(), abortDeps('prompt_live'));
 
@@ -540,7 +540,7 @@ describe('useWorkspaceState — abortCurrentPrompt', () => {
       whenSessionProfileSettled: () => new Promise<boolean>((done) => { settle = done; }),
       promptIdToAbort: (sid: string) => {
         const pending = promptStore().optimisticMessagesBySession[sid]?.at(-1);
-        return pending?.metadata?.['kimiWeb.promptId'] as string | undefined;
+        return pending?.metadata?.['xyCodeWeb.promptId'] as string | undefined;
       },
     });
 
@@ -569,7 +569,7 @@ describe('useWorkspaceState — abortCurrentPrompt', () => {
       whenSessionProfileSettled: () => (settles.length === 0 ? new Promise<boolean>((done) => { settles.push(done); }) : Promise.resolve(true)),
       promptIdToAbort: (sid: string) => {
         const pending = promptStore().optimisticMessagesBySession[sid]?.at(-1);
-        return pending?.metadata?.['kimiWeb.promptId'] as string | undefined;
+        return pending?.metadata?.['xyCodeWeb.promptId'] as string | undefined;
       },
     });
     promptStore().queuedBySession = {
@@ -603,7 +603,7 @@ describe('useWorkspaceState — abortCurrentPrompt', () => {
       whenSessionProfileSettled: () => (settles.length === 0 ? new Promise<boolean>((done) => { settles.push(done); }) : Promise.resolve(true)),
       promptIdToAbort: (sid: string) => {
         const pending = promptStore().optimisticMessagesBySession[sid]?.at(-1);
-        return pending?.metadata?.['kimiWeb.promptId'] as string | undefined;
+        return pending?.metadata?.['xyCodeWeb.promptId'] as string | undefined;
       },
     });
     promptStore().queuedBySession = {
@@ -3289,8 +3289,8 @@ describe('useWorkspaceState — snapshot prompt recovery', () => {
     const bubbles = promptStore().optimisticMessagesBySession.sess_1 ?? [];
     expect(bubbles).toHaveLength(1);
     expect(bubbles[0]?.metadata).toMatchObject({
-      'kimiWeb.steered': true,
-      'kimiWeb.steerPhase': 'accepted',
+      'xyCodeWeb.steered': true,
+      'xyCodeWeb.steerPhase': 'accepted',
     });
   });
 
@@ -3307,8 +3307,8 @@ describe('useWorkspaceState — snapshot prompt recovery', () => {
     expect(apiMock.submitPrompt).not.toHaveBeenCalled();
     expect(apiMock.steerPrompts).not.toHaveBeenCalled();
     expect(promptStore().optimisticMessagesBySession.sess_1?.[0]?.metadata).toMatchObject({
-      'kimiWeb.steered': true,
-      'kimiWeb.steerPhase': 'accepted',
+      'xyCodeWeb.steered': true,
+      'xyCodeWeb.steerPhase': 'accepted',
     });
   });
 
@@ -6141,7 +6141,7 @@ describe('setNotifyUserEnabled', () => {
     expect(configStore().experimentalFlags['notify_user']).toBe(true);
 
     configStore().resetConfig();
-    vi.stubGlobal('kimiDesktop', {});
+    vi.stubGlobal('xyCodeDesktop', {});
     apiMock.setConfig.mockClear();
     expect(await configStore().setNotifyUserEnabled(true)).toBe(true);
     expect(apiMock.setConfig).toHaveBeenCalledWith({
@@ -6536,7 +6536,7 @@ describe('setNotifyUserEnabled', () => {
     expect(await configStore().setExperimentalFlag('context_inspector', true)).toBe(false);
     expect(apiMock.setConfig).not.toHaveBeenCalled();
 
-    vi.stubGlobal('kimiDesktop', {});
+    vi.stubGlobal('xyCodeDesktop', {});
     expect(await configStore().setExperimentalFlag('context_inspector', true)).toBe(true);
     expect(apiMock.setConfig).toHaveBeenLastCalledWith({
       experimental: { desktop: { context_inspector: true } },

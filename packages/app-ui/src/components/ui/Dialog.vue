@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, watch, type StyleValue } from 'vue';
-import { useKimiI18n } from '@xy-code/app-i18n';
+import { useXYCodeI18n } from '@xy-code/app-i18n';
 import { pushDialog, removeDialog, topDialogId } from '../../composables/dialogStack';
 import IconButton from './IconButton.vue';
 import Icon from './Icon.vue';
@@ -37,7 +37,7 @@ const emit = defineEmits<{
   close: [];
 }>();
 
-const { t } = useKimiI18n();
+const { t } = useXYCodeI18n();
 
 const panel = ref<HTMLElement | null>(null);
 let previouslyFocused: Element | null = null;

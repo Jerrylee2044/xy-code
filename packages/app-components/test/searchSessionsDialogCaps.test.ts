@@ -2,7 +2,7 @@
 import { createApp, h, nextTick, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { Session, WorkspaceView } from '@xy-code/app-core/client/types';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import SearchSessionsDialog from '../src/dialogs/SearchSessionsDialog.vue';
 
 let app: App | null = null;
@@ -48,7 +48,7 @@ async function mountDialog(workspaceCount: number, sessionCount = 0): Promise<vo
   app = createApp({
     render: () => h(SearchSessionsDialog, { sessions, workspaces, activeId: '' }),
   });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.mount(host);
   await nextTick();
 }
@@ -70,7 +70,7 @@ describe('SearchSessionsDialog workspace paths', () => {
   it('matches and highlights a Windows workspace path whichever slash the query uses', async () => {
     const windows = { id: 'wd_win', name: 'app', root: 'C:/Users/me/code/app', shortPath: '~\\code\\app', sessionCount: 1 } as unknown as WorkspaceView;
     app = createApp({ render: () => h(SearchSessionsDialog, { sessions: [], workspaces: [windows], activeId: '' }) });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
     await nextTick();
 

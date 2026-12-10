@@ -6,7 +6,7 @@ const originalWindow = globalThis.window;
 
 function setBridge(bridge: Record<string, unknown> | undefined): void {
   Object.defineProperty(globalThis, 'window', {
-    value: bridge === undefined ? {} : { kimiDesktop: bridge },
+    value: bridge === undefined ? {} : { xyCodeDesktop: bridge },
     configurable: true,
   });
 }

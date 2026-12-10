@@ -3,15 +3,15 @@ import { say } from '@xy-code/testkit/model';
 import { expect, scenario } from '../../support/scenario';
 
 scenario(
-  'signs a new install in to a Kimi account, chats with the model the account offers, and stays signed in after a restart',
-  { kimiAccount: 'only' },
+  'signs a new install in to a XYCode account, chats with the model the account offers, and stays signed in after a restart',
+  { xyCodeAccount: 'only' },
   async ({ product, model, kimi }) => {
-    model.script(say('Hello from your Kimi plan.'), say('Still signed in.'));
+    model.script(say('Hello from your XYCode plan.'), say('Still signed in.'));
 
     await product.signIn();
     await product.send('Hi there');
     await product.waitIdle();
-    await product.expectReply('Hello from your Kimi plan.');
+    await product.expectReply('Hello from your XYCode plan.');
 
     await product.restart();
     await product.send('Are you still there?');

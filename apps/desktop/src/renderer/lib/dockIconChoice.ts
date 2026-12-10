@@ -8,7 +8,7 @@ interface DockIconBridge {
 }
 
 function bridge(): DockIconBridge | undefined {
-  return (window as { kimiDesktop?: DockIconBridge }).kimiDesktop;
+  return (window as { xyCodeDesktop?: DockIconBridge }).xyCodeDesktop;
 }
 
 export function canSetDockIconChoice(): boolean {

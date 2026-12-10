@@ -1,5 +1,5 @@
 import { ref, shallowReactive, type Ref } from 'vue';
-import type { KimiEventConnection, KimiWebApi } from '@xy-code/app-core/api';
+import type { XYCodeEventConnection, XYCodeWebApi } from '@xy-code/app-core/api';
 import {
   applyConversationFrame,
   EMPTY_CONVERSATION,
@@ -57,8 +57,8 @@ export interface ConversationPool {
 }
 
 export function createConversationPool(deps: {
-  api: () => KimiWebApi;
-  connection: () => KimiEventConnection | null;
+  api: () => XYCodeWebApi;
+  connection: () => XYCodeEventConnection | null;
   maxParked: number;
   retain?: (entry: ConversationEntry) => boolean;
   listener?: ConversationPoolListener;

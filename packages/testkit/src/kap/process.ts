@@ -1,5 +1,5 @@
 import { TestkitError } from '#/errors';
-import { kimiCliCommand, kimiCliEnv, kimiServiceStubs } from '#/fixtures/cli';
+import { xyCodeCliCommand, xyCodeCliEnv, xyCodeServiceStubs } from '#/fixtures/cli';
 import type { TestHome } from '#/fixtures/home';
 import type { FetchStub } from '#/fixtures/network';
 import { TestProcess, type NodeCommand, type ProcessExit } from '#/fixtures/process';
@@ -111,12 +111,12 @@ export class KapProcess extends KapClient {
 async function launch(options: StartKapProcessOptions, port: string): Promise<{ child: TestProcess; ready: ReadyLine }> {
   const child = TestProcess.start({
     label: 'KAP server',
-    command: options.command ?? kimiCliCommand(),
+    command: options.command ?? xyCodeCliCommand(),
     args: ['web', '--port', port, '--json'],
     cwd: options.home.workspace,
-    env: kimiCliEnv(options.home, options.env),
+    env: xyCodeCliEnv(options.home, options.env),
     logDir: options.home.root,
-    fetchStubs: [...kimiServiceStubs(), ...(options.fetchStubs ?? [])],
+    fetchStubs: [...xyCodeServiceStubs(), ...(options.fetchStubs ?? [])],
   });
   try {
     const line = await child.waitForLine((text) => text.trimStart().startsWith('{'), { description: 'the KAP ready line' });

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import SecondaryModelPicker from '../src/settings/SecondaryModelPicker.vue';
 
 type Selection = { model: string | null; effort?: string };
@@ -43,7 +43,7 @@ function mount(modelValue = 'a'): void {
         onSelect: (value: Selection) => selected.push(value),
       }),
   });
-  app.use(createKimiI18n({ locale: 'zh' }));
+  app.use(createXYCodeI18n({ locale: 'zh' }));
   app.mount(host);
 }
 

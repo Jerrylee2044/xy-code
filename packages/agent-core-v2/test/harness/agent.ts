@@ -285,7 +285,7 @@ export const MOCK_PROVIDER = {
 
 interface TestModelProviderOptions {
   readonly promptCacheKey?: string;
-  readonly kimiRequestHeaders?: Record<string, string>;
+  readonly xyCodeRequestHeaders?: Record<string, string>;
   readonly endpoint?: TestModelEndpoint;
   readonly modelResolver?: Pick<IProviderCatalogService, 'get'> & Partial<IProviderCatalogService>;
 }
@@ -296,7 +296,7 @@ function mutedDateChangeEnvironment(): EnvironmentDisclosureSnapshot {
 
 const DATE_CHANGE_MUTED_CWD = '/__harness_date_change_muted__';
 
-interface KimiConfig {
+interface XYCodeConfig {
   readonly providers: Record<string, ProviderConfigForConfig>;
   readonly models?: ModelsSection;
   readonly defaultProvider?: string;
@@ -490,7 +490,7 @@ export interface TestAgentOptions {
   | (Pick<IExternalHooksRunnerService, 'trigger' | 'triggerBlock' | 'fireAndForgetTrigger'> &
     Partial<Pick<IExternalHooksRunnerService, 'hasHooksFor'>>)
   | undefined;
-  readonly initialConfig?: Partial<KimiConfig> | undefined;
+  readonly initialConfig?: Partial<XYCodeConfig> | undefined;
   readonly autoConfigure?: boolean | undefined;
   readonly autoStart?: boolean | undefined;
   readonly cwd?: string | undefined;
@@ -698,7 +698,7 @@ export function modelProviderOptionServices(
   return { providerCatalog: options };
 }
 
-export function configServices(readConfig: () => KimiConfig): TestAgentServiceOverride {
+export function configServices(readConfig: () => XYCodeConfig): TestAgentServiceOverride {
   return appService(IConfigService, configService(readConfig));
 }
 
@@ -1148,7 +1148,7 @@ export class AgentTestContext {
   private agentLifecycleScope: Scope | undefined;
   private readonly disposables: IDisposable[] = [];
   private suppressWireSnapshot = false;
-  kimiConfig: KimiConfig;
+  xyCodeConfig: XYCodeConfig;
   private cwd = process.cwd();
   private closed = false;
   private closing: Promise<void> | undefined;
@@ -1173,7 +1173,7 @@ export class AgentTestContext {
     if (options.cwd !== undefined) this.cwd = options.cwd;
     this.serviceOverrides = flattenServiceOverrides(overrides);
     this.emitter.on('error', () => { });
-    this.kimiConfig = applyTestAgentOptionsToConfig(emptyConfig(), options);
+    this.xyCodeConfig = applyTestAgentOptionsToConfig(emptyConfig(), options);
 
     const sessionId = 'test-session';
     const agentId = 'main';
@@ -1200,7 +1200,7 @@ export class AgentTestContext {
           reg.define(IBlobStore, BlobStoreService);
           reg.defineInstance(
             IConfigService,
-            configService(() => this.kimiConfig),
+            configService(() => this.xyCodeConfig),
           );
           reg.defineInstance(IAgentIdentity, stubAgentIdentity());
           reg.defineInstance(
@@ -1884,7 +1884,7 @@ export class AgentTestContext {
     modelCapabilities?: TestModelCapabilities,
     preserveProfile = false,
   ): void {
-    this.kimiConfig = configWithProvider(this.kimiConfig, provider, modelCapabilities);
+    this.xyCodeConfig = configWithProvider(this.xyCodeConfig, provider, modelCapabilities);
     (this.get(IProviderCatalogService) as Partial<ProviderCatalogService>).notifyConfigChanged?.();
     if (preserveProfile) return;
     const profile = this.get(IAgentLoopService);
@@ -2211,7 +2211,7 @@ export class AgentTestContext {
   private async resumeAgent(model: TestAgentOptions, internal: boolean): Promise<AgentTestContext> {
     await this.waitForSessionMetadata();
     await this.drainWirePersistence();
-    const configSnapshot = structuredClone(this.get(IConfigService).getAll() as KimiConfig);
+    const configSnapshot = structuredClone(this.get(IConfigService).getAll() as XYCodeConfig);
     const records = (await this.persistedRecords()).filter((record) => record['agentId'] === undefined || record['agentId'] === 'main');
     const resumed = createTestAgent(
       { autoConfigure: false, cwd: this.cwd, providerCatalog: this.options.providerCatalog, hookEngine: this.options.hookEngine, storage: this.storage, ...model },
@@ -2341,7 +2341,7 @@ export class AgentTestContext {
   async expectResumeMatches(): Promise<void> {
     await this.waitForSessionMetadata();
     await this.drainWirePersistence();
-    const configSnapshot = structuredClone(this.get(IConfigService).getAll() as KimiConfig);
+    const configSnapshot = structuredClone(this.get(IConfigService).getAll() as XYCodeConfig);
     let wireHistory = (await this.persistedRecords()).filter((record) => record['agentId'] === undefined || record['agentId'] === 'main');
     let resumedThroughRecord = wireHistory.length;
     const resumed = createTestAgent(
@@ -2901,11 +2901,11 @@ function configStateSnapshot(ctx: AgentTestContext): ResumeStateSnapshot['config
   };
 }
 
-function emptyConfig(): KimiConfig {
+function emptyConfig(): XYCodeConfig {
   return configWithProvider({ providers: {} }, MOCK_PROVIDER, undefined);
 }
 
-function applyTestAgentOptionsToConfig(config: KimiConfig, options: TestAgentOptions): KimiConfig {
+function applyTestAgentOptionsToConfig(config: XYCodeConfig, options: TestAgentOptions): XYCodeConfig {
   const initialConfig = options.initialConfig ?? {};
   return {
     ...config,
@@ -2921,7 +2921,7 @@ function applyTestAgentOptionsToConfig(config: KimiConfig, options: TestAgentOpt
   };
 }
 
-function configService(readConfig: () => KimiConfig): IConfigService {
+function configService(readConfig: () => XYCodeConfig): IConfigService {
   const effectiveConfig = () => configWithEnvOverrides(readConfig());
   const memory = new Map<string, unknown>();
   const sectionEmitter = new Emitter<{
@@ -2978,7 +2978,7 @@ function configService(readConfig: () => KimiConfig): IConfigService {
   } as unknown as IConfigService;
 }
 
-function configWithEnvOverrides(config: KimiConfig): KimiConfig {
+function configWithEnvOverrides(config: XYCodeConfig): XYCodeConfig {
   const maxCompletionTokens =
     parseEnvCompletionTokens(process.env['KIMI_MODEL_MAX_COMPLETION_TOKENS']) ??
     parseEnvCompletionTokens(process.env['KIMI_MODEL_MAX_TOKENS']);
@@ -3081,10 +3081,10 @@ function asMutableRecord(value: unknown): Record<string, unknown> {
 }
 
 function configWithProvider(
-  config: KimiConfig,
+  config: XYCodeConfig,
   provider: TestProviderConfig,
   modelCapabilities: TestModelCapabilities | undefined,
-): KimiConfig {
+): XYCodeConfig {
   const providerName = 'test-provider';
   const maxContextSize = modelCapabilities?.maxContextSize;
   return {
@@ -3108,7 +3108,7 @@ function configWithProvider(
   };
 }
 
-function providerConfigForAlias(provider: TestProviderConfig): KimiConfig['providers'][string] {
+function providerConfigForAlias(provider: TestProviderConfig): XYCodeConfig['providers'][string] {
   return {
     type: provider.type,
     apiKey: provider.apiKey,

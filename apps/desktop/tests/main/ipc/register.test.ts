@@ -1456,7 +1456,7 @@ describe('canaryImportStableSettings quit guard', () => {
 
 describe('prPreview and runtimeEnvironment IPC sender guards', () => {
   it('allows main-window sender in Canary and rejects foreign senders', async () => {
-    const userDataDir = mkdtempSync(join(tmpdir(), 'kimi-runtime-env-ipc-'));
+    const userDataDir = mkdtempSync(join(tmpdir(), 'xy-code-runtime-env-ipc-'));
     const { app } = await import('electron');
     vi.mocked(app.getPath).mockImplementation((name: string) => (name === 'userData' ? userDataDir : `/tmp/${name}`));
     const mainWebContents = {};

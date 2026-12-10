@@ -38,7 +38,7 @@ vi.mock('@xy-code/app-composer/transcript', async () => {
 vi.mock('@xy-code/app-client/client', async () => {
   const vue = await import('vue');
   return {
-    useKimiWebClient: () => ({
+    useXYCodeWebClient: () => ({
       experimentalFlags: vue.ref({}),
       activeSessionId: vue.ref(null),
       resolveImageUrl: (src: string) => src,
@@ -51,7 +51,7 @@ vi.mock('@xy-code/app-client/client', async () => {
   };
 });
 
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import type { ChatTurn } from '@xy-code/app-core/client/types';
 import { useTranscriptScroll, useTurnFolding, type TranscriptScroll } from '@xy-code/app-client/composables';
 import ChatPane from '../src/chat/ChatPane.vue';
@@ -78,7 +78,7 @@ function mount(windowed: boolean): void {
       ]);
     },
   });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.mount(host);
 }
 
@@ -161,7 +161,7 @@ describe('ChatPane with the transcript list', () => {
         ]);
       },
     });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
     await nextTick();
     await nextTick();

@@ -1,5 +1,5 @@
 import type { SlashCommandHost } from '#/tui/commands/dispatch';
-import { OAUTH_LOGIN_REQUIRED_CODE } from '../constant/kimi-tui';
+import { OAUTH_LOGIN_REQUIRED_CODE } from '../constant/xy-code-tui';
 
 export function combineStartupNotice(
   existing: string | undefined,

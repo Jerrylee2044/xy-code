@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import { HostRouter, type HostRoutingControls } from '../src/api/hostRouting';
-import type { DaemonKimiWebApi } from '../src/api/daemon/client';
-import type { AppHost, AppWorkspace, KimiEventHandlers, KimiWebApi } from '../src/api/types';
+import type { DaemonXYCodeWebApi } from '../src/api/daemon/client';
+import type { AppHost, AppWorkspace, XYCodeEventHandlers, XYCodeWebApi } from '../src/api/types';
 
 function workspace(id: string, root = `/${id}`): AppWorkspace {
   return {
@@ -85,8 +85,8 @@ async function setup(records: AppHost[] = [host('dev')], remoteWorkspaces = [wor
   const local = client([workspace('local-ws'), ...remoteWorkspaces.map((item) => ({ ...item, hostId: 'dev' }))]);
   local.api.listHosts.mockResolvedValue(records);
   const remote = client(remoteWorkspaces);
-  const router = new HostRouter(local.api as unknown as DaemonKimiWebApi, () => remote.api as unknown as DaemonKimiWebApi);
-  const api = router.createApi() as KimiWebApi & HostRoutingControls;
+  const router = new HostRouter(local.api as unknown as DaemonXYCodeWebApi, () => remote.api as unknown as DaemonXYCodeWebApi);
+  const api = router.createApi() as XYCodeWebApi & HostRoutingControls;
   return { local, remote, api };
 }
 
@@ -237,7 +237,7 @@ describe('HostRouter', () => {
     const { api, local } = await setup([host('dev', 'pending')]);
     local.api.connectHost.mockResolvedValue(host('dev', 'pending') as never);
     await api.listWorkspaces();
-    const handlers = { onEvent: vi.fn(), onError: vi.fn(), onConnectionChange: vi.fn() } as unknown as KimiEventHandlers;
+    const handlers = { onEvent: vi.fn(), onError: vi.fn(), onConnectionChange: vi.fn() } as unknown as XYCodeEventHandlers;
     api.connectEvents(handlers);
     const changes = () => (handlers.onEvent as ReturnType<typeof vi.fn>).mock.calls.map(([event]) => event);
 
@@ -380,12 +380,12 @@ describe('HostRouter', () => {
   it('applies a host status event without polling', async () => {
     const { api, local } = await setup([host('dev', 'pending')]);
     await api.listWorkspaces();
-    let captured: KimiEventHandlers | undefined;
-    local.api.connectEvents.mockImplementation((next: KimiEventHandlers) => {
+    let captured: XYCodeEventHandlers | undefined;
+    local.api.connectEvents.mockImplementation((next: XYCodeEventHandlers) => {
       captured = next;
       return local.stream;
     });
-    const handlers = { onEvent: vi.fn(), onError: vi.fn(), onConnectionChange: vi.fn() } as unknown as KimiEventHandlers;
+    const handlers = { onEvent: vi.fn(), onError: vi.fn(), onConnectionChange: vi.fn() } as unknown as XYCodeEventHandlers;
     api.connectEvents(handlers);
     (handlers.onEvent as ReturnType<typeof vi.fn>).mockClear();
     const listCalls = local.api.listHosts.mock.calls.length;
@@ -402,9 +402,9 @@ describe('HostRouter', () => {
   it('forwards remote account and plugin events tagged with their host', async () => {
     const { api, remote } = await setup();
     await api.listWorkspaces();
-    const handlers = { onEvent: vi.fn(), onError: vi.fn(), onConnectionChange: vi.fn() } as unknown as KimiEventHandlers;
+    const handlers = { onEvent: vi.fn(), onError: vi.fn(), onConnectionChange: vi.fn() } as unknown as XYCodeEventHandlers;
     api.connectEvents(handlers);
-    const hostHandlers = (remote.api.connectEvents.mock.calls as unknown as [KimiEventHandlers][])[0]![0];
+    const hostHandlers = (remote.api.connectEvents.mock.calls as unknown as [XYCodeEventHandlers][])[0]![0];
 
     hostHandlers.onEvent({ type: 'configChanged', changedFields: ['providers'], config: { providers: {} } }, { sessionId: '' });
     hostHandlers.onEvent({ type: 'modelCatalogChanged', changed: [], unchanged: [], failed: [] }, { sessionId: '' });
@@ -422,10 +422,10 @@ describe('HostRouter', () => {
   it('reports the first connect of a host stream so late hosts get loaded', async () => {
     const { api, remote } = await setup();
     await api.listWorkspaces();
-    const handlers = { onEvent: vi.fn(), onError: vi.fn(), onConnectionChange: vi.fn() } as unknown as KimiEventHandlers;
+    const handlers = { onEvent: vi.fn(), onError: vi.fn(), onConnectionChange: vi.fn() } as unknown as XYCodeEventHandlers;
 
     api.connectEvents(handlers);
-    const hostHandlers = (remote.api.connectEvents.mock.calls as unknown as [KimiEventHandlers][])[0]![0];
+    const hostHandlers = (remote.api.connectEvents.mock.calls as unknown as [XYCodeEventHandlers][])[0]![0];
     hostHandlers.onConnectionChange(true);
     hostHandlers.onConnectionChange(true);
     expect(handlers.onConnectionChange).toHaveBeenCalledTimes(1);
@@ -439,15 +439,15 @@ describe('HostRouter', () => {
   it('names the host whose stream connected and leaves the local stream unnamed', async () => {
     const { api, local, remote } = await setup();
     await api.listWorkspaces();
-    const handlers = { onEvent: vi.fn(), onError: vi.fn(), onConnectionChange: vi.fn() } as unknown as KimiEventHandlers;
+    const handlers = { onEvent: vi.fn(), onError: vi.fn(), onConnectionChange: vi.fn() } as unknown as XYCodeEventHandlers;
 
     api.connectEvents(handlers);
-    const hostHandlers = (remote.api.connectEvents.mock.calls as unknown as [KimiEventHandlers][])[0]![0];
+    const hostHandlers = (remote.api.connectEvents.mock.calls as unknown as [XYCodeEventHandlers][])[0]![0];
     hostHandlers.onConnectionChange(false);
     hostHandlers.onConnectionChange(true);
     expect(handlers.onConnectionChange).toHaveBeenLastCalledWith(true, 'dev');
 
-    const localHandlers = (local.api.connectEvents.mock.calls as unknown as [KimiEventHandlers][])[0]![0];
+    const localHandlers = (local.api.connectEvents.mock.calls as unknown as [XYCodeEventHandlers][])[0]![0];
     localHandlers.onConnectionChange(true);
     expect(handlers.onConnectionChange).toHaveBeenLastCalledWith(true, undefined);
   });
@@ -456,9 +456,9 @@ describe('HostRouter', () => {
     const { api, local, remote } = await setup();
     await api.listWorkspaces();
     const session = await api.createSession({ workspaceId: 'remote-ws' });
-    const handlers = { onEvent: vi.fn(), onError: vi.fn(), onConnectionChange: vi.fn() } as unknown as KimiEventHandlers;
-    let hostHandlers: KimiEventHandlers | undefined;
-    remote.api.connectEvents.mockImplementation((next: KimiEventHandlers) => {
+    const handlers = { onEvent: vi.fn(), onError: vi.fn(), onConnectionChange: vi.fn() } as unknown as XYCodeEventHandlers;
+    let hostHandlers: XYCodeEventHandlers | undefined;
+    remote.api.connectEvents.mockImplementation((next: XYCodeEventHandlers) => {
       hostHandlers = next;
       return remote.stream;
     });
@@ -478,14 +478,14 @@ describe('HostRouter', () => {
     const { api, local, remote } = await setup();
     await api.listWorkspaces();
     const session = await api.createSession({ workspaceId: 'remote-ws' });
-    const handlers = { onEvent: vi.fn(), onError: vi.fn(), onConnectionChange: vi.fn() } as unknown as KimiEventHandlers;
-    let localHandlers: KimiEventHandlers | undefined;
-    let hostHandlers: KimiEventHandlers | undefined;
-    local.api.connectEvents.mockImplementation((next: KimiEventHandlers) => {
+    const handlers = { onEvent: vi.fn(), onError: vi.fn(), onConnectionChange: vi.fn() } as unknown as XYCodeEventHandlers;
+    let localHandlers: XYCodeEventHandlers | undefined;
+    let hostHandlers: XYCodeEventHandlers | undefined;
+    local.api.connectEvents.mockImplementation((next: XYCodeEventHandlers) => {
       localHandlers = next;
       return local.stream;
     });
-    remote.api.connectEvents.mockImplementation((next: KimiEventHandlers) => {
+    remote.api.connectEvents.mockImplementation((next: XYCodeEventHandlers) => {
       hostHandlers = next;
       return remote.stream;
     });

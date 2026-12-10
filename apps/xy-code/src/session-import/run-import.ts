@@ -3,7 +3,7 @@ import { mkdir, rm, rmdir } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 
-import { effectiveModelAlias, type KimiConfig, type KimiHarness } from '@xy-code/xy-code-sdk/lite';
+import { effectiveModelAlias, type XYCodeConfig, type XYCodeHarness } from '@xy-code/xy-code-sdk/lite';
 import { importedSessionDir, isSessionImported, writeImportedSession } from '@xy-code/migration-legacy';
 import { convertSession, DEFAULT_IMPORT_RATIO, findSessions, type SessionCandidate } from '@xy-code/session-import';
 
@@ -58,7 +58,7 @@ export interface ImportReport {
 }
 
 export interface ImportOptions extends ImportBudget {
-  readonly harness: Pick<KimiHarness, 'homeDir' | 'resolveSessionPlacement'>;
+  readonly harness: Pick<XYCodeHarness, 'homeDir' | 'resolveSessionPlacement'>;
   readonly now: number;
   readonly onProgress?: (progress: ImportProgress) => void;
   readonly shouldStop?: () => boolean;
@@ -84,7 +84,7 @@ export function importedSessionId(session: SessionCandidate): string {
   return `ses_${createHash('sha256').update(`${session.source}:${session.sourceId}`).digest('hex').slice(0, 32)}`;
 }
 
-export function importBudget(config: Pick<KimiConfig, 'defaultModel' | 'models' | 'loopControl'>): ImportBudget {
+export function importBudget(config: Pick<XYCodeConfig, 'defaultModel' | 'models' | 'loopControl'>): ImportBudget {
   const alias = config.defaultModel === undefined ? undefined : config.models?.[config.defaultModel];
   const model = alias === undefined ? undefined : effectiveModelAlias(alias);
   const limit = Math.min(model?.maxInputSize ?? Infinity, model?.maxContextSize ?? Infinity);
@@ -99,7 +99,7 @@ export function importBudget(config: Pick<KimiConfig, 'defaultModel' | 'models' 
 }
 
 export async function scanImportableSessions(input: {
-  readonly kimiHome: string;
+  readonly xyCodeHome: string;
   readonly claudeHome: string;
   readonly codexHome: string;
   readonly now: number;
@@ -110,7 +110,7 @@ export async function scanImportableSessions(input: {
   let missingFolder = 0;
   for (const session of await findSessions({ claudeHome: input.claudeHome, codexHome: input.codexHome, since })) {
     const sessionId = importedSessionId(session);
-    if (isSessionImported(input.kimiHome, sessionId)) alreadyImported++;
+    if (isSessionImported(input.xyCodeHome, sessionId)) alreadyImported++;
     else if (!isDirectory(session.cwd)) missingFolder++;
     else candidates.push({ ...session, sessionId });
   }

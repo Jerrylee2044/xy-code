@@ -1,11 +1,11 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 
 import {
-  createKimiHarness,
+  createXYCodeHarness,
   flushDiagnosticLogsSync,
   log,
-  type KimiHarness,
-  type KimiHarnessOptions,
+  type XYCodeHarness,
+  type XYCodeHarnessOptions,
   type TelemetryClient,
 } from '@xy-code/xy-code-sdk';
 import {
@@ -22,7 +22,7 @@ import type { TuiConfig } from '#/tui/config';
 import { loadTuiConfig, resolveAnimationFrameRate, resolveTuiMode, TuiConfigParseError } from '#/tui/config';
 import { CHROME_GUTTER } from '#/tui/constant/rendering';
 import { formatWorktreeExit } from '#/tui/controllers/worktree-exit';
-import { KimiTUI } from '#/tui/index';
+import { XYCodeTUI } from '#/tui/index';
 import { startupTrace } from '#/utils/startup-trace';
 import { currentTheme, getColorPalette } from '#/tui/theme';
 import { combineStartupNotice } from '#/tui/utils/startup';
@@ -70,8 +70,8 @@ export async function runShell(
     setContext: setTelemetryContext,
     flush: () => flushTelemetry(),
   };
-  let tui!: KimiTUI;
-  const harnessOptions: KimiHarnessOptions = {
+  let tui!: XYCodeTUI;
+  const harnessOptions: XYCodeHarnessOptions = {
     homeDir: telemetryBootstrap.homeDir,
     identity: createXYCodeHostIdentity(version),
     skillDirs: launchPaths.skillDirs,
@@ -96,7 +96,7 @@ export async function runShell(
     },
     sessionStartedProperties: { yolo: opts.yolo, auto: opts.auto, plan: opts.plan, afk: false },
   };
-  const harness = createKimiHarness(harnessOptions);
+  const harness = createXYCodeHarness(harnessOptions);
   startupTrace('harness:created');
   log.info('xy-code starting', {
     version,
@@ -114,7 +114,7 @@ export async function runShell(
   const agentProfile = await resolveAgentProfileSelection(opts, workDir);
   const tuiModeResolution = resolveTuiMode(tuiConfig.tuiMode);
   const animationFrameRateResolution = resolveAnimationFrameRate();
-  tui = new KimiTUI(harness, {
+  tui = new XYCodeTUI(harness, {
     cliOptions:
       opts.worktree !== undefined ? { ...opts, agentFiles: launchPaths.agentFiles } : opts,
     agentProfile,
@@ -151,7 +151,7 @@ export async function runShell(
   const trackLifecycleForSession = (
     sessionId: string,
     event: string,
-    properties?: Parameters<KimiHarness['track']>[1],
+    properties?: Parameters<XYCodeHarness['track']>[1],
   ) => {
     if (sessionId.length === 0) {
       harness.track(event, properties);
@@ -159,7 +159,7 @@ export async function runShell(
     }
     withTelemetryContext({ sessionId }).track(event, properties);
   };
-  const trackLifecycle = (event: string, properties?: Parameters<KimiHarness['track']>[1]) => {
+  const trackLifecycle = (event: string, properties?: Parameters<XYCodeHarness['track']>[1]) => {
     trackLifecycleForSession(tui.getCurrentSessionId(), event, properties);
   };
 

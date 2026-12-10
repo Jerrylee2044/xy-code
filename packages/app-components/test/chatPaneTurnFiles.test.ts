@@ -18,7 +18,7 @@ vi.mock('@xy-code/app-markdown', async () => {
 vi.mock('@xy-code/app-client/client', async () => {
   const vue = await import('vue');
   return {
-    useKimiWebClient: () => ({
+    useXYCodeWebClient: () => ({
       experimentalFlags: vue.ref({}),
       activeSessionId: vue.ref(null),
       resolveImageUrl: (src: string) => src,
@@ -32,7 +32,7 @@ vi.mock('@xy-code/app-client/client', async () => {
   };
 });
 
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import type { ChatTurn } from '@xy-code/app-core/client/types';
 import type { TurnFileHistoryChange } from '@xy-code/app-core/api';
 import { FetchTurnFileChangesKey, type FetchTurnFileChanges, type TurnFileChangesResult } from '@xy-code/app-client/contracts';
@@ -65,7 +65,7 @@ function mount(state: 'running' | 'completed'): void {
     { getSignal: () => undefined },
   ) as FetchTurnFileChanges;
   app = createApp({ render: () => h(ChatPane, { turns: turns.value, sessionId: session.value, windowHistory: false }) });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.provide(FetchTurnFileChangesKey, fetcher);
   app.mount(host);
 }

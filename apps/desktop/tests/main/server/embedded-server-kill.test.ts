@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, it, vi } from 'vitest';
 import { createServerLogger } from '@xy-code/kap-server';
-import { removeDirectory, until, writeKimiConfig } from '@xy-code/testkit/fixtures';
+import { removeDirectory, until, writeXYCodeConfig } from '@xy-code/testkit/fixtures';
 import { KapClient } from '@xy-code/testkit/kap';
 import { bash, fakeModelConfig, say, startFakeModel } from '@xy-code/testkit/model';
 
@@ -54,7 +54,7 @@ it('stops the engine before it kills child processes, so a command it kills is n
   const model = await startFakeModel();
   let handle: Awaited<ReturnType<typeof startDesktopServer>> | undefined;
   try {
-    await writeKimiConfig(home, fakeModelConfig(model));
+    await writeXYCodeConfig(home, fakeModelConfig(model));
     handle = await startDesktopServer({ logger: createServerLogger({ level: 'silent' }) });
     const server = handle;
     const kap = new KapClient({ origin: () => server.origin, token: desktopServerSecret });

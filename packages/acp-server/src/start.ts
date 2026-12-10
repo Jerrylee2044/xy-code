@@ -20,7 +20,7 @@ import {
   MAIN_AGENT_ID,
   planKey,
   resolveConfigPath,
-  resolveKimiHome,
+  resolveXYCodeHome,
   resolveLoggingConfig,
   type ClientKind,
   type Scope,
@@ -68,7 +68,7 @@ export async function runAcpServerWithStream(
   stream: Stream,
   opts: RunAcpServerOptions = {},
 ): Promise<RunningAcpServer> {
-  const homeDir = resolveKimiHome(opts.homeDir);
+  const homeDir = resolveXYCodeHome(opts.homeDir);
   const configPath = resolveConfigPath({ homeDir, configPath: opts.configPath });
   const logging = resolveLoggingConfig({ homeDir, env: process.env });
   const { app: core } = bootstrap(

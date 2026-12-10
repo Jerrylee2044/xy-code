@@ -48,11 +48,11 @@ const { step, pollError, flow, secondsLeft, autoOpenBlocked, errorMessage, start
 const copied = ref(false);
 
 const REGION_CARDS: ReadonlyArray<{ region: OAuthRegion; titleKey: string; hintKey: string }> = [
-  { region: 'mainland-cn', titleKey: 'onboarding.login.kimiCnTitle', hintKey: 'onboarding.login.kimiCnHint' },
-  { region: 'global', titleKey: 'onboarding.login.kimiOverseasTitle', hintKey: 'onboarding.login.kimiOverseasHint' },
+  { region: 'mainland-cn', titleKey: 'onboarding.login.xyCodeCnTitle', hintKey: 'onboarding.login.xyCodeCnHint' },
+  { region: 'global', titleKey: 'onboarding.login.xyCodeOverseasTitle', hintKey: 'onboarding.login.xyCodeOverseasHint' },
 ];
 
-const FALLBACK_CARD = { titleKey: 'onboarding.login.kimiTitle', hintKey: 'onboarding.login.kimiHint' } as const;
+const FALLBACK_CARD = { titleKey: 'onboarding.login.xyCodeTitle', hintKey: 'onboarding.login.xyCodeHint' } as const;
 
 const regionSupport = ref<OAuthRegionSupport>('pending');
 const loginCards = computed(() =>

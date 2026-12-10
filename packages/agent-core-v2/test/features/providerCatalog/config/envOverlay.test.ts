@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest';
 
 import { ENV_MODEL_PROVIDER_KEY } from '#/features/providerCatalog/config/configSection';
-import { ENV_MODEL_ALIAS_KEY, kimiModelEnvOverlay } from '#/features/providerCatalog/config/envOverlay';
+import { ENV_MODEL_ALIAS_KEY, xyCodeModelEnvOverlay } from '#/features/providerCatalog/config/envOverlay';
 
 type Env = Record<string, string>;
 
 function apply(effective: Record<string, unknown>, env: Env): readonly string[] {
-  return kimiModelEnvOverlay.apply(effective, (name) => env[name], (_domain, value) => value);
+  return xyCodeModelEnvOverlay.apply(effective, (name) => env[name], (_domain, value) => value);
 }
 
-describe('kimiModelEnvOverlay.apply', () => {
+describe('xyCodeModelEnvOverlay.apply', () => {
   it('does nothing with no KIMI_MODEL_* env', () => {
     const effective: Record<string, unknown> = {};
     expect(apply(effective, {})).toEqual([]);
@@ -109,9 +109,9 @@ describe('kimiModelEnvOverlay.apply', () => {
   });
 });
 
-describe('kimiModelEnvOverlay.strip', () => {
+describe('xyCodeModelEnvOverlay.strip', () => {
   it('removes the synthesized values on the write path', () => {
-    const strip = kimiModelEnvOverlay.strip!;
+    const strip = xyCodeModelEnvOverlay.strip!;
     expect(
       strip('models', { keep: { model: 'a' }, [ENV_MODEL_ALIAS_KEY]: { model: 'b' } }, {}),
     ).toEqual({ keep: { model: 'a' } });

@@ -1,44 +1,44 @@
 import type { LlmEndpoint } from '#/llm/request';
 import { createRequester } from '#/llm/requester';
 
-import { kimiAnthropicFiles, kimiFiles } from './files';
+import { xyCodeAnthropicFiles, xyCodeFiles } from './files';
 import {
   KIMI_DEFAULT_BASE_URL,
-  kimiAnthropicProtocol,
-  kimiOpenAIProtocol,
-  kimiResponsesProtocol,
+  xyCodeAnthropicProtocol,
+  xyCodeOpenAIProtocol,
+  xyCodeResponsesProtocol,
 } from './protocol';
 
-export { classifyKimiQuotaError } from './errors';
-export { KIMI_DEFAULT_BASE_URL, kimiAnthropicProtocol, kimiOpenAIProtocol, kimiResponsesProtocol } from './protocol';
+export { classifyXYCodeQuotaError } from './errors';
+export { KIMI_DEFAULT_BASE_URL, xyCodeAnthropicProtocol, xyCodeOpenAIProtocol, xyCodeResponsesProtocol } from './protocol';
 
-const kimiEndpoint: LlmEndpoint = {
+const xyCodeEndpoint: LlmEndpoint = {
   defaultBaseUrl: KIMI_DEFAULT_BASE_URL,
-  files: kimiFiles,
+  files: xyCodeFiles,
 };
 
-const kimiAnthropicEndpoint: LlmEndpoint = {
+const xyCodeAnthropicEndpoint: LlmEndpoint = {
   defaultBaseUrl: KIMI_DEFAULT_BASE_URL,
-  files: kimiAnthropicFiles,
+  files: xyCodeAnthropicFiles,
 };
 
-export const kimiRequester = createRequester().with({
-  protocol: { base: kimiOpenAIProtocol },
-  endpoint: kimiEndpoint,
+export const xyCodeRequester = createRequester().with({
+  protocol: { base: xyCodeOpenAIProtocol },
+  endpoint: xyCodeEndpoint,
 });
 
-export const kimiAnthropicRequester = createRequester().with({
-  protocol: { base: kimiAnthropicProtocol, options: { betaApi: true } },
-  endpoint: kimiAnthropicEndpoint,
+export const xyCodeAnthropicRequester = createRequester().with({
+  protocol: { base: xyCodeAnthropicProtocol, options: { betaApi: true } },
+  endpoint: xyCodeAnthropicEndpoint,
 });
 
-export const kimiResponsesRequester = createRequester().with({
-  protocol: { base: kimiResponsesProtocol },
-  endpoint: kimiEndpoint,
+export const xyCodeResponsesRequester = createRequester().with({
+  protocol: { base: xyCodeResponsesProtocol },
+  endpoint: xyCodeEndpoint,
 });
 
-export const kimiRequesters = {
-  openai: kimiRequester,
-  anthropic: kimiAnthropicRequester,
-  openai_responses: kimiResponsesRequester,
+export const xyCodeRequesters = {
+  openai: xyCodeRequester,
+  anthropic: xyCodeAnthropicRequester,
+  openai_responses: xyCodeResponsesRequester,
 } as const;

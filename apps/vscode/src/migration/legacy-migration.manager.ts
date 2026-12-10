@@ -179,7 +179,7 @@ export class LegacyMigrationManager {
           : {
               kind: "legacy-migration",
               message:
-                "Legacy Kimi data was found. Migrate config, MCP servers, history, skills, and sessions into XY Code? Your old data will be kept.",
+                "Legacy XYCode data was found. Migrate config, MCP servers, history, skills, and sessions into XY Code? Your old data will be kept.",
               actions: [
                 { id: "now", label: "Migrate Now" },
                 { id: "later", label: "Later" },
@@ -647,7 +647,7 @@ function runMessage(
   status: LegacyMigrationRunResult["status"],
   totals: LegacyMigrationTotals,
 ): string {
-  if (status === "nothing-to-migrate") return "No legacy Kimi data needs migration.";
+  if (status === "nothing-to-migrate") return "No legacy XYCode data needs migration.";
   if (status === "failed") {
     return "Legacy migration failed. Fix the reported path or data error, then retry from the command palette.";
   }

@@ -1,4 +1,4 @@
-import { findFirstResolvableKimi } from './reach.mjs';
+import { findFirstResolvableXYCode } from './reach.mjs';
 import {
   classifyShim,
   deleteShim,
@@ -19,7 +19,7 @@ export async function planTakeover(ownRoot, detectionPath, reachabilityPath, pla
 
   const actionable = classifications.filter((c) => c.kind !== 'blocked');
   const blocked = classifications.filter((c) => c.kind === 'blocked');
-  const blocker = await findFirstResolvableKimi(
+  const blocker = await findFirstResolvableXYCode(
     ownRoot,
     reachabilityPath,
     actionable.map((c) => c.shimPath),
@@ -94,5 +94,5 @@ export async function executeTakeover(classifications) {
 }
 
 export async function verifyTakeover(ownRoot, reachabilityPath, allDetectedShimPaths, platform) {
-  return findFirstResolvableKimi(ownRoot, reachabilityPath, [], allDetectedShimPaths, platform);
+  return findFirstResolvableXYCode(ownRoot, reachabilityPath, [], allDetectedShimPaths, platform);
 }

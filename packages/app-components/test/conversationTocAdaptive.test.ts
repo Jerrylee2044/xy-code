@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, defineComponent, h, nextTick, ref, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import ConversationToc, { type ConversationTocItem } from '../src/chat/ConversationToc.vue';
 
 class FakeResizeObserver {
@@ -75,7 +75,7 @@ describe('ConversationToc adaptive layout', () => {
         return () => h(ConversationToc, props());
       },
     }));
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(container);
     setRoom(room);
     await nextTick();

@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
 import { encodeWorkDirKey } from '@xy-code/agent-core-v2/_base/utils/workdir-slug';
-import { createKimiHarness, type KimiHarness } from '@xy-code/xy-code-sdk';
+import { createXYCodeHarness, type XYCodeHarness } from '@xy-code/xy-code-sdk';
 import { importedSessionDir } from '@xy-code/migration-legacy';
 import { createGitWorktree, slashPathOf } from '@xy-code/testkit/fixtures';
 import { Command } from 'commander';
@@ -34,7 +34,7 @@ const PROJECT_ID = 'wd_project_0123456789ab';
 const ENGINE_WAIT_MS = 15_000;
 const ENGINE_TEST = { timeout: 60_000 };
 const roots: string[] = [];
-const harnesses: KimiHarness[] = [];
+const harnesses: XYCodeHarness[] = [];
 afterEach(async () => {
   await Promise.all(harnesses.splice(0).map((harness) => harness.close()));
   await Promise.all(roots.splice(0).map((root) => rm(root, { recursive: true, force: true })));
@@ -44,10 +44,10 @@ async function setup() {
   const root = await mkdtemp(join(tmpdir(), 'import-sessions-'));
   roots.push(root);
   const project = join(root, 'project');
-  const kimiHome = join(root, 'kimi');
+  const xyCodeHome = join(root, 'kimi');
   await mkdir(project);
-  const harness = { homeDir: kimiHome, resolveSessionPlacement: async (workDir: string) => ({ projectId: PROJECT_ID, projectRoot: workDir, workDir }) };
-  return { root, project, kimiHome, harness, claudeHome: join(root, 'claude'), codexHome: join(root, 'codex') };
+  const harness = { homeDir: xyCodeHome, resolveSessionPlacement: async (workDir: string) => ({ projectId: PROJECT_ID, projectRoot: workDir, workDir }) };
+  return { root, project, xyCodeHome, harness, claudeHome: join(root, 'claude'), codexHome: join(root, 'codex') };
 }
 
 async function write(path: string, rows: unknown[], ageDays: number): Promise<number> {
@@ -78,7 +78,7 @@ const render = (screen: ImportSessionsScreenComponent): string => plain(screen.r
 
 describe('importing sessions', () => {
   it('imports recent sessions as ordinary sessions and skips them on the next run', async () => {
-    const { project, kimiHome, harness, claudeHome, codexHome } = await setup();
+    const { project, xyCodeHome, harness, claudeHome, codexHome } = await setup();
     const claudeTime = await write(join(claudeHome, 'projects', '-project', 'claude-one.jsonl'), claudeSession(project, 'Fix the login flow'), 2);
     await write(join(codexHome, 'sessions', '2026', '10', '01', 'rollout-2026-10-01T10-00-00-thread-one.jsonl'), codexSession('thread-one', project), 20);
     await write(join(codexHome, 'sessions', '2026', '10', '01', 'rollout-2026-10-01T10-05-00-helper.jsonl'), codexSession('helper', project, { source: { subagent: { thread_spawn: { parent_thread_id: 'thread-one', depth: 1 } } } }), 20);
@@ -88,7 +88,7 @@ describe('importing sessions', () => {
     database.prepare('INSERT INTO threads VALUES (?, ?)').run('thread-one', 'Renamed in Codex');
     database.close();
 
-    const scan = await scanImportableSessions({ kimiHome, claudeHome, codexHome, now: NOW });
+    const scan = await scanImportableSessions({ xyCodeHome, claudeHome, codexHome, now: NOW });
     expect(scan.candidates.map((candidate) => [candidate.source, candidate.sessionId])).toEqual([
       ['claude-code', 'ses_claude-one'],
       ['codex', 'ses_thread-one'],
@@ -106,7 +106,7 @@ describe('importing sessions', () => {
       failed: [],
       stopped: false,
     });
-    const sessionDir = importedSessionDir(kimiHome, PROJECT_ID, 'ses_claude-one');
+    const sessionDir = importedSessionDir(xyCodeHome, PROJECT_ID, 'ses_claude-one');
     expect(JSON.parse(await readFile(join(sessionDir, 'state.json'), 'utf8'))).toMatchObject({
       id: 'ses_claude-one',
       cwd: project,
@@ -120,14 +120,14 @@ describe('importing sessions', () => {
     expect(wire).toContain('<imported_conversation>');
     expect((await readdir(join(sessionDir, 'attachments'))).some((name) => name.startsWith('effective-history-'))).toBe(true);
     expect(await readdir(join(sessionDir, 'attachments', 'source'))).toEqual(['claude-one.jsonl']);
-    expect(await readdir(join(importedSessionDir(kimiHome, PROJECT_ID, 'ses_thread-one'), 'attachments', 'source', 'subagents'))).toEqual(['rollout-2026-10-01T10-05-00-helper.jsonl']);
-    expect(JSON.parse(await readFile(join(importedSessionDir(kimiHome, PROJECT_ID, 'ses_thread-one'), 'state.json'), 'utf8'))).toMatchObject({ title: 'Renamed in Codex', lastPrompt: 'Add tests' });
+    expect(await readdir(join(importedSessionDir(xyCodeHome, PROJECT_ID, 'ses_thread-one'), 'attachments', 'source', 'subagents'))).toEqual(['rollout-2026-10-01T10-05-00-helper.jsonl']);
+    expect(JSON.parse(await readFile(join(importedSessionDir(xyCodeHome, PROJECT_ID, 'ses_thread-one'), 'state.json'), 'utf8'))).toMatchObject({ title: 'Renamed in Codex', lastPrompt: 'Add tests' });
 
-    expect(await scanImportableSessions({ kimiHome, claudeHome, codexHome, now: NOW })).toEqual({ candidates: [], alreadyImported: 2, missingFolder: 0 });
+    expect(await scanImportableSessions({ xyCodeHome, claudeHome, codexHome, now: NOW })).toEqual({ candidates: [], alreadyImported: 2, missingFolder: 0 });
   });
 
   it('reports sessions it cannot import and leaves no partial session directories', async () => {
-    const { root, project, kimiHome, harness, claudeHome, codexHome } = await setup();
+    const { root, project, xyCodeHome, harness, claudeHome, codexHome } = await setup();
     const projects = join(claudeHome, 'projects', '-project');
     await write(join(projects, 'moved.jsonl'), claudeSession(join(root, 'deleted-project'), 'Old task'), 1);
     await write(join(projects, 'commands-only.jsonl'), [
@@ -139,7 +139,7 @@ describe('importing sessions', () => {
       1,
     );
 
-    const scan = await scanImportableSessions({ kimiHome, claudeHome, codexHome, now: NOW });
+    const scan = await scanImportableSessions({ xyCodeHome, claudeHome, codexHome, now: NOW });
     expect(scan.candidates.map((candidate) => candidate.sourceId)).toEqual(['forked']);
     expect(scan.missingFolder).toBe(1);
     const commandsOnly: ImportCandidate = {
@@ -153,7 +153,7 @@ describe('importing sessions', () => {
     const report = await importSessions([...scan.candidates, commandsOnly], { harness, ...BUDGET, now: NOW });
 
     expect(report).toEqual({ imported: [], alreadyImported: 0, missingFolder: 0, inUse: 0, empty: 1, unsupported: 1, failed: [], stopped: false });
-    expect(await readdir(join(kimiHome, 'sessions')).catch(() => [])).toEqual([]);
+    expect(await readdir(join(xyCodeHome, 'sessions')).catch(() => [])).toEqual([]);
   });
 
   it('imports at most one batch and stops between sessions when asked', async () => {
@@ -182,7 +182,7 @@ describe('importing sessions', () => {
   });
 
   it('turns unreliable conversions into skip reasons and failures', async () => {
-    const { project, kimiHome, harness } = await setup();
+    const { project, xyCodeHome, harness } = await setup();
     vi.resetModules();
     vi.doMock('@xy-code/session-import', async (importOriginal) => ({
       ...(await importOriginal<typeof import('@xy-code/session-import')>()),
@@ -211,7 +211,7 @@ describe('importing sessions', () => {
         failed: [{ path: '/example/CONVERSION_FAILED.jsonl', message: 'CONVERSION_FAILED message' }],
         stopped: false,
       });
-      expect(await readdir(join(kimiHome, 'sessions')).catch(() => [])).toEqual([]);
+      expect(await readdir(join(xyCodeHome, 'sessions')).catch(() => [])).toEqual([]);
     } finally {
       vi.doUnmock('@xy-code/session-import');
       vi.resetModules();
@@ -219,12 +219,12 @@ describe('importing sessions', () => {
   });
 
   it('reports a session whose project cannot be resolved and imports the rest', async () => {
-    const { project, kimiHome, harness, claudeHome, codexHome } = await setup();
+    const { project, xyCodeHome, harness, claudeHome, codexHome } = await setup();
     const other = join(project, 'nested');
     await mkdir(other);
     await write(join(claudeHome, 'projects', '-project', 'resolvable.jsonl'), claudeSession(project, 'Fix the login flow'), 1);
     await write(join(claudeHome, 'projects', '-project-nested', 'unresolvable.jsonl'), claudeSession(other, 'Add tests'), 2);
-    const { candidates } = await scanImportableSessions({ kimiHome, claudeHome, codexHome, now: NOW });
+    const { candidates } = await scanImportableSessions({ xyCodeHome, claudeHome, codexHome, now: NOW });
 
     const report = await importSessions(candidates, {
       harness: {
@@ -380,16 +380,16 @@ describe('/import-sessions', () => {
     return { host, screen };
   }
 
-  async function openPage(root: string, kimiHome: string) {
+  async function openPage(root: string, xyCodeHome: string) {
     return openPageWith(root, {
-      homeDir: kimiHome,
+      homeDir: xyCodeHome,
       listSessions: vi.fn(async () => []),
       getConfig: vi.fn(async () => ({ defaultModel: 'example', models: { example: { provider: 'example', model: 'example-model', maxContextSize: 32_768 } } })),
       resolveSessionPlacement: vi.fn(async (workDir: string) => ({ projectId: PROJECT_ID, projectRoot: workDir, workDir })),
     });
   }
 
-  async function importAll(root: string, harness: KimiHarness, summary: string) {
+  async function importAll(root: string, harness: XYCodeHarness, summary: string) {
     const { screen } = openPageWith(root, harness);
     const shows = (text: string) => vi.waitFor(() => {
       expect(render(screen)).toContain(text);
@@ -409,27 +409,27 @@ describe('/import-sessions', () => {
     await createGitWorktree({ main, worktree });
     await mkdir(subdir);
     const start = () => {
-      const harness = createKimiHarness({ homeDir: layout.kimiHome, identity: createXYCodeHostIdentity('0.0.0-test') });
+      const harness = createXYCodeHarness({ homeDir: layout.xyCodeHome, identity: createXYCodeHostIdentity('0.0.0-test') });
       harnesses.push(harness);
       return harness;
     };
     const roots = async () => {
-      const catalog = JSON.parse(await readFile(join(layout.kimiHome, 'projects.json'), 'utf8')) as { projects: Record<string, { root: string }> };
+      const catalog = JSON.parse(await readFile(join(layout.xyCodeHome, 'projects.json'), 'utf8')) as { projects: Record<string, { root: string }> };
       return Object.values(catalog.projects).map((project) => project.root).toSorted();
     };
-    const sessionsIn = async (harness: KimiHarness, workDir: string) =>
+    const sessionsIn = async (harness: XYCodeHarness, workDir: string) =>
       (await harness.listSessions({ workDir })).map((session) => [session.id, session.workDir]);
     const pinnedDir = async (projectRoot: string, sessionId: string) => {
-      const state = JSON.parse(await readFile(join(importedSessionDir(layout.kimiHome, encodeWorkDirKey(projectRoot), sessionId), 'state.json'), 'utf8')) as { environmentCwd?: string };
+      const state = JSON.parse(await readFile(join(importedSessionDir(layout.xyCodeHome, encodeWorkDirKey(projectRoot), sessionId), 'state.json'), 'utf8')) as { environmentCwd?: string };
       return state.environmentCwd;
     };
     return { ...layout, main, worktree, subdir, start, roots, sessionsIn, pinnedDir };
   }
 
   it('replaces the editor with the import page while idle and restores it on close', async () => {
-    const { root, kimiHome } = await setup();
+    const { root, xyCodeHome } = await setup();
     expect(resolveSlashCommandAvailability(findBuiltInSlashCommand('import-sessions')!, '')).toBe('idle-only');
-    const { host, screen } = await openPage(root, kimiHome);
+    const { host, screen } = await openPage(root, xyCodeHome);
     await vi.waitFor(() => {
       expect(render(screen)).toContain('No sessions from the last 30 days to import.');
     });
@@ -439,9 +439,9 @@ describe('/import-sessions', () => {
   });
 
   it('looks up each imported session so the running session list includes it right away', ENGINE_TEST, async () => {
-    const { root, project, kimiHome } = await setup();
+    const { root, project, xyCodeHome } = await setup();
     await write(join(root, 'claude', 'projects', '-project', 'claude-one.jsonl'), claudeSession(project, 'Fix the login flow'), 1);
-    const { host, screen } = await openPage(root, kimiHome);
+    const { host, screen } = await openPage(root, xyCodeHome);
     await vi.waitFor(() => {
       expect(render(screen)).toContain('Last 15 days');
     }, { timeout: ENGINE_WAIT_MS });
@@ -455,7 +455,7 @@ describe('/import-sessions', () => {
   });
 
   it('keeps sessions of a worktree or subdirectory in the project of their repository, each in its own directory', ENGINE_TEST, async () => {
-    const { root, kimiHome, main, worktree, subdir, start, roots, sessionsIn, pinnedDir } = await repository();
+    const { root, xyCodeHome, main, worktree, subdir, start, roots, sessionsIn, pinnedDir } = await repository();
     const sources = join(root, 'claude', 'projects', '-app');
     await write(join(sources, 'in-worktree.jsonl'), claudeSession(worktree, 'Fix the login flow'), 1);
     await write(join(sources, 'in-subdir.jsonl'), claudeSession(subdir, 'Tidy the helpers'), 2);
@@ -477,11 +477,11 @@ describe('/import-sessions', () => {
     expect(await sessionsIn(restarted, main)).toEqual([['ses_in-main', slashPathOf(main)]]);
     expect((await restarted.getWorkspaceTrustInfo(worktree)).trusted).toBe(true);
     expect(await roots()).toEqual([slashPathOf(main)]);
-    expect(await scanImportableSessions({ kimiHome, ...sourceHomes(), now: NOW })).toEqual({ candidates: [], alreadyImported: 3, missingFolder: 0 });
+    expect(await scanImportableSessions({ xyCodeHome, ...sourceHomes(), now: NOW })).toEqual({ candidates: [], alreadyImported: 3, missingFolder: 0 });
   });
 
   it('resumes sessions imported into a worktree or subdirectory after the project catalog is lost', ENGINE_TEST, async () => {
-    const { root, kimiHome, main, worktree, subdir, start } = await repository();
+    const { root, xyCodeHome, main, worktree, subdir, start } = await repository();
     const sources = join(root, 'claude', 'projects', '-app');
     await write(join(sources, 'in-worktree.jsonl'), claudeSession(worktree, 'Fix the login flow'), 1);
     await write(join(sources, 'in-subdir.jsonl'), claudeSession(subdir, 'Tidy the helpers'), 2);
@@ -490,7 +490,7 @@ describe('/import-sessions', () => {
     await importAll(root, harness, 'Imported 2 sessions.');
     harnesses.splice(harnesses.indexOf(harness), 1);
     await harness.close();
-    await rm(join(kimiHome, 'projects.json'));
+    await rm(join(xyCodeHome, 'projects.json'));
 
     const restarted = start();
     expect((await restarted.resumeSession({ id: 'ses_in-worktree' })).workDir).toBe(slashPathOf(worktree));
@@ -512,22 +512,22 @@ describe('/import-sessions', () => {
   });
 
   it('leaves a worktree whose own project already holds imported sessions in that project and does not import them again', ENGINE_TEST, async () => {
-    const { root, kimiHome, worktree, start, roots, sessionsIn } = await repository();
+    const { root, xyCodeHome, worktree, start, roots, sessionsIn } = await repository();
     const sources = join(root, 'claude', 'projects', '-app-fix');
     await write(join(sources, 'earlier.jsonl'), claudeSession(worktree, 'Fix the login flow'), 2);
     await write(join(sources, 'newer.jsonl'), claudeSession(worktree, 'Add a regression test'), 1);
     const own = encodeWorkDirKey(worktree);
-    const earlier = join(kimiHome, 'sessions', own, 'ses_earlier');
+    const earlier = join(xyCodeHome, 'sessions', own, 'ses_earlier');
     await mkdir(earlier, { recursive: true });
     await writeFile(join(earlier, 'state.json'), JSON.stringify({ id: 'ses_earlier', version: 2, cwd: worktree, createdAt: NOW - 2 * DAY, updatedAt: NOW - 2 * DAY, archived: false, title: 'Fix the login flow', agents: {}, custom: {} }));
-    await writeFile(join(kimiHome, 'session_index.jsonl'), `${JSON.stringify({ sessionId: 'ses_earlier', sessionDir: earlier, workDir: worktree })}\n`);
+    await writeFile(join(xyCodeHome, 'session_index.jsonl'), `${JSON.stringify({ sessionId: 'ses_earlier', sessionDir: earlier, workDir: worktree })}\n`);
     const harness = start();
 
     await importAll(root, harness, 'Imported 1 session.');
 
     expect(await sessionsIn(harness, worktree)).toEqual([['ses_newer', slashPathOf(worktree)], ['ses_earlier', slashPathOf(worktree)]]);
     expect(await roots()).toEqual([slashPathOf(worktree)]);
-    expect(await readdir(join(kimiHome, 'sessions', own))).toEqual(['ses_earlier', 'ses_newer']);
+    expect(await readdir(join(xyCodeHome, 'sessions', own))).toEqual(['ses_earlier', 'ses_newer']);
   });
 });
 

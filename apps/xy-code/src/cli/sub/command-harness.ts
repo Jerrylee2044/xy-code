@@ -5,7 +5,7 @@ import {
   track,
   withTelemetryContext,
 } from '@xy-code/telemetry';
-import { createKimiHarness, type KimiHarness, type TelemetryClient } from '@xy-code/xy-code-sdk';
+import { createXYCodeHarness, type XYCodeHarness, type TelemetryClient } from '@xy-code/xy-code-sdk';
 
 import { CLI_CLIENT_KIND, CLI_SHUTDOWN_TIMEOUT_MS, CLI_UI_MODE } from '#/constant/app';
 import { createCliTelemetryBootstrap, initializeCliTelemetry } from '#/cli/telemetry';
@@ -33,13 +33,13 @@ export function cliProcessDeps(overrides: Partial<CliProcessDeps>): CliProcessDe
 
 export interface CliCommandHarness {
   readonly identity: ReturnType<typeof createXYCodeHostIdentity>;
-  readonly getHarness: () => KimiHarness;
+  readonly getHarness: () => XYCodeHarness;
   readonly withTelemetry: <T>(run: () => Promise<T>) => Promise<T>;
   readonly close: () => Promise<void>;
 }
 
 export function createCliCommandHarness(): CliCommandHarness {
-  let harness: KimiHarness | undefined;
+  let harness: XYCodeHarness | undefined;
   let telemetryBootstrap: ReturnType<typeof createCliTelemetryBootstrap> | undefined;
   let telemetryInitialized = false;
   let telemetryShutdown = false;
@@ -54,9 +54,9 @@ export function createCliCommandHarness(): CliCommandHarness {
     telemetryBootstrap ??= createCliTelemetryBootstrap();
     return telemetryBootstrap;
   };
-  const getHarness = (): KimiHarness => {
+  const getHarness = (): XYCodeHarness => {
     const currentTelemetryBootstrap = getTelemetryBootstrap();
-    harness ??= createKimiHarness({
+    harness ??= createXYCodeHarness({
       homeDir: currentTelemetryBootstrap.homeDir,
       identity,
       clientKind: CLI_CLIENT_KIND,

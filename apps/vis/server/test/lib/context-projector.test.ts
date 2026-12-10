@@ -54,7 +54,7 @@ describe('context-projector', () => {
       inputOther: 17, output: 7, inputCacheRead: 1, inputCacheCreation: 3,
     });
 
-    expect(proj.config.systemPrompt).toBe('You are Kimi.');
+    expect(proj.config.systemPrompt).toBe('You are XYCode.');
     expect(proj.config.profileName).toBe('agent');
     expect(proj.permission.mode).toBe('manual');
     expect(proj.planMode.active).toBe(false);
@@ -1027,13 +1027,13 @@ describe('context-projector', () => {
   it('reads the config snapshot from v2 profile.bind', () => {
     const entries = [
       { lineNo: 1, data: { type: 'profile.bind' as const, agentId: 'main',
-          modelAlias: 'k2', profileName: 'agent', thinkingEffort: 'high', systemPrompt: 'You are Kimi.',
+          modelAlias: 'k2', profileName: 'agent', thinkingEffort: 'high', systemPrompt: 'You are XYCode.',
           environmentDisclosure: { cwd: '/repo' }, disallowedTools: [] }, raw: {} },
     ];
     const proj = projectContext(entries as any);
     expect(proj.config).toEqual({
       cwd: '/repo', modelAlias: 'k2', profileName: 'agent',
-      thinkingEffort: 'high', systemPrompt: 'You are Kimi.',
+      thinkingEffort: 'high', systemPrompt: 'You are XYCode.',
     });
   });
 

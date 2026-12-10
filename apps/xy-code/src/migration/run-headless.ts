@@ -1,7 +1,7 @@
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
-import { resolveKimiHome } from '@xy-code/xy-code-sdk/lite';
+import { resolveXYCodeHome } from '@xy-code/xy-code-sdk/lite';
 import {
   runMigration,
   type MigrationPlan,
@@ -46,7 +46,7 @@ export async function runHeadlessMigrate(
     env: deps?.env ?? process.env,
     userHome: deps?.userHome ?? homedir(),
     cwd: deps?.cwd ?? process.cwd(),
-    targetHome: deps?.targetHome ?? resolveKimiHome(),
+    targetHome: deps?.targetHome ?? resolveXYCodeHome(),
     write: deps?.write ?? defaultWrite,
   };
   const log = (msg: string): void => {

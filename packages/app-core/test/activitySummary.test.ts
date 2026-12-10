@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import type { Translator } from '../src/contracts';
 import {
   summarizeActivity,
@@ -9,7 +9,7 @@ import {
   type SummaryClause,
 } from '../src/lib/activitySummary';
 
-const i18n = createKimiI18n({ locale: 'zh' });
+const i18n = createXYCodeI18n({ locale: 'zh' });
 const t: Translator = (key, params) => (params === undefined ? i18n.global.t(key) : i18n.global.t(key, params));
 
 function tool(name: string, over: Partial<{ arg: string; status: 'ok' | 'running' | 'error' }> = {}): ActivitySummaryItem {

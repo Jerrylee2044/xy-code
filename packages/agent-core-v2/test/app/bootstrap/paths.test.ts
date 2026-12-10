@@ -4,17 +4,17 @@ import { join } from 'node:path';
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { ensureKimiHome, resolveConfigPath, resolveKimiHome } from '#/app/bootstrap/bootstrap';
+import { ensureXYCodeHome, resolveConfigPath, resolveXYCodeHome } from '#/app/bootstrap/bootstrap';
 
 describe('bootstrap path helpers', () => {
-  describe('resolveKimiHome', () => {
+  describe('resolveXYCodeHome', () => {
     it('uses explicit homeDir when provided', () => {
-      expect(resolveKimiHome('/tmp/kimi')).toBe('/tmp/kimi');
+      expect(resolveXYCodeHome('/tmp/kimi')).toBe('/tmp/kimi');
     });
 
     it('falls back to XY_CODE_HOME env', () => {
       vi.stubEnv('XY_CODE_HOME', '/env/kimi');
-      expect(resolveKimiHome()).toBe('/env/kimi');
+      expect(resolveXYCodeHome()).toBe('/env/kimi');
     });
   });
 
@@ -28,7 +28,7 @@ describe('bootstrap path helpers', () => {
     });
   });
 
-  describe('ensureKimiHome', () => {
+  describe('ensureXYCodeHome', () => {
     let dir: string | undefined;
     afterEach(() => {
       if (dir) rmSync(dir, { recursive: true, force: true });
@@ -36,7 +36,7 @@ describe('bootstrap path helpers', () => {
 
     it('creates the directory with 0700 permissions', () => {
       dir = join(mkdtempSync(join(tmpdir(), 'kimi-home-')), 'nested');
-      ensureKimiHome(dir);
+      ensureXYCodeHome(dir);
       expect(existsSync(dir)).toBe(true);
     });
   });

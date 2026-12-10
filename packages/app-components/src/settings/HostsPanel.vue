@@ -491,7 +491,7 @@ function account(row: AppHost): HostAccount | undefined {
 }
 
 function signOutLabel(): string {
-  return t('settings.hosts.kimiSignOut');
+  return t('settings.hosts.xyCodeSignOut');
 }
 
 async function signOutRow(hostId: string): Promise<void> {

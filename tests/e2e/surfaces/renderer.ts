@@ -32,8 +32,8 @@ import {
   type ApprovalToolName,
   type ApproveOptions,
   type DriverActionsOn,
-  type KimiAccount,
-  type KimiSignIn,
+  type XYCodeAccount,
+  type XYCodeSignIn,
   type PermissionMode,
   type GoalAction,
   type GoalState,
@@ -313,7 +313,7 @@ export type MenuPage = () => Promise<Page>;
 
 export const WELCOME_DIALOG = 'Welcome to XY Code';
 const WIZARD_CONTINUE = 'Continue';
-const ACCOUNT_SIGN_IN_CARD = /^(?:Sign in with Kimi|XY Code)\b/;
+const ACCOUNT_SIGN_IN_CARD = /^(?:Sign in with XYCode|XY Code)\b/;
 const SIGN_IN_FAILURES = ['Sign-in cancelled', 'Device code expired', 'Sign-in failed', 'Lost connection'];
 const SIGN_IN_RETRY = 'Retry';
 const SIGN_IN_ITEM = 'Sign in';
@@ -321,13 +321,13 @@ const SIGN_OUT_ITEM = 'Sign out';
 const SIGN_OUT_DIALOG = 'Sign out';
 
 export interface RendererSignIn {
-  readonly account: KimiAccount;
+  readonly account: XYCodeAccount;
   readonly opened: () => readonly string[];
   readonly visit: (url: string) => Promise<void>;
   readonly leave: (url: string) => Promise<void>;
 }
 
-function opensVerification(url: string, login: KimiSignIn): boolean {
+function opensVerification(url: string, login: XYCodeSignIn): boolean {
   try {
     const opened = new URL(url);
     const expected = new URL(login.verificationUrl);
@@ -505,7 +505,7 @@ export class RendererSurface implements DriverActionsOn<'desktop' | 'web'> {
 
   async signIn(): Promise<void> {
     const signIn = this.kimi;
-    if (signIn === undefined) throw new Error('signIn() needs the fake Kimi account; give the scenario the kimiAccount option.');
+    if (signIn === undefined) throw new Error('signIn() needs the fake XYCode account; give the scenario the xyCodeAccount option.');
     const wizard = this.page.getByRole('dialog', { name: WELCOME_DIALOG });
     const dialog = this.page.getByRole('dialog', { name: SIGN_IN_DIALOG });
     const issued = signIn.account.signIns().length;
@@ -532,8 +532,8 @@ export class RendererSurface implements DriverActionsOn<'desktop' | 'web'> {
       await this.press('signIn()', `the ${SIGN_IN_RETRY} button`, this.signInRetry(flow));
     } else {
       const card = flow.getByRole('button', { name: ACCOUNT_SIGN_IN_CARD }).first();
-      await this.wait('a Kimi sign-in card to become available', async () => ((await card.isVisible()) && (await card.isEnabled()) ? true : undefined));
-      await this.press('signIn()', 'the Kimi sign-in card', card);
+      await this.wait('a XYCode sign-in card to become available', async () => ((await card.isVisible()) && (await card.isEnabled()) ? true : undefined));
+      await this.press('signIn()', 'the XYCode sign-in card', card);
     }
     const login = await this.wait('the product to start a sign-in with the account', () => Promise.resolve(signIn.account.signIns()[issued]));
     await this.wait(`the product to open the verification page for ${login.userCode} in the browser`, () =>
@@ -554,7 +554,7 @@ export class RendererSurface implements DriverActionsOn<'desktop' | 'web'> {
 
   async signOut(): Promise<void> {
     const signIn = this.kimi;
-    if (signIn === undefined) throw new Error('signOut() needs the fake Kimi account; give the scenario the kimiAccount option.');
+    if (signIn === undefined) throw new Error('signOut() needs the fake XYCode account; give the scenario the xyCodeAccount option.');
     if (!(await this.idle())) {
       throw new Error(`signOut() needs an idle product, but a turn is running, a message is queued or an approval is pending.\n${await this.describe()}`);
     }
@@ -576,7 +576,7 @@ export class RendererSurface implements DriverActionsOn<'desktop' | 'web'> {
     return this.page.locator(MENU_BUTTON).filter({ hasText: name });
   }
 
-  private userMenuState(account: KimiAccount): Promise<'signed-in' | 'signed-out'> {
+  private userMenuState(account: XYCodeAccount): Promise<'signed-in' | 'signed-out'> {
     return this.wait('the user menu to show who is signed in', async () => {
       if (await this.userMenu(NOT_SIGNED_IN).isVisible()) return 'signed-out';
       if (await this.userMenu(account.nickname).isVisible()) return 'signed-in';

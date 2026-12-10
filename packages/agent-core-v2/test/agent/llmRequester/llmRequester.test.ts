@@ -167,7 +167,7 @@ describe('LLMRequester service migration coverage', () => {
       ]);
     });
 
-    it('sends the resolved Kimi thinking keep default to the provider when thinking is enabled', async () => {
+    it('sends the resolved XYCode thinking keep default to the provider when thinking is enabled', async () => {
       await ctx.dispose();
       ctx = createTestAgent({ model: model() });
       model().script(say('ok'));
@@ -189,7 +189,7 @@ describe('LLMRequester service migration coverage', () => {
       expect((model().request(0).body as { thinking: unknown }).thinking).toEqual({ type: 'enabled', keep: 'all' });
     });
 
-    it('sends the env-forced Kimi effort to the provider', async () => {
+    it('sends the env-forced XYCode effort to the provider', async () => {
       await ctx.dispose();
       vi.stubEnv('KIMI_MODEL_THINKING_EFFORT', 'max');
       ctx = createTestAgent({ model: model() });

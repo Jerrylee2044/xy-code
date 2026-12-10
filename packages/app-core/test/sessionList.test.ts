@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { toAppSession, isPlaceholderSessionUsage } from '../src/api/daemon/mappers';
-import { DaemonKimiWebApi } from '../src/api/daemon/client';
+import { DaemonXYCodeWebApi } from '../src/api/daemon/client';
 import { isPageTokenMismatchError, PAGE_TOKEN_MISMATCH_CODE } from '../src/api/errors';
 import type { WireSession } from '../src/api/daemon/wire';
 
@@ -56,11 +56,11 @@ describe('toAppSession', () => {
   });
 });
 
-describe('DaemonKimiWebApi.listSessions', () => {
+describe('DaemonXYCodeWebApi.listSessions', () => {
   const identity = { clientId: 'web_t', clientName: 't', clientVersion: '0', clientUiMode: 'web' };
 
-  function makeApi(): DaemonKimiWebApi {
-    return new DaemonKimiWebApi({
+  function makeApi(): DaemonXYCodeWebApi {
+    return new DaemonXYCodeWebApi({
       origin: 'http://test.local',
       identity,
     });
@@ -185,11 +185,11 @@ describe('DaemonKimiWebApi.listSessions', () => {
   });
 });
 
-describe('DaemonKimiWebApi.listSessionGroups', () => {
+describe('DaemonXYCodeWebApi.listSessionGroups', () => {
   const identity = { clientId: 'web_t', clientName: 't', clientVersion: '0', clientUiMode: 'web' };
 
-  function makeApi(): DaemonKimiWebApi {
-    return new DaemonKimiWebApi({
+  function makeApi(): DaemonXYCodeWebApi {
+    return new DaemonXYCodeWebApi({
       origin: 'http://test.local',
       identity,
     });
@@ -254,11 +254,11 @@ describe('DaemonKimiWebApi.listSessionGroups', () => {
   });
 });
 
-describe('DaemonKimiWebApi batch archive/restore', () => {
+describe('DaemonXYCodeWebApi batch archive/restore', () => {
   const identity = { clientId: 'web_t', clientName: 't', clientVersion: '0', clientUiMode: 'web' };
 
-  function makeApi(): DaemonKimiWebApi {
-    return new DaemonKimiWebApi({
+  function makeApi(): DaemonXYCodeWebApi {
+    return new DaemonXYCodeWebApi({
       origin: 'http://test.local',
       identity,
     });
@@ -308,11 +308,11 @@ describe('DaemonKimiWebApi batch archive/restore', () => {
   });
 });
 
-describe('DaemonKimiWebApi reload session', () => {
+describe('DaemonXYCodeWebApi reload session', () => {
   const identity = { clientId: 'web_t', clientName: 't', clientVersion: '0', clientUiMode: 'web' };
 
-  function makeApi(): DaemonKimiWebApi {
-    return new DaemonKimiWebApi({
+  function makeApi(): DaemonXYCodeWebApi {
+    return new DaemonXYCodeWebApi({
       origin: 'http://test.local',
       identity,
     });

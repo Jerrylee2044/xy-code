@@ -5,7 +5,7 @@ interface FeedbackDiagnosticsBridge {
 }
 
 function bridge(): FeedbackDiagnosticsBridge | undefined {
-  return (window as { kimiDesktop?: FeedbackDiagnosticsBridge }).kimiDesktop;
+  return (window as { xyCodeDesktop?: FeedbackDiagnosticsBridge }).xyCodeDesktop;
 }
 
 export function canCollectFeedbackDiagnostics(): boolean {

@@ -62,8 +62,8 @@ const alwaysThinkingAnthropicEffortModel = {
   protocol: 'anthropic',
   providerType: 'kimi',
 };
-const kimiEffortModel = { ...effortModel, protocol: 'openai', providerType: 'kimi' };
-const kimiBooleanModel = { ...booleanModel, protocol: 'openai', providerType: 'kimi' };
+const xyCodeEffortModel = { ...effortModel, protocol: 'openai', providerType: 'kimi' };
+const xyCodeBooleanModel = { ...booleanModel, protocol: 'openai', providerType: 'kimi' };
 const openaiEffortModel = { ...effortModel, providerType: 'openai' };
 
 describe('defaultThinkingEffortForModel', () => {
@@ -206,18 +206,18 @@ describe('resolveThinkingEffortForModel', () => {
     expect(resolveThinkingEffortForModel('OFF', { effort: 'high' }, undefined)).toBe('off');
   });
 
-  it('falls back to the model default for an unsupported Kimi effort', () => {
-    expect(resolveThinkingEffortForModel('ultra', undefined, kimiEffortModel, true)).toBe(
+  it('falls back to the model default for an unsupported XYCode effort', () => {
+    expect(resolveThinkingEffortForModel('ultra', undefined, xyCodeEffortModel, true)).toBe(
       'medium',
     );
   });
 
-  it('projects a concrete effort to on for a boolean-only Kimi model', () => {
-    expect(resolveThinkingEffortForModel('ultra', undefined, kimiBooleanModel, true)).toBe('on');
+  it('projects a concrete effort to on for a boolean-only XYCode model', () => {
+    expect(resolveThinkingEffortForModel('ultra', undefined, xyCodeBooleanModel, true)).toBe('on');
   });
 
-  it('reports unsupported concrete efforts only for Kimi effort models', () => {
-    expect(modelSupportsThinkingEffort('ultra', kimiEffortModel, true)).toBe(false);
+  it('reports unsupported concrete efforts only for XYCode effort models', () => {
+    expect(modelSupportsThinkingEffort('ultra', xyCodeEffortModel, true)).toBe(false);
     expect(modelSupportsThinkingEffort('ultra', openaiEffortModel, false)).toBe(true);
   });
 });

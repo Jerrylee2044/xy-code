@@ -1,4 +1,4 @@
-import { isKimiError } from '@xy-code/xy-code-sdk/lite';
+import { isXYCodeError } from '@xy-code/xy-code-sdk/lite';
 
 import {
   STREAMING_ARGS_FIELD_RE,
@@ -88,7 +88,7 @@ export function isTodoItemShape(
 }
 
 export function formatErrorMessage(error: unknown): string {
-  if (isKimiError(error)) {
+  if (isXYCodeError(error)) {
     return formatErrorPayload({
       code: error.code,
       message: error.message,

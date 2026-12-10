@@ -2,7 +2,7 @@
 import { createApp, h, nextTick, reactive, type App } from 'vue';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { Session } from '@xy-code/app-core/client/types';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import SessionRow from '../src/SessionRow.vue';
 
 let app: App | null = null;
@@ -28,7 +28,7 @@ function mountRow(state: { row: Session }): void {
       return () => h(SessionRow, { session: state.row, active: false });
     },
   });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.mount(host);
 }
 

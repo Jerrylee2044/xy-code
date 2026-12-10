@@ -1,1 +1,1 @@
-export { api, getKimiWebApi } from './bootstrap';
+export { api, getXYCodeWebApi } from './bootstrap';

@@ -2,7 +2,7 @@
 import { computed, nextTick, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useConfirmDialog, useIsMobile, usePanelSlide, useWarningActions } from '@xy-code/app-client/composables';
-import { useKimiWebClient } from '@xy-code/app-client/client';
+import { useXYCodeWebClient } from '@xy-code/app-client/client';
 import type { useFilePreview, usePanelTabs } from '@xy-code/app-client/composables';
 import type { FilePreviewRequest } from '@xy-code/app-core/client';
 import { hasDesktopBridge } from '@xy-code/app-core/lib';
@@ -54,7 +54,7 @@ const emit = defineEmits<{
 const { t } = useI18n();
 const { pushOperationFailure } = useWarningActions();
 const isMobile = useIsMobile();
-const client = useKimiWebClient();
+const client = useXYCodeWebClient();
 const rootEl = ref<HTMLElement | null>(null);
 const shellEl = ref<HTMLElement | null>(null);
 const slideEnabled = computed(() => !isMobile.value && !props.panel.panelExpanded.value && !props.panel.panelDragging.value);

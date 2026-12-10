@@ -8,7 +8,7 @@ import { Markdown } from '@xy-code/app-markdown';
 import { panelApiKey } from '@xy-code/app-client/panel';
 import { Badge, Button, Icon, IconButton, Spinner, Textarea, Tooltip, openDialogCount, useImeComposition } from '@xy-code/app-ui';
 import { browserApprovalPresentation, HighlightedCode, createCwdAssumedResolver } from '@xy-code/app-components';
-import { useKimiWebClient } from '@xy-code/app-client/client';
+import { useXYCodeWebClient } from '@xy-code/app-client/client';
 import { basename, isApplePlatform } from '@xy-code/app-core/lib';
 import {
   approvalDecisionName,
@@ -30,7 +30,7 @@ const emit = defineEmits<{
 
 const panelApi = inject(panelApiKey, undefined);
 
-const client = useKimiWebClient();
+const client = useXYCodeWebClient();
 const assumedFilePathResolver = computed(() => createCwdAssumedResolver(client.status.value.cwd));
 
 const { t } = useI18n();

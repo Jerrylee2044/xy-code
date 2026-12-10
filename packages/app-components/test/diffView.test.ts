@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createApp, nextTick, type App } from 'vue';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 
 import DiffView from '../src/chat/DiffView.vue';
 import diffViewSource from '../src/chat/DiffView.vue?raw';
@@ -28,7 +28,7 @@ describe('DiffView workspace roots', () => {
       cwd: '/b',
       onSelectRoot: selectRoot,
     });
-    app.use(createKimiI18n({ locale: 'zh' }));
+    app.use(createXYCodeI18n({ locale: 'zh' }));
     app.mount(host);
     await nextTick();
 

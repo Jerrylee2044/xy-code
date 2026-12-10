@@ -35,8 +35,8 @@ interface BrowserOverlayRendererBridge {
 }
 
 const bridge = (
-  window as unknown as { kimiBrowserOverlay?: BrowserOverlayRendererBridge }
-).kimiBrowserOverlay;
+  window as unknown as { xyCodeBrowserOverlay?: BrowserOverlayRendererBridge }
+).xyCodeBrowserOverlay;
 const config = ref<BrowserOverlayConfig | null>(null);
 const stageRef = ref<HTMLElement | null>(null);
 const menuRef = ref<InstanceType<typeof Menu> | null>(null);

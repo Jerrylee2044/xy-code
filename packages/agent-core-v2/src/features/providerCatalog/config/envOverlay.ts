@@ -84,7 +84,7 @@ function withoutKey(value: unknown, key: string): unknown {
   return out;
 }
 
-export const kimiModelEnvOverlay: ConfigEffectiveOverlay = {
+export const xyCodeModelEnvOverlay: ConfigEffectiveOverlay = {
   apply(effective, getEnv, validate) {
     const model = trimmed(getEnv('KIMI_MODEL_NAME'));
     const temperature = parseFloatEnv(
@@ -226,4 +226,4 @@ function collectModelOverrides(input: {
   return Object.keys(modelOverrides).length > 0 ? modelOverrides : undefined;
 }
 
-registerConfigOverlay(kimiModelEnvOverlay);
+registerConfigOverlay(xyCodeModelEnvOverlay);

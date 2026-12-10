@@ -29,7 +29,7 @@ interface TestBridge {
 
 const windowListeners = new Map<string, Set<() => void>>();
 let stubbedWindow: {
-  kimiDesktop: TestBridge;
+  xyCodeDesktop: TestBridge;
   addEventListener: (type: string, cb: () => void) => void;
   removeEventListener: (type: string, cb: () => void) => void;
 };
@@ -52,7 +52,7 @@ async function setup(delay?: Promise<void>) {
     setGlobalShortcutSuspended: (suspended: boolean) => boolean;
   }>('../../src/main/shell/shortcuts');
   stubbedWindow = {
-    kimiDesktop: {
+    xyCodeDesktop: {
       isScreenshotSupported: () => true,
       setGlobalShortcut: async (action, binding) => {
         const result = main.setGlobalShortcutForAction(action, binding);
@@ -158,19 +158,19 @@ describe('shortcut settings with native registration', () => {
     await vi.waitFor(() => expect(owned.size).toBe(2));
     await settings.setGlobalShortcutRecording(true);
     expect(owned.size).toBe(0);
-    const healthySuspended = stubbedWindow.kimiDesktop.setGlobalShortcutSuspended;
+    const healthySuspended = stubbedWindow.xyCodeDesktop.setGlobalShortcutSuspended;
     let resumeHealthy = false;
     const resumeAttempts: number[] = [];
-    stubbedWindow.kimiDesktop.setGlobalShortcutSuspended = async (value: boolean) => {
+    stubbedWindow.xyCodeDesktop.setGlobalShortcutSuspended = async (value: boolean) => {
       if (!value) {
         resumeAttempts.push(1);
         if (!resumeHealthy) throw new Error('ipc down');
       }
       return healthySuspended(value);
     };
-    const healthySet = stubbedWindow.kimiDesktop.setGlobalShortcut;
+    const healthySet = stubbedWindow.xyCodeDesktop.setGlobalShortcut;
     const pushed: Array<[string, string | null]> = [];
-    stubbedWindow.kimiDesktop.setGlobalShortcut = async (action, binding) => {
+    stubbedWindow.xyCodeDesktop.setGlobalShortcut = async (action, binding) => {
       pushed.push([action, binding]);
       return healthySet(action, binding);
     };
@@ -191,9 +191,9 @@ describe('shortcut settings with native registration', () => {
   it('heals a stale failure by re-pushing the live binding', async () => {
     const settings = await setup();
     await vi.waitFor(() => expect(owned.has('shift+mod+s')).toBe(true));
-    const healthySet = stubbedWindow.kimiDesktop.setGlobalShortcut;
+    const healthySet = stubbedWindow.xyCodeDesktop.setGlobalShortcut;
     const pushed: Array<[string, string | null]> = [];
-    stubbedWindow.kimiDesktop.setGlobalShortcut = async (action, binding) => {
+    stubbedWindow.xyCodeDesktop.setGlobalShortcut = async (action, binding) => {
       pushed.push([action, binding]);
       return healthySet(action, binding);
     };
@@ -219,9 +219,9 @@ describe('shortcut settings with native registration', () => {
     await settings.setGlobalShortcutRecording(false);
     expect(settings.osGlobalFailures.captureScreenshot).toBe('conflicted');
     expect(owned.has('shift+mod+s')).toBe(false);
-    const healthySet = stubbedWindow.kimiDesktop.setGlobalShortcut;
+    const healthySet = stubbedWindow.xyCodeDesktop.setGlobalShortcut;
     const pushed: Array<[string, string | null]> = [];
-    stubbedWindow.kimiDesktop.setGlobalShortcut = async (action, binding) => {
+    stubbedWindow.xyCodeDesktop.setGlobalShortcut = async (action, binding) => {
       pushed.push([action, binding]);
       return healthySet(action, binding);
     };
@@ -238,14 +238,14 @@ describe('shortcut settings with native registration', () => {
   it('records the failure reason reported by the bridge and clears it after a later success', async () => {
     const settings = await setup();
     await vi.waitFor(() => expect(owned.has('shift+mod+s')).toBe(true));
-    const healthy = stubbedWindow.kimiDesktop.setGlobalShortcut;
-    stubbedWindow.kimiDesktop.setGlobalShortcut = async () => ({ ok: false, reason: 'invalid' });
+    const healthy = stubbedWindow.xyCodeDesktop.setGlobalShortcut;
+    stubbedWindow.xyCodeDesktop.setGlobalShortcut = async () => ({ ok: false, reason: 'invalid' });
     settings.setShortcutBinding('captureScreenshot', 'shift+mod+x');
     await vi.waitFor(() => expect(settings.osGlobalFailures.captureScreenshot).toBe('invalid'));
-    stubbedWindow.kimiDesktop.setGlobalShortcut = async () => ({ ok: false, reason: 'channel-disabled' });
+    stubbedWindow.xyCodeDesktop.setGlobalShortcut = async () => ({ ok: false, reason: 'channel-disabled' });
     settings.setShortcutBinding('captureScreenshot', 'shift+mod+y');
     await vi.waitFor(() => expect(settings.osGlobalFailures.captureScreenshot).toBe('channel-disabled'));
-    stubbedWindow.kimiDesktop.setGlobalShortcut = healthy;
+    stubbedWindow.xyCodeDesktop.setGlobalShortcut = healthy;
     settings.setShortcutBinding('captureScreenshot', 'shift+mod+z');
     await vi.waitFor(() => expect(settings.osGlobalFailures.captureScreenshot).toBeUndefined());
     expect(owned.has('shift+mod+z')).toBe(true);

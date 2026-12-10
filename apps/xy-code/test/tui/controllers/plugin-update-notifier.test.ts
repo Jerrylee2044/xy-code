@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 
 import type { PluginSummary } from '@xy-code/xy-code-sdk';
-import { startKimiServices } from '@xy-code/testkit/services';
+import { startXYCodeServices } from '@xy-code/testkit/services';
 
 import { xyCodePluginMarketplaceUrl } from '#/constant/app';
 import {
@@ -18,7 +18,7 @@ import { readPluginUpdateNoticeState } from '#/utils/plugin-update-notice-state'
 function makePluginSummary(overrides: Partial<PluginSummary> = {}): PluginSummary {
   return {
     id: 'kimi-datasource',
-    displayName: 'Kimi Datasource',
+    displayName: 'XYCode Datasource',
     version: '3.3.0',
     enabled: true,
     state: 'ok',
@@ -54,7 +54,7 @@ function makeMarketplaceEntry(
 function makeMarketplace(version = '3.4.0'): PluginMarketplace {
   return {
     source: xyCodePluginMarketplaceUrl(),
-    plugins: [makeMarketplaceEntry('kimi-datasource', 'Kimi Datasource', version)],
+    plugins: [makeMarketplaceEntry('kimi-datasource', 'XYCode Datasource', version)],
   };
 }
 
@@ -81,7 +81,7 @@ function makeHarness(options: HarnessOptions = {}) {
 
 const DATASOURCE_TOOL = 'mcp__plugin-kimi-datasource_data__call_data_source_tool';
 const EXPECTED_MESSAGE =
-  'Update detected: Kimi Datasource 3.4.0 is available. ' +
+  'Update detected: XYCode Datasource 3.4.0 is available. ' +
   'Run /plugins to install the latest version from the Official Marketplace.';
 
 describe('PluginUpdateNotifier', () => {
@@ -154,7 +154,7 @@ describe('PluginUpdateNotifier', () => {
     const harness = makeHarness({
       marketplace: {
         source: 'https://example.test/custom-marketplace.json',
-        plugins: [makeMarketplaceEntry('kimi-datasource', 'Kimi Datasource', '3.4.0')],
+        plugins: [makeMarketplaceEntry('kimi-datasource', 'XYCode Datasource', '3.4.0')],
       },
     });
     const notifier = makeNotifier(harness);
@@ -195,7 +195,7 @@ describe('PluginUpdateNotifier', () => {
     const harness = makeHarness({
       marketplace: {
         source: xyCodePluginMarketplaceUrl(),
-        plugins: [makeMarketplaceEntry('kimi-cu', 'Kimi Computer Use', '1.0.0')],
+        plugins: [makeMarketplaceEntry('kimi-cu', 'XYCode Computer Use', '1.0.0')],
       },
       installed: [
         makePluginSummary({
@@ -219,12 +219,12 @@ describe('PluginUpdateNotifier', () => {
     const harness = makeHarness({
       marketplace: {
         source: xyCodePluginMarketplaceUrl(),
-        plugins: [makeMarketplaceEntry('kimi-browser-extension', 'Kimi Browser Extension', '2.0.0')],
+        plugins: [makeMarketplaceEntry('kimi-browser-extension', 'XYCode Browser Extension', '2.0.0')],
       },
       installed: [
         makePluginSummary({
           id: 'kimi-webbridge',
-          displayName: 'Kimi WebBridge',
+          displayName: 'XYCode WebBridge',
           version: '1.0.0',
           origin: 'unknown',
           catalogId: undefined,
@@ -236,7 +236,7 @@ describe('PluginUpdateNotifier', () => {
 
     await notifier.handlePluginCommandCompleted('kimi-webbridge');
     expect(harness.notify).toHaveBeenCalledWith(
-      'Update detected: Kimi WebBridge 2.0.0 is available. ' +
+      'Update detected: XYCode WebBridge 2.0.0 is available. ' +
         'Run /plugins to install the latest version from the Official Marketplace.',
     );
   });
@@ -279,7 +279,7 @@ describe('PluginUpdateNotifier', () => {
     const thirdNotifier = makeNotifier(third);
     await thirdNotifier.handlePluginCommandCompleted('kimi-datasource');
     expect(third.notify).toHaveBeenCalledWith(
-      'Update detected: Kimi Datasource 3.5.0 is available. ' +
+      'Update detected: XYCode Datasource 3.5.0 is available. ' +
         'Run /plugins to install the latest version from the Official Marketplace.',
     );
   });
@@ -304,7 +304,7 @@ describe('PluginUpdateNotifier', () => {
   });
 
   it('refreshes plugin slash commands after a background availability reload', async () => {
-    const services = await startKimiServices();
+    const services = await startXYCodeServices();
     onTestFinished(() => services.close());
     services.pluginMarketplace({ plugins: makeMarketplace().plugins });
     vi.stubEnv('XY_CODE_HOME', tempDir);
@@ -351,7 +351,7 @@ describe('PluginUpdateNotifier', () => {
       marketplace: {
         source: xyCodePluginMarketplaceUrl(),
         plugins: [
-          makeMarketplaceEntry('kimi-datasource', 'Kimi Datasource', '3.4.0'),
+          makeMarketplaceEntry('kimi-datasource', 'XYCode Datasource', '3.4.0'),
           makeMarketplaceEntry('another-plugin', 'Another Plugin', '2.0.0'),
         ],
       },

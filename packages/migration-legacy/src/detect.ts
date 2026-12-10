@@ -2,7 +2,7 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { OldKimiJsonSchema } from './kimi-cli-schema.js';
+import { OldXYCodeJsonSchema } from './xy-code-cli-schema.js';
 import { readSourceConfig } from './source-config.js';
 import { defaultPlansSourceDir } from './steps/plans.js';
 import {
@@ -11,7 +11,7 @@ import {
   sourceUserHistoryDir,
   sourcePluginsDir,
   sourceSessionsDir,
-  sourceKimiJson,
+  sourceXYCodeJson,
   sourceSkillsDir,
 } from './paths.js';
 import type {
@@ -71,8 +71,8 @@ export async function detectMigration(opts: { sourcePath: string; skillsSourcePa
 
   const workdirMap = new Map<string, WorkdirMeta>();
   try {
-    const text = await readFile(sourceKimiJson(src), 'utf-8');
-    const parsed = OldKimiJsonSchema.parse(JSON.parse(text));
+    const text = await readFile(sourceXYCodeJson(src), 'utf-8');
+    const parsed = OldXYCodeJsonSchema.parse(JSON.parse(text));
     for (const wd of parsed.work_dirs) {
       workdirMap.set(oldMd5BucketName(wd.path), { path: wd.path, kaos: wd.kaos });
     }

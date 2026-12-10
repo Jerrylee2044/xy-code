@@ -15,7 +15,7 @@ import type {
 } from '@xy-code/xy-code-sdk';
 import { describe, expect, it, vi } from 'vitest';
 
-import { KimiTUI, type KimiTUIStartupInput, type TUIState } from '#/tui/kimi-tui';
+import { XYCodeTUI, type XYCodeTUIStartupInput, type TUIState } from '#/tui/xy-code-tui';
 import type { SessionEventHandler } from '#/tui/controllers/session-event-handler';
 import type { StreamingUIController } from '#/tui/controllers/streaming-ui';
 import { AgentGroupComponent } from '#/tui/components/messages/agent-group';
@@ -54,7 +54,7 @@ interface ReplayDriver {
   switchToSession(session: Session, statusMessage: string): Promise<void>;
 }
 
-function makeStartupInput(): KimiTUIStartupInput {
+function makeStartupInput(): XYCodeTUIStartupInput {
   return {
     cliOptions: {
       session: undefined,
@@ -265,7 +265,7 @@ function makeHarness(initialSession: Session) {
 }
 
 async function makeDriver(initialSession: Session): Promise<ReplayDriver> {
-  const driver = new KimiTUI(
+  const driver = new XYCodeTUI(
     makeHarness(initialSession) as never,
     makeStartupInput(),
   ) as unknown as ReplayDriver;
@@ -316,7 +316,7 @@ function backgroundTask(
   };
 }
 
-describe('KimiTUI resume message replay', () => {
+describe('XYCodeTUI resume message replay', () => {
   it('does not render legacy goal completion context reminders as transcript messages', async () => {
     const driver = await replayIntoDriver([
       message(
@@ -1905,12 +1905,12 @@ describe('replayBackgroundProjection', () => {
         'k2-cheap': {
           provider: 'managed:xy-code',
           model: 'kimi-k2-cheap',
-          displayName: 'Kimi K2 Cheap',
+          displayName: 'XYCode K2 Cheap',
         },
       } as never,
     );
     expect(projection.backgroundAgentMetadata.get('agent-1')).toMatchObject({
-      model: 'Kimi K2 Cheap',
+      model: 'XYCode K2 Cheap',
       effort: 'low',
     });
   });

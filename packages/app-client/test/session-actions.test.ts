@@ -3,8 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AppSession } from '@xy-code/app-core/api';
 import { DaemonApiError, SESSION_BUSY_CODE } from '@xy-code/app-core/api';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 import { setSessionLifecycleHandlers } from '../src/client/sessionLifecycle';
 import { createSessionActions } from '../src/client/sessionActions';
 import { useConfirmDialog } from '../src/composables/useConfirmDialog';
@@ -66,15 +66,15 @@ beforeEach(() => {
   sessionsStore().setActiveSessionId('s1');
   warningsStore().resetWarnings();
   promptStore().queuedBySession = {};
-  initClientApi(createFakeKimiWebApi(apiMock as never));
-  setKimiClientDeps({ t: (key) => key });
+  initClientApi(createFakeXYCodeWebApi(apiMock as never));
+  setXYCodeClientDeps({ t: (key) => key });
 });
 
 afterEach(() => {
   setProductTracker(noopProductTracker);
   setSessionLifecycleHandlers(null);
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
 });
 
 describe('sessionActions undo', () => {
@@ -364,7 +364,7 @@ describe('sessionActions exportSession', () => {
 describe('sessionActions fork', () => {
   it('prepares forked browser tabs before selecting the new session', async () => {
     const onSessionForked = vi.fn(async () => {});
-    initClientApi(createFakeKimiWebApi(apiMock as never));
+    initClientApi(createFakeXYCodeWebApi(apiMock as never));
     setSessionLifecycleHandlers({ onSessionForked });
     await createSessionActions(deps).forkSession(undefined, 7);
     expect(apiMock.forkSession).toHaveBeenCalledWith('s1', { turnIndex: 7 });
@@ -374,7 +374,7 @@ describe('sessionActions fork', () => {
   });
 
   it('still selects the created session and reports a tab-copy failure', async () => {
-    initClientApi(createFakeKimiWebApi(apiMock as never));
+    initClientApi(createFakeXYCodeWebApi(apiMock as never));
     setSessionLifecycleHandlers({
       onSessionForked: async () => { throw new Error('tab closed'); },
     });
@@ -385,7 +385,7 @@ describe('sessionActions fork', () => {
 
   it('does not copy tabs when the server fork fails', async () => {
     const onSessionForked = vi.fn();
-    initClientApi(createFakeKimiWebApi(apiMock as never));
+    initClientApi(createFakeXYCodeWebApi(apiMock as never));
     setSessionLifecycleHandlers({ onSessionForked });
     apiMock.forkSession.mockRejectedValueOnce(new Error('fork failed'));
     await createSessionActions(deps).forkSession();

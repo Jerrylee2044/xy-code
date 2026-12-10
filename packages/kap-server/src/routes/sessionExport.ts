@@ -11,7 +11,7 @@ import {
   isError2,
   type Scope,
 } from '@xy-code/agent-core-v2';
-import type { KimiHostIdentity } from '@xy-code/xy-code-oauth';
+import type { XYCodeHostIdentity } from '@xy-code/xy-code-oauth';
 
 import { requestLog } from '../lib/requestLog';
 import { defineRoute } from '../middleware/defineRoute';
@@ -40,7 +40,7 @@ interface SessionExportReply {
 export function registerSessionExportRoute(
   app: SessionExportRouteHost,
   core: Scope,
-  options: { readonly hostIdentity: KimiHostIdentity },
+  options: { readonly hostIdentity: XYCodeHostIdentity },
 ): void {
   const log = core.accessor.get(ILogService);
   const route = defineRoute(

@@ -10,7 +10,7 @@ interface StartupMilestoneBridge {
 
 export function reportStartupMilestone(milestone: StartupMilestone, stage?: string): void {
   try {
-    (window as { kimiDesktop?: StartupMilestoneBridge }).kimiDesktop?.reportStartupMilestone?.(milestone, stage);
+    (window as { xyCodeDesktop?: StartupMilestoneBridge }).xyCodeDesktop?.reportStartupMilestone?.(milestone, stage);
   } catch {
     return;
   }

@@ -1,11 +1,11 @@
 import type { Session, SkillSummary } from '@xy-code/xy-code-sdk';
 
-import type { KimiSlashCommand } from './types';
+import type { XYCodeSlashCommand } from './types';
 
 export type SkillListSession = Pick<Session, 'listSkills'>;
 
 export interface SkillSlashCommands {
-  readonly commands: readonly KimiSlashCommand[];
+  readonly commands: readonly XYCodeSlashCommand[];
   readonly commandMap: ReadonlyMap<string, string>;
   readonly defaultPaths: ReadonlyMap<string, string>;
 }

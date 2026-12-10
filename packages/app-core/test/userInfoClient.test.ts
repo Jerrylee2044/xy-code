@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { DaemonKimiWebApi } from '../src/api/daemon/client';
+import { DaemonXYCodeWebApi } from '../src/api/daemon/client';
 
 const identity = {
   clientId: 'web_t',
@@ -9,7 +9,7 @@ const identity = {
 };
 
 function makeApi() {
-  return new DaemonKimiWebApi({
+  return new DaemonXYCodeWebApi({
     origin: 'http://test.local',
     identity,
   });
@@ -19,11 +19,11 @@ function envelope(data: unknown): Response {
   return new Response(JSON.stringify({ code: 0, msg: '', data, request_id: 'req_t' }));
 }
 
-describe('DaemonKimiWebApi.getUserInfo', () => {
+describe('DaemonXYCodeWebApi.getUserInfo', () => {
   it('GETs /oauth/userinfo and passes the camelCase profile through unmapped', async () => {
     const userInfo = {
       userId: 'u_1',
-      nickname: 'Kimi User',
+      nickname: 'XYCode User',
       status: 'active',
       region: 'mainland-cn',
       userLevel: 3,

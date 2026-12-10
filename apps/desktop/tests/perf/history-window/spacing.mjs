@@ -1,6 +1,6 @@
 import { createApp, h, nextTick } from 'vue';
 import { createPinia } from 'pinia';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { IconResolverKey } from '@xy-code/app-ui';
 import { getIcon } from '@xy-code/app-ui/icons';
 import { useActivityRunFolding, useTurnFolding } from '@xy-code/app-client/composables';
@@ -55,7 +55,7 @@ export async function verifySpacing() {
       document.body.append(host);
       const app = createApp({ render: () => h('div', { style: 'display:flex;align-items:flex-start' }, [false, true].map(windowHistory => h('div', { class: 'panes', style: 'width:600px;flex:none' }, [h(ChatPane, { ...props, windowHistory, renderAllHistory: true })]))) });
       app.use(createPinia());
-      app.use(createKimiI18n({ locale: 'en' }));
+      app.use(createXYCodeI18n({ locale: 'en' }));
       app.provide(IconResolverKey, name => getIcon(name)?.component);
       app.mount(host);
       try {

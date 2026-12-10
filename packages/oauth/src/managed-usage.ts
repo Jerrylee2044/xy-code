@@ -216,7 +216,7 @@ export async function fetchManagedUsage(
 ): Promise<FetchManagedUsageResult | FetchManagedUsageError> {
   const response = await fetchManagedJson(url, accessToken, 'usage', {
     ...opts,
-    status404Message: 'Usage endpoint not available. Try Kimi For Coding.',
+    status404Message: 'Usage endpoint not available. Try XYCode For Coding.',
   });
   if (response.kind === 'error') return response;
   return { kind: 'ok', quota: parseManagedUsagePayload(response.payload) };

@@ -1,10 +1,10 @@
 
-import type { AppMessageContent, AppSkillAttachment, KimiWebApi } from '@xy-code/app-core/api';
+import type { AppMessageContent, AppSkillAttachment, XYCodeWebApi } from '@xy-code/app-core/api';
 import type { TurnAttachment } from '@xy-code/app-core/client';
 import type { PromptAttachment } from './types';
 
 export function promptAttachmentToTurnAttachment(
-  api: Pick<KimiWebApi, 'getFileUrl' | 'getSessionMediaUrl'>,
+  api: Pick<XYCodeWebApi, 'getFileUrl' | 'getSessionMediaUrl'>,
   att: PromptAttachment,
 ): TurnAttachment {
   const sessionId = att.kind === 'file' ? undefined : att.sessionId;

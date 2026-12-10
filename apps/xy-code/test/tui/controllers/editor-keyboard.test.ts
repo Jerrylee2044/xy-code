@@ -2,7 +2,7 @@ import { Text, TuiAltScreen, TuiMainScreen, type TUI } from '@xy-code/pi-tui';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { FollowUpBehavior, SubmitKey } from '#/tui/config';
-import { CTRL_C_HINT, DOUBLE_ESC_WINDOW_MS } from '#/tui/constant/kimi-tui';
+import { CTRL_C_HINT, DOUBLE_ESC_WINDOW_MS } from '#/tui/constant/xy-code-tui';
 import {
   EditorKeyboardController,
   type EditorKeyboardHost,

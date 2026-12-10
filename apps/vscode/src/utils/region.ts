@@ -1,11 +1,11 @@
 import * as vscode from "vscode";
 
 import {
-  createKimiRegionResolver,
+  createXYCodeRegionResolver,
   XY_CODE_PROVIDER_NAME,
-  type KimiRegionAuthRead,
-  type KimiRegionResolution,
-  type KimiRegionResolver,
+  type XYCodeRegionAuthRead,
+  type XYCodeRegionResolution,
+  type XYCodeRegionResolver,
 } from "@xy-code/xy-code-oauth";
 import { loadRuntimeConfigSafe, resolveConfigPath } from "@xy-code/xy-code-sdk";
 
@@ -14,7 +14,7 @@ export interface ExtensionRegionOptions {
   readonly refresh?: boolean;
 }
 
-export function readPersistedKimiOAuthRef(
+export function readPersistedXYCodeOAuthRef(
   homeDir: string,
 ): { readonly key: string; readonly oauthHost?: string } | undefined {
   return loadRuntimeConfigSafe(resolveConfigPath({ homeDir })).config.providers?.[
@@ -22,7 +22,7 @@ export function readPersistedKimiOAuthRef(
   ]?.oauth;
 }
 
-function readAuth(homeDir: string): KimiRegionAuthRead {
+function readAuth(homeDir: string): XYCodeRegionAuthRead {
   try {
     const result = loadRuntimeConfigSafe(resolveConfigPath({ homeDir }));
     if (result.fileError !== undefined) return { status: "unreadable" };
@@ -33,12 +33,12 @@ function readAuth(homeDir: string): KimiRegionAuthRead {
   }
 }
 
-const resolvers = new Map<string, KimiRegionResolver>();
+const resolvers = new Map<string, XYCodeRegionResolver>();
 
-export function resolveExtensionRegion(options: ExtensionRegionOptions): KimiRegionResolution {
+export function resolveExtensionRegion(options: ExtensionRegionOptions): XYCodeRegionResolution {
   let resolver = resolvers.get(options.homeDir);
   if (resolver === undefined) {
-    resolver = createKimiRegionResolver({
+    resolver = createXYCodeRegionResolver({
       homeDir: options.homeDir,
       readAuth: () => readAuth(options.homeDir),
       authFilePath: resolveConfigPath({ homeDir: options.homeDir }),

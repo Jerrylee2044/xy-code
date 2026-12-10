@@ -5,11 +5,11 @@ import { parseSupportsThinkingType, parseThinkEfforts } from './managed-xy-code'
 import { MANAGED_KIMI_MODEL_FIELDS, mergeRefreshedModelAlias } from './model-alias-merge';
 import type {
   ManagedXYCodeModelInfo,
-  ManagedKimiConfigShape,
-  ManagedKimiModelAlias,
+  ManagedXYCodeConfigShape,
+  ManagedXYCodeModelAlias,
 } from './managed-xy-code';
 
-export type { ManagedKimiConfigShape };
+export type { ManagedXYCodeConfigShape };
 
 export interface OpenPlatformDefinition {
   readonly id: string;
@@ -22,14 +22,14 @@ export interface OpenPlatformDefinition {
 export const OPEN_PLATFORMS: readonly OpenPlatformDefinition[] = [
   {
     id: 'moonshot-cn',
-    name: 'Kimi Platform (API key · platform.kimi.com)',
+    name: 'XYCode Platform (API key · platform.kimi.com)',
     baseUrl: 'https://api.moonshot.cn/v1',
     consoleUrl: 'https://platform.kimi.com',
     allowedPrefixes: ['kimi-k'],
   },
   {
     id: 'moonshot-ai',
-    name: 'Kimi Platform (API key · platform.kimi.ai)',
+    name: 'XYCode Platform (API key · platform.kimi.ai)',
     baseUrl: 'https://api.moonshot.ai/v1',
     consoleUrl: 'https://platform.kimi.ai',
     allowedPrefixes: ['kimi-k'],
@@ -150,7 +150,7 @@ export interface ApplyOpenPlatformResult {
 }
 
 export function applyOpenPlatformConfig(
-  config: ManagedKimiConfigShape,
+  config: ManagedXYCodeConfigShape,
   options: {
     readonly platform: OpenPlatformDefinition;
     readonly models: readonly ManagedXYCodeModelInfo[];
@@ -189,7 +189,7 @@ export function applyOpenPlatformConfig(
   for (const model of options.models) {
     const aliasKey = `${providerKey}/${model.id}`;
     const existing = isRecord(existingModels[aliasKey]) ? existingModels[aliasKey] : {};
-    const remoteAlias: ManagedKimiModelAlias = {
+    const remoteAlias: ManagedXYCodeModelAlias = {
       provider: providerKey,
       model: model.id,
       maxContextSize: model.contextLength,

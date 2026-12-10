@@ -157,7 +157,7 @@ function deferred<T>(): {
 async function makePluginDir(name: string, manifest: Record<string, unknown>): Promise<string> {
   const root = await mkdtemp(path.join(tmpdir(), `plugin-${name}-`));
   await writeFile(
-    path.join(root, 'kimi.plugin.json'),
+    path.join(root, 'xy-code.plugin.json'),
     JSON.stringify({ name, ...manifest }),
     'utf8',
   );
@@ -329,7 +329,7 @@ describe('PluginService (plugin boundary)', () => {
     const sourceRoot = path.join(fixtureDir, 'source');
     await mkdir(sourceRoot);
     await writeFile(
-      path.join(sourceRoot, 'kimi.plugin.json'),
+      path.join(sourceRoot, 'xy-code.plugin.json'),
       JSON.stringify({ name: 'resolved-demo', version: '2.0.0' }),
       'utf8',
     );
@@ -869,7 +869,7 @@ describe('PluginService (plugin boundary)', () => {
         expect.objectContaining({ root: previous.root, version: '1.0.0' }),
       );
       await expect(
-        readFile(path.join(previous.root, 'kimi.plugin.json'), 'utf8'),
+        readFile(path.join(previous.root, 'xy-code.plugin.json'), 'utf8'),
       ).resolves.toContain('"version":"1.0.0"');
       await expect(readdir(path.join(home, 'plugins', 'managed'))).resolves.toEqual(['demo']);
     } finally {
@@ -1001,7 +1001,7 @@ describe('PluginService (plugin boundary)', () => {
     }
   });
 
-  it('injects the managed Kimi endpoint env into stdio plugin MCP servers only', async () => {
+  it('injects the managed XYCode endpoint env into stdio plugin MCP servers only', async () => {
     const home = await makeHome();
     await writeValidInstalledFile(home);
     const host = makeHost(
@@ -1043,7 +1043,7 @@ describe('PluginService (plugin boundary)', () => {
     }
   });
 
-  it('merges the managed Kimi endpoint env into stdio MCP server entries with provenance', async () => {
+  it('merges the managed XYCode endpoint env into stdio MCP server entries with provenance', async () => {
     const home = await makeHome();
     await writeValidInstalledFile(home);
     const host = makeHost(

@@ -1,5 +1,5 @@
 import { computed, nextTick, ref, watch } from 'vue';
-import { useKimiWebClient } from '../client';
+import { useXYCodeWebClient } from '../client';
 import type { PromptEnvelope } from '../client';
 import { registerArchivedSettingsOpener, registerModelPickerOpener } from '../contracts';
 import { workspacesStore } from '../stores/workspaces';
@@ -143,7 +143,7 @@ export function openHostSettings(hostId?: string, options?: { addIfEmpty?: boole
 }
 
 export function useAppDialogs(dialogDeps?: AppDialogsDeps) {
-  const client = useKimiWebClient();
+  const client = useXYCodeWebClient();
   const isMobile = useIsMobile();
   if (!stateInitialized) {
     stateInitialized = true;

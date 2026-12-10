@@ -44,11 +44,11 @@ import MobileSwitcherSheet from './components/mobile/MobileSwitcherSheet.vue';
 import MobileSettingsSheet from './components/mobile/MobileSettingsSheet.vue';
 import OnboardingWizard from './components/onboarding/OnboardingWizard.vue';
 import { GlobalLoading } from '@xy-code/app-components';
-import { getDeviceApi, useKimiWebClient, promptAttachmentToTurnAttachment, turnFileContentFetcher } from '@xy-code/app-client/client';
+import { getDeviceApi, useXYCodeWebClient, promptAttachmentToTurnAttachment, turnFileContentFetcher } from '@xy-code/app-client/client';
 import { sessionViewsStore, workspacesStore, modelsStore, notificationsStore, authStore, sessionsStore, warningsStore, filesStore, permissionsStore, modelSwitchConfirmStore, effortSwitchStore, hostsStore, uiPreferencesStore } from '@xy-code/app-client/stores';
 import { FetchTurnFileContentKey, InsertPathMentionKey, ModelDisplayKey, OpenWithDefaultAppKey, ResolveSwarmMembersKey, RevealInFolderKey, SelectionContextMenuKey, SubagentEffortKey } from '@xy-code/app-client/contracts';
 import { OpenFileLinkKey, OpenHtmlFileInPanelKey, OpenLocalHtmlFileKey, OpenMarkdownImageKey, OpenSessionLinkKey, OpenSidebarBrowserUrlKey, ResolveImageKey } from '@xy-code/app-core/contracts';
-import { getKimiWebApi } from './api';
+import { getXYCodeWebApi } from './api';
 import { useConfirmDialog, useSelectionQuoteBubble, useUpdateStatus } from '@xy-code/app-client/composables';
 import { runComposerMenuEdit } from '@xy-code/app-composer/runtime';
 import { startMentionTooltip } from '@xy-code/app-composer/transcript';
@@ -134,15 +134,15 @@ initServerAuth();
   const startupCredential = getCredential();
   if (startupCredential !== undefined) {
     const bridge = (
-      window as { kimiDesktop?: { updateServerCredential?: (token: string) => Promise<void> } }
-    ).kimiDesktop;
+      window as { xyCodeDesktop?: { updateServerCredential?: (token: string) => Promise<void> } }
+    ).xyCodeDesktop;
     void bridge?.updateServerCredential?.(startupCredential);
   }
 }
 let offAuthRequired: (() => void) | null = null;
 
 useMenuDragRegions();
-const client = useKimiWebClient();
+const client = useXYCodeWebClient();
 const updateTracker = useUpdateStatus();
 const prPreview = usePrPreview();
 const desktopBridge = hasDesktopBridge();
@@ -166,16 +166,16 @@ if (browserReceiptBridge !== null) provide(BrowserReceiptReaderKey, (sessionId, 
 const browserFaviconBridge = getNativeBrowserBridge();
 const browserFavicons = browserFaviconBridge === null ? null : createBrowserFaviconSource(() => browserFaviconBridge.browserGetData());
 if (browserFavicons !== null) provide(BrowserFaviconSourceKey, browserFavicons);
-const releaseBrowserAnnotationRequest = (window as { kimiDesktop?: { onBrowserAnnotationRequested?: (cb: (request: BrowserAnnotationContextRequest) => void) => () => void } }).kimiDesktop?.onBrowserAnnotationRequested?.((request) => {
+const releaseBrowserAnnotationRequest = (window as { xyCodeDesktop?: { onBrowserAnnotationRequested?: (cb: (request: BrowserAnnotationContextRequest) => void) => () => void } }).xyCodeDesktop?.onBrowserAnnotationRequested?.((request) => {
   if (!panel.panelTabs.value.some((tab) => tab.type === 'browser' && (tab.payload as BrowserTabPayload).browserId === request.browserId)) return;
   void browserAnnotationHost?.beginPick(request.browserId, request.targetId);
 });
-const releaseBrowserOpenLinkRequest = (window as { kimiDesktop?: { onBrowserOpenLinkRequested?: (cb: (request: { browserId: string; url: string; background?: boolean }) => void) => () => void } }).kimiDesktop?.onBrowserOpenLinkRequested?.((request) => {
+const releaseBrowserOpenLinkRequest = (window as { xyCodeDesktop?: { onBrowserOpenLinkRequested?: (cb: (request: { browserId: string; url: string; background?: boolean }) => void) => () => void } }).xyCodeDesktop?.onBrowserOpenLinkRequested?.((request) => {
   const bridge = getNativeBrowserBridge();
   if (bridge) void openBrowserLinkTab(panel, request.browserId, request.url, (id, url) => bridge.browserNavigate(id, url), request.background === true).catch(error => console.error('Could not open browser link', error));
 });
 onUnmounted(() => releaseBrowserOpenLinkRequest?.());
-const releaseBrowserCloseRequest = (window as { kimiDesktop?: { onBrowserCloseRequested?: (cb: (browserId: string) => void) => () => void } }).kimiDesktop?.onBrowserCloseRequested?.((browserId) => {
+const releaseBrowserCloseRequest = (window as { xyCodeDesktop?: { onBrowserCloseRequested?: (cb: (browserId: string) => void) => () => void } }).xyCodeDesktop?.onBrowserCloseRequested?.((browserId) => {
   const owner = panel.browserTabOwner(browserId);
   if (owner) panel.closeSessionBrowserTab(owner.sessionId, owner.tabId);
 });
@@ -386,8 +386,8 @@ onMounted(() => {
   window.addEventListener('keydown', onShortcutKeydown);
   window.addEventListener('mouseup', onHistoryMouseButton);
   offMenuAction =
-    (window as { kimiDesktop?: { onMenuAction?: (cb: (id: string) => void) => () => void } })
-      .kimiDesktop?.onMenuAction?.((menuId) => {
+    (window as { xyCodeDesktop?: { onMenuAction?: (cb: (id: string) => void) => () => void } })
+      .xyCodeDesktop?.onMenuAction?.((menuId) => {
       if (menuId === 'open-update-dialog') {
         updateTracker.openDialog();
         return;
@@ -446,17 +446,17 @@ onMounted(() => {
       void enqueueBrowserUiCommand(request.sessionId ?? '', () => handleBrowserAutomationUiRequest(request, receivedAt));
     }) ?? null;
   offScreenshotHotkey =
-    (window as { kimiDesktop?: { onScreenshotHotkey?: (cb: () => void) => () => void } })
-      .kimiDesktop?.onScreenshotHotkey?.(() => {
+    (window as { xyCodeDesktop?: { onScreenshotHotkey?: (cb: () => void) => () => void } })
+      .xyCodeDesktop?.onScreenshotHotkey?.(() => {
       armHotkeyScreenshot();
     }) ?? null;
   offScreenshotHotkeyResult =
     (window as {
-      kimiDesktop?: {
+      xyCodeDesktop?: {
         onScreenshotHotkeyResult?: (cb: (result: ScreenshotCaptureBridgeResult) => void) => () => void;
       };
     })
-      .kimiDesktop?.onScreenshotHotkeyResult?.((result) => {
+      .xyCodeDesktop?.onScreenshotHotkeyResult?.((result) => {
       consumeHotkeyScreenshotResult(result);
     }) ?? null;
 });
@@ -666,7 +666,7 @@ function runShortcutAction(id: AppActionId, source: 'shortcut' | 'menu' | 'butto
 }
 
 function hideWindowFromShortcut(): void {
-  const bridge = (window as { kimiDesktop?: { hideWindow?: () => void } }).kimiDesktop;
+  const bridge = (window as { xyCodeDesktop?: { hideWindow?: () => void } }).xyCodeDesktop;
   if (typeof bridge?.hideWindow === 'function') {
     bridge.hideWindow();
   } else {
@@ -730,7 +730,7 @@ function onShortcutKeydown(e: KeyboardEvent): void {
   }
   if (id === 'toggleTerminal' && !terminalStore.available) return;
   if (id === 'captureScreenshot') {
-    const bridge = (window as { kimiDesktop?: { captureScreenshot?: unknown } }).kimiDesktop;
+    const bridge = (window as { xyCodeDesktop?: { captureScreenshot?: unknown } }).xyCodeDesktop;
     if (typeof bridge?.captureScreenshot !== 'function') return;
   }
   e.preventDefault();
@@ -1282,7 +1282,7 @@ onMounted(() => {
           ? t('mention.attachmentUploadInterrupted')
           : undefined,
     resolveAttachmentPreviewUrl: async (target) => {
-      const api = getKimiWebApi();
+      const api = getXYCodeWebApi();
       try {
         const blob = target.sessionId !== undefined ? await api.getSessionMediaBlob(target.sessionId, target.fileId) : await api.getFileBlob(target.fileId);
         return URL.createObjectURL(blob);
@@ -1530,7 +1530,7 @@ watch([activeSessionId, mainView, signedIn, anyOverlayOpen], () => {
   if (!signedIn.value) return;
   desktopFeedback.closePopover(undefined, anyOverlayOpen.value ? 'opened_dialog' : mainView.value !== 'chat' ? 'left_chat' : 'switched_session');
 });
-const selectionContextMenuBridge = (window as { kimiDesktop?: { showSelectionContextMenu?: (selectionText: string) => void } }).kimiDesktop;
+const selectionContextMenuBridge = (window as { xyCodeDesktop?: { showSelectionContextMenu?: (selectionText: string) => void } }).xyCodeDesktop;
 if (selectionContextMenuBridge?.showSelectionContextMenu !== undefined) {
   provide(SelectionContextMenuKey, (selectionText) => selectionContextMenuBridge.showSelectionContextMenu?.(selectionText));
 }
@@ -1617,7 +1617,7 @@ function onAttachmentOpen(target: { url: string; fileId?: string; name: string; 
   }
   const fileId = target.fileId;
   if (fileId === undefined) return;
-  void openFileAttachment(getKimiWebApi(), fileId, target.name, target.mediaType).then((result) => {
+  void openFileAttachment(getXYCodeWebApi(), fileId, target.name, target.mediaType).then((result) => {
     if (result !== 'unsupported') return;
     client.showActionToast({ kind: 'attachmentOpen', name: target.name || fileId });
   });
@@ -1803,8 +1803,8 @@ function consumeScreenshotResult(result: ScreenshotCaptureBridgeResult, targetSe
 
 async function handleScreenshot(): Promise<void> {
   const bridge = (
-    window as { kimiDesktop?: { captureScreenshot?: () => Promise<ScreenshotCaptureBridgeResult> } }
-  ).kimiDesktop;
+    window as { xyCodeDesktop?: { captureScreenshot?: () => Promise<ScreenshotCaptureBridgeResult> } }
+  ).xyCodeDesktop;
   if (typeof bridge?.captureScreenshot !== 'function' || screenshotInFlight) return;
   const targetSessionId = client.activeSessionId.value;
   screenshotInFlight = true;
@@ -1864,7 +1864,7 @@ watch(
 );
 
 function toEditableAttachments(atts: PromptAttachment[]): TurnAttachment[] {
-  const api = getKimiWebApi();
+  const api = getXYCodeWebApi();
   return atts.map((a) => promptAttachmentToTurnAttachment(api, a));
 }
 
@@ -2760,7 +2760,7 @@ function openPr(url: string): void {
       :hosts="remoteHosts"
       :manage-hosts="() => openHostSettings(undefined, { addIfEmpty: true })"
       :import-project-config="importProjectConfigDirs"
-      :enclosing-repo-root="(dir) => getKimiWebApi().enclosingRepoRoot(dir)"
+      :enclosing-repo-root="(dir) => getXYCodeWebApi().enclosingRepoRoot(dir)"
       :busy="workspaceDialogBusy"
       :primary-immutable="workspaceDialog.mode === 'edit' && workspaceDialog.primaryImmutable"
       @submit="onWorkspaceDialogSubmit"
@@ -2871,7 +2871,7 @@ function openPr(url: string): void {
     <UpdateDialog v-if="updateTracker.dialogOpen.value" />
     <PrPreviewModal v-if="prPreview.available.value || prPreview.modalOpen.value" v-model:open="prPreview.modalOpen.value" />
     <!-- First-run onboarding wizard (language → appearance → notifications →
-         Kimi login). Held back until the first load settled so it can't cover
+         XYCode login). Held back until the first load settled so it can't cover
          the connecting splash. Outside `.app` like LoginDialog — `.app` goes
          inert while the wizard is up, and the wizard must stay focusable. -->
     <OnboardingWizard

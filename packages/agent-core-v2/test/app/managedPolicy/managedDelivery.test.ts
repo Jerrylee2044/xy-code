@@ -204,7 +204,7 @@ describe('managed policy delivery (instructions, hooks, mcp)', () => {
         skills: ['./skills'],
       });
     writeTree(managedDir, {
-      'plugins/acme-org/kimi.plugin.json': pluginManifest('Org plugin prompt v1.'),
+      'plugins/acme-org/xy-code.plugin.json': pluginManifest('Org plugin prompt v1.'),
       'plugins/acme-org/skills/org-check/SKILL.md':
         '---\nname: org-check\ndescription: Org check\n---\nRun org check.',
     });
@@ -249,7 +249,7 @@ describe('managed policy delivery (instructions, hooks, mcp)', () => {
           });
         });
         writeTree(managedDir, {
-          'plugins/acme-org/kimi.plugin.json': pluginManifest('Org plugin prompt v2.'),
+          'plugins/acme-org/xy-code.plugin.json': pluginManifest('Org plugin prompt v2.'),
         });
         await managed.reload();
         await pluginsReloaded;

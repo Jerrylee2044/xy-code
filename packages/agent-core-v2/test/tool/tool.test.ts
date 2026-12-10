@@ -6,7 +6,7 @@ import { nodeShellCommand, slashPathOf } from '@xy-code/testkit/fixtures';
 import { createControlledPromise } from '@antfu/utils';
 import { LifecycleScope } from '#/app/scopes';
 import { type IAgentScopeHandle } from '#/_base/di/scope';
-import { Event, type Event as KimiEvent } from '#/_base/event';
+import { Event, type Event as XYCodeEvent } from '#/_base/event';
 import { ILogService } from '#/_base/log/log';
 import { toInputJsonSchema } from '#/tool/input-schema';
 import { userCancellationReason } from '#/_base/utils/abort';
@@ -379,11 +379,11 @@ function createAgentLifecycleStub(options: AgentLifecycleStubOptions = {}): Agen
     hooks: {
       onWillStartAgentTask: hookSlot(),
     },
-    onDidStopAgentTask: Event.None as KimiEvent<AgentTaskStopHookContext>,
-    onDidCreate: Event.None as KimiEvent<AgentContext>,
-    onDidCreateScope: Event.None as KimiEvent<AgentScopeCreatedEvent>,
-    onWillClose: Event.None as KimiEvent<AgentContext>,
-    onDidClose: Event.None as KimiEvent<AgentContext>,
+    onDidStopAgentTask: Event.None as XYCodeEvent<AgentTaskStopHookContext>,
+    onDidCreate: Event.None as XYCodeEvent<AgentContext>,
+    onDidCreateScope: Event.None as XYCodeEvent<AgentScopeCreatedEvent>,
+    onWillClose: Event.None as XYCodeEvent<AgentContext>,
+    onDidClose: Event.None as XYCodeEvent<AgentContext>,
     create: vi.fn(async (input = {}) => {
       if (options.createError !== undefined) throw options.createError;
       const agentId =

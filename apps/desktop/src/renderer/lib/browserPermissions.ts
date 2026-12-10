@@ -16,7 +16,7 @@ interface PermissionBridge {
 }
 
 function bridge(): PermissionBridge | undefined {
-  const value = (window as { kimiDesktop?: PermissionBridge }).kimiDesktop;
+  const value = (window as { xyCodeDesktop?: PermissionBridge }).xyCodeDesktop;
   return typeof value?.browserGetPermissionRequests === 'function' ? value : undefined;
 }
 

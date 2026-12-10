@@ -63,7 +63,7 @@ describe('validateProviderForm', () => {
     expect(validateProviderForm(validForm({ id: 'bad!id' }))).toBe('idInvalid');
     expect(validateProviderForm(validForm({ id: '-lead-dash' }))).toBe('idInvalid');
     expect(validateProviderForm(validForm({ id: 'ok-id_2' }))).toBeNull();
-    expect(validateProviderForm(validForm({ id: '测试 Kimi' }))).toBeNull();
+    expect(validateProviderForm(validForm({ id: '测试 XYCode' }))).toBeNull();
     expect(validateProviderForm(validForm({ id: 'My OpenAI' }))).toBeNull();
   });
 

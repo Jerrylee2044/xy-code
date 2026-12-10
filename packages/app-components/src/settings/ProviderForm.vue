@@ -2,7 +2,7 @@
 import { computed, nextTick, onMounted, onUnmounted, reactive, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { AppProvider } from '@xy-code/app-core/api';
-import { useKimiWebClient } from '@xy-code/app-client/client';
+import { useXYCodeWebClient } from '@xy-code/app-client/client';
 import {
   adaptBaseUrlForType,
   buildAddProviderInput,
@@ -12,7 +12,7 @@ import {
   fetchProviderModels,
   importedProviderDisplayName,
   isManagedOAuthProvider,
-  kimiCodingProviderFor,
+  xyCodeCodingProviderFor,
   matchProviderPreset,
   presetCatalogEntry,
   presetCatalogId,
@@ -47,7 +47,7 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
-const client = useKimiWebClient();
+const client = useXYCodeWebClient();
 
 const managed = computed(
   () => props.provider !== undefined && isManagedOAuthProvider(props.provider),
@@ -127,7 +127,7 @@ function fill(): void {
   if (props.mode === 'preset') {
     const p = preset.value;
     if (p === undefined) return;
-    const override = kimiCodingProviderFor(p.catalogId);
+    const override = xyCodeCodingProviderFor(p.catalogId);
     const entry = catalogEntry.value;
     form.id = presetProviderId(p, entry);
     form.displayName = presetName.value;
@@ -170,7 +170,7 @@ watch(catalogEntry, (entry, prev) => {
   if (entry === undefined || entry === prev || props.mode !== 'preset' || contentTouched.value) return;
   const p = preset.value;
   if (p === undefined) return;
-  const override = kimiCodingProviderFor(p.catalogId);
+  const override = xyCodeCodingProviderFor(p.catalogId);
   if (form.id === p.catalogId && !idEdited.value) form.id = presetProviderId(p, entry);
   if (!nameEdited.value) form.displayName = presetName.value;
   form.type = override?.type ?? entry.wireType ?? 'openai';
@@ -334,7 +334,7 @@ async function submit(): Promise<void> {
       const p = preset.value;
       if (p === undefined) return;
       const id = form.id.trim();
-      if (!contentTouched.value && kimiCodingProviderFor(p.catalogId) === null) {
+      if (!contentTouched.value && xyCodeCodingProviderFor(p.catalogId) === null) {
         const displayName = importedProviderDisplayName(form.displayName ?? '', id, {
           existing: existingProvider.value !== undefined,
           nameEdited: nameEdited.value,

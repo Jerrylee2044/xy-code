@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, defineComponent, h, nextTick, type App } from 'vue';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { IconResolverKey } from '@xy-code/app-ui';
 import { useFontPrefs, type FontTarget } from '@xy-code/app-core/composables';
 const platform = vi.hoisted(() => ({ windows: false }));
@@ -52,7 +52,7 @@ function mount(locale: 'en' | 'zh' = 'en') {
   });
   app = createApp(Harness);
   app.provide(IconResolverKey, (name) => ({ render: () => h('svg', { 'data-icon': name }) }));
-  app.use(createKimiI18n({ locale }));
+  app.use(createXYCodeI18n({ locale }));
   app.mount(host);
   const root = host;
   return {
@@ -197,7 +197,7 @@ describe('settings child page height', () => {
     });
     app = createApp(Host);
     app.provide(IconResolverKey, (name) => ({ render: () => h('svg', { 'data-icon': name }) }));
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(target);
     return () => state!;
   }

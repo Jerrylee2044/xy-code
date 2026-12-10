@@ -6,7 +6,7 @@
 
 ## What is XY Code CLI
 
-XY Code CLI is an AI coding agent that runs in your terminal. It can read and edit code, run shell commands, search files, fetch web pages, and choose the next step based on the feedback it receives. It works out of the box with Moonshot AI's Kimi models and can also be configured to use other compatible providers.
+XY Code CLI is an AI coding agent that runs in your terminal. It can read and edit code, run shell commands, search files, fetch web pages, and choose the next step based on the feedback it receives. It works out of the box with Moonshot AI's XYCode models and can also be configured to use other compatible providers.
 
 ## Install
 
@@ -57,7 +57,7 @@ cd your-project
 xycode
 ```
 
-On first launch, run `/login` inside XY Code CLI and choose either XY Code OAuth or a Kimi Platform API key. After login, try a first task:
+On first launch, run `/login` inside XY Code CLI and choose either XY Code OAuth or a XYCode Platform API key. After login, try a first task:
 
 ```
 Take a look at this project and explain the main directories.

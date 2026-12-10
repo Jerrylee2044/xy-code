@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { openAIProtocol } from '#/llm/builtin/protocol/openai/index';
-import { kimiOpenAIProtocol } from '#/llm/builtin/provider/kimi/protocol';
+import { xyCodeOpenAIProtocol } from '#/llm/builtin/provider/kimi/protocol';
 import { createUserMessage, type ToolDescription } from '#/llm/message';
 
 import {
@@ -211,9 +211,9 @@ describe('OpenAI passthrough fields', () => {
       module: testModule({ model: otherModel, profile: { tools }, messages: followUpMessages }),
       endpoint,
     });
-    const kimiModel = { ...TEST_MODEL, spec: { ...TEST_MODEL.spec, provider: 'kimi', name: 'kimi-for-coding' } };
-    await runGenerate(kimiOpenAIProtocol, {
-      module: testModule({ model: kimiModel, profile: { tools }, messages: followUpMessages }),
+    const xyCodeModel = { ...TEST_MODEL, spec: { ...TEST_MODEL.spec, provider: 'kimi', name: 'kimi-for-coding' } };
+    await runGenerate(xyCodeOpenAIProtocol, {
+      module: testModule({ model: xyCodeModel, profile: { tools }, messages: followUpMessages }),
       endpoint,
     });
     await runGenerate(openAIProtocol, {
@@ -244,7 +244,7 @@ describe('OpenAI passthrough fields', () => {
         function: { name: 'first', arguments: '{}' },
       }],
     };
-    const { content: _content, ...kimiStripped } = stripped;
-    expect(outbound).toEqual([signed, stripped, kimiStripped, signed]);
+    const { content: _content, ...xyCodeStripped } = stripped;
+    expect(outbound).toEqual([signed, stripped, xyCodeStripped, signed]);
   });
 });

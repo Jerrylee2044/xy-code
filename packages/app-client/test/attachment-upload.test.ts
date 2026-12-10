@@ -84,7 +84,7 @@ function asDrag(event: unknown): DragEvent {
 
 function stubBridge(): void {
   (globalThis as { window?: unknown }).window = {
-    kimiDesktop: { getPathForFile: (file: File) => `/abs/${file.name}` },
+    xyCodeDesktop: { getPathForFile: (file: File) => `/abs/${file.name}` },
   };
 }
 

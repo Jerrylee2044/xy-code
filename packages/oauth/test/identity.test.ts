@@ -5,11 +5,11 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
-  createKimiDefaultHeaders,
-  createKimiDeviceHeaders,
-  createKimiDeviceId,
-  createKimiUserAgent,
-  readKimiDeviceId,
+  createXYCodeDefaultHeaders,
+  createXYCodeDeviceHeaders,
+  createXYCodeDeviceId,
+  createXYCodeUserAgent,
+  readXYCodeDeviceId,
 } from '../src/identity';
 
 const tmpRoots: string[] = [];
@@ -26,19 +26,19 @@ afterEach(() => {
   }
 });
 
-describe('Kimi identity factories', () => {
+describe('XYCode identity factories', () => {
   it('creates and reuses a device id in the explicit homeDir', () => {
     const homeDir = tempHome();
-    const first = createKimiDeviceId(homeDir);
-    const second = createKimiDeviceId(homeDir);
+    const first = createXYCodeDeviceId(homeDir);
+    const second = createXYCodeDeviceId(homeDir);
 
     expect(first).toMatch(/^[0-9a-f-]+$/);
     expect(second).toBe(first);
   });
 
   it('creates different device ids for different homeDir values', () => {
-    const first = createKimiDeviceId(tempHome());
-    const second = createKimiDeviceId(tempHome());
+    const first = createXYCodeDeviceId(tempHome());
+    const second = createXYCodeDeviceId(tempHome());
 
     expect(second).not.toBe(first);
   });
@@ -46,22 +46,22 @@ describe('Kimi identity factories', () => {
   it('reads an existing device id without creating one when missing', () => {
     const homeDir = tempHome();
 
-    expect(readKimiDeviceId(homeDir)).toBeNull();
-    expect(readKimiDeviceId(homeDir)).toBeNull();
+    expect(readXYCodeDeviceId(homeDir)).toBeNull();
+    expect(readXYCodeDeviceId(homeDir)).toBeNull();
 
-    const first = createKimiDeviceId(homeDir);
-    expect(readKimiDeviceId(homeDir)).toBe(first);
+    const first = createXYCodeDeviceId(homeDir);
+    expect(readXYCodeDeviceId(homeDir)).toBe(first);
   });
 
   it('treats an empty device id file as missing', () => {
     const homeDir = tempHome();
     writeFileSync(join(homeDir, 'device_id'), '  \n', 'utf-8');
 
-    expect(readKimiDeviceId(homeDir)).toBeNull();
+    expect(readXYCodeDeviceId(homeDir)).toBeNull();
   });
 
   it('creates complete X-Msh device headers from host version and platform', () => {
-    const headers = createKimiDeviceHeaders({
+    const headers = createXYCodeDeviceHeaders({
       homeDir: tempHome(),
       version: '1.2.3-test',
       platform: 'xy_code_cli',
@@ -77,13 +77,13 @@ describe('Kimi identity factories', () => {
 
   it('creates xy-code-cli User-Agent and appends suffix only to UA', () => {
     expect(
-      createKimiUserAgent({
+      createXYCodeUserAgent({
         productName: 'xy-code-cli',
         version: '1.2.3',
       }),
     ).toBe('xy-code-cli/1.2.3');
     expect(
-      createKimiUserAgent({
+      createXYCodeUserAgent({
         productName: 'xy-code-cli',
         version: '1.2.3',
         userAgentSuffix: 'wire 4.5.6',
@@ -92,7 +92,7 @@ describe('Kimi identity factories', () => {
   });
 
   it('honors an explicit X-Msh-Platform value', () => {
-    const headers = createKimiDeviceHeaders({
+    const headers = createXYCodeDeviceHeaders({
       homeDir: tempHome(),
       version: '1.2.3-test',
       platform: 'xy_code_desktop',
@@ -104,14 +104,14 @@ describe('Kimi identity factories', () => {
   it('rejects an empty, whitespace, or all-non-ASCII platform instead of emitting a bad header', () => {
     for (const platform of ['', '   ', '桌面']) {
       expect(
-        () => createKimiDeviceHeaders({ homeDir: tempHome(), version: '1.2.3', platform }),
+        () => createXYCodeDeviceHeaders({ homeDir: tempHome(), version: '1.2.3', platform }),
         JSON.stringify(platform),
-      ).toThrow('Kimi identity platform');
+      ).toThrow('XYCode identity platform');
     }
   });
 
   it('sanitizes header-unsafe characters out of the platform value', () => {
-    const headers = createKimiDeviceHeaders({
+    const headers = createXYCodeDeviceHeaders({
       homeDir: tempHome(),
       version: '1.2.3',
       platform: 'xy_code_桌面\n',
@@ -120,7 +120,7 @@ describe('Kimi identity factories', () => {
   });
 
   it('merges User-Agent and device headers into default headers', () => {
-    const headers = createKimiDefaultHeaders({
+    const headers = createXYCodeDefaultHeaders({
       homeDir: tempHome(),
       productName: 'xy-code-cli',
       version: '1.2.3',
@@ -134,7 +134,7 @@ describe('Kimi identity factories', () => {
   });
 
   it('threads the identity platform into default headers', () => {
-    const headers = createKimiDefaultHeaders({
+    const headers = createXYCodeDefaultHeaders({
       homeDir: tempHome(),
       productName: 'xy-code-desktop',
       version: '0.0.13',
@@ -148,12 +148,12 @@ describe('Kimi identity factories', () => {
 
 describe('ascii header value sanitization', () => {
   it('strips a trailing newline from a header value', () => {
-    const ua = createKimiUserAgent({ productName: 'xy-code-cli', version: '6.8.0-101\n' });
+    const ua = createXYCodeUserAgent({ productName: 'xy-code-cli', version: '6.8.0-101\n' });
     expect(ua).toBe('xy-code-cli/6.8.0-101');
   });
 
   it('drops non-ASCII codepoints while keeping the ASCII remainder', () => {
-    const ua = createKimiUserAgent({ productName: 'xy-code-cli', version: 'héllo' });
+    const ua = createXYCodeUserAgent({ productName: 'xy-code-cli', version: 'héllo' });
     expect(ua).toBe('xy-code-cli/hllo');
   });
 
@@ -171,7 +171,7 @@ describe('ascii header value sanitization', () => {
     });
 
     try {
-      const { createKimiDeviceHeaders: createHeaders } = await import('../src/identity');
+      const { createXYCodeDeviceHeaders: createHeaders } = await import('../src/identity');
       const headers = createHeaders({ homeDir: tempHome(), version: '1.0.0', platform: 'test' });
       expect(headers['X-Msh-Device-Name']).toBe('unknown');
     } finally {
@@ -194,7 +194,7 @@ describe('ascii header value sanitization', () => {
     });
 
     try {
-      const { createKimiDeviceHeaders: createHeaders } = await import('../src/identity');
+      const { createXYCodeDeviceHeaders: createHeaders } = await import('../src/identity');
       const headers = createHeaders({ homeDir: tempHome(), version: '1.0.0', platform: 'test' });
       for (const [key, value] of Object.entries(headers)) {
         expect(value, `header ${key} has untrimmed whitespace: ${JSON.stringify(value)}`).toBe(
@@ -253,8 +253,8 @@ describe('ascii header value sanitization', () => {
     );
 
     try {
-      const { createKimiDeviceHeaders } = await import('../src/identity');
-      const headers = createKimiDeviceHeaders({ homeDir: tempHome(), version: '1.0.0', platform: 'test' });
+      const { createXYCodeDeviceHeaders } = await import('../src/identity');
+      const headers = createXYCodeDeviceHeaders({ homeDir: tempHome(), version: '1.0.0', platform: 'test' });
       expect(headers['X-Msh-Device-Model']).toBe('macOS 26.1 arm64');
     } finally {
       unmockDarwinHost();
@@ -265,8 +265,8 @@ describe('ascii header value sanitization', () => {
     mockDarwinHost(new Error('ENOENT'));
 
     try {
-      const { createKimiDeviceHeaders } = await import('../src/identity');
-      const headers = createKimiDeviceHeaders({ homeDir: tempHome(), version: '1.0.0', platform: 'test' });
+      const { createXYCodeDeviceHeaders } = await import('../src/identity');
+      const headers = createXYCodeDeviceHeaders({ homeDir: tempHome(), version: '1.0.0', platform: 'test' });
       expect(headers['X-Msh-Device-Model']).toBe('macOS 25.5.0 arm64');
     } finally {
       unmockDarwinHost();

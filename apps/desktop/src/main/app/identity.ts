@@ -1,12 +1,12 @@
 
 import { app } from 'electron';
 
-import { createKimiDeviceId, type KimiHostIdentity } from '@xy-code/xy-code-oauth';
+import { createXYCodeDeviceId, type XYCodeHostIdentity } from '@xy-code/xy-code-oauth';
 
 import { DESKTOP_MSH_PLATFORM, DESKTOP_PRODUCT_NAME } from '../../shared/identity';
 
 export interface DesktopHostIdentity {
-  readonly identity: KimiHostIdentity;
+  readonly identity: XYCodeHostIdentity;
   readonly deviceId: string;
 }
 
@@ -17,6 +17,6 @@ export function resolveDesktopHostIdentity(homeDir: string): DesktopHostIdentity
       version: app.getVersion(),
       platform: DESKTOP_MSH_PLATFORM,
     },
-    deviceId: createKimiDeviceId(homeDir),
+    deviceId: createXYCodeDeviceId(homeDir),
   };
 }

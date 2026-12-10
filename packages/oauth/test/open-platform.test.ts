@@ -9,7 +9,7 @@ import {
   isOpenPlatformId,
   OPEN_PLATFORMS,
   OpenPlatformApiError,
-  type ManagedKimiConfigShape,
+  type ManagedXYCodeConfigShape,
 } from '../src/open-platform';
 
 function makeModelsResponse(): Response {
@@ -22,7 +22,7 @@ function makeModelsResponse(): Response {
           supports_reasoning: true,
           supports_image_in: true,
           supports_video_in: true,
-          display_name: 'Kimi K2 0712 Preview',
+          display_name: 'XYCode K2 0712 Preview',
         },
         {
           id: 'kimi-k2-lite',
@@ -46,13 +46,13 @@ function makeModelsResponse(): Response {
 describe('OPEN_PLATFORMS', () => {
   it('contains moonshot.cn and moonshot.ai', () => {
     expect(getOpenPlatformById('moonshot-cn')).toMatchObject({
-      name: 'Kimi Platform (API key · platform.kimi.com)',
+      name: 'XYCode Platform (API key · platform.kimi.com)',
       baseUrl: 'https://api.moonshot.cn/v1',
       consoleUrl: 'https://platform.kimi.com',
       allowedPrefixes: ['kimi-k'],
     });
     expect(getOpenPlatformById('moonshot-ai')).toMatchObject({
-      name: 'Kimi Platform (API key · platform.kimi.ai)',
+      name: 'XYCode Platform (API key · platform.kimi.ai)',
       baseUrl: 'https://api.moonshot.ai/v1',
       consoleUrl: 'https://platform.kimi.ai',
       allowedPrefixes: ['kimi-k'],
@@ -81,7 +81,7 @@ describe('fetchOpenPlatformModels', () => {
       supportsReasoning: true,
       supportsImageIn: true,
       supportsVideoIn: true,
-      displayName: 'Kimi K2 0712 Preview',
+      displayName: 'XYCode K2 0712 Preview',
     });
     expect(models[1]?.supportsToolUse).toBe(false);
     expect(models[2]?.id).toBe('non-kimi-model');
@@ -253,12 +253,12 @@ describe('capabilitiesForModel', () => {
 
 describe('applyOpenPlatformConfig', () => {
   it('writes provider, models, and defaults', () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {},
     };
     const platform = getOpenPlatformById('moonshot-cn')!;
     const models = [
-      { id: 'kimi-k2-0712-preview', contextLength: 256000, supportsReasoning: true, supportsImageIn: true, supportsVideoIn: true, displayName: 'Kimi K2' },
+      { id: 'kimi-k2-0712-preview', contextLength: 256000, supportsReasoning: true, supportsImageIn: true, supportsVideoIn: true, displayName: 'XYCode K2' },
       { id: 'kimi-k2-lite', contextLength: 128000, supportsReasoning: false, supportsImageIn: false, supportsVideoIn: false },
     ];
 
@@ -285,7 +285,7 @@ describe('applyOpenPlatformConfig', () => {
       model: 'kimi-k2-0712-preview',
       maxContextSize: 256000,
       capabilities: ['thinking', 'image_in', 'video_in', 'tool_use'],
-      displayName: 'Kimi K2',
+      displayName: 'XYCode K2',
     });
     expect(config.defaultModel).toBe('moonshot-cn/kimi-k2-0712-preview');
     expect(config.thinking?.enabled).toBe(true);
@@ -293,7 +293,7 @@ describe('applyOpenPlatformConfig', () => {
   });
 
   it('clears stale models for the same provider', () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {
         'moonshot-cn': { type: 'kimi', baseUrl: 'https://api.moonshot.cn/v1', apiKey: 'sk-old' },
       },
@@ -320,7 +320,7 @@ describe('applyOpenPlatformConfig', () => {
   });
 
   it('preserves hand-edited fields that upstream does not declare', () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {
         'moonshot-cn': { type: 'kimi', baseUrl: 'https://api.moonshot.cn/v1', apiKey: 'sk-old' },
       },
@@ -359,7 +359,7 @@ describe('applyOpenPlatformConfig', () => {
   });
 
   it('preserves open-platform overrides during refresh', () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {
         'moonshot-cn': { type: 'kimi', baseUrl: 'https://api.moonshot.cn/v1', apiKey: 'sk-old' },
       },
@@ -398,7 +398,7 @@ describe('applyOpenPlatformConfig', () => {
   });
 
   it('writes a concrete effort into config.thinking when provided', () => {
-    const config: ManagedKimiConfigShape = { providers: {} };
+    const config: ManagedXYCodeConfigShape = { providers: {} };
     const platform = getOpenPlatformById('moonshot-cn')!;
     const models = [
       {
@@ -423,7 +423,7 @@ describe('applyOpenPlatformConfig', () => {
   });
 
   it('omits effort for a boolean on (no concrete effort)', () => {
-    const config: ManagedKimiConfigShape = { providers: {} };
+    const config: ManagedXYCodeConfigShape = { providers: {} };
     const platform = getOpenPlatformById('moonshot-cn')!;
     const models = [
       {
@@ -448,7 +448,7 @@ describe('applyOpenPlatformConfig', () => {
   });
 
   it('drops custom-registry provenance when materializing an open platform', () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {
         'moonshot-cn': {
           type: 'openai',
@@ -485,7 +485,7 @@ describe('applyOpenPlatformConfig', () => {
   });
 
   it('persists the apiKeyEnv declaration instead of a resolved secret and keeps hand-written fields', () => {
-    const config: ManagedKimiConfigShape = {
+    const config: ManagedXYCodeConfigShape = {
       providers: {
         'moonshot-cn': {
           type: 'kimi',

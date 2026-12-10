@@ -1,11 +1,11 @@
 import { getCurrentScope, onScopeDispose, ref } from 'vue';
 
-import { isDaemonApiError, type KimiWebApi, type RemoteControlStatus } from '@xy-code/app-core/api';
+import { isDaemonApiError, type XYCodeWebApi, type RemoteControlStatus } from '@xy-code/app-core/api';
 import type { RcDevice } from '@xy-code/app-core/lib';
 import { getClientApi } from '@xy-code/app-client/client';
 
 export type RemoteControlApi = Pick<
-  KimiWebApi,
+  XYCodeWebApi,
   | 'getRemoteControlStatus'
   | 'setRemoteControlEnabled'
   | 'listRemoteControlDevices'
@@ -26,7 +26,7 @@ interface RemoteControlRestoreBridge {
 }
 
 function restoreBridge(): RemoteControlRestoreBridge | undefined {
-  return (globalThis as { kimiDesktop?: RemoteControlRestoreBridge }).kimiDesktop;
+  return (globalThis as { xyCodeDesktop?: RemoteControlRestoreBridge }).xyCodeDesktop;
 }
 
 export interface RemoteControlConflictHolder {

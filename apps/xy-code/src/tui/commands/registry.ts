@@ -7,7 +7,7 @@ import type { AutocompleteItem, TuiMode } from '@xy-code/pi-tui';
 
 import { completeLeadingArg, type ArgCompletionSpec } from './complete-args';
 import { isExperimentalFlagEnabled } from './experimental-flags';
-import type { KimiSlashCommand, SlashCommandAvailability } from './types';
+import type { XYCodeSlashCommand, SlashCommandAvailability } from './types';
 
 const GOAL_ARG_COMPLETIONS: readonly ArgCompletionSpec[] = [
   { value: 'status', description: 'Show the current goal' },
@@ -475,13 +475,13 @@ export const BUILTIN_SLASH_COMMANDS = [
     priority: 20,
     availability: 'always',
   },
-] as const satisfies readonly KimiSlashCommand[];
+] as const satisfies readonly XYCodeSlashCommand[];
 
 export type BuiltinSlashCommand = (typeof BUILTIN_SLASH_COMMANDS)[number];
 export type BuiltinSlashCommandName = BuiltinSlashCommand['name'];
 
 export function isSlashCommandVisible(
-  command: KimiSlashCommand,
+  command: XYCodeSlashCommand,
   tuiMode: TuiMode,
 ): boolean {
   return (
@@ -491,7 +491,7 @@ export function isSlashCommandVisible(
 }
 
 export function findBuiltInSlashCommand(commandName: string): BuiltinSlashCommand | undefined {
-  const commands = BUILTIN_SLASH_COMMANDS as readonly KimiSlashCommand<BuiltinSlashCommandName>[];
+  const commands = BUILTIN_SLASH_COMMANDS as readonly XYCodeSlashCommand<BuiltinSlashCommandName>[];
   return commands.find(
     (command) => command.name === commandName || command.aliases.includes(commandName),
   ) as BuiltinSlashCommand | undefined;
@@ -505,21 +505,21 @@ export function findVisibleBuiltInSlashCommand(
   return command !== undefined && isSlashCommandVisible(command, tuiMode) ? command : undefined;
 }
 
-export function getVisibleBuiltInSlashCommands(tuiMode: TuiMode): KimiSlashCommand[] {
+export function getVisibleBuiltInSlashCommands(tuiMode: TuiMode): XYCodeSlashCommand[] {
   return sortSlashCommands(
     BUILTIN_SLASH_COMMANDS.filter((command) => isSlashCommandVisible(command, tuiMode)),
   );
 }
 
 export function resolveSlashCommandAvailability(
-  command: KimiSlashCommand,
+  command: XYCodeSlashCommand,
   args: string,
 ): SlashCommandAvailability {
   const availability = command.availability ?? 'idle-only';
   return typeof availability === 'function' ? availability(args) : availability;
 }
 
-export function sortSlashCommands(commands: readonly KimiSlashCommand[]): KimiSlashCommand[] {
+export function sortSlashCommands(commands: readonly XYCodeSlashCommand[]): XYCodeSlashCommand[] {
   return [...commands].toSorted(
     (a, b) => (b.priority ?? 0) - (a.priority ?? 0) || a.name.localeCompare(b.name),
   );

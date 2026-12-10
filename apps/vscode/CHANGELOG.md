@@ -28,7 +28,7 @@
 
 - [#5425](https://github.com/Jerrylee2044/xy-code/pull/5425) [`e105ef0`](https://github.com/Jerrylee2044/xy-code/commit/e105ef0d25feb346bfda0bd4ad4246805fc2009f) Thanks [@liruifengv](https://github.com/liruifengv)! - Fix VS Code extension packaging.
 
-- [#5761](https://github.com/Jerrylee2044/xy-code/pull/5761) [`13b273f`](https://github.com/Jerrylee2044/xy-code/commit/13b273f487c2bbab214c77e1274a6846d7c7c8d0) Thanks [@sailist](https://github.com/sailist)! - Fix Kimi requests failing with schema validation errors when MCP tools use mixed-type enums, nullable type arrays, unions with a parent type, tuples, or recursive references.
+- [#5761](https://github.com/Jerrylee2044/xy-code/pull/5761) [`13b273f`](https://github.com/Jerrylee2044/xy-code/commit/13b273f487c2bbab214c77e1274a6846d7c7c8d0) Thanks [@sailist](https://github.com/sailist)! - Fix XYCode requests failing with schema validation errors when MCP tools use mixed-type enums, nullable type arrays, unions with a parent type, tuples, or recursive references.
 
 - [#5505](https://github.com/Jerrylee2044/xy-code/pull/5505) [`d98f858`](https://github.com/Jerrylee2044/xy-code/commit/d98f858e15d2a0d45bc5142d1dc79b39feaa2a3d) Thanks [@7Sageer](https://github.com/7Sageer)! - Fix sessions reporting they are in use by another process after that process exited and another program reused its process ID.
 
@@ -280,7 +280,7 @@
 - A core error arriving in the middle of a turn no longer corrupts the active
   turn; the turn now ends cleanly with an error instead of leaving the chat in
   a broken state.
-- Kimi sign-in and connection failures now include the underlying transport
+- XYCode sign-in and connection failures now include the underlying transport
   cause (for example DNS or connection refused) instead of a generic error.
 - Closed several FetchURL SSRF bypasses and the DNS-rebinding window.
 - Tool calls interrupted mid-stream are now recorded and closed, so they no
@@ -291,7 +291,7 @@
 ### Fixed
 
 - The **Sign in** action in the settings (gear) menu now actually starts the
-  Kimi login flow and shows an error toast when sign-in fails, instead of
+  XYCode login flow and shows an error toast when sign-in fails, instead of
   silently doing nothing.
 
 ## 0.6.0
@@ -299,8 +299,8 @@
 ### Breaking
 
 - Raised the minimum supported editor version to VS Code 1.100.0.
-- Legacy Kimi Code OAuth credentials and MCP OAuth credentials are deliberately
-  not migrated. Sign in to Kimi Code again and re-authorize affected MCP
+- Legacy XYCode Code OAuth credentials and MCP OAuth credentials are deliberately
+  not migrated. Sign in to XYCode Code again and re-authorize affected MCP
   servers after upgrading.
 - Removed the `kimi.executablePath` and `kimi.environmentVariables` settings.
   The old `kimi.environmentVariables.KIMI_SHARE_DIR` value is consulted only to
@@ -309,26 +309,26 @@
 
 ### Changed
 
-- Replaced the legacy Python/stdio runtime with the in-process Kimi Code Node
-  SDK. The extension no longer downloads or starts a separate Kimi executable.
-- The in-process engine is the same one that powers the Kimi Code CLI, so the
+- Replaced the legacy Python/stdio runtime with the in-process XYCode Code Node
+  SDK. The extension no longer downloads or starts a separate XYCode executable.
+- The in-process engine is the same one that powers the XYCode Code CLI, so the
   agent gains CLI-parity capabilities beyond the legacy runtime, including
   parallel subagent swarms, background tasks, and long-running goal runs.
 - Added an opt-in legacy migration prompt on the first launch that detects data
   from version 0.5.x. The migration copies or merges supported data into the
-  current Kimi Code home and does not delete the legacy source. If migration is
-  skipped or needs to be retried, run **Kimi Code: Migrate Legacy Data** from the
+  current XYCode Code home and does not delete the legacy source. If migration is
+  skipped or needs to be retried, run **XYCode Code: Migrate Legacy Data** from the
   Command Palette.
-- When VS Code and the Kimi Code terminal app resolve to the same
+- When VS Code and the XYCode Code terminal app resolve to the same
   `KIMI_CODE_HOME`, they use the same configuration and session storage. Running
   the same session concurrently from multiple processes is not supported or
   protected by cross-process locking.
 - The model picker groups models by provider when multiple providers are
   configured, keeps provider identity when display names match, and recognizes
   adaptive-thinking metadata. A configured custom default provider no longer
-  requires dismissing the Kimi account login screen on every launch.
+  requires dismissing the XYCode account login screen on every launch.
 - The file changes panel and Undo actions use extension-maintained baselines.
-  Files changed through Kimi's Write and Edit operations are tracked on a
+  Files changed through XYCode's Write and Edit operations are tracked on a
   best-effort basis. File deletions performed inside Bash are not tracked by
   this baseline and therefore cannot be restored by the panel's Undo action.
 

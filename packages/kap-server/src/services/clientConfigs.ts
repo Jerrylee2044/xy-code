@@ -1,4 +1,4 @@
-import { KIMI_REGION_PROFILES, type KimiRegion } from '@xy-code/xy-code-oauth';
+import { KIMI_REGION_PROFILES, type XYCodeRegion } from '@xy-code/xy-code-oauth';
 import {
   CLIENT_UPGRADE_POLICY_CONFIG_NAME,
   clientUpgradePolicySchema,
@@ -113,7 +113,7 @@ export function isRegisteredClientConfig(name: string): boolean {
 
 export function clientConfigsBaseUrl(
   baseUrlOverride: string | undefined,
-  region: KimiRegion,
+  region: XYCodeRegion,
 ): string {
   const trimmed = baseUrlOverride?.trim();
   if (trimmed !== undefined && trimmed.length > 0) {

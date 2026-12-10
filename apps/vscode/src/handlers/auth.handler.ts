@@ -5,13 +5,13 @@ import {
   describeManagedOAuthFailure,
   XY_CODE_OAUTH_KEY,
   KIMI_REGION_PROFILES,
-  kimiRegionProfile,
+  xyCodeRegionProfile,
   OAuthAccessDeniedError,
   OAuthWorkspaceSwitchError,
-  type KimiRegion,
+  type XYCodeRegion,
   type ManagedAccountProfile,
 } from "@xy-code/xy-code-oauth";
-import { resolveKimiHome } from "@xy-code/xy-code-sdk";
+import { resolveXYCodeHome } from "@xy-code/xy-code-sdk";
 import { track } from "@xy-code/telemetry";
 
 import { Events, Methods } from "../../shared/bridge";
@@ -25,7 +25,7 @@ import type {
   WorkspaceTarget,
 } from "../../shared/types";
 import { updateLoginContext } from "../utils/context";
-import { readPersistedKimiOAuthRef, resolveExtensionRegion } from "../utils/region";
+import { readPersistedXYCodeOAuthRef, resolveExtensionRegion } from "../utils/region";
 import type { Handler } from "./types";
 
 const MAX_AVATAR_BYTES = 2 * 1024 * 1024;
@@ -134,9 +134,9 @@ async function mapManagedAuthFailure(
   };
 }
 
-function regionForLogin(): KimiRegion | undefined {
-  const homeDir = resolveKimiHome();
-  const oauth = readPersistedKimiOAuthRef(homeDir);
+function regionForLogin(): XYCodeRegion | undefined {
+  const homeDir = resolveXYCodeHome();
+  const oauth = readPersistedXYCodeOAuthRef(homeDir);
   if (oauth !== undefined) {
     if (oauth.key === XY_CODE_OAUTH_KEY) return "mainland-cn";
     if (
@@ -159,7 +159,7 @@ export const authHandlers: Record<string, Handler<any, any>> = {
     }
     return {
       loggedIn,
-      siteBase: kimiRegionProfile(region).siteBase,
+      siteBase: xyCodeRegionProfile(region).siteBase,
     };
   },
 
@@ -178,7 +178,7 @@ export const authHandlers: Record<string, Handler<any, any>> = {
         ctx.runtime.clearKnownWorkspaces();
         await updateLoginContext(ctx.harness);
         try {
-          resolveExtensionRegion({ homeDir: ctx.harness.homeDir ?? resolveKimiHome(), refresh: true });
+          resolveExtensionRegion({ homeDir: ctx.harness.homeDir ?? resolveXYCodeHome(), refresh: true });
         } catch (regionError) {
           ctx.logError("Unable to refresh region after login", regionError);
         }
@@ -186,7 +186,7 @@ export const authHandlers: Record<string, Handler<any, any>> = {
         ctx.broadcast(Events.ModelCatalogChanged, {});
         return { success: true };
       } catch (error) {
-        ctx.logError("Kimi login failed", error);
+        ctx.logError("XYCode login failed", error);
         await updateLoginContext(ctx.harness).catch((statusError: unknown) => {
           ctx.logError("Unable to refresh login status after a failed login", statusError);
         });
@@ -208,7 +208,7 @@ export const authHandlers: Record<string, Handler<any, any>> = {
         await ctx.harness.auth.logout();
         await updateLoginContext(ctx.harness);
         try {
-          resolveExtensionRegion({ homeDir: ctx.harness.homeDir ?? resolveKimiHome(), refresh: true });
+          resolveExtensionRegion({ homeDir: ctx.harness.homeDir ?? resolveXYCodeHome(), refresh: true });
         } catch (regionError) {
           ctx.logError("Unable to refresh region after logout", regionError);
         }
@@ -216,7 +216,7 @@ export const authHandlers: Record<string, Handler<any, any>> = {
         ctx.broadcast(Events.ModelCatalogChanged, {});
         return { success: true };
       } catch (error) {
-        ctx.logError("Kimi logout failed", error);
+        ctx.logError("XYCode logout failed", error);
         await updateLoginContext(ctx.harness).catch((statusError: unknown) => {
           ctx.logError("Unable to refresh login status after a failed logout", statusError);
         });
@@ -310,7 +310,7 @@ export const authHandlers: Record<string, Handler<any, any>> = {
           enterprise_id: params.target.kind === "business" ? params.target.businessId : "",
         });
         try {
-          resolveExtensionRegion({ homeDir: ctx.harness.homeDir ?? resolveKimiHome(), refresh: true });
+          resolveExtensionRegion({ homeDir: ctx.harness.homeDir ?? resolveXYCodeHome(), refresh: true });
         } catch (regionError) {
           ctx.logError("Unable to refresh region after workspace switch", regionError);
         }
@@ -328,7 +328,7 @@ export const authHandlers: Record<string, Handler<any, any>> = {
         if (error instanceof OAuthWorkspaceSwitchError && error.committed) {
           ctx.runtime.bumpAuthGeneration();
         }
-        ctx.logError("Kimi workspace switch failed", error);
+        ctx.logError("XYCode workspace switch failed", error);
         return mapManagedAuthFailure(error, () => {
           if (
             error instanceof OAuthWorkspaceSwitchError &&

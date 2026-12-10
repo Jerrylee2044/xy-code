@@ -16,7 +16,7 @@ export interface ErrorPayload {
   readonly cause?: ErrorPayload;
 }
 
-export type KimiErrorPayload = ErrorPayload;
+export type XYCodeErrorPayload = ErrorPayload;
 
 export interface CodedErrorShape {
   readonly code: ErrorCode;
@@ -204,7 +204,7 @@ function readErrorCause(error: unknown): unknown {
   return (error as { readonly cause?: unknown }).cause;
 }
 
-export const toKimiErrorPayload = toErrorPayload;
+export const toXYCodeErrorPayload = toErrorPayload;
 
 export function fromErrorPayload(payload: ErrorPayload): Error2 {
   const error = new Error2(payload.code, payload.message, {

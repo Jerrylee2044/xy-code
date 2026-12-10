@@ -1,4 +1,4 @@
-import { createKimiHarness } from '@xy-code/xy-code-sdk';
+import { createXYCodeHarness } from '@xy-code/xy-code-sdk';
 
 import { finalizeHeadlessRun } from '#/cli/headless-exit';
 import { createXYCodeHostIdentity } from '#/cli/host-identity';
@@ -18,7 +18,7 @@ interface LoginHarness {
 }
 
 function createLoginHarness(): LoginHarness {
-  return createKimiHarness({
+  return createXYCodeHarness({
     homeDir: getDataDir(),
     identity: createXYCodeHostIdentity(),
     uiMode: 'cli',

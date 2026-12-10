@@ -4,10 +4,10 @@
 #include <node_api.h>
 #include <cstring>
 
-@interface KimiTestImplicitLevelInputView : NSView <NSTextInputClient>
+@interface XYCodeTestImplicitLevelInputView : NSView <NSTextInputClient>
 @end
 
-@implementation KimiTestImplicitLevelInputView
+@implementation XYCodeTestImplicitLevelInputView
 - (void)insertText:(id)string replacementRange:(NSRange)replacementRange {}
 - (void)doCommandBySelector:(SEL)selector {}
 - (void)setMarkedText:(id)string selectedRange:(NSRange)selectedRange replacementRange:(NSRange)replacementRange {}
@@ -21,10 +21,10 @@
 - (NSUInteger)characterIndexForPoint:(NSPoint)point { return NSNotFound; }
 @end
 
-@interface KimiTestExplicitLevelInputView : KimiTestImplicitLevelInputView
+@interface XYCodeTestExplicitLevelInputView : XYCodeTestImplicitLevelInputView
 @end
 
-@implementation KimiTestExplicitLevelInputView
+@implementation XYCodeTestExplicitLevelInputView
 - (NSInteger)windowLevel { return 77; }
 @end
 
@@ -74,16 +74,16 @@ static napi_value RwhvResponds(napi_env env, napi_callback_info) {
   return result;
 }
 
-static KimiTestImplicitLevelInputView* gImplicitView = nil;
-static KimiTestExplicitLevelInputView* gExplicitView = nil;
+static XYCodeTestImplicitLevelInputView* gImplicitView = nil;
+static XYCodeTestExplicitLevelInputView* gExplicitView = nil;
 
 static napi_value AttachSyntheticClients(napi_env env, napi_callback_info info) {
   size_t count = 1;
   napi_value arg;
   napi_get_cb_info(env, info, &count, &arg, nullptr, nullptr);
   NSWindow* window = WindowFromBuffer(env, arg);
-  gImplicitView = [[KimiTestImplicitLevelInputView alloc] initWithFrame:NSMakeRect(0, 0, 10, 10)];
-  gExplicitView = [[KimiTestExplicitLevelInputView alloc] initWithFrame:NSMakeRect(0, 0, 10, 10)];
+  gImplicitView = [[XYCodeTestImplicitLevelInputView alloc] initWithFrame:NSMakeRect(0, 0, 10, 10)];
+  gExplicitView = [[XYCodeTestExplicitLevelInputView alloc] initWithFrame:NSMakeRect(0, 0, 10, 10)];
   [window.contentView addSubview:gImplicitView];
   [window.contentView addSubview:gExplicitView];
   napi_value result;
@@ -101,7 +101,7 @@ static napi_value InspectWindows(napi_env env, napi_callback_info info) {
   NSWindow* normal = WindowFromBuffer(env, args[1]);
   NSView* overlayRwhv = FindSubviewByClassName(overlay.contentView, @"RenderWidgetHostViewCocoa");
   NSView* normalRwhv = FindSubviewByClassName(normal.contentView, @"RenderWidgetHostViewCocoa");
-  KimiTestImplicitLevelInputView* detached = [[KimiTestImplicitLevelInputView alloc] initWithFrame:NSMakeRect(0, 0, 10, 10)];
+  XYCodeTestImplicitLevelInputView* detached = [[XYCodeTestImplicitLevelInputView alloc] initWithFrame:NSMakeRect(0, 0, 10, 10)];
 
   napi_value result;
   napi_create_object(env, &result);

@@ -21,7 +21,7 @@ describe('PluginManager', () => {
     await mkdir(join(root, 'commands'), { recursive: true });
     await writeFile(join(root, 'commands', 'deploy.md'), '---\ndescription: Deploy\n---\n\nBody', 'utf8');
     await writeFile(
-      join(root, 'kimi.plugin.json'),
+      join(root, 'xy-code.plugin.json'),
       JSON.stringify({
         name: 'demo',
         commands: ['./commands'],
@@ -62,7 +62,7 @@ describe('PluginManager', () => {
     const sourceRoot = join(dir, 'source');
     await mkdir(sourceRoot);
     await writeFile(
-      join(sourceRoot, 'kimi.plugin.json'),
+      join(sourceRoot, 'xy-code.plugin.json'),
       JSON.stringify({
         name: id,
         version,
@@ -86,7 +86,7 @@ describe('PluginManager', () => {
   async function makeLegacyWebbridge(): Promise<string> {
     const legacyRoot = await mkdtemp(join(tmpdir(), 'plugin-legacy-webbridge-'));
     await writeFile(
-      join(legacyRoot, 'kimi.plugin.json'),
+      join(legacyRoot, 'xy-code.plugin.json'),
       JSON.stringify({ name: 'kimi-webbridge', version: '1.0.0' }),
       'utf8',
     );
@@ -128,7 +128,7 @@ describe('PluginManager', () => {
   }
 
   it('loads installed plugins and exposes summaries, hooks, and commands', async () => {
-    const manager = new PluginManager({ kimiHomeDir: home });
+    const manager = new PluginManager({ xyCodeHomeDir: home });
     await manager.load();
 
     expect(manager.summaries()).toEqual([
@@ -162,7 +162,7 @@ describe('PluginManager', () => {
       'utf8',
     );
     await writeFile(
-      join(root, 'kimi.plugin.json'),
+      join(root, 'xy-code.plugin.json'),
       JSON.stringify({
         name: 'demo',
         skills: ['./skills'],
@@ -235,7 +235,7 @@ describe('PluginManager', () => {
       }),
       'utf8',
     );
-    const manager = new PluginManager({ kimiHomeDir: home });
+    const manager = new PluginManager({ xyCodeHomeDir: home });
 
     await manager.load();
     const info = manager.info('demo');
@@ -297,7 +297,7 @@ describe('PluginManager', () => {
       'utf8',
     );
     await writeFile(
-      join(root, 'kimi.plugin.json'),
+      join(root, 'xy-code.plugin.json'),
       JSON.stringify({
         name: 'demo',
         skills: ['./skills'],
@@ -333,7 +333,7 @@ describe('PluginManager', () => {
       }),
       'utf8',
     );
-    const manager = new PluginManager({ kimiHomeDir: home });
+    const manager = new PluginManager({ xyCodeHomeDir: home });
     await manager.load();
 
     for (const locale of ['en', 'en-US', 'en-GB']) {
@@ -373,7 +373,7 @@ describe('PluginManager', () => {
     const fixture = await makeZip('cache-demo', '1.0.0', 'cache-skill', async (sourceRoot) => {
       await mkdir(join(sourceRoot, 'locales'), { recursive: true });
       await writeFile(
-        join(sourceRoot, 'kimi.plugin.json'),
+        join(sourceRoot, 'xy-code.plugin.json'),
         JSON.stringify({
           name: 'cache-demo',
           version: '1.0.0',
@@ -403,7 +403,7 @@ describe('PluginManager', () => {
       const fetchImpl = vi.fn(async () => new Response(fixture.buffer)) as unknown as typeof fetch;
       const discoverSkills = vi.fn(discoverFileSkills);
       const options = { expectedSha256: sha256sum, expectedPluginId: 'cache-demo', fetchImpl };
-      const manager = new PluginManager({ kimiHomeDir: home, discoverSkills });
+      const manager = new PluginManager({ xyCodeHomeDir: home, discoverSkills });
 
       const chinese = await manager.inspect(source, { ...options, locale: 'zh-CN' });
       const english = await manager.inspect(source, { ...options, locale: 'en' });
@@ -418,7 +418,7 @@ describe('PluginManager', () => {
       const archivePath = join(home, 'plugins', 'cache', 'archives', `${sha256sum}.zip`);
       await expect(readFile(archivePath)).resolves.toEqual(fixture.buffer);
 
-      const restarted = new PluginManager({ kimiHomeDir: home, discoverSkills });
+      const restarted = new PluginManager({ xyCodeHomeDir: home, discoverSkills });
       const afterRestart = await restarted.inspect(source, { ...options, locale: 'en-US' });
 
       expect(afterRestart.skills[0]).toMatchObject({ displayName: 'English skill' });
@@ -440,7 +440,7 @@ describe('PluginManager', () => {
       const expectedSha256 = createHash('sha256').update(fixture.buffer).digest('hex');
       const source = 'https://example.test/shared-archive.zip';
       const fetchImpl = vi.fn(async () => new Response(fixture.buffer)) as unknown as typeof fetch;
-      const manager = new PluginManager({ kimiHomeDir: home });
+      const manager = new PluginManager({ xyCodeHomeDir: home });
       await manager.inspect(source, { expectedSha256, expectedPluginId: 'actual-id', fetchImpl });
 
       await expect(
@@ -463,7 +463,7 @@ describe('PluginManager', () => {
       const fetchImpl = vi.fn(() => response) as unknown as typeof fetch;
       const source = 'https://example.test/concurrent-cache.zip';
       const options = { expectedSha256: sha256sum, expectedPluginId: 'concurrent-cache', fetchImpl };
-      const manager = new PluginManager({ kimiHomeDir: home });
+      const manager = new PluginManager({ xyCodeHomeDir: home });
 
       const chinese = manager.inspect(source, { ...options, locale: 'zh-CN' });
       const english = manager.inspect(source, { ...options, locale: 'en-US' });
@@ -499,18 +499,18 @@ describe('PluginManager', () => {
       const fetchImpl = vi.fn(async () => new Response(fixture.buffer)) as unknown as typeof fetch;
       const options = { expectedSha256: sha256sum, expectedPluginId: 'recovery-cache', fetchImpl };
       const archivePath = join(home, 'plugins', 'cache', 'archives', `${sha256sum}.zip`);
-      await new PluginManager({ kimiHomeDir: home }).inspect(source, options);
+      await new PluginManager({ xyCodeHomeDir: home }).inspect(source, options);
       expect(fetchImpl).toHaveBeenCalledTimes(1);
 
       await writeFile(archivePath, 'corrupt archive');
-      await new PluginManager({ kimiHomeDir: home }).inspect(source, options);
+      await new PluginManager({ xyCodeHomeDir: home }).inspect(source, options);
 
       expect(fetchImpl).toHaveBeenCalledTimes(2);
       await expect(readFile(archivePath)).resolves.toEqual(fixture.buffer);
 
       const nextSha256 = createHash('sha256').update(nextFixture.buffer).digest('hex');
       const nextFetch = vi.fn(async () => new Response(nextFixture.buffer)) as unknown as typeof fetch;
-      const next = await new PluginManager({ kimiHomeDir: home }).inspect(source, {
+      const next = await new PluginManager({ xyCodeHomeDir: home }).inspect(source, {
         expectedSha256: nextSha256,
         expectedPluginId: 'recovery-cache',
         fetchImpl: nextFetch,
@@ -528,8 +528,8 @@ describe('PluginManager', () => {
   it('installs a local-path plugin into the managed root', async () => {
     const sourceRoot = await mkdtemp(join(tmpdir(), 'plugin-install-source-'));
     try {
-      await writeFile(join(sourceRoot, 'kimi.plugin.json'), JSON.stringify({ name: 'other' }), 'utf8');
-      const manager = new PluginManager({ kimiHomeDir: home });
+      await writeFile(join(sourceRoot, 'xy-code.plugin.json'), JSON.stringify({ name: 'other' }), 'utf8');
+      const manager = new PluginManager({ xyCodeHomeDir: home });
 
       const record = await manager.install(sourceRoot);
 
@@ -548,12 +548,12 @@ describe('PluginManager', () => {
       void readFile(zipPath).then((data) => res.end(data));
     });
     try {
-      await writeFile(join(sourceRoot, 'kimi.plugin.json'), JSON.stringify({ name: 'zip-plugin' }), 'utf8');
+      await writeFile(join(sourceRoot, 'xy-code.plugin.json'), JSON.stringify({ name: 'zip-plugin' }), 'utf8');
       await writeFile(zipPath, await zipDirectory(sourceRoot));
       await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
       const address = server.address();
       if (address === null || typeof address === 'string') throw new Error('bad server address');
-      const manager = new PluginManager({ kimiHomeDir: home });
+      const manager = new PluginManager({ xyCodeHomeDir: home });
 
       const record = await manager.install(`http://127.0.0.1:${address.port}/plugin.zip`);
 
@@ -568,7 +568,7 @@ describe('PluginManager', () => {
   });
 
   it('rejects a SHA mismatch before trying to extract the archive', async () => {
-    const manager = new PluginManager({ kimiHomeDir: home });
+    const manager = new PluginManager({ xyCodeHomeDir: home });
     const fetchImpl = vi.fn(async () => new Response('not a zip')) as unknown as typeof fetch;
 
     await expect(
@@ -586,7 +586,7 @@ describe('PluginManager', () => {
   it('normalizes catalog and manifest IDs before installing and inspecting archives', async () => {
     const fixture = await makeZip('MY-PLUGIN');
     try {
-      const manager = new PluginManager({ kimiHomeDir: home });
+      const manager = new PluginManager({ xyCodeHomeDir: home });
       const expectedSha256 = createHash('sha256').update(fixture.buffer).digest('hex');
       const source = 'https://example.test/case-plugin.zip';
       const options = {
@@ -606,7 +606,7 @@ describe('PluginManager', () => {
   it('rejects a manifest ID mismatch before publishing the managed copy', async () => {
     const fixture = await makeZip('actual-id');
     try {
-      const manager = new PluginManager({ kimiHomeDir: home });
+      const manager = new PluginManager({ xyCodeHomeDir: home });
       const sha256sum = createHash('sha256').update(fixture.buffer).digest('hex');
       const fetchImpl = vi.fn(async () => new Response(fixture.buffer)) as unknown as typeof fetch;
 
@@ -630,11 +630,11 @@ describe('PluginManager', () => {
     const customSource = await mkdtemp(join(tmpdir(), 'plugin-custom-reinstall-'));
     try {
       await writeFile(
-        join(customSource, 'kimi.plugin.json'),
+        join(customSource, 'xy-code.plugin.json'),
         JSON.stringify({ name: 'demo', version: '3.0.0' }),
         'utf8',
       );
-      const manager = new PluginManager({ kimiHomeDir: home });
+      const manager = new PluginManager({ xyCodeHomeDir: home });
       const sha256sum = createHash('sha256').update(fixture.buffer).digest('hex');
       const fetchImpl = vi.fn(async () => new Response(fixture.buffer)) as unknown as typeof fetch;
       const source = 'https://example.test/plugin.zip';
@@ -679,7 +679,7 @@ describe('PluginManager', () => {
     const sourceRoot = await mkdtemp(join(tmpdir(), 'plugin-github-source-'));
     const zipPath = join(tmpdir(), `plugin-github-${Date.now()}.zip`);
     try {
-      await writeFile(join(sourceRoot, 'kimi.plugin.json'), JSON.stringify({ name: 'github-plugin' }), 'utf8');
+      await writeFile(join(sourceRoot, 'xy-code.plugin.json'), JSON.stringify({ name: 'github-plugin' }), 'utf8');
       await writeFile(zipPath, await zipDirectory(sourceRoot));
       const zip = await readFile(zipPath);
       const fetchMock = vi.fn(async (input: Parameters<typeof fetch>[0]) => {
@@ -693,7 +693,7 @@ describe('PluginManager', () => {
         return new Response(zip);
       });
       vi.stubGlobal('fetch', fetchMock as typeof fetch);
-      const manager = new PluginManager({ kimiHomeDir: home });
+      const manager = new PluginManager({ xyCodeHomeDir: home });
 
       const record = await manager.install('https://github.com/owner/repo/tree/v1');
 
@@ -748,7 +748,7 @@ describe('PluginManager', () => {
         headers: new Headers({ location: 'https://github.com/owner/repo/releases/tag/v2' }),
       }),
     );
-    const manager = new PluginManager({ kimiHomeDir: home });
+    const manager = new PluginManager({ xyCodeHomeDir: home });
     await manager.load();
 
     await expect(manager.checkUpdates()).resolves.toEqual([
@@ -802,7 +802,7 @@ describe('PluginManager', () => {
           ),
         ),
     );
-    const manager = new PluginManager({ kimiHomeDir: home });
+    const manager = new PluginManager({ xyCodeHomeDir: home });
     await manager.load();
 
     await expect(manager.checkUpdates()).resolves.toEqual([
@@ -839,7 +839,7 @@ describe('PluginManager', () => {
     );
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
-    const manager = new PluginManager({ kimiHomeDir: home });
+    const manager = new PluginManager({ xyCodeHomeDir: home });
     await manager.load();
 
     await expect(manager.checkUpdates()).resolves.toEqual([
@@ -884,7 +884,7 @@ describe('PluginManager', () => {
         });
       }) as typeof fetch,
     );
-    const manager = new PluginManager({ kimiHomeDir: home });
+    const manager = new PluginManager({ xyCodeHomeDir: home });
     await manager.load();
 
     await expect(manager.checkUpdates()).resolves.toEqual([
@@ -897,7 +897,7 @@ describe('PluginManager', () => {
     const fixture = await makeZip('new-plugin', '2.0.0');
     try {
       await writeFile(
-        join(legacyRoot, 'kimi.plugin.json'),
+        join(legacyRoot, 'xy-code.plugin.json'),
         JSON.stringify({ name: 'legacy', version: '1.0.0' }),
         'utf8',
       );
@@ -920,7 +920,7 @@ describe('PluginManager', () => {
         }),
         'utf8',
       );
-      const manager = new PluginManager({ kimiHomeDir: home });
+      const manager = new PluginManager({ xyCodeHomeDir: home });
       await manager.load();
       const sha256sum = createHash('sha256').update(fixture.buffer).digest('hex');
       const fetchImpl = vi.fn(async () => new Response(fixture.buffer)) as unknown as typeof fetch;
@@ -958,7 +958,7 @@ describe('PluginManager', () => {
     const fixture = await makeZip('new-plugin', '2.0.0');
     try {
       await writeFile(
-        join(legacyRoot, 'kimi.plugin.json'),
+        join(legacyRoot, 'xy-code.plugin.json'),
         JSON.stringify({ name: 'legacy', version: '1.0.0' }),
         'utf8',
       );
@@ -980,7 +980,7 @@ describe('PluginManager', () => {
         }),
         'utf8',
       );
-      const manager = new PluginManager({ kimiHomeDir: home });
+      const manager = new PluginManager({ xyCodeHomeDir: home });
       await manager.load();
       const fetchImpl = vi.fn(async () => new Response(fixture.buffer)) as unknown as typeof fetch;
 
@@ -1009,7 +1009,7 @@ describe('PluginManager', () => {
     const legacyRoot = await makeLegacyWebbridge();
     const fixture = await makeZip('kimi-browser-extension', '2.0.0', 'kimi-webbridge');
     try {
-      const manager = new PluginManager({ kimiHomeDir: home });
+      const manager = new PluginManager({ xyCodeHomeDir: home });
       await manager.load();
 
       const { record, summary } = await installWebbridge(manager, fixture);
@@ -1041,7 +1041,7 @@ describe('PluginManager', () => {
     const legacyRoot = await makeLegacyWebbridge();
     const fixture = await makeZip('kimi-browser-extension', '2.0.0', skillName);
     try {
-      const manager = new PluginManager({ kimiHomeDir: home });
+      const manager = new PluginManager({ xyCodeHomeDir: home });
       await manager.load();
       const before = await readFile(join(home, 'plugins', 'installed.json'), 'utf8');
 
@@ -1080,14 +1080,14 @@ describe('PluginManager', () => {
       });
       await mkdir(join(brokenRoot, 'skills'), { recursive: true });
       await writeFile(
-        join(brokenRoot, 'kimi.plugin.json'),
+        join(brokenRoot, 'xy-code.plugin.json'),
         JSON.stringify({ name: 'broken-plugin', version: '1.0.0', skills: ['./skills'] }),
         'utf8',
       );
       await writeFile(installedPath, JSON.stringify(installed), 'utf8');
       let breakDiscovery = false;
       const manager = new PluginManager({
-        kimiHomeDir: home,
+        xyCodeHomeDir: home,
         discoverSkills: async (roots) => {
           if (breakDiscovery && roots.some((root) => root.path.includes('plugin-broken-'))) {
             throw new Error('unrelated discovery failed');
@@ -1118,7 +1118,7 @@ describe('PluginManager', () => {
     try {
       let discoveries = 0;
       const manager = new PluginManager({
-        kimiHomeDir: home,
+        xyCodeHomeDir: home,
         discoverSkills: async (roots) => {
           discoveries += 1;
           if (discoveries === 2) throw new Error('reload materialize failed');
@@ -1141,7 +1141,7 @@ describe('PluginManager', () => {
       expect(JSON.parse(restored)).toEqual(JSON.parse(before));
       await expect(
         readFile(
-          join(home, 'plugins', 'managed', 'kimi-browser-extension', 'kimi.plugin.json'),
+          join(home, 'plugins', 'managed', 'kimi-browser-extension', 'xy-code.plugin.json'),
           'utf8',
         ),
       ).rejects.toThrow();
@@ -1157,7 +1157,7 @@ describe('PluginManager', () => {
     try {
       let discoveries = 0;
       const manager = new PluginManager({
-        kimiHomeDir: home,
+        xyCodeHomeDir: home,
         discoverSkills: async (roots) => {
           discoveries += 1;
           if (discoveries === 2) {
@@ -1193,7 +1193,7 @@ describe('PluginManager', () => {
     try {
       let discoveries = 0;
       const manager = new PluginManager({
-        kimiHomeDir: home,
+        xyCodeHomeDir: home,
         discoverSkills: async (roots) => {
           discoveries += 1;
           if (discoveries === 2) {
@@ -1224,7 +1224,7 @@ describe('PluginManager', () => {
   });
 
   it('persists enabled state changes', async () => {
-    const manager = new PluginManager({ kimiHomeDir: home });
+    const manager = new PluginManager({ xyCodeHomeDir: home });
     await manager.load();
 
     await manager.setEnabled('demo', false);

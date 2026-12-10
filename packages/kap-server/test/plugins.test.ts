@@ -7,16 +7,16 @@ import { IPluginMarketplaceService, IPluginService } from '@xy-code/agent-core-v
 import {
   XY_CODE_PROVIDER_NAME,
   KIMI_REGION_PROFILES,
-  KimiOAuthToolkit,
+  XYCodeOAuthToolkit,
   OAuthUnauthorizedError,
   resolveXYCodeOAuthRef,
 } from '@xy-code/xy-code-oauth';
 import { removeDirectory, zipArchive } from '@xy-code/testkit/fixtures';
 import {
   serviceError,
-  startKimiServices,
-  type KimiEndpoint,
-  type KimiServices,
+  startXYCodeServices,
+  type XYCodeEndpoint,
+  type XYCodeServices,
   type PublishedPluginArchive,
   type ServiceRequest,
 } from '@xy-code/testkit/services';
@@ -74,7 +74,7 @@ interface DemoArtifact {
   readonly id?: string;
   readonly version?: string;
   readonly withCapabilities?: boolean;
-  readonly host?: KimiServices;
+  readonly host?: XYCodeServices;
   readonly requireToken?: boolean;
 }
 
@@ -101,19 +101,19 @@ function createCatalog(): Catalog {
       }),
       catalogEntry({
         id: 'kimi-browser-extension',
-        displayName: 'Kimi Browser Extension',
+        displayName: 'XYCode Browser Extension',
         source: 'https://cdn.example.test/kimi-browser-extension.zip',
         distribution: { category: 'official', weight: 1 },
       }),
       catalogEntry({
         id: 'kimi-cu',
-        displayName: 'Kimi Computer Use',
+        displayName: 'XYCode Computer Use',
         source: 'https://cdn.example.test/kimi-cu.zip',
         distribution: { category: 'official', weight: 1 },
       }),
       catalogEntry({
         id: 'kimi-cu-win',
-        displayName: 'Kimi Computer Use for Windows',
+        displayName: 'XYCode Computer Use for Windows',
         source: 'https://cdn.example.test/kimi-cu-win.zip',
         distribution: { category: 'official', weight: 1 },
       }),
@@ -149,19 +149,19 @@ describe('server-v2 /api/v1 plugins', () => {
   let home: string | undefined;
   let base: string;
   let custom = false;
-  let services: KimiServices;
-  let cdn: KimiServices;
+  let services: XYCodeServices;
+  let cdn: XYCodeServices;
   let catalogUrl: string;
   let catalog = createCatalog();
   let artifact: DemoArchive | undefined;
-  const requestMarks = new Map<KimiServices, number>();
-  const problemMarks = new Map<KimiServices, number>();
+  const requestMarks = new Map<XYCodeServices, number>();
+  const problemMarks = new Map<XYCodeServices, number>();
   const createdDirs: string[] = [];
 
   beforeAll(async () => {
     home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-plugins-'));
-    services = await startKimiServices();
-    cdn = await startKimiServices();
+    services = await startXYCodeServices();
+    cdn = await startXYCodeServices();
     catalogUrl = `${services.baseUrl}/plugins/marketplace`;
     await bootDefault();
   });
@@ -238,7 +238,7 @@ describe('server-v2 /api/v1 plugins', () => {
     services.pluginMarketplace(next);
   }
 
-  function requestsDuringTest(host: KimiServices, endpoint: KimiEndpoint): readonly ServiceRequest[] {
+  function requestsDuringTest(host: XYCodeServices, endpoint: XYCodeEndpoint): readonly ServiceRequest[] {
     const mark = requestMarks.get(host) ?? 0;
     return host.requests(endpoint).filter((request) => request.index >= mark);
   }
@@ -247,7 +247,7 @@ describe('server-v2 /api/v1 plugins', () => {
     return requestsDuringTest(services, 'plugin-marketplace');
   }
 
-  function archiveRequests(host: KimiServices = cdn): readonly ServiceRequest[] {
+  function archiveRequests(host: XYCodeServices = cdn): readonly ServiceRequest[] {
     return requestsDuringTest(host, 'plugin-archive');
   }
 
@@ -265,7 +265,7 @@ describe('server-v2 /api/v1 plugins', () => {
     const dir = await mkdtemp(join(tmpdir(), `kimi-test-plugin-${id}-`));
     createdDirs.push(dir);
     await writeFile(
-      join(dir, 'kimi.plugin.json'),
+      join(dir, 'xy-code.plugin.json'),
       JSON.stringify({
         name: id,
         version,
@@ -364,9 +364,9 @@ describe('server-v2 /api/v1 plugins', () => {
         ? { demo: { transport: 'stdio', command: 'node', args: ['server.js'] } }
         : undefined,
     });
-    if (!withCapabilities) return zipArchive({ 'kimi.plugin.json': manifest });
+    if (!withCapabilities) return zipArchive({ 'xy-code.plugin.json': manifest });
     return zipArchive({
-      'kimi.plugin.json': manifest,
+      'xy-code.plugin.json': manifest,
       'locales/en-US.json': JSON.stringify({
         mcpOverrides: {
           demo: {
@@ -385,7 +385,7 @@ describe('server-v2 /api/v1 plugins', () => {
     });
   }
 
-  function publishArchive(host: KimiServices, name: string, bytes: Uint8Array, requireToken = false): DemoArchive {
+  function publishArchive(host: XYCodeServices, name: string, bytes: Uint8Array, requireToken = false): DemoArchive {
     return { ...host.pluginArchive(name, bytes, { requireToken }), bytes };
   }
 
@@ -512,7 +512,7 @@ describe('server-v2 /api/v1 plugins', () => {
 
   it('omits raw plugin manifests and MCP secrets from detail responses', async () => {
     const source = await makePluginDir('demo-plugin', '1.0.0', true);
-    const manifestPath = join(source, 'kimi.plugin.json');
+    const manifestPath = join(source, 'xy-code.plugin.json');
     const manifest = JSON.parse(await readFile(manifestPath, 'utf8')) as {
       mcpServers: Record<string, unknown>;
     };
@@ -1216,7 +1216,7 @@ describe('server-v2 /api/v1 plugins', () => {
     await server?.close();
     vi.stubEnv('XY_CODE_PLUGIN_MARKETPLACE_URL', undefined);
     vi.stubEnv('XY_CODE_BASE_URL', services.baseUrl);
-    vi.spyOn(KimiOAuthToolkit.prototype, 'tokenProvider').mockReturnValue({
+    vi.spyOn(XYCodeOAuthToolkit.prototype, 'tokenProvider').mockReturnValue({
       getAccessToken: async () => 'managed-token',
     });
     server = await startServer({
@@ -1243,7 +1243,7 @@ describe('server-v2 /api/v1 plugins', () => {
     catalog.plugins[0]!['version'] = undefined;
     vi.stubEnv('XY_CODE_PLUGIN_MARKETPLACE_URL', undefined);
     vi.stubEnv('XY_CODE_BASE_URL', services.baseUrl);
-    vi.spyOn(KimiOAuthToolkit.prototype, 'tokenProvider').mockReturnValue({
+    vi.spyOn(XYCodeOAuthToolkit.prototype, 'tokenProvider').mockReturnValue({
       getAccessToken: async () => 'managed-token',
     });
     server = await startServer({
@@ -1267,7 +1267,7 @@ describe('server-v2 /api/v1 plugins', () => {
     useDemoArtifact({ host: services, requireToken: true });
     vi.stubEnv('XY_CODE_PLUGIN_MARKETPLACE_URL', undefined);
     vi.stubEnv('XY_CODE_BASE_URL', `${services.baseUrl}/`);
-    vi.spyOn(KimiOAuthToolkit.prototype, 'tokenProvider').mockReturnValue({
+    vi.spyOn(XYCodeOAuthToolkit.prototype, 'tokenProvider').mockReturnValue({
       getAccessToken: async () => 'managed-token',
     });
     server = await startServer({
@@ -1311,7 +1311,7 @@ describe('server-v2 /api/v1 plugins', () => {
     const archive = useDemoArtifact({ host: services });
     vi.stubEnv('XY_CODE_PLUGIN_MARKETPLACE_URL', undefined);
     vi.stubEnv('XY_CODE_BASE_URL', `${services.baseUrl}/`);
-    vi.spyOn(KimiOAuthToolkit.prototype, 'tokenProvider').mockReturnValue({
+    vi.spyOn(XYCodeOAuthToolkit.prototype, 'tokenProvider').mockReturnValue({
       getAccessToken: async () => 'managed-token',
     });
     const currentFetch = globalThis.fetch;
@@ -1374,7 +1374,7 @@ describe('server-v2 /api/v1 plugins', () => {
     const archive = useDemoArtifact({ host: services });
     vi.stubEnv('XY_CODE_PLUGIN_MARKETPLACE_URL', undefined);
     vi.stubEnv('XY_CODE_BASE_URL', `${services.baseUrl}/`);
-    vi.spyOn(KimiOAuthToolkit.prototype, 'tokenProvider').mockReturnValue({
+    vi.spyOn(XYCodeOAuthToolkit.prototype, 'tokenProvider').mockReturnValue({
       getAccessToken: async () => 'managed-token',
     });
     const currentFetch = globalThis.fetch;
@@ -1433,7 +1433,7 @@ describe('server-v2 /api/v1 plugins', () => {
     useDemoArtifact({ requireToken: true });
     vi.stubEnv('XY_CODE_PLUGIN_MARKETPLACE_URL', undefined);
     vi.stubEnv('XY_CODE_BASE_URL', services.baseUrl);
-    vi.spyOn(KimiOAuthToolkit.prototype, 'tokenProvider').mockReturnValue({
+    vi.spyOn(XYCodeOAuthToolkit.prototype, 'tokenProvider').mockReturnValue({
       getAccessToken: async () => 'managed-token',
     });
     server = await startServer({
@@ -1463,7 +1463,7 @@ describe('server-v2 /api/v1 plugins', () => {
     const archive = useDemoArtifact({ host: services });
     vi.stubEnv('XY_CODE_PLUGIN_MARKETPLACE_URL', undefined);
     vi.stubEnv('XY_CODE_BASE_URL', services.baseUrl);
-    vi.spyOn(KimiOAuthToolkit.prototype, 'tokenProvider').mockReturnValue({
+    vi.spyOn(XYCodeOAuthToolkit.prototype, 'tokenProvider').mockReturnValue({
       getAccessToken: async () => 'managed-token',
     });
     const currentFetch = globalThis.fetch;
@@ -1513,7 +1513,7 @@ describe('server-v2 /api/v1 plugins', () => {
     vi.stubEnv('XY_CODE_OAUTH_HOST', undefined);
     vi.stubEnv('KIMI_OAUTH_HOST', undefined);
     vi.stubEnv('XY_CODE_REGION_MARKER', 'on');
-    const tokenProvider = vi.spyOn(KimiOAuthToolkit.prototype, 'tokenProvider').mockReturnValue({
+    const tokenProvider = vi.spyOn(XYCodeOAuthToolkit.prototype, 'tokenProvider').mockReturnValue({
       getAccessToken: async () => 'managed-token',
     });
     const currentFetch = globalThis.fetch;
@@ -1580,7 +1580,7 @@ describe('server-v2 /api/v1 plugins', () => {
     vi.stubEnv('XY_CODE_OAUTH_HOST', undefined);
     vi.stubEnv('KIMI_OAUTH_HOST', undefined);
     vi.stubEnv('XY_CODE_REGION_MARKER', 'on');
-    const tokenProvider = vi.spyOn(KimiOAuthToolkit.prototype, 'tokenProvider').mockReturnValue({
+    const tokenProvider = vi.spyOn(XYCodeOAuthToolkit.prototype, 'tokenProvider').mockReturnValue({
       getAccessToken: async () => 'managed-token',
     });
     const currentFetch = globalThis.fetch;
@@ -1663,7 +1663,7 @@ describe('server-v2 /api/v1 plugins', () => {
     const failure = new OAuthUnauthorizedError(
       'Stored token for "xy-code" was rejected; re-login required.',
     );
-    vi.spyOn(KimiOAuthToolkit.prototype, 'tokenProvider').mockReturnValue({
+    vi.spyOn(XYCodeOAuthToolkit.prototype, 'tokenProvider').mockReturnValue({
       getAccessToken: async () => {
         throw failure;
       },
@@ -1689,7 +1689,7 @@ describe('server-v2 /api/v1 plugins', () => {
     await server?.close();
     vi.stubEnv('XY_CODE_PLUGIN_MARKETPLACE_URL', undefined);
     vi.stubEnv('XY_CODE_BASE_URL', services.baseUrl);
-    vi.spyOn(KimiOAuthToolkit.prototype, 'tokenProvider').mockReturnValue({
+    vi.spyOn(XYCodeOAuthToolkit.prototype, 'tokenProvider').mockReturnValue({
       getAccessToken: async () => 'managed-token',
     });
     services.pluginMarketplace(serviceError(401, 'unauthorized'));
@@ -1714,7 +1714,7 @@ describe('server-v2 /api/v1 plugins', () => {
     await server?.close();
     vi.stubEnv('XY_CODE_PLUGIN_MARKETPLACE_URL', undefined);
     vi.stubEnv('XY_CODE_BASE_URL', services.baseUrl);
-    vi.spyOn(KimiOAuthToolkit.prototype, 'tokenProvider').mockReturnValue({
+    vi.spyOn(XYCodeOAuthToolkit.prototype, 'tokenProvider').mockReturnValue({
       getAccessToken: async () => 'managed-token',
     });
     const currentFetch = globalThis.fetch;

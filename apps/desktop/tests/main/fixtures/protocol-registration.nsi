@@ -7,15 +7,15 @@ Name "Protocol registration test"
 OutFile "${TEST_OUTPUT}"
 RequestExecutionLevel user
 SilentInstall silent
-InstallDir "$TEMP\Kimi Protocol Test"
+InstallDir "$TEMP\XYCode Protocol Test"
 Var installMode
 
 Section
   SetShellVarContext current
   StrCpy $installMode "current"
   !ifdef TEST_UNINSTALL
-    !insertmacro uninstallKimiProtocol
+    !insertmacro uninstallXYCodeProtocol
   !else
-    !insertmacro installKimiProtocol
+    !insertmacro installXYCodeProtocol
   !endif
 SectionEnd

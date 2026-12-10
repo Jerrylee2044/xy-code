@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import type { Translator } from '../src/contracts';
 import { toolLabel } from '../src/lib/toolText';
 
@@ -35,7 +35,7 @@ describe('toolLabel', () => {
     ['CronList', undefined, 'Cron Jobs', '定时任务列表'],
     ['CronDelete', undefined, 'Delete Cron Job', '删除定时任务'],
   ])('renders %s in en and zh', (name, arg, en, zh) => {
-    const i18n = createKimiI18n({ locale: 'en' });
+    const i18n = createXYCodeI18n({ locale: 'en' });
     const translate: Translator = (key, params) =>
       params === undefined ? i18n.global.t(key) : i18n.global.t(key, params);
     expect(toolLabel(translate, name, arg)).toBe(en);
@@ -51,7 +51,7 @@ describe('toolLabel', () => {
 describe('toolLabel computer use tools', () => {
   const PREFIXES = ['kimi-cu', 'plugin-kimi-cu_mac', 'plugin-kimi-cu-win_win'];
   const locale = (name: 'en' | 'zh'): Translator => {
-    const i18n = createKimiI18n({ locale: name });
+    const i18n = createXYCodeI18n({ locale: name });
     return (key, params) => (params === undefined ? i18n.global.t(key) : i18n.global.t(key, params));
   };
 

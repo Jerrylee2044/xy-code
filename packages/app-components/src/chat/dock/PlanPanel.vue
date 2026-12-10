@@ -4,7 +4,7 @@ import { computed, inject } from 'vue';
 import { Button, Icon } from '@xy-code/app-ui';
 import { Markdown } from '@xy-code/app-markdown';
 import { panelApiKey } from '@xy-code/app-client/panel';
-import { useKimiWebClient } from '@xy-code/app-client/client';
+import { useXYCodeWebClient } from '@xy-code/app-client/client';
 import type { SessionPlan } from '@xy-code/app-core/api';
 import type {  } from '@xy-code/app-core/client/types';
 import { createCwdAssumedResolver } from '../turnFilePathIndex';
@@ -18,7 +18,7 @@ const { t } = useI18n();
 
 const panelApi = inject(panelApiKey, undefined);
 
-const client = useKimiWebClient();
+const client = useXYCodeWebClient();
 const assumedFilePathResolver = computed(() => createCwdAssumedResolver(client.status.value.cwd));
 
 const pathOnlyPlan = computed(() =>

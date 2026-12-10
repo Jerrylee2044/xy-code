@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DaemonApiError, DaemonNetworkError } from '@xy-code/app-core/api';
-import type { KimiWebApi } from '@xy-code/app-core/api';
+import type { XYCodeWebApi } from '@xy-code/app-core/api';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 import { traceKeyEvent } from '../src/lib/trace';
 import { useWarningActions } from '../src/composables/useWarningActions';
 import { configStore, setConfigHooks } from '../src/stores/config';
@@ -19,13 +19,13 @@ vi.mock('../src/lib/trace', () => ({
 beforeEach(() => {
   warningsStore().resetWarnings();
   vi.mocked(traceKeyEvent).mockReset();
-  setKimiClientDeps({ t: (key) => key });
+  setXYCodeClientDeps({ t: (key) => key });
 });
 
 afterEach(() => {
   resetClientApi();
   setConfigHooks(null);
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
 });
 
 describe('warningsStore config warnings', () => {
@@ -73,12 +73,12 @@ describe('warningsStore config warnings', () => {
   });
 
   it('pushes diagnostics returned by GET /config when loadConfig commits', async () => {
-    const getConfig = vi.fn<KimiWebApi['getConfig']>().mockResolvedValue({
+    const getConfig = vi.fn<XYCodeWebApi['getConfig']>().mockResolvedValue({
       providers: {},
       defaultModel: 'org-final-model',
       warnings: [{ message: 'Ignoring unknown keys in managed policy file /etc/kimi/code/policy.toml: models.allowd_models' }],
     });
-    initClientApi(createFakeKimiWebApi({ getConfig } as never));
+    initClientApi(createFakeXYCodeWebApi({ getConfig } as never));
     setConfigHooks({
       pushOperationFailure: warningsStore().pushOperationFailure,
       pushConfigWarnings: warningsStore().pushConfigWarnings,
@@ -99,14 +99,14 @@ describe('warningsStore config warnings', () => {
 });
 
 describe('useWarningActions refreshSessionWarnings', () => {
-  const getSessionWarnings = vi.fn<KimiWebApi['getSessionWarnings']>();
+  const getSessionWarnings = vi.fn<XYCodeWebApi['getSessionWarnings']>();
 
   beforeEach(() => {
     getSessionWarnings.mockReset();
     warningsStore().forgetSessionWarnings('s1');
     sessionsStore().setSessions([{ id: 's1', cwd: '/repo' } as never]);
-    initClientApi(createFakeKimiWebApi({ getSessionWarnings } as never));
-    setKimiClientDeps({
+    initClientApi(createFakeXYCodeWebApi({ getSessionWarnings } as never));
+    setXYCodeClientDeps({
       t: (key) => key,
     });
   });
@@ -120,7 +120,7 @@ describe('useWarningActions refreshSessionWarnings', () => {
   it('does not display or mark cancelled warnings as shown', async () => {
     const controller = new AbortController();
     const options = { signal: controller.signal, background: true };
-    let resolveFirst!: (list: Awaited<ReturnType<KimiWebApi['getSessionWarnings']>>) => void;
+    let resolveFirst!: (list: Awaited<ReturnType<XYCodeWebApi['getSessionWarnings']>>) => void;
     const list = [{ code: 'warning', message: 'read warning', severity: 'warning' as const }];
     getSessionWarnings
       .mockImplementationOnce(() => new Promise((resolve) => { resolveFirst = resolve; }))

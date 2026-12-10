@@ -53,7 +53,7 @@ describe('installed VSIX Extension Host smoke', () => {
     expect(second.vscodeVersion).toBe('1.127.0');
   });
 
-  it('gives the harness separate Kimi and operating-system homes before activation', async () => {
+  it('gives the harness separate XYCode and operating-system homes before activation', async () => {
     const fixture = await makeFixture();
 
     await runExtensionHostSmoke({

@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n';
 import type { AppProvider } from '@xy-code/app-core/api';
 import { MANAGED_XY_CODE_PROVIDER_ID } from '@xy-code/app-core/api';
 import { providerDisplayName, providerModelRows } from '@xy-code/app-core/lib';
-import { useKimiWebClient } from '@xy-code/app-client/client';
+import { useXYCodeWebClient } from '@xy-code/app-client/client';
 import { Badge, Button, Icon, Spinner } from '@xy-code/app-ui';
 import AddProviderPage from './AddProviderPage.vue';
 import ProviderBrandIcon from './ProviderBrandIcon.vue';
@@ -16,7 +16,7 @@ type PanelView =
   | { kind: 'edit'; provider: AppProvider };
 
 const { t } = useI18n();
-const client = useKimiWebClient();
+const client = useXYCodeWebClient();
 
 const loading = ref(true);
 const view = ref<PanelView>({ kind: 'list' });

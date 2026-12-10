@@ -16,10 +16,10 @@ import {
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
-  createKimiHarness,
+  createXYCodeHarness,
   ErrorCodes,
   type Event,
-  type KimiHarness,
+  type XYCodeHarness,
 } from '#/index';
 
 import { TEST_IDENTITY } from './test-identity';
@@ -50,7 +50,7 @@ function waitForEvent(
   });
 }
 
-async function configureFakeProvider(harness: KimiHarness): Promise<void> {
+async function configureFakeProvider(harness: XYCodeHarness): Promise<void> {
   await harness.setConfig({
     providers: {
       local: {
@@ -101,7 +101,7 @@ describe('worktree session move & KV prefix cache', () => {
   });
 
   async function makeRepoHarness(initialAgentsMd?: string): Promise<{
-    harness: KimiHarness;
+    harness: XYCodeHarness;
     homeDir: string;
     repo: string;
   }> {
@@ -119,7 +119,7 @@ describe('worktree session move & KV prefix cache', () => {
     await git(repoDir, 'add', '.');
     await git(repoDir, 'commit', '-q', '-m', 'init');
     const repo = await realpath(repoDir);
-    const harness = createKimiHarness({
+    const harness = createXYCodeHarness({
       homeDir,
       identity: TEST_IDENTITY,
     });
@@ -139,7 +139,7 @@ describe('worktree session move & KV prefix cache', () => {
     await git(repoDir, 'add', '.');
     await git(repoDir, 'commit', '-q', '-m', 'init');
     const repo = await realpath(repoDir);
-    const harness = createKimiHarness({ homeDir, identity: TEST_IDENTITY, clientKind: 'cli' });
+    const harness = createXYCodeHarness({ homeDir, identity: TEST_IDENTITY, clientKind: 'cli' });
     try {
       const session = await harness.createSession({ workDir: repo });
       const created = await harness.createWorktree({ cwd: repo, name: 'feat-tags' });
@@ -355,7 +355,7 @@ describe('worktree session move & KV prefix cache', () => {
       await session.moveSession(wtB.cwd);
       await harness.close();
 
-      harness = createKimiHarness({ homeDir, identity: TEST_IDENTITY });
+      harness = createXYCodeHarness({ homeDir, identity: TEST_IDENTITY });
       session = await harness.resumeSession({ id: 'ses_wt_coalesce' });
       expect(session.workDir).toBe(wtB.cwd);
 
@@ -415,7 +415,7 @@ describe('worktree session move & KV prefix cache', () => {
     const { harness: harnessA, homeDir, repo } = await makeRepoHarness('Repo instructions v1.\n');
     const globalAgentsMd = join(homeDir, 'AGENTS.md');
     await writeFile(globalAgentsMd, 'Global instructions v1.\n');
-    const harnessB = createKimiHarness({ homeDir, identity: TEST_IDENTITY });
+    const harnessB = createXYCodeHarness({ homeDir, identity: TEST_IDENTITY });
     await configureFakeProvider(harnessB);
     try {
       replies().script(say('Turn 1 in client A.'), say('Turn 2 in client B after move.'));

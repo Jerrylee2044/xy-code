@@ -4,6 +4,6 @@ import openAIQuotaError from './openai-quota-error';
 import openAITraceId from './openai-trace-id';
 import responsesTraceId from './responses-trace-id';
 
-export const kimiOpenAITransportFixtures = [openAITraceId, openAIQuotaError];
-export const kimiResponsesTransportFixtures = [responsesTraceId];
-export const kimiAnthropicTransportFixtures = [anthropicTraceId, anthropicHeic];
+export const xyCodeOpenAITransportFixtures = [openAITraceId, openAIQuotaError];
+export const xyCodeResponsesTransportFixtures = [responsesTraceId];
+export const xyCodeAnthropicTransportFixtures = [anthropicTraceId, anthropicHeic];

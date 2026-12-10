@@ -29,7 +29,7 @@ export const bedrockEndpoint: LlmEndpointDeclaration = {
 export const KIMI_API_KEY_ENV = 'KIMI_API_KEY';
 export const KIMI_BASE_URL_ENV = 'KIMI_BASE_URL';
 
-export const kimiEndpoint: LlmEndpointDeclaration = {
+export const xyCodeEndpoint: LlmEndpointDeclaration = {
   apiKeyEnv: KIMI_API_KEY_ENV,
   baseUrlEnv: KIMI_BASE_URL_ENV,
   defaultBaseUrl: KIMI_DEFAULT_BASE_URL,

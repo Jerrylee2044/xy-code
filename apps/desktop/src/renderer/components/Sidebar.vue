@@ -29,7 +29,7 @@ import { useVibrancy } from '../composables/useVibrancy';
 import { useSessionMentions, useSidebarTabs } from '@xy-code/app-core/composables';
 import { resolvedBindingKeys, shortcutTooltip } from '../composables/useShortcuts';
 import { canOpenDirectoryInNative, openDirectoryInNative } from '../lib/nativeOpenIn';
-import { useKimiWebClient } from '@xy-code/app-client/client';
+import { useXYCodeWebClient } from '@xy-code/app-client/client';
 import { sessionViewsStore, sessionsStore, workspacesStore } from '@xy-code/app-client/stores';
 import { track } from '@xy-code/app-client/contracts';
 import type { SessionCreatedSource } from '../../shared/track-events';
@@ -90,7 +90,7 @@ const emit = defineEmits<{
   navigate: [direction: 'back' | 'forward'];
 }>();
 
-const client = useKimiWebClient();
+const client = useXYCodeWebClient();
 const sessionViews = sessionViewsStore();
 const workspaces = workspacesStore();
 const sessionStore = sessionsStore();

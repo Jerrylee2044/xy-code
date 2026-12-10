@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { normalizeToolOutput, toolResultText } from '@xy-code/app-core/client';
 import type { ToolCall } from '@xy-code/app-core/client/types';
 import BrowserToolDetails from '../src/chat/tool-calls/browser/BrowserToolDetails.vue';
@@ -43,7 +43,7 @@ function mount(target: ToolCall, context: BrowserToolContext = {}, locale: 'zh' 
   app = createApp({
     render: () => h(BrowserToolDetails, { tool: target, view: browserToolView(target, context), running: target.status === 'running' }),
   });
-  app.use(createKimiI18n({ locale }));
+  app.use(createXYCodeI18n({ locale }));
   app.mount(host);
   return host;
 }

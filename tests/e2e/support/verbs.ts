@@ -686,26 +686,26 @@ export interface ReplyFeedback {
   readonly conversation?: boolean;
 }
 
-export interface KimiSignIn {
+export interface XYCodeSignIn {
   readonly userCode: string;
   readonly verificationUrl: string;
   readonly state: 'pending' | 'approved' | 'denied' | 'signed-in';
 }
 
-export interface KimiAccount {
+export interface XYCodeAccount {
   readonly baseUrl: string;
   readonly oauthHost: string;
   readonly modelName: string;
   readonly modelDisplayName: string;
   readonly nickname: string;
   readonly only: boolean;
-  signIns(): readonly KimiSignIn[];
+  signIns(): readonly XYCodeSignIn[];
 }
 
 export interface SurfaceLaunch {
   readonly home: TestHome;
   readonly model: FakeModel;
-  readonly kimiAccount?: KimiAccount;
+  readonly xyCodeAccount?: XYCodeAccount;
   readonly workspaceTrust?: 'trust' | 'exit';
   readonly args?: readonly string[];
   readonly reopen?: Reopen;

@@ -9,32 +9,32 @@ import { TestkitError } from '#/errors';
 import { createFakeModel } from '#/model/fake-model';
 import { say } from '#/model/steps';
 import {
-  createKimiServices,
+  createXYCodeServices,
   createModelCatalog,
   registrationRejected,
   serviceError,
   startHttpProxy,
-  startKimiServices,
+  startXYCodeServices,
   startModelCatalog,
   startRemoteControlRelay,
   type HttpProxy,
-  type KimiServices,
+  type XYCodeServices,
   type ModelCatalog,
   type RemoteControlRelay,
 } from '#/services/index';
 
-const opened: Array<KimiServices | RemoteControlRelay> = [];
+const opened: Array<XYCodeServices | RemoteControlRelay> = [];
 
 afterEach(async () => {
   await Promise.all(opened.splice(0).map((services) => services.close()));
 });
 
-function track(services: KimiServices): KimiServices {
+function track(services: XYCodeServices): XYCodeServices {
   opened.push(services);
   return services;
 }
 
-function postJson(services: KimiServices, path: string, body: unknown, token = 'token'): Promise<Response> {
+function postJson(services: XYCodeServices, path: string, body: unknown, token = 'token'): Promise<Response> {
   return services.fetch(`${services.baseUrl}${path}`, {
     method: 'POST',
     headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
@@ -42,7 +42,7 @@ function postJson(services: KimiServices, path: string, body: unknown, token = '
   });
 }
 
-function askTitle(services: KimiServices, chatContent: string, init: RequestInit = {}): Promise<Response> {
+function askTitle(services: XYCodeServices, chatContent: string, init: RequestInit = {}): Promise<Response> {
   return services.fetch(`${services.baseUrl}/tools`, {
     method: 'POST',
     headers: { authorization: 'Bearer token', 'content-type': 'application/json' },
@@ -51,9 +51,9 @@ function askTitle(services: KimiServices, chatContent: string, init: RequestInit
   });
 }
 
-describe('fake Kimi services: session titles', () => {
+describe('fake XYCode services: session titles', () => {
   it('answers chat_title calls with the scripted titles in order and records each call', async () => {
-    const services = track(createKimiServices());
+    const services = track(createXYCodeServices());
     services.title('First title', 'Second title');
 
     const first = await askTitle(services, 'user: hello');
@@ -70,7 +70,7 @@ describe('fake Kimi services: session titles', () => {
   });
 
   it('answers a scripted service error with its status and message', async () => {
-    const services = track(createKimiServices());
+    const services = track(createXYCodeServices());
     services.title(serviceError(503, 'title service unavailable'));
 
     const response = await askTitle(services, 'user: hello');
@@ -81,19 +81,19 @@ describe('fake Kimi services: session titles', () => {
   });
 
   it('fails verify for an unscripted title request and for scripted titles nobody asked for', async () => {
-    const unscripted = track(createKimiServices());
+    const unscripted = track(createXYCodeServices());
     const response = await askTitle(unscripted, 'user: hello');
     expect(response.status).toBe(500);
     expect(() => unscripted.verify()).toThrow(/no title was scripted/);
 
-    const unused = track(createKimiServices());
+    const unused = track(createXYCodeServices());
     unused.title('Never asked');
     expect(() => unused.verify()).toThrow(TestkitError);
     expect(() => unused.verify()).toThrow(/1 scripted title reply was never requested/);
   });
 
   it('rejects a tools call that is not chat_title', async () => {
-    const services = track(createKimiServices());
+    const services = track(createXYCodeServices());
     services.title('Unused');
 
     const response = await postJson(services, '/tools', { method: 'web_search', params: {} });
@@ -103,7 +103,7 @@ describe('fake Kimi services: session titles', () => {
   });
 
   it('holds the next title request until the test releases it', async () => {
-    const services = track(createKimiServices());
+    const services = track(createXYCodeServices());
     services.title('Late title');
     const hold = services.holdNext('title');
 
@@ -121,7 +121,7 @@ describe('fake Kimi services: session titles', () => {
   });
 
   it('lets a held request go when the client aborts it', async () => {
-    const services = track(createKimiServices());
+    const services = track(createXYCodeServices());
     services.title('Never delivered');
     const hold = services.holdNext('title');
     const controller = new AbortController();
@@ -137,14 +137,14 @@ describe('fake Kimi services: session titles', () => {
   });
 
   it('fails verify for a hold that no request reached', () => {
-    const services = track(createKimiServices());
+    const services = track(createXYCodeServices());
     services.holdNext('storage');
 
     expect(() => services.verify()).toThrow(/a hold on the next storage request was never reached/);
   });
 
   it('checks the bearer token when one is configured', async () => {
-    const services = track(createKimiServices({ accessToken: 'expected' }));
+    const services = track(createXYCodeServices({ accessToken: 'expected' }));
 
     const response = await postJson(services, '/tools', { method: 'chat_title', params: { chat_content: 'x' } }, 'wrong');
 
@@ -153,9 +153,9 @@ describe('fake Kimi services: session titles', () => {
   });
 });
 
-describe('fake Kimi services: feedback', () => {
+describe('fake XYCode services: feedback', () => {
   it('runs submit, update, upload and completion over real HTTP and keeps the uploaded bytes', async () => {
-    const services = track(await startKimiServices({ accessToken: 'token' }));
+    const services = track(await startXYCodeServices({ accessToken: 'token' }));
     expect(services.baseUrl).toMatch(/^http:\/\/127\.0\.0\.1:\d+\/coding\/v1$/);
 
     const submitted = await postJson(services, '/feedback', { content: 'it broke', session_id: 's1' });
@@ -182,7 +182,7 @@ describe('fake Kimi services: feedback', () => {
   });
 
   it('flags an upload completed before storage, with the wrong etag, or for an unknown upload', async () => {
-    const services = track(createKimiServices());
+    const services = track(createXYCodeServices());
     await postJson(services, '/feedback', { content: 'x' });
     await postJson(services, '/feedback/upload_url', { feedback_id: 1, file_size: 1 });
     await postJson(services, '/feedback/upload_complete', { upload_id: 1, parts: [{ part_number: 1, etag: '"testkit-etag-1"' }] });
@@ -199,7 +199,7 @@ describe('fake Kimi services: feedback', () => {
   });
 
   it('answers 409 for feedback the caller does not own, without recording a problem', async () => {
-    const services = track(createKimiServices());
+    const services = track(createXYCodeServices());
 
     const response = await postJson(services, '/feedback/update', { feedback_id: 42 });
 
@@ -209,7 +209,7 @@ describe('fake Kimi services: feedback', () => {
   });
 
   it('refuses storage requests that carry an Authorization header or use the wrong method', async () => {
-    const services = track(createKimiServices());
+    const services = track(createXYCodeServices());
     services.uploadMethod('POST');
     await postJson(services, '/feedback', { content: 'x' });
     const { upload } = (await (await postJson(services, '/feedback/upload_url', { feedback_id: 1, file_size: 1 })).json()) as { upload: { parts: Array<{ url: string; method: string }> } };
@@ -228,7 +228,7 @@ describe('fake Kimi services: feedback', () => {
   });
 });
 
-function postForm(services: KimiServices, path: string, form: Record<string, string>): Promise<Response> {
+function postForm(services: XYCodeServices, path: string, form: Record<string, string>): Promise<Response> {
   return services.fetch(`${services.origin}${path}`, {
     method: 'POST',
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
@@ -245,13 +245,13 @@ interface DeviceCode {
   interval: number;
 }
 
-async function authorizeDevice(services: KimiServices, prefix = ''): Promise<DeviceCode> {
+async function authorizeDevice(services: XYCodeServices, prefix = ''): Promise<DeviceCode> {
   const response = await postForm(services, `${prefix}/api/oauth/device_authorization`, { client_id: 'client' });
   expect(response.status).toBe(200);
   return (await response.json()) as DeviceCode;
 }
 
-function pollToken(services: KimiServices, deviceCode: string, prefix = ''): Promise<Response> {
+function pollToken(services: XYCodeServices, deviceCode: string, prefix = ''): Promise<Response> {
   return postForm(services, `${prefix}/api/oauth/token`, {
     client_id: 'client',
     device_code: deviceCode,
@@ -259,9 +259,9 @@ function pollToken(services: KimiServices, deviceCode: string, prefix = ''): Pro
   });
 }
 
-describe('fake Kimi services: device sign-in', () => {
+describe('fake XYCode services: device sign-in', () => {
   it('keeps the token pending until the sign-in page is opened, then hands out the access token once', async () => {
-    const services = track(await startKimiServices({ accessToken: 'signed-in' }));
+    const services = track(await startXYCodeServices({ accessToken: 'signed-in' }));
 
     const device = await authorizeDevice(services);
     expect(device).toEqual({
@@ -297,7 +297,7 @@ describe('fake Kimi services: device sign-in', () => {
   });
 
   it('serves the account models, profile and workspaces to the signed-in token', async () => {
-    const services = track(createKimiServices({ accessToken: 'signed-in' }));
+    const services = track(createXYCodeServices({ accessToken: 'signed-in' }));
     const get = (path: string, token = 'signed-in'): Promise<Response> =>
       services.fetch(`${services.baseUrl}${path}`, { headers: { authorization: `Bearer ${token}` } });
 
@@ -306,7 +306,7 @@ describe('fake Kimi services: device sign-in', () => {
     const workspaces = await get('/workspaces');
     const refused = await get('/me', 'other');
 
-    expect(await models.json()).toEqual({ data: [{ id: 'kimi-testkit', display_name: 'Kimi testkit', limit: { context: 131072 } }] });
+    expect(await models.json()).toEqual({ data: [{ id: 'kimi-testkit', display_name: 'XYCode testkit', limit: { context: 131072 } }] });
     expect(await profile.json()).toEqual({ user_id: 'testkit-user', nickname: 'Testkit User', status: 'active', user_level: 20, user_level_name: 'Member' });
     expect(await workspaces.json()).toEqual({ workspaces: [{ type: 'personal', current: true, user: { nickname: 'Testkit User' }, roles: [] }] });
     expect(refused.status).toBe(401);
@@ -315,7 +315,7 @@ describe('fake Kimi services: device sign-in', () => {
   });
 
   it('issues a token without an access token option and points the sign-in page under the prefix the client used', async () => {
-    const services = track(createKimiServices());
+    const services = track(createXYCodeServices());
 
     const device = await authorizeDevice(services, '/auth-a');
     await services.fetch(device.verification_uri_complete);
@@ -327,7 +327,7 @@ describe('fake Kimi services: device sign-in', () => {
   });
 
   it('fails verify for a missing client id, an unknown or used device code, another grant and an unknown sign-in code', async () => {
-    const services = track(createKimiServices());
+    const services = track(createXYCodeServices());
     const device = await authorizeDevice(services);
     await services.fetch(device.verification_uri_complete);
     await pollToken(services, device.device_code);
@@ -345,13 +345,13 @@ describe('fake Kimi services: device sign-in', () => {
       'request #3 to device_authorization sent no client_id',
       'request #4 polled for device code "testkit-device-1", which was already exchanged for a token',
       'request #5 polled for device code "other-device", which no device authorization handed out',
-      'request #6 to the token endpoint asked for grant "password"; the fake Kimi services only sign in with a device code',
+      'request #6 to the token endpoint asked for grant "password"; the fake XYCode services only sign in with a device code',
       'the sign-in page was opened for user code "NOPE", which no device authorization handed out',
     ]);
   });
 
   it('turns the sign-in down after declineNextSignIn(), and lists every sign-in with its state', async () => {
-    const services = track(createKimiServices());
+    const services = track(createXYCodeServices());
     const approved = await authorizeDevice(services);
     services.declineNextSignIn();
     const declined = await authorizeDevice(services);
@@ -373,7 +373,7 @@ describe('fake Kimi services: device sign-in', () => {
   });
 
   it('fails verify when a sign-in was approved but its token was never collected', async () => {
-    const services = track(createKimiServices());
+    const services = track(createXYCodeServices());
     const device = await authorizeDevice(services);
 
     await services.fetch(device.verification_uri_complete);
@@ -383,7 +383,7 @@ describe('fake Kimi services: device sign-in', () => {
   });
 
   it('forgets device codes on reset without handing the same code out again', async () => {
-    const services = track(createKimiServices());
+    const services = track(createXYCodeServices());
     const earlier = await authorizeDevice(services);
 
     await services.reset();
@@ -394,17 +394,17 @@ describe('fake Kimi services: device sign-in', () => {
   });
 });
 
-describe('fake Kimi services: tokens after sign-in', () => {
-  function getMe(services: KimiServices, token: string): Promise<Response> {
+describe('fake XYCode services: tokens after sign-in', () => {
+  function getMe(services: XYCodeServices, token: string): Promise<Response> {
     return services.fetch(`${services.baseUrl}/me`, { headers: { authorization: `Bearer ${token}` } });
   }
 
-  function refresh(services: KimiServices, refreshToken: string): Promise<Response> {
+  function refresh(services: XYCodeServices, refreshToken: string): Promise<Response> {
     return postForm(services, '/api/oauth/token', { client_id: 'client', grant_type: 'refresh_token', refresh_token: refreshToken });
   }
 
   it('hands out a new token pair on every sign-in and refresh, counting the pair the test started with, and accepts only the latest unexpired access token', async () => {
-    const services = track(createKimiServices({ accessToken: 'signed-in' }));
+    const services = track(createXYCodeServices({ accessToken: 'signed-in' }));
     expect(services.accessToken).toBe('signed-in');
 
     services.expireAccessToken();
@@ -427,7 +427,7 @@ describe('fake Kimi services: tokens after sign-in', () => {
   });
 
   it('fails verify for a token or refresh token it never handed out', async () => {
-    const services = track(createKimiServices({ accessToken: 'signed-in' }));
+    const services = track(createXYCodeServices({ accessToken: 'signed-in' }));
 
     const forged = await getMe(services, 'forged');
     const forgedRefresh = await refresh(services, 'forged-refresh');
@@ -435,12 +435,12 @@ describe('fake Kimi services: tokens after sign-in', () => {
     expect([forged.status, forgedRefresh.status]).toEqual([401, 401]);
     expect(services.problems()).toEqual([
       'request #0 to /coding/v1/me used the wrong access token',
-      'request #1 refreshed with "forged-refresh", a refresh token the fake Kimi services never handed out',
+      'request #1 refreshed with "forged-refresh", a refresh token the fake XYCode services never handed out',
     ]);
   });
 
   it('accepts any token again after reset, when it was started without a signed-in token', async () => {
-    const services = track(createKimiServices());
+    const services = track(createXYCodeServices());
     const device = await authorizeDevice(services);
     await services.fetch(device.verification_uri_complete);
     await pollToken(services, device.device_code);
@@ -458,13 +458,13 @@ describe('fake Kimi services: tokens after sign-in', () => {
   });
 
   it('refuses expireAccessToken() before anyone signed in', () => {
-    const services = track(createKimiServices());
+    const services = track(createXYCodeServices());
 
     expect(() => services.expireAccessToken()).toThrow(TestkitError);
   });
 
   it('answers the usage endpoint for the signed-in token', async () => {
-    const services = track(createKimiServices({ accessToken: 'signed-in' }));
+    const services = track(createXYCodeServices({ accessToken: 'signed-in' }));
 
     const usages = await services.fetch(`${services.baseUrl}/usages`, { headers: { authorization: 'Bearer signed-in' } });
 
@@ -473,8 +473,8 @@ describe('fake Kimi services: tokens after sign-in', () => {
   });
 });
 
-describe('fake Kimi services: model calls', () => {
-  function chat(services: KimiServices, token?: string): Promise<Response> {
+describe('fake XYCode services: model calls', () => {
+  function chat(services: XYCodeServices, token?: string): Promise<Response> {
     return services.fetch(`${services.baseUrl}/chat/completions`, {
       method: 'POST',
       headers: { 'content-type': 'application/json', ...(token === undefined ? {} : { authorization: `Bearer ${token}` }) },
@@ -484,7 +484,7 @@ describe('fake Kimi services: model calls', () => {
 
   it('passes model calls with the current access token to the fake model it was started with', async () => {
     const model = createFakeModel();
-    const services = track(createKimiServices({ accessToken: 'signed-in', model }));
+    const services = track(createXYCodeServices({ accessToken: 'signed-in', model }));
     model.script(say('Hello from the account.'));
 
     const answered = await chat(services, 'signed-in');
@@ -503,7 +503,7 @@ describe('fake Kimi services: model calls', () => {
 
   it('takes the access token of a model call from x-api-key when it has no authorization header', async () => {
     const model = createFakeModel();
-    const services = track(createKimiServices({ accessToken: 'signed-in', model }));
+    const services = track(createXYCodeServices({ accessToken: 'signed-in', model }));
     model.script(say('Hello over x-api-key.'));
 
     const response = await services.fetch(`${services.baseUrl}/messages`, {
@@ -520,18 +520,18 @@ describe('fake Kimi services: model calls', () => {
   });
 
   it('fails verify for a model call when it was started without a model', async () => {
-    const services = track(createKimiServices({ accessToken: 'signed-in' }));
+    const services = track(createXYCodeServices({ accessToken: 'signed-in' }));
 
     const response = await chat(services, 'signed-in');
 
     expect(response.status).toBe(404);
-    expect(() => services.verify()).toThrow(/is a model call, but the fake Kimi services were started without a model/);
+    expect(() => services.verify()).toThrow(/is a model call, but the fake XYCode services were started without a model/);
   });
 });
 
-describe('fake Kimi services: unknown requests', () => {
+describe('fake XYCode services: unknown requests', () => {
   it('answers unknown requests with 404 and fails verify', async () => {
-    const services = track(createKimiServices());
+    const services = track(createXYCodeServices());
 
     const response = await services.fetch(`${services.baseUrl}/nothing-here`);
 
@@ -540,7 +540,7 @@ describe('fake Kimi services: unknown requests', () => {
   });
 
   it('answers the icon a browser asks for along with the sign-in page with 404 and no problem', async () => {
-    const services = track(createKimiServices());
+    const services = track(createXYCodeServices());
 
     const response = await services.fetch(`${services.origin}/favicon.ico`);
 
@@ -550,13 +550,13 @@ describe('fake Kimi services: unknown requests', () => {
   });
 });
 
-function askConfig(services: KimiServices, path: '/client_configs' | '/resource_configs', body: unknown): Promise<Response> {
+function askConfig(services: XYCodeServices, path: '/client_configs' | '/resource_configs', body: unknown): Promise<Response> {
   return services.fetch(`${services.baseUrl}${path}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
 }
 
-describe('fake Kimi services: client and resource configs', () => {
+describe('fake XYCode services: client and resource configs', () => {
   it('answers each endpoint by the requested name and leaves unscripted names at 404', async () => {
-    const services = track(createKimiServices());
+    const services = track(createXYCodeServices());
     services.clientConfig('survey_popup', { enable: true });
     services.resourceConfig('estimated_cache_duration', { version: 1 });
 
@@ -572,7 +572,7 @@ describe('fake Kimi services: client and resource configs', () => {
   });
 
   it('answers every request with the latest reply for a name, including scripted errors', async () => {
-    const services = track(createKimiServices());
+    const services = track(createXYCodeServices());
     services.clientConfig('survey_popup', { enable: true });
     const first = await askConfig(services, '/client_configs', { name: 'survey_popup' });
     const again = await askConfig(services, '/client_configs', { name: 'survey_popup' });
@@ -587,11 +587,11 @@ describe('fake Kimi services: client and resource configs', () => {
   });
 
   it('fails verify for a scripted config nobody asked for, including one replaced before it was asked for', async () => {
-    const unused = track(createKimiServices());
+    const unused = track(createXYCodeServices());
     unused.resourceConfig('estimated_cache_duration', { version: 1 });
     expect(() => unused.verify()).toThrow(/the scripted resource-configs reply for "estimated_cache_duration" was never requested/);
 
-    const replaced = track(createKimiServices());
+    const replaced = track(createXYCodeServices());
     replaced.clientConfig('survey_popup', { enable: false });
     replaced.clientConfig('survey_popup', { enable: true });
     await askConfig(replaced, '/client_configs', { name: 'survey_popup' });
@@ -600,7 +600,7 @@ describe('fake Kimi services: client and resource configs', () => {
   });
 
   it('rejects a config request without a name', async () => {
-    const services = track(createKimiServices());
+    const services = track(createXYCodeServices());
 
     const response = await askConfig(services, '/client_configs', { config: 'survey_popup' });
 
@@ -609,7 +609,7 @@ describe('fake Kimi services: client and resource configs', () => {
   });
 
   it('answers configs without a token, as the product asks before sign-in, and refuses a wrong token', async () => {
-    const services = track(createKimiServices({ accessToken: 'signed-in' }));
+    const services = track(createXYCodeServices({ accessToken: 'signed-in' }));
     services.clientConfig('survey_popup', { enabled: true });
 
     const anonymous = await askConfig(services, '/client_configs', { name: 'survey_popup' });
@@ -625,7 +625,7 @@ describe('fake Kimi services: client and resource configs', () => {
   });
 
   it('serves configs over HTTP too', async () => {
-    const services = track(await startKimiServices());
+    const services = track(await startXYCodeServices());
     services.clientConfig('survey_popup', { enable: true });
 
     const response = await fetch(`${services.baseUrl}/client_configs`, { method: 'POST', body: JSON.stringify({ name: 'survey_popup' }) });
@@ -747,9 +747,9 @@ describe('fake Remote Control relay', () => {
   });
 });
 
-describe('fake Kimi services: plugin marketplace', () => {
+describe('fake XYCode services: plugin marketplace', () => {
   it('records a catalog request and answers that no catalog is published', async () => {
-    const services = track(createKimiServices());
+    const services = track(createXYCodeServices());
 
     const response = await services.fetch(`${services.baseUrl}/plugins/marketplace`);
 
@@ -759,7 +759,7 @@ describe('fake Kimi services: plugin marketplace', () => {
   });
 
   it('serves the latest scripted catalog on every request and a scripted failure with its status', async () => {
-    const services = track(createKimiServices({ accessToken: 'token' }));
+    const services = track(createXYCodeServices({ accessToken: 'token' }));
     const headers = { authorization: 'Bearer token' };
     services.pluginMarketplace({ plugins: [{ id: 'first' }] });
 
@@ -777,14 +777,14 @@ describe('fake Kimi services: plugin marketplace', () => {
   });
 
   it('fails verify for a catalog nobody requested', () => {
-    const services = track(createKimiServices());
+    const services = track(createXYCodeServices());
     services.pluginMarketplace({ plugins: [] });
 
     expect(() => services.verify()).toThrow(/a scripted plugin marketplace catalog was never requested/);
   });
 
   it('hosts plugin archives on its origin with their digest and size', async () => {
-    const services = track(createKimiServices());
+    const services = track(createXYCodeServices());
     const bytes = new TextEncoder().encode('zip bytes');
     const archive = services.pluginArchive('demo-1.0.0.zip', bytes);
 
@@ -802,7 +802,7 @@ describe('fake Kimi services: plugin marketplace', () => {
   });
 
   it('asks for a token before serving an archive that requires one, without counting that as a problem', async () => {
-    const services = track(createKimiServices({ accessToken: 'token' }));
+    const services = track(createXYCodeServices({ accessToken: 'token' }));
     const archive = services.pluginArchive('private.zip', new Uint8Array([1, 2, 3]), { requireToken: true });
 
     const anonymous = await services.fetch(archive.url);
@@ -814,7 +814,7 @@ describe('fake Kimi services: plugin marketplace', () => {
   });
 
   it('refuses an archive request with the wrong token and fails verify', async () => {
-    const services = track(createKimiServices({ accessToken: 'token' }));
+    const services = track(createXYCodeServices({ accessToken: 'token' }));
     const archive = services.pluginArchive('demo.zip', new Uint8Array([1]));
 
     const response = await services.fetch(archive.url, { headers: { authorization: 'Bearer other' } });
@@ -824,7 +824,7 @@ describe('fake Kimi services: plugin marketplace', () => {
   });
 
   it('fails verify for an unknown archive and for an archive nobody downloaded', async () => {
-    const services = track(createKimiServices());
+    const services = track(createXYCodeServices());
     services.pluginArchive('unused.zip', new Uint8Array([1]));
 
     const response = await services.fetch(`${services.origin}/xy-code/plugins/missing.zip`);
@@ -834,15 +834,15 @@ describe('fake Kimi services: plugin marketplace', () => {
   });
 
   it('rejects an archive name that is not a plain file name', () => {
-    const services = track(createKimiServices());
+    const services = track(createXYCodeServices());
 
     expect(() => services.pluginArchive('nested/demo.zip', new Uint8Array([1]))).toThrow(TestkitError);
   });
 });
 
-describe('fake Kimi services: reset', () => {
+describe('fake XYCode services: reset', () => {
   it('releases held requests and forgets every script and record without reusing feedback or upload ids', async () => {
-    const services = track(createKimiServices());
+    const services = track(createXYCodeServices());
     await postJson(services, '/feedback', { content: 'earlier test' });
     await postJson(services, '/feedback/upload_url', { feedback_id: 1, file_size: 1 });
     services.title('Held title', 'Unused title');
@@ -875,7 +875,7 @@ describe('fake Kimi services: reset', () => {
   });
 
   it('finishes held requests against the test that made them before forgetting their effects', async () => {
-    const services = track(createKimiServices());
+    const services = track(createXYCodeServices());
     const bytes = new Uint8Array([1, 2, 3]);
     const archive = services.pluginArchive('demo.zip', bytes);
     const feedbackHold = services.holdNext('feedback');

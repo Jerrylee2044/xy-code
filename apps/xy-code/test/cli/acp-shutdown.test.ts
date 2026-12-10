@@ -4,14 +4,14 @@ import { join } from 'node:path';
 import {
   createTestHome,
   fakeMcpServer,
-  kimiCliCommand,
-  kimiCliEnv,
-  kimiServiceStubs,
+  xyCodeCliCommand,
+  xyCodeCliEnv,
+  xyCodeServiceStubs,
   readMcpStarts,
   TestProcess,
   TIMEOUTS,
   until,
-  writeKimiConfig,
+  writeXYCodeConfig,
   type TestHome,
 } from '@xy-code/testkit/fixtures';
 import { describe, expect, it } from 'vitest';
@@ -31,7 +31,7 @@ interface Spawned {
 }
 
 async function startAcpWithStubbornMcpServer(home: TestHome, spawned: Spawned) {
-  await writeKimiConfig(home.dataDir, {
+  await writeXYCodeConfig(home.dataDir, {
     defaultModel: 'offline',
     providers: { offline: { type: 'openai', baseUrl: 'http://127.0.0.1:9/v1', apiKey: 'YOUR_API_KEY' } },
     models: { offline: { provider: 'offline', model: 'offline-model', maxContextSize: 100_000 } },
@@ -41,13 +41,13 @@ async function startAcpWithStubbornMcpServer(home: TestHome, spawned: Spawned) {
   const mcp = fakeMcpServer('stubborn', { tools: [], ignoreSigterm: true, outliveStdin: true, startLog, sigtermLog });
   const acp = TestProcess.start({
     label: 'kimi acp',
-    command: kimiCliCommand(),
+    command: xyCodeCliCommand(),
     args: ['acp'],
     cwd: home.workspace,
-    env: kimiCliEnv(home),
+    env: xyCodeCliEnv(home),
     logDir: home.root,
     stdin: true,
-    fetchStubs: kimiServiceStubs(),
+    fetchStubs: xyCodeServiceStubs(),
   });
   spawned.acp = acp;
   const send = (id: number, method: string, params: unknown): void => {

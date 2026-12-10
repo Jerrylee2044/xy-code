@@ -7,7 +7,7 @@ import {
   type TuiMouseEvent,
   type TuiMouseEventResult,
 } from '@xy-code/pi-tui';
-import type { KimiWorktree } from '@xy-code/xy-code-sdk';
+import type { XYCodeWorktree } from '@xy-code/xy-code-sdk';
 
 import { WORKTREE_SHORT_SHA_LENGTH } from '#/constant/worktree';
 import {
@@ -36,7 +36,7 @@ export type WorktreePanelRow =
       readonly head?: string;
       readonly current: boolean;
     }
-  | { readonly kind: 'worktree'; readonly worktree: KimiWorktree; readonly current: boolean };
+  | { readonly kind: 'worktree'; readonly worktree: XYCodeWorktree; readonly current: boolean };
 
 export type WorktreeRow = Extract<WorktreePanelRow, { readonly kind: 'worktree' }>;
 

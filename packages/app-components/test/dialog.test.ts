@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick } from 'vue';
 import { describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 
 import { useConfirmDialog } from '@xy-code/app-client/composables';
 import { Dialog } from '@xy-code/app-ui';
@@ -16,7 +16,7 @@ describe('Dialog', () => {
     const app = createApp({
       render: () => h(Dialog, { open: true, title: 'Settings', closeOnEsc: false, forwardEsc: true }),
     });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
     try {
       await nextTick();
@@ -40,7 +40,7 @@ describe('ConfirmDialogHost', () => {
     const host = document.createElement('div');
     document.body.append(host);
     const app = createApp({ render: () => h(ConfirmDialogHost) });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
     const { confirmWithCheckbox, settle } = useConfirmDialog();
     try {

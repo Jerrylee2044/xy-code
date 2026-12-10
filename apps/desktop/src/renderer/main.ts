@@ -1,13 +1,13 @@
 import './uiPreferencesBoot';
 import { createApp } from 'vue';
 import { IconResolverKey } from '@xy-code/app-ui';
-import { KimiI18nKey, type KimiI18nApi } from '@xy-code/app-i18n';
+import { XYCodeI18nKey, type XYCodeI18nApi } from '@xy-code/app-i18n';
 import App from './App.vue';
 import BrandLogo from './components/onboarding/BrandLogo.vue';
 import { FontPreviewBrandKey } from '@xy-code/app-components';
 import i18n from './i18n';
-import { initClientApi, setKimiClientDeps, setSessionLifecycleHandlers } from '@xy-code/app-client/client';
-import { createKimiToast } from '@xy-code/app-client/client';
+import { initClientApi, setXYCodeClientDeps, setSessionLifecycleHandlers } from '@xy-code/app-client/client';
+import { createXYCodeToast } from '@xy-code/app-client/client';
 import { AppToasts } from '@xy-code/app-components';
 import { clientPinia } from '@xy-code/app-client/stores';
 import { initVibrancy } from './composables/useVibrancy';
@@ -33,7 +33,7 @@ import {
 import { productTracker } from './lib/track';
 import { setComposerKeymapResolver } from '@xy-code/app-client/contracts';
 import { desktopComposerKeymapResolver } from './lib/composerKeymap';
-import { getKimiWebApi as getDaemonApi } from './api';
+import { getXYCodeWebApi as getDaemonApi } from './api';
 import { nativeTerminalDraftKey, useNativeTerminal } from './composables/useNativeTerminal';
 import { handlePluginsShelfEvent } from '@xy-code/app-client/composables';
 import { consumeSessionIntent } from './lib/session-intent';
@@ -64,7 +64,7 @@ initClientApi(getDaemonApi());
 setSessionIntentConsumer(consumeSessionIntent);
 setPluginsShelfEventHandler(handlePluginsShelfEvent);
 
-setKimiClientDeps({
+setXYCodeClientDeps({
   t: (key, params) => (params === undefined ? i18n.global.t(key) : i18n.global.t(key, params)),
 });
 
@@ -98,13 +98,13 @@ setSessionLifecycleHandlers({
 const app = createApp(App).use(i18n);
 app.config.errorHandler = (err, _instance, info) => reportRendererException(err, info);
 app.use(clientPinia);
-const kimiI18n: KimiI18nApi = {
+const xyCodeI18n: XYCodeI18nApi = {
   t: (key, params) => i18n.global.t(key, params as never),
 };
-app.provide(KimiI18nKey, kimiI18n);
+app.provide(XYCodeI18nKey, xyCodeI18n);
 app.provide(IconResolverKey, (name) => getIcon(name as IconName)?.component);
 app.provide(FontPreviewBrandKey, BrandLogo);
-app.use(createKimiToast(AppToasts));
+app.use(createXYCodeToast(AppToasts));
 
 if (isMacosDesktop) {
   document.documentElement.classList.add('macos-desktop');
@@ -119,7 +119,7 @@ app.mount('#app');
 if (desktopVariant) reportStartupMilestone('ui-mounted');
 
 if (isDesktop) {
-  const bridge = (window as unknown as { kimiDesktop?: { setTheme: (s: 'light' | 'dark' | 'system') => void } }).kimiDesktop;
+  const bridge = (window as unknown as { xyCodeDesktop?: { setTheme: (s: 'light' | 'dark' | 'system') => void } }).xyCodeDesktop;
   if (bridge) {
     const report = () => {
       const v = document.documentElement.dataset.colorScheme;

@@ -2,8 +2,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createApp, defineComponent, h, nextTick, type App } from 'vue';
 import { STORAGE_KEYS } from '@xy-code/app-core/lib';
-import { resetClientApi, resetKimiClientDeps } from '@xy-code/app-client/client';
-import { createFakeKimiWebApi } from '@xy-code/app-client/testing';
+import { resetClientApi, resetXYCodeClientDeps } from '@xy-code/app-client/client';
+import { createFakeXYCodeWebApi } from '@xy-code/app-client/testing';
 
 vi.mock('@xy-code/app-markdown', () => ({
   Markdown: defineComponent({ render: () => h('div') }),
@@ -19,7 +19,7 @@ afterEach(() => {
   document.body.innerHTML = '';
   localStorage.clear();
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
 });
 
 async function flush(): Promise<void> {
@@ -28,20 +28,20 @@ async function flush(): Promise<void> {
 
 describe('BrowserTabTitleSetting placement and interactions', () => {
   it('hides BrowserTabTitleSetting inside the Electron desktop shell', async () => {
-    vi.stubGlobal('kimiDesktop', {
+    vi.stubGlobal('xyCodeDesktop', {
       onUpdateStatus: () => () => {},
       getUpdateStatus: async () => ({ state: 'idle' }),
     });
     const { IconResolverKey } = await import('@xy-code/app-ui');
-    const { KimiI18nKey } = await import('@xy-code/app-i18n');
-    const { initClientApi, setKimiClientDeps } = await import('@xy-code/app-client/client');
+    const { XYCodeI18nKey } = await import('@xy-code/app-i18n');
+    const { initClientApi, setXYCodeClientDeps } = await import('@xy-code/app-client/client');
     const { clientPinia } = await import('@xy-code/app-client/stores');
     const { default: i18n } = await import('../../src/renderer/i18n');
     const { default: SettingsDialog } = await import(
       '../../src/renderer/components/settings/SettingsDialog.vue'
     );
-    initClientApi(createFakeKimiWebApi());
-    setKimiClientDeps({ t: (key: string) => key } as never);
+    initClientApi(createFakeXYCodeWebApi());
+    setXYCodeClientDeps({ t: (key: string) => key } as never);
 
     const host = document.createElement('div');
     document.body.append(host);
@@ -57,7 +57,7 @@ describe('BrowserTabTitleSetting placement and interactions', () => {
     });
     app.use(i18n);
     app.use(clientPinia);
-    app.provide(KimiI18nKey, { t: (key: string) => key });
+    app.provide(XYCodeI18nKey, { t: (key: string) => key });
     app.provide(IconResolverKey, () => defineComponent({ render: () => h('svg') }));
     app.mount(host);
     await flush();
@@ -66,18 +66,18 @@ describe('BrowserTabTitleSetting placement and interactions', () => {
   }, 60_000);
 
   it('renders under General -> Appearance in browser pages and updates preview + localStorage on toggle/reorder', async () => {
-    vi.stubGlobal('kimiDesktop', undefined);
+    vi.stubGlobal('xyCodeDesktop', undefined);
     const { IconResolverKey } = await import('@xy-code/app-ui');
-    const { KimiI18nKey } = await import('@xy-code/app-i18n');
-    const { initClientApi, setKimiClientDeps } = await import('@xy-code/app-client/client');
+    const { XYCodeI18nKey } = await import('@xy-code/app-i18n');
+    const { initClientApi, setXYCodeClientDeps } = await import('@xy-code/app-client/client');
     const { useBrowserTabTitle } = await import('@xy-code/app-client/composables');
     const { clientPinia } = await import('@xy-code/app-client/stores');
     const { default: i18n } = await import('../../src/renderer/i18n');
     const { default: SettingsDialog } = await import(
       '../../src/renderer/components/settings/SettingsDialog.vue'
     );
-    initClientApi(createFakeKimiWebApi());
-    setKimiClientDeps({ t: (key: string) => key } as never);
+    initClientApi(createFakeXYCodeWebApi());
+    setXYCodeClientDeps({ t: (key: string) => key } as never);
     useBrowserTabTitle().reloadBrowserTabTitle();
 
     const host = document.createElement('div');
@@ -94,7 +94,7 @@ describe('BrowserTabTitleSetting placement and interactions', () => {
     });
     app.use(i18n);
     app.use(clientPinia);
-    app.provide(KimiI18nKey, { t: (key: string) => key });
+    app.provide(XYCodeI18nKey, { t: (key: string) => key });
     app.provide(IconResolverKey, () => defineComponent({ render: () => h('svg') }));
     app.mount(host);
     await flush();

@@ -31,7 +31,7 @@
         code: ['--user-font-mono', '--user-code-size'],
         terminal: ['--user-font-terminal', '--user-terminal-size'],
       };
-      var fpKimi = {
+      var fpXYCode = {
         ui: ['Schibsted Grotesk Variable', 'Noto Sans SC Variable'],
         transcript: ['Schibsted Grotesk Variable', 'Noto Sans SC Variable'],
         code: ['JetBrains Mono Variable'],
@@ -64,7 +64,7 @@
       };
       var fpFamilies = function (target, r) {
         var m = fpMode(target, r);
-        if (m === 'kimi') return fpKimi[target];
+        if (m === 'kimi') return fpXYCode[target];
         if (m === 'custom') return fpList(r);
         return [];
       };

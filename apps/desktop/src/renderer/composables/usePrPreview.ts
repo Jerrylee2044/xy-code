@@ -159,7 +159,7 @@ let singleton: PrPreviewController | null = null;
 
 export function usePrPreview(): PrPreviewController {
   if (singleton === null) {
-    const bridge = (globalThis as { kimiDesktop?: Partial<PrPreviewBridge> }).kimiDesktop;
+    const bridge = (globalThis as { xyCodeDesktop?: Partial<PrPreviewBridge> }).xyCodeDesktop;
     singleton = createPrPreviewController(hasBridge(bridge) ? bridge : undefined);
   }
   return singleton;

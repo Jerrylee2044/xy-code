@@ -13,7 +13,7 @@ vi.mock('@xy-code/app-markdown', async () => {
   };
 });
 
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { NotifyUserEnabledKey } from '@xy-code/app-client/contracts';
 import type { ToolCall as ToolCallData } from '@xy-code/app-core/client/types';
 import ToolCall from '../src/chat/ToolCall.vue';
@@ -34,7 +34,7 @@ afterEach(() => {
 
 function mount(render: () => ReturnType<typeof h>, provide?: (app: App) => void): HTMLDivElement {
   app = createApp({ render });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   provide?.(app);
   app.mount(host);
   return host;

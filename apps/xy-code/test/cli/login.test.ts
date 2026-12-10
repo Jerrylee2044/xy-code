@@ -13,7 +13,7 @@ vi.mock('@xy-code/xy-code-sdk', async () => {
   );
   return {
     ...actual,
-    createKimiHarness: vi.fn(() => ({
+    createXYCodeHarness: vi.fn(() => ({
       getConfig: mockGetConfig,
       setConfig: mockSetConfig,
     })),

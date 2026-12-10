@@ -52,7 +52,7 @@ it.each(['type', 'Escape', 'Enter', 'restart'] as const)('handles %s while addre
   vi.stubGlobal('document', { hasFocus: () => true, activeElement: null, addEventListener() {}, removeEventListener() {} });
   vi.stubGlobal('window', {
     addEventListener() {}, removeEventListener() {},
-    kimiDesktop: { browserOverlaySupported: true,
+    xyCodeDesktop: { browserOverlaySupported: true,
       browserOverlayOpenMenu: mocks.open, browserOverlayCloseMenu: mocks.close,
       onBrowserOverlayAction: () => () => {}, onBrowserOverlayClosed: (callback: (payload: unknown) => void) => { onClosed = callback; return () => {}; },
     },
@@ -124,7 +124,7 @@ it('updates the open suggestion menu in place while typing', async () => {
   vi.stubGlobal('document', { hasFocus: () => true, activeElement: null, addEventListener() {}, removeEventListener() {} });
   vi.stubGlobal('window', {
     addEventListener() {}, removeEventListener() {},
-    kimiDesktop: { browserOverlaySupported: true,
+    xyCodeDesktop: { browserOverlaySupported: true,
       browserOverlayOpenMenu: mocks.open, browserOverlayCloseMenu: mocks.close,
       onBrowserOverlayAction: () => () => {}, onBrowserOverlayClosed: () => () => {},
     },
@@ -165,7 +165,7 @@ it('resolves a stale suggestion click to the entry it was rendered for after the
   vi.stubGlobal('document', { hasFocus: () => true, activeElement: null, addEventListener() {}, removeEventListener() {} });
   vi.stubGlobal('window', {
     addEventListener() {}, removeEventListener() {},
-    kimiDesktop: { browserOverlaySupported: true,
+    xyCodeDesktop: { browserOverlaySupported: true,
       browserOverlayOpenMenu: mocks.open, browserOverlayCloseMenu: mocks.close,
       onBrowserOverlayAction: (callback: (payload: unknown) => void) => { onAction = callback; return () => {}; }, onBrowserOverlayClosed: () => () => {},
     },
@@ -224,7 +224,7 @@ it('opens suggestions on click focus and typing, but not on programmatic focus',
   vi.stubGlobal('Node', class {});
   vi.stubGlobal('window', {
     addEventListener() {}, removeEventListener() {},
-    kimiDesktop: { browserOverlaySupported: true,
+    xyCodeDesktop: { browserOverlaySupported: true,
       browserOverlayOpenMenu: mocks.open, browserOverlayCloseMenu: mocks.close,
       onBrowserOverlayAction: () => () => {}, onBrowserOverlayClosed: (callback: (payload: unknown) => void) => { onClosed = callback; return () => {}; },
     },
@@ -374,7 +374,7 @@ it('merges duplicate pages, highlights the query and shows where lookalike URLs 
   vi.stubGlobal('document', { hasFocus: () => true, activeElement: null, addEventListener() {}, removeEventListener() {} });
   vi.stubGlobal('window', {
     addEventListener() {}, removeEventListener() {},
-    kimiDesktop: { browserOverlaySupported: true,
+    xyCodeDesktop: { browserOverlaySupported: true,
       browserOverlayOpenMenu: mocks.open, browserOverlayCloseMenu: mocks.close,
       onBrowserOverlayAction: (callback: (payload: unknown) => void) => { onAction = callback; return () => {}; }, onBrowserOverlayClosed: () => () => {},
     },
@@ -451,7 +451,7 @@ it('filters by every query word and keeps suggestion ids while refining', async 
   vi.stubGlobal('document', { hasFocus: () => true, activeElement: null, addEventListener() {}, removeEventListener() {} });
   vi.stubGlobal('window', {
     addEventListener() {}, removeEventListener() {},
-    kimiDesktop: { browserOverlaySupported: true,
+    xyCodeDesktop: { browserOverlaySupported: true,
       browserOverlayOpenMenu: mocks.open, browserOverlayCloseMenu: mocks.close,
       onBrowserOverlayAction: () => () => {}, onBrowserOverlayClosed: () => () => {},
     },
@@ -507,7 +507,7 @@ it('shows and opens the merged URL that matched the query', async () => {
   vi.stubGlobal('document', { hasFocus: () => true, activeElement: null, addEventListener() {}, removeEventListener() {} });
   vi.stubGlobal('window', {
     addEventListener() {}, removeEventListener() {},
-    kimiDesktop: { browserOverlaySupported: true,
+    xyCodeDesktop: { browserOverlaySupported: true,
       browserOverlayOpenMenu: mocks.open, browserOverlayCloseMenu: mocks.close,
       onBrowserOverlayAction: (callback: (payload: unknown) => void) => { onAction = callback; return () => {}; }, onBrowserOverlayClosed: () => () => {},
     },
@@ -568,7 +568,7 @@ it('highlights long pasted queries through their clipped fragments only', async 
   vi.stubGlobal('document', { hasFocus: () => true, activeElement: null, addEventListener() {}, removeEventListener() {} });
   vi.stubGlobal('window', {
     addEventListener() {}, removeEventListener() {},
-    kimiDesktop: { browserOverlaySupported: true,
+    xyCodeDesktop: { browserOverlaySupported: true,
       browserOverlayOpenMenu: mocks.open, browserOverlayCloseMenu: mocks.close,
       onBrowserOverlayAction: () => () => {}, onBrowserOverlayClosed: () => () => {},
     },
@@ -604,7 +604,7 @@ it('keeps the label non-empty when the first grapheme exceeds the narrowest bar'
   vi.stubGlobal('document', { hasFocus: () => true, activeElement: null, addEventListener() {}, removeEventListener() {} });
   vi.stubGlobal('window', {
     addEventListener() {}, removeEventListener() {},
-    kimiDesktop: { browserOverlaySupported: true,
+    xyCodeDesktop: { browserOverlaySupported: true,
       browserOverlayOpenMenu: mocks.open, browserOverlayCloseMenu: mocks.close,
       onBrowserOverlayAction: () => () => {}, onBrowserOverlayClosed: () => () => {},
     },
@@ -636,7 +636,7 @@ it('keeps visible fragments ahead of full terms in the highlight query', async (
   vi.stubGlobal('document', { hasFocus: () => true, activeElement: null, addEventListener() {}, removeEventListener() {} });
   vi.stubGlobal('window', {
     addEventListener() {}, removeEventListener() {},
-    kimiDesktop: { browserOverlaySupported: true,
+    xyCodeDesktop: { browserOverlaySupported: true,
       browserOverlayOpenMenu: mocks.open, browserOverlayCloseMenu: mocks.close,
       onBrowserOverlayAction: () => () => {}, onBrowserOverlayClosed: () => () => {},
     },
@@ -668,7 +668,7 @@ it('caps per-item highlight ranges at the schema limit', async () => {
   vi.stubGlobal('document', { hasFocus: () => true, activeElement: null, addEventListener() {}, removeEventListener() {} });
   vi.stubGlobal('window', {
     addEventListener() {}, removeEventListener() {},
-    kimiDesktop: { browserOverlaySupported: true,
+    xyCodeDesktop: { browserOverlaySupported: true,
       browserOverlayOpenMenu: mocks.open, browserOverlayCloseMenu: mocks.close,
       onBrowserOverlayAction: () => () => {}, onBrowserOverlayClosed: () => () => {},
     },
@@ -701,7 +701,7 @@ it('does not treat a natural ellipsis as a clip-produced fragment', async () => 
   vi.stubGlobal('document', { hasFocus: () => true, activeElement: null, addEventListener() {}, removeEventListener() {} });
   vi.stubGlobal('window', {
     addEventListener() {}, removeEventListener() {},
-    kimiDesktop: { browserOverlaySupported: true,
+    xyCodeDesktop: { browserOverlaySupported: true,
       browserOverlayOpenMenu: mocks.open, browserOverlayCloseMenu: mocks.close,
       onBrowserOverlayAction: () => () => {}, onBrowserOverlayClosed: () => () => {},
     },
@@ -732,7 +732,7 @@ it('merges overlapping highlight ranges before sending', async () => {
   vi.stubGlobal('document', { hasFocus: () => true, activeElement: null, addEventListener() {}, removeEventListener() {} });
   vi.stubGlobal('window', {
     addEventListener() {}, removeEventListener() {},
-    kimiDesktop: { browserOverlaySupported: true,
+    xyCodeDesktop: { browserOverlaySupported: true,
       browserOverlayOpenMenu: mocks.open, browserOverlayCloseMenu: mocks.close,
       onBrowserOverlayAction: () => () => {}, onBrowserOverlayClosed: () => () => {},
     },
@@ -766,7 +766,7 @@ it('keeps fragment emphasis on the row that produced it', async () => {
   vi.stubGlobal('document', { hasFocus: () => true, activeElement: null, addEventListener() {}, removeEventListener() {} });
   vi.stubGlobal('window', {
     addEventListener() {}, removeEventListener() {},
-    kimiDesktop: { browserOverlaySupported: true,
+    xyCodeDesktop: { browserOverlaySupported: true,
       browserOverlayOpenMenu: mocks.open, browserOverlayCloseMenu: mocks.close,
       onBrowserOverlayAction: () => () => {}, onBrowserOverlayClosed: () => () => {},
     },
@@ -800,7 +800,7 @@ it('extracts the query-owned substring of a clipped fragment', async () => {
   vi.stubGlobal('document', { hasFocus: () => true, activeElement: null, addEventListener() {}, removeEventListener() {} });
   vi.stubGlobal('window', {
     addEventListener() {}, removeEventListener() {},
-    kimiDesktop: { browserOverlaySupported: true,
+    xyCodeDesktop: { browserOverlaySupported: true,
       browserOverlayOpenMenu: mocks.open, browserOverlayCloseMenu: mocks.close,
       onBrowserOverlayAction: () => () => {}, onBrowserOverlayClosed: () => () => {},
     },
@@ -834,7 +834,7 @@ it('keeps the first match inside the title and URL limits', async () => {
   vi.stubGlobal('document', { hasFocus: () => true, activeElement: null, addEventListener() {}, removeEventListener() {} });
   vi.stubGlobal('window', {
     addEventListener() {}, removeEventListener() {},
-    kimiDesktop: { browserOverlaySupported: true,
+    xyCodeDesktop: { browserOverlaySupported: true,
       browserOverlayOpenMenu: mocks.open, browserOverlayCloseMenu: mocks.close,
       onBrowserOverlayAction: () => () => {}, onBrowserOverlayClosed: () => () => {},
     },
@@ -875,7 +875,7 @@ it('bounds the query before distinguishing suggestion URLs', async () => {
   vi.stubGlobal('document', { hasFocus: () => true, activeElement: null, addEventListener() {}, removeEventListener() {} });
   vi.stubGlobal('window', {
     addEventListener() {}, removeEventListener() {},
-    kimiDesktop: { browserOverlaySupported: true,
+    xyCodeDesktop: { browserOverlaySupported: true,
       browserOverlayOpenMenu: mocks.open, browserOverlayCloseMenu: mocks.close,
       onBrowserOverlayAction: () => () => {}, onBrowserOverlayClosed: () => () => {},
     },
@@ -911,7 +911,7 @@ it('splits emphasis fragments only on the ellipsis the clip inserted', async () 
   vi.stubGlobal('document', { hasFocus: () => true, activeElement: null, addEventListener() {}, removeEventListener() {} });
   vi.stubGlobal('window', {
     addEventListener() {}, removeEventListener() {},
-    kimiDesktop: { browserOverlaySupported: true,
+    xyCodeDesktop: { browserOverlaySupported: true,
       browserOverlayOpenMenu: mocks.open, browserOverlayCloseMenu: mocks.close,
       onBrowserOverlayAction: () => () => {}, onBrowserOverlayClosed: () => () => {},
     },
@@ -947,7 +947,7 @@ it('keeps a query hit that overlaps the difference anchor', async () => {
   vi.stubGlobal('document', { hasFocus: () => true, activeElement: null, addEventListener() {}, removeEventListener() {} });
   vi.stubGlobal('window', {
     addEventListener() {}, removeEventListener() {},
-    kimiDesktop: { browserOverlaySupported: true,
+    xyCodeDesktop: { browserOverlaySupported: true,
       browserOverlayOpenMenu: mocks.open, browserOverlayCloseMenu: mocks.close,
       onBrowserOverlayAction: () => () => {}, onBrowserOverlayClosed: () => () => {},
     },
@@ -981,7 +981,7 @@ it('caps emphasis at 64 ranges without spanning the gaps between them', async ()
   vi.stubGlobal('document', { hasFocus: () => true, activeElement: null, addEventListener() {}, removeEventListener() {} });
   vi.stubGlobal('window', {
     addEventListener() {}, removeEventListener() {},
-    kimiDesktop: { browserOverlaySupported: true,
+    xyCodeDesktop: { browserOverlaySupported: true,
       browserOverlayOpenMenu: mocks.open, browserOverlayCloseMenu: mocks.close,
       onBrowserOverlayAction: () => () => {}, onBrowserOverlayClosed: () => () => {},
     },

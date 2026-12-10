@@ -4,13 +4,13 @@ import {
   CatalogFetchError,
   RegistryImportError,
   type ImportCustomRegistryResult,
-  createKimiHarness,
+  createXYCodeHarness,
   DEFAULT_CATALOG_URL,
   resolveCatalogImport,
   type Catalog,
   type CatalogProviderEntry,
-  type KimiConfig,
-  type KimiHarness,
+  type XYCodeConfig,
+  type XYCodeHarness,
 } from '@xy-code/xy-code-sdk';
 import type { Command } from 'commander';
 
@@ -23,7 +23,7 @@ interface WritableLike {
 }
 
 export interface ProviderDeps {
-  readonly getHarness: () => KimiHarness;
+  readonly getHarness: () => XYCodeHarness;
   readonly stdout: WritableLike;
   readonly stderr: WritableLike;
   readonly env: NodeJS.ProcessEnv;
@@ -482,13 +482,13 @@ export function registerProviderCommand(parent: Command, deps?: Partial<Provider
 type ResolvedProviderDeps = ProviderDeps & { readonly close: () => Promise<void> };
 
 function resolveDeps(overrides: Partial<ProviderDeps> = {}): ResolvedProviderDeps {
-  let harness: KimiHarness | undefined;
+  let harness: XYCodeHarness | undefined;
   const identity = createXYCodeHostIdentity();
   return {
     getHarness:
       overrides.getHarness ??
       (() => {
-        harness ??= createKimiHarness({ identity, clientKind: CLI_CLIENT_KIND });
+        harness ??= createXYCodeHarness({ identity, clientKind: CLI_CLIENT_KIND });
         return harness;
       }),
     stdout: overrides.stdout ?? process.stdout,
@@ -508,7 +508,7 @@ function resolveApiKey(flag: string | undefined, env: NodeJS.ProcessEnv): string
   return undefined;
 }
 
-function providerSourceLabel(provider: KimiConfig['providers'][string]): string {
+function providerSourceLabel(provider: XYCodeConfig['providers'][string]): string {
   const source = provider.source;
   if (source !== undefined) {
     if (source['kind'] === 'apiJson' && typeof source['url'] === 'string') {

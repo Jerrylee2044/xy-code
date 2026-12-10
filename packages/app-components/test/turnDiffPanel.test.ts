@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, ref, nextTick, KeepAlive, type App } from 'vue';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { FetchTurnFileContentKey } from '@xy-code/app-client/contracts';
 import { buildWholeFileDiffLines, type WholeFileDiffUnavailable } from '@xy-code/app-core/client';
 import type { TurnDiffResult } from '../src/chat/turnDiff.worker';
@@ -74,7 +74,7 @@ it('renders additions from fetched snapshots across a 2830-line file', async () 
       sessionId: 'session-1',
     }),
   });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.provide(FetchTurnFileContentKey, fetchContent);
   app.mount(host);
 
@@ -112,7 +112,7 @@ it.each([
       sessionId: 'session-1',
     }),
   });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.provide(FetchTurnFileContentKey, async (_turnId, _path, phase) => phase === 'start' ? start : end);
   app.mount(host);
 
@@ -132,7 +132,7 @@ function mountPendingPanel() {
   host = document.createElement('div');
   document.body.append(host);
   app = createApp({ render: () => h(TurnDiffPanel, { change: change.value, daemonTurnId: turnId.value, sessionId: sessionId.value }) });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.provide(FetchTurnFileContentKey, async (_turnId, path, phase, session) => ({ version: 1, content: phase === 'start' ? '' : `${session}/${path}\n` }));
   app.mount(host);
   return { turnId, sessionId, change };
@@ -180,7 +180,7 @@ it('cancels pending work when deactivated inside KeepAlive and resumes on activa
         : null,
     ]),
   });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.provide(FetchTurnFileContentKey, fetchContent);
   app.mount(host);
 
@@ -232,7 +232,7 @@ it('does not start a worker for a snapshot request superseded before it complete
   host = document.createElement('div');
   document.body.append(host);
   app = createApp({ render: () => h(TurnDiffPanel, { change, daemonTurnId: 23, sessionId: session.value }) });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.provide(FetchTurnFileContentKey, (_turn, _path, phase, sessionId) => new Promise((resolve) => {
     pending.push(() => resolve({ version: 1, content: phase === 'start' ? '' : `${sessionId}\n` }));
   }));
@@ -272,7 +272,7 @@ it.each([
     daemonTurnId: 3,
     sessionId: 'session-1',
   }) });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.provide(FetchTurnFileContentKey, async (_turn, _path, phase) => phase === 'start' ? start : end);
   app.mount(host);
   await vi.waitFor(() => expect(host!.querySelectorAll(`.${rowClass}`)).toHaveLength(2));
@@ -295,7 +295,7 @@ it.each(['addition', 'deletion'])('opens at the first %s with three context rows
   host = document.createElement('div');
   document.body.append(host);
   app = createApp({ render: () => h(TurnDiffPanel, { change: { path: 'file.txt', added: 1, removed: 0 }, daemonTurnId: 1 }) });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.provide(FetchTurnFileContentKey, async (_turn, _path, phase) => ({ version: 1, content: phase === 'start' ? before : after }));
   app.mount(host);
   await vi.waitFor(() => expect(host!.querySelector('.td-body')?.scrollTop).toBe(1940));

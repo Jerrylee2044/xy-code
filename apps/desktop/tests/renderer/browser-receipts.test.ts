@@ -6,7 +6,7 @@ afterEach(() => {
 });
 
 function stubBridge(bridge: Record<string, unknown> | undefined) {
-  vi.stubGlobal('window', { kimiDesktop: bridge });
+  vi.stubGlobal('window', { xyCodeDesktop: bridge });
 }
 
 it('uses the desktop receipt bridge only when all of it is available', () => {

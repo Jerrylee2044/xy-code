@@ -10,7 +10,7 @@ export function buildTerminalAuthMethod(
   const method: AuthMethod = {
     id: 'login',
     type: 'terminal',
-    name: 'Login with Kimi account',
+    name: 'Login with XYCode account',
     description: 'Open the device-code login flow in a terminal.',
     args: ['--login'],
     env: { ...env },
@@ -19,7 +19,7 @@ export function buildTerminalAuthMethod(
     (method as AuthMethod & { _meta: { 'terminal-auth': unknown } })._meta = {
       'terminal-auth': {
         type: 'terminal',
-        label: 'Login with Kimi account',
+        label: 'Login with XYCode account',
         command: opts.legacyCommand,
         args: ['login'],
         env: { ...env },

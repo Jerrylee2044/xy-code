@@ -8,7 +8,7 @@ import {
   anthropicEndpoint,
   bedrockEndpoint,
   geminiEndpoint,
-  kimiEndpoint,
+  xyCodeEndpoint,
   openAIEndpoint,
   vertexEndpoint,
 } from '@xy-code/core/llm/builtin/provider/endpoints';
@@ -21,7 +21,7 @@ import {
 } from '@xy-code/core/llm/builtin/provider/index';
 import { bedrockAnthropicRequester } from '@xy-code/core/llm/builtin/provider/bedrock/anthropic';
 import { bedrockModelCapability } from '@xy-code/core/llm/builtin/provider/bedrock/routing';
-import { kimiRequesters } from '@xy-code/core/llm/builtin/provider/kimi/index';
+import { xyCodeRequesters } from '@xy-code/core/llm/builtin/provider/kimi/index';
 import type { ModelCapability } from '@xy-code/core/llm/request';
 import type { LlmRequester } from '@xy-code/core/llm/requester';
 
@@ -169,10 +169,10 @@ registerProviderDefinition({
 registerProviderDefinition({
   id: 'kimi',
   baseProtocol: 'openai',
-  requester: kimiRequesters.openai,
+  requester: xyCodeRequesters.openai,
   thinkingDriven: true,
   strictThinkingValidation: true,
-  endpoint: kimiEndpoint,
+  endpoint: xyCodeEndpoint,
   hostHeaders: 'full',
   requestMetadata: true,
   modelSource: 'oauth-catalog',
@@ -181,9 +181,9 @@ registerProviderDefinition({
 registerProviderDefinition({
   id: 'kimi',
   baseProtocol: 'anthropic',
-  requester: kimiRequesters.anthropic,
+  requester: xyCodeRequesters.anthropic,
   thinkingDriven: true,
-  endpoint: kimiEndpoint,
+  endpoint: xyCodeEndpoint,
   hostHeaders: 'full',
   requestMetadata: true,
   modelSource: 'oauth-catalog',
@@ -192,9 +192,9 @@ registerProviderDefinition({
 registerProviderDefinition({
   id: 'kimi',
   baseProtocol: 'openai_responses',
-  requester: kimiRequesters.openai_responses,
+  requester: xyCodeRequesters.openai_responses,
   thinkingDriven: true,
-  endpoint: kimiEndpoint,
+  endpoint: xyCodeEndpoint,
   hostHeaders: 'full',
   requestMetadata: true,
   modelSource: 'oauth-catalog',

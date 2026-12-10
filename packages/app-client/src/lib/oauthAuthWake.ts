@@ -11,7 +11,7 @@ export function createDesktopAuthWake(): OAuthAuthWakeDriver {
   return {
     subscribe(run) {
       const unsubs: Array<() => void> = [];
-      const bridge = (window as { kimiDesktop?: DeepLinkAuthBridge }).kimiDesktop;
+      const bridge = (window as { xyCodeDesktop?: DeepLinkAuthBridge }).xyCodeDesktop;
       if (bridge?.onDeepLinkAuth) {
         try {
           unsubs.push(bridge.onDeepLinkAuth(run));

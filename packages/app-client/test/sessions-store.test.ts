@@ -14,8 +14,8 @@ beforeEach(() => {
 import type { AppSession } from '@xy-code/app-core/api';
 import { loadPinnedSessions } from '@xy-code/app-core/lib';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 import { sessionsStore } from '../src/stores/sessions';
 
 function makeSession(id: string, updatedAt: string): AppSession {
@@ -104,8 +104,8 @@ describe('facade bridge (rawState accessors → store)', () => {
   const clientApiMock: Record<string, unknown> = {};
 
   beforeEach(() => {
-    initClientApi(createFakeKimiWebApi(clientApiMock as never));
-    setKimiClientDeps({ t: (key) => key });
+    initClientApi(createFakeXYCodeWebApi(clientApiMock as never));
+    setXYCodeClientDeps({ t: (key) => key });
     clientApiMock.connectEvents = vi.fn(() => ({
       subscribeConversation: vi.fn(),
       unsubscribeConversation: vi.fn(),
@@ -116,16 +116,16 @@ describe('facade bridge (rawState accessors → store)', () => {
 
   afterEach(() => {
     resetClientApi();
-    resetKimiClientDeps();
+    resetXYCodeClientDeps();
   });
 
   it('facade view computeds track store state (read direction)', async () => {
     vi.resetModules();
     const { initClientApi: initFreshClientApi } = await import('../src/client/api');
-    initFreshClientApi(createFakeKimiWebApi(clientApiMock as never));
-    const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
+    initFreshClientApi(createFakeXYCodeWebApi(clientApiMock as never));
+    const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
     const { sessionsStore: freshSessionsStore } = await import('../src/stores/sessions');
-    const client = useKimiWebClient();
+    const client = useXYCodeWebClient();
 
     expect(client.sessions.value).toEqual([]);
     expect(client.activeSessionId.value).toBe('');
@@ -140,10 +140,10 @@ describe('facade bridge (rawState accessors → store)', () => {
   it('facade actions write through to the store (write direction)', async () => {
     vi.resetModules();
     const { initClientApi: initFreshClientApi } = await import('../src/client/api');
-    initFreshClientApi(createFakeKimiWebApi(clientApiMock as never));
-    const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
+    initFreshClientApi(createFakeXYCodeWebApi(clientApiMock as never));
+    const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
     const { sessionsStore: freshSessionsStore } = await import('../src/stores/sessions');
-    const client = useKimiWebClient();
+    const client = useXYCodeWebClient();
 
     clientApiMock.updateSession = vi.fn().mockResolvedValue({});
     freshSessionsStore().setSessions([makeSession('a', '2026-01-01T00:00:00.000Z')]);

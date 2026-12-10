@@ -1,4 +1,4 @@
-import type { KimiErrorPayload } from '#/_base/errors/serialize';
+import type { XYCodeErrorPayload } from '#/_base/errors/serialize';
 import { placeToolCall, recordedToolCall, type LoopRecordedEvent } from '#/agent/contextMemory/loopEventFold';
 import type { ContextMessage } from '#/agent/contextMemory/types';
 import type { CompactionResult } from '#/agent/fullCompaction/types';
@@ -670,7 +670,7 @@ function readTurnEndReason(value: unknown): TurnEndReason | undefined {
   }
 }
 
-function readErrorPayload(value: unknown): KimiErrorPayload | undefined {
+function readErrorPayload(value: unknown): XYCodeErrorPayload | undefined {
   const error = wireRecordObject(value);
   const code = error?.['code'];
   const message = error?.['message'];

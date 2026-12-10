@@ -1,4 +1,4 @@
-import { createKimiI18n, detect } from '@xy-code/app-i18n';
+import { createXYCodeI18n, detect } from '@xy-code/app-i18n';
 import { safeSetString, STORAGE_KEYS } from '@xy-code/app-core/lib';
 
 export const availableLocales = [
@@ -8,7 +8,7 @@ export const availableLocales = [
 
 export type LocaleCode = (typeof availableLocales)[number]['code'];
 
-export const i18n = createKimiI18n({ locale: detect() });
+export const i18n = createXYCodeI18n({ locale: detect() });
 
 export function setLocale(l: LocaleCode): void {
   i18n.global.locale.value = l;

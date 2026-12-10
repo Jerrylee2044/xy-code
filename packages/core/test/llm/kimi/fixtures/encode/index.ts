@@ -1,3 +1,3 @@
-export { kimiAnthropicEncodeFixtures } from './anthropic';
-export { kimiOpenAIEncodeFixtures } from './openai';
-export { kimiResponsesEncodeFixtures } from './responses';
+export { xyCodeAnthropicEncodeFixtures } from './anthropic';
+export { xyCodeOpenAIEncodeFixtures } from './openai';
+export { xyCodeResponsesEncodeFixtures } from './responses';

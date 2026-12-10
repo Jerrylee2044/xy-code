@@ -453,7 +453,7 @@ export function isWebBridgeExtensionDisconnected(row: PluginViewModel): boolean 
   return capability.steps.find((step) => step.id === 'extension')?.state !== 'ok';
 }
 
-export function isKimiCuMacCapability(row: PluginViewModel): boolean {
+export function isXYCodeCuMacCapability(row: PluginViewModel): boolean {
   const capability = row.capability;
   return isMacosDesktop &&
     capability?.id === 'kimi-cu' &&
@@ -461,25 +461,25 @@ export function isKimiCuMacCapability(row: PluginViewModel): boolean {
     capability.supported;
 }
 
-export interface KimiCuPermissionSnapshot {
+export interface XYCodeCuPermissionSnapshot {
   readonly accessibility: boolean;
   readonly screenRecording: boolean;
   readonly granted: boolean;
 }
 
-export function readKimiCuPermissions(row: PluginViewModel): KimiCuPermissionSnapshot {
+export function readXYCodeCuPermissions(row: PluginViewModel): XYCodeCuPermissionSnapshot {
   const steps = row.capability?.steps ?? [];
   const accessibility = steps.some((step) => step.id === 'permissions.accessibility' && step.state === 'ok');
   const screenRecording = steps.some((step) => step.id === 'permissions.screenRecording' && step.state === 'ok');
   return { accessibility, screenRecording, granted: accessibility && screenRecording };
 }
 
-export function isKimiCuPermissionMissing(row: PluginViewModel): boolean {
-  if (!isKimiCuMacCapability(row)) return false;
+export function isXYCodeCuPermissionMissing(row: PluginViewModel): boolean {
+  if (!isXYCodeCuMacCapability(row)) return false;
   if (row.installedPlugin === undefined || !row.installedPlugin.enabled) return false;
   if (rowInstallInProgress(row)) return false;
   if (!capabilityStepOk(row, 'app') || !capabilityStepOk(row, 'service')) return false;
-  return !readKimiCuPermissions(row).granted;
+  return !readXYCodeCuPermissions(row).granted;
 }
 
 function nonEmptyString(value: unknown): string | undefined {

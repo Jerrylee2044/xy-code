@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { effectScope, watch } from 'vue';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 import {
   notifySessionDestroyed,
   notifyWorkspaceDestroyed,
@@ -18,7 +18,7 @@ import {
 
 afterEach(() => {
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
   setSessionLifecycleHandlers(null);
   resetObservationScopes();
 });
@@ -187,14 +187,14 @@ describe('observation scopes', () => {
     workspaceReadScope.activate('workspace');
     const old = sessionReadScope.options('a');
     const workspace = workspaceReadScope.options('workspace');
-    initClientApi(createFakeKimiWebApi());
-    setKimiClientDeps({ t: key => key });
+    initClientApi(createFakeXYCodeWebApi());
+    setXYCodeClientDeps({ t: key => key });
     expect(old.signal?.aborted).toBe(true);
     expect(workspace.signal?.aborted).toBe(true);
     sessionReadScope.activate('b');
     const next = sessionObservationOptions('b');
     resetClientApi();
-    resetKimiClientDeps();
+    resetXYCodeClientDeps();
     expect(next?.signal?.aborted).toBe(true);
     expect(sessionObservationOptions(undefined)).toBeUndefined();
   });

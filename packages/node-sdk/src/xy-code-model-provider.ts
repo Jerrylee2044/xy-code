@@ -1,23 +1,23 @@
 import {
   BUSINESS_MEMBERSHIP_REVOKED_MESSAGE,
-  createKimiDefaultHeaders,
+  createXYCodeDefaultHeaders,
   isBusinessMembershipRevokedCode,
   XY_CODE_FLOW_CONFIG,
   XY_CODE_PROVIDER_NAME,
-  KimiOAuthToolkit,
+  XYCodeOAuthToolkit,
   xyCodeBaseUrl,
   parseXYCodeCustomHeaders,
   resolveXYCodeOAuthRef,
-  type KimiHostIdentity,
-  type ManagedKimiOAuthRef,
+  type XYCodeHostIdentity,
+  type ManagedXYCodeOAuthRef,
 } from '@xy-code/xy-code-oauth';
 import {
   APIStatusError,
-  resolveKimiHome,
+  resolveXYCodeHome,
   UNKNOWN_CAPABILITY,
 } from '@xy-code/agent-core-v2';
 
-import { ErrorCodes, KimiError } from '#/errors';
+import { ErrorCodes, XYCodeError } from '#/errors';
 import type { Logger } from '#/logging/index';
 import type {
   ModelProvider,
@@ -27,7 +27,7 @@ import type {
 } from '#/model-provider';
 import { mapOAuthTokenError } from '#/oauth-error';
 
-export interface KimiForCodingProviderOptions extends KimiHostIdentity {
+export interface XYCodeForCodingProviderOptions extends XYCodeHostIdentity {
   readonly homeDir?: string;
   readonly model?: string;
   readonly baseUrl?: string;
@@ -35,22 +35,22 @@ export interface KimiForCodingProviderOptions extends KimiHostIdentity {
   readonly defaultHeaders?: Record<string, string>;
 }
 
-export class KimiForCodingProvider implements ModelProvider {
+export class XYCodeForCodingProvider implements ModelProvider {
   private readonly model: string;
   private readonly baseUrl: string;
   private readonly promptCacheKey: string | undefined;
   private readonly defaultHeaders: Record<string, string> | undefined;
-  private readonly toolkit: KimiOAuthToolkit;
+  private readonly toolkit: XYCodeOAuthToolkit;
   private readonly homeDir: string;
-  private readonly identity: KimiHostIdentity;
-  private readonly oauthRef: ManagedKimiOAuthRef;
+  private readonly identity: XYCodeHostIdentity;
+  private readonly oauthRef: ManagedXYCodeOAuthRef;
 
-  constructor(options: KimiForCodingProviderOptions) {
+  constructor(options: XYCodeForCodingProviderOptions) {
     this.model = options.model ?? 'kimi-for-coding';
     this.baseUrl = options.baseUrl ?? xyCodeBaseUrl();
     this.promptCacheKey = options.promptCacheKey;
     this.defaultHeaders = options.defaultHeaders;
-    this.homeDir = resolveKimiHome(options.homeDir);
+    this.homeDir = resolveXYCodeHome(options.homeDir);
     this.identity = {
       productName: options.productName,
       version: options.version,
@@ -61,7 +61,7 @@ export class KimiForCodingProvider implements ModelProvider {
       oauthHost: XY_CODE_FLOW_CONFIG.oauthHost,
       baseUrl: this.baseUrl,
     });
-    this.toolkit = new KimiOAuthToolkit({
+    this.toolkit = new XYCodeOAuthToolkit({
       homeDir: this.homeDir,
       identity: this.identity,
     });
@@ -73,9 +73,9 @@ export class KimiForCodingProvider implements ModelProvider {
 
   resolveProviderConfig(model: string): ResolvedRuntimeProvider {
     if (model !== this.model) {
-      throw new KimiError(
+      throw new XYCodeError(
         ErrorCodes.CONFIG_INVALID,
-        `Model "${model}" is not supported by KimiForCodingProvider.`,
+        `Model "${model}" is not supported by XYCodeForCodingProvider.`,
       );
     }
 
@@ -88,7 +88,7 @@ export class KimiForCodingProvider implements ModelProvider {
         : undefined,
       defaultHeaders: {
         ...parseXYCodeCustomHeaders(),
-        ...createKimiDefaultHeaders({
+        ...createXYCodeDefaultHeaders({
           homeDir: this.homeDir,
           ...this.identity,
         }),
@@ -117,7 +117,7 @@ export class KimiForCodingProvider implements ModelProvider {
           const providerCode =
             error.providerErrorCode ?? error.details?.['providerErrorCode'] ?? error.code;
           if (isBusinessMembershipRevokedCode(providerCode)) {
-            throw new KimiError(
+            throw new XYCodeError(
               ErrorCodes.PROVIDER_AUTH_ERROR,
               BUSINESS_MEMBERSHIP_REVOKED_MESSAGE,
               {
@@ -128,7 +128,7 @@ export class KimiForCodingProvider implements ModelProvider {
             );
           }
           if (refreshed) {
-            throw new KimiError(
+            throw new XYCodeError(
               ErrorCodes.AUTH_LOGIN_REQUIRED,
               'OAuth token was rejected after refresh. Run /login to re-authenticate.',
               { cause: error },

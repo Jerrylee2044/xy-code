@@ -3,7 +3,7 @@ import type { FastifyReply, FastifyRequest } from 'fastify';
 import { stripPort } from './hostnames';
 
 const CORS_ALLOW_METHODS = 'GET, POST, PUT, PATCH, DELETE, OPTIONS';
-const CORS_ALLOW_HEADERS = 'Content-Type, Authorization, X-Kimi-Client-Id, X-Kimi-Client-Name, X-Kimi-Client-Version, X-Kimi-Client-Ui-Mode';
+const CORS_ALLOW_HEADERS = 'Content-Type, Authorization, X-XYCode-Client-Id, X-XYCode-Client-Name, X-XYCode-Client-Version, X-XYCode-Client-Ui-Mode';
 
 export interface OriginHookOptions {
   readonly allowedOrigins?: readonly string[];

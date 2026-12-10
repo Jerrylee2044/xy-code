@@ -2,7 +2,7 @@ import { mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { removeDirectory, writeKimiConfig } from '@xy-code/testkit/fixtures';
+import { removeDirectory, writeXYCodeConfig } from '@xy-code/testkit/fixtures';
 import { FAKE_PROVIDER_DEFAULTS, fakeModelConfig } from '@xy-code/testkit/model';
 import { afterEach, describe, expect, it } from 'vitest';
 
@@ -71,7 +71,7 @@ describe('acp-server config surface', () => {
         supportEfforts: opts?.altSupportEfforts,
         defaultEffort: opts?.altDefaultEffort,
       });
-      await writeKimiConfig(homeDir, {
+      await writeXYCodeConfig(homeDir, {
         ...main,
         defaultPlanMode: opts?.defaultPlanMode,
         models: { ...main.models, ...alt.models },

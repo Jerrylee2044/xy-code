@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useKimiI18n } from '@xy-code/app-i18n';
+import { useXYCodeI18n } from '@xy-code/app-i18n';
 import IconButton from './IconButton.vue';
 import Icon from './Icon.vue';
 import Tooltip from './Tooltip.vue';
@@ -19,7 +19,7 @@ withDefaults(defineProps<{
 
 defineEmits<{ close: [] }>();
 
-const { t } = useKimiI18n();
+const { t } = useXYCodeI18n();
 </script>
 
 <template>

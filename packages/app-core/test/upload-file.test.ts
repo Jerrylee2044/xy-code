@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { DaemonKimiWebApi } from '../src/api/daemon/client';
+import { DaemonXYCodeWebApi } from '../src/api/daemon/client';
 import { DaemonApiError } from '../src/api/errors';
 
 const identity = {
@@ -10,7 +10,7 @@ const identity = {
 };
 
 function makeApi() {
-  return new DaemonKimiWebApi({
+  return new DaemonXYCodeWebApi({
     origin: 'http://test.local',
     identity,
   });

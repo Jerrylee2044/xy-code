@@ -11,7 +11,7 @@ const RELEASE_KIT: MarketplacePlugin = {
 selfTest('setPluginEnabled', {
   positive: {
     'turns an installed plugin off and back on, and each new session follows': {
-      kimiAccount: true,
+      xyCodeAccount: true,
       run: async ({ product, model, kimi }) => {
         kimi.pluginMarketplace({ plugins: [publishPlugin(kimi, RELEASE_KIT)] });
         model.script(say('The plugin is off.'), say('The plugin is on.'));
@@ -33,7 +33,7 @@ selfTest('setPluginEnabled', {
   },
   negative: {
     'fails for a plugin that is not installed': {
-      kimiAccount: true,
+      xyCodeAccount: true,
       run: async ({ product, model, kimi }) => {
         kimi.pluginMarketplace({ plugins: [publishPlugin(kimi, RELEASE_KIT)] });
         model.script(say('The plugin is on.'));
@@ -48,7 +48,7 @@ selfTest('setPluginEnabled', {
       },
     },
     'fails for a plugin that is already in that state, and leaves it as it was': {
-      kimiAccount: true,
+      xyCodeAccount: true,
       run: async ({ product, model, kimi }) => {
         kimi.pluginMarketplace({ plugins: [publishPlugin(kimi, RELEASE_KIT)] });
         model.script(say('The plugin is still on.'));

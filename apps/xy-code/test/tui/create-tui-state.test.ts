@@ -14,7 +14,7 @@ import { GutterContainer } from '#/tui/components/chrome/gutter-container';
 import { StickyUserMessageComponent } from '#/tui/components/messages/sticky-user-message';
 import { TranscriptView } from '#/tui/components/messages/transcript-view';
 import type { WheelScrollLines } from '#/tui/config';
-import { createTUIState, type KimiTUIOptions } from '#/tui/kimi-tui';
+import { createTUIState, type XYCodeTUIOptions } from '#/tui/xy-code-tui';
 import { mountFooter } from '#/tui/tui-state';
 import type { AppState } from '#/tui/types';
 import { beginScreenTakeover, endScreenTakeover } from '#/tui/utils/screen-takeover';
@@ -54,7 +54,7 @@ function fakeInitialAppState(): AppState {
 
 describe('createTUIState', () => {
   it('initializes all fields with sensible defaults', () => {
-    const opts: KimiTUIOptions = {
+    const opts: XYCodeTUIOptions = {
       initialAppState: fakeInitialAppState(),
       startup: {
         continueLast: false,

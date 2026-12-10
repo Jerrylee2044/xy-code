@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, defineComponent, h, nextTick, type App } from 'vue';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { IconResolverKey } from '@xy-code/app-ui';
 
 const confirmMock = vi.fn().mockResolvedValue(true);
@@ -34,7 +34,7 @@ describe('DebugMenu capsule with PR preview and custom backend environment', () 
     host?.remove();
     host = undefined;
     document.body.innerHTML = '';
-    delete (globalThis as { kimiDesktop?: unknown }).kimiDesktop;
+    delete (globalThis as { xyCodeDesktop?: unknown }).xyCodeDesktop;
     vi.unstubAllGlobals();
   });
 
@@ -61,7 +61,7 @@ describe('DebugMenu capsule with PR preview and custom backend environment', () 
       };
     });
 
-    (globalThis as { kimiDesktop?: unknown }).kimiDesktop = {
+    (globalThis as { xyCodeDesktop?: unknown }).xyCodeDesktop = {
       getCanaryInfo: vi.fn(async () => ({ enabled: true, isCanaryBuild: true, isRealCanaryBuild: true })),
       getUpdateStatus: vi.fn(async () => ({ state: 'idle' })),
       checkForUpdates: vi.fn(async () => ({ outcome: 'latest' })),
@@ -96,7 +96,7 @@ describe('DebugMenu capsule with PR preview and custom backend environment', () 
     host = document.createElement('div');
     document.body.append(host);
     app = createApp({ render: () => h(DebugMenu) });
-    app.use(createKimiI18n({ locale: 'zh' }));
+    app.use(createXYCodeI18n({ locale: 'zh' }));
     app.provide(IconResolverKey, (name: string) =>
       defineComponent({ name: `StubIcon_${name}`, render: () => h('span', { 'data-icon': name }) }),
     );
@@ -178,7 +178,7 @@ describe('DebugMenu capsule with PR preview and custom backend environment', () 
       };
     });
 
-    (globalThis as { kimiDesktop?: unknown }).kimiDesktop = {
+    (globalThis as { xyCodeDesktop?: unknown }).xyCodeDesktop = {
       getCanaryInfo: vi.fn(async () => ({ enabled: true, isCanaryBuild: true, isRealCanaryBuild: false })),
       getUpdateStatus: vi.fn(async () => ({ state: 'idle' })),
       checkForUpdates: vi.fn(async () => ({ outcome: 'latest' })),
@@ -210,7 +210,7 @@ describe('DebugMenu capsule with PR preview and custom backend environment', () 
     host = document.createElement('div');
     document.body.append(host);
     app = createApp({ render: () => h(DebugMenu) });
-    app.use(createKimiI18n({ locale: 'zh' }));
+    app.use(createXYCodeI18n({ locale: 'zh' }));
     app.provide(IconResolverKey, (name: string) =>
       defineComponent({ name: `StubIcon_${name}`, render: () => h('span', { 'data-icon': name }) }),
     );
@@ -249,7 +249,7 @@ describe('DebugMenu capsule with PR preview and custom backend environment', () 
 
   it('prefills PR number from deep-link openModal without auto-starting until user confirms', async () => {
     const startPrPreview = vi.fn(async () => ({ status: 'cancelled' as const }));
-    (globalThis as { kimiDesktop?: unknown }).kimiDesktop = {
+    (globalThis as { xyCodeDesktop?: unknown }).xyCodeDesktop = {
       getCanaryInfo: vi.fn(async () => ({ enabled: true, isCanaryBuild: true, isRealCanaryBuild: true })),
       getUpdateStatus: vi.fn(async () => ({ state: 'idle' })),
       checkForUpdates: vi.fn(async () => ({ outcome: 'latest' })),
@@ -294,7 +294,7 @@ describe('DebugMenu capsule with PR preview and custom backend environment', () 
           });
       },
     });
-    app.use(createKimiI18n({ locale: 'zh' }));
+    app.use(createXYCodeI18n({ locale: 'zh' }));
     app.provide(IconResolverKey, (name: string) =>
       defineComponent({ name: `StubIcon_${name}`, render: () => h('span', { 'data-icon': name }) }),
     );

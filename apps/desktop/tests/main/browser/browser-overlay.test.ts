@@ -339,7 +339,7 @@ describe('browser overlay lifecycle', () => {
       addEventListener: vi.fn(),
       removeEventListener: vi.fn(),
       requestAnimationFrame: (callback: (time: number) => void) => { callback(0); return 1; },
-      kimiDesktop: {
+      xyCodeDesktop: {
         browserOverlaySupported: true,
         browserOverlayOpenMenu: (request: unknown) => {
           requests.push(request);
@@ -1222,9 +1222,9 @@ describe('browser overlay model menu', () => {
     models: [model],
     recentModels: [model],
     providerModels: [model],
-    providers: [{ id: 'managed:xy-code', label: 'Kimi 订阅' }],
+    providers: [{ id: 'managed:xy-code', label: 'XYCode 订阅' }],
     activeProvider: 'managed:xy-code',
-    activeProviderLabel: 'Kimi 订阅',
+    activeProviderLabel: 'XYCode 订阅',
     currentModelId: model.id,
     currentEffort: 'high',
   };

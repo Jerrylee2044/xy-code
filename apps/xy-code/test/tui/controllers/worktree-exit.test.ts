@@ -1,6 +1,6 @@
 import { stripVTControlCharacters } from 'node:util';
 
-import { ErrorCodes, KimiError, type WorktreeRemovalCheck } from '@xy-code/xy-code-sdk/lite';
+import { ErrorCodes, XYCodeError, type WorktreeRemovalCheck } from '@xy-code/xy-code-sdk/lite';
 import type { Component, Focusable } from '@xy-code/pi-tui';
 import { beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 
@@ -92,7 +92,7 @@ describe('WorktreeExitController', () => {
     vi.stubEnv('USERPROFILE', '/home/me');
   });
 
-  it('exits right away outside a Kimi worktree', async () => {
+  it('exits right away outside a XYCode worktree', async () => {
     const { host, controller } = makeHost();
     host.state.appState.worktree = undefined;
 
@@ -338,7 +338,7 @@ describe('WorktreeExitController', () => {
     const { host, controller, dialog, events } = makeHost();
     host.harness.inspectWorktreeRemoval.mockResolvedValue(check({ branch: 'feat' }));
     host.harness.removeWorktree.mockRejectedValueOnce(
-      new KimiError(ErrorCodes.WORKTREE_GIT_FAILED, 'Could not delete branch feat.'),
+      new XYCodeError(ErrorCodes.WORKTREE_GIT_FAILED, 'Could not delete branch feat.'),
     );
 
     const exiting = controller.exit();
@@ -380,7 +380,7 @@ describe('WorktreeExitController', () => {
   it('exits and leaves the worktree alone when it cannot be checked', async () => {
     const { host, controller } = makeHost();
     host.harness.inspectWorktreeRemoval.mockRejectedValue(
-      new KimiError(ErrorCodes.WORKTREE_NOT_FOUND, `No Kimi worktree at ${WORKTREE}.`),
+      new XYCodeError(ErrorCodes.WORKTREE_NOT_FOUND, `No XYCode worktree at ${WORKTREE}.`),
     );
 
     await controller.exit();
@@ -389,7 +389,7 @@ describe('WorktreeExitController', () => {
     expect(host.harness.removeWorktree).not.toHaveBeenCalled();
     expect(host.stop).toHaveBeenCalledOnce();
     expect(formatWorktreeExit(controller.outcome!)).toEqual([
-      `Couldn't check worktree fix-login, so it was left as it is: No Kimi worktree at ${WORKTREE}.`,
+      `Couldn't check worktree fix-login, so it was left as it is: No XYCode worktree at ${WORKTREE}.`,
     ]);
   });
 });

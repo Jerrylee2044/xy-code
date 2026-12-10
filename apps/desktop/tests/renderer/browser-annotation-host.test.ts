@@ -26,7 +26,7 @@ beforeEach(() => {
   dialogs.handlers = null;
   vi.stubGlobal('document', { activeElement: null, documentElement: {} });
   vi.stubGlobal('getComputedStyle', () => ({ getPropertyValue: () => '' }));
-  vi.stubGlobal('window', { localStorage: { length: 0 }, matchMedia: () => ({ matches: false }), kimiDesktop: { browserCollectAnnotationAssets: vi.fn(async () => {}), browserPickAnnotation: vi.fn(), browserCancelAnnotationPick: vi.fn(), browserReadAnnotationAsset: vi.fn(), browserCompleteAnnotationCapture: vi.fn(async () => {}), browserShowAnnotation: vi.fn(), browserHideAnnotation: vi.fn() } });
+  vi.stubGlobal('window', { localStorage: { length: 0 }, matchMedia: () => ({ matches: false }), xyCodeDesktop: { browserCollectAnnotationAssets: vi.fn(async () => {}), browserPickAnnotation: vi.fn(), browserCancelAnnotationPick: vi.fn(), browserReadAnnotationAsset: vi.fn(), browserCompleteAnnotationCapture: vi.fn(async () => {}), browserShowAnnotation: vi.fn(), browserHideAnnotation: vi.fn() } });
 });
 
 function host(notify = vi.fn()) {
@@ -88,7 +88,7 @@ function target(name: string) {
 }
 
 function picker() {
-  const bridge = (window as unknown as { kimiDesktop: { browserPickAnnotation: ReturnType<typeof vi.fn>; browserCompleteAnnotationCapture: ReturnType<typeof vi.fn>; browserShowAnnotation: ReturnType<typeof vi.fn>; browserHideAnnotation: ReturnType<typeof vi.fn> } }).kimiDesktop;
+  const bridge = (window as unknown as { xyCodeDesktop: { browserPickAnnotation: ReturnType<typeof vi.fn>; browserCompleteAnnotationCapture: ReturnType<typeof vi.fn>; browserShowAnnotation: ReturnType<typeof vi.fn>; browserHideAnnotation: ReturnType<typeof vi.fn> } }).xyCodeDesktop;
   bridge.browserPickAnnotation.mockResolvedValue({ capture });
   bridge.browserShowAnnotation.mockResolvedValue({ located: true });
   return bridge;

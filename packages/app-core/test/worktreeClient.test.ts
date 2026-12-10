@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { DaemonKimiWebApi } from '../src/api/daemon/client';
+import { DaemonXYCodeWebApi } from '../src/api/daemon/client';
 import {
   toAppSession,
   toDeleteSessionResult,
@@ -31,8 +31,8 @@ beforeEach(() => {
   vi.stubGlobal('fetch', vi.fn());
 });
 
-function createApi(): DaemonKimiWebApi {
-  return new DaemonKimiWebApi({
+function createApi(): DaemonXYCodeWebApi {
+  return new DaemonXYCodeWebApi({
     origin: 'http://daemon.test',
     identity: { clientId: 'web_test', clientName: 'test', clientVersion: '0.0.0', clientUiMode: 'test' },
   });
@@ -62,7 +62,7 @@ const WIRE_SESSION: WireSession = {
 
 const ROUTES: Array<{
   name: string;
-  call: (api: DaemonKimiWebApi) => Promise<unknown>;
+  call: (api: DaemonXYCodeWebApi) => Promise<unknown>;
   data: unknown;
   path: string;
   body: unknown;

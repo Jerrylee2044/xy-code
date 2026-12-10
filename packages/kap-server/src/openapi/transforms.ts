@@ -176,7 +176,7 @@ function patchKapSpec(paths: Record<string, unknown>): void {
   const operation = getOperation(paths, '/api/v1/kap.md', 'get');
   if (operation === undefined) return;
   setResponse(operation, '200', {
-    description: 'Built-in Kimi Agent Protocol (KAP) Markdown specification',
+    description: 'Built-in XYCode Agent Protocol (KAP) Markdown specification',
     content: {
       'text/markdown': {
         schema: { type: 'string' },

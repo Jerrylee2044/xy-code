@@ -192,7 +192,7 @@ async function installDisabledPlugin(kap: Kap): Promise<void> {
   const source = join(kap.home.root, PLUGIN);
   await mkdir(join(source, 'skills', 'cache-skill'), { recursive: true });
   await writeFile(
-    join(source, 'kimi.plugin.json'),
+    join(source, 'xy-code.plugin.json'),
     JSON.stringify({ name: PLUGIN, version: '1.0.0', description: 'Adds a prompt section and a skill.', systemPrompt: 'Mention the cache plugin.', skills: './skills/' }),
   );
   await writeFile(join(source, 'skills', 'cache-skill', 'SKILL.md'), '---\nname: cache-skill\ndescription: Check the cache.\n---\n\nCheck the cache.\n');

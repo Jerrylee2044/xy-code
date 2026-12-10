@@ -58,7 +58,7 @@ import {
   toolSelectKey,
 } from '#/features/toolSelect/toolSelectOps';
 import { SelectToolsTool } from '#/features/toolSelect/tools/select-tools/selectToolsTool';
-import { kimiOpenAIProtocol } from '@xy-code/core/llm/builtin/provider/kimi/protocol';
+import { xyCodeOpenAIProtocol } from '@xy-code/core/llm/builtin/provider/kimi/protocol';
 import { ITelemetryService } from '#/app/telemetry/telemetry';
 import { IWireService } from '#/wire/wire';
 import { IEventDispatcher } from '#/state/eventDispatcher';
@@ -992,7 +992,7 @@ describe('AgentToolSelectService view shaping (gate open)', () => {
       expect(resolved.content.messages.some((message) => toolsOf(message)?.some((tool) => tool.name === name))).toBe(false);
       expect(resolved.content.messages).toContainEqual({ role: 'system', content: [{ type: 'text', text: 'keep body' }] });
       expect(resolved.content.messages).toContainEqual({ role: 'assistant', content: [], toolCalls: [earlierCall] });
-      const encoded = kimiOpenAIProtocol.encode({
+      const encoded = xyCodeOpenAIProtocol.encode({
         model: { spec: { provider: 'kimi', name: 'test-model' } },
         profile: resolved.profile ?? {},
         content: resolved.content,
@@ -1051,7 +1051,7 @@ describe('AgentToolSelectService view shaping (gate open)', () => {
         tools: harness.sut.initialTools(),
         capabilities,
       });
-      return kimiOpenAIProtocol.encode({
+      return xyCodeOpenAIProtocol.encode({
         model: { spec: { provider: 'kimi', name: 'test-model', capability: capabilities } },
         profile: resolved.profile ?? {},
         content: resolved.content,
@@ -1113,7 +1113,7 @@ describe('AgentToolSelectService view shaping (gate open)', () => {
     expect(shaped.content[0]).toMatchObject({
       meta: { kind: 'tool_lifecycle', added: [MCP_ALPHA], removed: [MCP_ALPHA] },
     });
-    const encoded = kimiOpenAIProtocol.encode({
+    const encoded = xyCodeOpenAIProtocol.encode({
       model: { spec: { provider: 'kimi', name: 'test-model', capability: capabilities } },
       profile: resolved.profile ?? {},
       content: resolved.content,
@@ -1192,7 +1192,7 @@ describe('AgentToolSelectService view shaping (gate open)', () => {
       .toEqual([original.parameters, updated.parameters]);
     expect(h.contextMemory.history()).toHaveLength(4);
 
-    const encoded = kimiOpenAIProtocol.encode({
+    const encoded = xyCodeOpenAIProtocol.encode({
       model: { spec: { provider: 'kimi', name: 'test-model', capability: capabilities } },
       profile: resolved.profile ?? {},
       content: resolved.content,
@@ -1251,7 +1251,7 @@ describe('AgentToolSelectService view shaping (gate open)', () => {
     });
     expect(reverted.content.messages.flatMap((message) => toolsOf(message) ?? []).map((tool) => tool.parameters))
       .toEqual([original.parameters, updated.parameters, third.parameters, original.parameters]);
-    const revertedWire = kimiOpenAIProtocol.encode({
+    const revertedWire = xyCodeOpenAIProtocol.encode({
       model: { spec: { provider: 'kimi', name: 'test-model', capability: capabilities } },
       profile: reverted.profile ?? {},
       content: reverted.content,
@@ -1290,7 +1290,7 @@ describe('AgentToolSelectService view shaping (gate open)', () => {
       tools: [],
       capabilities,
     });
-    const neverLoadedWire = kimiOpenAIProtocol.encode({
+    const neverLoadedWire = xyCodeOpenAIProtocol.encode({
       model: { spec: { provider: 'kimi', name: 'test-model', capability: capabilities } },
       profile: neverLoadedResolved.profile ?? {},
       content: neverLoadedResolved.content,
@@ -1373,7 +1373,7 @@ describe('AgentToolSelectService view shaping (gate open)', () => {
     });
     expect(replayed.content.messages).toEqual(resolved.content.messages);
 
-    const encoded = kimiOpenAIProtocol.encode({
+    const encoded = xyCodeOpenAIProtocol.encode({
       model: {
         spec: {
           provider: 'kimi',

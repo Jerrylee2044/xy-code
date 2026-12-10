@@ -4,7 +4,7 @@ import type {
   AppQuestionRequest,
   AppSession,
 } from '../src/api';
-import { createInitialState, isModelTurnErrorNotice, reduceAppEvent, type EventMeta, type KimiClientState } from '../src/api/daemon/eventReducer';
+import { createInitialState, isModelTurnErrorNotice, reduceAppEvent, type EventMeta, type XYCodeClientState } from '../src/api/daemon/eventReducer';
 
 const SID = 's_1';
 
@@ -111,7 +111,7 @@ describe('reduceAppEvent session work state', () => {
 describe('reduceAppEvent sessionDeleted', () => {
   const OTHER = 's_2';
 
-  function stateWithSessions(activeSessionId: string): KimiClientState {
+  function stateWithSessions(activeSessionId: string): XYCodeClientState {
     const row = (id: string): AppSession => ({
       id,
       title: id,
@@ -170,7 +170,7 @@ describe('goalVersionBySession', () => {
 
 
 describe('turn liveness and session recency', () => {
-  function stateWithRow(): KimiClientState {
+  function stateWithRow(): XYCodeClientState {
     const session: AppSession = {
       id: SID,
       title: 'Session',

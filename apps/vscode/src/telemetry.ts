@@ -1,16 +1,16 @@
 import * as vscode from "vscode";
 
 import {
-  createKimiDeviceId,
+  createXYCodeDeviceId,
   XY_CODE_PROVIDER_NAME,
   KIMI_REGION_PROFILES,
 } from "@xy-code/xy-code-oauth";
 import {
-  KimiAuthFacade,
+  XYCodeAuthFacade,
   loadRuntimeConfigSafe,
   resolveConfigPath,
-  resolveKimiHome,
-  type KimiConfig,
+  resolveXYCodeHome,
+  type XYCodeConfig,
 } from "@xy-code/xy-code-sdk";
 import {
   initializeTelemetry,
@@ -30,16 +30,16 @@ export interface ExtensionTelemetryOptions {
 }
 
 export function activateExtensionTelemetry(options: ExtensionTelemetryOptions): vscode.Disposable {
-  const homeDir = resolveKimiHome();
+  const homeDir = resolveXYCodeHome();
   let firstLaunch = false;
-  const deviceId = createKimiDeviceId(homeDir, {
+  const deviceId = createXYCodeDeviceId(homeDir, {
     onFirstLaunch: () => {
       firstLaunch = true;
     },
   });
   const configPath = resolveConfigPath({ homeDir });
   const config = readTelemetryConfig(configPath);
-  const auth = new KimiAuthFacade({ homeDir, configPath });
+  const auth = new XYCodeAuthFacade({ homeDir, configPath });
   const resolveRegion = () => resolveExtensionRegion({ homeDir });
   const resolution = resolveRegion();
 
@@ -74,7 +74,7 @@ export async function deactivateExtensionTelemetry(): Promise<void> {
 
 function readTelemetryConfig(
   configPath: string,
-): Pick<KimiConfig, "telemetry" | "defaultModel"> {
+): Pick<XYCodeConfig, "telemetry" | "defaultModel"> {
   try {
     const { config, fileError } = loadRuntimeConfigSafe(configPath);
     if (fileError !== undefined) return {};

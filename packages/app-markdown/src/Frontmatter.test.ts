@@ -1,12 +1,12 @@
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
 import { describe, expect, it } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import Frontmatter from './Frontmatter.vue';
 
 async function render(source: string, locale = 'en'): Promise<string> {
   const app = createSSRApp({ render: () => h(Frontmatter, { source }) });
-  app.use(createKimiI18n({ locale }));
+  app.use(createXYCodeI18n({ locale }));
   return renderToString(app);
 }
 

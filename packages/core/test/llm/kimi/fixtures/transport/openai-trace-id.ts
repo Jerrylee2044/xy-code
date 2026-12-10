@@ -1,8 +1,8 @@
 import { testModule } from '../../../harness';
-import type { KimiOpenAITransportFixture } from '../types';
+import type { XYCodeOpenAITransportFixture } from '../types';
 
 export default {
-  name: 'as a Kimi OpenAI user, I want trace ids preserved from streaming responses',
+  name: 'as a XYCode OpenAI user, I want trace ids preserved from streaming responses',
   module: testModule(),
   endpoint: { baseUrl: 'https://example.test/v1', apiKey: 'test-key' },
   response: {
@@ -30,4 +30,4 @@ export default {
       },
     },
   },
-} satisfies KimiOpenAITransportFixture;
+} satisfies XYCodeOpenAITransportFixture;

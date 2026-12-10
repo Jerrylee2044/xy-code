@@ -145,10 +145,10 @@ export function registerOAuthRoutes(
     loginCancelRoute.handler as Parameters<RouteHost['delete']>[2],
   );
 
-  let kimiLogoutQueue: Promise<void> = Promise.resolve();
-  const enqueueKimiAuthMutation = <T>(work: () => Promise<T>): Promise<T> => {
-    const run = kimiLogoutQueue.then(work, work);
-    kimiLogoutQueue = run.then(
+  let xyCodeLogoutQueue: Promise<void> = Promise.resolve();
+  const enqueueXYCodeAuthMutation = <T>(work: () => Promise<T>): Promise<T> => {
+    const run = xyCodeLogoutQueue.then(work, work);
+    xyCodeLogoutQueue = run.then(
       () => undefined,
       () => undefined,
     );
@@ -174,7 +174,7 @@ export function registerOAuthRoutes(
         reply.send(okEnvelope(result, req.id));
         return;
       }
-      await enqueueKimiAuthMutation(async () => {
+      await enqueueXYCodeAuthMutation(async () => {
         try {
           const status = remoteControl.status();
           if (status.state === 'on') {
@@ -350,7 +350,7 @@ export function registerOAuthRoutes(
         core.accessor.get(IOAuthService).switchManagedWorkspace(req.body.target, req.body.provider);
       const result =
         provider === XY_CODE_PROVIDER_NAME
-          ? await enqueueKimiAuthMutation(async () => {
+          ? await enqueueXYCodeAuthMutation(async () => {
               const switched = await runSwitch();
               if (
                 switched.kind === 'ok' ||

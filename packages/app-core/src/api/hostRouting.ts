@@ -3,12 +3,12 @@ import type {
   AppHost,
   AppSession,
   AppWorkspace,
-  KimiEventConnection,
-  KimiEventHandlers,
-  KimiWebApi,
+  XYCodeEventConnection,
+  XYCodeEventHandlers,
+  XYCodeWebApi,
   BatchSessionResponse,
 } from './types';
-import type { DaemonKimiWebApi } from './daemon/client';
+import type { DaemonXYCodeWebApi } from './daemon/client';
 
 type Route = 'local' | 'session' | 'sessionSync' | 'localSession' | 'workspace' | 'file' | 'custom';
 
@@ -167,7 +167,7 @@ const ROUTES = {
   getUiPreferences: 'local',
   patchUiPreferences: 'local',
   importUiPreferences: 'local',
-} as const satisfies Record<keyof KimiWebApi, Route>;
+} as const satisfies Record<keyof XYCodeWebApi, Route>;
 
 const IMMEDIATE_CUSTOM: ReadonlySet<string> = new Set([
   'dispose', 'connectEvents', 'createFeedback', 'updateFeedback', 'uploadFeedbackSession',
@@ -176,7 +176,7 @@ const IMMEDIATE_CUSTOM: ReadonlySet<string> = new Set([
 type AnyApi = Record<string, (...args: unknown[]) => unknown>;
 
 interface HostClient {
-  readonly api: DaemonKimiWebApi;
+  readonly api: DaemonXYCodeWebApi;
   record: AppHost;
 }
 
@@ -186,7 +186,7 @@ interface HostTagged {
 }
 
 export interface HostRoutingControls {
-  deviceApi(hostId: string | undefined): KimiWebApi;
+  deviceApi(hostId: string | undefined): XYCodeWebApi;
 }
 
 function isRoutedMethod(method: string): method is keyof typeof ROUTES {
@@ -214,12 +214,12 @@ export class HostRouter implements HostRoutingControls {
   private ready: Promise<void> | undefined;
 
   constructor(
-    private readonly local: DaemonKimiWebApi,
-    private readonly createHostClient: (hostId: string) => DaemonKimiWebApi,
+    private readonly local: DaemonXYCodeWebApi,
+    private readonly createHostClient: (hostId: string) => DaemonXYCodeWebApi,
   ) {}
 
-  createApi(): KimiWebApi & HostRoutingControls {
-    return new Proxy({} as KimiWebApi & HostRoutingControls, {
+  createApi(): XYCodeWebApi & HostRoutingControls {
+    return new Proxy({} as XYCodeWebApi & HostRoutingControls, {
       get: (_target, property) => {
         if (property === 'deviceApi') return this.deviceApi.bind(this);
         if (typeof property !== 'string' || !isRoutedMethod(property)) return undefined;
@@ -228,7 +228,7 @@ export class HostRouter implements HostRoutingControls {
     });
   }
 
-  deviceApi(hostId: string | undefined): KimiWebApi {
+  deviceApi(hostId: string | undefined): XYCodeWebApi {
     return hostId === undefined ? this.local : this.clientFor(hostId);
   }
 
@@ -293,7 +293,7 @@ export class HostRouter implements HostRoutingControls {
     return [...this.hosts.values()].map((host) => host.record);
   }
 
-  private clientFor(hostId: string): DaemonKimiWebApi {
+  private clientFor(hostId: string): DaemonXYCodeWebApi {
     const host = this.hosts.get(hostId);
     if (host === undefined) throw new Error(`SSH host "${hostId}" is not configured`);
     return host.api;
@@ -408,12 +408,12 @@ export class HostRouter implements HostRoutingControls {
     }
   }
 
-  private fanOut(handlers: KimiEventHandlers): KimiEventConnection {
+  private fanOut(handlers: XYCodeEventHandlers): XYCodeEventConnection {
     const local = this.local.connectEvents(handlers);
-    const remote = new Map<string, KimiEventConnection>();
+    const remote = new Map<string, XYCodeEventConnection>();
     const subscriptions = new Map<string, Set<string>>();
     const taskWatches = new Map<string, { sessionId: string; agentId: string; taskId: string }>();
-    const connectionFor = (hostId: string | null | undefined): KimiEventConnection | undefined =>
+    const connectionFor = (hostId: string | null | undefined): XYCodeEventConnection | undefined =>
       hostId === undefined || hostId === null ? local : remote.get(hostId);
     const onOwnerChanged = (sessionId: string, hostId: string | null): void => {
       const connection = connectionFor(hostId);
@@ -452,9 +452,9 @@ export class HostRouter implements HostRoutingControls {
     this.streamSyncs.add(sync);
     this.onSessionHostChanged.add(onOwnerChanged);
     sync();
-    const forSession = (sessionId: string): KimiEventConnection | undefined =>
+    const forSession = (sessionId: string): XYCodeEventConnection | undefined =>
       connectionFor(this.sessionHost.get(sessionId));
-    const requireForSession = (sessionId: string): KimiEventConnection => forSession(sessionId) ?? local;
+    const requireForSession = (sessionId: string): XYCodeEventConnection => forSession(sessionId) ?? local;
     return {
       subscribeConversation: (sessionId, agentId) => {
         let agents = subscriptions.get(sessionId);
@@ -503,7 +503,7 @@ export class HostRouter implements HostRoutingControls {
     };
   }
 
-  private hostHandlers(hostId: string, handlers: KimiEventHandlers): KimiEventHandlers {
+  private hostHandlers(hostId: string, handlers: XYCodeEventHandlers): XYCodeEventHandlers {
     let stale = true;
     return {
       ...handlers,
@@ -530,7 +530,7 @@ export class HostRouter implements HostRoutingControls {
     this.local.dispose();
   }
 
-  protected route_connectEvents(handlers: KimiEventHandlers): KimiEventConnection {
+  protected route_connectEvents(handlers: XYCodeEventHandlers): XYCodeEventConnection {
     const report = (hosts: AppHost[]): void => handlers.onEvent({ type: 'hostsChanged', hosts }, { sessionId: '' });
     this.hostListeners.add(report);
     if (this.reportedHosts !== undefined) report(this.hostList());
@@ -563,13 +563,13 @@ export class HostRouter implements HostRoutingControls {
     return workspaces;
   }
 
-  protected async route_addWorkspace({ hostId, ...rest }: Parameters<KimiWebApi['addWorkspace']>[0]): Promise<AppWorkspace> {
+  protected async route_addWorkspace({ hostId, ...rest }: Parameters<XYCodeWebApi['addWorkspace']>[0]): Promise<AppWorkspace> {
     return this.rememberWorkspace(hostId, await this.deviceApi(hostId).addWorkspace(rest));
   }
 
   protected async route_updateWorkspace(
     id: string,
-    input: Parameters<KimiWebApi['updateWorkspace']>[1],
+    input: Parameters<XYCodeWebApi['updateWorkspace']>[1],
   ): Promise<AppWorkspace> {
     const hostId = this.workspaceHost.get(id);
     return this.rememberWorkspace(hostId, await this.deviceApi(hostId).updateWorkspace(id, input));
@@ -585,27 +585,27 @@ export class HostRouter implements HostRoutingControls {
     this.workspaceHost.delete(id);
   }
 
-  protected async route_createSession(input: Parameters<KimiWebApi['createSession']>[0]): Promise<AppSession> {
+  protected async route_createSession(input: Parameters<XYCodeWebApi['createSession']>[0]): Promise<AppSession> {
     const hostId = input.workspaceId === undefined ? undefined : this.workspaceHost.get(input.workspaceId);
     return this.rememberSessions(hostId, [await this.deviceApi(hostId).createSession(input)])[0]!;
   }
 
-  protected async route_createFeedback(input: Parameters<KimiWebApi['createFeedback']>[0]): ReturnType<KimiWebApi['createFeedback']> {
+  protected async route_createFeedback(input: Parameters<XYCodeWebApi['createFeedback']>[0]): ReturnType<XYCodeWebApi['createFeedback']> {
     const api = input.kind === 'turn' ? this.deviceApi(await this.ownerOf(input.session_id)) : this.local;
     return api.createFeedback(input);
   }
 
-  protected async route_updateFeedback(...[feedbackId, input, sessionId]: Parameters<KimiWebApi['updateFeedback']>): ReturnType<KimiWebApi['updateFeedback']> {
+  protected async route_updateFeedback(...[feedbackId, input, sessionId]: Parameters<XYCodeWebApi['updateFeedback']>): ReturnType<XYCodeWebApi['updateFeedback']> {
     const api = sessionId === undefined ? this.local : this.deviceApi(await this.ownerOf(sessionId));
     return api.updateFeedback(feedbackId, input);
   }
 
-  protected async route_uploadFeedbackSession(...[feedbackId, sessionId, signal, globalFeedback]: Parameters<KimiWebApi['uploadFeedbackSession']>): ReturnType<KimiWebApi['uploadFeedbackSession']> {
+  protected async route_uploadFeedbackSession(...[feedbackId, sessionId, signal, globalFeedback]: Parameters<XYCodeWebApi['uploadFeedbackSession']>): ReturnType<XYCodeWebApi['uploadFeedbackSession']> {
     if (globalFeedback !== undefined) return this.local.uploadFeedbackSession(feedbackId, sessionId, signal, globalFeedback);
     return this.deviceApi(await this.ownerOf(sessionId)).uploadFeedbackSession(feedbackId, sessionId, signal);
   }
 
-  protected async route_uploadFile({ hostId, ...rest }: Parameters<KimiWebApi['uploadFile']>[0]): ReturnType<KimiWebApi['uploadFile']> {
+  protected async route_uploadFile({ hostId, ...rest }: Parameters<XYCodeWebApi['uploadFile']>[0]): ReturnType<XYCodeWebApi['uploadFile']> {
     const file = await this.deviceApi(hostId).uploadFile(rest);
     if (hostId !== undefined) this.fileHost.set(file.id, hostId);
     return file;
@@ -618,17 +618,17 @@ export class HostRouter implements HostRoutingControls {
   }
 
   protected async route_listSessionIds(
-    input?: Parameters<KimiWebApi['listSessionIds']>[0],
-  ): ReturnType<KimiWebApi['listSessionIds']> {
+    input?: Parameters<XYCodeWebApi['listSessionIds']>[0],
+  ): ReturnType<XYCodeWebApi['listSessionIds']> {
     const page = await this.local.listSessionIds(input);
     this.rememberTagged(page.items);
     return page;
   }
 
   protected async route_listSessionGroups(
-    input?: Parameters<KimiWebApi['listSessionGroups']>[0],
-    options?: Parameters<KimiWebApi['listSessionGroups']>[1],
-  ): ReturnType<KimiWebApi['listSessionGroups']> {
+    input?: Parameters<XYCodeWebApi['listSessionGroups']>[0],
+    options?: Parameters<XYCodeWebApi['listSessionGroups']>[1],
+  ): ReturnType<XYCodeWebApi['listSessionGroups']> {
     const page = await this.local.listSessionGroups(input, options);
     for (const group of page.groups) {
       this.rememberTagged(group.sessions.map((session) => ({ id: session.id, host_id: session.hostId })));
@@ -636,7 +636,7 @@ export class HostRouter implements HostRoutingControls {
     return page;
   }
 
-  protected async route_listSessions(input?: Parameters<KimiWebApi['listSessions']>[0]): ReturnType<KimiWebApi['listSessions']> {
+  protected async route_listSessions(input?: Parameters<XYCodeWebApi['listSessions']>[0]): ReturnType<XYCodeWebApi['listSessions']> {
     const hostId = input?.workspaceId === undefined ? undefined : this.workspaceHost.get(input.workspaceId);
     const page = await this.deviceApi(hostId).listSessions(input);
     return { ...page, items: this.rememberSessions(hostId, page.items) };

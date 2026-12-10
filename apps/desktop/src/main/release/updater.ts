@@ -184,7 +184,7 @@ export function startAutoUpdater(deps: StartAutoUpdaterDeps): UpdateController |
     return Promise.all([
       import('@xy-code/xy-code-sdk'),
       import('../app/identity'),
-    ]).then(([{ resolveKimiHome }, { resolveDesktopHostIdentity }]) => resolveDesktopHostIdentity(resolveKimiHome()).deviceId);
+    ]).then(([{ resolveXYCodeHome }, { resolveDesktopHostIdentity }]) => resolveDesktopHostIdentity(resolveXYCodeHome()).deviceId);
   };
   updater.isUserWithinRollout = (info) => {
     if (bypassRollout || info.version === manuallyApprovedVersion) return true;

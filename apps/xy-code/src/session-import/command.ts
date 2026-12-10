@@ -1,5 +1,5 @@
 import { setTelemetryContext, track, withTelemetryContext } from '@xy-code/telemetry';
-import { createKimiHarness, type TelemetryClient } from '@xy-code/xy-code-sdk';
+import { createXYCodeHarness, type TelemetryClient } from '@xy-code/xy-code-sdk';
 import { ProcessTerminal, TuiMainScreen } from '@xy-code/pi-tui';
 import type { Command } from 'commander';
 
@@ -28,14 +28,14 @@ export async function runImportSessionsCommand(): Promise<number> {
     return 1;
   }
   const telemetry: TelemetryClient = { track, withContext: withTelemetryContext, setContext: setTelemetryContext };
-  const harness = createKimiHarness({
+  const harness = createXYCodeHarness({
     homeDir: createCliTelemetryBootstrap().homeDir,
     identity: createXYCodeHostIdentity(),
     clientKind: CLI_CLIENT_KIND,
     telemetry,
   });
   try {
-    const kimiHome = harness.homeDir;
+    const xyCodeHome = harness.homeDir;
     const budget = importBudget(await harness.getConfig().catch(() => ({})));
     const now = Date.now();
     const homes = sourceHomes();
@@ -43,7 +43,7 @@ export async function runImportSessionsCommand(): Promise<number> {
     await new Promise<void>((resolve) => {
       const screen = new ImportSessionsScreenComponent({
         now,
-        scan: () => scanImportableSessions({ kimiHome, ...homes, now }),
+        scan: () => scanImportableSessions({ xyCodeHome, ...homes, now }),
         run: (candidates, hooks) => importSessions(candidates, { harness, ...budget, now, ...hooks }),
         requestRender: () => {
           ui.requestRender();

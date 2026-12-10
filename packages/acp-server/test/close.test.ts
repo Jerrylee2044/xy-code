@@ -14,7 +14,7 @@ import {
   IEnvironmentService,
   ISessionManager,
 } from '@xy-code/agent-core-v2';
-import { removeDirectory, writeKimiConfig } from '@xy-code/testkit/fixtures';
+import { removeDirectory, writeXYCodeConfig } from '@xy-code/testkit/fixtures';
 import { call, createFakeModel, fakeModelConfig, say, type FakeModel } from '@xy-code/testkit/model';
 import { afterEach, describe, expect, it } from 'vitest';
 
@@ -223,7 +223,7 @@ describe('acp-server session/resume after session/close', () => {
     await writeFile(join(project, 'notes.txt'), 'the launch is on Tuesday\n');
     model = createFakeModel();
     await model.listen();
-    await writeKimiConfig(homeDir, fakeModelConfig(model, { type: 'openai' }));
+    await writeXYCodeConfig(homeDir, fakeModelConfig(model, { type: 'openai' }));
     client = await createTestClient({ homeDir });
     await client.send('initialize', { protocolVersion: 1, clientCapabilities: {} });
     return { client, model, project };

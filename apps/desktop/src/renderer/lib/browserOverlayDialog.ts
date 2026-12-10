@@ -13,7 +13,7 @@ interface BrowserOverlayDialogBridge {
 }
 
 function bridgeCandidate(): Partial<BrowserOverlayDialogBridge> | undefined {
-  return (window as { kimiDesktop?: Partial<BrowserOverlayDialogBridge> }).kimiDesktop;
+  return (window as { xyCodeDesktop?: Partial<BrowserOverlayDialogBridge> }).xyCodeDesktop;
 }
 
 function bridge(): BrowserOverlayDialogBridge | null {

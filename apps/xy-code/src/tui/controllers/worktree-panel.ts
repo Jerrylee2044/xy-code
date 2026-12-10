@@ -3,9 +3,9 @@ import { basename, isAbsolute, join, relative } from 'node:path';
 
 import {
   ErrorCodes,
-  isKimiError,
+  isXYCodeError,
   sameDir,
-  type KimiHarness,
+  type XYCodeHarness,
   type WorktreeListing,
 } from '@xy-code/xy-code-sdk/lite';
 import type { Component, Focusable } from '@xy-code/pi-tui';
@@ -40,7 +40,7 @@ import type { WorktreeCreationController } from './worktree-creation';
 import { inspectWorktreeRemoval, removalRiskTelemetry, removeWorktree } from './worktree-removal';
 
 export interface WorktreePanelHost {
-  readonly harness: Pick<KimiHarness, 'listWorktrees' | 'inspectWorktreeRemoval' | 'removeWorktree'>;
+  readonly harness: Pick<XYCodeHarness, 'listWorktrees' | 'inspectWorktreeRemoval' | 'removeWorktree'>;
   readonly state: Pick<TUIState, 'appState' | 'dockContainer' | 'ui'>;
   readonly worktreeCreation: Pick<WorktreeCreationController, 'run' | 'cancel'>;
   readonly session: { readonly id: string } | undefined;
@@ -275,7 +275,7 @@ export class WorktreePanelController {
     try {
       await removeWorktree(this.host.harness, removal, choice, excludeSessionId);
     } catch (error) {
-      const inUse = isKimiError(error) && error.code === ErrorCodes.WORKTREE_IN_USE;
+      const inUse = isXYCodeError(error) && error.code === ErrorCodes.WORKTREE_IN_USE;
       this.host.track('worktree_remove_finished', {
         trigger: 'cli_panel',
         outcome: 'failed',
@@ -518,7 +518,7 @@ function inUseNotice(name: string): string {
 }
 
 function fieldAtFault(error: unknown): WorktreeFormField | undefined {
-  if (!isKimiError(error)) return undefined;
+  if (!isXYCodeError(error)) return undefined;
   if (
     error.code === ErrorCodes.WORKTREE_INVALID_NAME ||
     error.code === ErrorCodes.WORKTREE_ALREADY_EXISTS
@@ -531,6 +531,6 @@ function fieldAtFault(error: unknown): WorktreeFormField | undefined {
 
 function engineMessage(error: unknown): string {
   const message = error instanceof Error ? error.message : String(error);
-  const stderr = isKimiError(error) ? error.details?.['stderr'] : undefined;
+  const stderr = isXYCodeError(error) ? error.details?.['stderr'] : undefined;
   return typeof stderr === 'string' && stderr.trim() !== '' ? `${message}\n${stderr.trim()}` : message;
 }

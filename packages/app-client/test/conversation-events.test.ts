@@ -3,9 +3,9 @@ import type {
   AppAgentState,
   AppEvent,
   AppSession,
-  KimiEventConnection,
-  KimiEventHandlers,
-  KimiWebApi,
+  XYCodeEventConnection,
+  XYCodeEventHandlers,
+  XYCodeWebApi,
   PromptSubmission,
   PromptSubmitResult,
 } from '@xy-code/app-core/api';
@@ -17,8 +17,8 @@ import type {
   UserMessageItem,
 } from '@xy-code/app-core/conversation';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 import { agentState } from './agentFrames';
 import { networkError } from './daemonErrors';
 
@@ -58,20 +58,20 @@ function endedTurn(ordinal: number, extra: Partial<ConversationTurn> = {}): Conv
 }
 
 async function compileClientModules(): Promise<void> {
-  await Promise.all([import('../src/client/useKimiWebClient'), import('../src/stores/warnings')]);
+  await Promise.all([import('../src/client/useXYCodeWebClient'), import('../src/stores/warnings')]);
 }
 
 await compileClientModules();
 
 beforeEach(() => {
-  initClientApi(createFakeKimiWebApi(clientApiMock as never));
-  setKimiClientDeps({ t: (key) => key });
+  initClientApi(createFakeXYCodeWebApi(clientApiMock as never));
+  setXYCodeClientDeps({ t: (key) => key });
 });
 
 afterEach(() => {
   vi.useRealTimers();
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
 });
 
 function session(id: string): AppSession {
@@ -105,10 +105,10 @@ async function boot(opts: { deferPages?: boolean; sessionIds?: string[]; promptP
   vi.stubGlobal('WebSocket', class {});
   vi.resetModules();
   const { initClientApi: initFreshClientApi } = await import('../src/client/api');
-  initFreshClientApi(createFakeKimiWebApi(clientApiMock as never));
+  initFreshClientApi(createFakeXYCodeWebApi(clientApiMock as never));
   const sessions = (opts.sessionIds ?? ['s1']).map(session);
-  let handlers: KimiEventHandlers | undefined;
-  const connection: KimiEventConnection = {
+  let handlers: XYCodeEventHandlers | undefined;
+  const connection: XYCodeEventConnection = {
     subscribeConversation: vi.fn((sid: string, agentId: string) => {
       queueMicrotask(() => {
         if (opts.deferPages !== true) handlers?.onConversation?.(sid, agentId, { type: 'turns', turns: [], has_more: false });
@@ -130,7 +130,7 @@ async function boot(opts: { deferPages?: boolean; sessionIds?: string[]; promptP
   const getSessionWarnings = vi.fn(async () => []);
   const listSkills = vi.fn(async () => []);
   const generateSessionTitle = vi.fn(async () => null);
-  const api: Partial<KimiWebApi> = {
+  const api: Partial<XYCodeWebApi> = {
     getAuth: vi.fn(async () => ({ modelsReady: true, providersCount: 1, managedProvider: null })),
     getHealth: vi.fn(async () => ({ status: 'ok', uptimeSec: 1 })),
     getMeta: vi.fn(async () => ({
@@ -174,7 +174,7 @@ async function boot(opts: { deferPages?: boolean; sessionIds?: string[]; promptP
     predictNextPrompt: vi.fn(async () => null),
     cancelPromptPrediction: vi.fn(async () => true),
     getFileUrl: (fileId: string) => `file:${fileId}`,
-    connectEvents: vi.fn((next: KimiEventHandlers) => {
+    connectEvents: vi.fn((next: XYCodeEventHandlers) => {
       handlers = next;
       return connection;
     }),
@@ -182,9 +182,9 @@ async function boot(opts: { deferPages?: boolean; sessionIds?: string[]; promptP
   for (const key of Object.keys(clientApiMock)) delete clientApiMock[key];
   Object.assign(clientApiMock, api);
 
-  const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
+  const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
   const { warningsStore } = await import('../src/stores/warnings');
-  const client = useKimiWebClient();
+  const client = useXYCodeWebClient();
   await client.load();
   await client.selectSession('s1');
   if (opts.deferPages !== true) await vi.waitFor(() => expect(client.sessionLoading.value).toBe(false));
@@ -236,7 +236,7 @@ describe('conversation events in the client', () => {
   it('opens a live MCP wait only for the foreground client that sent the prompt, never for a snapshot or a greeting alone', async () => {
     const h = await boot();
     const openExternal = vi.fn(async () => {});
-    vi.stubGlobal('window', { kimiDesktop: { openExternal } });
+    vi.stubGlobal('window', { xyCodeDesktop: { openExternal } });
     vi.stubGlobal('document', { visibilityState: 'visible', hasFocus: () => true });
     await h.client.sendPrompt(h.client.createPromptEnvelope({ text: 'hi' }));
     h.startTurn('s1', 0, h.sentPromptId(0), 'hi');

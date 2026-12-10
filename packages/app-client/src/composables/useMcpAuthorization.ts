@@ -140,8 +140,8 @@ type AuthorizationPopup = Window | null | undefined;
 
 function prepareAuthorizationPopup(): AuthorizationPopup {
   const desktop = (window as {
-    kimiDesktop?: { openExternal?: (url: string) => Promise<void> };
-  }).kimiDesktop;
+    xyCodeDesktop?: { openExternal?: (url: string) => Promise<void> };
+  }).xyCodeDesktop;
   if (desktop?.openExternal !== undefined) return undefined;
   try {
     const popup = window.open('about:blank', '_blank');
@@ -162,8 +162,8 @@ async function openFlow(
   let blocked = false;
   try {
     const desktop = (window as {
-      kimiDesktop?: { openExternal?: (url: string) => Promise<void> };
-    }).kimiDesktop;
+      xyCodeDesktop?: { openExternal?: (url: string) => Promise<void> };
+    }).xyCodeDesktop;
     if (desktop?.openExternal !== undefined) {
       popup?.close();
       await desktop.openExternal(flow.authorizationUrl);

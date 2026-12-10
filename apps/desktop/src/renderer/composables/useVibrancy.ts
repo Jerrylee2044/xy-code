@@ -9,7 +9,7 @@ interface VibrancyBridge {
 }
 
 function bridge(): VibrancyBridge | undefined {
-  return (window as { kimiDesktop?: VibrancyBridge }).kimiDesktop;
+  return (window as { xyCodeDesktop?: VibrancyBridge }).xyCodeDesktop;
 }
 
 const enabled = ref(true);

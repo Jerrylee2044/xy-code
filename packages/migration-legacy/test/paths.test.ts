@@ -28,9 +28,9 @@ describe('paths', () => {
     expect(paths.migrationReportFile('/y')).toBe(join('/y', 'migration-report.json'));
   });
 
-  it('sourceSessionsDir / sourceUserHistoryDir / sourceKimiJson', () => {
+  it('sourceSessionsDir / sourceUserHistoryDir / sourceXYCodeJson', () => {
     expect(paths.sourceSessionsDir('/x')).toBe(join('/x', 'sessions'));
     expect(paths.sourceUserHistoryDir('/x')).toBe(join('/x', 'user-history'));
-    expect(paths.sourceKimiJson('/x')).toBe(join('/x', 'kimi.json'));
+    expect(paths.sourceXYCodeJson('/x')).toBe(join('/x', 'kimi.json'));
   });
 });

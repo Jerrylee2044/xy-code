@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createFakeKimiWebApi } from '@xy-code/app-client/testing';
+import { createFakeXYCodeWebApi } from '@xy-code/app-client/testing';
 import { createApp, defineComponent, h, nextTick, type App } from 'vue';
 import { STORAGE_KEYS } from '@xy-code/app-core/lib';
 import { useConfirmDialog } from '@xy-code/app-client/composables';
@@ -22,9 +22,9 @@ afterEach(async () => {
   localStorage.clear();
   const { configStore } = await import('@xy-code/app-client/stores');
   configStore().resetConfig();
-  const { resetClientApi, resetKimiClientDeps } = await import('@xy-code/app-client/client');
+  const { resetClientApi, resetXYCodeClientDeps } = await import('@xy-code/app-client/client');
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
 });
 
 async function flush(): Promise<void> {
@@ -36,13 +36,13 @@ async function flush(): Promise<void> {
 
 describe('SettingsDialog Lab two-tier layout', () => {
   it('renders Beta (context_inspector, prompt_prediction) and Experimental (notify_user, wait_for, session_mentions, sidebar_multi_tab, tower)', async () => {
-    vi.stubGlobal('kimiDesktop', undefined);
+    vi.stubGlobal('xyCodeDesktop', undefined);
     const setConfig = vi.fn().mockResolvedValue({ providers: {} });
     const getMeta = vi.fn().mockResolvedValue(null);
 
     const { IconResolverKey } = await import('@xy-code/app-ui');
-    const { KimiI18nKey } = await import('@xy-code/app-i18n');
-    const { initClientApi, setKimiClientDeps } = await import('@xy-code/app-client/client');
+    const { XYCodeI18nKey } = await import('@xy-code/app-i18n');
+    const { initClientApi, setXYCodeClientDeps } = await import('@xy-code/app-client/client');
     const { useContextInspector, useSidebarTabs } = await import('@xy-code/app-core/composables');
     const { clientPinia, configStore } = await import('@xy-code/app-client/stores');
     const { default: i18n } = await import('../../src/renderer/i18n');
@@ -54,8 +54,8 @@ describe('SettingsDialog Lab two-tier layout', () => {
     useSidebarTabs().setSidebarTabs(false);
     useContextInspector().setContextInspectorEnabled(false);
 
-    initClientApi(createFakeKimiWebApi({ setConfig, getMeta } as never));
-    setKimiClientDeps({
+    initClientApi(createFakeXYCodeWebApi({ setConfig, getMeta } as never));
+    setXYCodeClientDeps({
       t: (key: string) => key,
     });
 
@@ -186,7 +186,7 @@ describe('SettingsDialog Lab two-tier layout', () => {
     });
     app.use(i18n);
     app.use(clientPinia);
-    app.provide(KimiI18nKey, { t: (key: string) => key });
+    app.provide(XYCodeI18nKey, { t: (key: string) => key });
     app.provide(IconResolverKey, () => defineComponent({ render: () => h('svg') }));
     app.mount(host);
     await flush();

@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AppMcpAuthBeginResult } from '@xy-code/app-core/api';
 import { initClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { setXYCodeClientDeps } from '../src/client/deps';
 
 const apiMock = {
   getPluginInfo: vi.fn(),
@@ -14,8 +14,8 @@ const apiMock = {
   resetMcpAuth: vi.fn(),
 };
 
-initClientApi(createFakeKimiWebApi(apiMock as never));
-setKimiClientDeps({ t: (key) => key });
+initClientApi(createFakeXYCodeWebApi(apiMock as never));
+setXYCodeClientDeps({ t: (key) => key });
 
 import {
   __resetMcpAuthorizationForTests,
@@ -606,7 +606,7 @@ describe('useMcpAuthorization', () => {
 
   it('uses the desktop system browser when the bridge is available', async () => {
     const openExternal = vi.fn().mockResolvedValue(undefined);
-    vi.stubGlobal('window', { open, kimiDesktop: { openExternal } });
+    vi.stubGlobal('window', { open, xyCodeDesktop: { openExternal } });
     const auth = useMcpAuthorization();
 
     await auth.authorize(target);

@@ -30,5 +30,5 @@ export function providerDisplayName(
 ): string {
   const displayName = providers?.find((provider) => provider.id === providerId)?.displayName;
   if (displayName !== undefined && displayName !== '') return displayName;
-  return providerId === MANAGED_XY_CODE_PROVIDER_ID ? t('providers.kimiSubscription') : providerId;
+  return providerId === MANAGED_XY_CODE_PROVIDER_ID ? t('providers.xyCodeSubscription') : providerId;
 }

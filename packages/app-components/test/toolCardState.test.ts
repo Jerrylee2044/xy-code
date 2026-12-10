@@ -5,7 +5,7 @@ import { createI18n } from 'vue-i18n';
 import { messages } from '@xy-code/app-i18n';
 import { IconResolverKey } from '@xy-code/app-ui';
 import { HistoryStateKey } from '@xy-code/app-core/contracts';
-import { resetKimiClientDeps, setKimiClientDeps } from '@xy-code/app-client/client';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '@xy-code/app-client/client';
 import { panelApiKey } from '@xy-code/app-client/panel';
 import { ModelDisplayKey, SubagentEffortKey } from '@xy-code/app-client/contracts';
 import type { TaskItem, ToolCall } from '@xy-code/app-core/client/types';
@@ -58,7 +58,7 @@ function mountTool(component: Component, current: ToolCall, locale: 'en' | 'zh' 
     messages: JSON.parse(JSON.stringify(messages)),
     warnHtmlMessage: false,
   });
-  setKimiClientDeps({
+  setXYCodeClientDeps({
     t: (key: string, params?: Record<string, unknown>) =>
       params === undefined ? i18n.global.t(key) : i18n.global.t(key, params),
   } as never);
@@ -93,7 +93,7 @@ afterEach(() => {
   app?.unmount();
   app = null;
   host.remove();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
 });
 
 describe('tool card disclosure state', () => {

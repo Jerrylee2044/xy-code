@@ -7,10 +7,10 @@ vi.mock('@xy-code/app-markdown', async () => {
   return { Markdown: vue.defineComponent({ name: 'Markdown', props: { text: String }, setup: (props) => () => vue.h('div', { class: 'md-stub' }, props.text) }) };
 });
 
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import type { ChatTurn, ToolCall } from '@xy-code/app-core/client/types';
 import { OpenSidebarBrowserUrlKey } from '@xy-code/app-core/contracts';
-import { resetKimiClientDeps, setKimiClientDeps } from '../../app-client/src/client/deps';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../../app-client/src/client/deps';
 import type { ActivityItem } from '../src/chatTurnRendering';
 import ActivityRun from '../src/chat/ActivityRun.vue';
 import BrowserSources from '../src/chat/tool-calls/browser/BrowserSources.vue';
@@ -19,7 +19,7 @@ import { browserToolContexts } from '../src/chat/tool-calls/browserToolPresentat
 import { BrowserFaviconSourceKey, BrowserLiveViewKey, type BrowserLiveView } from '../src/chat/tool-calls/browserLive';
 import { BrowserReceiptReaderKey } from '../src/chat/tool-calls/browserReceipts';
 
-const i18n = createKimiI18n({ locale: 'zh' });
+const i18n = createXYCodeI18n({ locale: 'zh' });
 const SEARCH = 'https://notes.example/search?keyword=jeju';
 const POST_A = 'https://notes.example/explore/a';
 const POST_B = 'https://notes.example/explore/b';
@@ -28,10 +28,10 @@ let app: App | null = null;
 let host: HTMLDivElement;
 
 beforeAll(() => {
-  setKimiClientDeps({ t: (key, params) => (params === undefined ? i18n.global.t(key) : i18n.global.t(key, params as never)) });
+  setXYCodeClientDeps({ t: (key, params) => (params === undefined ? i18n.global.t(key) : i18n.global.t(key, params as never)) });
 });
 
-afterAll(() => resetKimiClientDeps());
+afterAll(() => resetXYCodeClientDeps());
 
 beforeEach(() => {
   vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });

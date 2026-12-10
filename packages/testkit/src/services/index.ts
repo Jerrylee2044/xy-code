@@ -1,14 +1,14 @@
 export type { HoldOutcome } from '#/services/hold';
 export {
-  createKimiServices,
+  createXYCodeServices,
   serviceError,
-  startKimiServices,
+  startXYCodeServices,
   type ConfigEndpoint,
   type FeedbackRecord,
   type HoldableEndpoint,
-  type KimiEndpoint,
-  type KimiServices,
-  type KimiServicesOptions,
+  type XYCodeEndpoint,
+  type XYCodeServices,
+  type XYCodeServicesOptions,
   type PluginArchiveOptions,
   type PublishedPluginArchive,
   type ServiceFailure,
@@ -18,7 +18,7 @@ export {
   type SignInState,
   type TitleReply,
   type UploadRecord,
-} from '#/services/kimi-services';
+} from '#/services/xy-code-services';
 export {
   createRemoteControlRelay,
   registrationRejected,

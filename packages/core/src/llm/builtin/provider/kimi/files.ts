@@ -3,7 +3,7 @@ import { errorStatusCode } from '#/llm/protocol/errors';
 import { uploadFilename } from '#/llm/protocol/kit/media';
 import { MediaUploadFailedError, type LlmFiles, type UploadedMedia } from '#/llm/request';
 
-import { kimiOpenAIProtocol } from './protocol';
+import { xyCodeOpenAIProtocol } from './protocol';
 
 const READY_FILE_OBJECT_STATUSES = new Set(['ready', 'ok', 'processed']);
 
@@ -42,8 +42,8 @@ function formatUploadStatusError(
   const rendered = String(value);
   const summary =
     value === 'error'
-      ? `Kimi file upload failed for file "${id}" (${field}=${rendered})`
-      : `Kimi file upload for file "${id}" is not ready (${field}=${rendered})`;
+      ? `XYCode file upload failed for file "${id}" (${field}=${rendered})`
+      : `XYCode file upload for file "${id}" is not ready (${field}=${rendered})`;
   const message = detail === undefined ? summary : `${summary}: ${detail}`;
   return value === 'error' ? new MediaUploadFailedError(message) : new Error(message);
 }
@@ -56,9 +56,9 @@ function failedFileStatus(file: unknown): 'extract_status' | 'status' | undefine
   return undefined;
 }
 
-function parseUploadedKimiFile(uploaded: unknown): UploadedMedia {
+function parseUploadedXYCodeFile(uploaded: unknown): UploadedMedia {
   if (typeof uploaded !== 'object' || uploaded === null) {
-    throw new Error('Kimi file upload returned an invalid response payload');
+    throw new Error('XYCode file upload returned an invalid response payload');
   }
   const record = uploaded as Record<string, unknown>;
   const rawId = record['id'];
@@ -73,7 +73,7 @@ function parseUploadedKimiFile(uploaded: unknown): UploadedMedia {
     );
   }
   if (id === undefined) {
-    throw new Error('Kimi file upload returned an empty file id');
+    throw new Error('XYCode file upload returned an empty file id');
   }
   const extractStatus = record['extract_status'];
   if (extractStatus !== undefined && extractStatus !== null && extractStatus !== 'ready') {
@@ -97,9 +97,9 @@ function parseUploadedKimiFile(uploaded: unknown): UploadedMedia {
   return { url: `ms://${id}`, id };
 }
 
-function createKimiFiles(filesBaseUrl: (baseUrl: string | undefined) => string | undefined): LlmFiles {
+function createXYCodeFiles(filesBaseUrl: (baseUrl: string | undefined) => string | undefined): LlmFiles {
   const clientFor = (endpoint: ResolvedEndpoint) =>
-    kimiOpenAIProtocol.client({ ...endpoint, baseUrl: filesBaseUrl(endpoint.baseUrl) }, undefined);
+    xyCodeOpenAIProtocol.client({ ...endpoint, baseUrl: filesBaseUrl(endpoint.baseUrl) }, undefined);
   return {
     kinds: new Set(['image', 'video']),
     upload: async (file, { endpoint, signal }) => {
@@ -111,7 +111,7 @@ function createKimiFiles(filesBaseUrl: (baseUrl: string | undefined) => string |
         type: file.mimeType,
       });
       const uploaded = await client.files.create({ file: body, purpose: file.kind as never }, { signal });
-      return parseUploadedKimiFile(uploaded);
+      return parseUploadedXYCodeFile(uploaded);
     },
     hasFailed: async (id, { endpoint, signal }) => {
       try {
@@ -125,9 +125,9 @@ function createKimiFiles(filesBaseUrl: (baseUrl: string | undefined) => string |
   };
 }
 
-export const kimiFiles: LlmFiles = createKimiFiles((baseUrl) => baseUrl);
+export const xyCodeFiles: LlmFiles = createXYCodeFiles((baseUrl) => baseUrl);
 
-export const kimiAnthropicFiles: LlmFiles = createKimiFiles((baseUrl) => {
+export const xyCodeAnthropicFiles: LlmFiles = createXYCodeFiles((baseUrl) => {
   if (baseUrl === undefined) return undefined;
   return /\/v1\/?$/.test(baseUrl) ? baseUrl : `${baseUrl.replace(/\/$/, '')}/v1`;
 });

@@ -3,12 +3,12 @@ import type { Message, UserMessage } from '@xy-code/core/llm/message';
 import type { LoopEmitted, TurnOutcome, TurnTrigger } from '@xy-code/core/loop/index';
 
 import type { IDisposable } from '#/_base/di/lifecycle';
-import type { KimiErrorPayload } from '#/_base/errors/serialize';
+import type { XYCodeErrorPayload } from '#/_base/errors/serialize';
 import { isUserPromptSubmitHookPart } from '#/agent/contextMemory/hookParts';
 import { USER_PROMPT_ORIGIN, type PromptOrigin } from '#/agent/contextMemory/types';
 import { AgentEvent2 } from '#/app/event/event2';
 import type { IEventBus } from '#/app/event/eventBus';
-import { ErrorCodes, Error2, toKimiErrorPayload } from '#/errors';
+import { ErrorCodes, Error2, toXYCodeErrorPayload } from '#/errors';
 
 import { turnPromptText, type TurnEndReason } from './turnEvents';
 import type { TurnEndedPayload } from './turnOps';
@@ -46,7 +46,7 @@ export interface CoreTurnStart {
 
 export interface CoreTurnEndResult {
   readonly reason: TurnEndReason;
-  readonly error?: KimiErrorPayload;
+  readonly error?: XYCodeErrorPayload;
 }
 
 export interface CoreTurnLifecycleHandlers {
@@ -145,11 +145,11 @@ export function turnOutcomeResult(outcome: TurnOutcome): CoreTurnEndResult {
     case 'aborted':
       return { reason: 'cancelled' };
     case 'failed':
-      return { reason: 'failed', error: toKimiErrorPayload(outcome.error ?? new Error('Turn failed')) };
+      return { reason: 'failed', error: toXYCodeErrorPayload(outcome.error ?? new Error('Turn failed')) };
     case 'blocked':
       return {
         reason: 'failed',
-        error: toKimiErrorPayload(
+        error: toXYCodeErrorPayload(
           new Error2(ErrorCodes.INTERNAL, outcome.cause.message ?? outcome.cause.reason),
         ),
       };

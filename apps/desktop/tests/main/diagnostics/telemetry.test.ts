@@ -9,7 +9,7 @@ const {
   logMock,
   systemMetricsMock,
   nativeThemeMock,
-  resolveKimiHomeMock,
+  resolveXYCodeHomeMock,
   shouldReportFirstLaunchMock,
   markFirstLaunchReportedMock,
 } = vi.hoisted(() => ({
@@ -17,13 +17,13 @@ const {
   logMock: { info: vi.fn(), error: vi.fn() },
   systemMetricsMock: { start: vi.fn(), stop: vi.fn() },
   nativeThemeMock: { shouldUseDarkColors: false },
-  resolveKimiHomeMock: vi.fn((): string => '/tmp/kimi-telemetry-test'),
+  resolveXYCodeHomeMock: vi.fn((): string => '/tmp/kimi-telemetry-test'),
   shouldReportFirstLaunchMock: vi.fn((): boolean => false),
   markFirstLaunchReportedMock: vi.fn(),
 }));
 
 vi.mock('electron', () => ({ nativeTheme: nativeThemeMock }));
-vi.mock('@xy-code/xy-code-sdk', () => ({ resolveKimiHome: resolveKimiHomeMock }));
+vi.mock('@xy-code/xy-code-sdk', () => ({ resolveXYCodeHome: resolveXYCodeHomeMock }));
 vi.mock('@xy-code/agent-core-v2', () => ({
   createCloudAppender: createCloudAppenderMock,
   IConfigService: 'IConfigService',
@@ -286,7 +286,7 @@ describe('super properties injection', () => {
     setRuntimeLocale(undefined);
     resetDaysSinceInstallCacheForTests();
     homeDir = await mkdtemp(join(tmpdir(), 'kimi-telemetry-'));
-    resolveKimiHomeMock.mockReturnValue(homeDir);
+    resolveXYCodeHomeMock.mockReturnValue(homeDir);
   });
 
   afterEach(() => {

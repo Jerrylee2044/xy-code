@@ -85,7 +85,7 @@ const CATALOG = {
   'k2-cheap': {
     provider: 'managed:xy-code',
     model: 'kimi-k2-cheap',
-    displayName: 'Kimi K2 Cheap',
+    displayName: 'XYCode K2 Cheap',
   },
 } as never;
 
@@ -255,7 +255,7 @@ describe('TasksBrowserApp — full-screen rendering', () => {
     const lines = app.render(120).map(strip);
     const rowIndex = lines.findIndex((line) => line.includes('agent-aaaaaaaa'));
     expect(rowIndex).toBeGreaterThanOrEqual(0);
-    expect(lines[rowIndex + 1]).toContain('Kimi K2 Cheap');
+    expect(lines[rowIndex + 1]).toContain('XYCode K2 Cheap');
     expect(lines[rowIndex + 2]).toContain('bash-bbbbbbbb');
   });
 
@@ -297,7 +297,7 @@ describe('TasksBrowserApp — full-screen rendering', () => {
         .join('\n'),
     );
     expect(out).toContain('Model:');
-    expect(out).toContain('Kimi K2 Cheap');
+    expect(out).toContain('XYCode K2 Cheap');
   });
 
   it('keeps agent tasks without a model on a single line', () => {
@@ -340,7 +340,7 @@ describe('TasksBrowserApp — full-screen rendering', () => {
     expect(lines.length).toBe(12);
     const rowIndex = lines.findIndex((line) => line.includes('agent-00000011'));
     expect(rowIndex).toBeGreaterThanOrEqual(0);
-    expect(lines[rowIndex + 1]).toContain('Kimi K2 Cheap');
+    expect(lines[rowIndex + 1]).toContain('XYCode K2 Cheap');
   });
 
   it('renders tail output in the Preview Output pane', () => {

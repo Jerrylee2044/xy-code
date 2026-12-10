@@ -1,10 +1,10 @@
-import { createKimiUserAgent, type KimiHostIdentity } from '@xy-code/xy-code-oauth';
+import { createXYCodeUserAgent as buildXYCodeUserAgent, type XYCodeHostIdentity } from '@xy-code/xy-code-oauth';
 
 import { CLI_MSH_PLATFORM, CLI_USER_AGENT_PRODUCT } from '#/constant/app';
 
 import { getVersion } from './version';
 
-export function createXYCodeHostIdentity(version = getVersion()): KimiHostIdentity {
+export function createXYCodeHostIdentity(version = getVersion()): XYCodeHostIdentity {
   return {
     productName: CLI_USER_AGENT_PRODUCT,
     version,
@@ -13,5 +13,5 @@ export function createXYCodeHostIdentity(version = getVersion()): KimiHostIdenti
 }
 
 export function createXYCodeUserAgent(version = getVersion()): string {
-  return createKimiUserAgent(createXYCodeHostIdentity(version));
+  return buildXYCodeUserAgent(createXYCodeHostIdentity(version));
 }

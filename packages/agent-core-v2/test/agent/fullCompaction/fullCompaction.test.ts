@@ -3405,7 +3405,7 @@ describe('FullCompaction', () => {
       provider: CATALOGUED_PROVIDER,
       modelCapabilities: CATALOGUED_MODEL_CAPABILITIES,
     });
-    const models = (ctx as unknown as MutableKimiConfig).kimiConfig.models;
+    const models = (ctx as unknown as MutableXYCodeConfig).xyCodeConfig.models;
     models![CATALOGUED_PROVIDER.model] = {
       ...models![CATALOGUED_PROVIDER.model]!,
       maxOutputSize: 64_000,
@@ -3980,8 +3980,8 @@ function oauthTestAgentOptions(
   };
 }
 
-type MutableKimiConfig = {
-  kimiConfig: {
+type MutableXYCodeConfig = {
+  xyCodeConfig: {
     models?: Record<string, { maxOutputSize?: number }>;
   };
 };
@@ -4484,7 +4484,7 @@ describe('FullCompaction request window', () => {
       provider: CATALOGUED_PROVIDER,
       modelCapabilities: CATALOGUED_MODEL_CAPABILITIES,
     });
-    const models = (ctx as unknown as MutableKimiConfig).kimiConfig.models;
+    const models = (ctx as unknown as MutableXYCodeConfig).xyCodeConfig.models;
     models![CATALOGUED_PROVIDER.model] = {
       ...models![CATALOGUED_PROVIDER.model]!,
       maxOutputSize: 64_000,
@@ -4522,7 +4522,7 @@ describe('FullCompaction request window', () => {
         maxContextSize: 1_000_000,
       },
     });
-    const models = (ctx as unknown as MutableKimiConfig).kimiConfig.models;
+    const models = (ctx as unknown as MutableXYCodeConfig).xyCodeConfig.models;
     models![CATALOGUED_PROVIDER.model] = {
       ...models![CATALOGUED_PROVIDER.model]!,
       maxOutputSize: 64_000,
@@ -4721,8 +4721,8 @@ describe('FullCompaction prompt-cache prefix', () => {
         await ctx.rpc.beginCompaction({});
         await completed;
       } else {
-        ctx.kimiConfig = {
-          ...ctx.kimiConfig,
+        ctx.xyCodeConfig = {
+          ...ctx.xyCodeConfig,
           loopControl: {
             reservedContextSize:
               CATALOGUED_MODEL_CAPABILITIES.maxContextSize - AUTO_COMPACTION_HEADROOM,

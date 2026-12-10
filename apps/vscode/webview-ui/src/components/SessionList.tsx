@@ -15,7 +15,7 @@ interface SessionListProps {
   onClose: () => void;
 }
 
-const KIMI_SESSIONS_KEY = ["kimiSessions"] as const;
+const KIMI_SESSIONS_KEY = ["xyCodeSessions"] as const;
 const NO_SESSIONS: SessionInfo[] = [];
 
 function formatRelativeDate(timestamp: number): string {
@@ -90,9 +90,9 @@ export function SessionList({ onClose }: SessionListProps) {
   const [pendingSession, setPendingSession] = useState<SessionInfo | null>(null);
 
   const queryClient = useQueryClient();
-  const { data: kimiSessions = NO_SESSIONS, isPending: loading } = useQuery({
+  const { data: xyCodeSessions = NO_SESSIONS, isPending: loading } = useQuery({
     queryKey: KIMI_SESSIONS_KEY,
-    queryFn: () => bridge.getAllKimiSessions(),
+    queryFn: () => bridge.getAllXYCodeSessions(),
   });
 
   const getWorkDirLabel = (sessionWorkDir: string): string | null => {
@@ -109,10 +109,10 @@ export function SessionList({ onClose }: SessionListProps) {
   };
 
   const filteredSessions = useMemo(() => {
-    if (!searchQuery.trim()) return kimiSessions;
+    if (!searchQuery.trim()) return xyCodeSessions;
     const q = searchQuery.toLowerCase();
-    return kimiSessions.filter((s) => s.brief.toLowerCase().includes(q));
-  }, [kimiSessions, searchQuery]);
+    return xyCodeSessions.filter((s) => s.brief.toLowerCase().includes(q));
+  }, [xyCodeSessions, searchQuery]);
 
   const handleSelect = async (session: SessionInfo) => {
     console.log("[SessionList] Loading session:", session.id);

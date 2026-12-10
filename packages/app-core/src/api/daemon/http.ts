@@ -903,10 +903,10 @@ export class DaemonHttpClient {
     }
     const identity = this.opts.identity;
     if (identity !== undefined) {
-      headers['X-Kimi-Client-Id'] = identity.clientId;
-      headers['X-Kimi-Client-Name'] = identity.clientName;
-      headers['X-Kimi-Client-Version'] = identity.clientVersion;
-      headers['X-Kimi-Client-Ui-Mode'] = identity.clientUiMode;
+      headers['X-XYCode-Client-Id'] = identity.clientId;
+      headers['X-XYCode-Client-Name'] = identity.clientName;
+      headers['X-XYCode-Client-Version'] = identity.clientVersion;
+      headers['X-XYCode-Client-Ui-Mode'] = identity.clientUiMode;
     }
   }
 

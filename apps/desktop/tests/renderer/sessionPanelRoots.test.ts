@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { computed, createApp, h, nextTick, ref, type App } from 'vue';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { useSidebarTabs } from '@xy-code/app-core/composables';
 import type { AppSession, AppWorkspace } from '@xy-code/app-core/api';
 import type { ConversationStatus } from '@xy-code/app-core/client/types';
@@ -10,7 +10,7 @@ import { panelApiKey } from '@xy-code/app-client/panel';
 import { ModelDisplayKey, noopProductTracker, setProductTracker, SubagentEffortKey } from '@xy-code/app-client/contracts';
 import { filesStore, sessionsStore, workspacesStore } from '@xy-code/app-client/stores';
 import { initClientApi, resetClientApi } from '../../../../packages/app-client/src/client/api';
-import { createFakeKimiWebApi } from '../../../../packages/app-client/src/testing/fakeKimiWebApi';
+import { createFakeXYCodeWebApi } from '../../../../packages/app-client/src/testing/fakeXYCodeWebApi';
 import ChatHeader from '../../src/renderer/components/chat/ChatHeader.vue';
 import ConversationPane from '../../src/renderer/components/chat/ConversationPane.vue';
 import { panelTabProps, type PanelAdapterCtx } from '../../src/renderer/components/panel/panelAdapters';
@@ -23,7 +23,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock('@xy-code/app-client/client', () => ({
   sessionObservationOptions: () => ({}),
   turnFileChangesFetcher: () => async () => [],
-  useKimiWebClient: () => mocks.client,
+  useXYCodeWebClient: () => mocks.client,
 }));
 vi.mock('../../src/renderer/lib/browserOverlayMenu', () => ({
   registerBrowserOverlayMenu: () => ({ available: false, open: ref(false), close() {}, refresh() {}, toggle() {} }),
@@ -36,7 +36,7 @@ vi.mock('@xy-code/app-components', async (importOriginal) => ({
   ChatPane: { render: () => null },
   Composer: { render: () => null },
   ConversationToc: { render: () => null },
-  KimiMascotPeek: { render: () => null },
+  XYCodeMascotPeek: { render: () => null },
   OpenInMenu: {
     props: ['workDir'],
     render(this: { workDir: string }) {
@@ -109,7 +109,7 @@ function mountHeader(): void {
     visibleWorkspace: computed(() => workspacesStore().visibleWorkspace),
   };
   app = createApp({ render: () => h(ChatHeader) });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.provide(panelApiKey, undefined);
   app.mount(host);
 }
@@ -153,7 +153,7 @@ function mountEmptyConversation(): void {
     forkFromTurn: vi.fn(),
   };
   app = createApp({ render: () => h(ConversationPane, { status: status.value, supportsReplyFeedback: false }) });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.provide(panelApiKey, undefined);
   app.provide(ModelDisplayKey, (alias: string | undefined) => alias);
   app.provide(SubagentEffortKey, () => undefined);
@@ -249,7 +249,7 @@ beforeAll(() => {
 beforeEach(() => {
   vi.stubGlobal('WebSocket', undefined);
   vi.stubGlobal('ResizeObserver', class { observe(): void {} unobserve(): void {} disconnect(): void {} });
-  initClientApi(createFakeKimiWebApi());
+  initClientApi(createFakeXYCodeWebApi());
   setProductTracker(noopProductTracker);
   mocks.terminalToggle = vi.fn();
   host = document.createElement('div');

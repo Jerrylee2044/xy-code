@@ -509,8 +509,8 @@ describe('inline math matching', () => {
   });
 
   it('ignores dollars in template literals split open by inner backticks', () => {
-    expect(extractMath('`kimiCdnContentUrl(\\`${BINARY_CDN_PATH}/${asset}\\`)`')).toEqual([]);
-    expect(extractMath('`kimiCdnContentUrl(`${BINARY_CDN_PATH}/${asset}`)`')).toEqual([]);
+    expect(extractMath('`xyCodeCdnContentUrl(\\`${BINARY_CDN_PATH}/${asset}\\`)`')).toEqual([]);
+    expect(extractMath('`xyCodeCdnContentUrl(`${BINARY_CDN_PATH}/${asset}`)`')).toEqual([]);
     expect(extractMath('`fn(`${A}/${B}`)`')).toEqual([]);
     expect(extractMath('用 `\\`${foo}/${bar}\\`` 拼路径')).toEqual([]);
     expect(extractMath('`\\`${foo}/${bar}\\``，然后 $x$')).toEqual(['x']);

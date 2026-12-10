@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { kimiFiles } from '#/llm/builtin/provider/kimi/files';
+import { xyCodeFiles } from '#/llm/builtin/provider/kimi/files';
 import { MediaUploadFailedError } from '#/llm/request';
 
-describe('Kimi file uploads', () => {
-  it('as a Kimi user, I want failed or incomplete file extraction rejected and ready file references returned', async () => {
+describe('XYCode file uploads', () => {
+  it('as a XYCode user, I want failed or incomplete file extraction rejected and ready file references returned', async () => {
     const failures = [
       {
         body: {
@@ -44,7 +44,7 @@ describe('Kimi file uploads', () => {
       return responses.shift()!;
     };
     const upload = () =>
-      kimiFiles.upload(
+      xyCodeFiles.upload(
         { data: new Uint8Array([1]), kind: 'image', mimeType: 'image/png' },
         {
           endpoint: { baseUrl: 'https://example.test/v1', fetch: mockFetch },
@@ -70,7 +70,7 @@ describe('Kimi file uploads', () => {
       return responses.shift()!;
     };
     const upload = () =>
-      kimiFiles.upload(
+      xyCodeFiles.upload(
         { data: new Uint8Array([1]), kind: 'image', mimeType: 'image/png' },
         {
           endpoint: { baseUrl: 'https://example.test/v1', fetch: mockFetch },
@@ -114,8 +114,8 @@ describe('Kimi file uploads', () => {
       }
       return Response.json({ id, status: 'ready' });
     };
-    const hasFailed = kimiFiles.hasFailed;
-    if (hasFailed === undefined) throw new Error('kimiFiles.hasFailed is not implemented');
+    const hasFailed = xyCodeFiles.hasFailed;
+    if (hasFailed === undefined) throw new Error('xyCodeFiles.hasFailed is not implemented');
     const ctx = {
       endpoint: { baseUrl: 'https://example.test/v1', fetch: mockFetch },
       signal: new AbortController().signal,

@@ -27,7 +27,7 @@ import {
   ToolCallStarted,
   ToolResultEvent,
 } from '@xy-code/agent-core-v2/agent/toolExecutor/toolExecutorEvents';
-import { startKimiServices, type KimiServices } from '@xy-code/testkit/services';
+import { startXYCodeServices, type XYCodeServices } from '@xy-code/testkit/services';
 import { removeDirectory } from '@xy-code/testkit/fixtures';
 import type { SessionRatingResult } from '../src/protocol/rest-session-rating';
 import { pino } from 'pino';
@@ -283,7 +283,7 @@ describe('session rating lifecycle', () => {
   let server: RunningServer;
   let home: string;
   let client: RatingClient;
-  let cloud: KimiServices;
+  let cloud: XYCodeServices;
   const records: TelemetryAppenderRecord[] = [];
 
   const MANAGED_MODEL_CONFIG = [
@@ -342,7 +342,7 @@ describe('session rating lifecycle', () => {
 
   beforeAll(async () => {
     home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-rating-'));
-    cloud = await startKimiServices();
+    cloud = await startXYCodeServices();
     cloud.clientConfig('survey_popup', OPEN_RIGHT_AWAY_SURVEY_POPUP);
     await writeFile(join(home, 'config.toml'), MANAGED_MODEL_CONFIG, 'utf8');
     server = await startRatingServer();

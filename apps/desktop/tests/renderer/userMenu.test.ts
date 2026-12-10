@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { computed, createApp, defineComponent, h, nextTick, ref, type App } from 'vue';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { IconResolverKey } from '@xy-code/app-ui';
 import type { SwitchManagedWorkspaceOutcome } from '@xy-code/app-client/stores';
 import { BUSINESS_WORKSPACE_DISABLED_ERROR_CODE } from '@xy-code/app-core/api';
@@ -36,7 +36,7 @@ const mockLogout = vi.fn().mockResolvedValue(undefined);
 
 vi.mock('@xy-code/app-client/client', () => ({
   toast: (...args: unknown[]) => mockToast(...args),
-  useKimiWebClient: () => ({
+  useXYCodeWebClient: () => ({
     managedProviderStatus: mockManagedProviderStatus,
     managedUserInfo: mockManagedUserInfo,
     managedMembership: mockManagedMembership,
@@ -115,7 +115,7 @@ function mountUserMenu(locale: 'zh' | 'en' = 'zh'): { el: HTMLDivElement } {
   app = createApp({
     render: () => h(UserMenu),
   });
-  app.use(createKimiI18n({ locale }));
+  app.use(createXYCodeI18n({ locale }));
   app.provide(IconResolverKey, (name: string) =>
     defineComponent({
       setup: () => () => h('svg', { 'data-icon': name }),

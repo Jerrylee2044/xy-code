@@ -4,7 +4,7 @@ import { homedir, tmpdir } from 'node:os';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 
-import { kimiRegionProfile, resolveKimiRegion, type KimiRegion } from '@xy-code/xy-code-oauth';
+import { xyCodeRegionProfile, resolveXYCodeRegion, type XYCodeRegion } from '@xy-code/xy-code-oauth';
 import { dirname, join } from 'pathe';
 
 import { abortable } from '#/_base/utils/abort';
@@ -72,7 +72,7 @@ export interface EnsureRgPathOptions {
   readonly signal?: AbortSignal | undefined;
   readonly allowCachedFallback?: boolean;
   readonly environment?: Environment | undefined;
-  readonly resolveRegion?: () => KimiRegion | undefined;
+  readonly resolveRegion?: () => XYCodeRegion | undefined;
 }
 
 function rgBinaryName(): string {
@@ -85,9 +85,9 @@ function getShareDir(): string {
   return join(homedir(), '.xy-code');
 }
 
-function rgBaseUrl(resolveRegion: (() => KimiRegion | undefined) | undefined): string {
-  const region = resolveRegion?.() ?? resolveKimiRegion();
-  return `${kimiRegionProfile(region).cdnBase}/rg`;
+function rgBaseUrl(resolveRegion: (() => XYCodeRegion | undefined) | undefined): string {
+  const region = resolveRegion?.() ?? resolveXYCodeRegion();
+  return `${xyCodeRegionProfile(region).cdnBase}/rg`;
 }
 
 function throwIfAborted(signal: AbortSignal | undefined): void {
@@ -219,7 +219,7 @@ async function installRemoteRg(
   environment: Environment,
   binDir: string,
   binPath: string,
-  resolveRegion: (() => KimiRegion | undefined) | undefined,
+  resolveRegion: (() => XYCodeRegion | undefined) | undefined,
 ): Promise<void> {
   const host = environment.host;
   if (host === undefined) {
@@ -283,7 +283,7 @@ const rgDownloads = new Map<string, Promise<RgResolution>>();
 async function downloadRgWithLock(
   probe: RgProbe,
   shareDir: string,
-  resolveRegion: (() => KimiRegion | undefined) | undefined,
+  resolveRegion: (() => XYCodeRegion | undefined) | undefined,
 ): Promise<RgResolution> {
   const existingDownload = rgDownloads.get(shareDir);
   if (existingDownload !== undefined) return existingDownload;
@@ -358,7 +358,7 @@ interface RgArchive {
 
 function rgArchiveForTarget(
   target: string,
-  resolveRegion: (() => KimiRegion | undefined) | undefined,
+  resolveRegion: (() => XYCodeRegion | undefined) | undefined,
 ): RgArchive {
   const isOhos = target === OHOS_RG_TARGET;
   const isWindows = target.includes('windows');
@@ -422,7 +422,7 @@ export async function extractRgFromTarGz(
 
 async function downloadAndInstallRg(
   shareDir: string,
-  resolveRegion: (() => KimiRegion | undefined) | undefined,
+  resolveRegion: (() => XYCodeRegion | undefined) | undefined,
 ): Promise<string> {
   const target = detectTarget();
   if (target === undefined) {
@@ -462,7 +462,7 @@ async function downloadAndInstallRg(
 
 async function downloadRgBinary(
   target: string,
-  resolveRegion: (() => KimiRegion | undefined) | undefined,
+  resolveRegion: (() => XYCodeRegion | undefined) | undefined,
 ): Promise<Uint8Array> {
   const archive = rgArchiveForTarget(target, resolveRegion);
   const tmp = await mkdtemp(join(tmpdir(), 'kimi-rg-'));

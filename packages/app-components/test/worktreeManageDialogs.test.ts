@@ -2,11 +2,11 @@
 import { nextTick } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AppWorktree, AppWorktreeRisk, RemoveWorktreeResult } from '@xy-code/app-core/api';
-import { initClientApi, resetClientApi, resetKimiClientDeps, setKimiClientDeps } from '@xy-code/app-client/client';
+import { initClientApi, resetClientApi, resetXYCodeClientDeps, setXYCodeClientDeps } from '@xy-code/app-client/client';
 import { resetWorktreeManageDialogs, useWorktreeManageDialogs } from '@xy-code/app-client/composables';
 import { worktreesStore } from '@xy-code/app-client/stores';
 import {
-  createFakeKimiWebApi,
+  createFakeXYCodeWebApi,
   appWorktree,
   sessionRef,
   whenRemovalsSettled,
@@ -79,8 +79,8 @@ beforeEach(() => {
     errors: {},
   }));
   api.removeWorktree.mockResolvedValue({ removed: true, branchDeleted: false });
-  initClientApi(createFakeKimiWebApi(api as never));
-  setKimiClientDeps({ t: (key, params) => msg(key, params) });
+  initClientApi(createFakeXYCodeWebApi(api as never));
+  setXYCodeClientDeps({ t: (key, params) => msg(key, params) });
   worktreesStore().reset();
   resetWorktreeManageDialogs();
   render(ManageDialogHost);
@@ -91,7 +91,7 @@ afterEach(() => {
   resetWorktreeManageDialogs();
   worktreesStore().reset();
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
   document.body.innerHTML = '';
 });
 

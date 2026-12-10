@@ -1,6 +1,6 @@
 # 反馈
 
-用户给 XY Code 提交反馈时，只有用户自己勾选「Submit this conversation」（给回复点踩时是「Also submit this conversation」），这段对话才会随反馈上传；不勾选时，反馈只带用户写的文字。这是隐私上的承诺。给某条回复点赞、点踩，评价要落在这条回复所在的回合和回复上，用户撤销评价时要告诉服务撤回。发反馈要先登录 Kimi 账号，场景用 testkit 的 Kimi 服务替身登录、接住反馈和上传。
+用户给 XY Code 提交反馈时，只有用户自己勾选「Submit this conversation」（给回复点踩时是「Also submit this conversation」），这段对话才会随反馈上传；不勾选时，反馈只带用户写的文字。这是隐私上的承诺。给某条回复点赞、点踩，评价要落在这条回复所在的回合和回复上，用户撤销评价时要告诉服务撤回。发反馈要先登录 XYCode 账号，场景用 testkit 的 XYCode 服务替身登录、接住反馈和上传。
 
 三类断言（契约、现状、造景）的含义见 [`tests/e2e/README.md`](../../README.md)。
 
@@ -13,9 +13,9 @@
 
 ## 不在这里
 
-- 旧 Desktop 旅程 `desktop-feedback` 里的其余行为还在那条旧用例里：反馈对话框里的图片、视频附件和 Desktop 独有的「Submit diagnostic logs」，提交失败后 Resubmit、点踩说明提交失败后 Retry、上传失败后 Retry submission，换到新会话后反馈仍指向原来的会话，反馈服务拒绝访问时保留草稿，回合进行中不显示评价按钮。失败类的行为要 Kimi 服务替身能让一次反馈请求失败，旧用例靠拦截请求做到，新 E2E 不许拦截；这些逻辑有单测：`apps/desktop/tests/renderer/useDesktopFeedback.test.ts`、`turnFeedbackPopover.test.ts`、`globalFeedbackDialog.test.ts`。
+- 旧 Desktop 旅程 `desktop-feedback` 里的其余行为还在那条旧用例里：反馈对话框里的图片、视频附件和 Desktop 独有的「Submit diagnostic logs」，提交失败后 Resubmit、点踩说明提交失败后 Retry、上传失败后 Retry submission，换到新会话后反馈仍指向原来的会话，反馈服务拒绝访问时保留草稿，回合进行中不显示评价按钮。失败类的行为要 XYCode 服务替身能让一次反馈请求失败，旧用例靠拦截请求做到，新 E2E 不许拦截；这些逻辑有单测：`apps/desktop/tests/renderer/useDesktopFeedback.test.ts`、`turnFeedbackPopover.test.ts`、`globalFeedbackDialog.test.ts`。
 - 菜单图标颜色、对话框尺寸、勾选框像素这类外观断言不迁。
-- 服务端把反馈和附件转给 Kimi 服务：`packages/kap-server/test/feedback.e2e.test.ts`。
+- 服务端把反馈和附件转给 XYCode 服务：`packages/kap-server/test/feedback.e2e.test.ts`。
 
 ## 红了先看
 

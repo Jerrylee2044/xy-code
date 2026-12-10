@@ -1,7 +1,7 @@
 import { createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
 import { expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { ResolveImageKey } from '@xy-code/app-core/contracts';
 import { setCustomComponents } from 'markstream-vue';
 import Markdown from './Markdown.vue';
@@ -16,7 +16,7 @@ it('registers the kimi-markdown custom components once, not once per mounted ins
   const app = createSSRApp({
     render: () => ['first block', 'second block', 'third block'].map(text => h(Markdown, { text })),
   });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.provide(ResolveImageKey, async (src: string) => src);
   const html = await renderToString(app);
   expect(html).toContain('third block');
@@ -30,7 +30,7 @@ it('renders raw HTML image tags as native elements', async () => {
     '<svg><image href="https://example.com/image.png" /></svg>',
   ]) {
     const app = createSSRApp({ render: () => h(Markdown, { text }) });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.provide(ResolveImageKey, async (src: string) => src);
     const html = await renderToString(app);
     expect(html).toContain('<image');

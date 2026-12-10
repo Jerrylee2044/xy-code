@@ -1,5 +1,5 @@
 import {
-  KimiOAuthToolkit,
+  XYCodeOAuthToolkit,
   type TokenInfo,
   type TokenStorage,
 } from '@xy-code/xy-code-oauth';
@@ -1063,7 +1063,7 @@ describe('managed workspace state sync', () => {
     expect(authFlow.lastBusinessWorkspaceName()).toBe('Gamma Labs');
   });
 
-  it('clears credentials via KimiOAuthToolkit on revocation so auth.status reports hasToken false for re-login', async () => {
+  it('clears credentials via XYCodeOAuthToolkit on revocation so auth.status reports hasToken false for re-login', async () => {
     const tokens = new Map<string, TokenInfo>([
       [
         'xy-code',
@@ -1102,7 +1102,7 @@ describe('managed workspace state sync', () => {
         },
       },
     };
-    const toolkit = new KimiOAuthToolkit({
+    const toolkit = new XYCodeOAuthToolkit({
       homeDir: '/tmp/kimi-auth-flow-revocation-test',
       storage,
       now: () => 100,

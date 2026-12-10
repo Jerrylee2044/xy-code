@@ -6,7 +6,7 @@ import { Transform } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 
 import { type ExportSessionStats, type FeedbackAttachmentUploadEvent, IFileService, ISessionExportService, ITelemetryService, isError2, type Scope } from '@xy-code/agent-core-v2';
-import type { KimiHostIdentity } from '@xy-code/xy-code-oauth';
+import type { XYCodeHostIdentity } from '@xy-code/xy-code-oauth';
 import type { FastifyReply, FastifyRequest, RouteHandlerMethod } from 'fastify';
 
 import { requestLog } from '../lib/requestLog';
@@ -58,7 +58,7 @@ export function registerFeedbackRoutes(
   app: { post: FeedbackRouteRegistration; patch: FeedbackRouteRegistration },
   core: Scope,
   options: {
-    readonly hostIdentity: KimiHostIdentity;
+    readonly hostIdentity: XYCodeHostIdentity;
     readonly conversations: ConversationService;
     readonly hostBridges: HostBridgeManager;
     readonly feedbackProxy?: FeedbackProxyResolver;

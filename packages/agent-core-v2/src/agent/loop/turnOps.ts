@@ -2,7 +2,7 @@
 import { z } from 'zod';
 
 import { isUserCancellation } from '#/_base/utils/abort';
-import type { KimiErrorPayload } from '#/_base/errors/serialize';
+import type { XYCodeErrorPayload } from '#/_base/errors/serialize';
 import {
   ContextAppendLoopEvent,
   ContextApplyCompaction,
@@ -137,7 +137,7 @@ const turnEndedSchema = z.object({
   agentId: z.string(),
   turnId: z.number(),
   reason: z.enum(['completed', 'cancelled', 'failed', 'blocked']),
-  error: z.custom<KimiErrorPayload>().optional(),
+  error: z.custom<XYCodeErrorPayload>().optional(),
   durationMs: z.number().optional(),
   stopReason: z.string().optional(),
   requestId: z.string().optional(),
@@ -150,7 +150,7 @@ export interface TurnEndedPayload {
   readonly agentId: string;
   readonly turnId: number;
   readonly reason: 'completed' | 'cancelled' | 'failed' | 'blocked';
-  readonly error?: KimiErrorPayload;
+  readonly error?: XYCodeErrorPayload;
   readonly durationMs?: number;
   readonly interruptReason?: TurnInterruptReason;
   readonly stopReason?: string;
@@ -248,7 +248,7 @@ export interface TurnEndedEvent {
   readonly time?: number;
   readonly turnId: number;
   readonly reason: TurnEndReason;
-  readonly error?: KimiErrorPayload;
+  readonly error?: XYCodeErrorPayload;
   readonly durationMs?: number;
   readonly interruptReason?: TurnInterruptReason;
   readonly requestId?: string;

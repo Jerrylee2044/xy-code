@@ -19,19 +19,19 @@ import {
 import { hooksFromToml, hooksToToml } from '@xy-code/agent-core-v2/features/externalHooks/hookConfig';
 import { parse as parseToml, stringify as stringifyToml, TomlError } from 'smol-toml';
 
-import { ErrorCodes, KimiError } from '#/errors';
+import { ErrorCodes, XYCodeError } from '#/errors';
 import { atomicWrite } from '#/utils/fs';
 
 import { applyEnvModelConfig, stripEnvModelConfig } from './env-model';
 import {
-  KimiConfigSchema,
+  XYCodeConfigSchema,
   formatConfigValidationError,
   getDefaultConfig,
   type BackgroundConfig,
   type ExperimentalConfig,
   type HookDefConfig,
   type ImageConfig,
-  type KimiConfig,
+  type XYCodeConfig,
   type McpConfig,
   type ModelAlias,
   type MoonshotServiceConfig,
@@ -55,7 +55,7 @@ function camelToSnake(str: string): string {
 const DEFAULT_CONFIG_FILE_TEXT = `# ~/.xy-code/config.toml
 # Environment settings for XY Code.
 # This file starts empty so built-in defaults can apply.
-# Login will populate managed Kimi provider and model entries.
+# Login will populate managed XYCode provider and model entries.
 `;
 
 export async function ensureConfigFile(filePath: string): Promise<void> {
@@ -72,7 +72,7 @@ export async function ensureConfigFile(filePath: string): Promise<void> {
   }
 }
 
-export function readConfigFile(filePath: string): KimiConfig {
+export function readConfigFile(filePath: string): XYCodeConfig {
   if (!existsSync(filePath)) {
     return getDefaultConfig();
   }
@@ -80,19 +80,19 @@ export function readConfigFile(filePath: string): KimiConfig {
   return parseConfigString(text, filePath);
 }
 
-export function readConfigFileForUpdate(filePath: string): KimiConfig {
+export function readConfigFileForUpdate(filePath: string): XYCodeConfig {
   try {
     return readConfigFile(filePath);
   } catch (error) {
-    if (error instanceof KimiError && error.code === ErrorCodes.CONFIG_INVALID) {
+    if (error instanceof XYCodeError && error.code === ErrorCodes.CONFIG_INVALID) {
       throw invalidConfigForUpdateError(filePath, error);
     }
     throw error;
   }
 }
 
-export function invalidConfigForUpdateError(filePath: string, cause: unknown): KimiError {
-  return new KimiError(
+export function invalidConfigForUpdateError(filePath: string, cause: unknown): XYCodeError {
+  return new XYCodeError(
     ErrorCodes.CONFIG_INVALID,
     `Cannot change settings while ${filePath} is invalid — fix it first (run \`kimi doctor\` for details).`,
     { cause },
@@ -102,15 +102,15 @@ export function invalidConfigForUpdateError(filePath: string, cause: unknown): K
 export function loadRuntimeConfig(
   filePath: string,
   env: Readonly<Record<string, string | undefined>> = process.env,
-): KimiConfig {
+): XYCodeConfig {
   return applyEnvModelConfig(readConfigFile(filePath), env);
 }
 
 export interface RuntimeConfigLoadResult {
-  readonly config: KimiConfig;
+  readonly config: XYCodeConfig;
   readonly fileWarnings: readonly string[];
   readonly envWarnings: readonly string[];
-  readonly fileError?: KimiError;
+  readonly fileError?: XYCodeError;
 }
 
 export interface ConfigDiagnostics {
@@ -122,14 +122,14 @@ export function loadRuntimeConfigSafe(
   env: Readonly<Record<string, string | undefined>> = process.env,
 ): RuntimeConfigLoadResult {
   const fileWarnings: string[] = [];
-  let fileError: KimiError | undefined;
+  let fileError: XYCodeError | undefined;
   let config = getDefaultConfig();
 
   let text: string | undefined;
   try {
     text = existsSync(filePath) ? readFileSync(filePath, 'utf-8') : undefined;
   } catch (error) {
-    fileError = new KimiError(
+    fileError = new XYCodeError(
       ErrorCodes.CONFIG_INVALID,
       `Failed to read ${filePath}: ${describeUnknownError(error)}`,
       { cause: error },
@@ -142,7 +142,7 @@ export function loadRuntimeConfigSafe(
     try {
       data = parseToml(text) as Record<string, unknown>;
     } catch (error) {
-      fileError = new KimiError(
+      fileError = new XYCodeError(
         ErrorCodes.CONFIG_INVALID,
         `Invalid TOML in ${filePath}: ${describeUnknownError(error)}`,
         { cause: error },
@@ -155,7 +155,7 @@ export function loadRuntimeConfigSafe(
       transformed['raw'] = raw;
       const salvaged = salvageConfigData(transformed);
       if (salvaged.config === undefined) {
-        fileError = new KimiError(
+        fileError = new XYCodeError(
           ErrorCodes.CONFIG_INVALID,
           `Invalid configuration in ${filePath}: ${formatConfigValidationError(salvaged.error)}`,
           { cause: salvaged.error },
@@ -189,7 +189,7 @@ export function loadRuntimeConfigSafe(
 const ENTRY_KEYED_SECTIONS = new Set(['providers', 'models']);
 
 interface SalvageResult {
-  readonly config: KimiConfig | undefined;
+  readonly config: XYCodeConfig | undefined;
   readonly dropped: readonly string[];
   readonly error?: unknown;
 }
@@ -197,7 +197,7 @@ interface SalvageResult {
 function salvageConfigData(transformed: Record<string, unknown>): SalvageResult {
   const dropped: string[] = [];
   for (;;) {
-    const result = KimiConfigSchema.safeParse(transformed);
+    const result = XYCodeConfigSchema.safeParse(transformed);
     if (result.success) {
       return { config: result.data, dropped };
     }
@@ -240,7 +240,7 @@ function describeTomlSyntaxError(error: unknown): string {
   return firstLine;
 }
 
-export function parseConfigString(tomlText: string, filePath = 'config.toml'): KimiConfig {
+export function parseConfigString(tomlText: string, filePath = 'config.toml'): XYCodeConfig {
   if (tomlText.trim().length === 0) {
     return getDefaultConfig();
   }
@@ -249,7 +249,7 @@ export function parseConfigString(tomlText: string, filePath = 'config.toml'): K
   try {
     data = parseToml(tomlText) as Record<string, unknown>;
   } catch (error) {
-    throw new KimiError(ErrorCodes.CONFIG_INVALID, `Invalid TOML in ${filePath}: ${error instanceof Error ? error.message : String(error)}`, {
+    throw new XYCodeError(ErrorCodes.CONFIG_INVALID, `Invalid TOML in ${filePath}: ${error instanceof Error ? error.message : String(error)}`, {
       cause: error,
     });
   }
@@ -257,15 +257,15 @@ export function parseConfigString(tomlText: string, filePath = 'config.toml'): K
   return parseConfigData(data, filePath);
 }
 
-function parseConfigData(data: Record<string, unknown>, filePath: string): KimiConfig {
+function parseConfigData(data: Record<string, unknown>, filePath: string): XYCodeConfig {
   const raw = cloneRecord(data);
   const transformed = transformTomlData(data);
   transformed['raw'] = raw;
 
   try {
-    return KimiConfigSchema.parse(transformed);
+    return XYCodeConfigSchema.parse(transformed);
   } catch (error) {
-    throw new KimiError(ErrorCodes.CONFIG_INVALID, `Invalid configuration in ${filePath}: ${formatConfigValidationError(error)}`, {
+    throw new XYCodeError(ErrorCodes.CONFIG_INVALID, `Invalid configuration in ${filePath}: ${formatConfigValidationError(error)}`, {
       cause: error,
     });
   }
@@ -359,7 +359,7 @@ function transformModelData(data: Record<string, unknown>): Record<string, unkno
   return out;
 }
 
-export async function writeConfigFile(filePath: string, config: KimiConfig): Promise<void> {
+export async function writeConfigFile(filePath: string, config: XYCodeConfig): Promise<void> {
   const validated = validateConfig(stripEnvModelConfig(config));
   await mkdir(dirname(filePath), { recursive: true, mode: 0o700 });
   const nextData = configToTomlData(validated);
@@ -377,7 +377,7 @@ export async function writeConfigFile(filePath: string, config: KimiConfig): Pro
   try {
     previousData = parseToml(originalText) as Record<string, unknown>;
   } catch (error) {
-    throw new KimiError(ErrorCodes.CONFIG_INVALID, `Invalid TOML in ${filePath}: ${error instanceof Error ? error.message : String(error)}`, {
+    throw new XYCodeError(ErrorCodes.CONFIG_INVALID, `Invalid TOML in ${filePath}: ${error instanceof Error ? error.message : String(error)}`, {
       cause: error,
     });
   }
@@ -392,7 +392,7 @@ export async function writeConfigFile(filePath: string, config: KimiConfig): Pro
   await atomicWrite(filePath, planned ?? `${stringifyToml(nextData)}\n`);
 }
 
-export function configToTomlData(config: KimiConfig): Record<string, unknown> {
+export function configToTomlData(config: XYCodeConfig): Record<string, unknown> {
   const out = cloneRecord(config.raw);
 
   delete out['default_yolo'];
@@ -401,7 +401,7 @@ export function configToTomlData(config: KimiConfig): Record<string, unknown> {
   delete out['default_thinking'];
   delete out['defaultThinking'];
 
-  const scalarFields: (keyof KimiConfig)[] = [
+  const scalarFields: (keyof XYCodeConfig)[] = [
     'defaultProvider',
     'defaultModel',
     'planMode',

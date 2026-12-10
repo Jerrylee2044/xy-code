@@ -16,7 +16,7 @@ import type { Handler } from "./types";
 const SESSION_ID = /^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/;
 
 interface LoadHistoryParams {
-  kimiSessionId: string;
+  xyCodeSessionId: string;
 }
 
 interface DeleteSessionParams {
@@ -29,12 +29,12 @@ interface ForkSessionParams {
 }
 
 export const sessionHandlers: Record<string, Handler<any, any>> = {
-  [Methods.GetKimiSessions]: async (_, ctx): Promise<SessionInfo[]> => {
+  [Methods.GetXYCodeSessions]: async (_, ctx): Promise<SessionInfo[]> => {
     if (!ctx.workDir) return [];
     return (await ctx.harness.listSessions({ workDir: ctx.workDir })).map(toSessionInfo);
   },
 
-  [Methods.GetAllKimiSessions]: async (_, ctx): Promise<SessionInfo[]> => {
+  [Methods.GetAllXYCodeSessions]: async (_, ctx): Promise<SessionInfo[]> => {
     if (!ctx.workspaceRoot) return [];
     return (await ctx.harness.listSessions())
       .filter((session) => isInsideOrEqual(ctx.workspaceRoot!, session.workDir))
@@ -122,9 +122,9 @@ export const sessionHandlers: Record<string, Handler<any, any>> = {
     return { ok: true, workDir: selected };
   },
 
-  [Methods.LoadKimiSessionHistory]: async (params: LoadHistoryParams, ctx) => {
-    if (!ctx.workDir || !isSessionId(params.kimiSessionId)) return [];
-    const runtime = await ctx.resumeSession(params.kimiSessionId);
+  [Methods.LoadXYCodeSessionHistory]: async (params: LoadHistoryParams, ctx) => {
+    if (!ctx.workDir || !isSessionId(params.xyCodeSessionId)) return [];
+    const runtime = await ctx.resumeSession(params.xyCodeSessionId);
     if (!areSameFsPath(runtime.session.workDir, ctx.workDir)) {
       await ctx.closeSession();
       throw new Error("The selected session belongs to a different working directory.");
@@ -172,7 +172,7 @@ export const sessionHandlers: Record<string, Handler<any, any>> = {
     return history;
   },
 
-  [Methods.DeleteKimiSession]: async (params: DeleteSessionParams, ctx): Promise<{ ok: boolean }> => {
+  [Methods.DeleteXYCodeSession]: async (params: DeleteSessionParams, ctx): Promise<{ ok: boolean }> => {
     if (!isSessionId(params.sessionId) || !ctx.workspaceRoot) return { ok: false };
     const summary = (await ctx.harness.listSessions({ sessionId: params.sessionId }))[0];
     if (summary === undefined || !isInsideOrEqual(ctx.workspaceRoot, summary.workDir)) {
@@ -191,7 +191,7 @@ export const sessionHandlers: Record<string, Handler<any, any>> = {
     return { ok: true };
   },
 
-  [Methods.ForkKimiSession]: async (params: ForkSessionParams, ctx) => {
+  [Methods.ForkXYCodeSession]: async (params: ForkSessionParams, ctx) => {
     if (!ctx.workDir || !isSessionId(params.sessionId) || !Number.isInteger(params.turnIndex) || params.turnIndex < 0) {
       return null;
     }

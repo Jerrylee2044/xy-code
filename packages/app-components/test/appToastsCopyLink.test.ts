@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { warningsStore } from '@xy-code/app-client/stores';
 import AppToasts from '../src/AppToasts.vue';
 
@@ -32,7 +32,7 @@ describe('AppToasts copy link', () => {
       copyLink: { label: 'Copy link', copiedLabel: 'Link copied', url },
     }]);
     app = createApp({ render: () => h(AppToasts) });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
 
     const button = await vi.waitFor(() => {

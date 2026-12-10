@@ -31,7 +31,7 @@ vi.mock('@xy-code/app-composer/transcript', async () => {
 vi.mock('@xy-code/app-client/client', async () => {
   const vue = await import('vue');
   return {
-    useKimiWebClient: () => ({
+    useXYCodeWebClient: () => ({
       experimentalFlags: vue.ref({}),
       activeSessionId: vue.ref(null),
       resolveImageUrl: (src: string) => src,
@@ -43,7 +43,7 @@ vi.mock('@xy-code/app-client/client', async () => {
   };
 });
 
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { SessionRatingKey } from '@xy-code/app-client/contracts';
 import type { SessionRatingBinding } from '@xy-code/app-client/contracts';
 import type { ChatTurn } from '@xy-code/app-core/client/types';
@@ -90,7 +90,7 @@ function mount(turns: ChatTurn[], extra: Record<string, unknown> = {}): void {
       return () => h(ChatPane, { turns, sessionId: 's1', ...extra });
     },
   });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.mount(host);
 }
 
@@ -151,7 +151,7 @@ describe('ChatPane session rating placement', () => {
   it('shows the rating after a failed turn that produced no assistant message', async () => {
     mount([userTurn], { turnFailed: true, turnError: { message: 'No response' } });
     await nextTick();
-    expect(host.querySelector('.sr-tailrow .sr-question')?.textContent).toBe('How’s Kimi doing in this session?');
+    expect(host.querySelector('.sr-tailrow .sr-question')?.textContent).toBe('How’s XYCode doing in this session?');
     expect(ratingBinding.shown).toHaveBeenCalledWith('s1', 'a1');
   });
 
@@ -171,7 +171,7 @@ describe('ChatPane session rating placement', () => {
         return () => h(ChatPane, { turns: [userTurn, failedTurn], sessionId: 's1', turnFailed: true });
       },
     });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
     await nextTick();
     const row = host.querySelector('.sr-tailrow .session-rating');

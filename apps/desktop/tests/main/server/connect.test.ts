@@ -54,7 +54,7 @@ vi.mock('node:fs/promises', async (importOriginal) => ({
   stat: mocks.stat,
 }));
 vi.mock('@xy-code/xy-code-sdk', () => ({
-  resolveKimiHome: () => '/tmp/kimi-test',
+  resolveXYCodeHome: () => '/tmp/kimi-test',
 }));
 vi.mock('../../../src/main/server/embedded-server', () => ({
   startDesktopServer: mocks.startDesktopServer,

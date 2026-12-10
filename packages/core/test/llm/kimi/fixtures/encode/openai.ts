@@ -1,7 +1,7 @@
 import { TEST_MODEL, testModule } from '../../../harness';
-import type { KimiOpenAIEncodeFixture } from '../types';
+import type { XYCodeOpenAIEncodeFixture } from '../types';
 
-export const kimiOpenAIEncodeFixtures = [{
+export const xyCodeOpenAIEncodeFixtures = [{
   name: 'kimi-openai-thinking-and-tools',
   module: testModule({
     model: {
@@ -202,4 +202,4 @@ export const kimiOpenAIEncodeFixtures = [{
       prompt_cache_key: 'kimi-cache-1',
     },
   },
-}] satisfies KimiOpenAIEncodeFixture[];
+}] satisfies XYCodeOpenAIEncodeFixture[];

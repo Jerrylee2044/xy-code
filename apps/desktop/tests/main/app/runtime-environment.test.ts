@@ -39,7 +39,7 @@ describe('runtime-environment persistence and process env management', () => {
   let fakeHome = '';
 
   beforeEach(() => {
-    tempDir = mkdtempSync(join(tmpdir(), 'kimi-runtime-env-'));
+    tempDir = mkdtempSync(join(tmpdir(), 'xy-code-runtime-env-'));
     fakeHome = join(tempDir, 'home-bob');
     appMocks.userDataDir = join(tempDir, 'userData');
     appMocks.version = '1.40.0-canary.1';

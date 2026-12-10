@@ -5,10 +5,10 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
-  currentKimiRegion,
-  refreshKimiRegion,
+  currentXYCodeRegion,
+  refreshXYCodeRegion,
   regionForBareLogin,
-  resetKimiRegionCache,
+  resetXYCodeRegionCache,
 } from '#/utils/region';
 
 let home: string;
@@ -19,25 +19,25 @@ beforeEach(() => {
   vi.stubEnv('XY_CODE_OAUTH_HOST', undefined);
   vi.stubEnv('KIMI_OAUTH_HOST', undefined);
   vi.stubEnv('XY_CODE_REGION_MARKER', undefined);
-  resetKimiRegionCache();
+  resetXYCodeRegionCache();
 });
 
 afterEach(() => {
-  resetKimiRegionCache();
+  resetXYCodeRegionCache();
   rmSync(home, { recursive: true, force: true });
 });
 
-describe('currentKimiRegion', () => {
+describe('currentXYCodeRegion', () => {
   it('follows the install-channel marker before the first login', () => {
     writeFileSync(join(home, 'region'), 'global\n');
-    expect(refreshKimiRegion()).toBe('global');
-    expect(currentKimiRegion()).toBe('global');
+    expect(refreshXYCodeRegion()).toBe('global');
+    expect(currentXYCodeRegion()).toBe('global');
   });
 
   it('ignores the marker when XY_CODE_REGION_MARKER=off (embedded server)', () => {
     writeFileSync(join(home, 'region'), 'global\n');
     vi.stubEnv('XY_CODE_REGION_MARKER', 'off');
-    expect(refreshKimiRegion()).toBe('mainland-cn');
+    expect(refreshXYCodeRegion()).toBe('mainland-cn');
   });
 
   it('still honors a persisted global login when the marker is opted out', () => {
@@ -56,7 +56,7 @@ describe('currentKimiRegion', () => {
       ].join('\n'),
     );
     vi.stubEnv('XY_CODE_REGION_MARKER', 'off');
-    expect(refreshKimiRegion()).toBe('global');
+    expect(refreshXYCodeRegion()).toBe('global');
   });
 });
 
@@ -65,7 +65,7 @@ describe('regionForBareLogin', () => {
     writeFileSync(join(home, 'region'), 'mainland-cn\n');
     expect(regionForBareLogin(undefined)).toBe('mainland-cn');
     writeFileSync(join(home, 'region'), 'global\n');
-    resetKimiRegionCache();
+    resetXYCodeRegionCache();
     expect(regionForBareLogin(undefined)).toBe('global');
   });
 

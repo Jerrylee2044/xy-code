@@ -256,7 +256,7 @@ export function logMigrationBlocked(blocked, actionable, pm) {
   emit(renderBox(lines));
 }
 
-export function logForeignKimiInTheWay(foreignPath, pm) {
+export function logForeignXYCodeInTheWay(foreignPath, pm) {
   const reinstallCmd = pmGlobalInstallCommand(pm, '@xy-code/xy-code');
   emit(
     renderBox([

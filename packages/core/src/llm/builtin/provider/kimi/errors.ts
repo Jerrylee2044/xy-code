@@ -26,7 +26,7 @@ function collectErrorCodes(error: object): string[] {
   return codes;
 }
 
-export function classifyKimiQuotaError(error: unknown): LlmRemoteErrorMessage | undefined {
+export function classifyXYCodeQuotaError(error: unknown): LlmRemoteErrorMessage | undefined {
   if (typeof error !== 'object' || error === null) return undefined;
   const status = (error as Record<string, unknown>)['status'];
   if (status !== 429 && status !== undefined) return undefined;

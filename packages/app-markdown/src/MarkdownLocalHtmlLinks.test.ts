@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, type App } from 'vue';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { OpenFileLinkKey, OpenLocalHtmlFileKey, type OpenFileLink } from '@xy-code/app-core/contracts';
 import Markdown from './Markdown.vue';
 
@@ -30,7 +30,7 @@ afterEach(() => {
 
 async function render(text: string, options: { openLocalHtml?: (url: string) => void; openFile?: (target: { path: string }) => void; openFileLink?: OpenFileLink }) {
   app = createApp({ render: () => h(Markdown, { text, openFile: options.openFile }) });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   if (options.openLocalHtml !== undefined) app.provide(OpenLocalHtmlFileKey, () => options.openLocalHtml);
   if (options.openFileLink !== undefined) app.provide(OpenFileLinkKey, options.openFileLink);
   app.mount(host);

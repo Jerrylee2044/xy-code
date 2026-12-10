@@ -27,7 +27,7 @@ let filePath: string;
 
 beforeEach(() => {
   vi.stubEnv('XY_CODE_TUI_FULL_SCREEN', '');
-  dir = join(tmpdir(), `kimi-tui-config-${Date.now()}-${Math.random().toString(36).slice(2)}`);
+  dir = join(tmpdir(), `xy-code-tui-config-${Date.now()}-${Math.random().toString(36).slice(2)}`);
   mkdirSync(dir, { recursive: true });
   filePath = join(dir, 'tui.toml');
 });

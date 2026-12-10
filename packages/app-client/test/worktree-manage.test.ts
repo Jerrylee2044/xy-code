@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import {
   formatWorktreeSize,
   worktreeDeleteRows,
@@ -13,7 +13,7 @@ import {
 } from '../src/lib/worktreeManage';
 
 function translator(locale: 'en' | 'zh') {
-  const i18n = createKimiI18n({ locale });
+  const i18n = createXYCodeI18n({ locale });
   return (key: string, params?: Record<string, unknown>): string =>
     params === undefined ? i18n.global.t(key) : i18n.global.t(key, params);
 }

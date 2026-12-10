@@ -9,7 +9,7 @@ import type { PromptPredictionCancelReason } from '@xy-code/agent-core-v2/featur
 import type { SwarmModeTrigger } from '@xy-code/agent-core-v2/features/swarm/agent/swarm';
 
 import type { AgentContextData } from '#/context';
-import { ErrorCodes, KimiError, makeErrorPayload } from '#/errors';
+import { ErrorCodes, XYCodeError, makeErrorPayload } from '#/errors';
 import type {
   ApprovalHandler,
   Event,
@@ -53,8 +53,8 @@ import type {
   GoalSnapshot,
   GoalToolResult,
   JsonObject,
-  KimiConfig,
-  KimiConfigPatch,
+  XYCodeConfig,
+  XYCodeConfigPatch,
   ListSessionsOptions,
   McpServerInfo,
   McpStartupMetrics,
@@ -232,7 +232,7 @@ export abstract class SDKRpcClientBase {
   abstract reloadSession(input: ReloadSessionRpcInput): Promise<ResumedSessionSummary>;
 
   async moveSession(_input: MoveSessionRpcInput): Promise<ResumedSessionSummary> {
-    throw new KimiError(
+    throw new XYCodeError(
       ErrorCodes.NOT_IMPLEMENTED,
       'Moving a session is not implemented for this engine',
     );
@@ -251,7 +251,7 @@ export abstract class SDKRpcClientBase {
   abstract listWorkspaceSkills(workDir: string): Promise<readonly SkillSummary[]>;
 
   async getWorkspaceAdditionalDirs(_workDir: string): Promise<readonly string[]> {
-    throw new KimiError(
+    throw new XYCodeError(
       ErrorCodes.NOT_IMPLEMENTED,
       'Workspace additional directories are not implemented for this engine',
     );
@@ -268,7 +268,7 @@ export abstract class SDKRpcClientBase {
   ): Promise<void>;
 
   async resolveSessionPlacement(_workDir: string): Promise<SessionPlacement> {
-    throw new KimiError(
+    throw new XYCodeError(
       ErrorCodes.NOT_IMPLEMENTED,
       'Session placement is not implemented for this engine',
     );
@@ -290,7 +290,7 @@ export abstract class SDKRpcClientBase {
     modelAlias?: string,
   ): Promise<FeedbackSubmitResult>;
 
-  abstract getConfig(input?: GetConfigOptions): Promise<KimiConfig>;
+  abstract getConfig(input?: GetConfigOptions): Promise<XYCodeConfig>;
 
   abstract getConfigDiagnostics(): Promise<ConfigDiagnostics>;
 
@@ -304,9 +304,9 @@ export abstract class SDKRpcClientBase {
     return { profile: 'cli', enabled: false, source: 'default', env: MASTER_ENV };
   }
 
-  abstract setConfig(input: KimiConfigPatch): Promise<KimiConfig>;
+  abstract setConfig(input: XYCodeConfigPatch): Promise<XYCodeConfig>;
 
-  abstract removeProvider(providerId: string): Promise<KimiConfig>;
+  abstract removeProvider(providerId: string): Promise<XYCodeConfig>;
 
   abstract importCustomRegistry(
     options: ImportCustomRegistryOptions,
@@ -460,7 +460,7 @@ export abstract class SDKRpcClientBase {
   abstract setTowerMode(input: SetSessionTowerModeRpcInput): Promise<void>;
 
   async getTowerStatus(_input: SessionIdRpcInput): Promise<string> {
-    throw new KimiError(
+    throw new XYCodeError(
       ErrorCodes.NOT_IMPLEMENTED,
       'Tower status is not implemented for this engine',
     );
@@ -502,14 +502,14 @@ export abstract class SDKRpcClientBase {
   abstract getGitPullRequest(workDir: string, input: GitQueryInput): Promise<GitPullRequest | null>;
 
   async resolveWorkLocation(_cwd: string): Promise<WorkLocation> {
-    throw new KimiError(
+    throw new XYCodeError(
       ErrorCodes.NOT_IMPLEMENTED,
       'Worktree operations are not implemented for this engine',
     );
   }
 
   async listWorktrees(_cwd: string): Promise<WorktreeListing> {
-    throw new KimiError(
+    throw new XYCodeError(
       ErrorCodes.NOT_IMPLEMENTED,
       'Worktree operations are not implemented for this engine',
     );
@@ -519,21 +519,21 @@ export abstract class SDKRpcClientBase {
     _input: CreateWorktreeInput,
     _options?: CreateWorktreeOptions,
   ): Promise<CreatedWorktree> {
-    throw new KimiError(
+    throw new XYCodeError(
       ErrorCodes.NOT_IMPLEMENTED,
       'Worktree operations are not implemented for this engine',
     );
   }
 
   async inspectWorktreeRemoval(_input: InspectWorktreeRemovalInput): Promise<WorktreeRemovalCheck> {
-    throw new KimiError(
+    throw new XYCodeError(
       ErrorCodes.NOT_IMPLEMENTED,
       'Worktree operations are not implemented for this engine',
     );
   }
 
   async removeWorktree(_input: RemoveWorktreeInput): Promise<void> {
-    throw new KimiError(
+    throw new XYCodeError(
       ErrorCodes.NOT_IMPLEMENTED,
       'Worktree operations are not implemented for this engine',
     );

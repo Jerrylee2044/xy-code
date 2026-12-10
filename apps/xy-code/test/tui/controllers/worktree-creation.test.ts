@@ -5,7 +5,7 @@ import { stripVTControlCharacters } from 'node:util';
 
 import {
   ErrorCodes,
-  KimiError,
+  XYCodeError,
   type CreatedWorktree,
   type WorktreeCreateEvent,
 } from '@xy-code/xy-code-sdk/lite';
@@ -150,7 +150,7 @@ describe('WorktreeCreationController', () => {
     const { host, controller } = makeHost();
     host.harness.createWorktree.mockImplementation(async (_input: unknown, options: CreateOptions = {}) => {
       emitUntil(options.onEvent, 'check');
-      throw new KimiError(
+      throw new XYCodeError(
         ErrorCodes.WORKTREE_ALREADY_EXISTS,
         `A worktree already exists at ${WORKTREE_PATH}.`,
         { details: { path: WORKTREE_PATH } },
@@ -171,7 +171,7 @@ describe('WorktreeCreationController', () => {
 
   it('hands a refused request to the caller and keeps the TUI running', async () => {
     const { host, controller, text } = makeHost();
-    const refusal = new KimiError(
+    const refusal = new XYCodeError(
       ErrorCodes.WORKTREE_INVALID_NAME,
       'Worktree names cannot contain spaces.',
     );
@@ -280,7 +280,7 @@ describe('WorktreeCreationController', () => {
     host.harness.createWorktree.mockImplementationOnce(
       async (_input: unknown, options: CreateOptions = {}) => {
         emitUntil(options.onEvent, 'add');
-        throw new KimiError(
+        throw new XYCodeError(
           ErrorCodes.WORKTREE_GIT_FAILED,
           'Could not create the worktree.\nfatal: disk full',
           { details: { stderr: 'fatal: disk full\n', exitCode: 128 } },
@@ -309,7 +309,7 @@ describe('WorktreeCreationController', () => {
     const { host, controller, text, choose } = makeHost();
     host.harness.createWorktree.mockImplementation(async (_input: unknown, options: CreateOptions = {}) => {
       emitUntil(options.onEvent, 'all');
-      throw new KimiError(
+      throw new XYCodeError(
         ErrorCodes.WORKTREE_INCLUDE_FAILED,
         'Copying files listed in .worktreeinclude failed: EACCES',
       );
@@ -335,7 +335,7 @@ describe('WorktreeCreationController', () => {
         new Promise<CreatedWorktree>((_resolve, reject) => {
           emitUntil(options.onEvent, 'add');
           options.signal?.addEventListener('abort', () => {
-            reject(new KimiError(ErrorCodes.WORKTREE_CANCELLED, 'Worktree operation cancelled.'));
+            reject(new XYCodeError(ErrorCodes.WORKTREE_CANCELLED, 'Worktree operation cancelled.'));
           });
         }),
     );

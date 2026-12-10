@@ -21,8 +21,8 @@ import { IHostProcessService } from '#/os/interface/hostProcess';
 
 import { ICapabilityService } from './capability';
 import { CapabilityErrors } from './errors';
-import { createKimiCuEntry } from './entries/kimiCu';
-import { createKimiWebbridgeEntry } from './entries/kimiWebbridge';
+import { createXYCodeCuEntry } from './entries/xyCodeCu';
+import { createXYCodeWebbridgeEntry } from './entries/xyCodeWebbridge';
 import type {
   CapabilityEntry,
   CapabilityId,
@@ -72,7 +72,7 @@ export class CapabilityService extends Disposable implements ICapabilityService 
       const ctx = {
         platform: process.platform,
         arch: process.arch,
-        kimiHomeDir: bootstrap.homeDir,
+        xyCodeHomeDir: bootstrap.homeDir,
         userHomeDir: homedir(),
         plugins,
         marketplace,
@@ -80,8 +80,8 @@ export class CapabilityService extends Disposable implements ICapabilityService 
         resolveRegion: () => regions.getRegionAsync(),
       };
       this.entries = new Map<CapabilityId, CapabilityEntry>([
-        ['kimi-cu', createKimiCuEntry(ctx)],
-        ['kimi-webbridge', createKimiWebbridgeEntry(ctx)],
+        ['kimi-cu', createXYCodeCuEntry(ctx)],
+        ['kimi-webbridge', createXYCodeWebbridgeEntry(ctx)],
       ]);
     }
   }

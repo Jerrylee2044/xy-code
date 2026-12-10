@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { DaemonKimiWebApi, type AppSession, type AppSessionRatingOffer, type KimiWebApi } from '@xy-code/app-core/api';
+import { DaemonXYCodeWebApi, type AppSession, type AppSessionRatingOffer, type XYCodeWebApi } from '@xy-code/app-core/api';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 import { approvalsStore } from '../src/stores/approvals';
 import { connectionStore } from '../src/stores/connection';
 import { promptStore } from '../src/stores/prompt';
@@ -12,8 +12,8 @@ import { sessionsStore } from '../src/stores/sessions';
 const SESSION = 'session_a';
 const OFFER: AppSessionRatingOffer = { appearanceId: 'appearance_1', survey: 'session' };
 const OPEN = { phase: 'open', ...OFFER };
-const evaluate = vi.fn<KimiWebApi['evaluateSessionRating']>();
-const report = vi.fn<KimiWebApi['reportSessionRating']>();
+const evaluate = vi.fn<XYCodeWebApi['evaluateSessionRating']>();
+const report = vi.fn<XYCodeWebApi['reportSessionRating']>();
 let blocked = false;
 
 function watching(): boolean {
@@ -40,14 +40,14 @@ beforeEach(() => {
   sessionRatingStore().$reset();
   evaluate.mockReset().mockResolvedValue(OFFER);
   report.mockReset().mockResolvedValue(undefined);
-  const api = new DaemonKimiWebApi({
+  const api = new DaemonXYCodeWebApi({
     origin: 'http://example.test',
     identity: { clientId: 'test', clientName: 'test', clientVersion: '0.0.0', clientUiMode: 'test' },
   });
   vi.spyOn(api, 'evaluateSessionRating').mockImplementation(evaluate);
   vi.spyOn(api, 'reportSessionRating').mockImplementation(report);
-  initClientApi(createFakeKimiWebApi(api as never));
-  setKimiClientDeps({ t: (key) => key });
+  initClientApi(createFakeXYCodeWebApi(api as never));
+  setXYCodeClientDeps({ t: (key) => key });
   promptStore().inFlightBySession = {};
   promptStore().queuedBySession = {};
   approvalsStore().approvalsBySession = {};
@@ -61,7 +61,7 @@ beforeEach(() => {
 afterEach(() => {
   sessionRatingStore().$reset();
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
   vi.restoreAllMocks();
   vi.useRealTimers();
 });

@@ -619,7 +619,7 @@ describe('ConfigService env overlay (live)', () => {
     disposables.dispose();
   });
 
-  it('keeps the Kimi effort force separate from the configured effort', async () => {
+  it('keeps the XYCode effort force separate from the configured effort', async () => {
     const env: Record<string, string> = { KIMI_MODEL_THINKING_EFFORT: 'max' };
     const disposables = new DisposableStore();
     const ix = disposables.add(new TestInstantiationService());
@@ -641,7 +641,7 @@ describe('ConfigService env overlay (live)', () => {
     disposables.dispose();
   });
 
-  it('strips the Kimi effort force before persisting thinking config', async () => {
+  it('strips the XYCode effort force before persisting thinking config', async () => {
     const disposables = new DisposableStore();
     const ix = disposables.add(new TestInstantiationService());
     ix.stub(ILogService, stubLog());

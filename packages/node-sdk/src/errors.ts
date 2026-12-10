@@ -101,9 +101,9 @@ export const ErrorCodes = {
   INTERNAL: 'internal',
 } as const;
 
-export type KimiErrorCode = (typeof ErrorCodes)[keyof typeof ErrorCodes];
+export type XYCodeErrorCode = (typeof ErrorCodes)[keyof typeof ErrorCodes];
 
-export interface KimiErrorInfo {
+export interface XYCodeErrorInfo {
   readonly title: string;
   readonly retryable: boolean;
   readonly public: boolean;
@@ -547,7 +547,7 @@ export const KIMI_ERROR_INFO = {
     title: 'Worktree not found',
     retryable: false,
     public: true,
-    action: 'List the Kimi worktrees of this repository and check the path.',
+    action: 'List the XYCode worktrees of this repository and check the path.',
   },
   'worktree.has_uncommitted': {
     title: 'Worktree has uncommitted changes',
@@ -580,27 +580,27 @@ export const KIMI_ERROR_INFO = {
     public: true,
     action: 'Inspect logs or report the issue with diagnostics.',
   },
-} as const satisfies Record<KimiErrorCode, KimiErrorInfo>;
+} as const satisfies Record<XYCodeErrorCode, XYCodeErrorInfo>;
 
-export function isKimiErrorCode(code: unknown): code is KimiErrorCode {
+export function isXYCodeErrorCode(code: unknown): code is XYCodeErrorCode {
   return typeof code === 'string' && Object.hasOwn(KIMI_ERROR_INFO, code);
 }
 
-export interface KimiErrorOptions {
+export interface XYCodeErrorOptions {
   readonly details?: Record<string, unknown>;
   readonly cause?: unknown;
   readonly retryable?: boolean;
 }
 
-export class KimiError extends Error {
-  readonly code: KimiErrorCode;
+export class XYCodeError extends Error {
+  readonly code: XYCodeErrorCode;
   readonly details?: Record<string, unknown>;
   override readonly cause?: unknown;
   readonly retryable: boolean;
 
-  constructor(code: KimiErrorCode, message: string, options: KimiErrorOptions = {}) {
+  constructor(code: XYCodeErrorCode, message: string, options: XYCodeErrorOptions = {}) {
     super(message);
-    this.name = 'KimiError';
+    this.name = 'XYCodeError';
     this.code = code;
     this.details = options.details;
     this.cause = options.cause;
@@ -608,23 +608,23 @@ export class KimiError extends Error {
   }
 }
 
-export interface KimiErrorPayload {
-  readonly code: KimiErrorCode;
+export interface XYCodeErrorPayload {
+  readonly code: XYCodeErrorCode;
   readonly message: string;
   readonly name?: string;
   readonly details?: Record<string, unknown>;
   readonly retryable: boolean;
 }
 
-export function isKimiError(error: unknown): error is KimiError {
-  return error instanceof KimiError;
+export function isXYCodeError(error: unknown): error is XYCodeError {
+  return error instanceof XYCodeError;
 }
 
 export function makeErrorPayload(
-  code: KimiErrorCode,
+  code: XYCodeErrorCode,
   message: string,
   options?: { readonly details?: Record<string, unknown>; readonly name?: string },
-): KimiErrorPayload {
+): XYCodeErrorPayload {
   return {
     code,
     message,
@@ -634,8 +634,8 @@ export function makeErrorPayload(
   };
 }
 
-export function toKimiErrorPayload(error: unknown): KimiErrorPayload {
-  if (isKimiError(error)) {
+export function toXYCodeErrorPayload(error: unknown): XYCodeErrorPayload {
+  if (isXYCodeError(error)) {
     return {
       code: error.code,
       message: error.message,
@@ -646,7 +646,7 @@ export function toKimiErrorPayload(error: unknown): KimiErrorPayload {
   }
 
   if (error instanceof APIStatusError) {
-    const code: KimiErrorCode =
+    const code: XYCodeErrorCode =
       error instanceof APIProviderQuotaExhaustedError
         ? ErrorCodes.PROVIDER_API_ERROR
         : error instanceof APIProviderRateLimitError || error.statusCode === 429
@@ -717,8 +717,8 @@ export function toKimiErrorPayload(error: unknown): KimiErrorPayload {
   };
 }
 
-export function fromKimiErrorPayload(payload: KimiErrorPayload): KimiError {
-  return new KimiError(payload.code, payload.message, {
+export function fromXYCodeErrorPayload(payload: XYCodeErrorPayload): XYCodeError {
+  return new XYCodeError(payload.code, payload.message, {
     details: payload.details,
     retryable: payload.retryable,
   });

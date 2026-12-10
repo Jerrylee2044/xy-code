@@ -21,7 +21,7 @@ interface JumpListBridge {
 }
 
 function bridge(): JumpListBridge | undefined {
-  return (window as { kimiDesktop?: JumpListBridge }).kimiDesktop;
+  return (window as { xyCodeDesktop?: JumpListBridge }).xyCodeDesktop;
 }
 
 export function jumpListEntriesEqual(

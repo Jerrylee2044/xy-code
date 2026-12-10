@@ -3,11 +3,11 @@ import { nextTick, type Component } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ToastOptions } from '@xy-code/app-ui';
 import type { AppWorkspace, WorkspaceGitBranches } from '@xy-code/app-core/api';
-import { initClientApi, onToast, resetClientApi, resetKimiClientDeps, setKimiClientDeps } from '@xy-code/app-client/client';
+import { initClientApi, onToast, resetClientApi, resetXYCodeClientDeps, setXYCodeClientDeps } from '@xy-code/app-client/client';
 import { registerWorktreeSettingsOpener, useNewSessionEnvironment } from '@xy-code/app-client/composables';
 import { noopProductTracker, setProductTracker } from '@xy-code/app-client/contracts';
 import { workspacesStore, worktreesStore } from '@xy-code/app-client/stores';
-import { createFakeKimiWebApi, memoryStorage } from '@xy-code/app-client/testing';
+import { createFakeXYCodeWebApi, memoryStorage } from '@xy-code/app-client/testing';
 import CreateEnvironmentPicker from '../src/worktree/CreateEnvironmentPicker.vue';
 import CreateSourceBranchPicker from '../src/worktree/CreateSourceBranchPicker.vue';
 import { accessibleName, cleanup, containing, msg, pointerDown, press, render, screen, settle, textOf, typeInto, within, type Rendered } from './helpers/dom';
@@ -85,8 +85,8 @@ beforeEach(() => {
   for (const mock of Object.values(api)) mock.mockReset();
   api.getWorkspaceGitBranches.mockResolvedValue(repo);
   api.listWorktrees.mockResolvedValue({ items: [], totalSizeBytes: 0 });
-  initClientApi(createFakeKimiWebApi(api as never));
-  setKimiClientDeps({ t: (key, params) => msg(key, params ?? {}) });
+  initClientApi(createFakeXYCodeWebApi(api as never));
+  setXYCodeClientDeps({ t: (key, params) => msg(key, params ?? {}) });
   workspacesStore().workspaces = [workspace('ws1'), workspace('ws2'), workspace('remote', { hostId: 'h1' })];
   environment().reset();
   worktreesStore().reset();
@@ -103,7 +103,7 @@ afterEach(() => {
   rendered = null;
   stopToasts?.();
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
   setProductTracker(noopProductTracker);
 });
 

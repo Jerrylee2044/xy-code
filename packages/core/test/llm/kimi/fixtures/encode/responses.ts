@@ -1,7 +1,7 @@
 import { TEST_MODEL, testModule } from '../../../harness';
-import type { KimiResponsesEncodeFixture } from '../types';
+import type { XYCodeResponsesEncodeFixture } from '../types';
 
-export const kimiResponsesEncodeFixtures = [{
+export const xyCodeResponsesEncodeFixtures = [{
   name: 'kimi-responses-remaining-output-cap',
   module: testModule({
     model: {
@@ -23,4 +23,4 @@ export const kimiResponsesEncodeFixtures = [{
       max_output_tokens: 700,
     },
   },
-}] satisfies KimiResponsesEncodeFixture[];
+}] satisfies XYCodeResponsesEncodeFixture[];

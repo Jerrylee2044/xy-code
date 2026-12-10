@@ -2,8 +2,8 @@
 import { computed } from 'vue';
 import { MANAGED_XY_CODE_PROVIDER_ID } from '@xy-code/app-core/api';
 import { matchProviderPreset, matchProviderPresetByBaseUrl } from '@xy-code/app-core/lib';
-import { useKimiWebClient } from '@xy-code/app-client/client';
-import kimiSvg from '@lobehub/icons-static-svg/icons/kimi.svg?raw';
+import { useXYCodeWebClient } from '@xy-code/app-client/client';
+import xyCodeSvg from '@lobehub/icons-static-svg/icons/kimi.svg?raw';
 import zaiSvg from '@lobehub/icons-static-svg/icons/zai.svg?raw';
 import zhipuSvg from '@lobehub/icons-static-svg/icons/zhipu.svg?raw';
 import deepseekSvg from '@lobehub/icons-static-svg/icons/deepseek.svg?raw';
@@ -13,7 +13,7 @@ import qwenSvg from '@lobehub/icons-static-svg/icons/qwen.svg?raw';
 type Brand = 'kimi' | 'zai' | 'zhipu' | 'deepseek' | 'minimax' | 'qwen';
 
 const BRAND_SVGS: Record<Brand, string> = {
-  kimi: kimiSvg,
+  kimi: xyCodeSvg,
   zai: zaiSvg,
   zhipu: zhipuSvg,
   deepseek: deepseekSvg,
@@ -29,7 +29,7 @@ const props = withDefaults(
   { size: 'md' },
 );
 
-const client = useKimiWebClient();
+const client = useXYCodeWebClient();
 
 const provider = computed(() => client.providers.value.find((p) => p.id === props.id));
 

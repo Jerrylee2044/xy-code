@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue';
-import { useKimiI18n } from '@xy-code/app-i18n';
+import { useXYCodeI18n } from '@xy-code/app-i18n';
 
 withDefaults(defineProps<{
   size?: 'xs' | 'sm' | 'md' | 'lg';
@@ -9,7 +9,7 @@ withDefaults(defineProps<{
   size: 'md',
 });
 
-const { t } = useKimiI18n();
+const { t } = useXYCodeI18n();
 
 const boxRef = ref<HTMLElement | null>(null);
 let spin: Animation | undefined;

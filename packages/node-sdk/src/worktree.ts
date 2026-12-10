@@ -3,7 +3,7 @@ export type {
   CreateWorktreeInput,
   CreateWorktreeOptions,
   InspectWorktreeRemovalInput,
-  KimiWorktree,
+  XYCodeWorktree,
   RemoveWorktreeInput,
   WorktreeCreateEvent,
   WorktreeCreateStep,

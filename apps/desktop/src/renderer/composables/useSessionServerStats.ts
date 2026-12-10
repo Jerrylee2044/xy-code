@@ -1,9 +1,9 @@
 import { onMounted, ref, watch } from 'vue';
-import { getClientApi, useKimiWebClient } from '@xy-code/app-client/client';
+import { getClientApi, useXYCodeWebClient } from '@xy-code/app-client/client';
 import type { ConversationStats } from '@xy-code/app-core/conversation';
 
 export function useSessionServerStats(sessionId: () => string | undefined) {
-  const client = useKimiWebClient();
+  const client = useXYCodeWebClient();
   const stats = ref<ConversationStats | null>(null);
 
   async function refresh(): Promise<void> {

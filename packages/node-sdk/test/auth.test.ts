@@ -15,13 +15,13 @@ import {
   XY_CODE_OAUTH_KEY,
   OAuthWorkspaceSwitchError,
   resolveXYCodeOAuthKey,
-  resolveKimiTokenStorageName,
+  resolveXYCodeTokenStorageName,
   type DeviceAuthorization,
 } from '@xy-code/xy-code-oauth';
 import { parse as parseToml } from 'smol-toml';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { KimiAuthFacade, type KimiAuthIdentityChange } from '#/auth';
+import { XYCodeAuthFacade, type XYCodeAuthIdentityChange } from '#/auth';
 import { ensureConfigFile } from '#/config/index';
 import { SDKRpcClientV2 } from '#/sdk-rpc-client-v2';
 import type { TelemetryClient } from '#/telemetry';
@@ -55,19 +55,19 @@ const provisionedLogin = {
   },
 };
 
-describe('KimiAuthFacade identity notifications', () => {
+describe('XYCodeAuthFacade identity notifications', () => {
   let homeDir: string;
   let configPath: string;
-  let onIdentityChanged: ReturnType<typeof vi.fn<(change: KimiAuthIdentityChange) => void>>;
-  let facade: KimiAuthFacade;
+  let onIdentityChanged: ReturnType<typeof vi.fn<(change: XYCodeAuthIdentityChange) => void>>;
+  let facade: XYCodeAuthFacade;
   let toolkit: ToolkitStub;
 
   beforeEach(async () => {
     homeDir = await mkdtemp(join(tmpdir(), 'kimi-auth-facade-'));
     configPath = join(homeDir, 'config.toml');
     await writeFile(configPath, '', 'utf8');
-    onIdentityChanged = vi.fn<(change: KimiAuthIdentityChange) => void>();
-    facade = new KimiAuthFacade({ homeDir, configPath, onIdentityChanged });
+    onIdentityChanged = vi.fn<(change: XYCodeAuthIdentityChange) => void>();
+    facade = new XYCodeAuthFacade({ homeDir, configPath, onIdentityChanged });
     toolkit = Reflect.get(facade, 'toolkit') as ToolkitStub;
   });
 
@@ -190,14 +190,14 @@ describe('KimiAuthFacade identity notifications', () => {
   });
 });
 
-describe('KimiAuthFacade telemetry', () => {
+describe('XYCodeAuthFacade telemetry', () => {
   let homeDir: string;
   let configPath: string;
   let telemetry: {
     track: ReturnType<typeof vi.fn<TelemetryClient['track']>>;
     flush: ReturnType<typeof vi.fn<() => Promise<void>>>;
   };
-  let facade: KimiAuthFacade;
+  let facade: XYCodeAuthFacade;
   let toolkit: ToolkitStub;
 
   beforeEach(async () => {
@@ -208,7 +208,7 @@ describe('KimiAuthFacade telemetry', () => {
       track: vi.fn<TelemetryClient['track']>(),
       flush: vi.fn<() => Promise<void>>().mockResolvedValue(undefined),
     };
-    facade = new KimiAuthFacade({
+    facade = new XYCodeAuthFacade({
       homeDir,
       configPath,
       telemetry,
@@ -407,7 +407,7 @@ describe('KimiAuthFacade telemetry', () => {
   });
 });
 
-describe('KimiAuthFacade inside the harness', () => {
+describe('XYCodeAuthFacade inside the harness', () => {
   let homeDir: string;
   let configPath: string;
 
@@ -439,7 +439,7 @@ describe('KimiAuthFacade inside the harness', () => {
 
   async function seedToken(key: string): Promise<void> {
     await new FileTokenStorage(join(homeDir, 'credentials')).save(
-      resolveKimiTokenStorageName({ providerName: XY_CODE_PROVIDER_NAME, oauthKey: key }),
+      resolveXYCodeTokenStorageName({ providerName: XY_CODE_PROVIDER_NAME, oauthKey: key }),
       {
         accessToken: 'access',
         refreshToken: 'refresh',

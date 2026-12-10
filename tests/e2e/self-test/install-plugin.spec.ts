@@ -11,7 +11,7 @@ const RELEASE_KIT: MarketplacePlugin = {
 selfTest('installPlugin', {
   positive: {
     'installs a marketplace plugin whose skill the next session offers the model': {
-      kimiAccount: true,
+      xyCodeAccount: true,
       run: async ({ product, model, kimi }) => {
         kimi.pluginMarketplace({ plugins: [publishPlugin(kimi, RELEASE_KIT)] });
         model.script(say('The plugin is here.'));
@@ -27,7 +27,7 @@ selfTest('installPlugin', {
   },
   negative: {
     'fails for a plugin the marketplace does not list, and installs nothing': {
-      kimiAccount: true,
+      xyCodeAccount: true,
       run: async ({ product, model, kimi }) => {
         kimi.pluginMarketplace({ plugins: [publishPlugin(kimi, RELEASE_KIT)] });
         model.script(say('Nothing new.'), say('Now the plugin is here.'));
@@ -46,7 +46,7 @@ selfTest('installPlugin', {
       },
     },
     'fails for a plugin that is already installed': {
-      kimiAccount: true,
+      xyCodeAccount: true,
       run: async ({ product, model, kimi }) => {
         kimi.pluginMarketplace({ plugins: [publishPlugin(kimi, RELEASE_KIT)] });
         model.script(say('Installed once.'));

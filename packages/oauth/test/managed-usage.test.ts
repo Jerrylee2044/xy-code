@@ -235,7 +235,7 @@ describe('fetchManagedUsage', () => {
     expect(result).toEqual({
       kind: 'error',
       status: 404,
-      message: 'Usage endpoint not available. Try Kimi For Coding.',
+      message: 'Usage endpoint not available. Try XYCode For Coding.',
     });
   });
 

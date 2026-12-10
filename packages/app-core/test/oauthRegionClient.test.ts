@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { DaemonKimiWebApi } from '../src/api/daemon/client';
+import { DaemonXYCodeWebApi } from '../src/api/daemon/client';
 
 const identity = {
   clientId: 'web_t',
@@ -9,7 +9,7 @@ const identity = {
 };
 
 function makeApi() {
-  return new DaemonKimiWebApi({
+  return new DaemonXYCodeWebApi({
     origin: 'http://test.local',
     identity,
   });
@@ -31,7 +31,7 @@ const pendingLoginStart = {
   expires_at: '2026-08-12T00:10:00Z',
 };
 
-describe('DaemonKimiWebApi.startOAuthLogin region', () => {
+describe('DaemonXYCodeWebApi.startOAuthLogin region', () => {
   it('POSTs an empty body when no region is given', async () => {
     const fetchMock = vi.fn().mockResolvedValue(envelope(pendingLoginStart));
     vi.stubGlobal('fetch', fetchMock);
@@ -60,7 +60,7 @@ describe('DaemonKimiWebApi.startOAuthLogin region', () => {
   });
 });
 
-describe('DaemonKimiWebApi.getOAuthRegion', () => {
+describe('DaemonXYCodeWebApi.getOAuthRegion', () => {
   it('GETs /oauth/region and returns the resolved region', async () => {
     const fetchMock = vi.fn().mockResolvedValue(envelope({ region: 'global' }));
     vi.stubGlobal('fetch', fetchMock);
@@ -94,7 +94,7 @@ describe('DaemonKimiWebApi.getOAuthRegion', () => {
   });
 });
 
-describe('DaemonKimiWebApi.getOAuthRegion timeout', () => {
+describe('DaemonXYCodeWebApi.getOAuthRegion timeout', () => {
   it('degrades to null when the daemon route hangs past the probe bound', async () => {
     vi.useFakeTimers();
     try {

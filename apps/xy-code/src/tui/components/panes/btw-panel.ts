@@ -16,7 +16,7 @@ import {
 import { CHROME_GUTTER, THINKING_PREVIEW_LINES } from '#/tui/constant/rendering';
 import { currentTheme } from '#/tui/theme';
 import type { ColorPalette } from '#/tui/theme/colors';
-import type { KimiMarkdownTheme } from '#/tui/theme/pi-tui-theme';
+import type { XYCodeMarkdownTheme } from '#/tui/theme/pi-tui-theme';
 import type { InlineSkillActivation } from '#/tui/types';
 import { createMarkdownOptions } from '#/tui/utils/markdown-options';
 
@@ -410,7 +410,7 @@ export class BtwPanelComponent extends VStack {
     const answer = turn.answer.trim();
     const thinking = turn.thinking.trim();
     if (answer.length > 0) {
-      const theme: KimiMarkdownTheme =
+      const theme: XYCodeMarkdownTheme =
         turn.phase === 'running'
           ? { ...this.options.markdownTheme, transient: true }
           : this.options.markdownTheme;

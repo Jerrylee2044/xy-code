@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { slashPathOf } from '@xy-code/testkit/fixtures';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { createKimiConfigRpc, loadRuntimeConfigSafe } from '#/index';
+import { createXYCodeConfigRpc, loadRuntimeConfigSafe } from '#/index';
 import {
   configToTomlData,
   parseConfigString,
@@ -30,13 +30,13 @@ async function makeTempDir(): Promise<string> {
 describe('SDK config TOML', () => {
   it('resolves config paths through the config RPC wrapper', async () => {
     const dir = await makeTempDir();
-    const rpc = createKimiConfigRpc();
+    const rpc = createXYCodeConfigRpc();
 
     await expect(rpc.resolveConfigPath({ homeDir: dir })).resolves.toBe(slashPathOf(join(dir, 'config.toml')));
   });
 
   it('returns structured validation issues through the config RPC wrapper', async () => {
-    const rpc = createKimiConfigRpc();
+    const rpc = createXYCodeConfigRpc();
 
     await expect(
       rpc.validateConfigToml({
@@ -92,7 +92,7 @@ max_context_size = "large"
     ].join('\n');
     await writeFile(file, text);
 
-    await expect(createKimiConfigRpc().validateConfigToml({ text })).rejects.toMatchObject({
+    await expect(createXYCodeConfigRpc().validateConfigToml({ text })).rejects.toMatchObject({
       details: { validationIssues: [{ path: ['permission', 'dangerousCommandGuard'] }] },
     });
     const { config, fileWarnings } = loadRuntimeConfigSafe(file, {});
@@ -136,7 +136,7 @@ max_context_size = "large"
     const text = '[loop_control]\nmax_attempts_per_step = -1\n';
     await writeFile(file, text);
 
-    await expect(createKimiConfigRpc().validateConfigToml({ text })).rejects.toMatchObject({
+    await expect(createXYCodeConfigRpc().validateConfigToml({ text })).rejects.toMatchObject({
       details: { validationIssues: [{ path: ['loopControl', 'maxAttemptsPerStep'] }] },
     });
     const { config, fileWarnings } = loadRuntimeConfigSafe(file, {});
@@ -147,7 +147,7 @@ max_context_size = "large"
   });
 
   it('parses a provider api_key_env into camelCase apiKeyEnv', async () => {
-    const rpc = createKimiConfigRpc();
+    const rpc = createXYCodeConfigRpc();
     const text = `
 [providers.acme]
 type = "openai"
@@ -329,7 +329,7 @@ base_url = "https://api.example.test/v1"
       '[secondary_model]',
       'default_model = "acme/old"',
       '',
-      '# example-hook: managed Kimi hook - do not edit',
+      '# example-hook: managed XYCode hook - do not edit',
       '[[hooks]]',
       'event = "Stop"',
       'command = "example-hook run"',
@@ -349,7 +349,7 @@ base_url = "https://api.example.test/v1"
     expect(written).toContain('[secondary_model]\ndefault_model = "acme/old"\n');
     expect(
       written.endsWith(
-        '\n# example-hook: managed Kimi hook - do not edit\n[[hooks]]\nevent = "Stop"\ncommand = "example-hook run"\n[models."acme/new"]\nprovider = "acme"\nmodel = "new"\nmax_context_size = 262144\n',
+        '\n# example-hook: managed XYCode hook - do not edit\n[[hooks]]\nevent = "Stop"\ncommand = "example-hook run"\n[models."acme/new"]\nprovider = "acme"\nmodel = "new"\nmax_context_size = 262144\n',
       ),
     ).toBe(true);
   });

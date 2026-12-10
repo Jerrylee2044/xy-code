@@ -5,7 +5,7 @@ import {
   SESSION_NOT_FOUND_CODE,
   type AppMessage,
   type AppMessageContent,
-  type KimiWebApi,
+  type XYCodeWebApi,
   type ThinkingLevel,
 } from '@xy-code/app-core/api';
 import {
@@ -87,7 +87,7 @@ export interface SideChatOpenResult {
 }
 
 export interface UseSideChatDeps {
-  api: () => KimiWebApi;
+  api: () => XYCodeWebApi;
   conversations: ConversationPool;
   pushOperationFailure: (
     operation: string,
@@ -407,7 +407,7 @@ export function useSideChat(rawState: ExtendedState, deps: UseSideChatDeps) {
         content,
         createdAt: new Date().toISOString(),
         promptId,
-        metadata: { 'kimiWeb.optimisticUserMessage': true, ...(prompt.snapshot === undefined ? {} : { 'kimiWeb.composerSnapshot': prompt.snapshot }) },
+        metadata: { 'xyCodeWeb.optimisticUserMessage': true, ...(prompt.snapshot === undefined ? {} : { 'xyCodeWeb.composerSnapshot': prompt.snapshot }) },
       },
     ]);
     adjustSubmitting(sid, agentId, 1);

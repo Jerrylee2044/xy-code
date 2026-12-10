@@ -5,9 +5,9 @@ import {
   describeManagedOAuthFailure,
   XY_CODE_PLATFORM_ID,
   XY_CODE_PROVIDER_NAME,
-  KimiOAuthToolkit,
+  XYCodeOAuthToolkit,
   xyCodeBaseUrl,
-  kimiRegionLoginHosts,
+  xyCodeRegionLoginHosts,
   OAuthError,
   applyManagedXYCodeConfig,
   clearManagedXYCodeConfig,
@@ -19,8 +19,8 @@ import {
   type AuthManagedUsageResult,
   type BearerTokenProvider,
   type DeviceAuthorization,
-  type KimiRegion,
-  type ManagedKimiConfigShape,
+  type XYCodeRegion,
+  type ManagedXYCodeConfigShape,
   type ManagedWorkspace,
   type WorkspaceTarget,
 } from '@xy-code/xy-code-oauth';
@@ -75,7 +75,7 @@ import type {
   OauthWorkspaceSwitchFinishedEvent,
 } from '#/app/telemetry/events';
 import { IRegionService } from '#/app/region/region';
-import { kimiRegionEnv } from '#/app/region/regionService';
+import { xyCodeRegionEnv } from '#/app/region/regionService';
 
 import {
   AuthCredentialEnvMissingError,
@@ -593,17 +593,17 @@ export class OAuthService extends Disposable implements IOAuthService {
     return result;
   }
 
-  getRegion(): KimiRegion {
+  getRegion(): XYCodeRegion {
     return this.regionService.current().region;
   }
 
-  getRegionAsync(): Promise<KimiRegion> {
+  getRegionAsync(): Promise<XYCodeRegion> {
     return this.regionService.getRegionAsync();
   }
 
   private resolveLoginAuth(
     provider: string,
-    region?: KimiRegion,
+    region?: XYCodeRegion,
   ): {
     readonly oauthRef: OAuthRef | undefined;
     readonly baseUrl: string | undefined;
@@ -613,8 +613,8 @@ export class OAuthService extends Disposable implements IOAuthService {
     if (provider !== XY_CODE_PROVIDER_NAME) {
       return { oauthRef: config?.oauth, baseUrl: undefined, oauthHost: undefined };
     }
-    const env = kimiRegionEnv(this.bootstrap);
-    const hosts = region === undefined ? undefined : kimiRegionLoginHosts(region, env);
+    const env = xyCodeRegionEnv(this.bootstrap);
+    const hosts = region === undefined ? undefined : xyCodeRegionLoginHosts(region, env);
     const loginAuth = resolveXYCodeLoginAuth({
       configuredBaseUrl: config?.baseUrl,
       configuredOAuthRef: config?.oauth,
@@ -992,7 +992,7 @@ function isOAuthCatalogProvider(
 }
 
 function collectModelIdsForAliases(
-  config: ManagedKimiConfigShape,
+  config: ManagedXYCodeConfigShape,
   aliasKeys: ReadonlySet<string>,
 ): Set<string> {
   const ids = new Set<string>();
@@ -1003,7 +1003,7 @@ function collectModelIdsForAliases(
   return ids;
 }
 
-function providerAliasKeys(config: ManagedKimiConfigShape, providerId: string): Set<string> {
+function providerAliasKeys(config: ManagedXYCodeConfigShape, providerId: string): Set<string> {
   const keys = new Set<string>();
   for (const [alias, model] of Object.entries(config.models ?? {})) {
     if ((model as ManagedModel).provider === providerId) keys.add(alias);
@@ -1012,7 +1012,7 @@ function providerAliasKeys(config: ManagedKimiConfigShape, providerId: string): 
 }
 
 function generatedProviderAliasKeys(
-  config: ManagedKimiConfigShape,
+  config: ManagedXYCodeConfigShape,
   providerId: string,
   aliasPrefix: string,
 ): Set<string> {
@@ -1041,8 +1041,8 @@ function computeChanges(
 }
 
 function providerModelsEqual(
-  config: ManagedKimiConfigShape,
-  nextConfig: ManagedKimiConfigShape,
+  config: ManagedXYCodeConfigShape,
+  nextConfig: ManagedXYCodeConfigShape,
   providerId: string,
   aliasKeys: ReadonlySet<string>,
 ): boolean {
@@ -1053,7 +1053,7 @@ function providerModelsEqual(
 }
 
 function providerModelSnapshot(
-  config: ManagedKimiConfigShape,
+  config: ManagedXYCodeConfigShape,
   providerId: string,
   aliasKeys: ReadonlySet<string>,
 ): string {
@@ -1075,8 +1075,8 @@ function providerModelSnapshot(
 }
 
 function providerRefreshAliasKeys(
-  config: ManagedKimiConfigShape,
-  nextConfig: ManagedKimiConfigShape,
+  config: ManagedXYCodeConfigShape,
+  nextConfig: ManagedXYCodeConfigShape,
   providerId: string,
   aliasPrefix: string,
 ): Set<string> {
@@ -1086,7 +1086,7 @@ function providerRefreshAliasKeys(
 }
 
 function preserveUserProviderAliases(
-  config: ManagedKimiConfigShape,
+  config: ManagedXYCodeConfigShape,
   providerId: string,
   refreshedAliasKeys: ReadonlySet<string>,
 ): Record<string, ManagedModel> {
@@ -1100,18 +1100,18 @@ function preserveUserProviderAliases(
 }
 
 function restoreProviderAliases(
-  config: ManagedKimiConfigShape,
+  config: ManagedXYCodeConfigShape,
   aliases: Record<string, ManagedModel>,
 ): void {
   if (Object.keys(aliases).length === 0) return;
   config.models = {
     ...config.models,
     ...aliases,
-  } as ManagedKimiConfigShape['models'];
+  } as ManagedXYCodeConfigShape['models'];
 }
 
 function restoreDefaultSelection(
-  config: ManagedKimiConfigShape,
+  config: ManagedXYCodeConfigShape,
   defaultModel: string | undefined,
   defaultEnabled: boolean | undefined,
 ): void {
@@ -1124,7 +1124,7 @@ function restoreDefaultSelection(
   }
 }
 
-function clampDanglingDefault(config: ManagedKimiConfigShape): void {
+function clampDanglingDefault(config: ManagedXYCodeConfigShape): void {
   if (config.defaultModel !== undefined && config.models?.[config.defaultModel] === undefined) {
     config.defaultModel = undefined;
     config.thinking = undefined;
@@ -1132,13 +1132,13 @@ function clampDanglingDefault(config: ManagedKimiConfigShape): void {
 }
 
 function managedModel(
-  config: ManagedKimiConfigShape,
+  config: ManagedXYCodeConfigShape,
   alias: string,
 ): ManagedModel | undefined {
   return config.models?.[alias] as ManagedModel | undefined;
 }
 
-export class OAuthToolkitService extends KimiOAuthToolkit implements IOAuthToolkit {
+export class OAuthToolkitService extends XYCodeOAuthToolkit implements IOAuthToolkit {
   declare readonly _serviceBrand: undefined;
   constructor(@IBootstrapService bootstrap: IBootstrapService) {
     super({ homeDir: bootstrap.homeDir, identity: bootstrap.clientIdentity });

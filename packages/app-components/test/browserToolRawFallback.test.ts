@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, shallowRef, type App } from 'vue';
 import { afterEach, beforeEach, expect, it } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import type { ToolCall } from '@xy-code/app-core/client/types';
 import BrowserToolDetails from '../src/chat/tool-calls/browser/BrowserToolDetails.vue';
 import { browserToolView } from '../src/chat/tool-calls/browserToolView';
@@ -38,7 +38,7 @@ it('opens the raw data when a result that arrives while the details are open can
   app = createApp({
     render: () => h(BrowserToolDetails, { tool: tool.value, view: browserToolView(tool.value, {}), running: tool.value.status === 'running' }),
   });
-  app.use(createKimiI18n({ locale: 'zh' }));
+  app.use(createXYCodeI18n({ locale: 'zh' }));
   app.mount(host);
   expect(rawFold().getAttribute('aria-expanded')).toBe('false');
 

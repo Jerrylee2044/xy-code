@@ -834,8 +834,8 @@ export interface AgentTurnsQuery {
   pageSize?: number;
 }
 
-export interface KimiEventHandlers {
-  onEvent(event: AppEvent, meta: KimiEventMeta): void;
+export interface XYCodeEventHandlers {
+  onEvent(event: AppEvent, meta: XYCodeEventMeta): void;
   onError(code: number, msg: string, fatal: boolean): void;
   onConnectionChange(connected: boolean, hostId?: string): void;
   onConversation?(sessionId: string, agentId: string, frame: ConversationFrame): void;
@@ -850,7 +850,7 @@ export interface KimiEventHandlers {
   onTaskOutputFailed?(sessionId: string, agentId: string, taskId: string): void;
 }
 
-export interface KimiEventMeta {
+export interface XYCodeEventMeta {
   sessionId: string;
   hostId?: string;
 }
@@ -860,7 +860,7 @@ export interface TaskCommandResult {
   msg?: string;
 }
 
-export interface KimiEventConnection {
+export interface XYCodeEventConnection {
   subscribeConversation(sessionId: string, agentId: string): void;
   unsubscribeConversation(sessionId: string, agentIds?: string[]): void;
   watchTaskOutput(sessionId: string, agentId: string, taskId: string): void;
@@ -1354,7 +1354,7 @@ export type PromptPredictionCancelReason =
   | 'visibility'
   | 'shutdown';
 
-export interface KimiWebApi {
+export interface XYCodeWebApi {
   dispose(): void;
   getHealth(): Promise<{ status: 'ok'; uptimeSec: number }>;
   getMeta(): Promise<ServerMeta>;
@@ -1464,7 +1464,7 @@ export interface KimiWebApi {
   openFile(sessionId: string, input: { path: string; line?: number }): Promise<{ opened: true }>;
   revealFile(sessionId: string, input: { path: string }): Promise<{ revealed: true }>;
   openInApp(sessionId: string, appId: string, path: string, line?: number): Promise<void>;
-  connectEvents(handlers: KimiEventHandlers): KimiEventConnection;
+  connectEvents(handlers: XYCodeEventHandlers): XYCodeEventConnection;
 
   listWorkspaces(): Promise<AppWorkspace[]>;
   addWorkspace(input: { root: string; name?: string; additionalDirs?: string[]; idempotencyKey: string; hostId?: string }): Promise<AppWorkspace>;

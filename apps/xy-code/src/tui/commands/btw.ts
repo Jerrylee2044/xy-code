@@ -1,4 +1,4 @@
-import { LLM_NOT_SET_MESSAGE } from '../constant/kimi-tui';
+import { LLM_NOT_SET_MESSAGE } from '../constant/xy-code-tui';
 import { formatErrorMessage } from '../utils/event-payload';
 import { hasUnavailableSessionModel } from '../utils/model-switch';
 import type { InlineSkillActivation } from '../types';

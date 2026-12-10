@@ -40,7 +40,7 @@ let unsubscribe: (() => void) | undefined;
 let disposed = false;
 
 function desktopBridge(): ScreenshotGuidanceBridge | undefined {
-  return (window as { kimiDesktop?: ScreenshotGuidanceBridge }).kimiDesktop;
+  return (window as { xyCodeDesktop?: ScreenshotGuidanceBridge }).xyCodeDesktop;
 }
 
 async function act(action: ScreenshotGuidanceAction): Promise<void> {

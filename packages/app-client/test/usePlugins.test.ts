@@ -1,8 +1,8 @@
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { initClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { setXYCodeClientDeps } from '../src/client/deps';
 
 const apiMock = {
   listPluginMarketplace: vi.fn(),
@@ -18,8 +18,8 @@ const apiMock = {
   requestCapabilityPermissions: vi.fn(),
 };
 
-initClientApi(createFakeKimiWebApi(apiMock as never));
-setKimiClientDeps({ t: (key) => key });
+initClientApi(createFakeXYCodeWebApi(apiMock as never));
+setXYCodeClientDeps({ t: (key) => key });
 
 import { DaemonApiError, DaemonNetworkError, type AppCapabilityStatus } from '@xy-code/app-core/api';
 import {
@@ -69,7 +69,7 @@ const entrySuperpowers = {
 const entryWebbridge = {
   id: 'kimi-webbridge',
   tier: 'official' as const,
-  displayName: 'Kimi WebBridge',
+  displayName: 'XYCode WebBridge',
   version: '1.11.3',
   source: 'https://cdn.example.test/kimi-webbridge.zip',
   capabilityId: 'kimi-webbridge',
@@ -80,7 +80,7 @@ const entryWebbridge = {
 const capabilityCu = {
   id: 'kimi-cu',
   pluginId: 'kimi-cu',
-  displayName: 'Kimi Computer Use',
+  displayName: 'XYCode Computer Use',
   description: 'GUI automation',
   supported: true,
   state: 'not_installed' as const,
@@ -91,7 +91,7 @@ const capabilityCu = {
 const capabilityWebbridge = {
   id: 'kimi-webbridge',
   pluginId: 'kimi-webbridge',
-  displayName: 'Kimi WebBridge',
+  displayName: 'XYCode WebBridge',
   description: 'Browser control',
   supported: true,
   state: 'partial' as const,
@@ -1421,7 +1421,7 @@ describe('usePlugins', () => {
     const entry = {
       id: 'kimi-browser-extension',
       tier: 'official' as const,
-      displayName: 'Kimi browser extension',
+      displayName: 'XYCode browser extension',
       version: '2.0.0',
       source: 'https://cdn.example.test/browser.zip',
       capabilityId: 'kimi-webbridge',
@@ -1490,7 +1490,7 @@ describe('usePlugins', () => {
     const entry = {
       id: 'kimi-browser-extension',
       tier: 'official' as const,
-      displayName: 'Kimi browser extension',
+      displayName: 'XYCode browser extension',
       version: '2.0.0',
       source: 'https://cdn.example.test/browser.zip',
       capabilityId: 'kimi-webbridge',
@@ -1932,7 +1932,7 @@ describe('usePlugins', () => {
     await refresh();
 
     apiMock.requestCapabilityPermissions.mockRejectedValueOnce(
-      new Error('command timed out after 240000ms: /Applications/KimiCU.app/Contents/MacOS/kimi-cu'),
+      new Error('command timed out after 240000ms: /Applications/XYCodeCU.app/Contents/MacOS/kimi-cu'),
     );
     apiMock.getCapability.mockResolvedValueOnce({
       ...capabilityCu,
@@ -2021,7 +2021,7 @@ describe('usePlugins', () => {
 describe('pluginRowShowsInstall', () => {
   const installedWiring = {
     id: 'kimi-webbridge',
-    displayName: 'Kimi WebBridge',
+    displayName: 'XYCode WebBridge',
     enabled: true,
     state: 'ok' as const,
     skillCount: 1,

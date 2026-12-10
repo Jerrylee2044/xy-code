@@ -1,16 +1,16 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, h, nextTick, type App } from 'vue';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import {
   onToast,
-  resetKimiClientDeps,
-  setKimiClientDeps,
+  resetXYCodeClientDeps,
+  setXYCodeClientDeps,
   toast,
-  useKimiWebClient,
+  useXYCodeWebClient,
   type ToastEvent, initClientApi, resetClientApi,
 } from '@xy-code/app-client/client';
-import { createFakeKimiWebApi } from '@xy-code/app-client/testing';
+import { createFakeXYCodeWebApi } from '@xy-code/app-client/testing';
 import { warningsStore } from '@xy-code/app-client/stores';
 import AppToasts from '../src/AppToasts.vue';
 
@@ -19,8 +19,8 @@ let app: App | null = null;
 let host: HTMLDivElement;
 
 beforeEach(() => {
-  initClientApi(createFakeKimiWebApi(clientApiMock as never));
-  setKimiClientDeps({ t: (key) => key });
+  initClientApi(createFakeXYCodeWebApi(clientApiMock as never));
+  setXYCodeClientDeps({ t: (key) => key });
   for (const key of Object.keys(clientApiMock)) delete clientApiMock[key];
   clientApiMock.connectEvents = vi.fn(() => ({
     subscribeConversation: vi.fn(),
@@ -36,7 +36,7 @@ beforeEach(() => {
   host = document.createElement('div');
   document.body.append(host);
   app = createApp({ render: () => h(AppToasts) });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.mount(host);
 });
 
@@ -46,7 +46,7 @@ afterEach(() => {
   host.remove();
   warningsStore().setWarnings([]);
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
 });
 
 describe('action toast replacement', () => {
@@ -59,7 +59,7 @@ describe('action toast replacement', () => {
     clientApiMock.restoreSessions = vi.fn(() => new Promise((resolve) => { finishRestore = resolve; }));
     const events: ToastEvent[] = [];
     const off = onToast((event) => events.push(event));
-    const client = useKimiWebClient();
+    const client = useXYCodeWebClient();
 
     client.showActionToast({
       kind: 'adminBatch',

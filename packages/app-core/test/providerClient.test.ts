@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { DaemonKimiWebApi } from '../src/api/daemon/client';
+import { DaemonXYCodeWebApi } from '../src/api/daemon/client';
 import { DaemonApiError, DaemonNetworkError } from '../src/api/errors';
 
 const identity = {
@@ -10,7 +10,7 @@ const identity = {
 };
 
 function makeApi() {
-  return new DaemonKimiWebApi({
+  return new DaemonXYCodeWebApi({
     origin: 'http://test.local',
     identity,
   });
@@ -29,7 +29,7 @@ const wireProvider = {
   models: ['my-openai/gpt-4.1'],
 };
 
-describe('DaemonKimiWebApi.getProvider', () => {
+describe('DaemonXYCodeWebApi.getProvider', () => {
   it('GETs the single provider and maps the revealed api_key', async () => {
     const fetchMock = vi.fn().mockResolvedValue(envelope({ ...wireProvider, api_key: 'sk-real' }));
     vi.stubGlobal('fetch', fetchMock);
@@ -61,7 +61,7 @@ describe('DaemonKimiWebApi.getProvider', () => {
   });
 });
 
-describe('DaemonKimiWebApi.addProvider', () => {
+describe('DaemonXYCodeWebApi.addProvider', () => {
   it('POSTs the snake_case create body and maps the ProviderCatalogItem', async () => {
     const fetchMock = vi.fn().mockResolvedValue(envelope(wireProvider, 201));
     vi.stubGlobal('fetch', fetchMock);
@@ -136,7 +136,7 @@ describe('DaemonKimiWebApi.addProvider', () => {
   });
 });
 
-describe('DaemonKimiWebApi.updateProvider', () => {
+describe('DaemonXYCodeWebApi.updateProvider', () => {
   it('PUTs the snake_case replace body and maps { provider }', async () => {
     const fetchMock = vi.fn().mockResolvedValue(
       envelope({ provider: wireProvider }),
@@ -229,7 +229,7 @@ describe('DaemonKimiWebApi.updateProvider', () => {
   });
 });
 
-describe('DaemonKimiWebApi.deleteProvider', () => {
+describe('DaemonXYCodeWebApi.deleteProvider', () => {
   it('treats a bare 204 (empty body) as a plain delete', async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 204 }));
     vi.stubGlobal('fetch', fetchMock);
@@ -306,7 +306,7 @@ const wireCatalogProvider = {
   ],
 };
 
-describe('DaemonKimiWebApi.listCatalogProviders', () => {
+describe('DaemonXYCodeWebApi.listCatalogProviders', () => {
   it('GETs the directory and maps the pruned items', async () => {
     const fetchMock = vi.fn().mockResolvedValue(envelope({ items: [wireCatalogProvider] }));
     vi.stubGlobal('fetch', fetchMock);
@@ -342,7 +342,7 @@ describe('DaemonKimiWebApi.listCatalogProviders', () => {
   });
 });
 
-describe('DaemonKimiWebApi.getCatalogProvider', () => {
+describe('DaemonXYCodeWebApi.getCatalogProvider', () => {
   it('GETs one entry and encodes the catalog id', async () => {
     const fetchMock = vi.fn().mockResolvedValue(envelope(wireCatalogProvider));
     vi.stubGlobal('fetch', fetchMock);
@@ -374,7 +374,7 @@ describe('DaemonKimiWebApi.getCatalogProvider', () => {
   });
 });
 
-describe('DaemonKimiWebApi.importCatalogProvider', () => {
+describe('DaemonXYCodeWebApi.importCatalogProvider', () => {
   it('POSTs the snake_case import body and maps the 201 result', async () => {
     const fetchMock = vi
       .fn()
@@ -414,7 +414,7 @@ describe('DaemonKimiWebApi.importCatalogProvider', () => {
   });
 });
 
-describe('DaemonKimiWebApi.importCustomRegistry', () => {
+describe('DaemonXYCodeWebApi.importCustomRegistry', () => {
   it('POSTs the snake_case registry body and maps the 201 result', async () => {
     const fetchMock = vi.fn().mockResolvedValue(
       envelope({ providers: [wireProvider], models_imported: 2 }, 201),

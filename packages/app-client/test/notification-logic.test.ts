@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import type { Translator } from '@xy-code/app-core/contracts';
 import { STORAGE_KEYS, safeGetString } from '@xy-code/app-core/lib';
 import {
@@ -10,10 +10,10 @@ import {
 } from '../src/composables/useNotification';
 import { notificationsStore } from '../src/stores/notifications';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 
-const i18n = createKimiI18n({ locale: 'en' });
+const i18n = createXYCodeI18n({ locale: 'en' });
 const t: Translator = (key, params) => (params === undefined ? i18n.global.t(key) : i18n.global.t(key, params));
 
 function createMemoryStorage(): Storage {
@@ -203,8 +203,8 @@ describe('notification tags', () => {
   beforeEach(() => {
     FakeNotification.fired = [];
     (globalThis as Record<string, unknown>).Notification = FakeNotification;
-    initClientApi(createFakeKimiWebApi());
-    setKimiClientDeps({ t });
+    initClientApi(createFakeXYCodeWebApi());
+    setXYCodeClientDeps({ t });
     store.notifyEnabled = true;
     store.notifySound = true;
   });
@@ -212,7 +212,7 @@ describe('notification tags', () => {
   afterEach(() => {
     delete (globalThis as Record<string, unknown>).Notification;
     resetClientApi();
-    resetKimiClientDeps();
+    resetXYCodeClientDeps();
     store.notifyEnabled = true;
     store.notifySound = true;
   });

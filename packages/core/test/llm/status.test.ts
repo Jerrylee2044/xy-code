@@ -200,7 +200,7 @@ describe('isRequestStructureStatusError', () => {
     ).toBe(true);
   });
 
-  it('matches the Moonshot/Kimi vacuous-message rejection', () => {
+  it('matches the Moonshot/XYCode vacuous-message rejection', () => {
     expect(
       isRequestStructureStatusError(
         400,

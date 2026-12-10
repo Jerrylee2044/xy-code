@@ -113,9 +113,9 @@ describe('managed policy service', () => {
   }
 
   it('resolves fixed OS managed roots without consulting environment variables', () => {
-    expect(resolveManagedRoot('darwin')).toBe('/Library/Application Support/Kimi/Code');
+    expect(resolveManagedRoot('darwin')).toBe('/Library/Application Support/XYCode/Code');
     expect(resolveManagedRoot('linux')).toBe('/etc/kimi/code');
-    expect(resolveManagedRoot('win32')).toBe('C:/Program Files/Kimi/Code');
+    expect(resolveManagedRoot('win32')).toBe('C:/Program Files/XYCode/Code');
   });
 
   it('keeps the OS managed root when XY_CODE_MANAGED_DIR points to an empty directory', () => {
@@ -131,10 +131,10 @@ describe('managed policy service', () => {
     ix.set(IManagedPolicyService, new SyncDescriptor(ManagedPolicyService));
 
     const managed = ix.get(IManagedPolicyService);
-    expect(managed.rootDir).toBe('/Library/Application Support/Kimi/Code');
+    expect(managed.rootDir).toBe('/Library/Application Support/XYCode/Code');
     expect(
       managed.loadedFiles.every((file) =>
-        file.startsWith('/Library/Application Support/Kimi/Code/'),
+        file.startsWith('/Library/Application Support/XYCode/Code/'),
       ),
     ).toBe(true);
   });
@@ -571,7 +571,7 @@ describe('managed policy service', () => {
     writeManaged(managedDir, 'plugins/zeta/prompt.md', '\uFEFFZeta file.');
     writeManaged(
       managedDir,
-      'plugins/alpha/kimi.plugin.json',
+      'plugins/alpha/xy-code.plugin.json',
       JSON.stringify({ name: 'alpha', systemPrompt: 'Alpha prompt.' }),
     );
 
@@ -589,11 +589,11 @@ describe('managed policy service', () => {
   });
 
   it('skips a whole managed plugin when any nested file is untrusted', () => {
-    writeManaged(managedDir, 'plugins/bad/kimi.plugin.json', JSON.stringify({ name: 'bad' }));
+    writeManaged(managedDir, 'plugins/bad/xy-code.plugin.json', JSON.stringify({ name: 'bad' }));
     const script = writeManaged(managedDir, 'plugins/bad/scripts/hook.sh', '#!/bin/sh\n');
     writeManaged(
       managedDir,
-      'plugins/good/kimi.plugin.json',
+      'plugins/good/xy-code.plugin.json',
       JSON.stringify({ name: 'good', systemPrompt: 'Good prompt.' }),
     );
     const { managed } = createServices(
@@ -609,7 +609,7 @@ describe('managed policy service', () => {
   it('skips a nested symlink inside a managed plugin with the real POSIX trust checker', () => {
     if (process.platform === 'win32') return;
     const uid = typeof process.getuid === 'function' ? process.getuid() : 0;
-    writeManaged(managedDir, 'plugins/linked/kimi.plugin.json', JSON.stringify({ name: 'linked' }));
+    writeManaged(managedDir, 'plugins/linked/xy-code.plugin.json', JSON.stringify({ name: 'linked' }));
     const outside = writeManaged(workDir, 'outside.md', 'secret');
     symlinkSync(outside, join(managedDir, 'plugins/linked/escape.md'));
     const { managed } = createServices({}, createPosixTrustChecker(uid));
@@ -618,13 +618,13 @@ describe('managed policy service', () => {
   });
 
   it('fails closed on invalid trusted managed plugin manifests and duplicate ids', () => {
-    writeManaged(managedDir, 'plugins/broken/kimi.plugin.json', '{ bad json');
+    writeManaged(managedDir, 'plugins/broken/xy-code.plugin.json', '{ bad json');
     const syntaxError = captureThrow(() => createServices());
     expect(isError2(syntaxError) && syntaxError.code === ErrorCodes.MANAGED_POLICY_INVALID).toBe(true);
 
     writeManaged(
       managedDir,
-      'plugins/broken/kimi.plugin.json',
+      'plugins/broken/xy-code.plugin.json',
       JSON.stringify({ name: 'broken', skills: ['../outside'] }),
     );
     const escapeError = captureThrow(() => createServices());
@@ -633,7 +633,7 @@ describe('managed policy service', () => {
 
     writeManaged(
       managedDir,
-      'plugins/broken/kimi.plugin.json',
+      'plugins/broken/xy-code.plugin.json',
       JSON.stringify({
         name: 'broken',
         hooks: [{ event: 'NotAnEvent', command: 'echo hi' }],
@@ -643,8 +643,8 @@ describe('managed policy service', () => {
     expect(isError2(hookError) && hookError.code === ErrorCodes.MANAGED_POLICY_INVALID).toBe(true);
 
     rmSync(join(managedDir, 'plugins/broken'), { recursive: true, force: true });
-    writeManaged(managedDir, 'plugins/one/kimi.plugin.json', JSON.stringify({ name: 'Acme' }));
-    writeManaged(managedDir, 'plugins/two/kimi.plugin.json', JSON.stringify({ name: 'acme' }));
+    writeManaged(managedDir, 'plugins/one/xy-code.plugin.json', JSON.stringify({ name: 'Acme' }));
+    writeManaged(managedDir, 'plugins/two/xy-code.plugin.json', JSON.stringify({ name: 'acme' }));
     const duplicateError = captureThrow(() => createServices());
     expect(isError2(duplicateError) && duplicateError.code === ErrorCodes.MANAGED_POLICY_INVALID).toBe(
       true,
@@ -661,7 +661,7 @@ describe('managed policy service', () => {
     for (const name of ['acme-tools', 'acme-blocked', 'other']) {
       writeManaged(
         managedDir,
-        `plugins/${name}/kimi.plugin.json`,
+        `plugins/${name}/xy-code.plugin.json`,
         JSON.stringify({ name, systemPrompt: `${name} prompt.` }),
       );
     }

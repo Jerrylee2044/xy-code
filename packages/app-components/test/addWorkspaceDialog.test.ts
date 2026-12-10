@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import {
   DaemonApiError,
   FS_ALREADY_EXISTS_CODE,
@@ -70,7 +70,7 @@ function mountDialog(opts: {
         onClose: close,
       }),
   });
-  app.use(createKimiI18n({ locale: opts.locale ?? 'en' }));
+  app.use(createXYCodeI18n({ locale: opts.locale ?? 'en' }));
   app.mount(host);
   return { add, addMany, close };
 }

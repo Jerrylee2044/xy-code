@@ -20,7 +20,7 @@ const QUIT_DETAILS: QuitConfirmDetails = { purpose: 'quit', sessionTitles: [] };
 
 function bridge(): QuitConfirmBridge | undefined {
   if (typeof window === 'undefined') return undefined;
-  return (window as { kimiDesktop?: QuitConfirmBridge }).kimiDesktop;
+  return (window as { xyCodeDesktop?: QuitConfirmBridge }).xyCodeDesktop;
 }
 
 function quitConfirmMessageKey(reasons: QuitBlockReason[]): string {

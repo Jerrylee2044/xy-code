@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createFakeKimiWebApi } from '@xy-code/app-client/testing';
+import { createFakeXYCodeWebApi } from '@xy-code/app-client/testing';
 import { createApp, defineComponent, h, nextTick, type App } from 'vue';
 
 vi.mock('@xy-code/app-markdown', () => ({
@@ -21,9 +21,9 @@ afterEach(async () => {
   localStorage.clear();
   const { configStore } = await import('@xy-code/app-client/stores');
   configStore().resetConfig();
-  const { resetClientApi, resetKimiClientDeps } = await import('@xy-code/app-client/client');
+  const { resetClientApi, resetXYCodeClientDeps } = await import('@xy-code/app-client/client');
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
 });
 
 async function flush(): Promise<void> {
@@ -31,18 +31,18 @@ async function flush(): Promise<void> {
 }
 
 async function mountSettings() {
-  vi.stubGlobal('kimiDesktop', undefined);
+  vi.stubGlobal('xyCodeDesktop', undefined);
   const { IconResolverKey } = await import('@xy-code/app-ui');
-  const { KimiI18nKey } = await import('@xy-code/app-i18n');
-  const { initClientApi, setKimiClientDeps } = await import('@xy-code/app-client/client');
+  const { XYCodeI18nKey } = await import('@xy-code/app-i18n');
+  const { initClientApi, setXYCodeClientDeps } = await import('@xy-code/app-client/client');
   const { clientPinia } = await import('@xy-code/app-client/stores');
   const { default: i18n } = await import('../../src/renderer/i18n');
   const { default: SettingsDialog } = await import(
     '../../src/renderer/components/settings/SettingsDialog.vue'
   );
   i18n.global.locale.value = 'zh';
-  initClientApi(createFakeKimiWebApi({ setConfig: vi.fn().mockResolvedValue({ providers: {} }), getMeta: vi.fn().mockResolvedValue(null) } as never));
-  setKimiClientDeps({ t: (key: string) => key } as never);
+  initClientApi(createFakeXYCodeWebApi({ setConfig: vi.fn().mockResolvedValue({ providers: {} }), getMeta: vi.fn().mockResolvedValue(null) } as never));
+  setXYCodeClientDeps({ t: (key: string) => key } as never);
 
   const host = document.createElement('div');
   document.body.append(host);
@@ -58,7 +58,7 @@ async function mountSettings() {
   });
   app.use(i18n);
   app.use(clientPinia);
-  app.provide(KimiI18nKey, { t: (key: string) => key });
+  app.provide(XYCodeI18nKey, { t: (key: string) => key });
   app.provide(IconResolverKey, () => defineComponent({ render: () => h('svg') }));
   app.mount(host);
   await flush();

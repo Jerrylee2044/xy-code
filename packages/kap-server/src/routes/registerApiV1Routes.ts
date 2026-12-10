@@ -3,7 +3,7 @@ import { IBootstrapService, IConfigService, ITelemetryService, type Scope } from
 import { FiberState } from '@xy-code/agent-core-v2/_base/di/fiber';
 import { IFeatureManager } from '@xy-code/agent-core-v2/app/feature/featureManager';
 import { IFlagService } from '@xy-code/agent-core-v2/app/flag/flag';
-import type { KimiHostIdentity } from '@xy-code/xy-code-oauth';
+import type { XYCodeHostIdentity } from '@xy-code/xy-code-oauth';
 import type { SessionRatingHost } from '@xy-code/xy-code-product/session-rating/node';
 import { ulid } from 'ulid';
 
@@ -68,7 +68,7 @@ interface ApiV1RouteHost {
 export interface RegisterApiV1RoutesOptions {
   readonly serverId?: string;
   readonly serverVersion: string;
-  readonly hostIdentity: KimiHostIdentity;
+  readonly hostIdentity: XYCodeHostIdentity;
   readonly debugEndpoints?: boolean;
   readonly enableShutdown?: boolean;
   readonly onShutdown: () => void;

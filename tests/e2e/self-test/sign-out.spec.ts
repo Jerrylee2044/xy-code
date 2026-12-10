@@ -5,7 +5,7 @@ import { expect, selfTest } from '../support/scenario';
 selfTest('signOut', {
   positive: {
     'signs the user out, so the next sign-in gets a new token': {
-      kimiAccount: 'only',
+      xyCodeAccount: 'only',
       run: async ({ product, model, kimi }) => {
         model.script(say('Signed in.'));
         await product.signIn();
@@ -24,14 +24,14 @@ selfTest('signOut', {
     'fails when the scenario gave the product no account to sign out of': {
       run: async ({ product, model }) => {
         model.script(say('Still on the configured model.'));
-        await expect(product.signOut()).rejects.toThrow('kimiAccount option');
+        await expect(product.signOut()).rejects.toThrow('xyCodeAccount option');
         await product.send('Hello.');
         await product.waitIdle();
         await product.expectReply('Still on the configured model.');
       },
     },
     'fails when nobody is signed in': {
-      kimiAccount: 'only',
+      xyCodeAccount: 'only',
       run: async ({ product, model }) => {
         model.script(say('Signed in.'));
         await product.signIn();

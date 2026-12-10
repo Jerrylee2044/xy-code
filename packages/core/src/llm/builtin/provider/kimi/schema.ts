@@ -166,7 +166,7 @@ export function derefJsonSchema(schema: Record<string, unknown>): Record<string,
   return result;
 }
 
-export function normalizeKimiToolSchema(schema: Record<string, unknown>): Record<string, unknown> {
+export function normalizeXYCodeToolSchema(schema: Record<string, unknown>): Record<string, unknown> {
   const normalized = derefJsonSchema(schema);
   normalizeSchemaNode(normalized, true);
   return normalized;
@@ -880,7 +880,7 @@ function inferTypeFromValues(values: unknown[]): JsonSchemaType {
   const types = inferEnumTypes(values);
   if (types.length === 1) return types[0]!;
   throw new SyntaxRequestFormatError(
-    'Mixed JSON Schema enum or const types are not supported by Kimi tool schemas.',
+    'Mixed JSON Schema enum or const types are not supported by XYCode tool schemas.',
   );
 }
 

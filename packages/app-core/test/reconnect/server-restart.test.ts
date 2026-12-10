@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { TIMEOUTS, until, writeKimiConfig } from '@xy-code/testkit/fixtures';
+import { TIMEOUTS, until, writeXYCodeConfig } from '@xy-code/testkit/fixtures';
 import { KapProcess } from '@xy-code/testkit/kap';
 import { fakeModelConfig, say } from '@xy-code/testkit/model';
 import { homeFixtures, modelFixtures, type HomeFixtures, type ModelFixtures } from '@xy-code/testkit/vitest';
@@ -18,7 +18,7 @@ function messagesOf(view: ConversationView): string[][] {
 
 test('an open client reconnects by itself when the server is killed and restarted on its port, and keeps following the session', { timeout: 120_000 }, async ({ model, testHome }) => {
   await model.listen();
-  await writeKimiConfig(testHome.dataDir, fakeModelConfig(model, { type: 'openai' }));
+  await writeXYCodeConfig(testHome.dataDir, fakeModelConfig(model, { type: 'openai' }));
   const server = await KapProcess.start({ home: testHome });
   const states: boolean[] = [];
   const fatalErrors: string[] = [];

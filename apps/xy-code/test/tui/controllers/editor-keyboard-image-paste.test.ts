@@ -12,7 +12,7 @@ import {
 } from '#/tui/controllers/editor-keyboard';
 import { ImageAttachmentStore } from '#/tui/utils/image-attachment-store';
 import { parseImageMeta } from '#/utils/image/image-mime';
-import { ImageLimits, type KimiHarness } from '@xy-code/xy-code-sdk/lite';
+import { ImageLimits, type XYCodeHarness } from '@xy-code/xy-code-sdk/lite';
 
 const { readClipboardMedia } = vi.hoisted(() => ({ readClipboardMedia: vi.fn() }));
 
@@ -62,10 +62,10 @@ function createPasteHarness(
     cancelRunningShellCommand: vi.fn(),
   } as unknown as EditorKeyboardHost;
   if (options.imageLimits !== undefined || options.uploadFile !== undefined) {
-    (host as unknown as { harness: KimiHarness }).harness = {
+    (host as unknown as { harness: XYCodeHarness }).harness = {
       imageLimits: options.imageLimits,
       uploadFile: options.uploadFile,
-    } as unknown as KimiHarness;
+    } as unknown as XYCodeHarness;
   }
 
   const controller = new EditorKeyboardController(host, store);

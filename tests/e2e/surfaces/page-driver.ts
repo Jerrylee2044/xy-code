@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { TIMEOUTS } from '@xy-code/testkit/fixtures';
 import type { BrowserContext, Page } from '@playwright/test';
 
-import type { ApprovalExpectation, ApproveOptions, CustomProvider, Diagnostic, FeedbackOptions, Frame, GitChanges, GoalAction, GoalState, KimiAccount, PermissionMode, PlanModeState, ReopenState, ReplyFeedback, ReplyRating, SessionBadge, SurfaceDriver, TaskExpectation, TodoItem, ToolExpectation, TurnChanges } from '../support/verbs';
+import type { ApprovalExpectation, ApproveOptions, CustomProvider, Diagnostic, FeedbackOptions, Frame, GitChanges, GoalAction, GoalState, XYCodeAccount, PermissionMode, PlanModeState, ReopenState, ReplyFeedback, ReplyRating, SessionBadge, SurfaceDriver, TaskExpectation, TodoItem, ToolExpectation, TurnChanges } from '../support/verbs';
 import { RendererSurface, WELCOME_DIALOG, type MenuPage } from './renderer';
 
 const TRUST_DIALOG = 'Trust this project';
@@ -39,10 +39,10 @@ export abstract class PageDriver implements SurfaceDriver<'desktop' | 'web'> {
   private renderer: RendererSurface | undefined;
   private page: Page | undefined;
   private lastPage = 'The page never became ready.';
-  private readonly signInAccount: KimiAccount | undefined;
+  private readonly signInAccount: XYCodeAccount | undefined;
   private unfinishedSetup: (() => Promise<void>) | undefined;
 
-  protected constructor(context: BrowserContext, root: string, name: string, launch: number, account: KimiAccount | undefined) {
+  protected constructor(context: BrowserContext, root: string, name: string, launch: number, account: XYCodeAccount | undefined) {
     this.context = context;
     this.name = name;
     this.signInAccount = account;

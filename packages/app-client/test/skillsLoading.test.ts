@@ -1,22 +1,22 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { AppSkill, KimiWebApi } from '@xy-code/app-core/api';
+import type { AppSkill, XYCodeWebApi } from '@xy-code/app-core/api';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 import { modelsStore } from '../src/stores/models';
 
 function setup() {
   const listSkills = vi.fn<(sessionId: string) => Promise<AppSkill[]>>();
   const listSkillsForWorkspace = vi.fn<(workspaceId: string) => Promise<AppSkill[]>>();
-  const api = { listSkills, listSkillsForWorkspace } as unknown as KimiWebApi;
-  initClientApi(createFakeKimiWebApi(api as never));
-  setKimiClientDeps({ t: (key) => key });
+  const api = { listSkills, listSkillsForWorkspace } as unknown as XYCodeWebApi;
+  initClientApi(createFakeXYCodeWebApi(api as never));
+  setXYCodeClientDeps({ t: (key) => key });
   return { listSkills, listSkillsForWorkspace, store: modelsStore() };
 }
 
 afterEach(() => {
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
 });
 
 function deferred<T>() {

@@ -1,21 +1,21 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
-  resetKimiClientDeps,
-  setKimiClientDeps, initClientApi, resetClientApi,
+  resetXYCodeClientDeps,
+  setXYCodeClientDeps, initClientApi, resetClientApi,
 } from '@xy-code/app-client/client';
-import { createFakeKimiWebApi, createWorkspaceRig } from '@xy-code/app-client/testing';
+import { createFakeXYCodeWebApi, createWorkspaceRig } from '@xy-code/app-client/testing';
 import type { AppSession, SessionsPage } from '@xy-code/app-core/api';
 import { sessionListStore, sessionsStore, setSessionListHooks } from '@xy-code/app-client/stores';
 
 
 beforeEach(() => {
-  setKimiClientDeps({ t: (key) => key });
+  setXYCodeClientDeps({ t: (key) => key });
   sessionListStore().resetSessionList();
 });
 afterEach(() => {
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
 });
 
 function doneRow(id: string, opts: { empty?: boolean; ws?: string } = {}): AppSession {
@@ -73,7 +73,7 @@ function createState({ pages = [], pooled = [] }: SetupOptions = {}) {
   const restoreSessionMock = vi.fn().mockImplementation((id: string) =>
     Promise.resolve({ ...pooledSession(id), title: `title-${id}` }),
   );
-  initClientApi(createFakeKimiWebApi({
+  initClientApi(createFakeXYCodeWebApi({
     listSessions,
     archiveSession: archiveSessionMock,
     restoreSession: restoreSessionMock,

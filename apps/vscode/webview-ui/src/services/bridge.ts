@@ -4,7 +4,7 @@ import type {
   ContentPart,
   MCPServerConfig,
   SessionInfo,
-  KimiConfig,
+  XYCodeConfig,
   MCPTestResult,
   LoginResult,
   UpdateMCPServerRequest,
@@ -165,7 +165,7 @@ class Bridge {
   }
 
   getModels() {
-    return this.call<KimiConfig>(Methods.GetModels);
+    return this.call<XYCodeConfig>(Methods.GetModels);
   }
 
   getMCPServers() {
@@ -221,12 +221,12 @@ class Bridge {
     return this.call<{ ok: boolean }>(Methods.RespondQuestion, { rpcRequestId, questionRequestId, answers });
   }
 
-  getKimiSessions() {
-    return this.call<SessionInfo[]>(Methods.GetKimiSessions);
+  getXYCodeSessions() {
+    return this.call<SessionInfo[]>(Methods.GetXYCodeSessions);
   }
 
-  getAllKimiSessions() {
-    return this.call<SessionInfo[]>(Methods.GetAllKimiSessions);
+  getAllXYCodeSessions() {
+    return this.call<SessionInfo[]>(Methods.GetAllXYCodeSessions);
   }
 
   getRegisteredWorkDirs() {
@@ -242,15 +242,15 @@ class Bridge {
   }
 
   loadSessionHistory(sessionId: string) {
-    return this.call<UIStreamEvent[]>(Methods.LoadKimiSessionHistory, { kimiSessionId: sessionId });
+    return this.call<UIStreamEvent[]>(Methods.LoadXYCodeSessionHistory, { xyCodeSessionId: sessionId });
   }
 
   deleteSession(sessionId: string) {
-    return this.call<{ ok: boolean }>(Methods.DeleteKimiSession, { sessionId });
+    return this.call<{ ok: boolean }>(Methods.DeleteXYCodeSession, { sessionId });
   }
 
   forkSession(sessionId: string, turnIndex: number) {
-    return this.call<{ sessionId: string } | null>(Methods.ForkKimiSession, { sessionId, turnIndex });
+    return this.call<{ sessionId: string } | null>(Methods.ForkXYCodeSession, { sessionId, turnIndex });
   }
 
   pickMedia(maxCount: number, includeVideo = true) {

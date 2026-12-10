@@ -41,14 +41,14 @@ const CATALOG_TOML = [
   'provider = "kimi"',
   'model = "kimi-k2"',
   'max_context_size = 131072',
-  'display_name = "Kimi K2"',
+  'display_name = "XYCode K2"',
   'capabilities = ["thinking"]',
   '',
   '[models.turbo]',
   'provider = "kimi"',
   'model = "kimi-turbo"',
   'max_context_size = 32768',
-  'display_name = "Kimi Turbo"',
+  'display_name = "XYCode Turbo"',
   '',
   '[models.gpt4o]',
   'provider = "openai"',
@@ -150,14 +150,14 @@ describe('server-v2 /api/v1 model/provider catalog', () => {
       {
         provider: 'kimi',
         model: 'k2',
-        display_name: 'Kimi K2',
+        display_name: 'XYCode K2',
         max_context_size: 131072,
         capabilities: ['thinking'],
       },
       {
         provider: 'kimi',
         model: 'turbo',
-        display_name: 'Kimi Turbo',
+        display_name: 'XYCode Turbo',
         max_context_size: 32768,
       },
       {
@@ -253,7 +253,7 @@ describe('server-v2 /api/v1 model/provider catalog', () => {
       model: {
         provider: 'kimi',
         model: 'turbo',
-        display_name: 'Kimi Turbo',
+        display_name: 'XYCode Turbo',
         max_context_size: 32768,
       },
     });

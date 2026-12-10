@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, ref, type App } from 'vue';
 import { afterEach, describe, expect, it } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { IconResolverKey, NumberInput } from '@xy-code/app-ui';
 import { getIcon, type IconName } from '@xy-code/app-ui/icons';
 
@@ -42,7 +42,7 @@ function mount(
   app.provide(IconResolverKey, realIcons
     ? (name) => getIcon(name as IconName)?.component
     : (name) => ({ render: () => h('svg', { 'data-icon': name }) }));
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.mount(host);
   const [dec, inc] = [...host.querySelectorAll<HTMLButtonElement>('.ui-number-input__step')];
   const input = host.querySelector<HTMLInputElement>('input')!;

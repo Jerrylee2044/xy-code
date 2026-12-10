@@ -5,7 +5,7 @@ import type {
   QuestionResult,
 } from '#/interaction';
 
-export type { KimiErrorPayload } from '#/errors';
+export type { XYCodeErrorPayload } from '#/errors';
 
 export type { Event, ToolResultEvent } from '@xy-code/agent-core-v2/events';
 

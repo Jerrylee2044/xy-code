@@ -7,7 +7,7 @@ import {
 
 import { detectNativeInstall } from '#/cli/update/source';
 import { CLI_COMMAND_NAME } from '#/constant/app';
-import { UNDO_LIMIT_STATUS_TURN_ID } from '#/tui/constant/kimi-tui';
+import { UNDO_LIMIT_STATUS_TURN_ID } from '#/tui/constant/xy-code-tui';
 import type { AppState } from '#/tui/types';
 import { resolveCommandPath, resolveTrustedExecutable } from '#/utils/process/resolve-command';
 

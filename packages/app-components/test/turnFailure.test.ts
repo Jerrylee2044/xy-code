@@ -31,7 +31,7 @@ vi.mock('@xy-code/app-composer/transcript', async () => {
 vi.mock('@xy-code/app-client/client', async () => {
   const vue = await import('vue');
   return {
-    useKimiWebClient: () => ({
+    useXYCodeWebClient: () => ({
       experimentalFlags: vue.ref({}),
       activeSessionId: vue.ref(null),
       resolveImageUrl: (src: string) => src,
@@ -43,7 +43,7 @@ vi.mock('@xy-code/app-client/client', async () => {
   };
 });
 
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { SessionRatingKey } from '@xy-code/app-client/contracts';
 import type { SessionRatingBinding } from '@xy-code/app-client/contracts';
 import { panelApiKey, type PanelApi } from '@xy-code/app-client/panel';
@@ -96,7 +96,7 @@ function mount(turnError: TurnError | null): void {
       return () => h(ChatPane, props as never);
     },
   });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.mount(host);
 }
 
@@ -172,7 +172,7 @@ describe('ChatPane compaction checkpoint card', () => {
         return () => h(ChatPane, { turns: [userTurn, compactionTurn], sessionId: 's1' } as never);
       },
     });
-    app.use(createKimiI18n({ locale: 'zh' }));
+    app.use(createXYCodeI18n({ locale: 'zh' }));
     app.mount(host);
     await nextTick();
 
@@ -215,7 +215,7 @@ describe('ChatPane compaction checkpoint card', () => {
         return () => h(ChatPane, { turns: [userTurn, compactionTurn], sessionId: 's1' } as never);
       },
     });
-    app.use(createKimiI18n({ locale: 'zh' }));
+    app.use(createXYCodeI18n({ locale: 'zh' }));
     app.mount(host);
     await nextTick();
 
@@ -239,7 +239,7 @@ describe('CompactionPanel', () => {
         return () => h(CompactionPanel, { turnId: 'c1', text: state.text, cwd: '/workspace' });
       },
     });
-    app.use(createKimiI18n({ locale: 'zh' }));
+    app.use(createXYCodeI18n({ locale: 'zh' }));
     app.mount(host);
     await nextTick();
 

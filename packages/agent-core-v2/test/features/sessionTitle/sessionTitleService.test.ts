@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { OAuthConnectionError, OAuthUnauthorizedError } from '@xy-code/xy-code-oauth';
-import { createKimiServices, serviceError, type KimiServices } from '@xy-code/testkit/services';
+import { createXYCodeServices, serviceError, type XYCodeServices } from '@xy-code/testkit/services';
 
 import { DisposableStore, type IDisposable } from '#/_base/di/lifecycle';
 import { type IAgentScopeHandle } from '#/_base/di/scope';
@@ -142,7 +142,7 @@ describe('SessionTitleService', () => {
   let metadata: FakeSessionMetadata;
   let telemetry: TelemetryRecord[];
   let providers: Record<string, ProviderConfig>;
-  let services: KimiServices;
+  let services: XYCodeServices;
   let tokenError: Error | undefined;
   let forceTokenError: Error | undefined;
   let resolvedOAuthRefs: Array<OAuthRef | undefined>;
@@ -161,7 +161,7 @@ describe('SessionTitleService', () => {
     turnExcerpt = {};
     digestExcerpt = { turns: [] };
     tokenCalls = [];
-    services = createKimiServices();
+    services = createXYCodeServices();
     vi.stubGlobal('fetch', services.fetch);
     providers = { 'managed:xy-code': { type: 'kimi', baseUrl: services.baseUrl, oauth: MANAGED_OAUTH } };
     metadata = new FakeSessionMetadata();

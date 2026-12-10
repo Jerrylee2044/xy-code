@@ -7,15 +7,15 @@ import type {
 } from '@xy-code/app-core/api';
 import { BUSINESS_WORKSPACE_DISABLED_ERROR_CODE, DaemonApiError } from '@xy-code/app-core/api';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 import { authStore } from '../src/stores/auth';
 import { modelsStore } from '../src/stores/models';
 
 
 const profile: ManagedUserInfo = {
   userId: 'u_1',
-  nickname: 'Kimi User',
+  nickname: 'XYCode User',
   status: 'active',
   region: 'mainland-cn',
   userLevel: 30,
@@ -33,14 +33,14 @@ function flushUserInfo(): Promise<void> {
 }
 
 function mockApi(getAuth: unknown, getUserInfo?: unknown): void {
-  initClientApi(createFakeKimiWebApi({
+  initClientApi(createFakeXYCodeWebApi({
     getAuth,
     getUserInfo: getUserInfo ?? vi.fn().mockResolvedValue({ kind: 'ok', userInfo: profile }),
   } as never));
 }
 
 beforeEach(() => {
-  setKimiClientDeps({ t: (key) => key });
+  setXYCodeClientDeps({ t: (key) => key });
   authStore().resetAuth();
   authStore().connectIssue = null;
   modelsStore().setModelsReady(false);
@@ -49,7 +49,7 @@ beforeEach(() => {
 
 afterEach(() => {
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
 });
 
 describe('kimi.auth — checkAuth snapshot', () => {
@@ -526,7 +526,7 @@ describe('kimi.auth — single-flight with trailing + epoch', () => {
 
 describe('kimi.auth — enterprise workspaces and membership revocation', () => {
   it('keeps hasBusinessWorkspace false for pure personal accounts', async () => {
-    initClientApi(createFakeKimiWebApi({
+    initClientApi(createFakeXYCodeWebApi({
       getAuth: vi.fn().mockResolvedValue(AUTHENTICATED),
       getUserInfo: vi.fn().mockResolvedValue({ kind: 'ok', userInfo: profile }),
       listManagedWorkspaces: vi.fn().mockResolvedValue({
@@ -550,7 +550,7 @@ describe('kimi.auth — enterprise workspaces and membership revocation', () => 
 
     const auth = authStore();
     expect(auth.hasBusinessWorkspace).toBe(false);
-    expect(auth.managedWorkspaces[0]?.name).toBe('Kimi User');
+    expect(auth.managedWorkspaces[0]?.name).toBe('XYCode User');
   });
 
   it('switches workspace, reports identity_switch telemetry, and reloads auth + models', async () => {
@@ -574,7 +574,7 @@ describe('kimi.auth — enterprise workspaces and membership revocation', () => 
         target: { kind: 'business', businessId: 'biz_42' },
       };
     });
-    initClientApi(createFakeKimiWebApi({
+    initClientApi(createFakeXYCodeWebApi({
       getAuth: vi.fn().mockResolvedValue(AUTHENTICATED),
       getUserInfo: vi.fn().mockImplementation(async () => ({
         kind: 'ok',
@@ -588,7 +588,7 @@ describe('kimi.auth — enterprise workspaces and membership revocation', () => 
           {
             kind: 'personal',
             key: 'personal',
-            name: 'Kimi User',
+            name: 'XYCode User',
             current: !inBusiness,
             disabled: false,
             switchable: true,
@@ -646,7 +646,7 @@ describe('kimi.auth — enterprise workspaces and membership revocation', () => 
       loggedOut = true;
       return { loggedOut: true };
     });
-    initClientApi(createFakeKimiWebApi({
+    initClientApi(createFakeXYCodeWebApi({
       getAuth: vi.fn().mockImplementation(async () => (loggedOut ? ANONYMOUS : AUTHENTICATED)),
       getUserInfo: vi.fn().mockResolvedValue({
         kind: 'error',
@@ -697,7 +697,7 @@ describe('kimi.auth — enterprise workspaces and membership revocation', () => 
         },
       ],
     });
-    initClientApi(createFakeKimiWebApi({
+    initClientApi(createFakeXYCodeWebApi({
       getAuth: vi.fn().mockResolvedValue(AUTHENTICATED),
       getUserInfo,
       listManagedWorkspaces,
@@ -724,7 +724,7 @@ describe('kimi.auth — enterprise workspaces and membership revocation', () => 
           };
         }),
     );
-    initClientApi(createFakeKimiWebApi({
+    initClientApi(createFakeXYCodeWebApi({
       getAuth: vi.fn().mockResolvedValue(ANONYMOUS),
       getUserInfo: vi.fn().mockResolvedValue({ kind: 'error', status: 401, message: 'Unauthorized' }),
       logout,
@@ -749,7 +749,7 @@ describe('kimi.auth — enterprise workspaces and membership revocation', () => 
 
   it('updates current workspace selection and surfaces a warning when post-switch listManagedWorkspaces fails', async () => {
     let listCalls = 0;
-    initClientApi(createFakeKimiWebApi({
+    initClientApi(createFakeXYCodeWebApi({
       getAuth: vi.fn().mockResolvedValue(AUTHENTICATED),
       getUserInfo: vi.fn().mockResolvedValue({
         kind: 'ok',
@@ -817,7 +817,7 @@ describe('kimi.auth — enterprise workspaces and membership revocation', () => 
 
   it('resolves probeMembership as soon as getUserInfo finishes without waiting on a slow listManagedWorkspaces call', async () => {
     let resolveWorkspaces!: (value: ManagedWorkspacesResult) => void;
-    initClientApi(createFakeKimiWebApi({
+    initClientApi(createFakeXYCodeWebApi({
       getAuth: vi.fn().mockResolvedValue(AUTHENTICATED),
       getUserInfo: vi.fn().mockResolvedValue({ kind: 'ok', userInfo: profile }),
       listManagedWorkspaces: vi.fn().mockImplementation(
@@ -850,7 +850,7 @@ describe('kimi.auth — enterprise workspaces and membership revocation', () => 
     });
     await flushUserInfo();
     expect(authStore().managedWorkspacesLoading).toBe(false);
-    expect(authStore().managedWorkspaces[0]?.name).toBe('Kimi User');
+    expect(authStore().managedWorkspaces[0]?.name).toBe('XYCode User');
   });
 
   it('keeps the revocation modal open and retries logout on confirm when initial revocation logout fails', async () => {
@@ -862,7 +862,7 @@ describe('kimi.auth — enterprise workspaces and membership revocation', () => 
       return { loggedOut: true };
     });
     const getAuth = vi.fn().mockResolvedValue(ANONYMOUS);
-    initClientApi(createFakeKimiWebApi({
+    initClientApi(createFakeXYCodeWebApi({
       getAuth,
       getUserInfo: vi.fn().mockResolvedValue({ kind: 'error', status: 401, message: 'Unauthorized' }),
       logout,
@@ -919,7 +919,7 @@ describe('kimi.auth — enterprise workspaces and membership revocation', () => 
       });
     });
 
-    initClientApi(createFakeKimiWebApi({
+    initClientApi(createFakeXYCodeWebApi({
       getAuth: vi.fn().mockResolvedValue(AUTHENTICATED),
       getUserInfo: vi.fn().mockResolvedValue({ kind: 'ok', userInfo: profile }),
       listManagedWorkspaces,
@@ -943,7 +943,7 @@ describe('kimi.auth — enterprise workspaces and membership revocation', () => 
 
     expect(authStore().managedWorkspacesLoading).toBe(false);
     expect(authStore().managedWorkspaces.map((ws) => ws.key)).toEqual(['personal']);
-    expect(authStore().managedWorkspaces[0]?.name).toBe('Kimi User');
+    expect(authStore().managedWorkspaces[0]?.name).toBe('XYCode User');
     expect(authStore().hasBusinessWorkspace).toBe(false);
   });
 
@@ -990,7 +990,7 @@ describe('kimi.auth — enterprise workspaces and membership revocation', () => 
         message: 'Removed.',
       });
 
-    initClientApi(createFakeKimiWebApi({
+    initClientApi(createFakeXYCodeWebApi({
       getAuth: vi.fn().mockImplementation(async () => (loggedOut ? ANONYMOUS : AUTHENTICATED)),
       getUserInfo: vi.fn().mockResolvedValue({ kind: 'ok', userInfo: profile }),
       listManagedWorkspaces,
@@ -1060,7 +1060,7 @@ describe('kimi.auth — enterprise workspaces and membership revocation', () => 
       return { kind: 'ok', workspaces: [personalWs, disabledAcmeWs] };
     });
 
-    initClientApi(createFakeKimiWebApi({
+    initClientApi(createFakeXYCodeWebApi({
       getAuth: vi.fn().mockResolvedValue(AUTHENTICATED),
       getUserInfo: vi.fn().mockResolvedValue({ kind: 'ok', userInfo: profile }),
       listManagedWorkspaces,
@@ -1139,7 +1139,7 @@ describe('kimi.auth — enterprise workspaces and membership revocation', () => 
       });
     });
 
-    initClientApi(createFakeKimiWebApi({
+    initClientApi(createFakeXYCodeWebApi({
       getAuth: vi.fn().mockResolvedValue(AUTHENTICATED),
       getUserInfo: vi.fn().mockResolvedValue({ kind: 'ok', userInfo: profile }),
       listManagedWorkspaces,
@@ -1235,7 +1235,7 @@ describe('kimi.auth — enterprise workspaces and membership revocation', () => 
       return Promise.resolve({ kind: 'ok', workspaces: [personalWs, disabledAcmeWs] });
     });
 
-    initClientApi(createFakeKimiWebApi({
+    initClientApi(createFakeXYCodeWebApi({
       getAuth,
       getUserInfo,
       listManagedWorkspaces,

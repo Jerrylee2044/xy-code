@@ -7,7 +7,7 @@ import {
   reconcileProviderCredentialUpdate,
   type CustomRegistryProviderEntry,
   type CustomRegistrySource,
-  type ManagedKimiConfigShape,
+  type ManagedXYCodeConfigShape,
 } from '@xy-code/xy-code-oauth';
 import { Error2 } from '#/_base/errors/errors';
 import { IAgentIdentity } from '#/app/agentIdentity/agentIdentity';
@@ -259,11 +259,11 @@ export class ModelsDevImportService implements IModelsDevImportService {
     const previousDefault = config.inspect<string>(DEFAULT_MODEL_SECTION).userValue;
     const previousDefaultProvider = config.inspect<string>(DEFAULT_PROVIDER_SECTION).userValue;
     const previousThinking =
-      config.inspect<ManagedKimiConfigShape['thinking']>(THINKING_SECTION).userValue;
+      config.inspect<ManagedXYCodeConfigShape['thinking']>(THINKING_SECTION).userValue;
     const next = {
       providers: { ...providers },
       models: { ...config.inspect<ModelsSection>(MODELS_SECTION).userValue },
-    } as ManagedKimiConfigShape;
+    } as ManagedXYCodeConfigShape;
     next.defaultModel = previousDefault;
     next['defaultProvider'] = previousDefaultProvider;
     next.thinking = previousThinking;

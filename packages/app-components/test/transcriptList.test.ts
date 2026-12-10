@@ -4,7 +4,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createApp, defineComponent, h, inject, nextTick, onMounted, reactive, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { HistoryStateKey } from '@xy-code/app-core/contracts';
 import { useTranscriptScroll, type TranscriptScroll } from '@xy-code/app-client/composables';
 import TranscriptList from '../src/chat/TranscriptList.vue';
@@ -207,7 +207,7 @@ beforeEach(async () => {
       ]);
     },
   }));
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   const mountPoint = document.createElement('div');
   scroller.append(mountPoint);
   app.mount(mountPoint);

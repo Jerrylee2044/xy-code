@@ -30,7 +30,7 @@ function installDocument(execResult: boolean | Error): FakeDocument {
 }
 
 function installBridge(writeClipboardText: unknown): void {
-  vi.stubGlobal('window', { kimiDesktop: { writeClipboardText } });
+  vi.stubGlobal('window', { xyCodeDesktop: { writeClipboardText } });
 }
 
 function installNavigator(clipboard: unknown): void {

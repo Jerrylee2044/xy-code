@@ -42,7 +42,7 @@
 #   updateChannel            src/app/update/configSection.ts
 #   watch                    src/app/watch/configSection.ts
 #   workspace                src/project/projectTrust/configSection.ts
-#   (overlay) kimiModelEnvOverlay  src/features/providerCatalog/config/envOverlay.ts
+#   (overlay) xyCodeModelEnvOverlay  src/features/providerCatalog/config/envOverlay.ts
 #   (overlay) servicesCredentialEnvOverlay  src/features/web/config/configSection.ts
 
 # ##########################################################################

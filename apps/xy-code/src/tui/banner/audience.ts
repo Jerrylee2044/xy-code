@@ -1,6 +1,6 @@
 import { fetchManagedUserInfo, type ManagedUserInfo } from '@xy-code/xy-code-oauth';
 
-import { currentKimiProfile } from '#/utils/region';
+import { currentXYCodeProfile } from '#/utils/region';
 
 export interface BannerAudienceContext {
   login: 'logged_in' | 'anonymous' | 'unknown';
@@ -83,7 +83,7 @@ export interface ResolveBannerAudienceOptions {
 }
 
 function bannerApiBaseUrl(): string {
-  return (process.env['XY_CODE_BASE_URL'] ?? currentKimiProfile().baseUrl).replace(/\/+$/, '');
+  return (process.env['XY_CODE_BASE_URL'] ?? currentXYCodeProfile().baseUrl).replace(/\/+$/, '');
 }
 
 function mapAccountRegion(region: string): 'cn' | 'oversea' | undefined {

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, type App } from 'vue';
 import { afterEach, describe, expect, it } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import type { ChatTurn, ToolCall } from '@xy-code/app-core/client/types';
 import BrowserSources from '../src/chat/tool-calls/browser/BrowserSources.vue';
 import { browserHandledDialogs } from '../src/chat/tool-calls/browserActivity';
@@ -48,7 +48,7 @@ describe('browser handled dialogs', () => {
     const host = document.createElement('div');
     document.body.append(host);
     const app = createApp({ render: () => h(BrowserSources, { turns: [{ id: 'turn', sessionId: 'session', role: 'assistant', no: 1, text: '', tools }] }) });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
     try {
       host.querySelector<HTMLButtonElement>('.bsrc-pill')!.click();
@@ -69,7 +69,7 @@ describe('BrowserSources dialogs group', () => {
     const host = document.createElement('div');
     document.body.append(host);
     app = createApp({ render: () => h(BrowserSources, { turns }) });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
     await nextTick();
     return host;

@@ -1,11 +1,11 @@
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { describe, expect, it } from 'vitest';
 
 import { managedWorkspaceDisplayName } from '../src/lib/managedWorkspace';
 
 describe('managedWorkspaceDisplayName', () => {
   it('falls back to localized "Not set" / "未设置" for empty and whitespace-only business names', () => {
-    const i18n = createKimiI18n({ locale: 'en' });
+    const i18n = createXYCodeI18n({ locale: 'en' });
     const translate = (key: string) => i18n.global.t(key);
 
     for (const name of ['', '   ']) {
@@ -19,7 +19,7 @@ describe('managedWorkspaceDisplayName', () => {
   });
 
   it('keeps non-empty business names and personal names unchanged', () => {
-    const i18n = createKimiI18n({ locale: 'zh' });
+    const i18n = createXYCodeI18n({ locale: 'zh' });
     const translate = (key: string) => i18n.global.t(key);
 
     expect(managedWorkspaceDisplayName({ kind: 'business', name: 'Acme Studio' }, translate)).toBe(

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { ConfigRegistry } from '#/app/config/configService';
 import { ErrorCodes, Error2 } from '#/errors';
-import { kimiModelEnvOverlay, ENV_MODEL_ALIAS_KEY } from '#/features/providerCatalog/config/envOverlay';
+import { xyCodeModelEnvOverlay, ENV_MODEL_ALIAS_KEY } from '#/features/providerCatalog/config/envOverlay';
 import {
   ENV_MODEL_PROVIDER_KEY,
   MODELS_SECTION,
@@ -53,7 +53,7 @@ describe('effectiveModelConfig', () => {
     });
   });
 
-  it('infers Anthropic effort metadata for an unknown Claude-marked model on a non-Kimi Anthropic provider', () => {
+  it('infers Anthropic effort metadata for an unknown Claude-marked model on a non-XYCode Anthropic provider', () => {
     expect(
       effectiveModelConfig(
         {
@@ -71,7 +71,7 @@ describe('effectiveModelConfig', () => {
     });
   });
 
-  it('infers Anthropic effort metadata for a bare Claude family alias on a non-Kimi Anthropic provider', () => {
+  it('infers Anthropic effort metadata for a bare Claude family alias on a non-XYCode Anthropic provider', () => {
     expect(
       effectiveModelConfig(
         {
@@ -89,7 +89,7 @@ describe('effectiveModelConfig', () => {
     });
   });
 
-  it('does not infer Anthropic effort metadata for a clearly non-Claude model on a non-Kimi Anthropic provider', () => {
+  it('does not infer Anthropic effort metadata for a clearly non-Claude model on a non-XYCode Anthropic provider', () => {
     expect(
       effectiveModelConfig(
         {
@@ -108,7 +108,7 @@ describe('effectiveModelConfig', () => {
     });
   });
 
-  it('does not infer Anthropic effort metadata for a Kimi provider routed through the Anthropic protocol', () => {
+  it('does not infer Anthropic effort metadata for a XYCode provider routed through the Anthropic protocol', () => {
     const model: ModelRecord = {
       provider: 'managed:xy-code',
       model: 'kimi-for-coding',
@@ -278,11 +278,11 @@ describe('models TOML transforms', () => {
 
 type EnvMap = Readonly<Record<string, string | undefined>>;
 
-function applyKimiModelEnvOverlay(
+function applyXYCodeModelEnvOverlay(
   env: EnvMap,
   effective: Record<string, unknown> = {},
 ): { readonly changed: readonly string[]; readonly effective: Record<string, unknown> } {
-  const changed = kimiModelEnvOverlay.apply(
+  const changed = xyCodeModelEnvOverlay.apply(
     effective,
     (name) => env[name],
     (domain, value) => {
@@ -304,7 +304,7 @@ function expectConfigInvalid(fn: () => unknown): void {
   throw new Error('expected config.invalid');
 }
 
-describe('kimiModelEnvOverlay', () => {
+describe('xyCodeModelEnvOverlay', () => {
   it('does nothing when KIMI_MODEL_NAME is absent', () => {
     const effective = {
       models: {
@@ -313,14 +313,14 @@ describe('kimiModelEnvOverlay', () => {
       defaultModel: 'existing',
     };
 
-    const result = applyKimiModelEnvOverlay({}, effective);
+    const result = applyXYCodeModelEnvOverlay({}, effective);
 
     expect(result.changed).toEqual([]);
     expect(result.effective).toEqual(effective);
   });
 
   it('applies request overrides when KIMI_MODEL_NAME is absent', () => {
-    const { changed, effective } = applyKimiModelEnvOverlay({
+    const { changed, effective } = applyXYCodeModelEnvOverlay({
       KIMI_MODEL_TEMPERATURE: '0.3',
       KIMI_MODEL_THINKING_KEEP: 'all',
     });
@@ -333,7 +333,7 @@ describe('kimiModelEnvOverlay', () => {
   });
 
   it('synthesizes an env model alias and default model from the minimal env set', () => {
-    const { changed, effective } = applyKimiModelEnvOverlay({
+    const { changed, effective } = applyXYCodeModelEnvOverlay({
       KIMI_MODEL_NAME: 'kimi-for-coding',
     });
 
@@ -353,7 +353,7 @@ describe('kimiModelEnvOverlay', () => {
   });
 
   it('omits baseUrl for openai so the base SDK default applies at construction', () => {
-    const { effective } = applyKimiModelEnvOverlay(
+    const { effective } = applyXYCodeModelEnvOverlay(
       { KIMI_MODEL_NAME: 'env-model' },
       { providers: { [ENV_MODEL_PROVIDER_KEY]: { type: 'openai' } } },
     );
@@ -364,7 +364,7 @@ describe('kimiModelEnvOverlay', () => {
   });
 
   it('omits baseUrl for anthropic so the SDK picks its default', () => {
-    const { effective } = applyKimiModelEnvOverlay(
+    const { effective } = applyXYCodeModelEnvOverlay(
       { KIMI_MODEL_NAME: 'env-model' },
       { providers: { [ENV_MODEL_PROVIDER_KEY]: { type: 'anthropic' } } },
     );
@@ -375,7 +375,7 @@ describe('kimiModelEnvOverlay', () => {
   });
 
   it('honors an explicit baseUrl over the type default', () => {
-    const { effective } = applyKimiModelEnvOverlay(
+    const { effective } = applyXYCodeModelEnvOverlay(
       { KIMI_MODEL_NAME: 'env-model' },
       {
         providers: {
@@ -390,7 +390,7 @@ describe('kimiModelEnvOverlay', () => {
   });
 
   it('keeps an explicit env provider type instead of the kimi default', () => {
-    const { changed, effective } = applyKimiModelEnvOverlay(
+    const { changed, effective } = applyXYCodeModelEnvOverlay(
       { KIMI_MODEL_NAME: 'env-model' },
       { providers: { [ENV_MODEL_PROVIDER_KEY]: { type: 'openai', baseUrl: 'http://x' } } },
     );
@@ -403,7 +403,7 @@ describe('kimiModelEnvOverlay', () => {
 
   it('preserves configured aliases while adding the env alias', () => {
     const existing = { provider: 'p', model: 'm', maxContextSize: 1000 };
-    const { effective } = applyKimiModelEnvOverlay(
+    const { effective } = applyXYCodeModelEnvOverlay(
       { KIMI_MODEL_NAME: 'env-model' },
       { models: { existing } },
     );
@@ -415,7 +415,7 @@ describe('kimiModelEnvOverlay', () => {
   });
 
   it('maps extended model metadata and request overrides', () => {
-    const { changed, effective } = applyKimiModelEnvOverlay({
+    const { changed, effective } = applyXYCodeModelEnvOverlay({
       KIMI_MODEL_NAME: 'env-model',
       KIMI_MODEL_MAX_CONTEXT_SIZE: '1000000',
       KIMI_MODEL_MAX_OUTPUT_SIZE: '8192',
@@ -452,7 +452,7 @@ describe('kimiModelEnvOverlay', () => {
   });
 
   it('falls back to legacy KIMI_MODEL_MAX_TOKENS for completion overrides', () => {
-    const { effective } = applyKimiModelEnvOverlay({
+    const { effective } = applyXYCodeModelEnvOverlay({
       KIMI_MODEL_NAME: 'env-model',
       KIMI_MODEL_MAX_TOKENS: '2048',
     });
@@ -470,13 +470,13 @@ describe('kimiModelEnvOverlay', () => {
     ['KIMI_MODEL_TOP_P', 'NaN'],
   ])('throws config.invalid for invalid %s=%s', (key, value) => {
     expectConfigInvalid(() =>
-      applyKimiModelEnvOverlay({ KIMI_MODEL_NAME: 'env-model', [key]: value }),
+      applyXYCodeModelEnvOverlay({ KIMI_MODEL_NAME: 'env-model', [key]: value }),
     );
   });
 
   it('strips env-only model values before write-back', () => {
     expect(
-      kimiModelEnvOverlay.strip?.(
+      xyCodeModelEnvOverlay.strip?.(
         'models',
         {
           user: { provider: 'p', model: 'm', maxContextSize: 1000 },
@@ -493,15 +493,15 @@ describe('kimiModelEnvOverlay', () => {
     });
 
     expect(
-      kimiModelEnvOverlay.strip?.('defaultModel', ENV_MODEL_ALIAS_KEY, {
+      xyCodeModelEnvOverlay.strip?.('defaultModel', ENV_MODEL_ALIAS_KEY, {
         default_model: 'user',
       }),
     ).toBe('user');
-    expect(kimiModelEnvOverlay.strip?.('modelOverrides', { temperature: 0.3 }, {})).toBeUndefined();
+    expect(xyCodeModelEnvOverlay.strip?.('modelOverrides', { temperature: 0.3 }, {})).toBeUndefined();
   });
 
   it('self-registers into ConfigRegistry without ProviderCatalogService instantiation', () => {
     const freshRegistry = new ConfigRegistry();
-    expect(freshRegistry.listEffectiveOverlays()).toContain(kimiModelEnvOverlay);
+    expect(freshRegistry.listEffectiveOverlays()).toContain(xyCodeModelEnvOverlay);
   });
 });

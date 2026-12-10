@@ -1,6 +1,6 @@
 import { computed, effectScope, getCurrentScope, watchEffect, type EffectScope } from 'vue';
 import { afterEach, assert, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { AppTask, KimiEventConnection } from '@xy-code/app-core/api';
+import type { AppTask, XYCodeEventConnection } from '@xy-code/app-core/api';
 import { useTaskClock as createTaskClock } from '../src/client/useTaskClock';
 import { useTaskOutputStream } from '../src/client/useTaskOutputStream';
 
@@ -75,7 +75,7 @@ describe('useTaskClock explicit disposal without a Vue scope', () => {
 describe('useTaskOutputStream', () => {
   function setup() {
     const connection = { watchTaskOutput: vi.fn(), unwatchTaskOutput: vi.fn() };
-    const stream = useTaskOutputStream({ connection: () => connection as unknown as KimiEventConnection });
+    const stream = useTaskOutputStream({ connection: () => connection as unknown as XYCodeEventConnection });
     return { connection, stream };
   }
 

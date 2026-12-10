@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, nextTick, ref, type App } from 'vue';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { IconResolverKey } from '@xy-code/app-ui';
 import { getIcon, type IconName } from '@xy-code/app-ui/icons';
 import type { SessionContextItemSummary, SessionContextItemsResponse } from '@xy-code/app-core/api';
@@ -20,7 +20,7 @@ vi.mock('@xy-code/app-client/client', () => ({
     getSessionContextItems: mocks.getSessionContextItems,
     getSessionContextItem: mocks.getSessionContextItem,
   }),
-  useKimiWebClient: () => mocks.client,
+  useXYCodeWebClient: () => mocks.client,
   sessionObservationOptions: (sessionId: string | undefined) => (sessionId ? mocks.observation : undefined),
 }));
 
@@ -86,7 +86,7 @@ async function mountPanel(): Promise<HTMLDivElement> {
   host = document.createElement('div');
   document.body.append(host);
   app = createApp(ContextPanel, { sessionId: 's1' });
-  app.use(createKimiI18n({ locale: 'zh' }));
+  app.use(createXYCodeI18n({ locale: 'zh' }));
   app.provide(IconResolverKey, (name) => getIcon(name as IconName)?.component);
   app.mount(host);
   await settle();

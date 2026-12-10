@@ -2,11 +2,11 @@ import { TuiAltScreen, type Component, type Focusable } from '@xy-code/pi-tui';
 import type { DeviceAuthorization } from '@xy-code/xy-code-oauth';
 import type { ReverseRpcModalOwner } from '../reverse-rpc/modal-coordinator';
 
-import type { KimiHarness, Session, ThinkingEffort } from '@xy-code/xy-code-sdk';
+import type { XYCodeHarness, Session, ThinkingEffort } from '@xy-code/xy-code-sdk';
 
 import type { ColorToken, ThemeName } from '#/tui/theme';
 
-import { LLM_NOT_SET_MESSAGE } from '../constant/kimi-tui';
+import { LLM_NOT_SET_MESSAGE } from '../constant/xy-code-tui';
 import type { AuthFlowController } from '../controllers/auth-flow';
 import type { BtwPanelController } from '../controllers/btw-panel';
 import type { ModelMigrationController } from '../controllers/model-migration';
@@ -116,7 +116,7 @@ export { handleWorkspaceCommand } from './workspace';
 export interface SlashCommandHost {
   state: TUIState;
   session: Session | undefined;
-  readonly harness: KimiHarness;
+  readonly harness: XYCodeHarness;
   cancelInFlight: (() => void) | undefined;
   deferUserMessages: boolean;
 

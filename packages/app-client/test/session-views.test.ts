@@ -23,7 +23,7 @@ import { formatTime, sessionViewsStore } from '../src/stores/sessionViews';
 import { sessionsStore } from '../src/stores/sessions';
 import { workspacesStore } from '../src/stores/workspaces';
 import { usePinnedOrdering } from '../src/composables/usePinnedOrdering';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
 import { sessionWorktree } from '../src/testing/worktreeFixtures';
 
 const T1 = '2026-01-01T00:00:00.000Z';
@@ -118,7 +118,7 @@ function resetStores(): void {
 
 beforeEach(() => {
   memStorage.clear();
-  initClientApi(createFakeKimiWebApi({ deviceApi: () => createFakeKimiWebApi() }));
+  initClientApi(createFakeXYCodeWebApi({ deviceApi: () => createFakeXYCodeWebApi() }));
   resetStores();
 });
 

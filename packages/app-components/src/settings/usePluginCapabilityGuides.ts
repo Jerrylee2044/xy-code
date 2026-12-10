@@ -3,10 +3,10 @@ import { useI18n } from 'vue-i18n';
 import { toast } from '@xy-code/app-client/client';
 import { track } from '@xy-code/app-client/contracts';
 import {
-  isKimiCuMacCapability,
-  isKimiCuPermissionMissing,
+  isXYCodeCuMacCapability,
+  isXYCodeCuPermissionMissing,
   isWebBridgeExtensionDisconnected,
-  readKimiCuPermissions,
+  readXYCodeCuPermissions,
   usePlugins,
   type PluginViewModel,
 } from '@xy-code/app-client/composables';
@@ -47,9 +47,9 @@ export function usePluginCapabilityGuides(rows: ComputedRef<readonly PluginViewM
     if (row.capability.install.running) return undefined;
     return row.capability.steps.find((step) => step.id === 'extension')?.state === 'ok';
   });
-  const cuRow = computed(() => rows.value.find((row) => isKimiCuMacCapability(row)));
+  const cuRow = computed(() => rows.value.find((row) => isXYCodeCuMacCapability(row)));
   const cuGranted = computed(() =>
-    cuRow.value === undefined ? undefined : readKimiCuPermissions(cuRow.value).granted,
+    cuRow.value === undefined ? undefined : readXYCodeCuPermissions(cuRow.value).granted,
   );
 
   function clearGuidePoll(): void {
@@ -104,7 +104,7 @@ export function usePluginCapabilityGuides(rows: ComputedRef<readonly PluginViewM
     cuPermissionWaiting.value = false;
     const snapshot = cuRow.value === undefined
       ? { accessibility: false, screenRecording: false, granted: false }
-      : readKimiCuPermissions(cuRow.value);
+      : readXYCodeCuPermissions(cuRow.value);
     const result = snapshot.granted
       ? 'granted'
       : (snapshot.accessibility || snapshot.screenRecording)
@@ -124,14 +124,14 @@ export function usePluginCapabilityGuides(rows: ComputedRef<readonly PluginViewM
     await refreshCapability('kimi-cu');
     if (!cuWatchActive) return;
     const row = cuRow.value;
-    if (row === undefined || readKimiCuPermissions(row).granted || Date.now() >= cuDeadlineAt) {
+    if (row === undefined || readXYCodeCuPermissions(row).granted || Date.now() >= cuDeadlineAt) {
       finishCuPermissionWatch();
     }
   }
 
   function startCuPermissionWatch(entry: PluginGuideEntry): void {
     const row = cuRow.value;
-    if (cuWatchActive || row === undefined || !isKimiCuMacCapability(row)) return;
+    if (cuWatchActive || row === undefined || !isXYCodeCuMacCapability(row)) return;
     cuWatchActive = true;
     cuDeadlineAt = Date.now() + CU_PERMISSION_TIMEOUT_MS;
     cuPermissionWaiting.value = true;
@@ -153,7 +153,7 @@ export function usePluginCapabilityGuides(rows: ComputedRef<readonly PluginViewM
 
   async function requestCuPermissionsFromDetail(): Promise<void> {
     const row = cuRow.value;
-    if (row === undefined || !isKimiCuMacCapability(row) || cuWatchActive) return;
+    if (row === undefined || !isXYCodeCuMacCapability(row) || cuWatchActive) return;
     startCuPermissionWatch('detail');
     const result = await requestCapabilityPermissions('kimi-cu');
     if (!cuWatchActive) return;
@@ -169,7 +169,7 @@ export function usePluginCapabilityGuides(rows: ComputedRef<readonly PluginViewM
       return;
     }
     const latest = cuRow.value;
-    if (latest === undefined || readKimiCuPermissions(latest).granted || Date.now() >= cuDeadlineAt) {
+    if (latest === undefined || readXYCodeCuPermissions(latest).granted || Date.now() >= cuDeadlineAt) {
       finishCuPermissionWatch();
     }
   }
@@ -226,7 +226,7 @@ export function usePluginCapabilityGuides(rows: ComputedRef<readonly PluginViewM
       openWebBridgeGuide('install');
       return;
     }
-    if (isKimiCuPermissionMissing(target)) {
+    if (isXYCodeCuPermissionMissing(target)) {
       startCuPermissionWatch('install');
     }
   }

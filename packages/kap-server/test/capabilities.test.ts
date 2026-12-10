@@ -40,12 +40,12 @@ describe('server-v2 /api/v1 capabilities', () => {
       expect(capabilityStatusSchema.parse(capability)).toBeTruthy();
       expect(capability.install.running).toBe(false);
     }
-    const kimiCu = parsed.capabilities.find((c) => c.id === 'kimi-cu');
+    const xyCodeCu = parsed.capabilities.find((c) => c.id === 'kimi-cu');
     if (process.platform === 'darwin' || (process.platform === 'win32' && process.arch === 'x64')) {
-      expect(kimiCu?.supported).toBe(true);
+      expect(xyCodeCu?.supported).toBe(true);
     } else {
-      expect(kimiCu?.supported).toBe(false);
-      expect(kimiCu?.state).toBe('unsupported');
+      expect(xyCodeCu?.supported).toBe(false);
+      expect(xyCodeCu?.state).toBe('unsupported');
     }
     const webbridge = parsed.capabilities.find((c) => c.id === 'kimi-webbridge');
     expect(webbridge?.supported).toBe(true);

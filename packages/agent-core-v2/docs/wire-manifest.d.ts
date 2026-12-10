@@ -310,7 +310,7 @@ interface FullCompactionBeginPayload {
 interface FullCompactionCancelPayload {
   _name: 'full_compaction.cancel';
   agentId: string;
-  /** KimiErrorPayload */
+  /** XYCodeErrorPayload */
   error?: {
     code: (typeof ErrorCodes)[keyof typeof ErrorCodes];
     message: string;
@@ -963,7 +963,7 @@ interface TurnEndedPayload {
   agentId: string;
   turnId: number;
   reason: 'completed' | 'cancelled' | 'failed' | 'blocked';
-  /** KimiErrorPayload */
+  /** XYCodeErrorPayload */
   error?: {
     code: (typeof ErrorCodes)[keyof typeof ErrorCodes];
     message: string;

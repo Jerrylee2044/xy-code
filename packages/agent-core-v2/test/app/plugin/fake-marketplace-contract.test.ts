@@ -3,18 +3,18 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { zipArchive } from '@xy-code/testkit/fixtures';
-import { createKimiServices, serviceError, type KimiServices } from '@xy-code/testkit/services';
+import { createXYCodeServices, serviceError, type XYCodeServices } from '@xy-code/testkit/services';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { downloadZip } from '#/app/plugin/archive';
 import { PluginManager } from '#/app/plugin/manager';
 import { parsePluginMarketplace, pluginMarketplaceUrl, readPluginMarketplace } from '#/app/plugin/marketplace';
 
-let services: KimiServices;
+let services: XYCodeServices;
 let home: string;
 
 beforeEach(async () => {
-  services = createKimiServices();
+  services = createXYCodeServices();
   home = await mkdtemp(join(tmpdir(), 'fake-marketplace-contract-'));
 });
 
@@ -25,12 +25,12 @@ afterEach(async () => {
 
 function demoArchive(): Uint8Array {
   return zipArchive({
-    'kimi.plugin.json': JSON.stringify({ name: 'demo', version: '1.0.0', skills: ['./skills'] }),
+    'xy-code.plugin.json': JSON.stringify({ name: 'demo', version: '1.0.0', skills: ['./skills'] }),
     'skills/demo/SKILL.md': '---\nname: demo\ndescription: Demo skill\n---\n\nBody',
   });
 }
 
-describe('the testkit Kimi services answer the real plugin marketplace client', () => {
+describe('the testkit XYCode services answer the real plugin marketplace client', () => {
   it('serves a catalog the client parses and an archive the plugin manager verifies and installs', async () => {
     const archive = services.pluginArchive('demo-1.0.0.zip', demoArchive());
     services.pluginMarketplace({
@@ -39,7 +39,7 @@ describe('the testkit Kimi services answer the real plugin marketplace client', 
 
     const read = await readPluginMarketplace({ source: pluginMarketplaceUrl(services.baseUrl), workDir: home, fetchImpl: services.fetch });
     const entry = parsePluginMarketplace(read.raw, read.location).plugins[0];
-    const manager = new PluginManager({ kimiHomeDir: home });
+    const manager = new PluginManager({ xyCodeHomeDir: home });
     await manager.load();
     const installed = await manager.install(entry?.source ?? '', {
       expectedSha256: entry?.sha256sum,

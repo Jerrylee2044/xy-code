@@ -15,7 +15,7 @@ let host: HTMLDivElement;
 beforeEach(() => {
   host = document.createElement('div');
   document.body.append(host);
-  Object.defineProperty(window, 'kimiDesktop', {
+  Object.defineProperty(window, 'xyCodeDesktop', {
     configurable: true,
     value: { isScreenshotSupported: () => true },
   });

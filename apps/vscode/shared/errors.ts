@@ -116,14 +116,14 @@ export interface DescribedRuntimeError {
 
 export function describeCaughtRuntimeError(
   error: unknown,
-  extractKimiError: (err: unknown) => { code: string; details?: Record<string, unknown> } | undefined,
+  extractXYCodeError: (err: unknown) => { code: string; details?: Record<string, unknown> } | undefined,
 ): DescribedRuntimeError {
-  const kimiErr = extractKimiError(error);
-  const code = kimiErr?.code ?? "internal";
+  const xyCodeErr = extractXYCodeError(error);
+  const code = xyCodeErr?.code ?? "internal";
   const detail = error instanceof Error ? error.message : String(error);
   const providerErrorCode =
-    typeof kimiErr?.details?.["providerErrorCode"] === "string"
-      ? kimiErr.details["providerErrorCode"]
+    typeof xyCodeErr?.details?.["providerErrorCode"] === "string"
+      ? xyCodeErr.details["providerErrorCode"]
       : undefined;
   const membershipRevoked = isBusinessMembershipRevoked(providerErrorCode, detail);
   return {

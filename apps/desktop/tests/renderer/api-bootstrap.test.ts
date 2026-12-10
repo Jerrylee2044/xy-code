@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { ModuleKind, transpileModule } from 'typescript';
-import { createKimiWebApi, type KimiWebApi } from '@xy-code/app-core/api';
+import { createXYCodeWebApi, type XYCodeWebApi } from '@xy-code/app-core/api';
 import desktopBootstrap from '../../src/renderer/api/bootstrap.ts?raw';
 
 const bootstraps = [{ name: 'desktop', source: desktopBootstrap }];
@@ -9,18 +9,18 @@ function loadBootstrap(rawSource: string, dev: boolean) {
   const source = rawSource.replaceAll('import.meta', 'importMeta');
   const { outputText } = transpileModule(source, { compilerOptions: { module: ModuleKind.CommonJS } });
   const disposeHandlers: Array<() => void> = [];
-  const createApi = vi.fn(createKimiWebApi);
-  const exports = {} as { api: KimiWebApi; getKimiWebApi: () => KimiWebApi };
-  const window: { __kimiApi?: KimiWebApi } = {};
+  const createApi = vi.fn(createXYCodeWebApi);
+  const exports = {} as { api: XYCodeWebApi; getXYCodeWebApi: () => XYCodeWebApi };
+  const window: { __kimiApi?: XYCodeWebApi } = {};
   const dependencies: Record<string, unknown> = {
-    '@xy-code/app-core/api': { createKimiWebApi: createApi },
+    '@xy-code/app-core/api': { createXYCodeWebApi: createApi },
     '@xy-code/app-core/lib': { getCredential: () => undefined, markAuthRequired: vi.fn() },
     '@xy-code/app-client/trace': {
       traceRestRequest: vi.fn(), traceRestResponse: vi.fn(), traceRestFailure: vi.fn(),
       traceWsIn: vi.fn(), traceWsLifecycle: vi.fn(), traceWsOut: vi.fn(), traceKeyEvent: vi.fn(),
     },
     './config': {
-      readKimiApiConfig: () => ({
+      readXYCodeApiConfig: () => ({
         serverHttpUrl: 'http://bootstrap.test', clientId: 'test', clientName: 'test',
         clientVersion: '0', clientUiMode: 'test',
       }),
@@ -46,8 +46,8 @@ describe.each(bootstraps)('$name API bootstrap', ({ name, source }) => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(envelope({ status: 'ok', uptime_sec: 5 })));
     const bootstrap = loadBootstrap(source, false);
     expect(bootstrap.createApi).toHaveBeenCalledOnce();
-    expect(bootstrap.getKimiWebApi()).toBe(bootstrap.api);
-    expect(bootstrap.getKimiWebApi()).toBe(bootstrap.api);
+    expect(bootstrap.getXYCodeWebApi()).toBe(bootstrap.api);
+    expect(bootstrap.getXYCodeWebApi()).toBe(bootstrap.api);
     expect(bootstrap.disposeHandlers).toHaveLength(0);
     expect(bootstrap.window.__kimiApi).toBeUndefined();
     await expect(bootstrap.api.getHealth()).resolves.toEqual({ status: 'ok', uptimeSec: 5 });

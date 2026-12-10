@@ -3,15 +3,15 @@ import { createApp, h, nextTick, reactive, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AppModel } from '@xy-code/app-core/api';
 import type { QuickModelMenuAction, QuickModelMenuPayload } from '@xy-code/app-core/quick-model-menu';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { IconResolverKey } from '@xy-code/app-ui';
 import { getIcon, type IconName } from '@xy-code/app-ui/icons';
 import ModelQuickMenu from '../src/composer/ModelQuickMenu.vue';
 
-const kimiModels: AppModel[] = [
-  { id: 'kimi/k2.5', provider: 'managed:xy-code', model: 'k2.5', displayName: 'Kimi K2.5', maxContextSize: 262144, capabilities: ['thinking', 'tool_use', 'image_in'], supportEfforts: ['low', 'high'], defaultEffort: 'high' },
-  { id: 'kimi/turbo', provider: 'managed:xy-code', model: 'turbo', displayName: 'Kimi K2 Turbo', maxContextSize: 262144, capabilities: ['tool_use'] },
-  { id: 'kimi/thinking', provider: 'managed:xy-code', model: 'thinking', displayName: 'Kimi K2 Thinking', maxContextSize: 262144, capabilities: ['always_thinking', 'tool_use'] },
+const xyCodeModels: AppModel[] = [
+  { id: 'kimi/k2.5', provider: 'managed:xy-code', model: 'k2.5', displayName: 'XYCode K2.5', maxContextSize: 262144, capabilities: ['thinking', 'tool_use', 'image_in'], supportEfforts: ['low', 'high'], defaultEffort: 'high' },
+  { id: 'kimi/turbo', provider: 'managed:xy-code', model: 'turbo', displayName: 'XYCode K2 Turbo', maxContextSize: 262144, capabilities: ['tool_use'] },
+  { id: 'kimi/thinking', provider: 'managed:xy-code', model: 'thinking', displayName: 'XYCode K2 Thinking', maxContextSize: 262144, capabilities: ['always_thinking', 'tool_use'] },
 ];
 
 const otherModels: AppModel[] = [
@@ -28,15 +28,15 @@ let menuProps: { state: QuickModelMenuPayload; maxHeight: number };
 
 function initialState(overrides: Partial<QuickModelMenuPayload> = {}): QuickModelMenuPayload {
   return {
-    models: [...kimiModels, ...otherModels],
-    recentModels: [kimiModels[0]!, otherModels[0]!, otherModels[1]!],
-    providerModels: kimiModels,
+    models: [...xyCodeModels, ...otherModels],
+    recentModels: [xyCodeModels[0]!, otherModels[0]!, otherModels[1]!],
+    providerModels: xyCodeModels,
     providers: [
-      { id: 'managed:xy-code', label: 'Kimi 订阅' },
+      { id: 'managed:xy-code', label: 'XYCode 订阅' },
       { id: 'openrouter', label: 'openrouter' },
     ],
     activeProvider: 'managed:xy-code',
-    activeProviderLabel: 'Kimi 订阅',
+    activeProviderLabel: 'XYCode 订阅',
     currentModelId: 'kimi/k2.5',
     currentEffort: 'high',
     ...overrides,
@@ -65,7 +65,7 @@ function mountMenu(state: QuickModelMenuPayload, maxHeight = 480): void {
         onDismiss: () => { dismissed += 1; },
       }),
   });
-  app.use(createKimiI18n({ locale: 'zh' }));
+  app.use(createXYCodeI18n({ locale: 'zh' }));
   app.provide(IconResolverKey, (name) => getIcon(name as IconName)?.component);
   app.mount(host);
 }
@@ -95,12 +95,12 @@ describe('ModelQuickMenu states', () => {
   it('renders recent models as two-line rows and repeats the current provider group as single-line rows', () => {
     mountMenu(initialState());
     const labels = [...host.querySelectorAll('.mqm-body > .mqm-label')].map((el) => el.textContent?.trim());
-    expect(labels).toEqual(['最近使用', 'Kimi 订阅']);
+    expect(labels).toEqual(['最近使用', 'XYCode 订阅']);
     const recentRows = rows('.mqm-recent-scroll .mqm-row');
     expect(recentRows).toHaveLength(3);
     expect(recentRows.every((row) => row.classList.contains('mqm-row--two-line'))).toBe(true);
-    expect(recentRows[0]?.querySelector('.mqm-two-line-text > .mqm-name')?.textContent).toBe('Kimi K2.5');
-    expect(recentRows[0]?.querySelector('.mqm-two-line-text > .mqm-provider')?.textContent).toBe('Kimi 订阅');
+    expect(recentRows[0]?.querySelector('.mqm-two-line-text > .mqm-name')?.textContent).toBe('XYCode K2.5');
+    expect(recentRows[0]?.querySelector('.mqm-two-line-text > .mqm-provider')?.textContent).toBe('XYCode 订阅');
     expect(recentRows[1]?.querySelector('.mqm-two-line-text > .mqm-provider')?.textContent).toBe('openrouter');
     const providerRows = rows('.mqm-provider-scroll .mqm-row');
     expect(providerRows.every((row) => !row.classList.contains('mqm-row--two-line') && row.querySelector('.mqm-provider') === null)).toBe(true);
@@ -108,7 +108,7 @@ describe('ModelQuickMenu states', () => {
   });
 
   it('names providers from the supplied labels when the provider catalog is not loaded', async () => {
-    mountMenu(initialState({ providers: [{ id: 'managed:xy-code', label: 'Kimi 订阅' }, { id: 'openrouter', label: 'My Router' }] }));
+    mountMenu(initialState({ providers: [{ id: 'managed:xy-code', label: 'XYCode 订阅' }, { id: 'openrouter', label: 'My Router' }] }));
     expect(rows('.mqm-recent-scroll .mqm-row')[1]?.querySelector('.mqm-provider')?.textContent).toBe('My Router');
     host.querySelector<HTMLElement>('[data-row-key="recent:openrouter/sonnet"]')!.dispatchEvent(new MouseEvent('mouseenter'));
     await vi.advanceTimersByTimeAsync(501);
@@ -124,7 +124,7 @@ describe('ModelQuickMenu states', () => {
   it('hides the recent section entirely when empty', () => {
     mountMenu(initialState({ recentModels: [] }));
     expect(host.textContent).not.toContain('最近使用');
-    expect(host.querySelector('.mqm-body > .mqm-label')?.textContent?.trim()).toBe('Kimi 订阅');
+    expect(host.querySelector('.mqm-body > .mqm-label')?.textContent?.trim()).toBe('XYCode 订阅');
   });
 
   it('shows a 500ms hover capability card on model rows', async () => {
@@ -150,7 +150,7 @@ describe('ModelQuickMenu states', () => {
     const flyout = host.querySelector('.mqm-flyout')!;
     expect(flyout.textContent).toContain('供应商');
     const options = [...flyout.querySelectorAll<HTMLElement>('.mqm-row')];
-    expect(options.map((el) => el.textContent?.trim())).toEqual(['Kimi 订阅', 'openrouter']);
+    expect(options.map((el) => el.textContent?.trim())).toEqual(['XYCode 订阅', 'openrouter']);
     options[1]!.click();
     await nextTick();
     expect(actions).toEqual([{ type: 'select-provider', providerId: 'openrouter' }]);
@@ -166,7 +166,7 @@ describe('ModelQuickMenu states', () => {
     const longLabel = 'openai-compatible-chat-completions-gateway';
     mountMenu(initialState({
       providers: [
-        { id: 'managed:xy-code', label: 'Kimi 订阅' },
+        { id: 'managed:xy-code', label: 'XYCode 订阅' },
         { id: 'long-provider', label: longLabel },
       ],
       activeProvider: 'long-provider',
@@ -176,7 +176,7 @@ describe('ModelQuickMenu states', () => {
     await nextTick();
 
     const names = [...host.querySelectorAll<HTMLElement>('.mqm-flyout .mqm-solo-name')];
-    expect(names.map((el) => el.textContent)).toEqual(['Kimi 订阅', longLabel]);
+    expect(names.map((el) => el.textContent)).toEqual(['XYCode 订阅', longLabel]);
     const actionValue = host.querySelector<HTMLElement>('.mqm-actions [data-row-key="action:provider"] .mqm-action-value');
     const groupLabel = host.querySelector<HTMLElement>('.mqm-body > .mqm-label .mqm-label-text');
     expect(actionValue?.textContent).toBe(longLabel);
@@ -187,7 +187,7 @@ describe('ModelQuickMenu states', () => {
     names[0]!.dispatchEvent(new MouseEvent('pointermove', { bubbles: true, clientX: 24, clientY: 18 }));
     await vi.advanceTimersByTimeAsync(200);
     await nextTick();
-    expect(document.querySelector('.ui-tip__bubble')?.textContent).toBe('Kimi 订阅');
+    expect(document.querySelector('.ui-tip__bubble')?.textContent).toBe('XYCode 订阅');
     names[0]!.dispatchEvent(new MouseEvent('mouseout', { bubbles: true, relatedTarget: names[1] }));
     await nextTick();
 
@@ -333,7 +333,7 @@ describe('ModelQuickMenu states', () => {
   it('checks the current effort in the search submenu only when the result is the active model', async () => {
     mountMenu(initialState());
     const input = host.querySelector<HTMLInputElement>('.mqm-search__input')!;
-    input.value = 'Kimi K2.5';
+    input.value = 'XYCode K2.5';
     input.dispatchEvent(new Event('input'));
     await nextTick();
     host.querySelector<HTMLElement>('[data-row-key="search:kimi/k2.5"]')!.click();

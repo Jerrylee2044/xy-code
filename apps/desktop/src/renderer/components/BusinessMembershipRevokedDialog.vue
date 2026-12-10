@@ -2,14 +2,14 @@
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { Button, Dialog } from '@xy-code/app-ui';
-import { useKimiWebClient } from '@xy-code/app-client/client';
+import { useXYCodeWebClient } from '@xy-code/app-client/client';
 
 const emit = defineEmits<{
   relogin: [];
 }>();
 
 const { t } = useI18n();
-const client = useKimiWebClient();
+const client = useXYCodeWebClient();
 const acknowledging = ref(false);
 
 async function onConfirm(): Promise<void> {

@@ -1,4 +1,4 @@
-import type { KimiConfig } from '#/index';
+import type { XYCodeConfig } from '#/index';
 import { describe, expect, it, vi } from 'vitest';
 
 import {
@@ -108,7 +108,7 @@ describe('catalogModelToAlias', () => {
 
 describe('applyCatalogProvider', () => {
   it('writes provider, model aliases, and defaults', () => {
-    const config = { providers: {} } as KimiConfig;
+    const config = { providers: {} } as XYCodeConfig;
     const result = applyCatalogProvider(config, {
       providerId: 'anthropic',
       wire: 'anthropic',
@@ -145,7 +145,7 @@ describe('applyCatalogProvider', () => {
         },
       },
     });
-    const config = { providers: {} } as KimiConfig;
+    const config = { providers: {} } as XYCodeConfig;
 
     applyCatalogProvider(config, {
       providerId: 'deepseek',
@@ -170,7 +170,7 @@ describe('applyCatalogProvider', () => {
       models: {
         k3: {
           id: 'k3',
-          name: 'Kimi K3',
+          name: 'XYCode K3',
           limit: { context: 1048576, output: 131072 },
           reasoning: true,
           reasoning_options: [
@@ -182,7 +182,7 @@ describe('applyCatalogProvider', () => {
         },
       },
     });
-    const config = { providers: {} } as KimiConfig;
+    const config = { providers: {} } as XYCodeConfig;
 
     applyCatalogProvider(config, {
       providerId: 'kimi-for-coding',
@@ -223,7 +223,7 @@ describe('applyCatalogProvider', () => {
         },
       },
     });
-    const config = { providers: {} } as KimiConfig;
+    const config = { providers: {} } as XYCodeConfig;
 
     applyCatalogProvider(config, {
       providerId: 'gateway',
@@ -265,7 +265,7 @@ describe('applyCatalogProvider', () => {
         },
       },
     });
-    const config = { providers: {} } as KimiConfig;
+    const config = { providers: {} } as XYCodeConfig;
 
     applyCatalogProvider(config, {
       providerId: 'gateway',
@@ -298,7 +298,7 @@ describe('applyCatalogProvider', () => {
         'anthropic/stale': { provider: 'anthropic', model: 'stale', maxContextSize: 1 },
         'other/keep': { provider: 'other', model: 'keep', maxContextSize: 1 },
       },
-    } as unknown as KimiConfig;
+    } as unknown as XYCodeConfig;
 
     applyCatalogProvider(config, {
       providerId: 'anthropic',

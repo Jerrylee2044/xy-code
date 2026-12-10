@@ -4,7 +4,7 @@ import type { Session } from '@xy-code/xy-code-sdk';
 
 import { handleTowerCommand } from '#/tui/commands/index';
 import type { SlashCommandHost } from '#/tui/commands/dispatch';
-import { TOWER_TEARDOWN_PROMPT } from '#/tui/constant/kimi-tui';
+import { TOWER_TEARDOWN_PROMPT } from '#/tui/constant/xy-code-tui';
 
 function makeHost(
   overrides: {

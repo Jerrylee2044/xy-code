@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, ref, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import SlashMenu from '../src/composer/SlashMenu.vue';
 import slashMenuSource from '../src/composer/SlashMenu.vue?raw';
 import MentionMenu from '../src/composer/MentionMenu.vue';
@@ -32,7 +32,7 @@ function mountMenu(hovered: number[]): void {
       onHover: (index: number) => hovered.push(index),
     }),
   });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.mount(host);
 }
 
@@ -86,7 +86,7 @@ describe('skill source labels', () => {
         activeIndex: 0,
       }),
     });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
     await nextTick();
 
@@ -110,7 +110,7 @@ describe('skill source labels', () => {
         activeIndex: 0,
       }),
     });
-    app.use(createKimiI18n({ locale: 'zh' }));
+    app.use(createXYCodeI18n({ locale: 'zh' }));
     app.mount(host);
     await nextTick();
 
@@ -135,7 +135,7 @@ describe('skill source labels', () => {
         loading: false,
       }),
     });
-    app.use(createKimiI18n({ locale: 'zh' }));
+    app.use(createXYCodeI18n({ locale: 'zh' }));
     app.mount(host);
     await nextTick();
 
@@ -158,7 +158,7 @@ describe('skill source labels', () => {
         loading: false,
       }),
     });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
     await nextTick();
 
@@ -179,7 +179,7 @@ describe('skill source labels', () => {
         query: 'readm',
       }),
     });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
     await nextTick();
 
@@ -193,7 +193,7 @@ describe('skill source labels', () => {
     app = createApp({
       render: () => h(MentionMenu, { items: [], activeIndex: 0, loading: true }),
     });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
     await nextTick();
 
@@ -206,7 +206,7 @@ describe('skill source labels', () => {
     app = createApp({
       render: () => h(MentionMenu, { items: [], activeIndex: 0, loading: true, query: 'login', submenuTitle: 'Sessions' }),
     });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
     await nextTick();
 
@@ -227,7 +227,7 @@ describe('mobile command layout', () => {
         activeIndex: 0,
       }),
     });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
     await nextTick();
 
@@ -252,7 +252,7 @@ describe('skill grouping', () => {
         activeIndex: 0,
       }),
     });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
     await nextTick();
 
@@ -281,7 +281,7 @@ describe('skill grouping', () => {
         activeIndex: 0,
       }),
     });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
     await nextTick();
 
@@ -299,7 +299,7 @@ describe('skill grouping', () => {
         activeIndex: 0,
       }),
     });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
     await nextTick();
 
@@ -340,7 +340,7 @@ describe('popup height clamp', () => {
   it('shrinks the slash list when the key hints appear with the first matches', async () => {
     const items = ref<Array<{ name: string; desc: string }>>([]);
     app = createApp({ render: () => h(SlashMenu, { items: items.value, activeIndex: 0 }) });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
     await nextTick();
     const empty = listMaxHeight('.slash-scroll');
@@ -361,7 +361,7 @@ describe('popup height clamp', () => {
         loading: !loaded.value,
       }),
     });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
     await nextTick();
     const searching = listMaxHeight('.mention-scroll');

@@ -10,7 +10,7 @@ export interface WorktreeCheckout {
   readonly bare: boolean;
 }
 
-export interface KimiWorktree {
+export interface XYCodeWorktree {
   readonly path: string;
   readonly name: string;
   readonly head: string | undefined;
@@ -25,7 +25,7 @@ export interface WorktreeListing {
   readonly bare: boolean;
   readonly repoBranch?: string;
   readonly repoHead?: string;
-  readonly worktrees: readonly KimiWorktree[];
+  readonly worktrees: readonly XYCodeWorktree[];
 }
 
 export type WorktreeCreateStep = 'check' | 'add' | 'include';
@@ -52,7 +52,7 @@ export interface CreateWorktreeOptions {
 }
 
 export interface CreatedWorktree {
-  readonly worktree: KimiWorktree;
+  readonly worktree: XYCodeWorktree;
   readonly repoRoot: string;
   readonly sourceRoot: string;
   readonly cwd: string;

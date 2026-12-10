@@ -24,12 +24,12 @@ import {
   openAIResponsesProtocol,
 } from '#/llm/builtin/protocol/openai-responses/index';
 
-import { classifyKimiQuotaError } from './errors';
-import { normalizeKimiToolSchema } from './schema';
+import { classifyXYCodeQuotaError } from './errors';
+import { normalizeXYCodeToolSchema } from './schema';
 
 export const KIMI_DEFAULT_BASE_URL = 'https://api.moonshot.ai/v1';
 
-export interface KimiThinkingConfig {
+export interface XYCodeThinkingConfig {
   type?: 'enabled' | 'disabled';
   effort?: string;
   keep?: unknown;
@@ -48,7 +48,7 @@ function isEffectivelyEmptyContent(parts: readonly ContentPart[]): boolean {
   return true;
 }
 
-function convertKimiTool(tool: ToolDescription): Record<string, unknown> {
+function convertXYCodeTool(tool: ToolDescription): Record<string, unknown> {
   if (tool.name.startsWith('$')) {
     return {
       type: 'builtin_function',
@@ -60,12 +60,12 @@ function convertKimiTool(tool: ToolDescription): Record<string, unknown> {
     function: {
       name: tool.name,
       description: tool.description,
-      parameters: normalizeKimiToolSchema(tool.parameters),
+      parameters: normalizeXYCodeToolSchema(tool.parameters),
     },
   };
 }
 
-function fillKimiMaxOutputTokens(
+function fillXYCodeMaxOutputTokens(
   model: LlmModelSpec,
   usedTokens: number | undefined,
 ): number | undefined {
@@ -74,8 +74,8 @@ function fillKimiMaxOutputTokens(
   return Math.max(1, window - usedTokens);
 }
 
-function kimiOpenAIThinkingParams(thinking: ThinkingRequestOptions): Record<string, unknown> {
-  const config: KimiThinkingConfig =
+function xyCodeOpenAIThinkingParams(thinking: ThinkingRequestOptions): Record<string, unknown> {
+  const config: XYCodeThinkingConfig =
     thinking.effort === 'off'
       ? { type: 'disabled' }
       : thinking.effort === 'on'
@@ -87,7 +87,7 @@ function kimiOpenAIThinkingParams(thinking: ThinkingRequestOptions): Record<stri
   return { thinking: config };
 }
 
-function applyKimiMessageExtras(
+function applyXYCodeMessageExtras(
   message: Message,
   native: OpenAINativeMessage,
 ): OpenAINativeMessage {
@@ -99,7 +99,7 @@ function applyKimiMessageExtras(
     }
   }
   if (message.role === 'system' && message.tools !== undefined && message.tools.length > 0) {
-    record['tools'] = message.tools.map((tool) => convertKimiTool(tool));
+    record['tools'] = message.tools.map((tool) => convertXYCodeTool(tool));
     if (record['content'] === '') {
       delete record['content'];
     }
@@ -120,35 +120,35 @@ function applyKimiMessageExtras(
   return native;
 }
 
-const kimiImageMimes = providerImagePolicy('kimi').acceptedMimes;
+const xyCodeImageMimes = providerImagePolicy('kimi').acceptedMimes;
 
-function withKimiErrors(base: {
+function withXYCodeErrors(base: {
   readonly decodeError: (error: unknown, source?: 'stream') => LlmRemoteErrorMessage;
 }) {
   return (error: unknown, source?: 'stream') =>
     source === 'stream'
       ? base.decodeError(error, source)
-      : (classifyKimiQuotaError(error) ?? base.decodeError(error, source));
+      : (classifyXYCodeQuotaError(error) ?? base.decodeError(error, source));
 }
 
-function diagnoseKimiError({ error, headers }: LlmErrorDiagnosticsInput) {
+function diagnoseXYCodeError({ error, headers }: LlmErrorDiagnosticsInput) {
   const currentHeaders = headers ?? llmStatusErrorMessage(error)?.headers ?? undefined;
   const requestId =
     currentHeaders === undefined ? undefined : requestIdFromHeader('x-trace-id')(currentHeaders);
   return requestId === undefined ? {} : { requestId };
 }
 
-export const kimiOpenAIProtocol = openAIProtocol.with((base) => ({
+export const xyCodeOpenAIProtocol = openAIProtocol.with((base) => ({
   requestId: requestIdFromHeader('x-trace-id'),
-  diagnoseError: diagnoseKimiError,
+  diagnoseError: diagnoseXYCodeError,
   legality: {
     ...openAIModelLegality,
-    fillMaxOutputTokens: fillKimiMaxOutputTokens,
+    fillMaxOutputTokens: fillXYCodeMaxOutputTokens,
   },
   patterns: (module) => openAIMediaConversionPatterns(module.options?.toolMessageConversion ?? 'keep_parts'),
-  thinking: (thinking) => (thinking === undefined ? undefined : kimiOpenAIThinkingParams(thinking)),
+  thinking: (thinking) => (thinking === undefined ? undefined : xyCodeOpenAIThinkingParams(thinking)),
   maxOutputTokens: (cap) => ({ max_completion_tokens: cap }),
-  tool: convertKimiTool,
+  tool: convertXYCodeTool,
   message: (message, module) => {
     const ctx: OpenAILowerContext = {
       reasoningKey: resolveOpenAIReasoningKey(
@@ -161,7 +161,7 @@ export const kimiOpenAIProtocol = openAIProtocol.with((base) => ({
       toolMessageConversion: module.options?.toolMessageConversion ?? 'keep_parts',
       passthroughKey: module.passthroughKey,
     };
-    const messages = lowerOpenAIMessage(message, ctx).map((native) => applyKimiMessageExtras(message, native));
+    const messages = lowerOpenAIMessage(message, ctx).map((native) => applyXYCodeMessageExtras(message, native));
     if (module.model.spec.capability?.dynamically_loaded_tools !== true) return messages;
     const removed = message.content.flatMap((part) => readToolLifecycleMeta(part)?.removed ?? []);
     if (removed.length === 0) return messages;
@@ -172,12 +172,12 @@ export const kimiOpenAIProtocol = openAIProtocol.with((base) => ({
     const options = { ...module.options, extras: { ...extras, ...extraBody } };
     return base.flatten(native, { ...module, options });
   },
-  decodeError: withKimiErrors(base),
+  decodeError: withXYCodeErrors(base),
 }));
 
-export const kimiAnthropicProtocol = anthropicProtocol.with((base) => ({
+export const xyCodeAnthropicProtocol = anthropicProtocol.with((base) => ({
   requestId: requestIdFromHeader('x-trace-id'),
-  diagnoseError: diagnoseKimiError,
+  diagnoseError: diagnoseXYCodeError,
   thinking: (thinking) =>
     thinking === undefined
       ? undefined
@@ -188,17 +188,17 @@ export const kimiAnthropicProtocol = anthropicProtocol.with((base) => ({
             output_config: thinking.effort === 'on' ? undefined : { effort: thinking.effort },
             betaFeatures: [CONTEXT_MANAGEMENT_BETA],
           },
-  message: (message) => lowerAnthropicMessage(message, kimiImageMimes),
-  decodeError: withKimiErrors(base),
+  message: (message) => lowerAnthropicMessage(message, xyCodeImageMimes),
+  decodeError: withXYCodeErrors(base),
 }));
 
-export const kimiResponsesProtocol = openAIResponsesProtocol.with((base) => ({
+export const xyCodeResponsesProtocol = openAIResponsesProtocol.with((base) => ({
   requestId: requestIdFromHeader('x-trace-id'),
-  diagnoseError: diagnoseKimiError,
+  diagnoseError: diagnoseXYCodeError,
   legality: {
     ...openAIResponsesModelLegality,
-    fillMaxOutputTokens: fillKimiMaxOutputTokens,
+    fillMaxOutputTokens: fillXYCodeMaxOutputTokens,
   },
-  decodeError: withKimiErrors(base),
+  decodeError: withXYCodeErrors(base),
 }));
 

@@ -3,13 +3,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type {
   AppSession,
-  KimiEventConnection,
-  KimiEventHandlers,
-  KimiWebApi,
+  XYCodeEventConnection,
+  XYCodeEventHandlers,
+  XYCodeWebApi,
 } from '@xy-code/app-core/api';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 import { agentState } from './agentFrames';
 
 function listedOf(s: AppSession): AppSession {
@@ -19,13 +19,13 @@ function listedOf(s: AppSession): AppSession {
 const clientApiMock: Record<string, unknown> = {};
 
 beforeEach(() => {
-  initClientApi(createFakeKimiWebApi(clientApiMock as never));
-  setKimiClientDeps({ t: (key) => key });
+  initClientApi(createFakeXYCodeWebApi(clientApiMock as never));
+  setXYCodeClientDeps({ t: (key) => key });
 });
 
 afterEach(() => {
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
 });
 
 const usage = {
@@ -65,14 +65,14 @@ describe('active session unread on turn end', () => {
   it('clears automatic unread on visibility and preserves manual unread until the session is opened', { timeout: 30_000 }, async () => {
     vi.resetModules();
     const { initClientApi: initFreshClientApi } = await import('../src/client/api');
-    initFreshClientApi(createFakeKimiWebApi(clientApiMock as never));
+    initFreshClientApi(createFakeXYCodeWebApi(clientApiMock as never));
     setVisibility('visible');
     window.localStorage.clear();
 
     const target = session('active-unread-target');
     const other = session('active-unread-other');
-    let handlers: KimiEventHandlers | undefined;
-    const connection: KimiEventConnection = {
+    let handlers: XYCodeEventHandlers | undefined;
+    const connection: XYCodeEventConnection = {
       subscribeConversation: vi.fn((sid: string, agentId: string) => {
         queueMicrotask(() => handlers?.onConversation?.(sid, agentId, { type: 'turns', turns: [], has_more: false }));
       }),
@@ -87,7 +87,7 @@ describe('active session unread on turn end', () => {
       reconnect: vi.fn(),
       close: vi.fn(),
     };
-    const api: Partial<KimiWebApi> = {
+    const api: Partial<XYCodeWebApi> = {
       getAuth: vi.fn(async () => ({ modelsReady: true, providersCount: 1, managedProvider: null })),
       getHealth: vi.fn(async () => ({ status: 'ok', uptimeSec: 1 })),
       getMeta: vi.fn(async () => ({
@@ -162,8 +162,8 @@ describe('active session unread on turn end', () => {
     };
 
     try {
-      const { useKimiWebClient } = await import('../src/client/useKimiWebClient');
-      const client = useKimiWebClient();
+      const { useXYCodeWebClient } = await import('../src/client/useXYCodeWebClient');
+      const client = useXYCodeWebClient();
       await client.load();
       await client.selectSession(target.id);
       expect(client.activeSessionId.value).toBe(target.id);

@@ -5,7 +5,7 @@ interface DesktopBridge {
 
 function bridge(): DesktopBridge | undefined {
   if (typeof window === 'undefined') return undefined;
-  return (window as { kimiDesktop?: DesktopBridge }).kimiDesktop;
+  return (window as { xyCodeDesktop?: DesktopBridge }).xyCodeDesktop;
 }
 
 export function canDropWorkspaceFolders(): boolean {

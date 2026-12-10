@@ -5,7 +5,7 @@ import { expect, scenario } from '../../support/scenario';
 scenario(
   'sends feedback without the conversation unless the user ticks it, and uploads the conversation once when ticked',
   {
-    kimiAccount: true,
+    xyCodeAccount: true,
     onlyOn: ['desktop', 'web'],
     reason: 'Feedback goes out from the /feedback dialog of Desktop and Web. The driver does not drive the panel the terminal UI opens for /feedback yet, and ACP has no request that sends feedback.',
   },

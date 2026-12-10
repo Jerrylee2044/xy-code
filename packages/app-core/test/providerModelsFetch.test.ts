@@ -316,7 +316,7 @@ describe('fetchProviderModels', () => {
 
   it('maps desktop bridge timeout results to the timeout kind', async () => {
     vi.stubGlobal('window', {
-      kimiDesktop: { fetchProviderModels: async () => ({ ok: false, kind: 'timeout' }) },
+      xyCodeDesktop: { fetchProviderModels: async () => ({ ok: false, kind: 'timeout' }) },
     });
     const result = await fetchProviderModels(input);
     expect(result).toEqual({
@@ -328,7 +328,7 @@ describe('fetchProviderModels', () => {
 
   it('maps desktop bridge network and null results to the network kind', async () => {
     vi.stubGlobal('window', {
-      kimiDesktop: { fetchProviderModels: async () => ({ ok: false, kind: 'network' }) },
+      xyCodeDesktop: { fetchProviderModels: async () => ({ ok: false, kind: 'network' }) },
     });
     const result = await fetchProviderModels(input);
     expect(result).toEqual({
@@ -340,7 +340,7 @@ describe('fetchProviderModels', () => {
 
   it('returns parsed models through the desktop bridge', async () => {
     vi.stubGlobal('window', {
-      kimiDesktop: {
+      xyCodeDesktop: {
         fetchProviderModels: async () => ({
           ok: true,
           status: 200,

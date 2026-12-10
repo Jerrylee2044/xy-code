@@ -46,13 +46,13 @@ import {
   ErrorCodes,
   makeAgentScopeContext,
   makeSessionContext,
-  resolveKimiHome,
+  resolveXYCodeHome,
   type BootstrapInput,
   type Event2,
 } from '@xy-code/agent-core-v2';
 
 import {
-  KimiError,
+  XYCodeError,
   SDKRpcClientV2,
   type CreatedWorktree,
   type WorkspaceTrustInfo,
@@ -62,15 +62,15 @@ import {
 import { CLI_SHUTDOWN_TIMEOUT_MS, CLI_USER_AGENT_PRODUCT } from '#/constant/app';
 
 import { runV2Print } from '../../src/cli/v2/run-v2-print';
-import { resetKimiRegionCache } from '../../src/utils/region';
+import { resetXYCodeRegionCache } from '../../src/utils/region';
 import { IProviderCatalogService } from '@xy-code/agent-core-v2/features/providerCatalog/catalog/providerCatalogService';
 
 const mocks = vi.hoisted(() => ({
   bootstrap: vi.fn(),
   ensureMainAgent: vi.fn(),
-  createKimiDefaultHeaders: vi.fn(() => ({})),
-  resolveKimiHome: vi.fn((homeDir?: string) => homeDir ?? '/tmp/xy-code-test-home'),
-  createKimiDeviceId: vi.fn(() => 'device-1'),
+  createXYCodeDefaultHeaders: vi.fn(() => ({})),
+  resolveXYCodeHome: vi.fn((homeDir?: string) => homeDir ?? '/tmp/xy-code-test-home'),
+  createXYCodeDeviceId: vi.fn(() => 'device-1'),
   initializeTelemetry: vi.fn(),
   setCrashPhase: vi.fn(),
   setTelemetryContext: vi.fn(),
@@ -93,8 +93,8 @@ vi.mock('@xy-code/xy-code-oauth', async () => {
   );
   return {
     ...actual,
-    createKimiDefaultHeaders: mocks.createKimiDefaultHeaders,
-    createKimiDeviceId: mocks.createKimiDeviceId,
+    createXYCodeDefaultHeaders: mocks.createXYCodeDefaultHeaders,
+    createXYCodeDeviceId: mocks.createXYCodeDeviceId,
   };
 });
 
@@ -102,7 +102,7 @@ vi.mock('@xy-code/xy-code-sdk/lite', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@xy-code/xy-code-sdk/lite')>();
   return {
     ...actual,
-    resolveKimiHome: mocks.resolveKimiHome,
+    resolveXYCodeHome: mocks.resolveXYCodeHome,
   };
 });
 
@@ -441,13 +441,13 @@ describe('runV2Print', () => {
     vi.stubEnv('KIMI_MODEL_OUTPUT_FORMAT', '');
     vi.stubEnv('KIMI_DISABLE_TELEMETRY', '');
     vi.stubEnv('XY_CODE_OAUTH_HOST', 'https://auth.kimi.com');
-    resetKimiRegionCache();
+    resetXYCodeRegionCache();
     trustInfo.mockResolvedValue(gated());
   });
 
   afterEach(() => {
     vi.clearAllMocks();
-    resetKimiRegionCache();
+    resetXYCodeRegionCache();
   });
 
   it('submits a prompt, renders native events, awaits completion, and drains', async () => {
@@ -1163,7 +1163,7 @@ describe('runV2Print', () => {
     expect(telemetry.addAppender).toHaveBeenCalledTimes(1);
     expect(mocks.initializeTelemetry).toHaveBeenCalledTimes(1);
     expect(mocks.initializeTelemetry).toHaveBeenCalledWith({
-      homeDir: resolveKimiHome(),
+      homeDir: resolveXYCodeHome(),
       deviceId: 'device-1',
       appName: CLI_USER_AGENT_PRODUCT,
       version: '1.2.3-test',
@@ -1587,7 +1587,7 @@ describe('runV2Print', () => {
     it('is left out when the project of the session is gone and resuming reports it', async () => {
       const stderr = writer();
       const { resume } = untrustedHarness(summary({ environmentCwd: process.cwd() }));
-      trustInfo.mockRejectedValue(new KimiError('session.not_found', 'Session "ses_managed" was not found.'));
+      trustInfo.mockRejectedValue(new XYCodeError('session.not_found', 'Session "ses_managed" was not found.'));
       resume.mockRejectedValue(new Error2(ErrorCodes.WORKSPACE_NOT_FOUND, 'session project wm_managed no longer exists'));
 
       await expect(

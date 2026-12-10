@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import {
   BUSINESS_MEMBERSHIP_REVOKED_MESSAGE,
   BusinessMembershipRevokedError,
-  KimiOAuthToolkit,
+  XYCodeOAuthToolkit,
   OAuthConnectionError,
   OAuthError,
   OAuthUnauthorizedError,
@@ -14,11 +14,11 @@ import {
 import { errorFromLlmMessage } from '@xy-code/agent-core-v2';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { ErrorCodes, KimiError, KimiForCodingProvider } from '#/index';
+import { ErrorCodes, XYCodeError, XYCodeForCodingProvider } from '#/index';
 
 import { TEST_IDENTITY } from './test-identity';
 
-describe('KimiForCodingProvider OAuth error mapping', () => {
+describe('XYCodeForCodingProvider OAuth error mapping', () => {
   let homeDir: string;
 
   beforeEach(async () => {
@@ -31,12 +31,12 @@ describe('KimiForCodingProvider OAuth error mapping', () => {
   });
 
   function resolveAuth() {
-    const provider = new KimiForCodingProvider({ homeDir, ...TEST_IDENTITY });
+    const provider = new XYCodeForCodingProvider({ homeDir, ...TEST_IDENTITY });
     return provider.resolveAuth('kimi-for-coding');
   }
 
   it('maps unauthorized token failures to auth.login_required', async () => {
-    vi.spyOn(KimiOAuthToolkit.prototype, 'ensureFresh').mockRejectedValue(
+    vi.spyOn(XYCodeOAuthToolkit.prototype, 'ensureFresh').mockRejectedValue(
       new OAuthUnauthorizedError('No token for "xy-code". Run /login to authenticate.'),
     );
 
@@ -53,12 +53,12 @@ describe('KimiForCodingProvider OAuth error mapping', () => {
     ];
 
     for (const tokenError of tokenErrors) {
-      vi.spyOn(KimiOAuthToolkit.prototype, 'ensureFresh').mockRejectedValue(tokenError);
+      vi.spyOn(XYCodeOAuthToolkit.prototype, 'ensureFresh').mockRejectedValue(tokenError);
 
       const auth = resolveAuth();
       const caught = await auth(async () => 'ok').catch((error: unknown) => error);
 
-      expect(caught).toBeInstanceOf(KimiError);
+      expect(caught).toBeInstanceOf(XYCodeError);
       expect(caught).toMatchObject({
         code: ErrorCodes.PROVIDER_CONNECTION_ERROR,
         message: expect.stringContaining(tokenError.message),
@@ -71,7 +71,7 @@ describe('KimiForCodingProvider OAuth error mapping', () => {
 
   it('rethrows unrecognized OAuth errors raw instead of guessing a category', async () => {
     const oauthError = new OAuthError('Token refresh failed (HTTP 400).');
-    vi.spyOn(KimiOAuthToolkit.prototype, 'ensureFresh').mockRejectedValue(oauthError);
+    vi.spyOn(XYCodeOAuthToolkit.prototype, 'ensureFresh').mockRejectedValue(oauthError);
 
     const auth = resolveAuth();
     await expect(auth(async () => 'ok')).rejects.toBe(oauthError);
@@ -79,7 +79,7 @@ describe('KimiForCodingProvider OAuth error mapping', () => {
 
   it('preserves REASON_BUSINESS_MEMBER_REMOVED from errorFromLlmMessage without forcing a token refresh', async () => {
     const ensureFreshSpy = vi
-      .spyOn(KimiOAuthToolkit.prototype, 'ensureFresh')
+      .spyOn(XYCodeOAuthToolkit.prototype, 'ensureFresh')
       .mockResolvedValue('tok-initial');
 
     const auth = resolveAuth();
@@ -99,7 +99,7 @@ describe('KimiForCodingProvider OAuth error mapping', () => {
     }).catch((error: unknown) => error);
 
     expect(ensureFreshSpy).toHaveBeenCalledTimes(1);
-    expect(caught).toBeInstanceOf(KimiError);
+    expect(caught).toBeInstanceOf(XYCodeError);
     expect(caught).toMatchObject({
       code: ErrorCodes.PROVIDER_AUTH_ERROR,
       message: BUSINESS_MEMBERSHIP_REVOKED_MESSAGE,
@@ -111,14 +111,14 @@ describe('KimiForCodingProvider OAuth error mapping', () => {
   });
 
   it('preserves REASON_BUSINESS_MEMBER_DISABLED when token refresh fails with BusinessMembershipRevokedError', async () => {
-    vi.spyOn(KimiOAuthToolkit.prototype, 'ensureFresh').mockRejectedValue(
+    vi.spyOn(XYCodeOAuthToolkit.prototype, 'ensureFresh').mockRejectedValue(
       new BusinessMembershipRevokedError('REASON_BUSINESS_MEMBER_DISABLED'),
     );
 
     const auth = resolveAuth();
     const caught = await auth(async () => 'ok').catch((error: unknown) => error);
 
-    expect(caught).toBeInstanceOf(KimiError);
+    expect(caught).toBeInstanceOf(XYCodeError);
     expect(caught).toMatchObject({
       code: ErrorCodes.PROVIDER_AUTH_ERROR,
       message: BUSINESS_MEMBERSHIP_REVOKED_MESSAGE,

@@ -66,7 +66,7 @@ export interface BrowserOverlayMenuHandle {
 }
 
 function bridgeCandidate(): Partial<BrowserOverlayHostBridge> | undefined {
-  return (window as { kimiDesktop?: Partial<BrowserOverlayHostBridge> }).kimiDesktop;
+  return (window as { xyCodeDesktop?: Partial<BrowserOverlayHostBridge> }).xyCodeDesktop;
 }
 
 function browserOverlayBridge(): BrowserOverlayHostBridge | null {

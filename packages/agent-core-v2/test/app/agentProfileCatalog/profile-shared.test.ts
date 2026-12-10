@@ -124,11 +124,11 @@ describe('systemPromptVars', () => {
 
   it('lets the context override host-identity variables', () => {
     const vars = systemPromptVars(
-      { productName: 'Kimi Desktop', replyStyleGuide: 'GUI_STYLE' },
+      { productName: 'XYCode Desktop', replyStyleGuide: 'GUI_STYLE' },
       { skillActive: true },
     );
 
-    expect(vars['product_name']).toBe('Kimi Desktop');
+    expect(vars['product_name']).toBe('XYCode Desktop');
     expect(vars['reply_style_guide']).toBe('GUI_STYLE');
   });
 });
@@ -315,10 +315,10 @@ describe('renderSystemPromptResult', () => {
 
     const overridden = renderSystemPromptResult(
       '',
-      { productName: 'Kimi Desktop', replyStyleGuide: 'GUI_STYLE' },
+      { productName: 'XYCode Desktop', replyStyleGuide: 'GUI_STYLE' },
       { skillActive: true },
     ).text;
-    expect(overridden).toContain('Kimi Desktop');
+    expect(overridden).toContain('XYCode Desktop');
     expect(overridden).toContain('GUI_STYLE');
     expect(overridden).not.toContain('XY Code CLI');
   });

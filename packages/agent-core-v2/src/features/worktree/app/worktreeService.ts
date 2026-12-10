@@ -23,7 +23,7 @@ import {
   type CreateWorktreeOptions,
   type CreatedWorktree,
   type InspectWorktreeRemovalInput,
-  type KimiWorktree,
+  type XYCodeWorktree,
   type RemoveWorktreeInput,
   type WorktreeCheckout,
   type WorktreeCreateEvent,
@@ -61,7 +61,7 @@ interface Repository {
 
 interface LinkedEntry {
   readonly entry: PorcelainWorktree;
-  readonly worktree: KimiWorktree;
+  readonly worktree: XYCodeWorktree;
 }
 
 interface CreationPlan {
@@ -910,7 +910,7 @@ async function drain(stream: AsyncIterable<Uint8Array | string>, sink: (text: st
   if (rest !== '') sink(rest);
 }
 
-function compareWorktrees(a: KimiWorktree, b: KimiWorktree): number {
+function compareWorktrees(a: XYCodeWorktree, b: XYCodeWorktree): number {
   if (a.managed !== b.managed) return a.managed ? -1 : 1;
   return a.name.localeCompare(b.name) || a.path.localeCompare(b.path);
 }

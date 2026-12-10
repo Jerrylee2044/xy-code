@@ -882,7 +882,7 @@ export const telemetryEventDefinitions = {
       protocol: 'Request protocol',
       thinking_effort: 'Effective thinking effort the turn ran with',
       request_id:
-        'Trace id of the most recent LLM request in this turn (the failed request when the turn errored); absent for non-Kimi protocols',
+        'Trace id of the most recent LLM request in this turn (the failed request when the turn errored); absent for non-XYCode protocols',
     },
   }),
   turn_ended: defineAgentTelemetryEvent<TurnEndedEvent>({
@@ -898,7 +898,7 @@ export const telemetryEventDefinitions = {
       protocol: 'Request protocol',
       thinking_effort: 'Effective thinking effort the turn ran with',
       request_id:
-        'Trace id of the most recent LLM request in this turn; absent for non-Kimi protocols',
+        'Trace id of the most recent LLM request in this turn; absent for non-XYCode protocols',
       enabled_plugins:
         'Comma-separated sorted ids of enabled, loaded plugins when the turn ends; empty string for a known empty set, absent when no plugin snapshot is available',
     },
@@ -930,11 +930,11 @@ export const telemetryEventDefinitions = {
       request_kind: "Request source vocabulary: 'turn' for turn requests, the operation's requestKind otherwise",
       turn_id: 'Per-agent turn index of the current request when available',
       step_no: 'Step index of the current request when available',
-      trace_id: 'Trace id of the current request; absent for non-Kimi protocols',
+      trace_id: 'Trace id of the current request; absent for non-XYCode protocols',
       prev_request_kind: 'Request source vocabulary of the actual baseline request',
       prev_turn_id: 'Per-agent turn index of the actual baseline request when available',
       prev_step_no: 'Step index of the actual baseline request when available',
-      prev_trace_id: 'Trace id of the actual baseline request; absent for non-Kimi protocols',
+      prev_trace_id: 'Trace id of the actual baseline request; absent for non-XYCode protocols',
       prev_model: 'Model alias of the baseline request',
       curr_model: 'Model alias of the current request',
       prev_effort: 'Thinking effort of the baseline request',
@@ -970,7 +970,7 @@ export const telemetryEventDefinitions = {
       dup_type: 'Whether the call was a duplicate within the same step or across steps',
       error_type: 'Error category when the call failed',
       request_id:
-        'Trace id of the LLM request that produced this tool call; absent for non-Kimi protocols',
+        'Trace id of the LLM request that produced this tool call; absent for non-XYCode protocols',
     },
   }),
   api_error: defineAgentTelemetryEvent<ApiErrorEvent>({
@@ -990,7 +990,7 @@ export const telemetryEventDefinitions = {
       request_kind: "Request source vocabulary: 'turn' for turn requests, the operation's requestKind (e.g. 'full_compaction') otherwise",
       step_no: 'Step index within the turn, when the request belongs to a turn step',
       request_id:
-        'Trace id of the failed request, from its response headers or its error response; absent when the failure happened before any response headers arrived (network errors, local aborts), and for non-Kimi protocols',
+        'Trace id of the failed request, from its response headers or its error response; absent when the failure happened before any response headers arrived (network errors, local aborts), and for non-XYCode protocols',
     },
   }),
   skill_invoked: defineAgentTelemetryEvent<SkillInvokedEvent>({
@@ -1019,7 +1019,7 @@ export const telemetryEventDefinitions = {
     properties: {
       from: 'What was running when cancelled',
       request_id:
-        'Trace id of the in-flight request, or of the most recent request between steps; absent for non-Kimi protocols',
+        'Trace id of the in-flight request, or of the most recent request between steps; absent for non-XYCode protocols',
     },
   }),
   conversation_undo: defineAgentTelemetryEvent<ConversationUndoEvent>({
@@ -1070,7 +1070,7 @@ export const telemetryEventDefinitions = {
       session_cache_written: 'Whether a session approval rule was cached',
       has_feedback: 'Whether the user attached feedback',
       request_id:
-        'Trace id of the LLM request that produced the gated tool call; absent for non-Kimi protocols',
+        'Trace id of the LLM request that produced the gated tool call; absent for non-XYCode protocols',
     },
   }),
   plan_submitted: defineAgentTelemetryEvent<PlanSubmittedEvent>({
@@ -1226,7 +1226,7 @@ export const telemetryEventDefinitions = {
       input_cache_read: 'Cache-read input tokens',
       input_cache_creation: 'Cache-creation input tokens',
       request_id:
-        'Trace id of the final compaction request round; absent for non-Kimi protocols',
+        'Trace id of the final compaction request round; absent for non-XYCode protocols',
     },
   }),
   compaction_failed: defineAgentTelemetryEvent<CompactionFailedEvent>({
@@ -1242,7 +1242,7 @@ export const telemetryEventDefinitions = {
       thinking_effort: 'Thinking effort level in effect',
       error_type: 'Error class name',
       request_id:
-        'Trace id of the failed compaction request, from its response headers or its error response; absent when the failure happened before any request or before response headers arrived (network errors), and for non-Kimi protocols',
+        'Trace id of the failed compaction request, from its response headers or its error response; absent when the failure happened before any request or before response headers arrived (network errors), and for non-XYCode protocols',
     },
   }),
   context_projection_repaired: defineAgentTelemetryEvent<ContextProjectionRepairedEvent>({
@@ -1309,7 +1309,7 @@ export const telemetryEventDefinitions = {
     comment: 'A user question prompt is dismissed.',
     properties: {
       request_id:
-        'Trace id of the LLM request that produced the questioning tool call; absent for non-Kimi protocols',
+        'Trace id of the LLM request that produced the questioning tool call; absent for non-XYCode protocols',
     },
   }),
   question_answered: defineAgentTelemetryEvent<QuestionAnsweredEvent>({
@@ -1319,7 +1319,7 @@ export const telemetryEventDefinitions = {
       answered: 'Number of questions answered',
       method: 'Input method used to answer',
       request_id:
-        'Trace id of the LLM request that produced the questioning tool call; absent for non-Kimi protocols',
+        'Trace id of the LLM request that produced the questioning tool call; absent for non-XYCode protocols',
     },
   }),
   goal_created: defineAgentTelemetryEvent<GoalCreatedEvent>({
@@ -1375,7 +1375,7 @@ export const telemetryEventDefinitions = {
       dup_type: 'Whether the duplicate is within the same step or across steps',
       args_hash: 'Hash of the tool call arguments',
       request_id:
-        'Trace id of the LLM request that produced the duplicate tool call; absent for non-Kimi protocols',
+        'Trace id of the LLM request that produced the duplicate tool call; absent for non-XYCode protocols',
     },
   }),
   tool_call_repeat: defineAgentTelemetryEvent<ToolCallRepeatEvent>({
@@ -1387,7 +1387,7 @@ export const telemetryEventDefinitions = {
       repeat_count: 'Length of the repeat streak',
       action: 'Intervention action taken',
       request_id:
-        'Trace id of the LLM request that produced the repeated tool call; absent for non-Kimi protocols',
+        'Trace id of the LLM request that produced the repeated tool call; absent for non-XYCode protocols',
     },
   }),
   tool_call_turn_repeat: defineAgentTelemetryEvent<ToolCallTurnRepeatEvent>({
@@ -1401,7 +1401,7 @@ export const telemetryEventDefinitions = {
       turn_repeat_count: 'Number of prior-step tool-call reappearances counted in the turn',
       args_hash: 'Hash of the tool call arguments',
       request_id:
-        'Trace id of the LLM request that produced the repeated tool call; absent for non-Kimi protocols',
+        'Trace id of the LLM request that produced the repeated tool call; absent for non-XYCode protocols',
     },
   }),
   agents_md_reminder_shown: defineAgentTelemetryEvent<AgentsMdReminderShownEvent>({
@@ -1412,7 +1412,7 @@ export const telemetryEventDefinitions = {
       tool_name: 'Registered tool name whose execution discovered the file',
       reminded_count: 'Number of AGENTS.md paths listed in the reminder',
       request_id:
-        'Trace id of the LLM request that produced the tool call; absent for non-Kimi protocols',
+        'Trace id of the LLM request that produced the tool call; absent for non-XYCode protocols',
     },
   }),
   notify_user_nudge_shown: defineAgentTelemetryEvent<NotifyUserNudgeShownEvent>({
@@ -1614,7 +1614,7 @@ export const telemetryEventDefinitions = {
       experimental_beta:
         'Whether the active host profile enable-all Beta master switch is enabled',
       is_worktree: 'Whether the session runs inside a linked git worktree checkout',
-      worktree_origin: 'Whether the worktree is managed by Kimi (product) or created externally; omitted when not a worktree',
+      worktree_origin: 'Whether the worktree is managed by XYCode (product) or created externally; omitted when not a worktree',
     },
   }),
   session_renamed: defineTelemetryEvent<SessionRenamedEvent>({
@@ -1849,7 +1849,7 @@ export const telemetryEventDefinitions = {
       batch_count: 'Number of worktrees in the user batch action; 1 for single removals',
       delete_branch: 'Whether deleting the associated local branch was requested',
       duration_ms: 'Wall-clock time of the removal attempt in milliseconds; 0 for keep or cancelled decisions',
-      worktree_origin: 'Whether the target worktree is managed by Kimi (product) or external',
+      worktree_origin: 'Whether the target worktree is managed by XYCode (product) or external',
       has_uncommitted: 'Whether the worktree had uncommitted changes before removal',
       unpushed_commits_bucket: 'Bucketed count of commits unique to the worktree or branch before removal',
       failure_reason: 'Classified removal failure reason',

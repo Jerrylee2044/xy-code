@@ -1,5 +1,5 @@
 import { watch } from 'vue';
-import { isDaemonApiError, type AppSession, type FsEntry, type KimiWebApi, type ReadRequestOptions } from '@xy-code/app-core/api';
+import { isDaemonApiError, type AppSession, type FsEntry, type XYCodeWebApi, type ReadRequestOptions } from '@xy-code/app-core/api';
 import { isAbsoluteLocalPath, logWarn, pathRelativeTo, workspaceRootKey } from '@xy-code/app-core/lib';
 import { getClientApi, getDeviceApi } from '../client/api';
 import { filesStore, type FileTreeWorkspaceScope } from '../stores/files';
@@ -12,7 +12,7 @@ const FS_PATH_NOT_FOUND_CODE = 40409;
 const IMAGE_READ_MAX_BYTES = 10_485_760;
 
 type SuggestRequest = [input: { query: string; limit: number }, options: { signal?: AbortSignal }];
-type SuggestResult = Awaited<ReturnType<KimiWebApi['suggestFiles']>>;
+type SuggestResult = Awaited<ReturnType<XYCodeWebApi['suggestFiles']>>;
 
 function toSessionPullRequest(
   pr: { number: number; state: string; url: string } | null,
@@ -45,7 +45,7 @@ async function suggestInWorkspace(workspaceId: string, ...request: SuggestReques
 }
 
 async function suggestAtRoots(
-  api: KimiWebApi,
+  api: XYCodeWebApi,
   roots: readonly string[],
   ...request: SuggestRequest
 ): Promise<SuggestResult> {

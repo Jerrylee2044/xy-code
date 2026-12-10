@@ -1,7 +1,7 @@
 import {
   BETA_MASTER_CONFIG_KEY,
   ErrorCodes,
-  isKimiError,
+  isXYCodeError,
   type BetaMasterSwitchState,
   type ExperimentalFeatureState,
   type ModelAlias,
@@ -75,7 +75,7 @@ import {
   MAIN_AGENT_ID,
   NO_ACTIVE_SESSION_MESSAGE,
   TUI_MODE_SWITCH_BLOCKED_NOTICE,
-} from '../constant/kimi-tui';
+} from '../constant/xy-code-tui';
 import { DOCK_MODEL_SELECTOR_ROWS, DOCK_PREVIEW_ROWS } from '../constant/rendering';
 import type { TuiModeSwitchResult } from '../tui-renderer';
 import type { QueuedModelSwitch } from '../types';
@@ -597,7 +597,7 @@ export async function compactForModelSwitch(
     }
     return false;
   } catch (error) {
-    if (isKimiError(error) && error.code === ErrorCodes.COMPACTION_UNABLE) {
+    if (isXYCodeError(error) && error.code === ErrorCodes.COMPACTION_UNABLE) {
       host.showError(
         "Couldn't compact while the agent is still running — model unchanged. Pause the goal or switch with Continue as-is.",
       );

@@ -26,15 +26,15 @@ export function quotaUsageRows(quota: ManagedQuota): QuotaUsageRow[] {
 export interface MonthlyBreakdown {
   totalRatio: number;
   codeRatio: number;
-  kimiRatio: number;
+  xyCodeRatio: number;
 }
 
 export function monthlyBreakdown(quota: ManagedQuota): MonthlyBreakdown | null {
   const total = quota.usages.monthTotal;
   if (total === undefined) return null;
   const codeRatio = clampRatio(quota.usages.monthCode?.usedRatio ?? 0);
-  const kimiRatio = clampRatio(Math.round((total.usedRatio - codeRatio) * 1e6) / 1e6);
-  return { totalRatio: total.usedRatio, codeRatio, kimiRatio };
+  const xyCodeRatio = clampRatio(Math.round((total.usedRatio - codeRatio) * 1e6) / 1e6);
+  return { totalRatio: total.usedRatio, codeRatio, xyCodeRatio };
 }
 
 export function formatQuotaLabel(key: QuotaUsageKey, t: UsageTranslator): string {

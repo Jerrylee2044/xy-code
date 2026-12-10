@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, reactive, ref, type App, type Ref } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 
 const fakes = vi.hoisted(() => ({
   client: null as unknown as {
@@ -31,7 +31,7 @@ const fakes = vi.hoisted(() => ({
 }));
 
 vi.mock('@xy-code/app-client/client', () => ({
-  useKimiWebClient: () => fakes.client,
+  useXYCodeWebClient: () => fakes.client,
 }));
 
 vi.mock('@xy-code/app-client/stores', () => ({
@@ -171,7 +171,7 @@ afterEach(() => {
 
 async function mountPanel(): Promise<void> {
   app = createApp({ render: () => h(FilesPanel) });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.mount(host);
   await nextTick();
 }

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { IconResolverKey } from '@xy-code/app-ui';
 import type { TaskNotification } from '@xy-code/app-core/client/types';
 import NotificationCard from '../src/chat/NotificationCard.vue';
@@ -45,7 +45,7 @@ function mount(items: TaskNotification[], locale: 'zh' | 'en' = 'zh') {
   app = createApp({
     setup: () => () => h(NotificationCard, { items }),
   });
-  app.use(createKimiI18n({ locale }));
+  app.use(createXYCodeI18n({ locale }));
   app.provide(IconResolverKey, name => ({ render: () => h('svg', { 'data-icon': name }) }));
   app.mount(host);
 }

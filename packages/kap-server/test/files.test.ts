@@ -90,7 +90,7 @@ function buildMultipart(parts: {
   file: { fieldName: string; filename: string; contentType: string; data: Buffer };
   fields?: Array<{ name: string; value: string }>;
 }): { body: Buffer; contentType: string } {
-  const boundary = '------WebKitFormBoundaryKimiServerV2Test';
+  const boundary = '------WebKitFormBoundaryXYCodeServerV2Test';
   const lines: Array<Buffer | string> = [];
   if (parts.fields) {
     for (const f of parts.fields) {

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, reactive, type App } from 'vue';
 import { afterEach, describe, expect, it } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import type { ConversationStatus } from '@xy-code/app-core/client/types';
 
 import StatusPanel from '../src/chat/StatusPanel.vue';
@@ -38,7 +38,7 @@ describe('StatusPanel session id', () => {
         planMode: false,
       }),
     });
-    app.use(createKimiI18n({ locale: 'en' }));
+    app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
     await nextTick();
 

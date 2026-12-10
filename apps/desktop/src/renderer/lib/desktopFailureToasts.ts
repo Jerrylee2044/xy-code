@@ -25,7 +25,7 @@ export function observeDesktopFailureToasts(
   notify: (notice: AppNotice) => void,
   t: (key: string) => string,
 ): () => void {
-  const off = (window as { kimiDesktop?: DesktopFailureBridge }).kimiDesktop?.onFailureToast?.((kind, url) => {
+  const off = (window as { xyCodeDesktop?: DesktopFailureBridge }).xyCodeDesktop?.onFailureToast?.((kind, url) => {
     notify(desktopFailureNotice(kind, t, url));
   });
   return () => off?.();

@@ -11,7 +11,7 @@ beforeEach(() => {
   });
 });
 
-import type { AppSession, AppWorkspace, KimiEventConnection, KimiEventHandlers } from '@xy-code/app-core/api';
+import type { AppSession, AppWorkspace, XYCodeEventConnection, XYCodeEventHandlers } from '@xy-code/app-core/api';
 import {
   loadPinnedOrder,
   loadPinnedSessions,
@@ -19,8 +19,8 @@ import {
   STORAGE_KEYS,
 } from '@xy-code/app-core/lib';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 import { usePinnedOrdering } from '../src/composables/usePinnedOrdering';
 import { pinnedOrderStore } from '../src/stores/pinnedOrder';
 import { sessionsStore } from '../src/stores/sessions';
@@ -178,8 +178,8 @@ describe('usePinnedOrdering — mixed ordering and reconciliation', () => {
 describe('usePinnedOrdering — facade lifecycle integration', () => {
   const clientApiMock: Record<string, unknown> = {};
   const originalWebSocket = globalThis.WebSocket;
-  let handlers: KimiEventHandlers | undefined;
-  let connection: KimiEventConnection;
+  let handlers: XYCodeEventHandlers | undefined;
+  let connection: XYCodeEventConnection;
 
   beforeEach(() => {
     for (const key of Object.keys(clientApiMock)) delete clientApiMock[key];
@@ -192,7 +192,7 @@ describe('usePinnedOrdering — facade lifecycle integration', () => {
       close: vi.fn(),
     };
     Object.assign(clientApiMock, {
-      connectEvents: vi.fn((nextHandlers: KimiEventHandlers) => {
+      connectEvents: vi.fn((nextHandlers: XYCodeEventHandlers) => {
         handlers = nextHandlers;
         return connection;
       }),
@@ -204,14 +204,14 @@ describe('usePinnedOrdering — facade lifecycle integration', () => {
       listWorktrees: vi.fn(async () => ({ items: [] })),
       getWorkspaceTrust: vi.fn(async () => ({ trusted: true })),
     });
-    initClientApi(createFakeKimiWebApi(clientApiMock as never));
-    setKimiClientDeps({ t: (key) => key });
+    initClientApi(createFakeXYCodeWebApi(clientApiMock as never));
+    setXYCodeClientDeps({ t: (key) => key });
   });
 
   afterEach(() => {
     connection.close();
     resetClientApi();
-    resetKimiClientDeps();
+    resetXYCodeClientDeps();
     vi.stubGlobal('WebSocket', originalWebSocket);
   });
 
@@ -219,10 +219,10 @@ describe('usePinnedOrdering — facade lifecycle integration', () => {
     vi.stubGlobal('WebSocket', class { close(): void {} });
     vi.resetModules();
     const { initClientApi: initFreshClientApi } = await import('../src/client/api');
-    const { setKimiClientDeps: setFreshKimiClientDeps } = await import('../src/client/deps');
-    initFreshClientApi(createFakeKimiWebApi(clientApiMock as never));
-    setFreshKimiClientDeps({ t: (key) => key });
-    const { useKimiWebClient, connectEventsIfNeeded } = await import('../src/client/useKimiWebClient');
+    const { setXYCodeClientDeps: setFreshXYCodeClientDeps } = await import('../src/client/deps');
+    initFreshClientApi(createFakeXYCodeWebApi(clientApiMock as never));
+    setFreshXYCodeClientDeps({ t: (key) => key });
+    const { useXYCodeWebClient, connectEventsIfNeeded } = await import('../src/client/useXYCodeWebClient');
     const { loadPinnedOrder: loadFreshPinnedOrder, loadPinnedWorkspaces: loadFreshPinnedWorkspaces } = await import('@xy-code/app-core/lib');
     const { usePinnedOrdering: useFreshPinnedOrdering } = await import('../src/composables/usePinnedOrdering');
     const { sessionsStore: freshSessionsStore } = await import('../src/stores/sessions');
@@ -233,7 +233,7 @@ describe('usePinnedOrdering — facade lifecycle integration', () => {
     freshWorkspacesStore().setPinnedWorkspaceIds([]);
     freshPinnedOrderStore().commitOrder([]);
     return {
-      client: useKimiWebClient(),
+      client: useXYCodeWebClient(),
       connectEventsIfNeeded,
       loadPinnedOrder: loadFreshPinnedOrder,
       loadPinnedWorkspaces: loadFreshPinnedWorkspaces,

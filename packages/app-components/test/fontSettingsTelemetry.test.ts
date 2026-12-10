@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, defineComponent, h, nextTick, type App } from 'vue';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import { IconResolverKey } from '@xy-code/app-ui';
 import { noopProductTracker, setProductTracker } from '@xy-code/app-client/contracts';
 import { useFontPrefs, type FontTarget } from '@xy-code/app-core/composables';
@@ -43,7 +43,7 @@ async function mount(target: FontTarget, sourcePanel?: 'settings' | 'mobile_sett
   document.body.append(host);
   app = createApp(defineComponent({ setup: () => () => h(FontSettingsPage, { target, sourcePanel }) }));
   app.provide(IconResolverKey, (name) => ({ render: () => h('svg', { 'data-icon': name }) }));
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.mount(host);
   await flush();
   return host;

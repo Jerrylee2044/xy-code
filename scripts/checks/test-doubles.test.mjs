@@ -74,7 +74,7 @@ await test('a new legacy Desktop journey is pointed at tests/e2e, not at the pau
   assert.doesNotMatch(added, /fixtures\/app\.ts/);
 });
 
-await test('a hand-written Kimi service stub counts everywhere except the managed clients\' own protocol tests', () => {
+await test('a hand-written XYCode service stub counts everywhere except the managed clients\' own protocol tests', () => {
   const stub = [
     "if (url.endsWith('/coding/v1/tools')) return Response.json({ title: 'x' });",
     "expect(JSON.parse(body)).toEqual({ method: 'chat_title', params: {} });",
@@ -88,7 +88,7 @@ await test('a hand-written Kimi service stub counts everywhere except the manage
   ]);
   assert.deepEqual(counts['kimi-service-stub'], { 'packages/kap-server/test/feedback.test.ts': 6 });
   const added = formatReport(compareCounts({}, counts)).join('\n');
-  assert.match(added, /instead: script session titles, feedback and client or resource configs with the testkit fake Kimi services/);
+  assert.match(added, /instead: script session titles, feedback and client or resource configs with the testkit fake XYCode services/);
 });
 
 await test('a hand-written config service counts unless the file is a listed client protocol test', () => {
@@ -110,7 +110,7 @@ await test('a hand-written config service counts unless the file is a listed cli
   assert.deepEqual(counts['kimi-service-stub'], { 'packages/kap-server/test/clientConfigs.test.ts': 4 });
   for (const reason of KIMI_CLIENT_PROTOCOL_TESTS.values()) assert.ok(reason.length > 0);
   const added = formatReport(compareCounts({}, counts)).join('\n');
-  assert.match(added, /client or resource configs with the testkit fake Kimi services/);
+  assert.match(added, /client or resource configs with the testkit fake XYCode services/);
 });
 
 await test('a hand-written Remote Control relay counts everywhere except the tunnel client\'s own protocol tests', () => {
@@ -188,7 +188,7 @@ await test('a hand-written plugin marketplace catalog counts unless the file is 
   assert.deepEqual(counts['plugin-marketplace-stub'], { 'packages/kap-server/test/plugins.test.ts': 3 });
   for (const reason of PLUGIN_MARKETPLACE_CLIENT_PROTOCOL_TESTS.values()) assert.ok(reason.length > 0);
   const added = formatReport(compareCounts({}, counts)).join('\n');
-  assert.match(added, /instead: script the catalog and plugin archives with the testkit fake Kimi services/);
+  assert.match(added, /instead: script the catalog and plugin archives with the testkit fake XYCode services/);
 });
 
 await test('a hand-written CONNECT proxy counts unless the file is the proxy dispatcher\'s own test', () => {

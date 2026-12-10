@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { HostRoutingControls, KimiWebApi } from '@xy-code/app-core/api';
+import type { HostRoutingControls, XYCodeWebApi } from '@xy-code/app-core/api';
 import { getClientApi, getDeviceApi, initClientApi, resetClientApi } from '../src/client/api';
-import { resetKimiClientDeps } from '../src/client/deps';
+import { resetXYCodeClientDeps } from '../src/client/deps';
 import { sessionReadScope, workspaceReadScope } from '../src/client/observationScope';
 
 afterEach(() => {
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
 });
 
 describe('client api holder', () => {
@@ -17,8 +17,8 @@ describe('client api holder', () => {
   });
 
   it('returns the installed api and replaces it without aborting in-flight observations', () => {
-    const first = { getMeta: vi.fn() } as unknown as KimiWebApi;
-    const second = { getMeta: vi.fn() } as unknown as KimiWebApi;
+    const first = { getMeta: vi.fn() } as unknown as XYCodeWebApi;
+    const second = { getMeta: vi.fn() } as unknown as XYCodeWebApi;
     sessionReadScope.activate('s1');
     workspaceReadScope.activate('w1');
 
@@ -31,7 +31,7 @@ describe('client api holder', () => {
   });
 
   it('aborts observation scopes and clears the holder on resetClientApi', () => {
-    initClientApi({} as KimiWebApi);
+    initClientApi({} as XYCodeWebApi);
     sessionReadScope.activate('s1');
     workspaceReadScope.activate('w1');
     const sessionSignal = sessionReadScope.options('s1').signal;
@@ -45,10 +45,10 @@ describe('client api holder', () => {
   });
 
   it('routes device api calls through HostRoutingControls when available', () => {
-    const local = { getMeta: vi.fn() } as unknown as KimiWebApi;
-    const remote = { getMeta: vi.fn() } as unknown as KimiWebApi;
+    const local = { getMeta: vi.fn() } as unknown as XYCodeWebApi;
+    const remote = { getMeta: vi.fn() } as unknown as XYCodeWebApi;
     const deviceApi = vi.fn((hostId: string | undefined) => (hostId === 'devbox' ? remote : local));
-    initClientApi(Object.assign(local, { deviceApi }) as KimiWebApi & HostRoutingControls);
+    initClientApi(Object.assign(local, { deviceApi }) as XYCodeWebApi & HostRoutingControls);
 
     expect(getDeviceApi(undefined)).toBe(local);
     expect(getDeviceApi('devbox')).toBe(remote);
@@ -57,14 +57,14 @@ describe('client api holder', () => {
   });
 
   it('falls back to the primary api for undefined host and rejects unrouted ssh hosts', () => {
-    const api = {} as KimiWebApi;
+    const api = {} as XYCodeWebApi;
     initClientApi(api);
 
     expect(getDeviceApi(undefined)).toBe(api);
     expect(() => getDeviceApi('devbox')).toThrow('SSH host "devbox" is unavailable without host routing');
   });
 
-  it('imports useKimiWebClient without an initialized api at module evaluation time', async () => {
-    await expect(import('../src/client/useKimiWebClient')).resolves.toBeDefined();
+  it('imports useXYCodeWebClient without an initialized api at module evaluation time', async () => {
+    await expect(import('../src/client/useXYCodeWebClient')).resolves.toBeDefined();
   });
 });

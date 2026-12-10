@@ -27,7 +27,7 @@ beforeEach(async () => {
     onActivity: (cb) => { emitActivity = cb; return () => {}; },
     onResizing: () => () => {},
   };
-  (window as { kimiBrowserControl?: BrowserControlSurfaceBridge }).kimiBrowserControl = bridge;
+  (window as { xyCodeBrowserControl?: BrowserControlSurfaceBridge }).xyCodeBrowserControl = bridge;
   app = createApp(BrowserControlSurfaceView);
   app.mount(host);
   emitSurface({ browserId: 'page', revision: 3, startedAt: Date.now(), labels, colorScheme: 'light', reducedMotion: false, corners: [0, 0, 15, 0], insets: [0, 1, 1, 0] });

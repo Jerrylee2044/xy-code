@@ -5,7 +5,7 @@ interface ClipboardBridge {
 
 function bridge(): ClipboardBridge | undefined {
   if (typeof window === 'undefined') return undefined;
-  return (window as { kimiDesktop?: ClipboardBridge }).kimiDesktop;
+  return (window as { xyCodeDesktop?: ClipboardBridge }).xyCodeDesktop;
 }
 
 export async function copyTextToClipboard(text: string): Promise<boolean> {

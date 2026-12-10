@@ -5,9 +5,9 @@ import { releaseBridge, type ReleaseBridge } from './bridge/releaseBridge';
 import { systemBridge, type SystemBridge } from './bridge/systemBridge';
 import { windowBridge, type WindowBridge } from './bridge/windowBridge';
 
-export type KimiDesktopApi = WindowBridge & ReleaseBridge & SystemBridge & BrowserBridge & DeepSeekAccountBridge;
+export type XYCodeDesktopApi = WindowBridge & ReleaseBridge & SystemBridge & BrowserBridge & DeepSeekAccountBridge;
 
-export const api: KimiDesktopApi = {
+export const api: XYCodeDesktopApi = {
   ...windowBridge,
   ...releaseBridge,
   ...systemBridge,
@@ -15,4 +15,4 @@ export const api: KimiDesktopApi = {
   ...deepseekAccountBridge,
 };
 
-contextBridge.exposeInMainWorld('kimiDesktop', api);
+contextBridge.exposeInMainWorld('xyCodeDesktop', api);

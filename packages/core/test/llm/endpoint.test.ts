@@ -8,17 +8,17 @@ import {
 import {
   anthropicEndpoint,
   geminiEndpoint,
-  kimiEndpoint,
+  xyCodeEndpoint,
   vertexEndpoint,
 } from '#/llm/builtin/provider/endpoints';
 
 describe('LLM endpoint resolution', () => {
   it('as an API consumer, I want default and explicit endpoints resolved at request time', () => {
-    expect(resolveEndpointDeclaration(kimiEndpoint, {})).toMatchObject({
+    expect(resolveEndpointDeclaration(xyCodeEndpoint, {})).toMatchObject({
       baseUrl: 'https://api.moonshot.ai/v1',
       baseUrlIsDefault: true,
     });
-    expect(resolveEndpointDeclaration(kimiEndpoint, {
+    expect(resolveEndpointDeclaration(xyCodeEndpoint, {
       KIMI_API_KEY: 'key-1',
       KIMI_BASE_URL: 'https://example.test/v1',
     })).toMatchObject({

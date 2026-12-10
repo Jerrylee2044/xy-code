@@ -2,13 +2,13 @@
 import { useI18n } from 'vue-i18n';
 import { Icon, Tooltip } from '@xy-code/app-ui';
 import type { Session } from '@xy-code/app-core/client/types';
-import { useKimiWebClient } from '@xy-code/app-client/client';
+import { useXYCodeWebClient } from '@xy-code/app-client/client';
 
 defineProps<{
   sessions: Session[];
 }>();
 
-const client = useKimiWebClient();
+const client = useXYCodeWebClient();
 
 const { t } = useI18n();
 

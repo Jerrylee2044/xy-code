@@ -43,7 +43,7 @@ import { contextFromHistoryEntry, EMPTY_LOOP_PROMPT } from './history';
 import { AgentErrorEvent } from '#/agent/mcp/mcpEvents';
 import type { TurnEndedCommit } from './journal';
 import { turnInterruptReason, type TurnReplyModel } from './turnOps';
-import { ErrorCodes, Error2, fromErrorPayload, isCodedError, isError2, toKimiErrorPayload } from '#/errors';
+import { ErrorCodes, Error2, fromErrorPayload, isCodedError, isError2, toXYCodeErrorPayload } from '#/errors';
 import type {
   AfterStepContext,
   AfterStepTool,
@@ -690,7 +690,7 @@ export class AgentTurnProjection {
     if (outcome.type === 'failed') {
       const failure = outcome.error;
       const error = (isError2(failure) ? failure : undefined)
-        ?? (isCodedError(failure) ? fromErrorPayload(toKimiErrorPayload(failure)) : undefined)
+        ?? (isCodedError(failure) ? fromErrorPayload(toXYCodeErrorPayload(failure)) : undefined)
         ?? failure
         ?? new Error('Turn failed');
       await this.endTurn(turn, { type: 'failed', steps: turn.steps, error }, event);
@@ -724,7 +724,7 @@ export class AgentTurnProjection {
       else turn.ready.reject(new Error2(ErrorCodes.INTERNAL, 'Turn ended before first step'));
     }
     const durationMs = promptOnly ? 0 : Date.now() - turn.startedAt;
-    const error = result.type === 'failed' ? toKimiErrorPayload(result.error) : undefined;
+    const error = result.type === 'failed' ? toXYCodeErrorPayload(result.error) : undefined;
     const requestId = this.turnRequestId(promptOnly, result.type === 'cancelled', result.type === 'completed');
     const interruptReason = result.type === 'completed' ? undefined : turnInterruptReason(result);
     const turnEnded = this.options.commitTurnEnded({

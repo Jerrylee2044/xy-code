@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createApp, h, nextTick, type App } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import ConfirmDialogHost from '../src/dialogs/ConfirmDialogHost.vue';
 import PastedTextDialog from '../src/dialogs/PastedTextDialog.vue';
 import { closePastedTextDialog, openPastedTextDialog } from '../src/dialogs/pastedTextDialog';
@@ -20,7 +20,7 @@ beforeEach(() => {
   host = document.createElement('div');
   document.body.append(host);
   app = createApp({ render: () => [h(PastedTextDialog), h(ConfirmDialogHost)] });
-  app.use(createKimiI18n({ locale: 'en' }));
+  app.use(createXYCodeI18n({ locale: 'en' }));
   app.mount(host);
 });
 

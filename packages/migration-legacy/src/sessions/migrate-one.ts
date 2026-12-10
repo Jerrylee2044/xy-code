@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import { readFile, mkdir, rm, stat, utimes } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import type { OldSessionState } from '../kimi-cli-schema.js';
+import type { OldSessionState } from '../xy-code-cli-schema.js';
 import { readTodoItems } from '@xy-code/agent-core-v2/features/todo/todoItem';
 import { targetSessionsDir } from '../paths.js';
 import { computeWorkdirBucket } from './workdir-bucket.js';

@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
 import { createApp, nextTick, type App } from 'vue';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import BrowserControlSurfaceView from '../../src/renderer/components/browser/BrowserControlSurface.vue';
 import { browserControlDialogLabels } from '../../src/renderer/lib/browserControlPresentation';
 import type { BrowserControlDialogs, BrowserControlSurface, BrowserControlSurfaceBridge } from '../../src/shared/browser-control';
 import type { BrowserDialogRecord } from '../../src/shared/browser-dialogs';
 
-const i18n = createKimiI18n({ locale: 'en' });
+const i18n = createXYCodeI18n({ locale: 'en' });
 const t = (key: string, params?: Record<string, string>) => (params === undefined ? i18n.global.t(key) : i18n.global.t(key, params));
 const labels: BrowserControlSurface['labels'] = {
   running: 'Agent is in control', elapsed: '{time}', takeover: 'Take over', takeoverHint: 'Stop', pointer: 'Agent', typing: 'Typing', key: 'Keys', scrolling: 'Scrolling',
@@ -38,7 +38,7 @@ beforeEach(async () => {
     onActivity: () => () => {},
     onResizing: () => () => {},
   };
-  (window as { kimiBrowserControl?: BrowserControlSurfaceBridge }).kimiBrowserControl = bridge;
+  (window as { xyCodeBrowserControl?: BrowserControlSurfaceBridge }).xyCodeBrowserControl = bridge;
   app = createApp(BrowserControlSurfaceView);
   app.mount(host);
   emitSurface({ browserId: 'page', revision: 3, startedAt: Date.now(), labels, colorScheme: 'light', reducedMotion: false, corners: [0, 0, 0, 0], insets: [0, 0, 0, 0] });

@@ -555,7 +555,7 @@ describe('browser-view URL policy', () => {
     expect(isAllowedBrowserUrl('about:blank')).toBe(false);
   });
 
-  it.each(['site:github.com Kimi', 'site:github.com', 'TODO: repair button', 'label:value', 'javascript:alert(1)'])('treats non-web address text as a literal search: %s', (query) => {
+  it.each(['site:github.com XYCode', 'site:github.com', 'TODO: repair button', 'label:value', 'javascript:alert(1)'])('treats non-web address text as a literal search: %s', (query) => {
     const url = new URL(normalizeBrowserAddress(query));
     expect(url.origin).toBe('https://www.google.com');
     expect(url.searchParams.get('q')).toBe(query);

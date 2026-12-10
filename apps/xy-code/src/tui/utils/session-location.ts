@@ -1,4 +1,4 @@
-import { sameDir, type KimiHarness, type SessionSummary, type WorkLocation } from '@xy-code/xy-code-sdk/lite';
+import { sameDir, type XYCodeHarness, type SessionSummary, type WorkLocation } from '@xy-code/xy-code-sdk/lite';
 
 import { abbreviateHome } from '#/utils/paths';
 import { isDirectoryAsync } from '#/utils/session-directory';
@@ -30,7 +30,7 @@ export function missingWorkdirNotice(cwd: string): string {
 }
 
 export async function planResume(
-  harness: Pick<KimiHarness, 'resolveWorkLocation'>,
+  harness: Pick<XYCodeHarness, 'resolveWorkLocation'>,
   session: { readonly workDir?: string; readonly projectWorkDir?: string },
   current: CurrentPlace,
 ): Promise<ResumePlan> {
@@ -61,7 +61,7 @@ export async function planResume(
 }
 
 export async function sessionLocationTags(
-  harness: Pick<KimiHarness, 'resolveWorkLocation'>,
+  harness: Pick<XYCodeHarness, 'resolveWorkLocation'>,
   sessions: readonly Pick<SessionSummary, 'workDir'>[],
   options: { readonly isCancelled?: () => boolean } = {},
 ): Promise<ReadonlyMap<string, SessionLocationTag>> {

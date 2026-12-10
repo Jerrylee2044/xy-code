@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 
 import type { AppWorktree, RemoveWorktreeResult, WorktreeInspection } from '@xy-code/app-core/api';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import type { ToastOptions } from '@xy-code/app-ui';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 import { onToast } from '../src/client/toast';
 import { useConfirmDialog } from '../src/composables/useConfirmDialog';
 import {
@@ -19,7 +19,7 @@ import { noopProductTracker, setProductTracker } from '../src/contracts';
 import { appWorktree, memoryStorage, worktreeRemoveFailed, worktreeRisk } from '../src/testing/worktreeFixtures';
 import { sessionRef, whenRemovalsSettled, worktreeManageApi } from '../src/testing/worktreeManageFixtures';
 
-const i18n = createKimiI18n({ locale: 'en' });
+const i18n = createXYCodeI18n({ locale: 'en' });
 
 const api = worktreeManageApi();
 
@@ -60,8 +60,8 @@ beforeEach(() => {
     errors: {},
   }));
   api.removeWorktree.mockResolvedValue({ removed: true, branchDeleted: false });
-  initClientApi(createFakeKimiWebApi(api as never));
-  setKimiClientDeps({
+  initClientApi(createFakeXYCodeWebApi(api as never));
+  setXYCodeClientDeps({
     t: (key, params) => (params === undefined ? i18n.global.t(key) : i18n.global.t(key, params)),
   });
   worktreesStore().reset();
@@ -80,7 +80,7 @@ afterEach(() => {
   worktreesStore().reset();
   registerWorktreeSettingsOpener(() => undefined);
   resetClientApi();
-  resetKimiClientDeps();
+  resetXYCodeClientDeps();
   setProductTracker(noopProductTracker);
 });
 

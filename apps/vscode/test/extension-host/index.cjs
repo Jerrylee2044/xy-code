@@ -14,7 +14,7 @@ const EXPECTED_COMMANDS = [
   "kimi.newConversation",
   "kimi.openInSideBar",
   "kimi.openInTab",
-  "kimi.resetKimi",
+  "kimi.resetXYCode",
   "kimi.showLogs",
 ];
 
@@ -58,11 +58,11 @@ exports.run = async function run() {
   await waitFor(() => {
     return vscode.window.tabGroups.all.some((group) =>
       group.tabs.some((tab) =>
-        tab.input instanceof vscode.TabInputWebview && isKimiPanelViewType(tab.input.viewType)));
-  }, 5_000, () => `Kimi Webview tab did not open; tabs=${describeTabs()}`);
+        tab.input instanceof vscode.TabInputWebview && isXYCodePanelViewType(tab.input.viewType)));
+  }, 5_000, () => `XYCode Webview tab did not open; tabs=${describeTabs()}`);
 
   await vscode.commands.executeCommand("kimi.showLogs");
-  await vscode.commands.executeCommand("kimi.resetKimi");
+  await vscode.commands.executeCommand("kimi.resetXYCode");
   await vscode.commands.executeCommand("workbench.action.closeActiveEditor");
 
   console.log(
@@ -102,6 +102,6 @@ function describeTabs() {
     }))));
 }
 
-function isKimiPanelViewType(viewType) {
-  return viewType === "kimiPanel" || viewType.endsWith("-kimiPanel");
+function isXYCodePanelViewType(viewType) {
+  return viewType === "xyCodePanel" || viewType.endsWith("-xyCodePanel");
 }

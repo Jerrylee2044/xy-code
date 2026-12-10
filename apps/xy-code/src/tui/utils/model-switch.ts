@@ -1,6 +1,6 @@
 import {
   effectiveModelAlias,
-  type KimiConfig,
+  type XYCodeConfig,
   type ModelAlias,
   type ThinkingEffort,
 } from '@xy-code/xy-code-sdk/lite';
@@ -27,7 +27,7 @@ export function effectiveModelForHost(host: SlashCommandHost, model: ModelAlias)
 }
 
 export function lazyModelSelection(
-  config: KimiConfig,
+  config: XYCodeConfig,
   alias: string | undefined,
 ): Partial<AppState> {
   const patch: Partial<AppState> =

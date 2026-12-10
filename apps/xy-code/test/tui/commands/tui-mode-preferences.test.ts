@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { applyCopyOnSelectChoice, applyTuiModeChoice } from '#/tui/commands/config';
-import { TUI_MODE_SWITCH_BLOCKED_NOTICE } from '#/tui/constant/kimi-tui';
+import { TUI_MODE_SWITCH_BLOCKED_NOTICE } from '#/tui/constant/xy-code-tui';
 import type { TuiMode } from '#/tui/config';
 import type { TuiModeSwitchResult } from '#/tui/tui-renderer';
 

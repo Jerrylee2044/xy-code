@@ -1,7 +1,7 @@
 import { defineConfig, type UserConfig } from 'tsdown';
 import { browserAotPlugin } from './scripts/browser-aot-plugin.mjs';
 import { rawTextPlugin } from './scripts/raw-text-plugin.mjs';
-import { KIMI_CORE_VERSION } from './scripts/kimi-core-version.mjs';
+import { KIMI_CORE_VERSION } from './scripts/xy-code-core-version.mjs';
 import { HOST_COMPAT } from './scripts/pr-preview-compat.mjs';
 
 const isDev = process.env.KIMI_DESKTOP_DEV === '1';

@@ -9,7 +9,7 @@ const client = vi.hoisted(() => ({
 }));
 
 vi.mock('@xy-code/app-client/client', () => ({
-  useKimiWebClient: () => client,
+  useXYCodeWebClient: () => client,
   planAdminBatchToast: (direction: 'archive' | 'restore', outcome: SessionAdminBatchOutcome) =>
     outcome.succeeded === 0
       ? null

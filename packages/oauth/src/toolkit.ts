@@ -12,9 +12,9 @@ import {
 import { XY_CODE_FLOW_CONFIG } from './constants';
 import { OAuthUnauthorizedError, OAuthWorkspaceSwitchError } from './errors';
 import {
-  assertKimiHostIdentity,
-  createKimiDefaultHeaders,
-  type KimiHostIdentity,
+  assertXYCodeHostIdentity,
+  createXYCodeDefaultHeaders,
+  type XYCodeHostIdentity,
 } from './identity';
 import {
   XY_CODE_OAUTH_KEY,
@@ -23,7 +23,7 @@ import {
   provisionManagedXYCodeConfig,
   resolveXYCodeOAuthKey,
   type ManagedXYCodeProvisionResult,
-  type ManagedKimiConfigAdapter,
+  type ManagedXYCodeConfigAdapter,
 } from './managed-xy-code';
 import {
   fetchManagedUserInfo,
@@ -63,13 +63,13 @@ export interface AuthStatus {
   readonly providers: readonly AuthProviderStatus[];
 }
 
-export interface KimiOAuthToolkitOptions<TConfig = unknown> {
-  readonly identity?: KimiHostIdentity | undefined;
+export interface XYCodeOAuthToolkitOptions<TConfig = unknown> {
+  readonly identity?: XYCodeHostIdentity | undefined;
   readonly homeDir?: string | undefined;
   readonly credentialsDir?: string | undefined;
   readonly storage?: TokenStorage | undefined;
   readonly flowConfig?: OAuthFlowConfig | undefined;
-  readonly configAdapter?: ManagedKimiConfigAdapter<TConfig> | undefined;
+  readonly configAdapter?: ManagedXYCodeConfigAdapter<TConfig> | undefined;
   readonly fetchImpl?: typeof fetch | undefined;
   readonly now?: OAuthManagerOptions['now'];
   readonly sleep?: OAuthManagerOptions['sleep'];
@@ -78,26 +78,26 @@ export interface KimiOAuthToolkitOptions<TConfig = unknown> {
   readonly onRefresh?: OAuthManagerOptions['onRefresh'];
 }
 
-export interface KimiOAuthLoginOptions extends LoginOptions {
+export interface XYCodeOAuthLoginOptions extends LoginOptions {
   readonly provisionConfig?: boolean | undefined;
   readonly baseUrl?: string | undefined;
-  readonly oauthRef?: KimiOAuthTokenRef | undefined;
+  readonly oauthRef?: XYCodeOAuthTokenRef | undefined;
   readonly oauthHost?: string | undefined;
   readonly onTokenGranted?: () => void;
 }
 
-export interface KimiOAuthTokenRef {
+export interface XYCodeOAuthTokenRef {
   readonly key?: string | undefined;
   readonly oauthHost?: string | undefined;
 }
 
-export interface KimiOAuthLoginResult {
+export interface XYCodeOAuthLoginResult {
   readonly providerName: string;
   readonly ok: true;
   readonly provision?: ManagedXYCodeProvisionResult | undefined;
 }
 
-export interface KimiOAuthLogoutResult {
+export interface XYCodeOAuthLogoutResult {
   readonly providerName: string;
   readonly ok: true;
 }
@@ -111,14 +111,14 @@ export type AuthManagedUsageResult =
 
 export type AuthManagedUserInfoResult = ManagedUserInfoResult;
 
-export interface KimiOAuthWorkspaceOptions {
-  readonly oauthRef?: KimiOAuthTokenRef;
+export interface XYCodeOAuthWorkspaceOptions {
+  readonly oauthRef?: XYCodeOAuthTokenRef;
   readonly baseUrl?: string;
   readonly oauthHost?: string;
   readonly provisionConfig?: boolean;
 }
 
-export interface KimiOAuthWorkspaceSwitchResult {
+export interface XYCodeOAuthWorkspaceSwitchResult {
   readonly providerName: string;
   readonly ok: true;
   readonly target: WorkspaceTarget;
@@ -127,12 +127,12 @@ export interface KimiOAuthWorkspaceSwitchResult {
   readonly warning?: string;
 }
 
-export class KimiOAuthToolkit<TConfig = unknown> {
+export class XYCodeOAuthToolkit<TConfig = unknown> {
   private readonly homeDir: string;
-  private readonly identity: KimiHostIdentity | undefined;
+  private readonly identity: XYCodeHostIdentity | undefined;
   private readonly storage: TokenStorage;
   private readonly flowConfig: OAuthFlowConfig;
-  private readonly configAdapter: ManagedKimiConfigAdapter<TConfig> | undefined;
+  private readonly configAdapter: ManagedXYCodeConfigAdapter<TConfig> | undefined;
   private readonly fetchImpl: typeof fetch | undefined;
   private readonly managerOptions: Pick<
     OAuthManagerOptions,
@@ -142,10 +142,10 @@ export class KimiOAuthToolkit<TConfig = unknown> {
   private readonly mutationQueues = new Map<string, Promise<unknown>>();
   private _identityHeaders: Record<string, string> | undefined;
 
-  constructor(options: KimiOAuthToolkitOptions<TConfig>) {
+  constructor(options: XYCodeOAuthToolkitOptions<TConfig>) {
     this.identity =
-      options.identity === undefined ? undefined : assertKimiHostIdentity(options.identity);
-    this.homeDir = options.homeDir ?? defaultKimiHome();
+      options.identity === undefined ? undefined : assertXYCodeHostIdentity(options.identity);
+    this.homeDir = options.homeDir ?? defaultXYCodeHome();
     const credentialsDir = options.credentialsDir ?? join(this.homeDir, 'credentials');
     this.storage = options.storage ?? new FileTokenStorage(credentialsDir);
     this.flowConfig = options.flowConfig ?? XY_CODE_FLOW_CONFIG;
@@ -162,7 +162,7 @@ export class KimiOAuthToolkit<TConfig = unknown> {
 
   async status(
     providerName?: string,
-    oauthRef?: KimiOAuthTokenRef,
+    oauthRef?: XYCodeOAuthTokenRef,
   ): Promise<AuthStatus> {
     const name = providerName ?? XY_CODE_PROVIDER_NAME;
     const oauthHost = this.oauthHostFor(oauthRef);
@@ -179,8 +179,8 @@ export class KimiOAuthToolkit<TConfig = unknown> {
 
   async login(
     providerName?: string,
-    options: KimiOAuthLoginOptions = {},
-  ): Promise<KimiOAuthLoginResult> {
+    options: XYCodeOAuthLoginOptions = {},
+  ): Promise<XYCodeOAuthLoginResult> {
     const name = providerName ?? XY_CODE_PROVIDER_NAME;
     const oauthHost = this.oauthHostFor(options.oauthRef, options.oauthHost);
     const oauthKey = options.oauthRef?.key ?? this.defaultOAuthKey(options.baseUrl, oauthHost);
@@ -260,8 +260,8 @@ export class KimiOAuthToolkit<TConfig = unknown> {
 
   async logout(
     providerName?: string,
-    oauthRef?: KimiOAuthTokenRef,
-  ): Promise<KimiOAuthLogoutResult> {
+    oauthRef?: XYCodeOAuthTokenRef,
+  ): Promise<XYCodeOAuthLogoutResult> {
     const name = providerName ?? XY_CODE_PROVIDER_NAME;
     const oauthHost = this.oauthHostFor(oauthRef);
     const oauthKey = oauthRef?.key ?? this.defaultOAuthKey(undefined, oauthHost);
@@ -280,7 +280,7 @@ export class KimiOAuthToolkit<TConfig = unknown> {
     providerName?: string,
     options: {
       readonly force?: boolean | undefined;
-      readonly oauthRef?: KimiOAuthTokenRef | undefined;
+      readonly oauthRef?: XYCodeOAuthTokenRef | undefined;
     } = {},
   ): Promise<string> {
     const name = providerName ?? XY_CODE_PROVIDER_NAME;
@@ -291,7 +291,7 @@ export class KimiOAuthToolkit<TConfig = unknown> {
 
   async getCachedAccessToken(
     providerName?: string,
-    oauthRef?: KimiOAuthTokenRef,
+    oauthRef?: XYCodeOAuthTokenRef,
   ): Promise<string | undefined> {
     const name = providerName ?? XY_CODE_PROVIDER_NAME;
     const oauthHost = this.oauthHostFor(oauthRef);
@@ -301,7 +301,7 @@ export class KimiOAuthToolkit<TConfig = unknown> {
 
   tokenProvider(
     providerName?: string,
-    oauthRef?: KimiOAuthTokenRef,
+    oauthRef?: XYCodeOAuthTokenRef,
   ): BearerTokenProvider {
     const name = providerName ?? XY_CODE_PROVIDER_NAME;
     const oauthHost = this.oauthHostFor(oauthRef);
@@ -314,7 +314,7 @@ export class KimiOAuthToolkit<TConfig = unknown> {
 
   async listWorkspaces(
     providerName?: string,
-    options: KimiOAuthWorkspaceOptions = {},
+    options: XYCodeOAuthWorkspaceOptions = {},
   ): Promise<ManagedWorkspacesResult> {
     return this.withManagedAccessToken(providerName, options, (accessToken) =>
       fetchManagedWorkspaces(
@@ -327,7 +327,7 @@ export class KimiOAuthToolkit<TConfig = unknown> {
 
   async getAccountProfile(
     providerName?: string,
-    options: KimiOAuthWorkspaceOptions = {},
+    options: XYCodeOAuthWorkspaceOptions = {},
   ): Promise<ManagedAccountProfileResult> {
     return this.withManagedAccessToken(providerName, options, (accessToken) =>
       fetchManagedAccountProfile({
@@ -342,8 +342,8 @@ export class KimiOAuthToolkit<TConfig = unknown> {
   async switchWorkspace(
     target: WorkspaceTarget,
     providerName?: string,
-    options: KimiOAuthWorkspaceOptions = {},
-  ): Promise<KimiOAuthWorkspaceSwitchResult> {
+    options: XYCodeOAuthWorkspaceOptions = {},
+  ): Promise<XYCodeOAuthWorkspaceSwitchResult> {
     const name = providerName ?? XY_CODE_PROVIDER_NAME;
     const oauthHost = this.oauthHostFor(options.oauthRef, options.oauthHost);
     const oauthKey = options.oauthRef?.key ?? this.defaultOAuthKey(options.baseUrl, oauthHost);
@@ -390,7 +390,7 @@ export class KimiOAuthToolkit<TConfig = unknown> {
       let provision: ManagedXYCodeProvisionResult | undefined;
       if (shouldProvision && configAdapter !== undefined) {
         let supersededDuringProvision = false;
-        const guardedAdapter: ManagedKimiConfigAdapter<TConfig> = {
+        const guardedAdapter: ManagedXYCodeConfigAdapter<TConfig> = {
           ...configAdapter,
           write: async (nextConfig) => {
             if (!(await isActiveSwitchToken())) {
@@ -460,7 +460,7 @@ export class KimiOAuthToolkit<TConfig = unknown> {
   async getManagedUsage(
     providerName?: string,
     options: {
-      readonly oauthRef?: KimiOAuthTokenRef | undefined;
+      readonly oauthRef?: XYCodeOAuthTokenRef | undefined;
       readonly baseUrl?: string | undefined;
     } = {},
   ): Promise<AuthManagedUsageResult> {
@@ -478,7 +478,7 @@ export class KimiOAuthToolkit<TConfig = unknown> {
   async getManagedUserInfo(
     providerName?: string,
     options: {
-      readonly oauthRef?: KimiOAuthTokenRef | undefined;
+      readonly oauthRef?: XYCodeOAuthTokenRef | undefined;
       readonly baseUrl?: string | undefined;
     } = {},
   ): Promise<AuthManagedUserInfoResult> {
@@ -498,7 +498,7 @@ export class KimiOAuthToolkit<TConfig = unknown> {
     oauthKey = XY_CODE_OAUTH_KEY,
     oauthHost?: string,
   ): OAuthManager {
-    const storageName = resolveKimiTokenStorageName({ providerName, oauthKey });
+    const storageName = resolveXYCodeTokenStorageName({ providerName, oauthKey });
     const effectiveOAuthHost = oauthHost ?? this.flowConfig.oauthHost;
     const managerKey = `${storageName}\0${normalizeOAuthHost(effectiveOAuthHost)}`;
     let manager = this.managers.get(managerKey);
@@ -517,7 +517,7 @@ export class KimiOAuthToolkit<TConfig = unknown> {
         identity === undefined
           ? undefined
           : () =>
-              createKimiDefaultHeaders({
+              createXYCodeDefaultHeaders({
                 homeDir: this.homeDir,
                 ...identity,
               }),
@@ -531,7 +531,7 @@ export class KimiOAuthToolkit<TConfig = unknown> {
     error: OAuthWorkspaceSwitchError,
     target: WorkspaceTarget,
     manager: OAuthManager,
-    options: KimiOAuthWorkspaceOptions,
+    options: XYCodeOAuthWorkspaceOptions,
   ): Promise<Error> {
     const accessToken = await manager.getCachedAccessToken();
     if (accessToken === undefined) {
@@ -574,7 +574,7 @@ export class KimiOAuthToolkit<TConfig = unknown> {
   }
 
   private mutationKeyFor(providerName: string, oauthKey: string, oauthHost: string): string {
-    const storageName = resolveKimiTokenStorageName({ providerName, oauthKey });
+    const storageName = resolveXYCodeTokenStorageName({ providerName, oauthKey });
     return `${storageName}\0${normalizeOAuthHost(oauthHost)}`;
   }
 
@@ -602,8 +602,8 @@ export class KimiOAuthToolkit<TConfig = unknown> {
   private defaultOAuthRef(
     baseUrl?: string,
     oauthHost?: string,
-    oauthRef?: KimiOAuthTokenRef,
-  ): KimiOAuthTokenRef {
+    oauthRef?: XYCodeOAuthTokenRef,
+  ): XYCodeOAuthTokenRef {
     const resolvedHost = this.oauthHostFor(oauthRef, oauthHost);
     return {
       key: oauthRef?.key ?? this.defaultOAuthKey(baseUrl, resolvedHost),
@@ -612,7 +612,7 @@ export class KimiOAuthToolkit<TConfig = unknown> {
   }
 
   private oauthHostFor(
-    oauthRef?: KimiOAuthTokenRef,
+    oauthRef?: XYCodeOAuthTokenRef,
     oauthHost?: string,
   ): string {
     return oauthRef?.oauthHost ?? oauthHost ?? this.flowConfig.oauthHost;
@@ -631,7 +631,7 @@ export class KimiOAuthToolkit<TConfig = unknown> {
 
   private async withManagedAccessToken<TResult>(
     providerName: string | undefined,
-    options: KimiOAuthWorkspaceOptions,
+    options: XYCodeOAuthWorkspaceOptions,
     run: (accessToken: string) => Promise<TResult>,
   ): Promise<
     | TResult
@@ -655,7 +655,7 @@ export class KimiOAuthToolkit<TConfig = unknown> {
 
   private identityHeaders(): Record<string, string> | undefined {
     if (this.identity === undefined) return undefined;
-    this._identityHeaders ??= createKimiDefaultHeaders({
+    this._identityHeaders ??= createXYCodeDefaultHeaders({
       homeDir: this.homeDir,
       ...this.identity,
     });
@@ -663,7 +663,7 @@ export class KimiOAuthToolkit<TConfig = unknown> {
   }
 }
 
-export function resolveKimiTokenStorageName(input: {
+export function resolveXYCodeTokenStorageName(input: {
   readonly providerName?: string | undefined;
   readonly oauthKey?: string | undefined;
 }): string {
@@ -676,10 +676,10 @@ export function resolveKimiTokenStorageName(input: {
   }
 
   if (!key.includes('/') && !key.startsWith('.')) return key;
-  throw new Error(`Invalid Kimi OAuth token key: "${key}".`);
+  throw new Error(`Invalid XYCode OAuth token key: "${key}".`);
 }
 
-function defaultKimiHome(): string {
+function defaultXYCodeHome(): string {
   const override = process.env['XY_CODE_HOME'];
   if (override !== undefined && override.length > 0) return override;
   return join(homedir(), '.xy-code');

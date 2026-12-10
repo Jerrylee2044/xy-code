@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createKimiI18n } from '@xy-code/app-i18n';
+import { createXYCodeI18n } from '@xy-code/app-i18n';
 import type { DesktopFailureKind } from '../../src/shared/failure-feedback';
 import { desktopFailureNotice, observeDesktopFailureToasts } from '../../src/renderer/lib/desktopFailureToasts';
 
@@ -7,7 +7,7 @@ const url = 'https://example.com/docs?token=secret';
 
 describe('desktop failure toasts', () => {
   it('uses the current renderer locale for both failure kinds', () => {
-    const i18n = createKimiI18n({ locale: 'zh' });
+    const i18n = createXYCodeI18n({ locale: 'zh' });
     expect(desktopFailureNotice('external-link', i18n.global.t, url)).toEqual({
       severity: 'warning',
       title: '无法打开链接',
@@ -37,7 +37,7 @@ describe('desktop failure toasts', () => {
     let listener: ((kind: DesktopFailureKind, url?: string) => void) | undefined;
     const offBridge = vi.fn();
     vi.stubGlobal('window', {
-      kimiDesktop: {
+      xyCodeDesktop: {
         onFailureToast: (cb: (kind: DesktopFailureKind, url?: string) => void) => {
           listener = cb;
           return offBridge;
@@ -45,7 +45,7 @@ describe('desktop failure toasts', () => {
       },
     });
     const notify = vi.fn();
-    const i18n = createKimiI18n({ locale: 'en' });
+    const i18n = createXYCodeI18n({ locale: 'en' });
     const off = observeDesktopFailureToasts(notify, i18n.global.t);
     listener?.('external-link', url);
     expect(notify).toHaveBeenCalledWith({

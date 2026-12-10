@@ -6,8 +6,8 @@ import type { BrowserCapture } from '@xy-code/app-core/browser-reference';
 import { browserReferenceNode, composerSchema, createComposerSnapshot, docToText } from '@xy-code/app-composer/model';
 import type { AppSession, AppSessionWorktree, AppWorktreeHeldPrompt } from '@xy-code/app-core/api';
 import { initClientApi, resetClientApi } from '../src/client/api';
-import { createFakeKimiWebApi } from '../src/testing/fakeKimiWebApi';
-import { resetKimiClientDeps, setKimiClientDeps } from '../src/client/deps';
+import { createFakeXYCodeWebApi } from '../src/testing/fakeXYCodeWebApi';
+import { resetXYCodeClientDeps, setXYCodeClientDeps } from '../src/client/deps';
 import { buildPromptContent, buildPromptMetadata } from '../src/lib/browserReferenceSubmission';
 import { createWorkspaceRig, type WorkspaceRig } from '../src/testing/workspaceRig';
 import {
@@ -136,8 +136,8 @@ async function createRig(options: { worktree?: boolean } = {}) {
     cancelSession: vi.fn(async () => ({ cancelled: true })),
     sessionWorktreeAction: vi.fn(async (): Promise<AppSession> => session({ worktree: worktree('stopped') })),
   };
-  initClientApi(createFakeKimiWebApi(api as never));
-  setKimiClientDeps({ t: (key) => key });
+  initClientApi(createFakeXYCodeWebApi(api as never));
+  setXYCodeClientDeps({ t: (key) => key });
 
   const rawState = {
     get sessions() {
@@ -207,7 +207,7 @@ describe('worktree first-prompt hold', () => {
   afterEach(() => {
     resetStores();
     resetClientApi();
-    resetKimiClientDeps();
+    resetXYCodeClientDeps();
   });
 
   it('creates the session with the worktree request and hands the first prompt to the server to hold', async () => {
@@ -225,7 +225,7 @@ describe('worktree first-prompt hold', () => {
     expect(sentTexts(api.submitPrompt)).toEqual(['hello']);
     const shown = promptStore().heldFirstPromptBySession[SID];
     expect(shown?.content).toEqual([{ type: 'text', text: 'hello' }]);
-    expect(shown?.metadata?.['kimiWeb.promptId']).toBe(heldPrompt()?.promptId);
+    expect(shown?.metadata?.['xyCodeWeb.promptId']).toBe(heldPrompt()?.promptId);
     expect(promptStore().optimisticMessagesBySession[SID]).toBeUndefined();
     expect(promptStore().isStartingFirstPrompt).toBe(false);
   });
@@ -243,7 +243,7 @@ describe('worktree first-prompt hold', () => {
 
     expect(api.submitPrompt).toHaveBeenCalledTimes(1);
     expect(promptStore().heldFirstPromptBySession[SID]).toBeUndefined();
-    expect(promptStore().optimisticMessagesBySession[SID]?.map((message) => message.metadata?.['kimiWeb.promptId'])).toEqual([
+    expect(promptStore().optimisticMessagesBySession[SID]?.map((message) => message.metadata?.['xyCodeWeb.promptId'])).toEqual([
       promptId,
     ]);
   });
@@ -378,7 +378,7 @@ describe('worktree first-prompt hold', () => {
       { type: 'text', text: 'evidence' },
     ]);
     expect(shown?.metadata).toMatchObject({
-      'kimiWeb.promptId': 'held-1',
+      'xyCodeWeb.promptId': 'held-1',
       origin: { kind: 'skill_activation', skillName: 'review', skillArgs: 'now' },
     });
     expect(ws.wouldEnqueuePrompt(SID)).toBe(true);

@@ -135,7 +135,7 @@ describe('server-v2 boot', () => {
     });
   });
 
-  it('seeds default Kimi identity headers from hostIdentity that opts.seeds can override', async () => {
+  it('seeds default XYCode identity headers from hostIdentity that opts.seeds can override', async () => {
     home = await mkdtemp(join(tmpdir(), 'kimi-server-v2-ua-'));
     server = await startServer({
       hostIdentity: TEST_HOST_IDENTITY,

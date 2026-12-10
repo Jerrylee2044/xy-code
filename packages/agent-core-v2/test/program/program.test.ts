@@ -380,17 +380,17 @@ async function localityFixture(options: LocalityOptions = {}): Promise<LocalityF
   const remoteCwd = 'remoteCwd' in options ? options.remoteCwd : remoteRoot;
   const homeDir = join(base, 'home');
   const remoteHomeDir = join(base, 'remote-home');
-  const kimiHome = join(homeDir, '.xy-code');
+  const xyCodeHome = join(homeDir, '.xy-code');
   await mkdir(localRoot, { recursive: true });
   await mkdir(remoteRoot, { recursive: true });
   await mkdir(remoteAltRoot, { recursive: true });
-  await mkdir(kimiHome, { recursive: true });
+  await mkdir(xyCodeHome, { recursive: true });
   await mkdir(join(remoteHomeDir, '.agents'), { recursive: true });
 
   await writeFile(join(localRoot, 'AGENTS.md'), 'local project instructions');
   await writeFile(join(remoteRoot, 'AGENTS.md'), 'target project instructions');
   await writeFile(join(remoteAltRoot, 'AGENTS.md'), 'alt project instructions');
-  await writeFile(join(kimiHome, 'AGENTS.md'), 'user instructions');
+  await writeFile(join(xyCodeHome, 'AGENTS.md'), 'user instructions');
   await writeFile(join(remoteHomeDir, '.agents', 'AGENTS.md'), 'remote user instructions');
 
   const writeSkill = async (root: string, name: string): Promise<void> => {
@@ -399,7 +399,7 @@ async function localityFixture(options: LocalityOptions = {}): Promise<LocalityF
   };
   await writeSkill(join(localRoot, '.xy-code'), 'local-skill');
   await writeSkill(join(remoteRoot, '.xy-code'), 'target-skill');
-  await writeSkill(kimiHome, 'user-skill');
+  await writeSkill(xyCodeHome, 'user-skill');
 
   const writeAgent = async (dir: string, name: string): Promise<void> => {
     await mkdir(dir, { recursive: true });
@@ -408,7 +408,7 @@ async function localityFixture(options: LocalityOptions = {}): Promise<LocalityF
   await writeAgent(join(localRoot, '.xy-code', 'agents'), 'local-agent');
   await writeAgent(join(remoteRoot, '.xy-code', 'agents'), 'target-agent');
   await writeAgent(join(remoteAltRoot, '.xy-code', 'agents'), 'alt-agent');
-  await writeAgent(join(kimiHome, 'agents'), 'user-agent');
+  await writeAgent(join(xyCodeHome, 'agents'), 'user-agent');
 
   await mkdir(join(localRoot, 'localextra'), { recursive: true });
   await mkdir(join(remoteRoot, 'targetextra'), { recursive: true });
@@ -423,7 +423,7 @@ async function localityFixture(options: LocalityOptions = {}): Promise<LocalityF
   const mcpJson = (name: string): string => JSON.stringify({ mcpServers: { [name]: { command: 'echo' } } });
   await writeFile(join(localRoot, '.mcp.json'), mcpJson('local-project-server'));
   await writeFile(join(remoteRoot, '.mcp.json'), mcpJson('target-project-server'));
-  await writeFile(join(kimiHome, 'mcp.json'), mcpJson('user-server'));
+  await writeFile(join(xyCodeHome, 'mcp.json'), mcpJson('user-server'));
 
   await execFileAsync('git', ['init', '-b', 'main', remoteRoot]);
 
@@ -453,7 +453,7 @@ async function localityFixture(options: LocalityOptions = {}): Promise<LocalityF
   const profileContainer = new InstantiationService(new ServiceCollection(), true);
   const profileRegistry = profileContainer.createInstance(AgentProfileRegistryService);
   const profileRegistrations: { readonly sourceId: string; readonly profiles: readonly string[] }[] = [];
-  const bootstrap = { _serviceBrand: undefined, homeDir: kimiHome, osHomeDir: homeDir, args: options.args ?? {}, getEnv: () => undefined };
+  const bootstrap = { _serviceBrand: undefined, homeDir: xyCodeHome, osHomeDir: homeDir, args: options.args ?? {}, getEnv: () => undefined };
   const config = {
     _serviceBrand: undefined,
     ready: Promise.resolve(),

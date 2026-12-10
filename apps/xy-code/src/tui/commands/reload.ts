@@ -1,4 +1,4 @@
-import type { KimiConfig } from '@xy-code/xy-code-sdk';
+import type { XYCodeConfig } from '@xy-code/xy-code-sdk';
 import { TuiAltScreen } from '@xy-code/pi-tui';
 
 import { currentTheme, lightColors } from '#/tui/theme';
@@ -9,7 +9,7 @@ import {
   resolveWheelScrollLines,
   type TuiConfig,
 } from '../config';
-import { TUI_MODE_SWITCH_BLOCKED_NOTICE } from '../constant/kimi-tui';
+import { TUI_MODE_SWITCH_BLOCKED_NOTICE } from '../constant/xy-code-tui';
 import { setMarkdownMermaidMode, setMarkdownRenderLatex } from '../utils/markdown-options';
 import type { SlashCommandHost } from './dispatch';
 import { applyTranscriptPresentation, tuiModeOverrideNotice } from './config';
@@ -110,7 +110,7 @@ export async function applyReloadedTuiConfig(
   }
 }
 
-function applyRuntimeConfig(host: SlashCommandHost, config: KimiConfig): void {
+function applyRuntimeConfig(host: SlashCommandHost, config: XYCodeConfig): void {
   host.setAppState({
     availableModels: config.models ?? {},
     availableProviders: config.providers ?? {},

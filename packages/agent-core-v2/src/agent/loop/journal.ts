@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { freeze } from 'immer';
 
 import type { IDisposable } from '#/_base/di/lifecycle';
-import { toKimiErrorPayload } from '#/errors';
+import { toXYCodeErrorPayload } from '#/errors';
 import type { ToolInputDisplay } from '#/tool/toolInputDisplay';
 import type { IWireService } from '#/wire/wire';
 import { normalizeLegacyTurnSteerRecords } from '#/wire/human';
@@ -311,7 +311,7 @@ export class LoopJournal implements IDisposable {
         agentId: this.agentId,
         turnId: event.turnId,
         reason: result.type,
-        error: result.type === 'failed' ? toKimiErrorPayload(result.error) : undefined,
+        error: result.type === 'failed' ? toXYCodeErrorPayload(result.error) : undefined,
         durationMs,
         interruptReason: result.type === 'completed' ? undefined : turnInterruptReason(result),
         stopReason: result.type === 'completed' ? result.stopReason : undefined,
@@ -658,7 +658,7 @@ export class LoopJournal implements IDisposable {
       turnId: event.turnId,
       reason: turnOutcomeReason(event.outcome),
       error: event.outcome.type === 'failed' && event.outcome.error !== undefined
-        ? toKimiErrorPayload(event.outcome.error)
+        ? toXYCodeErrorPayload(event.outcome.error)
         : undefined,
       durationMs: event.durationMs,
       stopReason: event.stopReason,

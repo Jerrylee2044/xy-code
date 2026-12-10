@@ -5,7 +5,7 @@ import type {
 } from '@xy-code/agent-core-v2/features/sessionExport/sessionExport';
 import type { EnvironmentStatus as SessionEnvironmentStatus } from '@xy-code/agent-core-v2/environment/environment';
 import type { RemoteEnvironmentEntry } from '@xy-code/agent-core-v2/remote/declaration/remoteEnvironmentDeclaration';
-import type { KimiHostIdentity, OAuthRefreshOutcome } from '@xy-code/xy-code-oauth';
+import type { XYCodeHostIdentity, OAuthRefreshOutcome } from '@xy-code/xy-code-oauth';
 
 import type { ResumeSessionResult } from '#/replay';
 import type { PermissionMode } from '#/permission';
@@ -88,8 +88,8 @@ export type {
   BackgroundConfig,
   ConfigDiagnostics,
   EnvironmentsConfig,
-  KimiConfig,
-  KimiConfigPatch,
+  XYCodeConfig,
+  XYCodeConfigPatch,
   LoopControl,
   ModelAlias,
   MoonshotServiceConfig,
@@ -160,7 +160,7 @@ export interface GetCronTasksResult {
   readonly tasks: readonly CronTaskSnapshot[];
 }
 
-export type { KimiHostIdentity, OAuthRefreshOutcome };
+export type { XYCodeHostIdentity, OAuthRefreshOutcome };
 export type { HostUiCapability };
 export type { TelemetryClient, TelemetryContextPatch, TelemetryProperties };
 export type { ContentPart, Role, ThinkingEffort, ToolCall } from '@xy-code/agent-core-v2';
@@ -322,8 +322,8 @@ export interface PromptSubmissionResult {
   readonly steered: boolean;
 }
 
-export interface KimiHarnessOptions {
-  readonly identity?: KimiHostIdentity | undefined;
+export interface XYCodeHarnessOptions {
+  readonly identity?: XYCodeHostIdentity | undefined;
   readonly homeDir?: string | undefined;
   readonly configPath?: string | undefined;
   readonly autoLoadConfig?: boolean | undefined;
@@ -345,11 +345,11 @@ export interface KimiHarnessOptions {
    * re-enter a process whose entry runs `runSshAskpass` from the
    * `./ssh-askpass` subpath when `isSshAskpassEnvironment()` holds.
    */
-  readonly sshPassword?: KimiSshPasswordOptions;
+  readonly sshPassword?: XYCodeSshPasswordOptions;
   readonly sessionStartedProperties?: TelemetryProperties;
 }
 
-export interface KimiSshPasswordOptions {
+export interface XYCodeSshPasswordOptions {
   readonly prompt: (environmentId: string) => Promise<string | undefined>;
   readonly askpassCommand: readonly [string, ...string[]];
 }

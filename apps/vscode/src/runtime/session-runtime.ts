@@ -1,5 +1,5 @@
 import {
-  isKimiError,
+  isXYCodeError,
   type ContentPart as SdkContentPart,
   type Event,
   type PromptInput,
@@ -545,7 +545,7 @@ export class SessionRuntime {
 
   private emitError(error: unknown, phase: ErrorPhase, options?: { readonly terminal?: boolean }): void {
     const described = describeCaughtRuntimeError(error, (err) =>
-      isKimiError(err) ? { code: err.code, details: err.details } : undefined,
+      isXYCodeError(err) ? { code: err.code, details: err.details } : undefined,
     );
     let message = described.message;
     if (described.membershipRevoked) {

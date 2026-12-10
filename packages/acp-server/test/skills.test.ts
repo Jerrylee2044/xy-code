@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { removeDirectory, writeKimiConfig } from '@xy-code/testkit/fixtures';
+import { removeDirectory, writeXYCodeConfig } from '@xy-code/testkit/fixtures';
 import { createFakeModel, fakeModelConfig, say, type FakeModel } from '@xy-code/testkit/model';
 import { afterEach, describe, expect, it } from 'vitest';
 
@@ -120,7 +120,7 @@ describe('acp-server skills / available commands', () => {
     homeDir = await mkdtemp(join(tmpdir(), 'acp-skills-turn-'));
     model = createFakeModel();
     await model.listen();
-    await writeKimiConfig(homeDir, fakeModelConfig(model, { type: 'openai' }));
+    await writeXYCodeConfig(homeDir, fakeModelConfig(model, { type: 'openai' }));
     await mkdir(join(homeDir, '.xy-code', 'skills', 'acp-fixture'), { recursive: true });
     await writeFile(
       join(homeDir, '.xy-code', 'skills', 'acp-fixture', 'SKILL.md'),
@@ -293,7 +293,7 @@ describe('acp-server skills / available commands', () => {
     homeDir = await mkdtemp(join(tmpdir(), 'acp-skills-sub-'));
     model = createFakeModel();
     await model.listen();
-    await writeKimiConfig(homeDir, fakeModelConfig(model, { type: 'openai' }));
+    await writeXYCodeConfig(homeDir, fakeModelConfig(model, { type: 'openai' }));
     const bundle = join(homeDir, '.xy-code', 'skills', 'bundle');
     await mkdir(join(bundle, 'child'), { recursive: true });
     await writeFile(

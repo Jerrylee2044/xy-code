@@ -8,7 +8,7 @@ import {
   type RemoteControlManager,
   type RemoteControlStatusInfo,
 } from '@xy-code/remote-control';
-import { createKimiDeviceId } from '@xy-code/xy-code-oauth';
+import { createXYCodeDeviceId } from '@xy-code/xy-code-oauth';
 
 import type { ITelemetryService } from '@xy-code/agent-core-v2';
 
@@ -264,7 +264,7 @@ export function registerRemoteControlRoutes(
         const status = opts.service.status();
         const holder = await inspectRemoteControlLock(opts.homeDir);
         const isLocal =
-          req.params.id === createKimiDeviceId(opts.homeDir) ||
+          req.params.id === createXYCodeDeviceId(opts.homeDir) ||
           status.deviceId === req.params.id ||
           holder?.deviceId === req.params.id;
         if (!isLocal) {
@@ -309,7 +309,7 @@ export function registerRemoteControlRoutes(
         const status = opts.service.status();
         const holder = await inspectRemoteControlLock(opts.homeDir);
         const isLocal =
-          req.params.id === createKimiDeviceId(opts.homeDir) ||
+          req.params.id === createXYCodeDeviceId(opts.homeDir) ||
           status.deviceId === req.params.id ||
           holder?.deviceId === req.params.id;
         if (!isLocal) {
@@ -365,7 +365,7 @@ export async function acquireRemoteControlStartGate(
     try {
       return await acquireRemoteControlLock(homeDir, {
         localOrigin: REMOTE_CONTROL_LOGOUT_GATE_ORIGIN,
-        deviceId: createKimiDeviceId(homeDir),
+        deviceId: createXYCodeDeviceId(homeDir),
         url: '',
       });
     } catch (error) {

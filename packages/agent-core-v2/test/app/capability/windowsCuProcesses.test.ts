@@ -7,7 +7,7 @@ import { promisify } from 'node:util';
 
 import { expect, it } from 'vitest';
 
-import { windowsPowerShellPath } from '#/app/capability/entries/kimiCu';
+import { windowsPowerShellPath } from '#/app/capability/entries/xyCodeCu';
 import { windowsCuProcessScript } from '#/app/capability/entries/windowsCuProcesses';
 
 it.skipIf(process.platform !== 'win32')('releases a locked plugin directory without stopping unrelated processes', async () => {

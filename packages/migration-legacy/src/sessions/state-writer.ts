@@ -6,7 +6,7 @@ import {
   type SessionTitleKind,
 } from '@xy-code/agent-core-v2/session/sessionMetadata/sessionMetadata';
 
-import type { OldSessionState } from '../kimi-cli-schema.js';
+import type { OldSessionState } from '../xy-code-cli-schema.js';
 
 export interface StateWriteInput {
   readonly oldState: Partial<OldSessionState>;

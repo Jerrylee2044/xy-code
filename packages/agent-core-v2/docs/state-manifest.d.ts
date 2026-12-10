@@ -470,7 +470,7 @@ export interface WorkspaceStateSnapshot {
       readonly type: string;
       readonly reason: string;
     }[];
-    getKimiSkillsDescription: () => string;
+    getXYCodeSkillsDescription: () => string;
     getModelSkillListing: () => string;
   };
   // src/project/projectDirs/projectDirsService.ts
@@ -842,7 +842,7 @@ export interface SessionStateSnapshot {
       readonly type: string;
       readonly reason: string;
     }[];
-    getKimiSkillsDescription: () => string;
+    getXYCodeSkillsDescription: () => string;
     getModelSkillListing: () => string;
   };
   // src/session/sessionActivity/sessionActivityService.ts

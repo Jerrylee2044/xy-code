@@ -1,6 +1,6 @@
 import { stripVTControlCharacters } from 'node:util';
 
-import type { KimiWorktree } from '@xy-code/xy-code-sdk';
+import type { XYCodeWorktree } from '@xy-code/xy-code-sdk';
 import { TuiAltScreen, type TuiMouseEvent } from '@xy-code/pi-tui';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -43,7 +43,7 @@ function mouse(overrides: Partial<TuiMouseEvent> & Pick<TuiMouseEvent, 'type' | 
   };
 }
 
-function worktree(name: string, overrides: Partial<KimiWorktree> = {}): KimiWorktree {
+function worktree(name: string, overrides: Partial<XYCodeWorktree> = {}): XYCodeWorktree {
   return {
     path: `${ROOT}/${name}`,
     name,
@@ -268,7 +268,7 @@ describe('WorktreePanelComponent', () => {
     panel.handleInput(CTRL_X);
 
     expect(
-      handlers.onDelete.mock.calls.map(([row]) => (row as { worktree: KimiWorktree }).worktree.name),
+      handlers.onDelete.mock.calls.map(([row]) => (row as { worktree: XYCodeWorktree }).worktree.name),
     ).toEqual(['fix-login', 'gone']);
   });
 

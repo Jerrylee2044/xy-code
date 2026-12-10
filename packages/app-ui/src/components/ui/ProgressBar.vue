@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { useKimiI18n } from '@xy-code/app-i18n';
+import { useXYCodeI18n } from '@xy-code/app-i18n';
 
 const props = defineProps<{ label?: string; value?: number }>();
-const { t } = useKimiI18n();
+const { t } = useXYCodeI18n();
 const percent = computed(() =>
   props.value === undefined || !Number.isFinite(props.value)
     ? null

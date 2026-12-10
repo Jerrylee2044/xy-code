@@ -17,7 +17,7 @@ import {
   write,
   type FakeModel,
 } from '@xy-code/testkit/model';
-import { removeDirectory, slashPathOf, writeKimiConfig, type KimiConfig } from '@xy-code/testkit/fixtures';
+import { removeDirectory, slashPathOf, writeXYCodeConfig, type XYCodeConfig } from '@xy-code/testkit/fixtures';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { AcpInteractionBridge } from '../src/interaction-bridge';
@@ -65,12 +65,12 @@ describe('acp-server real prompt turn (scripted LLM)', () => {
   async function boot(
     clientCapabilities: Record<string, unknown> = {},
     imageInput = false,
-    defaults?: Pick<KimiConfig, 'defaultPlanMode' | 'defaultPermissionMode'>,
+    defaults?: Pick<XYCodeConfig, 'defaultPlanMode' | 'defaultPermissionMode'>,
   ): Promise<TestClient> {
     homeDir = await mkdtemp(join(tmpdir(), 'acp-e2e-turn-'));
     model = createFakeModel();
     await model.listen();
-    await writeKimiConfig(homeDir, {
+    await writeXYCodeConfig(homeDir, {
       ...fakeModelConfig(model, { type: 'openai', capabilities: imageInput ? ['image_in'] : undefined }),
       ...defaults,
     });
@@ -1050,7 +1050,7 @@ describe('acp-server builtin slash commands (local execution, no LLM turn)', () 
     homeDir = await mkdtemp(join(tmpdir(), 'acp-builtin-'));
     model = createFakeModel();
     await model.listen();
-    await writeKimiConfig(homeDir, fakeModelConfig(model, { type: 'openai' }));
+    await writeXYCodeConfig(homeDir, fakeModelConfig(model, { type: 'openai' }));
     client = await createTestClient({ homeDir });
     await client.send('initialize', { protocolVersion: 1, clientCapabilities: {} });
     return client;
@@ -1315,12 +1315,12 @@ describe('acp-server terminal reverse-RPC (clientCapabilities.terminal)', () => 
 
   async function boot(
     clientCapabilities: Record<string, unknown>,
-    defaults?: Pick<KimiConfig, 'defaultPermissionMode'>,
+    defaults?: Pick<XYCodeConfig, 'defaultPermissionMode'>,
   ): Promise<TestClient> {
     homeDir = await mkdtemp(join(tmpdir(), 'acp-terminal-'));
     model = createFakeModel();
     await model.listen();
-    await writeKimiConfig(homeDir, { ...fakeModelConfig(model, { type: 'openai' }), ...defaults });
+    await writeXYCodeConfig(homeDir, { ...fakeModelConfig(model, { type: 'openai' }), ...defaults });
     client = await createTestClient({ homeDir });
     await client.send('initialize', { protocolVersion: 1, clientCapabilities });
     return client;

@@ -5,7 +5,7 @@ import { useI18n } from 'vue-i18n';
 import type { ApprovalBlock, TaskItem, TodoView, TurnAttachment, UIQuestion } from '../../types';
 import type { GlobalShortcutFailureReason } from '../../../shared/global-shortcut';
 import type { QuestionResponse, SessionPlan } from '../../api/types';
-import { useKimiWebClient } from '@xy-code/app-client/client';
+import { useXYCodeWebClient } from '@xy-code/app-client/client';
 import { useAppearance } from '@xy-code/app-core/composables';
 import type { AttachmentEntry } from '@xy-code/app-composer/features/attachment';
 import { Composer, type ComposerEmits } from '@xy-code/app-components';
@@ -68,7 +68,7 @@ const { t } = useI18n();
 const { confirm, isConfirmOpen } = useConfirmDialog();
 const { fontScale } = useAppearance();
 
-const client = useKimiWebClient();
+const client = useXYCodeWebClient();
 const { anyOverlayOpen } = useAppDialogs();
 const goal = client.goal;
 const goalEditing = ref(false);

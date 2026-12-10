@@ -576,7 +576,7 @@ jobs:
       - name: Run random operation sequences on each protocol for twenty minutes
         run: >-
           pnpm exec vitest run --maxWorkers=4
-          packages/agent-core-v2/test/integration/conversation/randomSequences/kimi.test.ts
+          packages/agent-core-v2/test/integration/conversation/randomSequences/xy-code.test.ts
           packages/agent-core-v2/test/integration/conversation/randomSequences/anthropic.test.ts
           packages/agent-core-v2/test/integration/conversation/randomSequences/openai.test.ts
           packages/agent-core-v2/test/integration/conversation/randomSequences/google.test.ts

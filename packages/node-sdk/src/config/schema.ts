@@ -14,7 +14,7 @@ import { ProtocolSchema } from '@xy-code/agent-core-v2/features/providerCatalog/
 import { EnvironmentsSectionSchema } from '@xy-code/agent-core-v2/remote/declaration/remoteEnvironmentDeclaration';
 import { z } from 'zod';
 
-import { ErrorCodes, KimiError } from '#/errors';
+import { ErrorCodes, XYCodeError } from '#/errors';
 
 export const ProviderTypeSchema = z.enum([
   'anthropic',
@@ -274,7 +274,7 @@ const sessionModeFields = {
   autoSessionTitle: z.boolean().optional(),
 };
 
-export const KimiConfigSchema = z.object({
+export const XYCodeConfigSchema = z.object({
   providers: z.record(z.string(), ProviderConfigSchema).default({}),
   defaultProvider: z.string().optional(),
   defaultModel: z.string().optional(),
@@ -302,7 +302,7 @@ export const KimiConfigSchema = z.object({
   raw: z.record(z.string(), z.unknown()).optional(),
 });
 
-export type KimiConfig = z.infer<typeof KimiConfigSchema>;
+export type XYCodeConfig = z.infer<typeof XYCodeConfigSchema>;
 
 const ProviderConfigPatchSchema = ProviderConfigSchema.partial();
 const ModelAliasPatchSchema = ModelAliasSchema.partial();
@@ -322,7 +322,7 @@ const ServicesConfigPatchSchema = z.object({
   moonshotFetch: MoonshotServiceConfigPatchSchema.optional(),
 });
 
-export const KimiConfigPatchSchema = z
+export const XYCodeConfigPatchSchema = z
   .object({
     providers: z.record(z.string(), ProviderConfigPatchSchema).optional(),
     defaultProvider: z.string().optional(),
@@ -351,19 +351,19 @@ export const KimiConfigPatchSchema = z
   })
   .strict();
 
-export type KimiConfigPatch = z.infer<typeof KimiConfigPatchSchema>;
+export type XYCodeConfigPatch = z.infer<typeof XYCodeConfigPatchSchema>;
 
-export function getDefaultConfig(): KimiConfig {
+export function getDefaultConfig(): XYCodeConfig {
   return {
     providers: {},
   };
 }
 
-export function validateConfig(config: unknown): KimiConfig {
+export function validateConfig(config: unknown): XYCodeConfig {
   try {
-    return KimiConfigSchema.parse(config);
+    return XYCodeConfigSchema.parse(config);
   } catch (error) {
-    throw new KimiError(ErrorCodes.CONFIG_INVALID, `Invalid configuration: ${formatConfigValidationError(error)}`, {
+    throw new XYCodeError(ErrorCodes.CONFIG_INVALID, `Invalid configuration: ${formatConfigValidationError(error)}`, {
       cause: error,
     });
   }

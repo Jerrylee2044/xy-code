@@ -1,6 +1,6 @@
 import { dismissToastByKey, nextToastKey, onToast, toast } from '@xy-code/app-client/client';
 import type { ToastOptions } from '@xy-code/app-ui';
-import { getKimiWebApi } from '../api';
+import { getXYCodeWebApi } from '../api';
 import { i18n } from '../i18n';
 import { collectFeedbackDiagnostics } from './feedbackDiagnostics';
 import { classifyFeedbackClientError } from './feedbackTelemetry';
@@ -89,7 +89,7 @@ export function showFeedbackReceipt(
       let stage: 'authorize' | 'collect' | 'upload' = item.kind === 'diagnostics' ? 'collect' : item.kind === 'session' ? 'authorize' : 'upload';
       let uploadSignal = signal;
       try {
-        const api = getKimiWebApi();
+        const api = getXYCodeWebApi();
         if (item.kind === 'session') {
           if (sessionUpload?.authorizeSession !== undefined) {
             const host = await sessionUpload.authorizeSession();
