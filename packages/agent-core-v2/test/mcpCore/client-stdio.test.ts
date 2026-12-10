@@ -187,14 +187,14 @@ describe('StdioMcpClient', () => {
       {
         transport: 'stdio',
         ...mockStdioServer(),
-        env: { KIMI_TEST_LITERAL: 'literal' },
+        env: { XY_CODE_TEST_LITERAL: 'literal' },
       },
       { environmentId: 'dev-box' },
     );
     try {
       await harness.client.connect();
-      expect(harness.spawnEnvs).toEqual([{ KIMI_TEST_LITERAL: 'literal' }]);
-      const result = await harness.client.callTool('read_env', { name: 'KIMI_TEST_LITERAL' });
+      expect(harness.spawnEnvs).toEqual([{ XY_CODE_TEST_LITERAL: 'literal' }]);
+      const result = await harness.client.callTool('read_env', { name: 'XY_CODE_TEST_LITERAL' });
       expect(result.content).toEqual([{ type: 'text', text: 'literal' }]);
     } finally {
       await harness.client.close();
@@ -366,11 +366,11 @@ describe('StdioMcpClient', () => {
     const client = createClient({
       transport: 'stdio',
       ...mockStdioServer(),
-      env: { KIMI_TEST_ENV: 'forwarded-value' },
+      env: { XY_CODE_TEST_ENV: 'forwarded-value' },
     });
     try {
       await client.connect();
-      const result = await client.callTool('read_env', { name: 'KIMI_TEST_ENV' });
+      const result = await client.callTool('read_env', { name: 'XY_CODE_TEST_ENV' });
       expect(result.content).toEqual([{ type: 'text', text: 'forwarded-value' }]);
     } finally {
       await client.close();
@@ -378,8 +378,8 @@ describe('StdioMcpClient', () => {
   }, 15000);
 
   it('inherits parent process env so PATH/HOME survive; config.env overrides on conflict', async () => {
-    const parentOnly = `KIMI_TEST_PARENT_${Date.now()}_${Math.random().toString(36).slice(2)}`;
-    const shared = `KIMI_TEST_SHARED_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+    const parentOnly = `XY_CODE_TEST_PARENT_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+    const shared = `XY_CODE_TEST_SHARED_${Date.now()}_${Math.random().toString(36).slice(2)}`;
     vi.stubEnv(parentOnly, 'from-parent');
     vi.stubEnv(shared, 'from-parent');
     const client = createClient({

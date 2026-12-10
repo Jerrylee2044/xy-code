@@ -19,7 +19,7 @@ import { afterEach, beforeAll, describe, expect, it, onTestFinished, vi } from '
 
 import { WaitTimeoutError } from '#/errors';
 import { startBrowserSite } from '#/fixtures/browser-site';
-import { CLI_BUILD_ENV, KIMI_SERVICE_URL, xyCodeCliBuild, xyCodeCliCommand, xyCodeCliEnv, xyCodeServiceStubs } from '#/fixtures/cli';
+import { CLI_BUILD_ENV, XY_CODE_SERVICE_URL, xyCodeCliBuild, xyCodeCliCommand, xyCodeCliEnv, xyCodeServiceStubs } from '#/fixtures/cli';
 import { xyCodeConfigToml, mergeXYCodeConfig } from '#/fixtures/config';
 import { expectGolden, jsonDifferences, REFRESH_ENV, stableJson } from '#/fixtures/golden';
 import { isolateProcessEnv, TEST_ENV_DEFAULTS, testEnv, UNIT_TEST_SWITCHES } from '#/fixtures/env';
@@ -383,7 +383,7 @@ describe('child process environment', () => {
       expect(env).toMatchObject({
         ...osHomeEnv(home.home),
         XY_CODE_HOME: home.dataDir,
-        XY_CODE_BASE_URL: KIMI_SERVICE_URL,
+        XY_CODE_BASE_URL: XY_CODE_SERVICE_URL,
         XY_CODE_NO_AUTO_UPDATE: '1',
         COLUMNS: '100',
       });
@@ -391,8 +391,8 @@ describe('child process environment', () => {
       expect(env).not.toHaveProperty('OPENAI_API_KEY');
       expect(existsSync(repoPath('apps', 'xy-code', 'src', 'main.ts'))).toBe(true);
       expect(xyCodeServiceStubs()).toEqual([
-        { method: 'POST', url: `${KIMI_SERVICE_URL}/client_configs`, status: 404 },
-        { method: 'POST', url: `${KIMI_SERVICE_URL}/resource_configs`, status: 404 },
+        { method: 'POST', url: `${XY_CODE_SERVICE_URL}/client_configs`, status: 404 },
+        { method: 'POST', url: `${XY_CODE_SERVICE_URL}/resource_configs`, status: 404 },
       ]);
     } finally {
       restore();
@@ -474,12 +474,12 @@ describe('powerShellBrowserStandIn', () => {
 });
 
 describe('testEnv', () => {
-  it('drops KIMI_ variables, vendor keys and proxies, then applies the test defaults', () => {
+  it('drops XY_CODE_ variables, vendor keys and proxies, then applies the test defaults', () => {
     const env = testEnv({
       base: {
         PATH: '/usr/bin',
         XY_CODE_EXPERIMENTAL_FLAG: '1',
-        KIMI_MODEL_NAME: 'real',
+        XY_CODE_MODEL_NAME: 'real',
         OPENAI_API_KEY: 'sk-real',
         HTTPS_PROXY: 'http://proxy.example.test',
       },
@@ -489,13 +489,13 @@ describe('testEnv', () => {
 
   it('keeps listed variables and applies overrides, including removals', () => {
     const env = testEnv({
-      base: { XY_CODE_HOME: '/data', KIMI_SHELL_PATH: '/bin/zsh' },
-      keep: ['KIMI_SHELL_PATH'],
-      set: { XY_CODE_HOME: '/tmp/home', KIMI_DISABLE_TELEMETRY: undefined },
+      base: { XY_CODE_HOME: '/data', XY_CODE_SHELL_PATH: '/bin/zsh' },
+      keep: ['XY_CODE_SHELL_PATH'],
+      set: { XY_CODE_HOME: '/tmp/home', XY_CODE_DISABLE_TELEMETRY: undefined },
     });
-    expect(env['KIMI_SHELL_PATH']).toBe('/bin/zsh');
+    expect(env['XY_CODE_SHELL_PATH']).toBe('/bin/zsh');
     expect(env['XY_CODE_HOME']).toBe('/tmp/home');
-    expect(env).not.toHaveProperty('KIMI_DISABLE_TELEMETRY');
+    expect(env).not.toHaveProperty('XY_CODE_DISABLE_TELEMETRY');
   });
 
   it('applies the unit-test switches by default and drops them when each is set to undefined', () => {
@@ -504,7 +504,7 @@ describe('testEnv', () => {
     expect(testEnv({ base: {} })).toMatchObject(UNIT_TEST_SWITCHES);
     const productDefaults = testEnv({ base: {}, set: Object.fromEntries(switches.map((name) => [name, undefined])) });
     for (const name of switches) expect(productDefaults).not.toHaveProperty(name);
-    expect(productDefaults['KIMI_DISABLE_TELEMETRY']).toBe('1');
+    expect(productDefaults['XY_CODE_DISABLE_TELEMETRY']).toBe('1');
   });
 
   it('drops inherited git variables and points git at the testkit configuration only', async () => {
@@ -565,13 +565,13 @@ describe('testEnv', () => {
   });
 
   it('isolates process.env and restores it exactly', () => {
-    vi.stubEnv('KIMI_TESTKIT_PROBE', 'outer');
+    vi.stubEnv('XY_CODE_TESTKIT_PROBE', 'outer');
     const before = { ...process.env };
     const restore = isolateProcessEnv({ set: { TESTKIT_ADDED: 'yes' } });
     try {
-      expect(process.env['KIMI_TESTKIT_PROBE']).toBeUndefined();
+      expect(process.env['XY_CODE_TESTKIT_PROBE']).toBeUndefined();
       expect(process.env['TESTKIT_ADDED']).toBe('yes');
-      expect(process.env['KIMI_DISABLE_TELEMETRY']).toBe('1');
+      expect(process.env['XY_CODE_DISABLE_TELEMETRY']).toBe('1');
     } finally {
       restore();
     }
@@ -683,7 +683,7 @@ describe('useIsolatedTestProcess', () => {
   });
 
   it('keeps product and git settings of the machine out of the test', () => {
-    expect(Object.keys(process.env).filter((key) => key.startsWith('KIMI_') && !(key in TEST_ENV_DEFAULTS))).toEqual([]);
+    expect(Object.keys(process.env).filter((key) => key.startsWith('XY_CODE_') && !(key in TEST_ENV_DEFAULTS))).toEqual([]);
     expect(process.env['XY_CODE_HOME']).toBeUndefined();
     expect(process.env['GIT_CONFIG_NOSYSTEM']).toBe('1');
     for (const [key, value] of Object.entries(TEST_ENV_DEFAULTS)) expect(process.env[key]).toBe(value);

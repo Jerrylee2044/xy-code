@@ -91,9 +91,9 @@ describe("legacy migration manager (discovery and migration coordination)", () =
     expect(discovery.suppressedSources).toHaveLength(1);
   });
 
-  it("discovers a relative legacy KIMI_SHARE_DIR from the workspace and warns about its resolution", async () => {
+  it("discovers a relative legacy XY_CODE_SHARE_DIR from the workspace and warns about its resolution", async () => {
     const rig = await createRig({
-      legacyEnvironmentVariables: { KIMI_SHARE_DIR: "legacy-kimi" },
+      legacyEnvironmentVariables: { XY_CODE_SHARE_DIR: "legacy-kimi" },
     });
     const shareHome = join(rig.workspaceRoot, "legacy-kimi");
     await writeLegacyConfig(shareHome);
@@ -111,9 +111,9 @@ describe("legacy migration manager (discovery and migration coordination)", () =
     ]);
   });
 
-  it("migrates both the default home and the extra legacy KIMI_SHARE_DIR source", async () => {
+  it("migrates both the default home and the extra legacy XY_CODE_SHARE_DIR source", async () => {
     const rig = await createRig({
-      legacyEnvironmentVariables: { KIMI_SHARE_DIR: "legacy-kimi" },
+      legacyEnvironmentVariables: { XY_CODE_SHARE_DIR: "legacy-kimi" },
     });
     await writeLegacyConfig(rig.sourceHome);
     const shareHome = join(rig.workspaceRoot, "legacy-kimi");
@@ -133,7 +133,7 @@ describe("legacy migration manager (discovery and migration coordination)", () =
     ).resolves.toContain("example-skill");
   });
 
-  it("ignores legacy environment variables other than KIMI_SHARE_DIR", async () => {
+  it("ignores legacy environment variables other than XY_CODE_SHARE_DIR", async () => {
     const rig = await createRig({
       legacyEnvironmentVariables: {
         XY_CODE_HOME: join(tmpdir(), "must-not-be-read"),
@@ -146,9 +146,9 @@ describe("legacy migration manager (discovery and migration coordination)", () =
     expect(discovery).toMatchObject({ prompt: null, warnings: [] });
   });
 
-  it("ignores a non-string legacy KIMI_SHARE_DIR with a clear warning", async () => {
+  it("ignores a non-string legacy XY_CODE_SHARE_DIR with a clear warning", async () => {
     const rig = await createRig({
-      legacyEnvironmentVariables: { KIMI_SHARE_DIR: 42, HTTPS_PROXY: "https://example.test" },
+      legacyEnvironmentVariables: { XY_CODE_SHARE_DIR: 42, HTTPS_PROXY: "https://example.test" },
     });
 
     const discovery = await rig.manager.discover();
@@ -162,10 +162,10 @@ describe("legacy migration manager (discovery and migration coordination)", () =
     ]);
   });
 
-  it("ignores a relative legacy KIMI_SHARE_DIR when no workspace can resolve it", async () => {
+  it("ignores a relative legacy XY_CODE_SHARE_DIR when no workspace can resolve it", async () => {
     const rig = await createRig({
       workspaceRoot: null,
-      legacyEnvironmentVariables: { KIMI_SHARE_DIR: "legacy-kimi" },
+      legacyEnvironmentVariables: { XY_CODE_SHARE_DIR: "legacy-kimi" },
     });
 
     const discovery = await rig.manager.discover();

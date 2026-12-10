@@ -62,8 +62,8 @@ export type { XYCodeHostIdentity, XYCodeIdentityOptions } from './identity';
 export { XY_CODE_FLOW_CONFIG } from './constants';
 
 export {
-  KIMI_REGION_MARKER_FILENAME,
-  KIMI_REGION_PROFILES,
+  XY_CODE_REGION_MARKER_FILENAME,
+  XY_CODE_REGION_PROFILES,
   xyCodeCdnContentUrl,
   xyCodeRegionLoginHosts,
   xyCodeRegionProfile,

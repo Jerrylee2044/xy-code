@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { DEFAULT_XY_CODE_OAUTH_HOST } from '#/constants';
 import { XY_CODE_OAUTH_KEY } from '#/managed-xy-code';
 import { DEFAULT_XY_CODE_BASE_URL } from '#/managed-usage';
-import { KIMI_REGION_CACHE_FILENAME, type XYCodeRegionCacheRecord } from '#/region-cache';
+import { XY_CODE_REGION_CACHE_FILENAME, type XYCodeRegionCacheRecord } from '#/region-cache';
 import { detectXYCodeRegionFromLocalSignals } from '#/region-local';
 import {
   createXYCodeRegionResolver,
@@ -15,8 +15,8 @@ import {
   type XYCodeRegionAuthSnapshot,
 } from '#/region-resolver';
 import {
-  KIMI_REGION_MARKER_FILENAME,
-  KIMI_REGION_PROFILES,
+  XY_CODE_REGION_MARKER_FILENAME,
+  XY_CODE_REGION_PROFILES,
   xyCodeRegionLoginHosts,
   xyCodeRegionProfile,
   xyCodeRegionSchema,
@@ -26,11 +26,11 @@ import {
 
 import { createTempWorkDir, type TempDirHandle } from './helpers';
 
-describe('KIMI_REGION_PROFILES', () => {
+describe('XY_CODE_REGION_PROFILES', () => {
   it('keeps the mainland-cn profile aligned with the shared defaults', () => {
-    expect(KIMI_REGION_PROFILES['mainland-cn'].oauthHost).toBe(DEFAULT_XY_CODE_OAUTH_HOST);
-    expect(KIMI_REGION_PROFILES['mainland-cn'].baseUrl).toBe(DEFAULT_XY_CODE_BASE_URL);
-    expect(KIMI_REGION_PROFILES['mainland-cn'].relayOrigin).toBe('https://code-rc.kimi.com');
+    expect(XY_CODE_REGION_PROFILES['mainland-cn'].oauthHost).toBe(DEFAULT_XY_CODE_OAUTH_HOST);
+    expect(XY_CODE_REGION_PROFILES['mainland-cn'].baseUrl).toBe(DEFAULT_XY_CODE_BASE_URL);
+    expect(XY_CODE_REGION_PROFILES['mainland-cn'].relayOrigin).toBe('https://code-rc.kimi.com');
   });
 
   it('xyCodeRegionProfile returns the requested profile', () => {
@@ -42,7 +42,7 @@ describe('KIMI_REGION_PROFILES', () => {
     expect(xyCodeRegionProfile('mainland-cn').telemetryEndpoint).toBe(
       'https://telemetry-logs.kimi.com/v1/event',
     );
-    expect(xyCodeRegionProfile('mainland-cn')).toBe(KIMI_REGION_PROFILES['mainland-cn']);
+    expect(xyCodeRegionProfile('mainland-cn')).toBe(XY_CODE_REGION_PROFILES['mainland-cn']);
   });
 });
 
@@ -57,7 +57,7 @@ describe('resolveXYCodeRegion', () => {
   async function markerDir(contents?: string): Promise<string> {
     workDir = await createTempWorkDir();
     if (contents !== undefined) {
-      await writeFile(join(workDir.path, KIMI_REGION_MARKER_FILENAME), contents, 'utf-8');
+      await writeFile(join(workDir.path, XY_CODE_REGION_MARKER_FILENAME), contents, 'utf-8');
     }
     return workDir.path;
   }
@@ -90,14 +90,13 @@ describe('resolveXYCodeRegion', () => {
     expect(resolveXYCodeRegion({ env: { XY_CODE_OAUTH_HOST: 'https://auth.kimi.ai' } })).toBe(
       'global',
     );
-    expect(resolveXYCodeRegion({ env: { KIMI_OAUTH_HOST: 'https://auth.kimi.ai' } })).toBe(
+    expect(resolveXYCodeRegion({ env: { XY_CODE_OAUTH_HOST: 'https://auth.kimi.ai' } })).toBe(
       'global',
     );
     expect(
       resolveXYCodeRegion({
         env: {
           XY_CODE_OAUTH_HOST: 'https://auth.kimi.com',
-          KIMI_OAUTH_HOST: 'https://auth.kimi.ai',
         },
       }),
     ).toBe('mainland-cn');
@@ -207,8 +206,8 @@ describe('resolveXYCodeRegion', () => {
       readAuth: () => auth,
       collectSignals,
     });
-    const markerFile = join(dir, KIMI_REGION_MARKER_FILENAME);
-    const cacheFile = join(dir, KIMI_REGION_CACHE_FILENAME);
+    const markerFile = join(dir, XY_CODE_REGION_MARKER_FILENAME);
+    const cacheFile = join(dir, XY_CODE_REGION_CACHE_FILENAME);
 
     expect(resolver.current()).toEqual({ region: 'mainland-cn', source: 'default' });
     expect(collections).toBe(0);
@@ -398,7 +397,7 @@ describe('xyCodeRegionLoginHosts', () => {
     expect(xyCodeRegionLoginHosts('global', { XY_CODE_OAUTH_HOST: 'https://auth.x.com' })).toBe(
       undefined,
     );
-    expect(xyCodeRegionLoginHosts('global', { KIMI_OAUTH_HOST: 'https://auth.x.com' })).toBe(
+    expect(xyCodeRegionLoginHosts('global', { XY_CODE_OAUTH_HOST: 'https://auth.x.com' })).toBe(
       undefined,
     );
     expect(

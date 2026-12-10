@@ -1,7 +1,7 @@
 export type UIMode = 'shell' | 'print';
 export type PromptOutputFormat = 'text' | 'stream-json';
 
-export const OUTPUT_FORMAT_ENV = 'KIMI_MODEL_OUTPUT_FORMAT';
+export const OUTPUT_FORMAT_ENV = 'XY_CODE_MODEL_OUTPUT_FORMAT';
 
 const OUTPUT_FORMATS = ['text', 'stream-json'] as const;
 

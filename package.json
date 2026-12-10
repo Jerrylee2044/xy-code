@@ -17,7 +17,7 @@
     "check:duplication": "pnpm dlx jscpd@5.1.2 --config .jscpd.json --fail-on-new-clones=0 --baseline-from-ref",
     "dev:desktop": "pnpm --filter xy-code-app run dev",
     "dev:desktop:debug": "pnpm --filter xy-code-app run dev -- --remote-debugging-port=9222",
-    "dev:desktop-canary": "KIMI_DESKTOP_CANARY=true pnpm --filter xy-code-app run dev",
+    "dev:desktop-canary": "XY_CODE_DESKTOP_CANARY=true pnpm --filter xy-code-app run dev",
     "dev:web": "pnpm --filter xy-code-app run dev:web",
     "build:web": "pnpm --filter xy-code-app run build:web",
     "sync:web": "node apps/xy-code/scripts/sync-web-dist.mjs",

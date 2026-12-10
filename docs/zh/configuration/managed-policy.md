@@ -316,7 +316,7 @@ MCP 来源优先级从低到高如下（同名 server 由高优先级来源接�
 | 能力 | 受管行为 |
 | --- | --- |
 | `systemPrompt` / `systemPromptPath` | 作为组织管控指令，按插件 ID 排序追加在 `AGENTS.md` 和 `rules/*.md` 之后（标题为 `## plugins/<id>`），与组织指令共用 64 KB 总上限；单个插件上限 32 KB，超限拒绝启动。不进入普通插件的「非特权参考数据」段落，请求期动态拼接，resume 时实时生效 |
-| `hooks` | 紧随 `config.toml` 的 `[[hooks]]` 之后、用户 `[[hooks]]` 与用户插件 hooks 之前执行；`cwd` 和 `KIMI_PLUGIN_ROOT` 指向受管插件目录 |
+| `hooks` | 紧随 `config.toml` 的 `[[hooks]]` 之后、用户 `[[hooks]]` 与用户插件 hooks 之前执行；`cwd` 和 `XY_CODE_PLUGIN_ROOT` 指向受管插件目录 |
 | `mcpServers` | 命名为 `plugin-<id>:<server>`，通过独立的 `managed-plugin` MCP 来源（优先级 `150`，高于 `caller(100)`、低于 `managed(200)`）进入会话启动基线；用户无法在其他来源覆盖或禁用，项目未受信任时仍生效 |
 | `skills` | 沿用 `<pluginId>:<skill>` 命名空间，通过高优先级 `managed-plugin` 来源注册；若用户或项目 Skill 在 frontmatter 中声明相同的限定名，以受管插件为准 |
 | `agents` | 通过最高优先级 `managed-plugin` 来源注册，覆盖用户、项目和显式指定的同名 subagent |

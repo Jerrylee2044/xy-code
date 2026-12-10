@@ -84,7 +84,7 @@ export async function handleProviderAdd(
     deps.stderr.write(`Failed to fetch registry${suffix}: ${errorMessage(error)}\n`);
     if (apiKey === undefined && (error.status === 401 || error.status === 403)) {
       deps.stderr.write(
-        'This registry requires authentication — pass --api-key <key> or set KIMI_REGISTRY_API_KEY.\n',
+        'This registry requires authentication — pass --api-key <key> or set XY_CODE_REGISTRY_API_KEY.\n',
       );
     }
     deps.exit(1);
@@ -250,7 +250,7 @@ export async function handleCatalogAdd(
   const apiKey = resolveApiKey(opts.apiKey, deps.env);
   if (apiKey === undefined) {
     deps.stderr.write(
-      'Missing API key. Pass --api-key <key> or set KIMI_REGISTRY_API_KEY.\n',
+      'Missing API key. Pass --api-key <key> or set XY_CODE_REGISTRY_API_KEY.\n',
     );
     deps.exit(1);
   }
@@ -401,7 +401,7 @@ export function registerProviderCommand(parent: Command, deps?: Partial<Provider
     .description('Import every provider listed in a custom registry (api.json).')
     .option(
       '--api-key <key>',
-      'Registry API key. Falls back to KIMI_REGISTRY_API_KEY; omit both for public registries.',
+      'Registry API key. Falls back to XY_CODE_REGISTRY_API_KEY; omit both for public registries.',
     )
     .action(async (url: string, options: { apiKey?: string }) => {
       const resolved = resolveDeps(deps);
@@ -454,7 +454,7 @@ export function registerProviderCommand(parent: Command, deps?: Partial<Provider
   catalog
     .command('add <providerId>')
     .description('Import a known provider from the catalog by id.')
-    .option('--api-key <key>', 'API key for the provider. Falls back to KIMI_REGISTRY_API_KEY.')
+    .option('--api-key <key>', 'API key for the provider. Falls back to XY_CODE_REGISTRY_API_KEY.')
     .option('--default-model <modelId>', 'Mark the imported model as default_model after import.')
     .option(
       '--base-url <url>',
@@ -503,7 +503,7 @@ function resolveDeps(overrides: Partial<ProviderDeps> = {}): ResolvedProviderDep
 
 function resolveApiKey(flag: string | undefined, env: NodeJS.ProcessEnv): string | undefined {
   if (typeof flag === 'string' && flag.length > 0) return flag;
-  const fromEnv = env['KIMI_REGISTRY_API_KEY'];
+  const fromEnv = env['XY_CODE_REGISTRY_API_KEY'];
   if (typeof fromEnv === 'string' && fromEnv.length > 0) return fromEnv;
   return undefined;
 }

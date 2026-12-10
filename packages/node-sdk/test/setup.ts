@@ -1,3 +1,3 @@
 import { useIsolatedTestProcess } from '@xy-code/testkit/vitest/preset';
 
-useIsolatedTestProcess({ set: { KIMI_LOG_LEVEL: 'off' } });
+useIsolatedTestProcess({ set: { XY_CODE_LOG_LEVEL: 'off' } });

@@ -15,8 +15,8 @@ const BODY_PREVIEW_LIMIT = 500;
 const ERROR_ENVELOPE_MAX_BYTES = 64 * 1024;
 
 export const SERVER_AUTH_UNAUTHORIZED_CODE = 40101;
-export const KIMI_AUTH_REQUIRED_CODE = 40111;
-export const KIMI_AUTH_REJECTED_CODE = 40112;
+export const XY_CODE_AUTH_REQUIRED_CODE = 40111;
+export const XY_CODE_AUTH_REJECTED_CODE = 40112;
 
 export interface DaemonEnvelope<T> {
   data: T;
@@ -915,7 +915,7 @@ export class DaemonHttpClient {
   }
 
   private checkAuthStatus(status: number, envelopeCode: number): void {
-    if (envelopeCode === KIMI_AUTH_REQUIRED_CODE || envelopeCode === KIMI_AUTH_REJECTED_CODE) return;
+    if (envelopeCode === XY_CODE_AUTH_REQUIRED_CODE || envelopeCode === XY_CODE_AUTH_REJECTED_CODE) return;
     if (status === 401 || envelopeCode === SERVER_AUTH_UNAUTHORIZED_CODE) {
       this.opts.credentialStore?.markAuthRequired?.();
     }

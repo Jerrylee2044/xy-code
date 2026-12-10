@@ -198,9 +198,9 @@ if (mode === 'timeout') {
 } else if (command === 'uname -s') {
   if (mode === 'windows' || mode === 'unknown') process.exit(1);
   process.stdout.write(mode === 'msys' ? 'MINGW64_NT-10.0\\n' : 'Linux\\n');
-} else if (command.startsWith('powershell ') && Buffer.from(command.split(' ').at(-1), 'base64').toString('utf16le').includes('KIMI_WINDOWS')) {
+} else if (command.startsWith('powershell ') && Buffer.from(command.split(' ').at(-1), 'base64').toString('utf16le').includes('XY_CODE_WINDOWS')) {
   if (mode === 'unknown') { process.stderr.write('powershell unavailable'); process.exit(127); }
-  process.stdout.write('KIMI_WINDOWS\\r\\n');
+  process.stdout.write('XY_CODE_WINDOWS\\r\\n');
 } else {
   process.stderr.write('executor failed');
   process.exit(23);

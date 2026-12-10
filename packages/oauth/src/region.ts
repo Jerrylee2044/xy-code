@@ -26,7 +26,7 @@ export interface XYCodeRegionProfile {
   readonly relayOrigin: string;
 }
 
-export const KIMI_REGION_PROFILES: Record<XYCodeRegion, XYCodeRegionProfile> = {
+export const XY_CODE_REGION_PROFILES: Record<XYCodeRegion, XYCodeRegionProfile> = {
   'mainland-cn': {
     oauthHost: DEFAULT_XY_CODE_OAUTH_HOST,
     baseUrl: DEFAULT_XY_CODE_BASE_URL,
@@ -46,7 +46,7 @@ export const KIMI_REGION_PROFILES: Record<XYCodeRegion, XYCodeRegionProfile> = {
 };
 
 export function xyCodeRegionProfile(region: XYCodeRegion): XYCodeRegionProfile {
-  return KIMI_REGION_PROFILES[region];
+  return XY_CODE_REGION_PROFILES[region];
 }
 
 export function xyCodeCdnContentUrl(path: string): string {
@@ -64,7 +64,7 @@ export function xyCodeRegionLoginHosts(
   return { oauthHost: profile.oauthHost, baseUrl: profile.baseUrl };
 }
 
-export const KIMI_REGION_MARKER_FILENAME = 'region';
+export const XY_CODE_REGION_MARKER_FILENAME = 'region';
 
 export interface ResolveXYCodeRegionOptions {
   readonly env?: NodeJS.ProcessEnv;
@@ -80,8 +80,8 @@ function normalizeHost(value: string): string {
 
 function regionForOAuthHost(oauthHost: string): XYCodeRegion | undefined {
   const normalized = normalizeHost(oauthHost);
-  for (const region of Object.keys(KIMI_REGION_PROFILES) as XYCodeRegion[]) {
-    if (normalizeHost(KIMI_REGION_PROFILES[region].oauthHost) === normalized) return region;
+  for (const region of Object.keys(XY_CODE_REGION_PROFILES) as XYCodeRegion[]) {
+    if (normalizeHost(XY_CODE_REGION_PROFILES[region].oauthHost) === normalized) return region;
   }
   return undefined;
 }
@@ -89,7 +89,7 @@ function regionForOAuthHost(oauthHost: string): XYCodeRegion | undefined {
 export function readXYCodeRegionMarker(homeDir: string): XYCodeRegion | undefined {
   let raw: string;
   try {
-    raw = readFileSync(join(homeDir, KIMI_REGION_MARKER_FILENAME), 'utf-8');
+    raw = readFileSync(join(homeDir, XY_CODE_REGION_MARKER_FILENAME), 'utf-8');
   } catch {
     return undefined;
   }
@@ -127,7 +127,7 @@ export function resolveXYCodeRegionFromParts(
   parts: ResolveXYCodeRegionParts,
 ): XYCodeRegionResolution {
   const env = parts.env ?? process.env;
-  const envHost = env['XY_CODE_OAUTH_HOST'] ?? env['KIMI_OAUTH_HOST'];
+  const envHost = env['XY_CODE_OAUTH_HOST'] ?? env['XY_CODE_OAUTH_HOST'];
   if (envHost !== undefined && envHost.length > 0) {
     return { region: regionForOAuthHost(envHost) ?? 'mainland-cn', source: 'env' };
   }
@@ -180,8 +180,8 @@ export function resolveXYCodeRemoteControlAuth(
     configuredKey !== XY_CODE_OAUTH_KEY &&
     configuredKey !==
       resolveXYCodeOAuthRef({
-        oauthHost: KIMI_REGION_PROFILES.global.oauthHost,
-        baseUrl: KIMI_REGION_PROFILES.global.baseUrl,
+        oauthHost: XY_CODE_REGION_PROFILES.global.oauthHost,
+        baseUrl: XY_CODE_REGION_PROFILES.global.baseUrl,
       }).key;
   const hostPinned =
     options.configuredOAuthHost !== undefined &&
@@ -196,7 +196,7 @@ export function resolveXYCodeRemoteControlAuth(
       }).key,
     relayOrigin:
       customSlot && !hostPinned
-        ? KIMI_REGION_PROFILES['mainland-cn'].relayOrigin
+        ? XY_CODE_REGION_PROFILES['mainland-cn'].relayOrigin
         : profile.relayOrigin,
   };
 }

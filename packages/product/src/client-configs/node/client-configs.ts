@@ -1,6 +1,6 @@
 import { join } from 'node:path';
 
-import { KIMI_REGION_PROFILES, type XYCodeRegion } from '@xy-code/xy-code-oauth';
+import { XY_CODE_REGION_PROFILES, type XYCodeRegion } from '@xy-code/xy-code-oauth';
 import { z } from 'zod';
 
 import { readJsonFile, writeJsonFile } from '#/shared/node/json-file';
@@ -129,7 +129,7 @@ export class ClientConfigClient {
 
   private baseUrl(): string {
     const base =
-      this.environment.baseUrlOverride() ?? KIMI_REGION_PROFILES[this.region()].baseUrl;
+      this.environment.baseUrlOverride() ?? XY_CODE_REGION_PROFILES[this.region()].baseUrl;
     return base.replace(/\/+$/, '');
   }
 

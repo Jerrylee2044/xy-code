@@ -17,7 +17,7 @@ beforeEach(() => {
   home = mkdtempSync(join(tmpdir(), 'kimi-region-test-'));
   vi.stubEnv('XY_CODE_HOME', home);
   vi.stubEnv('XY_CODE_OAUTH_HOST', undefined);
-  vi.stubEnv('KIMI_OAUTH_HOST', undefined);
+  vi.stubEnv('XY_CODE_OAUTH_HOST', undefined);
   vi.stubEnv('XY_CODE_REGION_MARKER', undefined);
   resetXYCodeRegionCache();
 });

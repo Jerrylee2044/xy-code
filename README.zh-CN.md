@@ -28,7 +28,7 @@ curl -fsSL https://code.kimi.com/xy-code/install.sh | bash
 irm https://code.kimi.com/xy-code/install.ps1 | iex
 ```
 
-> Windows 用户首次启动前还需要安装 [Git for Windows](https://gitforwindows.org/)，XY Code CLI 会使用其中的 Git Bash 作为 Shell 环境。如果 Git Bash 安装在非标准路径，请把 `KIMI_SHELL_PATH` 设为 `bash.exe` 的绝对路径。
+> Windows 用户首次启动前还需要安装 [Git for Windows](https://gitforwindows.org/)，XY Code CLI 会使用其中的 Git Bash 作为 Shell 环境。如果 Git Bash 安装在非标准路径，请把 `XY_CODE_SHELL_PATH` 设为 `bash.exe` 的绝对路径。
 
 随后在新的终端会话中运行：
 

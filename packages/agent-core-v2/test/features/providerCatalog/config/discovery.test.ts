@@ -783,7 +783,7 @@ describe('refreshProviderModels api_key_env credentials', () => {
       providers: {
         'moonshot-cn': {
           type: 'kimi',
-          apiKeyEnv: 'KIMI_TEST_OPEN_PLATFORM_KEY',
+          apiKeyEnv: 'XY_CODE_TEST_OPEN_PLATFORM_KEY',
           oauth: { storage: 'file', key: 'oauth/moonshot' },
         },
         acme: {
@@ -809,7 +809,7 @@ describe('refreshProviderModels api_key_env credentials', () => {
   });
 
   it('refreshes an open-platform provider through api_key_env without persisting the secret', async () => {
-    vi.stubEnv('KIMI_TEST_OPEN_PLATFORM_KEY', 'sk-open-platform');
+    vi.stubEnv('XY_CODE_TEST_OPEN_PLATFORM_KEY', 'sk-open-platform');
     const fetchMock = vi.fn(
       async () =>
         new Response(
@@ -820,7 +820,7 @@ describe('refreshProviderModels api_key_env credentials', () => {
     vi.stubGlobal('fetch', fetchMock);
     const { host, discovery, providers } = await createHost({
       providers: {
-        'moonshot-cn': { type: 'kimi', apiKeyEnv: 'KIMI_TEST_OPEN_PLATFORM_KEY' },
+        'moonshot-cn': { type: 'kimi', apiKeyEnv: 'XY_CODE_TEST_OPEN_PLATFORM_KEY' },
       },
       models: {},
     });
@@ -836,7 +836,7 @@ describe('refreshProviderModels api_key_env credentials', () => {
       expect(providers.listProviderConfigs()['moonshot-cn']).toEqual({
         type: 'kimi',
         baseUrl: 'https://api.moonshot.cn/v1',
-        apiKeyEnv: 'KIMI_TEST_OPEN_PLATFORM_KEY',
+        apiKeyEnv: 'XY_CODE_TEST_OPEN_PLATFORM_KEY',
       });
     } finally {
       host.dispose();

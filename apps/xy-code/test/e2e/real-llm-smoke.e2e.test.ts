@@ -11,16 +11,16 @@ const DEFAULT_PROMPT = 'Reply with a single word: hi';
 const DEFAULT_WORKDIR = '/tmp/kimi-e2e';
 const TURN_TIMEOUT_MS = 60_000;
 
-const ENABLED = process.env['KIMI_E2E_REAL'] === '1';
+const ENABLED = process.env['XY_CODE_E2E_REAL'] === '1';
 type TurnEndedEvent = Extract<Event, { readonly type: 'turn.ended' }>;
 
 describe.skipIf(!ENABLED)('SDK e2e — real LLM smoke', () => {
   test(
     'round-trips a single prompt through XYCodeHarness',
     async () => {
-      const workDir = process.env['KIMI_E2E_WORKDIR'] ?? DEFAULT_WORKDIR;
-      const prompt = process.env['KIMI_E2E_PROMPT'] ?? DEFAULT_PROMPT;
-      const modelAlias = process.env['KIMI_E2E_MODEL'];
+      const workDir = process.env['XY_CODE_E2E_WORKDIR'] ?? DEFAULT_WORKDIR;
+      const prompt = process.env['XY_CODE_E2E_PROMPT'] ?? DEFAULT_PROMPT;
+      const modelAlias = process.env['XY_CODE_E2E_MODEL'];
       mkdirSync(workDir, { recursive: true });
 
       const version = getVersion();

@@ -12,10 +12,10 @@ import {
 } from '@xy-code/xy-code-oauth';
 
 async function main(): Promise<void> {
-  const explicitHomeDir = process.env['KIMI_OAUTH_SMOKE_HOME'];
+  const explicitHomeDir = process.env['XY_CODE_OAUTH_SMOKE_HOME'];
   const homeDir = explicitHomeDir ?? (await mkdtemp(join(tmpdir(), 'xy-code-oauth-smoke-')));
   const keepToken = shouldKeepToken(explicitHomeDir !== undefined);
-  const forceLogin = process.env['KIMI_OAUTH_SMOKE_FORCE_LOGIN'] === '1';
+  const forceLogin = process.env['XY_CODE_OAUTH_SMOKE_FORCE_LOGIN'] === '1';
   const config: ManagedXYCodeConfigShape = { providers: {} };
 
   const toolkit = new XYCodeOAuthToolkit<ManagedXYCodeConfigShape>({
@@ -115,7 +115,7 @@ function printUsage(
 }
 
 function shouldKeepToken(hasExplicitHomeDir: boolean): boolean {
-  const value = process.env['KIMI_OAUTH_SMOKE_KEEP_TOKEN'];
+  const value = process.env['XY_CODE_OAUTH_SMOKE_KEEP_TOKEN'];
   if (value !== undefined) return value === '1' || value === 'true';
   return hasExplicitHomeDir;
 }

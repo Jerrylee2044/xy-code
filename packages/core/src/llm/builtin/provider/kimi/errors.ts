@@ -1,7 +1,7 @@
 import { headersToRecord, parseRetryAfterMs } from '#/llm/protocol/kit/http';
 import type { LlmRemoteErrorMessage } from '#/llm/response';
 
-const KIMI_QUOTA_EXHAUSTED_ERROR_CODES = new Set(['exceeded_current_quota_error']);
+const XY_CODE_QUOTA_EXHAUSTED_ERROR_CODES = new Set(['exceeded_current_quota_error']);
 
 function readStringProp(value: object, key: string): string | undefined {
   const raw = (value as Record<string, unknown>)[key];
@@ -32,7 +32,7 @@ export function classifyXYCodeQuotaError(error: unknown): LlmRemoteErrorMessage 
   if (status !== 429 && status !== undefined) return undefined;
 
   const structuredHit = collectErrorCodes(error).some((code) =>
-    KIMI_QUOTA_EXHAUSTED_ERROR_CODES.has(code),
+    XY_CODE_QUOTA_EXHAUSTED_ERROR_CODES.has(code),
   );
   if (!structuredHit) return undefined;
 

@@ -81,9 +81,9 @@ export async function runExtensionHostSmoke(options = {}) {
       ],
       extensionTestsEnv: {
         XY_CODE_HOME: paths.xyCodeHome,
-        KIMI_VSCODE_SMOKE_OS_HOME: paths.osHome,
-        KIMI_VSCODE_SMOKE_REPORT: paths.report,
-        KIMI_VSCODE_SMOKE_VSIX: basename(vsixPath),
+        XY_CODE_VSCODE_SMOKE_OS_HOME: paths.osHome,
+        XY_CODE_VSCODE_SMOKE_REPORT: paths.report,
+        XY_CODE_VSCODE_SMOKE_VSIX: basename(vsixPath),
       },
     });
 

@@ -19,13 +19,13 @@ describe('LLM endpoint resolution', () => {
       baseUrlIsDefault: true,
     });
     expect(resolveEndpointDeclaration(xyCodeEndpoint, {
-      KIMI_API_KEY: 'key-1',
-      KIMI_BASE_URL: 'https://example.test/v1',
+      XY_CODE_API_KEY: 'key-1',
+      XY_CODE_BASE_URL: 'https://example.test/v1',
     })).toMatchObject({
       apiKey: 'key-1',
-      apiKeyEnvName: 'KIMI_API_KEY',
+      apiKeyEnvName: 'XY_CODE_API_KEY',
       baseUrl: 'https://example.test/v1',
-      baseUrlEnvName: 'KIMI_BASE_URL',
+      baseUrlEnvName: 'XY_CODE_BASE_URL',
     });
     expect(resolveEndpointDeclaration([anthropicEndpoint, geminiEndpoint], {
       GOOGLE_API_KEY: 'google-key',

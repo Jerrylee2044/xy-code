@@ -7,10 +7,10 @@ Served by the running XY Code local server at `GET /api/v1/kap.md` (KAP `1.0.0`;
 All `/api/v1/*`, `/openapi.json`, and `/asyncapi.json` endpoints require `Authorization: Bearer <token>` (`GET /api/v1/healthz` is unauthenticated).
 
 1. **Attach to a running Desktop app or `kimi web` server first** (so new or updated sessions appear live in the user's open XY Code window without manual refresh):
-   - Read `KIMI_HOME="${XY_CODE_HOME:-$HOME/.xy-code}"` and `TOKEN="$(tr -d '[:space:]' < "$KIMI_HOME/server.token")"`.
-   - Sort `"$KIMI_HOME"/server/instances/*.json` with `product == "xy-code-desktop"` first, then newest `started_at` (never iterate `*.json` in raw ULID filename order, which hits the oldest process first):
+   - Read `XY_CODE_HOME="${XY_CODE_HOME:-$HOME/.xy-code}"` and `TOKEN="$(tr -d '[:space:]' < "$XY_CODE_HOME/server.token")"`.
+   - Sort `"$XY_CODE_HOME"/server/instances/*.json` with `product == "xy-code-desktop"` first, then newest `started_at` (never iterate `*.json` in raw ULID filename order, which hits the oldest process first):
      ```sh
-     jq -rs 'map(select((.port // 0) > 0)) | sort_by((if .product == "xy-code-desktop" then 0 else 1 end), -(.started_at // 0)) | .[] | "\(.pid)\t\(.host)\t\(.port)"' "$KIMI_HOME"/server/instances/*.json
+     jq -rs 'map(select((.port // 0) > 0)) | sort_by((if .product == "xy-code-desktop" then 0 else 1 end), -(.started_at // 0)) | .[] | "\(.pid)\t\(.host)\t\(.port)"' "$XY_CODE_HOME"/server/instances/*.json
      ```
    - Verify `kill -0 "$pid"`, map `host` `"0.0.0.0"` to `"127.0.0.1"` (or `"::"` / `"::1"` to `"[::1]"`), and pick the first `http://<host>:<port>` where `GET /api/v1/kap.md` (`Authorization: Bearer ${TOKEN}`) returns HTTP `200`.
 2. **Fallback -- start an on-demand subprocess**:

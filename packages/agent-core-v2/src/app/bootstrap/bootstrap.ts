@@ -213,7 +213,7 @@ export function resolveXYCodeHome(
   if (homeDir !== undefined) return homeDir;
   const configured = env['XY_CODE_HOME'];
   if (configured !== undefined) return configured;
-  const legacy = env['KIMI_CODE_HOME'];
+  const legacy = env['XY_CODE_CODE_HOME'];
   if (legacy !== undefined) return legacy;
   const current = join(osHomeDir, '.xy-code');
   const previous = join(osHomeDir, '.kimi-code');

@@ -25,7 +25,7 @@ export function releaseChannelName(version: string, isPackaged: boolean): Releas
 }
 
 export function isDevCanaryOverride(isPackaged: boolean): boolean {
-  return !isPackaged && process.env['KIMI_DESKTOP_CANARY'] === 'true';
+  return !isPackaged && process.env['XY_CODE_DESKTOP_CANARY'] === 'true';
 }
 
 export function isCanaryDisplay(version: string, isPackaged: boolean): boolean {

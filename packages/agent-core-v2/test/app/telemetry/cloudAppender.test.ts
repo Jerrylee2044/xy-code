@@ -75,7 +75,7 @@ describe('CloudAppender', () => {
   beforeEach(() => {
     homeDir = mkdtempSync(join(tmpdir(), 'cloud-appender-'));
     vi.stubEnv('XY_CODE_OAUTH_HOST', undefined);
-    vi.stubEnv('KIMI_OAUTH_HOST', undefined);
+    vi.stubEnv('XY_CODE_OAUTH_HOST', undefined);
     vi.stubEnv('XY_CODE_HOME', homeDir);
   });
 

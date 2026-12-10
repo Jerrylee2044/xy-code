@@ -13,4 +13,4 @@ if (pkgPath === undefined) {
   throw new Error(`xy-code CLI package.json not found; tried:\n${CANDIDATES.join('\n')}`);
 }
 
-export const KIMI_CORE_VERSION = JSON.parse(readFileSync(pkgPath, 'utf-8')).version;
+export const XY_CODE_CORE_VERSION = JSON.parse(readFileSync(pkgPath, 'utf-8')).version;

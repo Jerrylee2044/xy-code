@@ -24,7 +24,7 @@ let handlerInstalled = false;
 let pendingSource: Electron.DesktopCapturerSource | null = null;
 
 function captureHostUrl(): string {
-  const dev = process.env['KIMI_RENDERER_DEV_URL'];
+  const dev = process.env['XY_CODE_RENDERER_DEV_URL'];
   if (!app.isPackaged && dev !== undefined && dev.trim() !== '') {
     return new URL('capture-host/index.html', dev).toString();
   }

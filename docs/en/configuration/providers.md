@@ -75,7 +75,7 @@ The same operations are also available in non-interactive environments via the s
 For connecting to Moonshot AI's OpenAI-compatible interface, including the XY Code managed service and Kimi Platform API keys.
 
 - Default `base_url`: `https://api.moonshot.ai/v1`
-- Credential key names: `KIMI_API_KEY`, `KIMI_BASE_URL`
+- Credential key names: `XY_CODE_API_KEY`, `XY_CODE_BASE_URL`
 - Additional capability: supports video upload
 
 ```toml

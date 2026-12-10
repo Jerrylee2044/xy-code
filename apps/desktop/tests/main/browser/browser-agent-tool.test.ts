@@ -677,7 +677,7 @@ it('keeps the browser tool name for the host when a user MCP server also exposes
 }, 30000);
 
 it('applies the configured MCP tool timeout to browser calls and aborts the operation', async () => {
-  vi.stubEnv('KIMI_MCP_TOOL_TIMEOUT_MS', '200');
+  vi.stubEnv('XY_CODE_MCP_TOOL_TIMEOUT_MS', '200');
   const harness = await startBrowserTestServer('desktop-browser-tool-timeout-', createControl());
   try {
     const session = await harness.sessions.create({ workDir: harness.home });

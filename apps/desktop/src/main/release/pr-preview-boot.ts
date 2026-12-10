@@ -169,7 +169,7 @@ export function bootActivePrPreview(deps: BootPrPreviewDeps = {}): boolean {
     return false;
   }
 
-  if (argv.includes('--no-pr-preview') || env['KIMI_DISABLE_PR_PREVIEW'] === '1') {
+  if (argv.includes('--no-pr-preview') || env['XY_CODE_DISABLE_PR_PREVIEW'] === '1') {
     writePersistedPrPreviewState(userDataDir, {
       schemaVersion: 1,
       active: null,
@@ -213,7 +213,7 @@ export function bootActivePrPreview(deps: BootPrPreviewDeps = {}): boolean {
     return false;
   }
 
-  const hostCompat = deps.hostCompat ?? __KIMI_HOST_COMPAT__;
+  const hostCompat = deps.hostCompat ?? __XY_CODE_HOST_COMPAT__;
   const compat = checkBundleCompatibility(bundleDir, manifest, hostCompat, deps.platform, deps.arch);
   if (!compat.ok) {
     writePersistedPrPreviewState(userDataDir, {
@@ -256,10 +256,10 @@ export function bootActivePrPreview(deps: BootPrPreviewDeps = {}): boolean {
     active: activeInfo,
   };
 
-  const previousDevRendererUrl = env['KIMI_RENDERER_DEV_URL'];
+  const previousDevRendererUrl = env['XY_CODE_RENDERER_DEV_URL'];
   setPrPreviewRuntimeContext(runtimeContext);
-  delete env['KIMI_RENDERER_DEV_URL'];
-  delete env['KIMI_DESKTOP_RENDERER_URL'];
+  delete env['XY_CODE_RENDERER_DEV_URL'];
+  delete env['XY_CODE_DESKTOP_RENDERER_URL'];
   injectHostNodeModulesPath(hostAppPath);
 
   if (deps.installHooks !== undefined) {
@@ -283,7 +283,7 @@ export function bootActivePrPreview(deps: BootPrPreviewDeps = {}): boolean {
   } catch (error) {
     setPrPreviewRuntimeContext(undefined);
     if (previousDevRendererUrl !== undefined) {
-      env['KIMI_RENDERER_DEV_URL'] = previousDevRendererUrl;
+      env['XY_CODE_RENDERER_DEV_URL'] = previousDevRendererUrl;
     }
     const detail = error instanceof Error ? error.message : String(error);
     writePersistedPrPreviewState(userDataDir, {

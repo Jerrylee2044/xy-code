@@ -92,11 +92,11 @@ Agent 调用 MCP 授权工具并获准执行后，仍需在服务商网页确认
 
 | 行为 | `[mcp]` 字段 / 环境变量 | 默认值 |
 | --- | --- | --- |
-| 首轮发现等待上限 | `startup_wait_ms` / `KIMI_MCP_STARTUP_WAIT_MS` | `2000` 毫秒，`0` 表示不等待 |
-| 连接超时 | `startup_timeout_ms` / `KIMI_MCP_STARTUP_TIMEOUT_MS` | `30000` 毫秒 |
-| 单次调用超时 | `tool_timeout_ms` / `KIMI_MCP_TOOL_TIMEOUT_MS` | 按 server 的 `toolTimeoutMs` 设置 |
-| 重连首次等待 | `reconnect_initial_delay_ms` / `KIMI_MCP_RECONNECT_INITIAL_DELAY_MS` | `5000` 毫秒 |
-| 重连等待上限 | `reconnect_max_delay_ms` / `KIMI_MCP_RECONNECT_MAX_DELAY_MS` | `300000` 毫秒 |
+| 首轮发现等待上限 | `startup_wait_ms` / `XY_CODE_MCP_STARTUP_WAIT_MS` | `2000` 毫秒，`0` 表示不等待 |
+| 连接超时 | `startup_timeout_ms` / `XY_CODE_MCP_STARTUP_TIMEOUT_MS` | `30000` 毫秒 |
+| 单次调用超时 | `tool_timeout_ms` / `XY_CODE_MCP_TOOL_TIMEOUT_MS` | 按 server 的 `toolTimeoutMs` 设置 |
+| 重连首次等待 | `reconnect_initial_delay_ms` / `XY_CODE_MCP_RECONNECT_INITIAL_DELAY_MS` | `5000` 毫秒 |
+| 重连等待上限 | `reconnect_max_delay_ms` / `XY_CODE_MCP_RECONNECT_MAX_DELAY_MS` | `300000` 毫秒 |
 
 超时优先级为 server 字段 > 环境变量 > `config.toml` > 内置默认，详见 [配置文件](../configuration/config-files.md#mcp)。
 

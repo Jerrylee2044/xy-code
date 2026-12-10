@@ -32,7 +32,7 @@ import {
 } from '../../../src/main/app/runtime-environment';
 import { RUNTIME_ENVIRONMENT_KEYS } from '../../../src/shared/runtime-environment';
 
-const ENV_SNAPSHOT_KEYS = [...RUNTIME_ENVIRONMENT_KEYS, 'KIMI_DESKTOP_ORIGINAL_ENV'] as const;
+const ENV_SNAPSHOT_KEYS = [...RUNTIME_ENVIRONMENT_KEYS, 'XY_CODE_DESKTOP_ORIGINAL_ENV'] as const;
 
 describe('runtime-environment persistence and process env management', () => {
   let tempDir = '';
@@ -143,7 +143,7 @@ describe('runtime-environment persistence and process env management', () => {
     ['[]', true, 'invalid-shape'],
     ['', true, 'empty-overrides'],
     ['{}', true, 'empty-overrides'],
-    [JSON.stringify({ KIMI_BASE_URL: 'https://api.example.com' }), true, 'unknown-key'],
+    [JSON.stringify({ XY_CODE_BASE_URL: 'https://api.example.com' }), true, 'unknown-key'],
     [JSON.stringify({ XY_CODE_HOME: 'relative/path' }), true, 'invalid-home'],
     [JSON.stringify({ XY_CODE_BASE_URL: 'ftp://api.example.com' }), true, 'invalid-url'],
     [JSON.stringify({ XY_CODE_BASE_URL: 'https://user:pass@api.example.com' }), true, 'invalid-url'],

@@ -183,14 +183,14 @@ describe('updateJumpList', () => {
 
   it('updates the Windows Jump List outside e2e runs', () => {
     Object.defineProperty(process, 'platform', { value: 'win32', configurable: true });
-    vi.stubEnv('KIMI_DESKTOP_E2E', '');
+    vi.stubEnv('XY_CODE_DESKTOP_E2E', '');
     updateJumpList([{ name: 'kimi', root: 'D:\\kimi' }]);
     expect(electronApp.setJumpList).toHaveBeenCalledTimes(1);
   });
 
   it.each(['quiet', '1'])('leaves the Windows Jump List alone in e2e mode %s', (mode) => {
     Object.defineProperty(process, 'platform', { value: 'win32', configurable: true });
-    vi.stubEnv('KIMI_DESKTOP_E2E', mode);
+    vi.stubEnv('XY_CODE_DESKTOP_E2E', mode);
     updateJumpList([{ name: 'kimi', root: 'D:\\kimi' }]);
     expect(electronApp.setJumpList).not.toHaveBeenCalled();
   });

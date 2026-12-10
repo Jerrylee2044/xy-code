@@ -393,13 +393,13 @@ Bulk-import all providers from a custom registry (`api.json`). The command fetch
 | Parameter / Option | Description |
 | --- | --- |
 | `<url>` | Registry URL |
-| `--api-key <key>` | Bearer token for accessing the registry. Falls back to the `KIMI_REGISTRY_API_KEY` environment variable if not provided; optional — omit both for public registries |
+| `--api-key <key>` | Bearer token for accessing the registry. Falls back to the `XY_CODE_REGISTRY_API_KEY` environment variable if not provided; optional — omit both for public registries |
 
 ```sh
 xycode provider add https://registry.example.com/v1/models/api.json --api-key YOUR_KEY
 
 # Or via environment variable (suitable for CI / .envrc)
-KIMI_REGISTRY_API_KEY=YOUR_KEY xycode provider add https://registry.example.com/v1/models/api.json
+XY_CODE_REGISTRY_API_KEY=YOUR_KEY xycode provider add https://registry.example.com/v1/models/api.json
 
 # Public registry: no key needed
 xycode provider add https://registry.example.com/v1/models/api.json
@@ -448,7 +448,7 @@ Import a known provider directly from the catalog by ID. The protocol type, base
 | Parameter / Option | Description |
 | --- | --- |
 | `<providerId>` | Provider ID in the catalog, e.g., `anthropic`, `openai` |
-| `--api-key <key>` | Provider API key. Falls back to `KIMI_REGISTRY_API_KEY` if not provided; required |
+| `--api-key <key>` | Provider API key. Falls back to `XY_CODE_REGISTRY_API_KEY` if not provided; required |
 | `--default-model <modelId>` | Optional — set `default_model` to `<providerId>/<modelId>` after import |
 | `--base-url <url>` | Override the catalog endpoint; required when the catalog declares none (or only an env placeholder) |
 | `--url <url>` | Override the catalog URL; defaults to `https://models.dev/api.json` |

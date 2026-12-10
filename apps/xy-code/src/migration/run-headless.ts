@@ -54,9 +54,9 @@ export async function runHeadlessMigrate(
   };
 
   const source = resolveLegacySourceHome(resolved.env, resolved.userHome, resolved.cwd);
-  log(`source: ${source.sourceHome} (${source.origin === 'share-dir' ? 'KIMI_SHARE_DIR' : 'default ~/.kimi'})`);
+  log(`source: ${source.sourceHome} (${source.origin === 'share-dir' ? 'XY_CODE_SHARE_DIR' : 'default ~/.kimi'})`);
   if (source.skillsSourceHome !== undefined) {
-    log(`skills source: ${source.skillsSourceHome} (kimi-cli skills are not relocated by KIMI_SHARE_DIR)`);
+    log(`skills source: ${source.skillsSourceHome} (kimi-cli skills are not relocated by XY_CODE_SHARE_DIR)`);
   }
   log(`target: ${resolved.targetHome}`);
 

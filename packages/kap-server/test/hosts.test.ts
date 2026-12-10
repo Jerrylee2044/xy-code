@@ -11,7 +11,7 @@ import { createInterface } from 'node:readline';
 import { setTimeout as sleep } from 'node:timers/promises';
 
 import Fastify from 'fastify';
-import { FileTokenStorage, XY_CODE_PROVIDER_NAME, KIMI_REGION_MARKER_FILENAME } from '@xy-code/xy-code-oauth';
+import { FileTokenStorage, XY_CODE_PROVIDER_NAME, XY_CODE_REGION_MARKER_FILENAME } from '@xy-code/xy-code-oauth';
 import { IConfigService, IOAuthService, hostIdSchema, hostsSectionSchema } from '@xy-code/agent-core-v2';
 import { describe, expect, it, vi } from 'vitest';
 import WebSocketClient, { WebSocketServer, type WebSocket as NodeWebSocket } from 'ws';
@@ -195,24 +195,24 @@ describe('ssh bootstrap', () => {
   });
 
   it('finds the marker line among shell startup noise', () => {
-    const stdout = `welcome\n1.0.0\n__KIMI_ENSURE_DAEMON__{"protocol":${String(HOST_PROTOCOL_VERSION)},"api_level":${String(HOST_API_LEVEL)},"version":"1.0.0"}\n`;
+    const stdout = `welcome\n1.0.0\n__XY_CODE_ENSURE_DAEMON__{"protocol":${String(HOST_PROTOCOL_VERSION)},"api_level":${String(HOST_API_LEVEL)},"version":"1.0.0"}\n`;
     expect(checkBootstrapOutput(stdout)).toBe(true);
     expect(checkBootstrapOutput('command output without a marker\n')).toBe(false);
   });
 
   it('reports a remote below the host protocol as outdated with its version', () => {
     const error = thrown(() =>
-      checkBootstrapOutput('__KIMI_ENSURE_DAEMON__{"version":"0.40.0"}\n'),
+      checkBootstrapOutput('__XY_CODE_ENSURE_DAEMON__{"version":"0.40.0"}\n'),
     );
     expect(error.failure).toBe('executor_outdated');
     expect(error.remoteVersion).toBe('0.40.0');
     expect(error.message).toContain('kimi upgrade');
-    expect(thrown(() => checkBootstrapOutput('0.40.0\n__KIMI_ENSURE_DAEMON__{"protocol":0}\n')).remoteVersion).toBe('0.40.0');
+    expect(thrown(() => checkBootstrapOutput('0.40.0\n__XY_CODE_ENSURE_DAEMON__{"protocol":0}\n')).remoteVersion).toBe('0.40.0');
   });
 
   it('reports a remote below the host API level as outdated and accepts a newer one', () => {
     const marker = (apiLevel: number | undefined): string =>
-      `__KIMI_ENSURE_DAEMON__${JSON.stringify({ protocol: HOST_PROTOCOL_VERSION, api_level: apiLevel, version: '2.5.2' })}\n`;
+      `__XY_CODE_ENSURE_DAEMON__${JSON.stringify({ protocol: HOST_PROTOCOL_VERSION, api_level: apiLevel, version: '2.5.2' })}\n`;
     for (const apiLevel of [undefined, HOST_API_LEVEL - 1]) {
       const error = thrown(() => checkBootstrapOutput(marker(apiLevel)));
       expect(error.failure).toBe('executor_outdated');
@@ -228,14 +228,14 @@ describe('ssh bootstrap', () => {
     ['lock_timeout', 'remote_start_failed'],
     ['something_new', 'unknown'],
   ] as const)('maps the ensure-daemon error %s to %s', (code, failure) => {
-    const stdout = `__KIMI_ENSURE_DAEMON__{"protocol":${String(HOST_PROTOCOL_VERSION)},"api_level":${String(HOST_API_LEVEL)},"version":"2.0.0","error":"${code}","message":"m"}\n`;
+    const stdout = `__XY_CODE_ENSURE_DAEMON__{"protocol":${String(HOST_PROTOCOL_VERSION)},"api_level":${String(HOST_API_LEVEL)},"version":"2.0.0","error":"${code}","message":"m"}\n`;
     const error = thrown(() => checkBootstrapOutput(stdout));
     expect(error.failure).toBe(failure);
     expect(error.remoteVersion).toBe('2.0.0');
   });
 
   it('accepts a probe with a supported protocol and API level', () => {
-    expect(checkBootstrapOutput(`__KIMI_ENSURE_DAEMON__{"protocol":${String(HOST_PROTOCOL_VERSION)},"api_level":${String(HOST_API_LEVEL)},"version":"2.0.0"}\n`)).toBe(true);
+    expect(checkBootstrapOutput(`__XY_CODE_ENSURE_DAEMON__{"protocol":${String(HOST_PROTOCOL_VERSION)},"api_level":${String(HOST_API_LEVEL)},"version":"2.0.0"}\n`)).toBe(true);
   });
 
   it('reports an older kimi without the probe as outdated with its version', () =>
@@ -298,7 +298,7 @@ setInterval(() => {}, 2 ** 30);
     withFakeSsh(
       `
 import { createInterface } from 'node:readline';
-process.stdout.write(${JSON.stringify(`__KIMI_ENSURE_DAEMON__{"protocol":${String(HOST_PROTOCOL_VERSION)},"api_level":${String(HOST_API_LEVEL)},"version":"1.2.3"}\n{"type":"http.res","id":"early","status":200,"headers":{},"body":"e30="}\n`)});
+process.stdout.write(${JSON.stringify(`__XY_CODE_ENSURE_DAEMON__{"protocol":${String(HOST_PROTOCOL_VERSION)},"api_level":${String(HOST_API_LEVEL)},"version":"1.2.3"}\n{"type":"http.res","id":"early","status":200,"headers":{},"body":"e30="}\n`)});
 for await (const line of createInterface({ input: process.stdin })) {
   const frame = JSON.parse(line);
   console.log(JSON.stringify({ type: 'http.res', id: frame.id, status: 200, headers: {}, body: 'e30=' }));
@@ -322,7 +322,7 @@ process.stdin.destroy();
   it('preserves UTF-8 bytes when the handshake splits a character', () =>
     withFakeSsh(
       `
-const output = Buffer.from(${JSON.stringify(`__KIMI_ENSURE_DAEMON__${JSON.stringify({ protocol: HOST_PROTOCOL_VERSION, api_level: HOST_API_LEVEL, version: '版本1.2.3' })}\n`)});
+const output = Buffer.from(${JSON.stringify(`__XY_CODE_ENSURE_DAEMON__${JSON.stringify({ protocol: HOST_PROTOCOL_VERSION, api_level: HOST_API_LEVEL, version: '版本1.2.3' })}\n`)});
 const split = output.indexOf(Buffer.from('版本')) + 1;
 process.stdout.write(output.subarray(0, split));
 setImmediate(() => {
@@ -359,7 +359,7 @@ process.stdin.resume();
 import { appendFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 appendFileSync(${JSON.stringify(join(dir, 'count'))}, 'x\\n');
-console.log('__KIMI_ENSURE_DAEMON__{"protocol":${String(HOST_PROTOCOL_VERSION)},"api_level":${String(HOST_API_LEVEL)},"version":"1.2.3"}');
+console.log('__XY_CODE_ENSURE_DAEMON__{"protocol":${String(HOST_PROTOCOL_VERSION)},"api_level":${String(HOST_API_LEVEL)},"version":"1.2.3"}');
 for await (const line of createInterface({ input: process.stdin })) {
   const frame = JSON.parse(line);
   if (frame.type === 'http.req') {
@@ -418,7 +418,7 @@ if (attempt === 2) {
   console.error('ssh: connect to host dev port 22: Connection refused');
   process.exitCode = 255;
 } else {
-  console.log('__KIMI_ENSURE_DAEMON__{"protocol":${String(HOST_PROTOCOL_VERSION)},"api_level":${String(HOST_API_LEVEL)},"version":"1.2.3"}');
+  console.log('__XY_CODE_ENSURE_DAEMON__{"protocol":${String(HOST_PROTOCOL_VERSION)},"api_level":${String(HOST_API_LEVEL)},"version":"1.2.3"}');
   if (attempt === 1) process.exitCode = 1;
   else process.stdin.resume();
 }
@@ -469,7 +469,7 @@ if (existsSync(${JSON.stringify(join(dir, 'down'))})) {
   console.error('ssh: connect to host dev port 22: Connection refused');
   process.exitCode = 255;
 } else {
-  console.log('__KIMI_ENSURE_DAEMON__{"protocol":${String(HOST_PROTOCOL_VERSION)},"api_level":${String(HOST_API_LEVEL)},"version":"1.2.3"}');
+  console.log('__XY_CODE_ENSURE_DAEMON__{"protocol":${String(HOST_PROTOCOL_VERSION)},"api_level":${String(HOST_API_LEVEL)},"version":"1.2.3"}');
   process.stdin.resume();
 }
 `,
@@ -524,7 +524,7 @@ if (attempt === 1 || attempt === 3) {
   console.error('ssh: Could not resolve hostname dev: nodename nor servname provided, or not known');
   process.exitCode = 255;
 } else {
-  console.log('__KIMI_ENSURE_DAEMON__{"protocol":${String(HOST_PROTOCOL_VERSION)},"api_level":${String(HOST_API_LEVEL)},"version":"1.2.3"}');
+  console.log('__XY_CODE_ENSURE_DAEMON__{"protocol":${String(HOST_PROTOCOL_VERSION)},"api_level":${String(HOST_API_LEVEL)},"version":"1.2.3"}');
   if (attempt === 2) process.exitCode = 1;
   else process.stdin.resume();
 }
@@ -612,7 +612,7 @@ process.exitCode = 255;
 import { appendFileSync, existsSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 appendFileSync(${JSON.stringify(join(dir, 'count'))}, 'x\\n');
-console.log('__KIMI_ENSURE_DAEMON__{"protocol":${String(HOST_PROTOCOL_VERSION)},"api_level":${String(HOST_API_LEVEL)},"version":"1.2.3"}');
+console.log('__XY_CODE_ENSURE_DAEMON__{"protocol":${String(HOST_PROTOCOL_VERSION)},"api_level":${String(HOST_API_LEVEL)},"version":"1.2.3"}');
 for await (const line of createInterface({ input: process.stdin })) {
   const frame = JSON.parse(line);
   if (frame.path === '/idle-exit') break;
@@ -686,7 +686,7 @@ if (mode === 'auth') {
   console.error('Host key verification failed.');
   process.exitCode = 255;
 } else {
-  console.log('__KIMI_ENSURE_DAEMON__{"protocol":${String(HOST_PROTOCOL_VERSION)},"api_level":${String(HOST_API_LEVEL)},"version":"1.2.3"}');
+  console.log('__XY_CODE_ENSURE_DAEMON__{"protocol":${String(HOST_PROTOCOL_VERSION)},"api_level":${String(HOST_API_LEVEL)},"version":"1.2.3"}');
   process.stdin.resume();
 }
 `,
@@ -824,7 +824,7 @@ describe('host HTTP session', () => {
   it('rejects concurrent in-flight requests without uncaught EPIPE when ssh exits mid-write', () =>
     withFakeSsh(
       `
-console.log('__KIMI_ENSURE_DAEMON__${JSON.stringify({ protocol: HOST_PROTOCOL_VERSION, api_level: HOST_API_LEVEL, version: '1.2.3' })}');
+console.log('__XY_CODE_ENSURE_DAEMON__${JSON.stringify({ protocol: HOST_PROTOCOL_VERSION, api_level: HOST_API_LEVEL, version: '1.2.3' })}');
 process.stdin.once('data', () => process.exit(1));
 `,
       async (ssh) => {
@@ -868,7 +868,7 @@ process.stdin.once('data', () => process.exit(1));
       (dir) => `
 import { writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
-console.log('__KIMI_ENSURE_DAEMON__{"protocol":${String(HOST_PROTOCOL_VERSION)},"api_level":${String(HOST_API_LEVEL)},"version":"1.2.3"}');
+console.log('__XY_CODE_ENSURE_DAEMON__{"protocol":${String(HOST_PROTOCOL_VERSION)},"api_level":${String(HOST_API_LEVEL)},"version":"1.2.3"}');
 for await (const line of createInterface({ input: process.stdin })) {
   const frame = JSON.parse(line);
   if (frame.type === 'http.cancel') {
@@ -1114,7 +1114,7 @@ async function serve() {
       check();
     });
   }
-  console.log('__KIMI_ENSURE_DAEMON__{"protocol":${String(HOST_PROTOCOL_VERSION)},"api_level":${String(HOST_API_LEVEL)},"version":"1.2.3"}');
+  console.log('__XY_CODE_ENSURE_DAEMON__{"protocol":${String(HOST_PROTOCOL_VERSION)},"api_level":${String(HOST_API_LEVEL)},"version":"1.2.3"}');
   for await (const line of createInterface({ input: process.stdin })) {
     const frame = JSON.parse(line);
     if (!waking) break;
@@ -1361,7 +1361,7 @@ describe('host account', () => {
       async ({ local, remote, localHome, remoteHome, session, paths }) => {
         const localStorage = new FileTokenStorage(join(localHome, 'credentials'));
         const remoteStorage = new FileTokenStorage(join(remoteHome, 'credentials'));
-        writeFileSync(join(remoteHome, KIMI_REGION_MARKER_FILENAME), 'mainland-cn');
+        writeFileSync(join(remoteHome, XY_CODE_REGION_MARKER_FILENAME), 'mainland-cn');
         await localStorage.save('xy-code', {
           accessToken: 'local-access', refreshToken: 'local-refresh', expiresAt: now + 3600, expiresIn: 3600, scope: '', tokenType: 'Bearer',
         });

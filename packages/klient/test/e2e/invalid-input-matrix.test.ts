@@ -62,7 +62,7 @@ function onceEvent<TPayloadMap extends object, E extends keyof TPayloadMap & str
 type ProviderKind = 'openai' | 'openai-vision' | 'kimi' | 'anthropic' | 'google';
 
 const IMAGE_BAD_MIME_URL = 'data:image/tiff;base64,QUJD';
-const IMAGE_KIMI_ONLY_MIME_URL = 'data:image/bmp;base64,QUJD';
+const IMAGE_XY_CODE_ONLY_MIME_URL = 'data:image/bmp;base64,QUJD';
 const IMAGE_BAD_BASE64_URL = 'data:image/png;base64,%%%not-base64%%%';
 const VIDEO_HTTP_URL = 'https://example.com/clip.mp4';
 const VIDEO_BAD_MIME_URL = 'data:video/x-ms-wmv;base64,QUJD';
@@ -310,7 +310,7 @@ describe('image blocks with invalid data', () => {
       ctx.lane.script(say('OK'));
       await promptAndWait(ctx, [
         { type: 'text', text: 'what is this?' },
-        { type: 'image_url', imageUrl: { url: IMAGE_KIMI_ONLY_MIME_URL } },
+        { type: 'image_url', imageUrl: { url: IMAGE_XY_CODE_ONLY_MIME_URL } },
       ]);
       expect(ctx.model.requests(), label).toHaveLength(1);
       const wireText = JSON.stringify(ctx.body(0));

@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 import {
   createServerLogger,
-  KIMI_AGENT_PROTOCOL_VERSION,
+  XY_CODE_AGENT_PROTOCOL_VERSION,
   startServer,
   type IAuthTokenService,
   type ServerLogger,
@@ -205,7 +205,7 @@ export function formatJsonBootLine(origin: string, token: string): string {
     origin: normalizedOrigin,
     ws_url: wsUrl,
     token,
-    kimi_agent_protocol_version: KIMI_AGENT_PROTOCOL_VERSION,
+    kimi_agent_protocol_version: XY_CODE_AGENT_PROTOCOL_VERSION,
   })}\n`;
 }
 

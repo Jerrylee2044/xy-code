@@ -7,7 +7,7 @@ const GRANT_FILE_PROTOCOL_EXTRA_PRIVILEGES = 7;
 const FUSE_DISABLED = 0x30;
 const WIRE_BYTES = SENTINEL.length + 2 + GRANT_FILE_PROTOCOL_EXTRA_PRIVILEGES + 1;
 
-export const UNSAFE_LOCAL_PAGES_ENV = 'KIMI_DESKTOP_UNSAFE_LOCAL_PAGES';
+export const UNSAFE_LOCAL_PAGES_ENV = 'XY_CODE_DESKTOP_UNSAFE_LOCAL_PAGES';
 export const FUSE_READ_TIMEOUT_MS = 10_000;
 
 export function electronFuseBinary(execPath: string, platform: NodeJS.Platform): string {

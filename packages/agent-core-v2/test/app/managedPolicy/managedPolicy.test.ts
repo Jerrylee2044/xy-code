@@ -183,7 +183,7 @@ describe('managed policy service', () => {
       'config.toml',
       '[loop_control]\nmax_steps_per_turn = 5\ncompaction_trigger_ratio = 0.75\n',
     );
-    const { managed, config } = createServices({ KIMI_LOOP_MAX_STEPS_PER_TURN: '10' });
+    const { managed, config } = createServices({ XY_CODE_LOOP_MAX_STEPS_PER_TURN: '10' });
     await config.ready;
     expect(config.get<LoopControl>(LOOP_CONTROL_SECTION)).toMatchObject({
       maxStepsPerTurn: 60,

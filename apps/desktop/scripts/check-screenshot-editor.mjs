@@ -2,7 +2,7 @@ import { fileURLToPath } from 'node:url';
 
 const targets = await fetch('http://127.0.0.1:9222/json/list').then((response) => response.json());
 const target = targets.find((entry) => entry.type === 'page' && /\/screenshot\/index.html/.test(entry.url));
-if (!target) throw new Error('Start KIMI_SCREENSHOT_FAKE_FRAME=1 pnpm dev:desktop:debug first');
+if (!target) throw new Error('Start XY_CODE_SCREENSHOT_FAKE_FRAME=1 pnpm dev:desktop:debug first');
 const socket = new WebSocket(target.webSocketDebuggerUrl);
 await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject; });
 try {

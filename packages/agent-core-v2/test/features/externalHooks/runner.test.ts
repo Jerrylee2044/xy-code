@@ -13,14 +13,14 @@ const hostProcess = new HostProcessService();
 
 describe('runHook process runner', () => {
   it('runs the hook in the given cwd with hook env layered over the parent environment', async () => {
-    vi.stubEnv('KIMI_HOOK_PARENT_ENV', 'inherited');
+    vi.stubEnv('XY_CODE_HOOK_PARENT_ENV', 'inherited');
     const cwd = await mkdtemp(join(tmpdir(), 'kimi-hook-cwd-'));
     try {
       await writeFile(join(cwd, 'marker.txt'), 'in-cwd');
       const result = await runHook(
         hostProcess,
         nodeShellCommand(
-          'process.stdout.write(JSON.stringify([require("node:fs").readFileSync("marker.txt", "utf8"), process.env.KIMI_HOOK_PARENT_ENV, process.env.FOO]));',
+          'process.stdout.write(JSON.stringify([require("node:fs").readFileSync("marker.txt", "utf8"), process.env.XY_CODE_HOOK_PARENT_ENV, process.env.FOO]));',
         ),
         {},
         { timeout: 5, cwd, env: { FOO: 'bar' } },

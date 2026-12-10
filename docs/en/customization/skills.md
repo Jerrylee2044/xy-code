@@ -17,7 +17,7 @@ Both structures register a Skill; they differ only in how the files are organize
 skills/
 ├── review-pr/              # Directory form → Skill name review-pr
 │   ├── SKILL.md            # Main file
-│   └── checklist.md        # Supporting file, referenced via ${KIMI_SKILL_DIR}
+│   └── checklist.md        # Supporting file, referenced via ${XY_CODE_SKILL_DIR}
 └── commit.md               # Flat form → Skill name commit
 ```
 
@@ -30,7 +30,7 @@ How the Skill name is derived:
 Two limitations of the flat form:
 
 - Only `.md` files placed directly at the top level of a skills directory are recognized; loose `.md` files inside subdirectories (other than `SKILL.md`) are not treated as Skills.
-- A flat Skill has no directory of its own, so `${KIMI_SKILL_DIR}` points at the skills directory itself — switch to the directory form whenever the Skill needs supporting files.
+- A flat Skill has no directory of its own, so `${XY_CODE_SKILL_DIR}` points at the skills directory itself — switch to the directory form whenever the Skill needs supporting files.
 
 ### File Format
 
@@ -78,7 +78,7 @@ Before the body is sent to the model, a small set of placeholders are expanded:
 - `$ARGUMENTS`: The full raw argument string passed at invocation
 - `$ARGUMENTS[0]`, `$ARGUMENTS[1]` and shorthand `$0`, `$1`: Positional arguments after whitespace tokenization (zero-indexed)
 - `$<name>`: Named parameters declared in `arguments`
-- `${KIMI_SKILL_DIR}`: The directory containing the current Skill file
+- `${XY_CODE_SKILL_DIR}`: The directory containing the current Skill file
 
 Positional arguments support single and double quoting, so in `/skill:commit "fix login" patch`, `$0` expands to `fix login`. If the body contains no argument placeholders, text passed at invocation is appended to the end of the body as `\n\nARGUMENTS: <text>`.
 

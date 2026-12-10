@@ -58,14 +58,13 @@ import { IProviderCatalogService } from '#/features/providerCatalog/catalog/prov
 
 const XY_CODE_BASE_URL_ENV = 'XY_CODE_BASE_URL';
 const XY_CODE_OAUTH_HOST_ENV = 'XY_CODE_OAUTH_HOST';
-const KIMI_OAUTH_HOST_ENV = 'KIMI_OAUTH_HOST';
 const HOST_IDENTITY_ENV_BY_HEADER: Readonly<Record<string, string>> = {
-  'X-Msh-Platform': 'KIMI_MSH_PLATFORM',
-  'X-Msh-Version': 'KIMI_MSH_VERSION',
-  'X-Msh-Device-Name': 'KIMI_MSH_DEVICE_NAME',
-  'X-Msh-Device-Model': 'KIMI_MSH_DEVICE_MODEL',
-  'X-Msh-Os-Version': 'KIMI_MSH_OS_VERSION',
-  'X-Msh-Device-Id': 'KIMI_MSH_DEVICE_ID',
+  'X-Msh-Platform': 'XY_CODE_MSH_PLATFORM',
+  'X-Msh-Version': 'XY_CODE_MSH_VERSION',
+  'X-Msh-Device-Name': 'XY_CODE_MSH_DEVICE_NAME',
+  'X-Msh-Device-Model': 'XY_CODE_MSH_DEVICE_MODEL',
+  'X-Msh-Os-Version': 'XY_CODE_MSH_OS_VERSION',
+  'X-Msh-Device-Id': 'XY_CODE_MSH_DEVICE_ID',
 };
 const NO_ABORT = new AbortController().signal;
 
@@ -122,7 +121,7 @@ export class PluginService extends Service implements IPluginService {
     this.homeDir = bootstrap.homeDir;
     this.envBaseUrl = bootstrap.getEnv(XY_CODE_BASE_URL_ENV);
     this.envOAuthHost =
-      bootstrap.getEnv(XY_CODE_OAUTH_HOST_ENV) ?? bootstrap.getEnv(KIMI_OAUTH_HOST_ENV);
+      bootstrap.getEnv(XY_CODE_OAUTH_HOST_ENV) ?? bootstrap.getEnv(XY_CODE_OAUTH_HOST_ENV);
     this.hostIdentityEnv = hostIdentityEnvForPlugins(bootstrap);
     this.availability = new PluginAvailabilityStore(this.homeDir);
     this.client = pluginClientForIdentity(bootstrap.clientIdentity.platform);

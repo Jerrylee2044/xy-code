@@ -1,7 +1,7 @@
 import { onScopeDispose, shallowReactive, shallowRef, watch, type InjectionKey } from 'vue';
 import { getDeviceApi } from '@xy-code/app-client/client';
 import type { ChatTurn } from '@xy-code/app-core/client';
-import { isDaemonApiError, KIMI_AUTH_REJECTED_CODE, KIMI_AUTH_REQUIRED_CODE, type CreateFeedbackInput } from '@xy-code/app-core/api';
+import { isDaemonApiError, XY_CODE_AUTH_REJECTED_CODE, XY_CODE_AUTH_REQUIRED_CODE, type CreateFeedbackInput } from '@xy-code/app-core/api';
 import { isDesktop } from '@xy-code/app-core/lib';
 import { FEEDBACK_FORM_CONFIG_NAME, feedbackFormSchema, type FeedbackForm } from '@xy-code/kap-server/protocol/feedback-reasons';
 import { getXYCodeWebApi } from '../api';
@@ -65,7 +65,7 @@ interface FeedbackFormCacheEntry {
 }
 
 export function feedbackAccessFailureKey(error: unknown): 'feedback.accessDenied' | undefined {
-  if (isDaemonApiError(error) && error.code === KIMI_AUTH_REJECTED_CODE) return 'feedback.accessDenied';
+  if (isDaemonApiError(error) && error.code === XY_CODE_AUTH_REJECTED_CODE) return 'feedback.accessDenied';
 }
 
 export function feedbackTurnTarget(sessionId: string | undefined, turn: ChatTurn | undefined): TurnFeedbackTarget | undefined {
@@ -250,7 +250,7 @@ export function useDesktopFeedback(deps: {
   }
 
   function handleLoginError(error: unknown, sessionId?: string): boolean {
-    if (!isDaemonApiError(error) || error.code !== KIMI_AUTH_REQUIRED_CODE) return false;
+    if (!isDaemonApiError(error) || error.code !== XY_CODE_AUTH_REQUIRED_CODE) return false;
     const host = sessionId === undefined ? undefined : deps.sessionHost(sessionId);
     closePopover(undefined, 'error');
     if (host === undefined) deps.openLogin();

@@ -14,7 +14,7 @@
 #   - DESKTOP_SIGN_MACOS == "true"  -> create a temporary keychain with the
 #     Developer ID Application certificate, discover the signing identity, and
 #     export the env contract that apps/desktop/electron-builder.config.cjs
-#     expects (CSC_*, KIMI_DESKTOP_NOTARIZE, APPLE_API_KEY*).
+#     expects (CSC_*, XY_CODE_DESKTOP_NOTARIZE, APPLE_API_KEY*).
 #
 # Required variables when signing:
 #   APPLE_CERTIFICATE_P12          base64-encoded .p12
@@ -30,7 +30,7 @@
 if [ "${DESKTOP_SIGN_MACOS:-false}" != "true" ]; then
   echo "DESKTOP_SIGN_MACOS != true: building unsigned (no notarization)."
   export CSC_IDENTITY_AUTO_DISCOVERY=false
-  export KIMI_DESKTOP_NOTARIZE=false
+  export XY_CODE_DESKTOP_NOTARIZE=false
   return 0 2>/dev/null || exit 0
 fi
 
@@ -126,7 +126,7 @@ export APPLE_KEYCHAIN_PATH="$KEYCHAIN_PATH"
 export CSC_NAME="${IDENTITY#Developer ID Application: }"
 export CSC_KEYCHAIN="$KEYCHAIN_PATH"
 export CSC_IDENTITY_AUTO_DISCOVERY=true
-export KIMI_DESKTOP_NOTARIZE=true
+export XY_CODE_DESKTOP_NOTARIZE=true
 export APPLE_API_KEY="$key_path"
 export APPLE_API_KEY_ID="$APPLE_NOTARIZATION_KEY_ID"
 export APPLE_API_ISSUER="$APPLE_NOTARIZATION_ISSUER_ID"

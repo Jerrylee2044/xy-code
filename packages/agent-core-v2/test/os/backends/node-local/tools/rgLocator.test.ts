@@ -575,7 +575,7 @@ describe('ensureRgPath download branch', () => {
 
   it('downloads from the cn CDN by default (no env override, no install marker)', async () => {
     vi.stubEnv('XY_CODE_OAUTH_HOST', undefined);
-    vi.stubEnv('KIMI_OAUTH_HOST', undefined);
+    vi.stubEnv('XY_CODE_OAUTH_HOST', undefined);
     vi.stubEnv('XY_CODE_HOME', fakeShare);
     const body = bodyFromBuffer(Buffer.from('not a real archive', 'utf8'));
     const fetchMock = vi.fn().mockResolvedValue({

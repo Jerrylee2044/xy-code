@@ -294,8 +294,8 @@ describe('runUpdatePreflight', () => {
     expect(mocks.spawn).not.toHaveBeenCalled();
   });
 
-  it('also honors the legacy KIMI_CLI_NO_AUTO_UPDATE alias', async () => {
-    vi.stubEnv('KIMI_CLI_NO_AUTO_UPDATE', 'true');
+  it('also honors the legacy XY_CODE_CLI_NO_AUTO_UPDATE alias', async () => {
+    vi.stubEnv('XY_CODE_CLI_NO_AUTO_UPDATE', 'true');
     mocks.readUpdateCache.mockResolvedValue(cacheWith('0.5.0'));
     const { options } = captureOutput();
 

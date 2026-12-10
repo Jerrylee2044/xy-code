@@ -567,7 +567,7 @@ describe('SessionMcpService', () => {
       transport: 'stdio',
       ...mockStdioServer(),
       environment_id: 'local',
-      env: { KIMI_TEST_TAG: 'v2' },
+      env: { XY_CODE_TEST_TAG: 'v2' },
     };
     current = { alpha: updated };
     const signal = new AbortController().signal;

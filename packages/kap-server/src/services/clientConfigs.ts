@@ -1,4 +1,4 @@
-import { KIMI_REGION_PROFILES, type XYCodeRegion } from '@xy-code/xy-code-oauth';
+import { XY_CODE_REGION_PROFILES, type XYCodeRegion } from '@xy-code/xy-code-oauth';
 import {
   CLIENT_UPGRADE_POLICY_CONFIG_NAME,
   clientUpgradePolicySchema,
@@ -119,7 +119,7 @@ export function clientConfigsBaseUrl(
   if (trimmed !== undefined && trimmed.length > 0) {
     return trimmed.replace(/\/+$/, '');
   }
-  return KIMI_REGION_PROFILES[region].baseUrl;
+  return XY_CODE_REGION_PROFILES[region].baseUrl;
 }
 
 export async function fetchClientConfig(

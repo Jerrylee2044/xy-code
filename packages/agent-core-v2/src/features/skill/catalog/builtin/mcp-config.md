@@ -94,7 +94,7 @@ truth is `McpServerStdioConfigSchema` / `McpServerHttpConfigSchema` in
 When the user wants to change a timeout for *every* server, don't write
 `startupTimeoutMs` / `toolTimeoutMs` into each entry — the global defaults
 live in `config.toml` (`[mcp] startup_timeout_ms` / `[mcp] tool_timeout_ms`)
-or the `KIMI_MCP_STARTUP_TIMEOUT_MS` / `KIMI_MCP_TOOL_TIMEOUT_MS` env vars;
+or the `XY_CODE_MCP_STARTUP_TIMEOUT_MS` / `XY_CODE_MCP_TOOL_TIMEOUT_MS` env vars;
 per-server fields override them. Every timeout must be an integer from `1` to
 `2147483647` milliseconds.
 

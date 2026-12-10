@@ -25,7 +25,7 @@ curl -fsSL https://code.kimi.com/xy-code/install.sh | bash
 irm https://code.kimi.com/xy-code/install.ps1 | iex
 ```
 
-> On Windows, install [Git for Windows](https://gitforwindows.org/) before first launch because XY Code CLI uses the bundled Git Bash as its shell environment. If Git Bash is installed in a custom location, set `KIMI_SHELL_PATH` to the absolute path of `bash.exe`.
+> On Windows, install [Git for Windows](https://gitforwindows.org/) before first launch because XY Code CLI uses the bundled Git Bash as its shell environment. If Git Bash is installed in a custom location, set `XY_CODE_SHELL_PATH` to the absolute path of `bash.exe`.
 
 Then, run it with a new shell session:
 

@@ -221,7 +221,7 @@ function ensureOverlay(): WebContentsView | null {
   host.contentView.addChildView(view);
   overlay = view;
   ready = false;
-  const base = rendererDevBase(process.env['KIMI_RENDERER_DEV_URL']);
+  const base = rendererDevBase(process.env['XY_CODE_RENDERER_DEV_URL']);
   const url = base ? new URL('browser-control.html', base).toString() : 'app://renderer/browser-control.html';
   view.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   view.webContents.on('will-navigate', (event, next) => { if (next !== url) event.preventDefault(); });

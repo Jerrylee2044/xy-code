@@ -170,11 +170,11 @@ async function connectOnce(win: MainWindow): Promise<void> {
   try {
     let origin: string;
     let token: string | undefined;
-    const devBase = app.isPackaged ? undefined : rendererDevBase(process.env['KIMI_RENDERER_DEV_URL']);
+    const devBase = app.isPackaged ? undefined : rendererDevBase(process.env['XY_CODE_RENDERER_DEV_URL']);
     const shellEnvWaitStartedAt = Date.now();
     await startShellEnvProbe();
     logStartup('shell-env-ready', `waited=${Date.now() - shellEnvWaitStartedAt}ms`);
-    const target = resolveConnectTarget(process.env['KIMI_SERVER_URL'], readServerToken);
+    const target = resolveConnectTarget(process.env['XY_CODE_SERVER_URL'], readServerToken);
     if (target.external) {
       ({ origin, token } = target);
       log.info(`[kimi-desktop] connected to external server ${redactUrlForLog(origin)}`);

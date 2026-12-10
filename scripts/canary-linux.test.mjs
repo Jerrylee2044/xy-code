@@ -16,9 +16,9 @@ const configPath = require.resolve('../apps/desktop/electron-builder.config.cjs'
 for (const canary of [false, true]) {
   test(`Linux ${canary ? 'Canary' : 'stable'} packaging emits isolated application metadata`, async () => {
     const directory = mkdtempSync(join(tmpdir(), 'linux-package-'));
-    const previous = process.env.KIMI_DESKTOP_CANARY;
+    const previous = process.env.XY_CODE_DESKTOP_CANARY;
     try {
-      process.env.KIMI_DESKTOP_CANARY = String(canary);
+      process.env.XY_CODE_DESKTOP_CANARY = String(canary);
       delete require.cache[configPath];
       const config = require(configPath);
       const executable = canary ? 'xy-code-canary' : 'xy-code';
@@ -82,8 +82,8 @@ for (const canary of [false, true]) {
       const updater = readFileSync(join(directory, 'resources/app-update.yml'), 'utf8');
       assert.equal(updater, `updaterCacheDirName: ${canary ? 'xy-code-canary' : 'xy-code-app'}-updater\n`);
     } finally {
-      if (previous === undefined) delete process.env.KIMI_DESKTOP_CANARY;
-      else process.env.KIMI_DESKTOP_CANARY = previous;
+      if (previous === undefined) delete process.env.XY_CODE_DESKTOP_CANARY;
+      else process.env.XY_CODE_DESKTOP_CANARY = previous;
       delete require.cache[configPath];
       rmSync(directory, { recursive: true, force: true });
     }

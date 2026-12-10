@@ -249,7 +249,7 @@ void test('only CLI-only installs opt out of the Electron rebuild', () => {
   writeFileSync(bin, process.platform === 'win32' ? '@echo off\r\ntype nul > "%REBUILD_MARKER%"\r\n' : '#!/bin/sh\ntouch "$REBUILD_MARKER"\n', { mode: 0o755 });
   const script = fileURLToPath(new URL('../apps/desktop/scripts/rebuild-native.mjs', import.meta.url));
   for (const skip of ['1', '']) {
-    const result = spawnSync(process.execPath, [script], { env: { ...f.env, REBUILD_MARKER: marker, KIMI_SKIP_DESKTOP_PTY_REBUILD: skip } });
+    const result = spawnSync(process.execPath, [script], { env: { ...f.env, REBUILD_MARKER: marker, XY_CODE_SKIP_DESKTOP_PTY_REBUILD: skip } });
     assert.equal(result.status, 0, result.stderr.toString());
     if (skip === '1') assert.throws(() => readFileSync(marker), { code: 'ENOENT' });
     else assert.equal(readFileSync(marker).length, 0);

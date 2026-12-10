@@ -97,7 +97,7 @@ export interface ProviderPresetMatch {
   preset: ProviderPreset;
 }
 
-const KIMI_CODING_ENDPOINTS: Readonly<Record<string, string>> = {
+const XY_CODE_CODING_ENDPOINTS: Readonly<Record<string, string>> = {
   'xy-code-plan-cn': 'https://api.kimi.com/coding/v1',
   'xy-code-plan-global': 'https://api.kimi.ai/coding/v1',
   'kimi-for-coding': 'https://api.kimi.com/coding/v1',
@@ -105,7 +105,7 @@ const KIMI_CODING_ENDPOINTS: Readonly<Record<string, string>> = {
 };
 
 export function xyCodeCodingProviderFor(catalogId: string): { type: 'kimi'; baseUrl: string } | null {
-  const baseUrl = KIMI_CODING_ENDPOINTS[catalogId];
+  const baseUrl = XY_CODE_CODING_ENDPOINTS[catalogId];
   return baseUrl === undefined ? null : { type: 'kimi', baseUrl };
 }
 

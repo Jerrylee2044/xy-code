@@ -17,7 +17,7 @@ const SCENARIO_SUPPORT = ['tests/e2e/support/scenario', 'tests/e2e/support/scena
 const TESTKIT_MODEL = '@xy-code/testkit/model';
 const TESTKIT_FIXTURES = '@xy-code/testkit/fixtures';
 const PLAYWRIGHT = '@playwright/test';
-const KIMI_NAME = /(?:XY_CODE(?:_[A-Z0-9_]+)?|KIMI_[A-Z0-9_]+)/g;
+const XY_CODE_NAME = /(?:XY_CODE(?:_[A-Z0-9_]+)?|XY_CODE_[A-Z0-9_]+)/g;
 const TABLE_RULE = 'exceptions';
 
 const ALLOWED_EVERYWHERE = new Set([
@@ -152,7 +152,7 @@ const RULES = {
     fix: `Use only the product, model and workspace fixtures. ${EXCEPTION_NOTE}`,
   },
   'kimi-names': {
-    title: 'tests/e2e uses a KIMI_* or XY_CODE_* name that is not documented for users',
+    title: 'tests/e2e uses a XY_CODE_* or XY_CODE_* name that is not documented for users',
     why: `Drivers must not cover for the product. Setup may only use what a user can use, and ${DOCS_FILE} decides which variables are public; a test-only product switch can change the behaviour under test.`,
     fix: `Use a documented variable, or register the switch under testSwitches in ${TABLE_FILE} with the files that use it and a reason showing that it only changes environment-level side effects. CODEOWNERS review that table.`,
   },
@@ -311,13 +311,13 @@ export function patternFindings(file, text) {
 }
 
 export function documentedNames(docsText) {
-  return new Set(docsText.match(KIMI_NAME) ?? []);
+  return new Set(docsText.match(XY_CODE_NAME) ?? []);
 }
 
 export function xyCodeNameFindings(file, text, documented) {
   const findings = [];
   const seen = new Set();
-  for (const found of text.matchAll(KIMI_NAME)) {
+  for (const found of text.matchAll(XY_CODE_NAME)) {
     const name = found[0];
     if (seen.has(name)) continue;
     seen.add(name);
@@ -349,7 +349,7 @@ function applyExceptions(found, entries, checked) {
     const label = `exception ${String(entry.rule)} ${JSON.stringify(entry.pattern)} in ${String(entry.file)}`;
     if (!hasReason(entry)) problems.push(tableFinding(label, 'state why this file needs the pattern in a non-empty reason'));
     if (!EXCEPTABLE_RULES.includes(entry.rule)) {
-      problems.push(tableFinding(label, `rule must be one of ${EXCEPTABLE_RULES.join(', ')}; an undocumented KIMI_* or XY_CODE_* name goes under testSwitches`));
+      problems.push(tableFinding(label, `rule must be one of ${EXCEPTABLE_RULES.join(', ')}; an undocumented XY_CODE_* or XY_CODE_* name goes under testSwitches`));
       continue;
     }
     if (!checked.has(entry.file)) {
@@ -370,7 +370,7 @@ function applyTestSwitches(found, entries, checked) {
     const label = `test switch ${String(entry.name)}`;
     if (!hasReason(entry)) problems.push(tableFinding(label, 'state in a non-empty reason why the switch only changes environment-level side effects'));
     if (typeof entry.name !== 'string' || !/^(?:XY_CODE|KIMI)_[A-Z0-9_]+$/.test(entry.name)) {
-      problems.push(tableFinding(label, 'name must be one XY_CODE_* or KIMI_* variable name'));
+      problems.push(tableFinding(label, 'name must be one XY_CODE_* or XY_CODE_* variable name'));
       continue;
     }
     if (!Array.isArray(entry.files) || entry.files.length === 0) {
@@ -442,7 +442,7 @@ export function main(args) {
   }
   for (const required of [TABLE_FILE, DOCS_FILE]) {
     if (existsSync(join(ROOT, required))) continue;
-    process.stderr.write(`✗ e2e-boundary: ${required} is missing, so the check cannot decide which exceptions and KIMI_* names are allowed. Restore it.\n`);
+    process.stderr.write(`✗ e2e-boundary: ${required} is missing, so the check cannot decide which exceptions and XY_CODE_* names are allowed. Restore it.\n`);
     return 1;
   }
   const table = JSON.parse(readFileSync(join(ROOT, TABLE_FILE), 'utf8'));

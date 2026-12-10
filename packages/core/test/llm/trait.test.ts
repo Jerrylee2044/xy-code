@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { anthropicProtocol, type AnthropicNativeMessage } from '#/llm/builtin/protocol/anthropic/index';
 import { openAIProtocol } from '#/llm/builtin/protocol/openai/index';
 import {
-  KIMI_DEFAULT_BASE_URL,
+  XY_CODE_DEFAULT_BASE_URL,
   xyCodeAnthropicRequester,
 } from '#/llm/builtin/provider/kimi/index';
 import { xyCodeAnthropicFiles, xyCodeFiles } from '#/llm/builtin/provider/kimi/files';
@@ -206,7 +206,7 @@ describe('XYCode media traits', () => {
       'https://api.example.test/v1/files',
       'https://api.example.test/files',
     ]);
-    expect(contentsOf(xyCodeAnthropicRequester).endpoint?.defaultBaseUrl).toBe(KIMI_DEFAULT_BASE_URL);
+    expect(contentsOf(xyCodeAnthropicRequester).endpoint?.defaultBaseUrl).toBe(XY_CODE_DEFAULT_BASE_URL);
   });
 });
 

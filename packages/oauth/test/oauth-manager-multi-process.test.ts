@@ -11,7 +11,7 @@ const OAUTH_ENTRY_URL = new URL('../src/index.ts', import.meta.url).href;
 const WORKER_SCRIPT = `
   import { readFile, writeFile, appendFile, mkdir, stat } from 'node:fs/promises';
   import { join } from 'node:path';
-  const { OAuthManager } = await import(process.env.KIMI_OAUTH_ENTRY);
+  const { OAuthManager } = await import(process.env.XY_CODE_OAUTH_ENTRY);
 
   const shareDir = process.env.XY_CODE_HOME;
   const tokenPath = join(shareDir, 'token.json');
@@ -21,9 +21,9 @@ const WORKER_SCRIPT = `
   await mkdir(lockDir, { recursive: true });
 
   async function waitForFirstLoadBarrier() {
-    if (process.env.KIMI_SYNC_FIRST_LOAD !== '1') return;
+    if (process.env.XY_CODE_SYNC_FIRST_LOAD !== '1') return;
     await appendFile(readyPath, '.');
-    const expected = Number(process.env.KIMI_WORKER_COUNT || '1');
+    const expected = Number(process.env.XY_CODE_WORKER_COUNT || '1');
     const deadline = Date.now() + 10_000;
     while (true) {
       let ready = 0;
@@ -113,7 +113,7 @@ const WORKER_SCRIPT = `
   }
   // Debug trace so the test oracle can diagnose mis-locking.
   if (process.env.DEBUG_OAUTH_WORKER === '1') {
-    process.stderr.write('[worker ' + process.env.KIMI_WORKER_ID + '] done\\n');
+    process.stderr.write('[worker ' + process.env.XY_CODE_WORKER_ID + '] done\\n');
   }
 `;
 
@@ -165,9 +165,9 @@ describe.skipIf(skipOnWindows)('OAuthManager cross-process refresh lock', () => 
       shareDir: dir.path,
       timeoutMs: 30_000,
       env: {
-        KIMI_OAUTH_ENTRY: OAUTH_ENTRY_URL,
-        KIMI_SYNC_FIRST_LOAD: '1',
-        KIMI_WORKER_COUNT: '2',
+        XY_CODE_OAUTH_ENTRY: OAUTH_ENTRY_URL,
+        XY_CODE_SYNC_FIRST_LOAD: '1',
+        XY_CODE_WORKER_COUNT: '2',
       },
     });
 
@@ -199,7 +199,7 @@ describe.skipIf(skipOnWindows)('OAuthManager cross-process refresh lock', () => 
       shareDir: dir.path,
       timeoutMs: 20_000,
       env: {
-        KIMI_OAUTH_ENTRY: OAUTH_ENTRY_URL,
+        XY_CODE_OAUTH_ENTRY: OAUTH_ENTRY_URL,
       },
     });
 
@@ -209,7 +209,7 @@ describe.skipIf(skipOnWindows)('OAuthManager cross-process refresh lock', () => 
 });
 
 describe.skipIf(!skipOnWindows)('OAuthManager cross-process refresh lock (Windows skip)', () => {
-  it('skipped on Windows — covered by KIMI_DISABLE_OAUTH_LOCK=1 env escape hatch', () => {
+  it('skipped on Windows — covered by XY_CODE_DISABLE_OAUTH_LOCK=1 env escape hatch', () => {
     expect(skipOnWindows).toBe(true);
   });
 });

@@ -67,7 +67,7 @@ export async function spawnInlineWorkers(
       env: {
         ...process.env,
         XY_CODE_HOME: opts.shareDir,
-        KIMI_WORKER_ID: String(id),
+        XY_CODE_WORKER_ID: String(id),
         ...opts.env,
       },
       stdio: ['ignore', 'pipe', 'pipe'],

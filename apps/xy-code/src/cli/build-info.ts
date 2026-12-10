@@ -14,7 +14,7 @@ function optionalBuildString(value: unknown): string | undefined {
   return typeof value === 'string' && value.length > 0 ? value : undefined;
 }
 
-export const KIMI_BUILD_INFO: XYCodeBuildInfo = {
+export const XY_CODE_BUILD_INFO: XYCodeBuildInfo = {
   version:
     typeof __XY_CODE_VERSION__ === 'string'
       ? optionalBuildString(__XY_CODE_VERSION__)

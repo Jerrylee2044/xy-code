@@ -208,7 +208,7 @@ describe('InMemorySkillCatalog prompt rendering', () => {
       stubSkill('commit', {
         dir: '/tmp/skills/commit',
         content:
-          'raw=$ARGUMENTS zero=$0 one=$1 second=$ARGUMENTS[1] flag=$flag message=$message dir=${KIMI_SKILL_DIR} session=${KIMI_SESSION_ID}',
+          'raw=$ARGUMENTS zero=$0 one=$1 second=$ARGUMENTS[1] flag=$flag message=$message dir=${XY_CODE_SKILL_DIR} session=${XY_CODE_SESSION_ID}',
         metadata: { arguments: ['flag', 'message'] },
       }),
       '-m "fix login"',
@@ -261,7 +261,7 @@ describe('InMemorySkillCatalog prompt rendering', () => {
     const rendered = new InMemorySkillCatalog().renderSkillPrompt(
       stubSkill('review', {
         dir: '/skills/review',
-        content: 'Use ${KIMI_SKILL_DIR}/references/checklist.md.',
+        content: 'Use ${XY_CODE_SKILL_DIR}/references/checklist.md.',
       }),
       'src/app.ts',
       { sessionId: 'ses_1' },

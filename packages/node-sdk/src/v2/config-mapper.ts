@@ -20,7 +20,7 @@ import type { ConfigDiagnostics, XYCodeConfig } from '#/types';
  * implementation detail with no v2 counterpart). Each entry is both the v1
  * field name and the v2 config domain name.
  */
-const KIMI_CONFIG_DOMAINS = [
+const XY_CODE_CONFIG_DOMAINS = [
   'providers',
   'defaultProvider',
   'defaultModel',
@@ -59,7 +59,7 @@ const KIMI_CONFIG_DOMAINS = [
  */
 export function resolvedConfigToXYCodeConfig(resolved: Record<string, unknown>): XYCodeConfig {
   const config: Record<string, unknown> = {};
-  for (const domain of KIMI_CONFIG_DOMAINS) {
+  for (const domain of XY_CODE_CONFIG_DOMAINS) {
     const value = resolved[domain];
     if (value !== undefined) {
       config[domain] = value;

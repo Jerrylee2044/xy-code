@@ -14,7 +14,7 @@ import { homedir } from 'node:os';
 import { dirname, isAbsolute, join, relative, resolve, win32 as pathWin32 } from 'node:path';
 import { join as joinPosix } from 'pathe';
 
-import { KIMI_BUILD_INFO } from '#/cli/build-info';
+import { XY_CODE_BUILD_INFO } from '#/cli/build-info';
 import {
   NATIVE_ASSET_MANIFEST_VERSION as MANIFEST_VERSION,
   buildManifestKey,
@@ -76,7 +76,7 @@ function loadSeaModule(): NodeSeaModule | null {
 }
 
 function currentTarget(): string {
-  return KIMI_BUILD_INFO.buildTarget ?? `${process.platform}-${process.arch}`;
+  return XY_CODE_BUILD_INFO.buildTarget ?? `${process.platform}-${process.arch}`;
 }
 
 export function nativeAssetManifestKey(target: string = currentTarget()): string {
@@ -276,7 +276,7 @@ export function getNativeAssetCacheRoot(
   options: NativeAssetOptions = {},
 ): string {
   const validated = validateNativeAssetManifest(manifest);
-  const version = sanitizeSegment(options.version ?? KIMI_BUILD_INFO.version ?? 'dev');
+  const version = sanitizeSegment(options.version ?? XY_CODE_BUILD_INFO.version ?? 'dev');
   const manifestHash = sha256(JSON.stringify(manifest));
   return join(
     getNativeCacheBase(options),
@@ -470,7 +470,7 @@ export function cleanupStaleNativeCacheForCurrent(
   if (manifest === null) return null;
 
   const cacheBase = getNativeCacheBase(options);
-  const version = KIMI_BUILD_INFO.version ?? 'dev';
+  const version = XY_CODE_BUILD_INFO.version ?? 'dev';
   const currentRoot = getNativeAssetCacheRoot(manifest, options);
 
   return cleanupStaleNativeCache({

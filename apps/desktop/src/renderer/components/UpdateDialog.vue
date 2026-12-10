@@ -14,8 +14,8 @@ const status = update.status;
 const open = update.dialogOpen;
 
 const currentVersion =
-  typeof __KIMI_CLIENT_VERSION__ === 'string' && __KIMI_CLIENT_VERSION__.trim()
-    ? __KIMI_CLIENT_VERSION__
+  typeof __XY_CODE_CLIENT_VERSION__ === 'string' && __XY_CODE_CLIENT_VERSION__.trim()
+    ? __XY_CODE_CLIENT_VERSION__
     : '';
 
 const trackChannel = computed(

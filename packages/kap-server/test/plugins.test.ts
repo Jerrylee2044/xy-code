@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { IPluginMarketplaceService, IPluginService } from '@xy-code/agent-core-v2';
 import {
   XY_CODE_PROVIDER_NAME,
-  KIMI_REGION_PROFILES,
+  XY_CODE_REGION_PROFILES,
   XYCodeOAuthToolkit,
   OAuthUnauthorizedError,
   resolveXYCodeOAuthRef,
@@ -34,7 +34,7 @@ interface Envelope<T> {
   request_id: string;
 }
 
-const GLOBAL_CATALOG_URL = `${KIMI_REGION_PROFILES.global.baseUrl}/plugins/marketplace`;
+const GLOBAL_CATALOG_URL = `${XY_CODE_REGION_PROFILES.global.baseUrl}/plugins/marketplace`;
 
 function fetchInputUrl(input: Parameters<typeof fetch>[0]): string {
   if (typeof input === 'string') return input;
@@ -1511,7 +1511,7 @@ describe('server-v2 /api/v1 plugins', () => {
     vi.stubEnv('XY_CODE_PLUGIN_MARKETPLACE_URL', undefined);
     vi.stubEnv('XY_CODE_BASE_URL', undefined);
     vi.stubEnv('XY_CODE_OAUTH_HOST', undefined);
-    vi.stubEnv('KIMI_OAUTH_HOST', undefined);
+    vi.stubEnv('XY_CODE_OAUTH_HOST', undefined);
     vi.stubEnv('XY_CODE_REGION_MARKER', 'on');
     const tokenProvider = vi.spyOn(XYCodeOAuthToolkit.prototype, 'tokenProvider').mockReturnValue({
       getAccessToken: async () => 'managed-token',
@@ -1543,7 +1543,7 @@ describe('server-v2 /api/v1 plugins', () => {
     expect(catalogRequests().map((request) => request.authorization)).toEqual(['Bearer managed-token']);
     expect(tokenProvider).toHaveBeenCalledWith(
       XY_CODE_PROVIDER_NAME,
-      resolveXYCodeOAuthRef({ baseUrl: KIMI_REGION_PROFILES.global.baseUrl }),
+      resolveXYCodeOAuthRef({ baseUrl: XY_CODE_REGION_PROFILES.global.baseUrl }),
     );
   });
 
@@ -1578,7 +1578,7 @@ describe('server-v2 /api/v1 plugins', () => {
     vi.stubEnv('XY_CODE_PLUGIN_MARKETPLACE_URL', undefined);
     vi.stubEnv('XY_CODE_BASE_URL', undefined);
     vi.stubEnv('XY_CODE_OAUTH_HOST', undefined);
-    vi.stubEnv('KIMI_OAUTH_HOST', undefined);
+    vi.stubEnv('XY_CODE_OAUTH_HOST', undefined);
     vi.stubEnv('XY_CODE_REGION_MARKER', 'on');
     const tokenProvider = vi.spyOn(XYCodeOAuthToolkit.prototype, 'tokenProvider').mockReturnValue({
       getAccessToken: async () => 'managed-token',

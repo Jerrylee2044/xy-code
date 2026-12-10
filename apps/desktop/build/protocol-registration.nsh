@@ -1,21 +1,21 @@
-!ifndef KIMI_PROTOCOL_REGISTRY_KEY
-  !define KIMI_PROTOCOL_REGISTRY_KEY "Software\Classes\xy-code"
+!ifndef XY_CODE_PROTOCOL_REGISTRY_KEY
+  !define XY_CODE_PROTOCOL_REGISTRY_KEY "Software\Classes\xy-code"
 !endif
-!ifndef KIMI_PROTOCOL_DESCRIPTION
-  !define KIMI_PROTOCOL_DESCRIPTION "URL:XY Code Protocol"
+!ifndef XY_CODE_PROTOCOL_DESCRIPTION
+  !define XY_CODE_PROTOCOL_DESCRIPTION "URL:XY Code Protocol"
 !endif
 
 !macro registerXYCodeProtocol ROOT
-  WriteRegStr ${ROOT} "${KIMI_PROTOCOL_REGISTRY_KEY}" "" "${KIMI_PROTOCOL_DESCRIPTION}"
-  WriteRegStr ${ROOT} "${KIMI_PROTOCOL_REGISTRY_KEY}" "URL Protocol" ""
-  WriteRegStr ${ROOT} "${KIMI_PROTOCOL_REGISTRY_KEY}\DefaultIcon" "" '"$INSTDIR\${APP_EXECUTABLE_FILENAME}",0'
-  WriteRegStr ${ROOT} "${KIMI_PROTOCOL_REGISTRY_KEY}\shell\open\command" "" '"$INSTDIR\${APP_EXECUTABLE_FILENAME}" "%1"'
+  WriteRegStr ${ROOT} "${XY_CODE_PROTOCOL_REGISTRY_KEY}" "" "${XY_CODE_PROTOCOL_DESCRIPTION}"
+  WriteRegStr ${ROOT} "${XY_CODE_PROTOCOL_REGISTRY_KEY}" "URL Protocol" ""
+  WriteRegStr ${ROOT} "${XY_CODE_PROTOCOL_REGISTRY_KEY}\DefaultIcon" "" '"$INSTDIR\${APP_EXECUTABLE_FILENAME}",0'
+  WriteRegStr ${ROOT} "${XY_CODE_PROTOCOL_REGISTRY_KEY}\shell\open\command" "" '"$INSTDIR\${APP_EXECUTABLE_FILENAME}" "%1"'
 !macroend
 
 !macro unregisterXYCodeProtocol ROOT
-  ReadRegStr $R0 ${ROOT} "${KIMI_PROTOCOL_REGISTRY_KEY}\shell\open\command" ""
+  ReadRegStr $R0 ${ROOT} "${XY_CODE_PROTOCOL_REGISTRY_KEY}\shell\open\command" ""
   ${If} $R0 == '"$INSTDIR\${APP_EXECUTABLE_FILENAME}" "%1"'
-    DeleteRegKey ${ROOT} "${KIMI_PROTOCOL_REGISTRY_KEY}"
+    DeleteRegKey ${ROOT} "${XY_CODE_PROTOCOL_REGISTRY_KEY}"
   ${EndIf}
 !macroend
 

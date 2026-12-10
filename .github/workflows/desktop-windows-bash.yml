@@ -88,7 +88,7 @@ jobs:
                 }
               }
             }
-            Remove-Item Env:KIMI_SHELL_PATH -ErrorAction SilentlyContinue
+            Remove-Item Env:XY_CODE_SHELL_PATH -ErrorAction SilentlyContinue
             $env:TMP = $env:TEMP = Join-Path ([Environment]::GetFolderPath('UserProfile')) 'AppData\Local\Temp'
             if (Get-Command git.exe -ErrorAction SilentlyContinue) { throw 'Expected a PATH without git.exe' }
             pnpm --filter @xy-code/e2e exec playwright test --project=desktop scenarios/shell/read-workspace-and-home.spec.ts

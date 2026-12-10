@@ -18,7 +18,7 @@ const EXCLUDED_PREFIXES = [
 ];
 const DESKTOP_APP_FIXTURE_IMPORT = /import\s*\{([^}]*)\}\s*from\s*['"][^'"]*fixtures\/app['"]/g;
 const DESKTOP_STUB_DSL_IMPORT = /from\s*['"][^'"]*fixtures\/model['"]/g;
-const KIMI_SERVICE_PROTOCOL = /chat_title|\/coding\/v1\/(?:tools|feedback)\b|upload_url|upload_complete|(?<!\/api\/v1)\/(?:client|resource)_configs\b|XY_CODE_BASE_URL['"]?\s*[:,=]\s*`https?:\/\/(?:127\.0\.0\.1|localhost|\[::1\]):\$\{/g;
+const XY_CODE_SERVICE_PROTOCOL = /chat_title|\/coding\/v1\/(?:tools|feedback)\b|upload_url|upload_complete|(?<!\/api\/v1)\/(?:client|resource)_configs\b|XY_CODE_BASE_URL['"]?\s*[:,=]\s*`https?:\/\/(?:127\.0\.0\.1|localhost|\[::1\]):\$\{/g;
 const REMOTE_CONTROL_RELAY_PROTOCOL = /register_(?:ack|nak)|\/v1\/remote\/(?:create|http)\b|\bbody_base64\b|set-cookie['"]?\s*:\s*['"`]rc_session=/gi;
 const MCP_SERVER_CONSTRUCTION = /\bnew (?:McpServer|StdioServerTransport|StreamableHTTPServerTransport|SSEServerTransport)\(/g;
 const PLUGIN_MARKETPLACE_REPLY = /(?:new Response\(\s*JSON\.stringify\(|Response\.json\(|\.end\(\s*JSON\.stringify\()\s*(?:\{\s*plugins\b|(?:catalog|marketplace)\w*\b)/g;
@@ -33,7 +33,7 @@ export const ENGINE_HARNESS_IMPORTERS = new Map([
   ],
 ]);
 
-export const KIMI_CLIENT_PROTOCOL_TESTS = new Map([
+export const XY_CODE_CLIENT_PROTOCOL_TESTS = new Map([
   ['packages/oauth/test/', 'the managed title and feedback clients test their own wire format'],
   ['packages/product/test/client-configs.test.ts', 'ClientConfigClient tests its own request, envelope, cache and region handling'],
   ['packages/product/test/survey-popup-config.test.ts', 'the survey popup config tests how its client parses the client_configs envelope'],
@@ -78,9 +78,9 @@ export const LEGACY_DOUBLES = [
   },
   {
     id: 'kimi-service-stub',
-    instead: `script session titles, feedback and client or resource configs with the testkit fake XYCode services (@xy-code/testkit/services): createXYCodeServices() answers through its fetch, startXYCodeServices() over HTTP, and verify() checks every request. Only the clients' own protocol tests listed in KIMI_CLIENT_PROTOCOL_TESTS write the wire format by hand`,
-    applies: (file) => !isListed(KIMI_CLIENT_PROTOCOL_TESTS, file),
-    count: (text) => occurrences(text, KIMI_SERVICE_PROTOCOL),
+    instead: `script session titles, feedback and client or resource configs with the testkit fake XYCode services (@xy-code/testkit/services): createXYCodeServices() answers through its fetch, startXYCodeServices() over HTTP, and verify() checks every request. Only the clients' own protocol tests listed in XY_CODE_CLIENT_PROTOCOL_TESTS write the wire format by hand`,
+    applies: (file) => !isListed(XY_CODE_CLIENT_PROTOCOL_TESTS, file),
+    count: (text) => occurrences(text, XY_CODE_SERVICE_PROTOCOL),
   },
   {
     id: 'remote-control-relay-stub',

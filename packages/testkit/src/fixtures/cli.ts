@@ -7,14 +7,14 @@ import type { FetchStub } from '#/fixtures/network';
 import type { NodeCommand } from '#/fixtures/process';
 import { repoPath } from '#/fixtures/repo';
 
-export const KIMI_SERVICE_URL = 'http://xy-code-services.example.test';
+export const XY_CODE_SERVICE_URL = 'http://xy-code-services.example.test';
 
 export const CLI_BUILD_ENV = 'TESTKIT_CLI_BUILD';
 
 export type XYCodeCliBuild = 'source' | 'dist';
 
 export function xyCodeServiceStubs(): FetchStub[] {
-  return ['client_configs', 'resource_configs'].map((name) => ({ method: 'POST', url: `${KIMI_SERVICE_URL}/${name}`, status: 404 }));
+  return ['client_configs', 'resource_configs'].map((name) => ({ method: 'POST', url: `${XY_CODE_SERVICE_URL}/${name}`, status: 404 }));
 }
 
 export function xyCodeCliBuild(value: string | undefined = process.env[CLI_BUILD_ENV]): XYCodeCliBuild {
@@ -40,7 +40,7 @@ export function xyCodeCliEnv(home: TestHome, set: Readonly<Record<string, string
     set: {
       ...osHomeEnv(home.home),
       XY_CODE_HOME: home.dataDir,
-      XY_CODE_BASE_URL: KIMI_SERVICE_URL,
+      XY_CODE_BASE_URL: XY_CODE_SERVICE_URL,
       XY_CODE_NO_AUTO_UPDATE: '1',
       XY_CODE_TRUST_WORKSPACE: '1',
       ...set,

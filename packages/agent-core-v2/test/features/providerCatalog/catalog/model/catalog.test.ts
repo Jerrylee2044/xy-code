@@ -295,7 +295,7 @@ describe('Model assembly (pure data)', () => {
   it('resolves provider env-bag credentials and endpoints through the registry', async () => {
     const { host, catalog } = createHost({
       providers: {
-        kimi: { type: 'kimi', env: { KIMI_API_KEY: 'env-token', KIMI_BASE_URL: 'https://kimi-env.example.test/v1' } },
+        kimi: { type: 'kimi', env: { XY_CODE_API_KEY: 'env-token', XY_CODE_BASE_URL: 'https://kimi-env.example.test/v1' } },
         openai: { type: 'openai', env: { OPENAI_API_KEY: 'sk-openai' } },
       },
       models: {
@@ -502,17 +502,17 @@ describe('Model assembly (pure data)', () => {
   });
 
   it('resolves api_key_env credentials from process.env on every request', async () => {
-    vi.stubEnv('KIMI_TEST_ACME_ENV_KEY', 'sk-first');
+    vi.stubEnv('XY_CODE_TEST_ACME_ENV_KEY', 'sk-first');
     const { host, catalog } = createHost({
       providers: {
-        acme: { type: 'openai', apiKeyEnv: 'KIMI_TEST_ACME_ENV_KEY', baseUrl: 'https://acme.example.test/v1' },
+        acme: { type: 'openai', apiKeyEnv: 'XY_CODE_TEST_ACME_ENV_KEY', baseUrl: 'https://acme.example.test/v1' },
       },
       models: { m: { provider: 'acme', protocol: 'openai', model: 'acme-1', maxContextSize: 1000 } },
     });
     try {
       const model = catalog.get('m');
       expect(await model.endpoint.credentials?.resolve()).toEqual({ apiKey: 'sk-first' });
-      vi.stubEnv('KIMI_TEST_ACME_ENV_KEY', 'sk-rotated');
+      vi.stubEnv('XY_CODE_TEST_ACME_ENV_KEY', 'sk-rotated');
       expect(await model.endpoint.credentials?.resolve()).toEqual({ apiKey: 'sk-rotated' });
     } finally {
       host.dispose();
@@ -522,7 +522,7 @@ describe('Model assembly (pure data)', () => {
   it('fails credential resolution with config.invalid when the declared api_key_env variable is unset or empty', () => {
     const { host, catalog } = createHost({
       providers: {
-        acme: { type: 'openai', apiKeyEnv: 'KIMI_TEST_ACME_ENV_KEY', baseUrl: 'https://acme.example.test/v1' },
+        acme: { type: 'openai', apiKeyEnv: 'XY_CODE_TEST_ACME_ENV_KEY', baseUrl: 'https://acme.example.test/v1' },
       },
       models: { m: { provider: 'acme', protocol: 'openai', model: 'acme-1', maxContextSize: 1000 } },
     });
@@ -531,8 +531,8 @@ describe('Model assembly (pure data)', () => {
       expect(() => model.endpoint.credentials?.resolve()).toThrowError(
         expect.objectContaining({ code: ConfigErrors.codes.CONFIG_INVALID }),
       );
-      expect(() => model.endpoint.credentials?.resolve()).toThrowError(/acme[\s\S]*KIMI_TEST_ACME_ENV_KEY/);
-      vi.stubEnv('KIMI_TEST_ACME_ENV_KEY', '   ');
+      expect(() => model.endpoint.credentials?.resolve()).toThrowError(/acme[\s\S]*XY_CODE_TEST_ACME_ENV_KEY/);
+      vi.stubEnv('XY_CODE_TEST_ACME_ENV_KEY', '   ');
       expect(() => model.endpoint.credentials?.resolve()).toThrowError(
         expect.objectContaining({ code: ConfigErrors.codes.CONFIG_INVALID }),
       );
@@ -1116,7 +1116,7 @@ describe('ProviderCatalogService enumeration', () => {
   it('detects env-bag credentials through the vendor endpoint declarations', async () => {
     const { host, catalog } = createHost({
       providers: {
-        kimi: { type: 'kimi', env: { KIMI_API_KEY: 'kimi-env-key' } },
+        kimi: { type: 'kimi', env: { XY_CODE_API_KEY: 'kimi-env-key' } },
         claude: { type: 'anthropic', env: { ANTHROPIC_API_KEY: 'anthropic-env-key' } },
         empty: { type: 'openai' },
       },

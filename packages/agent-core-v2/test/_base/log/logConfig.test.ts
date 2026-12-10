@@ -29,11 +29,11 @@ describe('resolveLoggingConfig', () => {
     const cfg = resolveLoggingConfig({
       homeDir: '/h',
       env: {
-        KIMI_LOG_LEVEL: 'debug',
-        KIMI_LOG_GLOBAL_MAX_BYTES: '1024',
-        KIMI_LOG_GLOBAL_FILES: '7',
-        KIMI_LOG_SESSION_MAX_BYTES: '2048',
-        KIMI_LOG_SESSION_FILES: '4',
+        XY_CODE_LOG_LEVEL: 'debug',
+        XY_CODE_LOG_GLOBAL_MAX_BYTES: '1024',
+        XY_CODE_LOG_GLOBAL_FILES: '7',
+        XY_CODE_LOG_SESSION_MAX_BYTES: '2048',
+        XY_CODE_LOG_SESSION_FILES: '4',
       },
     });
     expect(cfg.level).toBe('debug');
@@ -47,9 +47,9 @@ describe('resolveLoggingConfig', () => {
     const cfg = resolveLoggingConfig({
       homeDir: '/h',
       env: {
-        KIMI_LOG_LEVEL: 'verbose',
-        KIMI_LOG_GLOBAL_MAX_BYTES: '-5',
-        KIMI_LOG_GLOBAL_FILES: 'abc',
+        XY_CODE_LOG_LEVEL: 'verbose',
+        XY_CODE_LOG_GLOBAL_MAX_BYTES: '-5',
+        XY_CODE_LOG_GLOBAL_FILES: 'abc',
       },
     });
     expect(cfg.level).toBe(DEFAULT_LOG_LEVEL);
@@ -75,7 +75,7 @@ describe('path resolution', () => {
 
 describe('logSeed', () => {
   it('seeds ILogOptions into a App scope', () => {
-    const cfg = resolveLoggingConfig({ homeDir: '/h', env: { KIMI_LOG_LEVEL: 'warn' } });
+    const cfg = resolveLoggingConfig({ homeDir: '/h', env: { XY_CODE_LOG_LEVEL: 'warn' } });
     const host = createScopedTestHost(logSeed(cfg));
     const opts = host.app.accessor.get(ILogOptions);
     expect(opts.level).toBe('warn');

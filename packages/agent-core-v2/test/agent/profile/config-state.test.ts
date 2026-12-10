@@ -604,7 +604,7 @@ describe('ConfigState thinking clamp for always-thinking models', () => {
   });
 });
 
-describe('ConfigState.provider applies global KIMI_MODEL_* request config', () => {
+describe('ConfigState.provider applies global XY_CODE_MODEL_* request config', () => {
   let ctx: TestAgentContext | undefined;
   let profile: IAgentLoopService;
   let requester: IAgentLoopService;
@@ -651,8 +651,8 @@ describe('ConfigState.provider applies global KIMI_MODEL_* request config', () =
     requester = ctx.get(IAgentLoopService);
   }
 
-  it('injects KIMI_MODEL_TEMPERATURE into the per-turn sampling intent (the compaction request also uses)', async () => {
-    vi.stubEnv('KIMI_MODEL_TEMPERATURE', '0.3');
+  it('injects XY_CODE_MODEL_TEMPERATURE into the per-turn sampling intent (the compaction request also uses)', async () => {
+    vi.stubEnv('XY_CODE_MODEL_TEMPERATURE', '0.3');
     createAgentWithEnv();
 
     profile.update({ modelAlias: 'xy-code' });
@@ -663,8 +663,8 @@ describe('ConfigState.provider applies global KIMI_MODEL_* request config', () =
     expect(model().requests()[0]!.body).toMatchObject({ temperature: 0.3 });
   });
 
-  it('injects KIMI_MODEL_THINKING_KEEP into the per-turn thinking intent when thinking is on (so compaction keeps it)', async () => {
-    vi.stubEnv('KIMI_MODEL_THINKING_KEEP', 'all');
+  it('injects XY_CODE_MODEL_THINKING_KEEP into the per-turn thinking intent when thinking is on (so compaction keeps it)', async () => {
+    vi.stubEnv('XY_CODE_MODEL_THINKING_KEEP', 'all');
     createAgentWithEnv();
 
     profile.update({ modelAlias: 'xy-code', thinkingLevel: 'high' });
@@ -676,7 +676,7 @@ describe('ConfigState.provider applies global KIMI_MODEL_* request config', () =
   });
 
   it('does NOT inject thinking.keep into the per-turn intent when thinking is off', async () => {
-    vi.stubEnv('KIMI_MODEL_THINKING_KEEP', 'all');
+    vi.stubEnv('XY_CODE_MODEL_THINKING_KEEP', 'all');
     createAgentWithEnv();
 
     profile.update({ modelAlias: 'xy-code', thinkingLevel: 'off' });
@@ -688,7 +688,7 @@ describe('ConfigState.provider applies global KIMI_MODEL_* request config', () =
   });
 
   it('injects forced effort through the Anthropic protocol for a XYCode provider', async () => {
-    vi.stubEnv('KIMI_MODEL_THINKING_EFFORT', 'max');
+    vi.stubEnv('XY_CODE_MODEL_THINKING_EFFORT', 'max');
     createAgentWithEnv();
 
     profile.update({ modelAlias: 'xy-code-anthropic', thinkingLevel: 'high' });

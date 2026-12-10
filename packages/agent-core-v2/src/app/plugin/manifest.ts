@@ -15,8 +15,8 @@ import {
   type PluginManifestKind,
 } from './types';
 
-export const KIMI_PLUGIN_ROOT_PATH = 'xy-code.plugin.json';
-export const KIMI_PLUGIN_DIR_PATH = '.kimi-plugin/plugin.json';
+export const XY_CODE_PLUGIN_ROOT_PATH = 'xy-code.plugin.json';
+export const XY_CODE_PLUGIN_DIR_PATH = '.kimi-plugin/plugin.json';
 
 export const PLUGIN_SYSTEM_PROMPT_MAX_BYTES = 32 * 1024;
 
@@ -66,8 +66,8 @@ export interface ParsedManifestResult {
 }
 
 export async function parseManifest(pluginRoot: string): Promise<ParsedManifestResult> {
-  const rootJsonPath = path.join(pluginRoot, KIMI_PLUGIN_ROOT_PATH);
-  const dirJsonPath = path.join(pluginRoot, KIMI_PLUGIN_DIR_PATH);
+  const rootJsonPath = path.join(pluginRoot, XY_CODE_PLUGIN_ROOT_PATH);
+  const dirJsonPath = path.join(pluginRoot, XY_CODE_PLUGIN_DIR_PATH);
   const rootJsonExists = await isFile(rootJsonPath);
   const dirJsonExists = await isFile(dirJsonPath);
 
@@ -76,7 +76,7 @@ export async function parseManifest(pluginRoot: string): Promise<ParsedManifestR
       diagnostics: [
         {
           severity: 'error',
-          message: `No manifest at ${KIMI_PLUGIN_ROOT_PATH} or ${KIMI_PLUGIN_DIR_PATH}`,
+          message: `No manifest at ${XY_CODE_PLUGIN_ROOT_PATH} or ${XY_CODE_PLUGIN_DIR_PATH}`,
         },
       ],
     };

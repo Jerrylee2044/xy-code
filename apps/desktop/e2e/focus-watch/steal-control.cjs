@@ -1,7 +1,7 @@
 const quiet = process.argv.includes('--quiet');
 const inactive = process.argv.includes('--inactive');
 if (quiet) {
-  process.env.KIMI_DESKTOP_E2E = 'quiet';
+  process.env.XY_CODE_DESKTOP_E2E = 'quiet';
   require('../fixtures/main-shim.cjs');
 }
 const { app, BrowserWindow } = require('electron');

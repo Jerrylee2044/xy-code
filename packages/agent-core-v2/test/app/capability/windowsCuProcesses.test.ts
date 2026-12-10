@@ -37,8 +37,8 @@ it.skipIf(process.platform !== 'win32')('releases a locked plugin directory with
     const unrelated = await start(unrelatedExecutable, 'agent', other);
     const env = {
       ...process.env,
-      KIMI_CU_WINDOWS_EXE: executable,
-      KIMI_CU_WINDOWS_HOME: root,
+      XY_CODE_CU_WINDOWS_EXE: executable,
+      XY_CODE_CU_WINDOWS_HOME: root,
       LOCALAPPDATA: root,
       ProgramFiles: root,
     };

@@ -6,7 +6,7 @@ import { xyCodeRendererViteConfig } from '@xy-code/vite-preset';
 const root = fileURLToPath(new URL('./src/renderer', import.meta.url));
 const outDir = fileURLToPath(new URL('./web-dist', import.meta.url));
 const webPort = Number(process.env.WEB_PORT) || 5175;
-const serverTarget = process.env.KIMI_SERVER_URL || 'http://127.0.0.1:58627';
+const serverTarget = process.env.XY_CODE_SERVER_URL || 'http://127.0.0.1:58627';
 
 const iconsDir = fileURLToPath(
   new URL('./src/icons/kimi', import.meta.resolve('@xy-code/app-ui/package.json')),
@@ -16,7 +16,7 @@ function rcDevicesStubPlugin(): Plugin {
   return {
     name: 'kimi-rc-devices-stub',
     configureServer(server) {
-      if (process.env.KIMI_RC_DEVICES_STUB !== '1') return;
+      if (process.env.XY_CODE_RC_DEVICES_STUB !== '1') return;
       server.middlewares.use('/v1/remote/devices', (_req, res) => {
         res.setHeader('Content-Type', 'application/json');
         res.end(
@@ -68,8 +68,8 @@ const preset = xyCodeRendererViteConfig({
   root,
   iconsDir,
   defines: {
-    __KIMI_DEV_PROXY_TARGET__: JSON.stringify(serverTarget),
-    __KIMI_CLIENT_VERSION__: JSON.stringify(readCliVersion()),
+    __XY_CODE_DEV_PROXY_TARGET__: JSON.stringify(serverTarget),
+    __XY_CODE_CLIENT_VERSION__: JSON.stringify(readCliVersion()),
     __XY_CODE_DESKTOP__: JSON.stringify(false),
   },
 });

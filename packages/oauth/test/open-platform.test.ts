@@ -511,13 +511,13 @@ describe('applyOpenPlatformConfig', () => {
       models,
       selectedModel: models[0]!,
       thinking: false,
-      credential: { apiKeyEnv: 'KIMI_TEST_OPEN_PLATFORM_KEY' },
+      credential: { apiKeyEnv: 'XY_CODE_TEST_OPEN_PLATFORM_KEY' },
     });
 
     expect(config.providers['moonshot-cn']).toEqual({
       type: 'kimi',
       baseUrl: 'https://api.moonshot.cn/v1',
-      apiKeyEnv: 'KIMI_TEST_OPEN_PLATFORM_KEY',
+      apiKeyEnv: 'XY_CODE_TEST_OPEN_PLATFORM_KEY',
       customHeaders: { 'X-Team': 'infra' },
     });
   });

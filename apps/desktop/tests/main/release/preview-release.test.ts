@@ -95,8 +95,8 @@ describe('Preview distribution', () => {
     ['canary', true, false, 'com.kimi.code.desktop.canary', 'XY Code Canary'],
     ['preview', false, true, 'com.kimi.code.desktop.preview', 'XY Code Preview'],
   ] as const)('packages %s with a distinct identity and the intended update/deep-link settings', (_, canary, preview, appId, productName) => {
-    vi.stubEnv('KIMI_DESKTOP_CANARY', String(canary));
-    vi.stubEnv('KIMI_DESKTOP_PREVIEW', String(preview));
+    vi.stubEnv('XY_CODE_DESKTOP_CANARY', String(canary));
+    vi.stubEnv('XY_CODE_DESKTOP_PREVIEW', String(preview));
     const config = require(configPath);
     expect(config.appId).toBe(appId);
     expect(config.productName).toBe(productName);
@@ -128,8 +128,8 @@ describe('Preview distribution', () => {
   });
 
   it('does not embed the stable Tahoe icon catalog in Preview packages', async () => {
-    vi.stubEnv('KIMI_DESKTOP_CANARY', 'false');
-    vi.stubEnv('KIMI_DESKTOP_PREVIEW', 'true');
+    vi.stubEnv('XY_CODE_DESKTOP_CANARY', 'false');
+    vi.stubEnv('XY_CODE_DESKTOP_PREVIEW', 'true');
     const config = require(configPath);
     const exists = vi.spyOn(fs, 'existsSync').mockReturnValue(false);
     await config.afterPack({ electronPlatformName: 'darwin' });
@@ -172,8 +172,8 @@ describe('Preview distribution', () => {
   });
 
   it('rejects conflicting build identities', () => {
-    vi.stubEnv('KIMI_DESKTOP_CANARY', 'true');
-    vi.stubEnv('KIMI_DESKTOP_PREVIEW', 'true');
+    vi.stubEnv('XY_CODE_DESKTOP_CANARY', 'true');
+    vi.stubEnv('XY_CODE_DESKTOP_PREVIEW', 'true');
     expect(() => require(configPath)).toThrow('mutually exclusive');
   });
 });

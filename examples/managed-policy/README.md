@@ -29,7 +29,7 @@ managed-policy/
 
 - A XY Code build that includes organization-managed policy support.
 - A logged-in XY Code account providing the `xy-code/kimi-for-coding` model alias.
-  - If you test with a custom provider or `KIMI_MODEL_*` instead, edit `config.toml` (`default_model`) and `policy.toml` (`[models] allowed_providers` / `allowed_models`) to match your alias and provider type.
+  - If you test with a custom provider or `XY_CODE_MODEL_*` instead, edit `config.toml` (`default_model`) and `policy.toml` (`[models] allowed_providers` / `allowed_models`) to match your alias and provider type.
 - Administrator (`sudo` / Administrator) privileges: managed files are only trusted when owned by the OS administrator and not writable by regular users.
 
 ## Install

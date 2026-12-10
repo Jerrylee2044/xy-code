@@ -147,10 +147,10 @@ if (isDirectRun) {
     outDir: cli.outDir,
     desktopRoot: cli.desktopRoot,
     nativeArtifactsDir: cli.nativeArtifactsDir,
-    pr: cli.pr ?? Number(process.env.KIMI_PR_NUMBER),
-    commitSha: cli.commitSha ?? process.env.KIMI_PR_HEAD_SHA,
-    branch: cli.branch ?? process.env.KIMI_PR_HEAD_REF,
-    title: cli.title ?? process.env.KIMI_PR_TITLE,
-    headRepo: cli.headRepo ?? process.env.KIMI_PR_HEAD_REPO,
+    pr: cli.pr ?? Number(process.env.XY_CODE_PR_NUMBER),
+    commitSha: cli.commitSha ?? process.env.XY_CODE_PR_HEAD_SHA,
+    branch: cli.branch ?? process.env.XY_CODE_PR_HEAD_REF,
+    title: cli.title ?? process.env.XY_CODE_PR_TITLE,
+    headRepo: cli.headRepo ?? process.env.XY_CODE_PR_HEAD_REPO,
   });
 }

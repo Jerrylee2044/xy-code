@@ -25,7 +25,7 @@ import {
 } from '#/constant/app';
 
 export function getDataDir(): string {
-  const envDir = process.env[XY_CODE_HOME_ENV] ?? process.env['KIMI_CODE_HOME'];
+  const envDir = process.env[XY_CODE_HOME_ENV] ?? process.env['XY_CODE_CODE_HOME'];
   if (envDir) {
     return envDir;
   }

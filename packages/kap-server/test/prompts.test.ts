@@ -117,7 +117,7 @@ const PROMPT_TOML_OTHER_DEFAULT = [
   '',
 ].join('\n');
 
-const PROMPT_TOML_KIMI_VISION = [
+const PROMPT_TOML_XY_CODE_VISION = [
   PROMPT_TOML,
   '[providers.vision]',
   'type = "kimi"',
@@ -131,7 +131,7 @@ const PROMPT_TOML_KIMI_VISION = [
   '',
 ].join('\n');
 
-const PROMPT_TOML_KIMI_VISION_DEFAULT = PROMPT_TOML_KIMI_VISION.replace(
+const PROMPT_TOML_XY_CODE_VISION_DEFAULT = PROMPT_TOML_XY_CODE_VISION.replace(
   'default_model = "stub"',
   'default_model = "kimi-vision"',
 );
@@ -1432,7 +1432,7 @@ describe('server-v2 /api/v1 prompts', () => {
   }
 
   it('keeps an inline image whose format the session model provider accepts', async () => {
-    await writeConfigToml(home as string, PROMPT_TOML_KIMI_VISION);
+    await writeConfigToml(home as string, PROMPT_TOML_XY_CODE_VISION);
     await (server as RunningServer).core.accessor.get(IConfigService).reload();
     const id = await createSession(home as string);
     await createMainAgent(id);
@@ -1458,7 +1458,7 @@ describe('server-v2 /api/v1 prompts', () => {
   });
 
   it('gates media against the model selected by the same prompt request', async () => {
-    await writeConfigToml(home as string, PROMPT_TOML_KIMI_VISION);
+    await writeConfigToml(home as string, PROMPT_TOML_XY_CODE_VISION);
     await (server as RunningServer).core.accessor.get(IConfigService).reload();
     const id = await createSession(home as string);
     await createMainAgent(id);
@@ -1485,7 +1485,7 @@ describe('server-v2 /api/v1 prompts', () => {
   });
 
   it('gates a first-prompt image against the configured default model before any model binds', async () => {
-    await writeConfigToml(home as string, PROMPT_TOML_KIMI_VISION_DEFAULT);
+    await writeConfigToml(home as string, PROMPT_TOML_XY_CODE_VISION_DEFAULT);
     await (server as RunningServer).core.accessor.get(IConfigService).reload();
     const id = await createSession(home as string);
     await createMainAgent(id);
@@ -1510,7 +1510,7 @@ describe('server-v2 /api/v1 prompts', () => {
   });
 
   it('gates media against the default model bound when the session was created', async () => {
-    await writeConfigToml(home as string, PROMPT_TOML_KIMI_VISION_DEFAULT);
+    await writeConfigToml(home as string, PROMPT_TOML_XY_CODE_VISION_DEFAULT);
     await (server as RunningServer).core.accessor.get(IConfigService).reload();
     const id = await createSession(home as string);
 

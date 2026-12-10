@@ -76,7 +76,7 @@ oauth = { storage = "file", key = "${ref.key}", oauth_host = "${oauthHost}" }
   });
   vi.stubEnv('XY_CODE_BASE_URL', undefined);
   vi.stubEnv('XY_CODE_FEEDBACK_BASE_URL', undefined);
-  vi.stubEnv('KIMI_OAUTH_HOST', undefined);
+  vi.stubEnv('XY_CODE_OAUTH_HOST', undefined);
   const server = await startServer({ hostIdentity: TEST_HOST_IDENTITY, host: '127.0.0.1', port: 0, homeDir: home, logLevel: 'silent', skipInstanceRegistry: true });
   onTestFinished(() => server.close());
   const result = await server.app.inject({

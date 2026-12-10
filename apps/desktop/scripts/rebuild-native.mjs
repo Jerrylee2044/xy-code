@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-if (process.env.KIMI_SKIP_DESKTOP_PTY_REBUILD === '1') {
+if (process.env.XY_CODE_SKIP_DESKTOP_PTY_REBUILD === '1') {
   console.log('[rebuild-native] Skipping Electron node-pty rebuild for the standalone CLI');
   process.exit(0);
 }

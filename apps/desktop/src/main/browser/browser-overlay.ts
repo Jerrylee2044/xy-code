@@ -81,7 +81,7 @@ function liveEntry(): BrowserOverlayEntry | null {
 }
 
 function overlayUrl(): string {
-  const devBase = app.isPackaged ? undefined : rendererDevBase(process.env['KIMI_RENDERER_DEV_URL']);
+  const devBase = app.isPackaged ? undefined : rendererDevBase(process.env['XY_CODE_RENDERER_DEV_URL']);
   return devBase === undefined
     ? 'app://renderer/browser-overlay.html'
     : new URL('browser-overlay.html', devBase).toString();

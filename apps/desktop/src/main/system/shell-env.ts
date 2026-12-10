@@ -28,30 +28,30 @@ const DENY_EXACT = new Set([
 ]);
 const DENY_PREFIX = [/^ZSH_/, /^ITERM_/, /^BASH_FUNC_/, /^__CF/, /^DYLD_/, /^LD_/];
 
-const DENY_KIMI_EXACT = new Set([
+const DENY_XY_CODE_EXACT = new Set([
   'XY_CODE_PASSWORD',
   'XY_CODE_CUSTOM_HEADERS',
-  'KIMI_BASE_URL',
-  'KIMI_WEB_SEARCH_BASE_URL',
-  'KIMI_WEB_FETCH_BASE_URL',
+  'XY_CODE_BASE_URL',
+  'XY_CODE_WEB_SEARCH_BASE_URL',
+  'XY_CODE_WEB_FETCH_BASE_URL',
   'XY_CODE_CORS_ORIGINS',
   'XY_CODE_ALLOWED_HOSTS',
   'XY_CODE_DISABLE_HOST_CHECK',
-  'KIMI_DISABLE_OAUTH_LOCK',
-  'KIMI_SERVER_URL',
-  'KIMI_RENDERER_DEV_URL',
-  'KIMI_DESKTOP_DEV_SUPERVISOR',
-  'KIMI_DESKTOP_NO_SHELL_ENV',
-  'KIMI_DESKTOP_ORIGINAL_ENV',
-  'KIMI_PLUGIN_ROOT',
-  'KIMI_WSL_CLIPBOARD_IMAGE_PATH',
+  'XY_CODE_DISABLE_OAUTH_LOCK',
+  'XY_CODE_SERVER_URL',
+  'XY_CODE_RENDERER_DEV_URL',
+  'XY_CODE_DESKTOP_DEV_SUPERVISOR',
+  'XY_CODE_DESKTOP_NO_SHELL_ENV',
+  'XY_CODE_DESKTOP_ORIGINAL_ENV',
+  'XY_CODE_PLUGIN_ROOT',
+  'XY_CODE_WSL_CLIPBOARD_IMAGE_PATH',
 ]);
-const DENY_KIMI_PATTERN = [/^KIMI_MODEL_/, /^XY_CODE_EXPERIMENTAL_/, /_API_KEY$/];
+const DENY_XY_CODE_PATTERN = [/^XY_CODE_MODEL_/, /^XY_CODE_EXPERIMENTAL_/, /_API_KEY$/];
 
 function isDenied(key: string): boolean {
   if (DENY_EXACT.has(key) || DENY_PREFIX.some((re) => re.test(key))) return true;
-  if (key.startsWith('KIMI_')) {
-    return DENY_KIMI_EXACT.has(key) || DENY_KIMI_PATTERN.some((re) => re.test(key));
+  if (key.startsWith('XY_CODE_')) {
+    return DENY_XY_CODE_EXACT.has(key) || DENY_XY_CODE_PATTERN.some((re) => re.test(key));
   }
   return false;
 }
@@ -115,7 +115,7 @@ function execShellEnvDump(shell: string, mark: string): Promise<Record<string, s
         '-l',
         '-i',
         '-c',
-        `"$KIMI_PROBE_BIN" -p '"${mark}" + JSON.stringify(process.env) + "${mark}"'`,
+        `"$XY_CODE_PROBE_BIN" -p '"${mark}" + JSON.stringify(process.env) + "${mark}"'`,
       ],
       {
         detached: true,
@@ -124,7 +124,7 @@ function execShellEnvDump(shell: string, mark: string): Promise<Record<string, s
           ...process.env,
           ELECTRON_RUN_AS_NODE: '1',
           ELECTRON_NO_ATTACH_CONSOLE: '1',
-          KIMI_PROBE_BIN: process.execPath,
+          XY_CODE_PROBE_BIN: process.execPath,
         },
       },
     );
@@ -178,9 +178,9 @@ async function resolveShellEnv(): Promise<void> {
   const startedAt = Date.now();
   try {
     if (process.platform === 'win32') return;
-    const disabled = process.env['KIMI_DESKTOP_NO_SHELL_ENV'];
+    const disabled = process.env['XY_CODE_DESKTOP_NO_SHELL_ENV'];
     if (disabled !== undefined && disabled !== '' && disabled !== '0') {
-      log.info('shell env probe disabled via KIMI_DESKTOP_NO_SHELL_ENV');
+      log.info('shell env probe disabled via XY_CODE_DESKTOP_NO_SHELL_ENV');
       return;
     }
     const shell = userShell();
@@ -192,7 +192,7 @@ async function resolveShellEnv(): Promise<void> {
     const shellEnv = await execShellEnvDump(shell, mark);
     delete shellEnv['ELECTRON_RUN_AS_NODE'];
     delete shellEnv['ELECTRON_NO_ATTACH_CONSOLE'];
-    delete shellEnv['KIMI_PROBE_BIN'];
+    delete shellEnv['XY_CODE_PROBE_BIN'];
     const applied = mergeShellEnv(process.env, shellEnv);
     if (applied.includes('XY_CODE_HOME')) {
       initMainLogging();

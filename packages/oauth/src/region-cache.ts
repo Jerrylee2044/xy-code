@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 import type { XYCodeRegion } from './region';
 
-export const KIMI_REGION_CACHE_FILENAME = 'region.json';
+export const XY_CODE_REGION_CACHE_FILENAME = 'region.json';
 
 export interface XYCodeRegionCacheRecord {
   readonly version: 1;
@@ -13,7 +13,7 @@ export interface XYCodeRegionCacheRecord {
 }
 
 function cachePath(homeDir: string): string {
-  return join(homeDir, KIMI_REGION_CACHE_FILENAME);
+  return join(homeDir, XY_CODE_REGION_CACHE_FILENAME);
 }
 
 function parseCache(raw: string): XYCodeRegionCacheRecord | undefined {

@@ -34,10 +34,10 @@ For richer session workflows -- such as bidirectional session handoff (`HandOff`
 
 1. **Resolve the local KAP server `ORIGIN` and `TOKEN`**:
    - **Attach to a running Desktop or `kimi web` instance first** (so new or updated sessions appear live in the user's open window without manual refresh):
-     - Set `KIMI_HOME="${XY_CODE_HOME:-$HOME/.xy-code}"` and `TOKEN="$(tr -d '[:space:]' < "$KIMI_HOME/server.token")"`.
-     - Sort `"$KIMI_HOME"/server/instances/*.json` deterministically -- `product == "xy-code-desktop"` first, then newest `started_at` (do **not** iterate `*.json` in raw ULID filename order, which picks the oldest instance first):
+     - Set `XY_CODE_HOME="${XY_CODE_HOME:-$HOME/.xy-code}"` and `TOKEN="$(tr -d '[:space:]' < "$XY_CODE_HOME/server.token")"`.
+     - Sort `"$XY_CODE_HOME"/server/instances/*.json` deterministically -- `product == "xy-code-desktop"` first, then newest `started_at` (do **not** iterate `*.json` in raw ULID filename order, which picks the oldest instance first):
        ```sh
-       jq -rs 'map(select((.port // 0) > 0)) | sort_by((if .product == "xy-code-desktop" then 0 else 1 end), -(.started_at // 0)) | .[] | "\(.pid)\t\(.host)\t\(.port)"' "$KIMI_HOME"/server/instances/*.json
+       jq -rs 'map(select((.port // 0) > 0)) | sort_by((if .product == "xy-code-desktop" then 0 else 1 end), -(.started_at // 0)) | .[] | "\(.pid)\t\(.host)\t\(.port)"' "$XY_CODE_HOME"/server/instances/*.json
        ```
      - Check `kill -0 "$pid"`, map `host` `"0.0.0.0"` to `"127.0.0.1"` (`"::"` / `"::1"` to `"[::1]"`), and pick the **first** `http://<host>:<port>` where `GET /api/v1/kap.md` (`Authorization: Bearer ${TOKEN}`) returns HTTP `200` (skipping older background instances from CLI < `v2.7.0` or Desktop < `v1.4.0`).
    - **Fallback -- start an on-demand server**: if no compatible live instance responds, spawn `kimi web --port 0 --json` in the background, parse `{ origin, token }` from line 1 of `stdout`, keep that process running until active work finishes, and stop it (`SIGTERM`) afterward.

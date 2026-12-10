@@ -65,7 +65,7 @@ describe('resolveModelAuthMaterial', () => {
     expect(
       authMaterial({
         model: { model: 'm' },
-        provider: { type: 'kimi', apiKeyEnv: 'ACME_API_KEY', env: { KIMI_API_KEY: 'sub-table-key' } },
+        provider: { type: 'kimi', apiKeyEnv: 'ACME_API_KEY', env: { XY_CODE_API_KEY: 'sub-table-key' } },
       }),
     ).toEqual({ apiKeyEnv: 'ACME_API_KEY' });
   });
@@ -89,7 +89,7 @@ describe('resolveModelAuthMaterial', () => {
     expect(
       authMaterial({
         model: { model: 'm' },
-        provider: { type: 'kimi', env: { KIMI_API_KEY: 'kimi-env-key' } },
+        provider: { type: 'kimi', env: { XY_CODE_API_KEY: 'kimi-env-key' } },
       }),
     ).toEqual({ apiKey: 'kimi-env-key' });
     expect(

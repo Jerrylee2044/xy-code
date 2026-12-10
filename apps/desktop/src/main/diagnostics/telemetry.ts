@@ -29,7 +29,7 @@ export interface DesktopTelemetryIdentity {
 }
 
 const SHUTDOWN_TIMEOUT_MS = 3_000;
-const DISABLE_ENV = 'KIMI_DISABLE_TELEMETRY';
+const DISABLE_ENV = 'XY_CODE_DISABLE_TELEMETRY';
 const TRUE_ENV_VALUES = new Set(['1', 'true', 't', 'yes', 'y']);
 
 const DAY_MS = 86_400_000;

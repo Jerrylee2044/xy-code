@@ -2,8 +2,8 @@ import {
   isDaemonApiError,
   isDaemonNetworkError,
   isDaemonTimeoutError,
-  KIMI_AUTH_REJECTED_CODE,
-  KIMI_AUTH_REQUIRED_CODE,
+  XY_CODE_AUTH_REJECTED_CODE,
+  XY_CODE_AUTH_REQUIRED_CODE,
 } from '@xy-code/app-core/api';
 import { ErrorCode } from '@xy-code/kap-server/protocol/error-codes';
 import { track } from './track';
@@ -34,8 +34,8 @@ export function classifyFeedbackClientError(error: unknown, signal?: AbortSignal
 }
 
 const apiErrorClasses: Readonly<Record<number, string>> = {
-  [KIMI_AUTH_REQUIRED_CODE]: 'auth_required',
-  [KIMI_AUTH_REJECTED_CODE]: 'access_denied',
+  [XY_CODE_AUTH_REQUIRED_CODE]: 'auth_required',
+  [XY_CODE_AUTH_REJECTED_CODE]: 'access_denied',
   [ErrorCode.FILE_TOO_LARGE]: 'file_too_large',
   [ErrorCode.SESSION_NOT_FOUND]: 'session_not_found',
   [ErrorCode.FEEDBACK_REJECTED]: 'feedback_rejected',

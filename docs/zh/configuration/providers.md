@@ -75,7 +75,7 @@ XY Code CLI 支持同时接入多家模型供应商服务，模型在供应商�
 用于对接 Moonshot AI 的 OpenAI 兼容接口，包括 XY Code 托管服务和 Kimi Platform API 密钥。
 
 - 默认 `base_url`：`https://api.moonshot.ai/v1`
-- 凭证键名：`KIMI_API_KEY`、`KIMI_BASE_URL`
+- 凭证键名：`XY_CODE_API_KEY`、`XY_CODE_BASE_URL`
 - 额外能力：支持视频上传
 
 ```toml

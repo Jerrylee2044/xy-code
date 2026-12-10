@@ -27,10 +27,10 @@ const tick = (ms: number): Promise<void> =>
   });
 
 async function main(): Promise<void> {
-  const seedModel = process.env['KIMI_EXAMPLE_MODEL'];
-  const seedKey = process.env['KIMI_EXAMPLE_API_KEY'];
+  const seedModel = process.env['XY_CODE_EXAMPLE_MODEL'];
+  const seedKey = process.env['XY_CODE_EXAMPLE_API_KEY'];
   if (seedModel === undefined || seedKey === undefined) {
-    throw new Error('KIMI_EXAMPLE_MODEL and KIMI_EXAMPLE_API_KEY are required (see header)');
+    throw new Error('XY_CODE_EXAMPLE_MODEL and XY_CODE_EXAMPLE_API_KEY are required (see header)');
   }
 
   const homeDir = await mkdtemp(join(tmpdir(), 'klient-context-usage-'));
@@ -47,8 +47,8 @@ async function main(): Promise<void> {
     await klient.global.kosong.addProvider({
       id: SEEDED_MODEL_ID,
       model: seedModel,
-      protocol: (process.env['KIMI_EXAMPLE_PROTOCOL'] ?? 'openai'),
-      baseUrl: process.env['KIMI_EXAMPLE_BASE_URL'] ?? 'http://127.0.0.1:1',
+      protocol: (process.env['XY_CODE_EXAMPLE_PROTOCOL'] ?? 'openai'),
+      baseUrl: process.env['XY_CODE_EXAMPLE_BASE_URL'] ?? 'http://127.0.0.1:1',
       auth: { method: 'api-key', apiKey: seedKey },
       maxContextSize: 262_144,
     });

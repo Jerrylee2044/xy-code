@@ -62,7 +62,7 @@ async function bundledShellName(shellPath: string, options?: WindowsBashRuntimeO
 }
 
 export async function logWindowsBashSelection(shellPath: string): Promise<void> {
-  const override = process.env['KIMI_SHELL_PATH']?.trim();
+  const override = process.env['XY_CODE_SHELL_PATH']?.trim();
   const bundled = (await bundledShellName(shellPath)) !== undefined;
   const usedOverride = override && (normalizedPath(shellPath) === normalizedPath(override) || (bundled && await bundledShellName(override)));
   const source = usedOverride ? 'override' : bundled ? 'fallback' : 'system';
@@ -177,11 +177,11 @@ async function pruneRuntimeCache(shell: string): Promise<void> {
 export async function resolveWindowsBashEnv(options: WindowsBashRuntimeOptions = {}): Promise<WindowsBashRuntimeEnv | undefined> {
   if ((options.platform ?? process.platform) !== 'win32') return undefined;
   const env = options.env ?? process.env;
-  const shellKey = Object.keys(env).find((name) => name.toUpperCase() === 'KIMI_SHELL_PATH');
+  const shellKey = Object.keys(env).find((name) => name.toUpperCase() === 'XY_CODE_SHELL_PATH');
   const override = shellKey && env[shellKey]?.trim();
   const shellName = override ? await bundledShellName(override, options) : undefined;
   const fileExists = options.fileExists ?? existsSync;
-  if (!shellName && override && fileExists(override)) return { KIMI_SHELL_PATH: override };
+  if (!shellName && override && fileExists(override)) return { XY_CODE_SHELL_PATH: override };
   const pathKey = Object.keys(env).find((name) => name.toUpperCase() === 'PATH') ?? 'PATH';
   const standardTemp = win32.join(userInfo().homedir, 'AppData', 'Local', 'Temp');
   const temp = win32.resolve(env['TMP'] || env['TEMP'] || env['USERPROFILE'] || env['SystemRoot'] || standardTemp);
@@ -193,7 +193,7 @@ export async function resolveWindowsBashEnv(options: WindowsBashRuntimeOptions =
         isFile: async path => fileExists(path),
         execFileText,
       }, shell => (options.checkSystemBash ?? checkSystemBash)(shell, env, temp));
-      return { KIMI_SHELL_PATH: shellPath };
+      return { XY_CODE_SHELL_PATH: shellPath };
     } catch (error) {
       if (!(error instanceof ProbeShellNotFoundError)) throw error;
     }
@@ -212,7 +212,7 @@ export async function resolveWindowsBashEnv(options: WindowsBashRuntimeOptions =
   const normalizedBin = normalizedPath(binDir);
   const bundled = (entry: string) => normalizedPath(entry) === normalizedBin;
   const runtime = {
-    KIMI_SHELL_PATH: win32.join(binDir, shellName ?? 'bash.exe'),
+    XY_CODE_SHELL_PATH: win32.join(binDir, shellName ?? 'bash.exe'),
     [pathKey]: [entries.find(bundled) ?? binDir, ...entries.filter(entry => !bundled(entry))].join(';'),
   };
   const home = env['HOMEDRIVE'] && env['HOMEPATH']

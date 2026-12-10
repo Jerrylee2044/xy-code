@@ -19,7 +19,7 @@ const EXPECTED_COMMANDS = [
 ];
 
 exports.run = async function run() {
-  const isolatedHome = process.env.KIMI_VSCODE_SMOKE_OS_HOME;
+  const isolatedHome = process.env.XY_CODE_VSCODE_SMOKE_OS_HOME;
   assert.ok(isolatedHome, "isolated OS home must be provided");
   process.env.HOME = isolatedHome;
   process.env.USERPROFILE = isolatedHome;
@@ -75,9 +75,9 @@ exports.run = async function run() {
       webview: "opened",
     }),
   );
-  assert.ok(process.env.KIMI_VSCODE_SMOKE_REPORT, "Extension Host report path must be provided");
+  assert.ok(process.env.XY_CODE_VSCODE_SMOKE_REPORT, "Extension Host report path must be provided");
   await writeFile(
-    process.env.KIMI_VSCODE_SMOKE_REPORT,
+    process.env.XY_CODE_VSCODE_SMOKE_REPORT,
     JSON.stringify({ vscode: vscode.version }),
     "utf8",
   );

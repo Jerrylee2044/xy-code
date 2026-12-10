@@ -3,7 +3,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { resolveConnectTarget } from '../../../src/main/server/connect-target';
 
 describe('resolveConnectTarget', () => {
-  it('returns embedded mode for undefined / empty / whitespace-only KIMI_SERVER_URL, without reading the token', () => {
+  it('returns embedded mode for undefined / empty / whitespace-only XY_CODE_SERVER_URL, without reading the token', () => {
     const readToken = vi.fn(() => 'tok');
     for (const serverUrl of [undefined, '', '   ']) {
       expect(resolveConnectTarget(serverUrl, readToken)).toEqual({ external: false });

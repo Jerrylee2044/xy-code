@@ -179,7 +179,7 @@ export function loadRuntimeConfigSafe(
     config = applyEnvModelConfig(config, env);
   } catch (error) {
     envWarnings.push(
-      `Ignoring KIMI_MODEL_* environment overrides: ${describeUnknownError(error)}`,
+      `Ignoring XY_CODE_MODEL_* environment overrides: ${describeUnknownError(error)}`,
     );
   }
 

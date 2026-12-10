@@ -560,7 +560,7 @@ export class PluginManager {
           cwd: record.root,
           env: {
             XY_CODE_HOME: this.xyCodeHomeDir,
-            KIMI_PLUGIN_ROOT: record.root,
+            XY_CODE_PLUGIN_ROOT: record.root,
           },
         });
       }
@@ -1218,7 +1218,7 @@ function pluginMcpRuntimeName(pluginId: string, serverName: string): string {
   return `plugin-${pluginId}:${serverName}`;
 }
 
-const KIMI_NODE_FALLBACK_SUBCOMMAND = '__plugin_run_node';
+const XY_CODE_NODE_FALLBACK_SUBCOMMAND = '__plugin_run_node';
 
 function withMcpServerEnabled(config: McpServerConfig, enabled: boolean): McpServerConfig {
   return { ...config, enabled };
@@ -1234,7 +1234,7 @@ function withPluginMcpRuntime(
   const env = {
     ...config.env,
     XY_CODE_HOME: xyCodeHomeDir,
-    KIMI_PLUGIN_ROOT: pluginRoot,
+    XY_CODE_PLUGIN_ROOT: pluginRoot,
   };
 
   if (config.command === 'node' && isElectron()) {
@@ -1251,7 +1251,7 @@ function withPluginMcpRuntime(
     return {
       ...config,
       command: process.execPath,
-      args: [KIMI_NODE_FALLBACK_SUBCOMMAND, ...(config.args ?? [])],
+      args: [XY_CODE_NODE_FALLBACK_SUBCOMMAND, ...(config.args ?? [])],
       cwd: config.cwd ?? pluginRoot,
       env,
     };

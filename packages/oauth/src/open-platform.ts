@@ -2,7 +2,7 @@ import { readApiErrorMessage } from './api-error';
 import { isRecord } from './utils';
 import { parseXYCodeCustomHeaders } from './identity';
 import { parseSupportsThinkingType, parseThinkEfforts } from './managed-xy-code';
-import { MANAGED_KIMI_MODEL_FIELDS, mergeRefreshedModelAlias } from './model-alias-merge';
+import { MANAGED_XY_CODE_MODEL_FIELDS, mergeRefreshedModelAlias } from './model-alias-merge';
 import type {
   ManagedXYCodeModelInfo,
   ManagedXYCodeConfigShape,
@@ -201,7 +201,7 @@ export function applyOpenPlatformConfig(
     existingModels[aliasKey] = mergeRefreshedModelAlias(
       existing,
       remoteAlias,
-      MANAGED_KIMI_MODEL_FIELDS,
+      MANAGED_XY_CODE_MODEL_FIELDS,
     );
   }
 

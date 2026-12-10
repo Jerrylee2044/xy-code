@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process';
 const RAW_ICON_PREFIX = '\0kimi-raw-icon:';
 
 function resolveCommitSha(): string {
-  const fromEnv = process.env['KIMI_BUILD_COMMIT_SHA'];
+  const fromEnv = process.env['XY_CODE_BUILD_COMMIT_SHA'];
   if (typeof fromEnv === 'string' && fromEnv.trim() !== '') {
     return fromEnv.trim();
   }
@@ -78,9 +78,9 @@ export function xyCodeRendererViteConfig(opts: XYCodeRendererViteOptions): UserC
       ...iconPlugins,
     ],
     define: {
-      __KIMI_BUILD_TIME__: JSON.stringify(new Date().toISOString()),
-      __KIMI_COMMIT_SHA__: JSON.stringify(resolveCommitSha()),
-      __KIMI_BRANCH__: JSON.stringify(resolveBranch()),
+      __XY_CODE_BUILD_TIME__: JSON.stringify(new Date().toISOString()),
+      __XY_CODE_COMMIT_SHA__: JSON.stringify(resolveCommitSha()),
+      __XY_CODE_BRANCH__: JSON.stringify(resolveBranch()),
       ...defines,
     },
     assetsInclude: ['**/*.riv', '**/rive.wasm', '**/rive_fallback.wasm'],

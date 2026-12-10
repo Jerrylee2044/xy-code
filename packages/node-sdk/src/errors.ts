@@ -110,7 +110,7 @@ export interface XYCodeErrorInfo {
   readonly action?: string;
 }
 
-export const KIMI_ERROR_INFO = {
+export const XY_CODE_ERROR_INFO = {
   'config.invalid': {
     title: 'Invalid configuration',
     retryable: false,
@@ -492,7 +492,7 @@ export const KIMI_ERROR_INFO = {
     title: 'Git Bash not found',
     retryable: false,
     public: true,
-    action: 'Install Git for Windows from https://gitforwindows.org/ or set KIMI_SHELL_PATH to a bash.exe.',
+    action: 'Install Git for Windows from https://gitforwindows.org/ or set XY_CODE_SHELL_PATH to a bash.exe.',
   },
 
   'worktree.not_git_repo': {
@@ -583,7 +583,7 @@ export const KIMI_ERROR_INFO = {
 } as const satisfies Record<XYCodeErrorCode, XYCodeErrorInfo>;
 
 export function isXYCodeErrorCode(code: unknown): code is XYCodeErrorCode {
-  return typeof code === 'string' && Object.hasOwn(KIMI_ERROR_INFO, code);
+  return typeof code === 'string' && Object.hasOwn(XY_CODE_ERROR_INFO, code);
 }
 
 export interface XYCodeErrorOptions {
@@ -604,7 +604,7 @@ export class XYCodeError extends Error {
     this.code = code;
     this.details = options.details;
     this.cause = options.cause;
-    this.retryable = options.retryable ?? KIMI_ERROR_INFO[code].retryable;
+    this.retryable = options.retryable ?? XY_CODE_ERROR_INFO[code].retryable;
   }
 }
 
@@ -630,7 +630,7 @@ export function makeErrorPayload(
     message,
     name: options?.name,
     details: options?.details,
-    retryable: KIMI_ERROR_INFO[code].retryable,
+    retryable: XY_CODE_ERROR_INFO[code].retryable,
   };
 }
 
@@ -706,14 +706,14 @@ export function toXYCodeErrorPayload(error: unknown): XYCodeErrorPayload {
       code: ErrorCodes.INTERNAL,
       message: error.message,
       name: error.name,
-      retryable: KIMI_ERROR_INFO[ErrorCodes.INTERNAL].retryable,
+      retryable: XY_CODE_ERROR_INFO[ErrorCodes.INTERNAL].retryable,
     };
   }
 
   return {
     code: ErrorCodes.INTERNAL,
     message: String(error),
-    retryable: KIMI_ERROR_INFO[ErrorCodes.INTERNAL].retryable,
+    retryable: XY_CODE_ERROR_INFO[ErrorCodes.INTERNAL].retryable,
   };
 }
 

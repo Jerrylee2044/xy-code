@@ -497,8 +497,8 @@ function exportLog(): void {
 }
 
 const appVersionText =
-  typeof __KIMI_CLIENT_VERSION__ === 'string' && __KIMI_CLIENT_VERSION__.trim()
-    ? __KIMI_CLIENT_VERSION__
+  typeof __XY_CODE_CLIENT_VERSION__ === 'string' && __XY_CODE_CLIENT_VERSION__.trim()
+    ? __XY_CODE_CLIENT_VERSION__
     : '-';
 
 const runtimeEnv = useRuntimeEnvironment();

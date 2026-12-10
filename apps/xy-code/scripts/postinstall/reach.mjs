@@ -183,7 +183,7 @@ export async function userShellPath() {
 
     let stdout = '';
     const probe =
-      'printf "<<<KIMI_PATH_BEGIN>>>%s<<<KIMI_PATH_END>>>\\n" "$PATH"';
+      'printf "<<<XY_CODE_PATH_BEGIN>>>%s<<<XY_CODE_PATH_END>>>\\n" "$PATH"';
     const child = spawn(shell, ['-l', '-c', probe], {
       stdio: ['ignore', 'pipe', 'ignore'],
     });
@@ -199,7 +199,7 @@ export async function userShellPath() {
     child.on('close', (code) => {
       clearTimeout(timer);
       const match = stdout.match(
-        /<<<KIMI_PATH_BEGIN>>>([\s\S]*?)<<<KIMI_PATH_END>>>/,
+        /<<<XY_CODE_PATH_BEGIN>>>([\s\S]*?)<<<XY_CODE_PATH_END>>>/,
       );
       if (match && match[1].length > 0) {
         settle({ kind: 'ok', path: match[1] });

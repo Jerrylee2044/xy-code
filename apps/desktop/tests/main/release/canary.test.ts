@@ -35,7 +35,7 @@ describe('release-channel helpers', () => {
   it('dev override simulates canary display identity without packaging', () => {
     expect(isDevCanaryOverride(false)).toBe(false);
     expect(isCanaryDisplay('0.0.17', false)).toBe(false);
-    vi.stubEnv('KIMI_DESKTOP_CANARY', 'true');
+    vi.stubEnv('XY_CODE_DESKTOP_CANARY', 'true');
     expect(isDevCanaryOverride(false)).toBe(true);
     expect(isCanaryDisplay('0.0.17', false)).toBe(true);
     expect(isDevCanaryOverride(true)).toBe(false);

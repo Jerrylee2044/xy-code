@@ -227,7 +227,7 @@ try {
   );
   const pluginOutput = await runXYCodeWithEnv(['__plugin_run_node', pluginEntry, 'alpha', 'beta'], {
     XY_CODE_HOME: smokeHome,
-    KIMI_PLUGIN_ROOT: pluginRoot,
+    XY_CODE_PLUGIN_ROOT: pluginRoot,
   });
   assertIncludes(pluginOutput, 'plugin entry ran alpha beta', 'plugin node entry');
 } finally {

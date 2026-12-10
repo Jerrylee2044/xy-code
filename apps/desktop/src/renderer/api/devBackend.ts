@@ -9,11 +9,11 @@ export interface DevBackendState {
 export function initialDevBackendState(): DevBackendState | null {
   if (!import.meta.env.DEV) return null;
   const presets =
-    typeof __KIMI_DEV_BACKENDS__ !== 'undefined' ? __KIMI_DEV_BACKENDS__ : null;
+    typeof __XY_CODE_DEV_BACKENDS__ !== 'undefined' ? __XY_CODE_DEV_BACKENDS__ : null;
   if (!presets) return null;
   const current =
-    typeof __KIMI_DEV_PROXY_TARGET__ !== 'undefined' && __KIMI_DEV_PROXY_TARGET__
-      ? __KIMI_DEV_PROXY_TARGET__
+    typeof __XY_CODE_DEV_PROXY_TARGET__ !== 'undefined' && __XY_CODE_DEV_PROXY_TARGET__
+      ? __XY_CODE_DEV_PROXY_TARGET__
       : presets.default;
   return { current, presets };
 }

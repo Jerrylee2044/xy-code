@@ -4,19 +4,19 @@ import '@xy-code/vite-preset/icons';
 import '@xy-code/vite-preset/worker';
 
 declare global {
-  const __KIMI_DEV_PROXY_TARGET__: string;
+  const __XY_CODE_DEV_PROXY_TARGET__: string;
 
-  const __KIMI_DEV_BACKENDS__: { default: string; multi: string };
+  const __XY_CODE_DEV_BACKENDS__: { default: string; multi: string };
 
-  const __KIMI_CLIENT_VERSION__: string;
+  const __XY_CODE_CLIENT_VERSION__: string;
 
   const __XY_CODE_DESKTOP__: boolean;
 
-  const __KIMI_BUILD_TIME__: string;
+  const __XY_CODE_BUILD_TIME__: string;
 
-  const __KIMI_COMMIT_SHA__: string;
+  const __XY_CODE_COMMIT_SHA__: string;
 
-  const __KIMI_BRANCH__: string;
+  const __XY_CODE_BRANCH__: string;
 }
 
 declare module '*.vue' {

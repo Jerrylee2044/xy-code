@@ -1060,7 +1060,7 @@ export class SDKRpcClientV2 extends SDKRpcClientBase {
    * v1 returns the whole config.toml document as one `XYCodeConfig`; v2
    * resolves the same file per config domain. `getAll()` is the effective
    * view (file + env overlays + section defaults), which matches v1's
-   * runtime config (`loadRuntimeConfigSafe` + the KIMI_MODEL_* overlay);
+   * runtime config (`loadRuntimeConfigSafe` + the XY_CODE_MODEL_* overlay);
    * `reload` mirrors v1's re-read-from-disk option.
    */
   override async getConfig(options?: GetConfigOptions): Promise<XYCodeConfig> {
@@ -3394,7 +3394,7 @@ async function assertUsableWorkDir(fs: IHostFileSystem, workDir: string): Promis
  * An engine code this build's registry does not declare (a newer engine than
  * the pinned SDK) restates as `internal` — stamping the unknown code would
  * mint a `XYCodeError` that `toXYCodeErrorPayload` cannot serialize (its
- * `KIMI_ERROR_INFO` lookup throws on undeclared codes).
+ * `XY_CODE_ERROR_INFO` lookup throws on undeclared codes).
  */
 async function nullWhenGitUnavailable<T>(read: Promise<T>): Promise<T | null> {
   try {

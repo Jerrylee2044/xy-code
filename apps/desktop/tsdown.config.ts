@@ -1,11 +1,11 @@
 import { defineConfig, type UserConfig } from 'tsdown';
 import { browserAotPlugin } from './scripts/browser-aot-plugin.mjs';
 import { rawTextPlugin } from './scripts/raw-text-plugin.mjs';
-import { KIMI_CORE_VERSION } from './scripts/xy-code-core-version.mjs';
+import { XY_CODE_CORE_VERSION } from './scripts/xy-code-core-version.mjs';
 import { HOST_COMPAT } from './scripts/pr-preview-compat.mjs';
 
-const isDev = process.env.KIMI_DESKTOP_DEV === '1';
-const isPreviewBundle = process.env.KIMI_DESKTOP_PREVIEW_BUNDLE === '1';
+const isDev = process.env.XY_CODE_DESKTOP_DEV === '1';
+const isPreviewBundle = process.env.XY_CODE_DESKTOP_PREVIEW_BUNDLE === '1';
 const nativeExternals = ['electron', 'node-pty', 'electron-updater', 'canvas', 'bufferutil', 'utf-8-validate'];
 
 const entries = {
@@ -31,8 +31,8 @@ export default defineConfig(Object.entries(entries).map(([name, entry]): UserCon
   outputOptions: name === 'main' ? undefined : { codeSplitting: false },
   plugins: [rawTextPlugin(), ...(name.includes('preload') ? [browserAotPlugin()] : [])],
   define: {
-    __KIMI_CORE_VERSION__: JSON.stringify(KIMI_CORE_VERSION),
-    __KIMI_HOST_COMPAT__: JSON.stringify(HOST_COMPAT),
+    __XY_CODE_CORE_VERSION__: JSON.stringify(XY_CODE_CORE_VERSION),
+    __XY_CODE_HOST_COMPAT__: JSON.stringify(HOST_COMPAT),
   },
   deps: {
     alwaysBundle: isPreviewBundle

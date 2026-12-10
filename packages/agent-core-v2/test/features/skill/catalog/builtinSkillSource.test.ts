@@ -126,7 +126,7 @@ describe('import-from-cc-codex prompt rendering', () => {
     expect(render('skills only')).toBe(
       `${IMPORT_FROM_CC_CODEX_SKILL.content}\n\nARGUMENTS: skills only`,
     );
-    expect(IMPORT_FROM_CC_CODEX_SKILL.content).toContain('KIMI_SKILL_DIR');
-    expect(IMPORT_FROM_CC_CODEX_SKILL.content).toContain('KIMI_SESSION_ID');
+    expect(IMPORT_FROM_CC_CODEX_SKILL.content).toContain('XY_CODE_SKILL_DIR');
+    expect(IMPORT_FROM_CC_CODEX_SKILL.content).toContain('XY_CODE_SESSION_ID');
   });
 });

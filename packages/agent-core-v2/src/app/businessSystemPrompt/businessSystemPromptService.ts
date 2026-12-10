@@ -1,6 +1,6 @@
 import {
   XY_CODE_PROVIDER_NAME,
-  KIMI_REGION_PROFILES,
+  XY_CODE_REGION_PROFILES,
   OAuthUnauthorizedError,
   resolveXYCodeRuntimeAuth,
 } from '@xy-code/xy-code-oauth';
@@ -226,7 +226,7 @@ export class BusinessSystemPromptService
       env: xyCodeRegionEnv(this.bootstrap),
     });
     const baseUrl =
-      runtime.baseUrl ?? KIMI_REGION_PROFILES[this.oauth.getRegion()].baseUrl;
+      runtime.baseUrl ?? XY_CODE_REGION_PROFILES[this.oauth.getRegion()].baseUrl;
     return {
       baseUrl,
       oauthRef: runtime.oauthRef,

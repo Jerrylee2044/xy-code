@@ -39,7 +39,7 @@ function resolveServerOrigin(): string {
   if (injected) {
     return normalizeServerOrigin(injected);
   }
-  return normalizeServerOrigin(import.meta.env.VITE_KIMI_SERVER_HTTP_URL);
+  return normalizeServerOrigin(import.meta.env.VITE_XY_CODE_SERVER_HTTP_URL);
 }
 
 const INJECTED_ORIGIN_KEY = 'kimi-desktop-server-origin';
@@ -93,11 +93,11 @@ function shortOrigin(origin: string): string {
 }
 
 export function serverEndpointLabel(): string {
-  const direct = import.meta.env.VITE_KIMI_SERVER_HTTP_URL;
+  const direct = import.meta.env.VITE_XY_CODE_SERVER_HTTP_URL;
   if (direct && direct.trim()) return shortOrigin(normalizeServerOrigin(direct));
 
   const proxy =
-    typeof __KIMI_DEV_PROXY_TARGET__ !== 'undefined' ? __KIMI_DEV_PROXY_TARGET__ : '';
+    typeof __XY_CODE_DEV_PROXY_TARGET__ !== 'undefined' ? __XY_CODE_DEV_PROXY_TARGET__ : '';
   if (import.meta.env.DEV && proxy) return shortOrigin(proxy);
 
   if (typeof window !== 'undefined') {
@@ -118,7 +118,7 @@ function getClientId(): string {
 }
 
 function readClientVersion(): string {
-  return typeof __KIMI_CLIENT_VERSION__ === 'string' && __KIMI_CLIENT_VERSION__.trim()
-    ? __KIMI_CLIENT_VERSION__
+  return typeof __XY_CODE_CLIENT_VERSION__ === 'string' && __XY_CODE_CLIENT_VERSION__.trim()
+    ? __XY_CODE_CLIENT_VERSION__
     : '0.0.0-dev';
 }

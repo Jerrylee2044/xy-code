@@ -182,7 +182,7 @@ export class PluginMarketplaceService implements IPluginMarketplaceService {
     const regionBaseUrl = xyCodeRegionProfile(this.regions.current().region).baseUrl;
     const envBaseUrl = this.bootstrap.getEnv('XY_CODE_BASE_URL');
     const envOAuthHost =
-      this.bootstrap.getEnv('XY_CODE_OAUTH_HOST') ?? this.bootstrap.getEnv('KIMI_OAUTH_HOST');
+      this.bootstrap.getEnv('XY_CODE_OAUTH_HOST') ?? this.bootstrap.getEnv('XY_CODE_OAUTH_HOST');
     const auth = resolveXYCodeRuntimeAuth({
       configuredBaseUrl: provider?.baseUrl ?? regionBaseUrl,
       configuredOAuthRef: provider?.oauth,

@@ -3355,7 +3355,7 @@ describe('FullCompaction', () => {
   });
 
   it('honors completion budget env hard caps during compaction', async () => {
-    vi.stubEnv('KIMI_MODEL_MAX_COMPLETION_TOKENS', '8192');
+    vi.stubEnv('XY_CODE_MODEL_MAX_COMPLETION_TOKENS', '8192');
     model().script(httpError(400, { message: 'Context length exceeded', requestId: 'req-hard-cap' }), say('Recovered with hard cap.'));
     model().lane('compaction').script(say('Hard cap compacted summary.'));
     const ctx = testAgent({ model: model() });
@@ -3378,7 +3378,7 @@ describe('FullCompaction', () => {
   it.each(['0', '-1'])(
     'honors completion budget env opt-out (%s) during compaction',
     async (maxCompletionTokens) => {
-      vi.stubEnv('KIMI_MODEL_MAX_COMPLETION_TOKENS', maxCompletionTokens);
+      vi.stubEnv('XY_CODE_MODEL_MAX_COMPLETION_TOKENS', maxCompletionTokens);
       model().script(httpError(400, { message: 'Context length exceeded', requestId: 'req-opt-out' }), say('Recovered with opt-out.'));
       model().lane('compaction').script(say('Opt-out compacted summary.'));
       const ctx = testAgent({ model: model() });

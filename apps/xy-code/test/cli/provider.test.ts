@@ -342,11 +342,11 @@ describe('kimi provider add', () => {
     expect((await current()).thinking?.enabled).toBeUndefined();
   });
 
-  it('reads the api key from KIMI_REGISTRY_API_KEY when --api-key is omitted', async () => {
+  it('reads the api key from XY_CODE_REGISTRY_API_KEY when --api-key is omitted', async () => {
     serveCatalog();
     const { harness } = await makeRegistryHarness({ providers: {} } as XYCodeConfig);
     const { deps, exitCodes } = makeDeps(harness, {
-      env: { KIMI_REGISTRY_API_KEY: 'sk-env-token' },
+      env: { XY_CODE_REGISTRY_API_KEY: 'sk-env-token' },
     });
 
     await tryRun(() => handleProviderAdd(deps, REGISTRY_URL, {}));
@@ -855,11 +855,11 @@ describe('kimi provider catalog add', () => {
     expect(current().defaultModel).toBeUndefined();
   });
 
-  it('falls back to KIMI_REGISTRY_API_KEY when --api-key is omitted', async () => {
+  it('falls back to XY_CODE_REGISTRY_API_KEY when --api-key is omitted', async () => {
     serveCatalog(CATALOG_BODY);
     const { harness, current } = makeHarness({ providers: {} } as XYCodeConfig);
     const { deps, exitCodes } = makeDeps(harness, {
-      env: { KIMI_REGISTRY_API_KEY: 'sk-env' },
+      env: { XY_CODE_REGISTRY_API_KEY: 'sk-env' },
     });
 
     await tryRun(() => handleCatalogAdd(deps, 'openai', {}));

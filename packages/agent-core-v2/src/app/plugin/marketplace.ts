@@ -3,7 +3,7 @@ import { homedir } from 'node:os';
 import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { KIMI_REGION_PROFILES, OAuthUnauthorizedError } from '@xy-code/xy-code-oauth';
+import { XY_CODE_REGION_PROFILES, OAuthUnauthorizedError } from '@xy-code/xy-code-oauth';
 import { gt, valid } from 'semver';
 
 export function isMissingMarketplaceTokenError(error: unknown): boolean {
@@ -129,7 +129,7 @@ export function pluginMarketplaceUrl(baseUrl: string): string {
 }
 
 const TRUSTED_PLUGIN_MARKETPLACE_URLS = new Set(
-  Object.values(KIMI_REGION_PROFILES).map((profile) => pluginMarketplaceUrl(profile.baseUrl)),
+  Object.values(XY_CODE_REGION_PROFILES).map((profile) => pluginMarketplaceUrl(profile.baseUrl)),
 );
 
 export function isTrustedPluginMarketplaceUrl(source: string): boolean {

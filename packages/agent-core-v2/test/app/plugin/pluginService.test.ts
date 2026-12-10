@@ -1033,7 +1033,7 @@ describe('PluginService (plugin boundary)', () => {
             XY_CODE_OAUTH_HOST: 'https://auth.example.test',
             CUSTOM: '1',
             XY_CODE_HOME: home,
-            KIMI_PLUGIN_ROOT: await realpath(managedRoot),
+            XY_CODE_PLUGIN_ROOT: await realpath(managedRoot),
           }),
         }),
       );
@@ -1079,7 +1079,7 @@ describe('PluginService (plugin boundary)', () => {
             XY_CODE_OAUTH_HOST: 'https://auth.example.test',
             CUSTOM: '1',
             XY_CODE_HOME: home,
-            KIMI_PLUGIN_ROOT: managedRoot,
+            XY_CODE_PLUGIN_ROOT: managedRoot,
           }),
         }),
       );
@@ -1135,7 +1135,7 @@ describe('PluginService (plugin boundary)', () => {
     }
   });
 
-  it('prefers explicit XY_CODE_BASE_URL / KIMI_OAUTH_HOST env over the persisted provider', async () => {
+  it('prefers explicit XY_CODE_BASE_URL / XY_CODE_OAUTH_HOST env over the persisted provider', async () => {
     const home = await makeHome();
     await writeValidInstalledFile(home);
     const host = makeHost(
@@ -1148,7 +1148,7 @@ describe('PluginService (plugin boundary)', () => {
       }),
       {
         XY_CODE_BASE_URL: 'https://env.example.test/',
-        KIMI_OAUTH_HOST: 'https://legacy.example.test',
+        XY_CODE_OAUTH_HOST: 'https://legacy.example.test',
       },
     );
     try {
@@ -1173,7 +1173,7 @@ describe('PluginService (plugin boundary)', () => {
     }
   });
 
-  it('passes the host identity headers to stdio plugin MCP servers as KIMI_MSH_* env', async () => {
+  it('passes the host identity headers to stdio plugin MCP servers as XY_CODE_MSH_* env', async () => {
     const home = await makeHome();
     await writeValidInstalledFile(home);
     const host = makeHost(home, stubProviderService(), {}, noopTelemetryService, {
@@ -1202,29 +1202,29 @@ describe('PluginService (plugin boundary)', () => {
       expect(servers['plugin-demo:finance']).toEqual(
         expect.objectContaining({
           env: expect.objectContaining({
-            KIMI_MSH_PLATFORM: 'xy_code_desktop',
-            KIMI_MSH_VERSION: '1.6.0',
-            KIMI_MSH_DEVICE_NAME: 'devbox',
-            KIMI_MSH_DEVICE_MODEL: 'macOS 15.0 arm64',
-            KIMI_MSH_OS_VERSION: '15.0',
-            KIMI_MSH_DEVICE_ID: 'device-1',
+            XY_CODE_MSH_PLATFORM: 'xy_code_desktop',
+            XY_CODE_MSH_VERSION: '1.6.0',
+            XY_CODE_MSH_DEVICE_NAME: 'devbox',
+            XY_CODE_MSH_DEVICE_MODEL: 'macOS 15.0 arm64',
+            XY_CODE_MSH_OS_VERSION: '15.0',
+            XY_CODE_MSH_DEVICE_ID: 'device-1',
           }),
         }),
       );
       expect(JSON.stringify(servers['plugin-demo:finance'])).not.toContain('xy-code-desktop/1.6.0');
-      expect(JSON.stringify(servers['plugin-demo:docs'])).not.toContain('KIMI_MSH_');
+      expect(JSON.stringify(servers['plugin-demo:docs'])).not.toContain('XY_CODE_MSH_');
     } finally {
       host.dispose();
     }
   });
 
-  it('prefers explicit KIMI_MSH_* env over the host identity headers', async () => {
+  it('prefers explicit XY_CODE_MSH_* env over the host identity headers', async () => {
     const home = await makeHome();
     await writeValidInstalledFile(home);
     const host = makeHost(
       home,
       stubProviderService(),
-      { KIMI_MSH_PLATFORM: 'custom_platform' },
+      { XY_CODE_MSH_PLATFORM: 'custom_platform' },
       noopTelemetryService,
       { requestHeaders: { 'X-Msh-Platform': 'xy_code_cli', 'X-Msh-Version': '2.9.0' } },
     );
@@ -1239,7 +1239,7 @@ describe('PluginService (plugin boundary)', () => {
       const servers = await svc.enabledMcpServers();
       expect(servers['plugin-demo:finance']).toEqual(
         expect.objectContaining({
-          env: expect.objectContaining({ KIMI_MSH_PLATFORM: 'custom_platform', KIMI_MSH_VERSION: '2.9.0' }),
+          env: expect.objectContaining({ XY_CODE_MSH_PLATFORM: 'custom_platform', XY_CODE_MSH_VERSION: '2.9.0' }),
         }),
       );
     } finally {

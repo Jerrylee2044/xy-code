@@ -471,7 +471,7 @@ async function probeLiveXYCodeProviders(): Promise<void> {
     const catalog = app.accessor.get(IProviderCatalogService);
     const registry = app.accessor.get(IProviderCatalogService);
 
-    const filter = process.env['KIMI_SELECT_TOOLS_MODELS']?.split(',').map((s) => s.trim());
+    const filter = process.env['XY_CODE_SELECT_TOOLS_MODELS']?.split(',').map((s) => s.trim());
     const models = await catalog.listModels();
     const targets = models.filter((m) => {
       if (filter !== undefined && !filter.includes(m.model)) return false;
@@ -574,7 +574,7 @@ async function probeTappedContext(): Promise<void> {
     const catalog = app.accessor.get(IProviderCatalogService);
     const registry = app.accessor.get(IProviderCatalogService);
 
-    const filter = process.env['KIMI_SELECT_TOOLS_MODELS']?.split(',').map((s) => s.trim());
+    const filter = process.env['XY_CODE_SELECT_TOOLS_MODELS']?.split(',').map((s) => s.trim());
     const models = await catalog.listModels();
     const targets = models.filter((m) => {
       if (filter !== undefined && !filter.includes(m.model)) return false;
@@ -663,9 +663,9 @@ async function probeTappedContext(): Promise<void> {
 
 async function main(): Promise<void> {
   await probeWireEncoding();
-  if (process.env['KIMI_SELECT_TOOLS_TAP'] === '1') {
+  if (process.env['XY_CODE_SELECT_TOOLS_TAP'] === '1') {
     await probeTappedContext();
-  } else if (process.env['KIMI_SELECT_TOOLS_SKIP_LIVE'] !== '1') {
+  } else if (process.env['XY_CODE_SELECT_TOOLS_SKIP_LIVE'] !== '1') {
     await probeLiveXYCodeProviders();
   }
   console.log('\nselect-tools: OK');

@@ -905,7 +905,7 @@ export class XYCodeTUI {
       }
       startupSpinner.dismiss();
       startupTrace('initMainTui:end');
-      if (process.env['KIMI_TUI_INPUT_LATENCY']) installInputLatencyProbe(this.state.ui);
+      if (process.env['XY_CODE_TUI_INPUT_LATENCY']) installInputLatencyProbe(this.state.ui);
       startupTrace('eventLoop:started');
       try {
         this.startBackgroundFdAutocomplete();

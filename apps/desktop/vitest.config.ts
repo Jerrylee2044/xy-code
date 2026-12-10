@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 import { xyCodeRendererViteConfig } from '@xy-code/vite-preset';
-import { KIMI_CORE_VERSION } from './scripts/xy-code-core-version.mjs';
+import { XY_CODE_CORE_VERSION } from './scripts/xy-code-core-version.mjs';
 import { HOST_COMPAT } from './scripts/pr-preview-compat.mjs';
 
 const preset = xyCodeRendererViteConfig({
@@ -15,8 +15,8 @@ export default defineConfig({
   plugins: preset.plugins,
   assetsInclude: preset.assetsInclude,
   define: {
-    __KIMI_CORE_VERSION__: JSON.stringify(KIMI_CORE_VERSION),
-    __KIMI_HOST_COMPAT__: JSON.stringify(HOST_COMPAT),
+    __XY_CODE_CORE_VERSION__: JSON.stringify(XY_CODE_CORE_VERSION),
+    __XY_CODE_HOST_COMPAT__: JSON.stringify(HOST_COMPAT),
   },
   resolve: {
     alias: {

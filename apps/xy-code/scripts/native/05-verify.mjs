@@ -6,7 +6,7 @@ export async function runVerifyStep({ requireGatekeeper = false } = {}) {
   const executable = nativeBinPath(target);
 
   if (process.platform === 'win32') {
-    if (process.env.KIMI_AZURE_TRUSTED_SIGNING !== 'true') {
+    if (process.env.XY_CODE_AZURE_TRUSTED_SIGNING !== 'true') {
       console.log('Verify step skipped (unsigned Windows build)');
       return;
     }
@@ -39,6 +39,6 @@ export async function runVerifyStep({ requireGatekeeper = false } = {}) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const requireGatekeeper = process.env.KIMI_VERIFY_GATEKEEPER === '1';
+  const requireGatekeeper = process.env.XY_CODE_VERIFY_GATEKEEPER === '1';
   await runVerifyStep({ requireGatekeeper });
 }

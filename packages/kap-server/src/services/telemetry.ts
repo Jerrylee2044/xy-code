@@ -12,7 +12,7 @@ import { createXYCodeDeviceId } from '@xy-code/xy-code-oauth';
 
 const SERVER_TELEMETRY_APP_NAME = 'xy-code-cli';
 const SERVER_TELEMETRY_UI_MODE = 'web';
-const TELEMETRY_DISABLE_ENV = 'KIMI_DISABLE_TELEMETRY';
+const TELEMETRY_DISABLE_ENV = 'XY_CODE_DISABLE_TELEMETRY';
 const TELEMETRY_DISABLE_ENV_VALUES = new Set(['1', 'true', 't', 'yes', 'y']);
 
 const TELEMETRY_SHUTDOWN_TIMEOUT_MS = 3_000;

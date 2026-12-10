@@ -3,22 +3,22 @@ import { createRequester } from '#/llm/requester';
 
 import { xyCodeAnthropicFiles, xyCodeFiles } from './files';
 import {
-  KIMI_DEFAULT_BASE_URL,
+  XY_CODE_DEFAULT_BASE_URL,
   xyCodeAnthropicProtocol,
   xyCodeOpenAIProtocol,
   xyCodeResponsesProtocol,
 } from './protocol';
 
 export { classifyXYCodeQuotaError } from './errors';
-export { KIMI_DEFAULT_BASE_URL, xyCodeAnthropicProtocol, xyCodeOpenAIProtocol, xyCodeResponsesProtocol } from './protocol';
+export { XY_CODE_DEFAULT_BASE_URL, xyCodeAnthropicProtocol, xyCodeOpenAIProtocol, xyCodeResponsesProtocol } from './protocol';
 
 const xyCodeEndpoint: LlmEndpoint = {
-  defaultBaseUrl: KIMI_DEFAULT_BASE_URL,
+  defaultBaseUrl: XY_CODE_DEFAULT_BASE_URL,
   files: xyCodeFiles,
 };
 
 const xyCodeAnthropicEndpoint: LlmEndpoint = {
-  defaultBaseUrl: KIMI_DEFAULT_BASE_URL,
+  defaultBaseUrl: XY_CODE_DEFAULT_BASE_URL,
   files: xyCodeAnthropicFiles,
 };
 

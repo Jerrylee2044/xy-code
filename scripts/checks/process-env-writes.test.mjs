@@ -70,7 +70,7 @@ await test('reads, copies, comparisons and vi.stubEnv do not count', () => {
 });
 
 await test('any direct write in a Vitest test fails with its location and vi.stubEnv in its place', () => {
-  const report = reportFor(["vi.stubEnv('KIMI_DEBUG', '1');", "process.env['XY_CODE_HOME'] = home;", "delete process.env['XY_CODE_HOME'];"].join('\n'));
+  const report = reportFor(["vi.stubEnv('XY_CODE_DEBUG', '1');", "process.env['XY_CODE_HOME'] = home;", "delete process.env['XY_CODE_HOME'];"].join('\n'));
   assert.match(report, /2 direct process\.env writes in Vitest tests/);
   assert.match(report, /paths\.test\.ts:2 {2}process\.env\['XY_CODE_HOME'\] = home;/);
   assert.match(report, /paths\.test\.ts:3 {2}delete process\.env\['XY_CODE_HOME'\];/);

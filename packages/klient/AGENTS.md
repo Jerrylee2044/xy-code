@@ -15,7 +15,7 @@
 ## 测试
 
 - 一套共享的一致性测试套件（`test/helpers/conformance.ts`）原样运行在每种传输方式上，`test/` 下每种传输方式各有一个测试文件。新的**全局**门面覆盖加到这套共享的一致性测试套件里，不要按传输方式分别加。
-- `test/e2e/legacy/` + `test/e2e/harness/`：legacy 的 `/api/v1` 真实服务端测试套件（从 server-e2e 迁移过来）。除非 `KIMI_SERVER_URL` 指向一个正在运行的服务端，否则它们会跳过；它们**必须保持原样继续运行**。v1 接口没有内存内的等价实现，所以这些套件只连真实服务端运行，不要试图用进程内的传输方式跑它们。
+- `test/e2e/legacy/` + `test/e2e/harness/`：legacy 的 `/api/v1` 真实服务端测试套件（从 server-e2e 迁移过来）。除非 `XY_CODE_SERVER_URL` 指向一个正在运行的服务端，否则它们会跳过；它们**必须保持原样继续运行**。v1 接口没有内存内的等价实现，所以这些套件只连真实服务端运行，不要试图用进程内的传输方式跑它们。
 - 已退役的 `scenarios/` 脚本已改写成测试套件：图片上传和终端（只有 v1 才有的接口）放在 `test/e2e/legacy/` 里。
 
 ## 可观测性（沿袭自 server-e2e）
@@ -27,7 +27,7 @@
 ## 命令参考
 
 - `pnpm --filter @xy-code/klient test`：所有 Vitest 测试套件（单元 + 一致性 + e2e；缺少所需的环境变量时，真实服务端用例会跳过）。
-- `KIMI_SERVER_URL=http://127.0.0.1:58627 pnpm --filter @xy-code/klient test`：连上正在运行的服务端，把 legacy 的真实服务端用例也包括进来。
+- `XY_CODE_SERVER_URL=http://127.0.0.1:58627 pnpm --filter @xy-code/klient test`：连上正在运行的服务端，把 legacy 的真实服务端用例也包括进来。
 - `pnpm --filter @xy-code/klient docker:e2e`：docker e2e；运行时根据当前工作区推导 runner 的名称/命名空间，避免不同工作区之间互相冲突。
 - `pnpm --filter @xy-code/klient typecheck` / `pnpm smoke`（基于 memory 传输方式的进程内冒烟测试；见 `examples/smoke.ts`）。
 - `pnpm --filter @xy-code/klient smoke:select-tools`：针对 kimi 类型 provider 的 select_tools（渐进式工具披露）探针：先用 stub 验证动态工具声明的 kimi 专有 wire 编码，再对每个真实的 kimi 模型实际跑一遍两步的 select→use 流程（见 `examples/xy-code-select-tools.ts`）。

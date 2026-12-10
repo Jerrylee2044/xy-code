@@ -210,13 +210,13 @@ async function main(): Promise<void> {
   console.log('kosong-config stress: OK');
 }
 
-const pinnedModelEnv = process.env['KIMI_MODEL_NAME'];
-delete process.env['KIMI_MODEL_NAME'];
+const pinnedModelEnv = process.env['XY_CODE_MODEL_NAME'];
+delete process.env['XY_CODE_MODEL_NAME'];
 try {
   await main();
 } catch (error) {
   console.error(error);
   process.exit(1);
 } finally {
-  if (pinnedModelEnv !== undefined) process.env['KIMI_MODEL_NAME'] = pinnedModelEnv;
+  if (pinnedModelEnv !== undefined) process.env['XY_CODE_MODEL_NAME'] = pinnedModelEnv;
 }

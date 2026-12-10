@@ -12,7 +12,7 @@ const emit = defineEmits<{ 'update:visible': [value: boolean] }>();
 const { t, locale } = useI18n();
 const update = useUpdateStatus();
 const config = configStore();
-const currentVersion = typeof __KIMI_CLIENT_VERSION__ === 'string' ? __KIMI_CLIENT_VERSION__ : '';
+const currentVersion = typeof __XY_CODE_CLIENT_VERSION__ === 'string' ? __XY_CODE_CLIENT_VERSION__ : '';
 const ready = computed(() => config.config !== null);
 const channel = computed(() => resolveForcedUpgradeChannel(
   currentVersion,

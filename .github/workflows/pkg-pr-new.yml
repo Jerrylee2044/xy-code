@@ -148,13 +148,13 @@ jobs:
         shell: bash
         env:
           GITHUB_REF_NAME: ${{ github.head_ref }}
-          KIMI_BUILD_COMMIT_SHA: ${{ github.event.pull_request.head.sha }}
-          KIMI_DESKTOP_PREVIEW_BUNDLE: '1'
-          KIMI_PR_NUMBER: ${{ github.event.pull_request.number }}
-          KIMI_PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          KIMI_PR_HEAD_REF: ${{ github.head_ref }}
-          KIMI_PR_TITLE: ${{ github.event.pull_request.title }}
-          KIMI_PR_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          XY_CODE_BUILD_COMMIT_SHA: ${{ github.event.pull_request.head.sha }}
+          XY_CODE_DESKTOP_PREVIEW_BUNDLE: '1'
+          XY_CODE_PR_NUMBER: ${{ github.event.pull_request.number }}
+          XY_CODE_PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          XY_CODE_PR_HEAD_REF: ${{ github.head_ref }}
+          XY_CODE_PR_TITLE: ${{ github.event.pull_request.title }}
+          XY_CODE_PR_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
           NATIVE_CHANGED: ${{ needs.changes.outputs.native_changed }}
         run: |
           set -euo pipefail

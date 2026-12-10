@@ -3,8 +3,8 @@ import { isAbsolute, join, relative, resolve } from 'pathe';
 
 import { describeUnknownError } from '#/app/config/configPure';
 import {
-  KIMI_PLUGIN_DIR_PATH,
-  KIMI_PLUGIN_ROOT_PATH,
+  XY_CODE_PLUGIN_DIR_PATH,
+  XY_CODE_PLUGIN_ROOT_PATH,
   PLUGIN_SYSTEM_PROMPT_MAX_BYTES,
   PluginManifestFileSchema,
   type PluginManifestFile,
@@ -228,8 +228,8 @@ function loadPluginDescriptor(
   pluginRoot: string,
   readManifest: (manifestPath: string) => PluginManifestFile,
 ): ManagedPluginDescriptor {
-  const rootManifest = join(pluginRoot, KIMI_PLUGIN_ROOT_PATH);
-  const dirManifest = join(pluginRoot, KIMI_PLUGIN_DIR_PATH);
+  const rootManifest = join(pluginRoot, XY_CODE_PLUGIN_ROOT_PATH);
+  const dirManifest = join(pluginRoot, XY_CODE_PLUGIN_DIR_PATH);
   const manifestPath = existsSync(rootManifest)
     ? rootManifest
     : existsSync(dirManifest)
@@ -238,7 +238,7 @@ function loadPluginDescriptor(
   if (manifestPath === undefined) {
     throw invalidPlugin(
       pluginRoot,
-      `no manifest at ${KIMI_PLUGIN_ROOT_PATH} or ${KIMI_PLUGIN_DIR_PATH}`,
+      `no manifest at ${XY_CODE_PLUGIN_ROOT_PATH} or ${XY_CODE_PLUGIN_DIR_PATH}`,
     );
   }
   const manifest = readManifest(manifestPath);

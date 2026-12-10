@@ -438,8 +438,8 @@ function gated(...gatedMcpServers: readonly WorkspaceTrustMcpServerInfo[]): Work
 describe('runV2Print', () => {
   beforeEach(() => {
     vi.stubEnv('XY_CODE_EXPERIMENTAL_FLAG', '1');
-    vi.stubEnv('KIMI_MODEL_OUTPUT_FORMAT', '');
-    vi.stubEnv('KIMI_DISABLE_TELEMETRY', '');
+    vi.stubEnv('XY_CODE_MODEL_OUTPUT_FORMAT', '');
+    vi.stubEnv('XY_CODE_DISABLE_TELEMETRY', '');
     vi.stubEnv('XY_CODE_OAUTH_HOST', 'https://auth.kimi.com');
     resetXYCodeRegionCache();
     trustInfo.mockResolvedValue(gated());
@@ -1127,8 +1127,8 @@ describe('runV2Print', () => {
     expect(loop.submit).toHaveBeenCalledTimes(1);
   });
 
-  it('honors KIMI_DISABLE_TELEMETRY: no cloud appender and no v1 pipeline', async () => {
-    vi.stubEnv('KIMI_DISABLE_TELEMETRY', '1');
+  it('honors XY_CODE_DISABLE_TELEMETRY: no cloud appender and no v1 pipeline', async () => {
+    vi.stubEnv('XY_CODE_DISABLE_TELEMETRY', '1');
     const stdout = writer();
     const stderr = writer();
     const { app, appServices } = makeFakeHarness();

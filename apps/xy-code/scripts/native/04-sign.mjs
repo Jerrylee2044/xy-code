@@ -49,7 +49,7 @@ function azureSigningEnv() {
   const profileName = process.env.AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE_NAME;
   if (!endpoint || !accountName || !profileName) {
     fail(
-      'KIMI_AZURE_TRUSTED_SIGNING=true requires AZURE_TRUSTED_SIGNING_ENDPOINT, ' +
+      'XY_CODE_AZURE_TRUSTED_SIGNING=true requires AZURE_TRUSTED_SIGNING_ENDPOINT, ' +
         'AZURE_TRUSTED_SIGNING_ACCOUNT_NAME and AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE_NAME to be set.',
     );
   }
@@ -99,7 +99,7 @@ export async function runSignStep({ identity = '-', keychainPath = null } = {}) 
     });
     await run('codesign', args);
   }
-  if (process.platform === 'win32' && process.env.KIMI_AZURE_TRUSTED_SIGNING === 'true') {
+  if (process.platform === 'win32' && process.env.XY_CODE_AZURE_TRUSTED_SIGNING === 'true') {
     await signWithAzureTrustedSigning(executable);
   }
 

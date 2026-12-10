@@ -15,7 +15,7 @@ import {
   type RuntimeEnvironmentValidationCode,
 } from '../../shared/runtime-environment';
 
-const ORIGINAL_ENV_KEY = 'KIMI_DESKTOP_ORIGINAL_ENV';
+const ORIGINAL_ENV_KEY = 'XY_CODE_DESKTOP_ORIGINAL_ENV';
 
 type OriginalEnvSnapshot = Record<RuntimeEnvironmentKey, string | null>;
 

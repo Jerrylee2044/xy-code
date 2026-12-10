@@ -95,7 +95,7 @@ function resolveProviderApiKey(provider: ProviderView, providerName: string): st
     return value;
   }
   if (isRecord(provider.env)) {
-    const fromEnv = nonEmptyString(provider.env['KIMI_API_KEY']);
+    const fromEnv = nonEmptyString(provider.env['XY_CODE_API_KEY']);
     if (fromEnv !== undefined) {
       if (provider.oauth !== undefined) {
         throw new Error(credentialConflictMessage('Provider', providerName, 'apiKey', 'oauth'));

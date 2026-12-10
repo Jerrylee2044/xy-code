@@ -13,7 +13,7 @@ export interface PrPreviewRuntimeContext {
   active: PrPreviewActiveInfo;
 }
 
-const GLOBAL_RUNTIME_KEY = '__KIMI_PR_PREVIEW_RUNTIME__' as const;
+const GLOBAL_RUNTIME_KEY = '__XY_CODE_PR_PREVIEW_RUNTIME__' as const;
 
 type GlobalWithPrPreview = typeof globalThis & {
   [GLOBAL_RUNTIME_KEY]?: PrPreviewRuntimeContext;
@@ -37,7 +37,7 @@ export function isPrPreviewActive(): boolean {
 }
 
 export function getEffectiveHostCompat(): HostCompatFingerprint {
-  return getPrPreviewRuntimeContext()?.hostCompat ?? __KIMI_HOST_COMPAT__;
+  return getPrPreviewRuntimeContext()?.hostCompat ?? __XY_CODE_HOST_COMPAT__;
 }
 
 export function resolvePrPreviewRendererDistRoot(): string | null {

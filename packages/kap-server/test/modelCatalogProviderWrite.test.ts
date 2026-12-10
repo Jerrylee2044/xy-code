@@ -606,7 +606,7 @@ describe('server-v2 /api/v1 provider write endpoints', () => {
     await boot(KEEP_DEFAULT_TOML);
     const { status, body } = await putJson<{ provider: { has_api_key: boolean } }>(
       '/api/v1/providers/openai',
-      { ...REPLACE_BODY, api_key_env: 'KIMI_TEST_REPLACE_ROUTE_KEY' },
+      { ...REPLACE_BODY, api_key_env: 'XY_CODE_TEST_REPLACE_ROUTE_KEY' },
     );
     expect(status).toBe(200);
 
@@ -615,7 +615,7 @@ describe('server-v2 /api/v1 provider write endpoints', () => {
       kimi: { type: 'kimi', api_key: 'sk-test' },
       openai: {
         type: 'openai',
-        api_key_env: 'KIMI_TEST_REPLACE_ROUTE_KEY',
+        api_key_env: 'XY_CODE_TEST_REPLACE_ROUTE_KEY',
         base_url: 'https://api.openai.example/v1',
         default_model: 'openai/gpt-4.1',
       },
@@ -628,7 +628,7 @@ describe('server-v2 /api/v1 provider write endpoints', () => {
     const { body } = await putJson<unknown>('/api/v1/providers/openai', {
       ...REPLACE_BODY,
       api_key: 'sk-inline',
-      api_key_env: 'KIMI_TEST_REPLACE_ROUTE_KEY',
+      api_key_env: 'XY_CODE_TEST_REPLACE_ROUTE_KEY',
     });
     expect(body.code).toBe(40001);
     expect(body.msg).toContain('mutually exclusive');
@@ -643,13 +643,13 @@ describe('server-v2 /api/v1 provider write endpoints', () => {
       ...CREATE_BODY,
       id: 'env-openai',
       api_key: undefined,
-      api_key_env: 'KIMI_TEST_REPLACE_ROUTE_KEY',
+      api_key_env: 'XY_CODE_TEST_REPLACE_ROUTE_KEY',
     });
     expect(created.status).toBe(201);
 
     const onDisk = await readConfigToml();
     expect(onDisk['providers']).toMatchObject({
-      'env-openai': { api_key_env: 'KIMI_TEST_REPLACE_ROUTE_KEY' },
+      'env-openai': { api_key_env: 'XY_CODE_TEST_REPLACE_ROUTE_KEY' },
     });
   });
 

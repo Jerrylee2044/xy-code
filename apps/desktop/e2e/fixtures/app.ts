@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { _electron, expect, test as base, type ElectronApplication, type Page, type TestInfo } from '@playwright/test';
 
 import {
-  KIMI_SERVICE_URL,
+  XY_CODE_SERVICE_URL,
   killProcessTree,
   xyCodeServiceStubs,
   NETWORK_GUARD_PRELOAD,
@@ -32,7 +32,7 @@ const PAGE_TIMEOUT_MS = 30_000;
 const STARTUP_TIMEOUT_MS = process.platform === 'win32' ? 90_000 : 30_000;
 const AUXILIARY_PAGES = /^app:\/\/renderer\/(browser-overlay|browser-control|screenshot|pin|capture-host)\b/;
 
-export const quietMode = process.env['KIMI_E2E_HEADLESS'] === '1';
+export const quietMode = process.env['XY_CODE_E2E_HEADLESS'] === '1';
 
 export interface NativeCall {
   readonly api: string;
@@ -187,13 +187,13 @@ export const test = base.extend<Options & Fixtures>({
         ...osHomeEnv(osHome),
         ...networkGuardEnv(networkLog, [...xyCodeServiceStubs(), OFFLINE_MODELS_DEV]),
         XY_CODE_HOME: home,
-        XY_CODE_BASE_URL: KIMI_SERVICE_URL,
-        KIMI_BROWSER_TEST_TOKEN: token,
-        KIMI_MCP_RECONNECT_INITIAL_DELAY_MS: '600000',
-        KIMI_MCP_RECONNECT_MAX_DELAY_MS: '600000',
-        KIMI_DESKTOP_NO_SHELL_ENV: '1',
-        KIMI_DESKTOP_E2E: quietMode ? 'quiet' : '1',
-        KIMI_E2E_DOWNLOADS_DIR: downloads,
+        XY_CODE_BASE_URL: XY_CODE_SERVICE_URL,
+        XY_CODE_BROWSER_TEST_TOKEN: token,
+        XY_CODE_MCP_RECONNECT_INITIAL_DELAY_MS: '600000',
+        XY_CODE_MCP_RECONNECT_MAX_DELAY_MS: '600000',
+        XY_CODE_DESKTOP_NO_SHELL_ENV: '1',
+        XY_CODE_DESKTOP_E2E: quietMode ? 'quiet' : '1',
+        XY_CODE_E2E_DOWNLOADS_DIR: downloads,
         LANG: 'en_US.UTF-8',
         ...appEnv,
       },

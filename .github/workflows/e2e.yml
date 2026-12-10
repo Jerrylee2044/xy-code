@@ -415,7 +415,7 @@ jobs:
       - name: Install dependencies, compiling node-pty for Electron only for Desktop
         run: pnpm install --frozen-lockfile
         env:
-          KIMI_SKIP_DESKTOP_PTY_REBUILD: ${{ matrix.surface != 'desktop' && '1' || '' }}
+          XY_CODE_SKIP_DESKTOP_PTY_REBUILD: ${{ matrix.surface != 'desktop' && '1' || '' }}
       - uses: actions/download-artifact@v8
         with:
           name: e2e-cli

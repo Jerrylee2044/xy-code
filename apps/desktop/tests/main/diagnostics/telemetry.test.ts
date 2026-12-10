@@ -98,7 +98,7 @@ describe('isTelemetryConsentEnabled', () => {
     expect(isTelemetryConsentEnabled(false, undefined)).toBe(false);
   });
 
-  it('is disabled by the KIMI_DISABLE_TELEMETRY truthy set, case/whitespace-insensitive', () => {
+  it('is disabled by the XY_CODE_DISABLE_TELEMETRY truthy set, case/whitespace-insensitive', () => {
     for (const env of ['1', 'true', 't', 'yes', 'y', ' TRUE ', 'Yes']) {
       expect(isTelemetryConsentEnabled(undefined, env)).toBe(false);
     }
@@ -117,7 +117,7 @@ describe('isTelemetryConsentEnabled', () => {
 
 describe('wireDesktopTelemetry', () => {
   beforeEach(() => {
-    vi.stubEnv('KIMI_DISABLE_TELEMETRY', undefined);
+    vi.stubEnv('XY_CODE_DISABLE_TELEMETRY', undefined);
     createCloudAppenderMock.mockReset();
     logMock.info.mockClear();
     logMock.error.mockClear();
@@ -136,8 +136,8 @@ describe('wireDesktopTelemetry', () => {
     expect(systemMetricsMock.start).not.toHaveBeenCalled();
   });
 
-  it('returns null when KIMI_DISABLE_TELEMETRY is truthy', async () => {
-    vi.stubEnv('KIMI_DISABLE_TELEMETRY', 'yes');
+  it('returns null when XY_CODE_DISABLE_TELEMETRY is truthy', async () => {
+    vi.stubEnv('XY_CODE_DISABLE_TELEMETRY', 'yes');
     const { core, telemetryService } = makeCore(undefined);
     const handle = await wireDesktopTelemetry(core as never, EXISTING_DEVICE);
     expect(handle).toBeNull();
@@ -280,7 +280,7 @@ describe('super properties injection', () => {
   let homeDir: string;
 
   beforeEach(async () => {
-    vi.stubEnv('KIMI_DISABLE_TELEMETRY', undefined);
+    vi.stubEnv('XY_CODE_DISABLE_TELEMETRY', undefined);
     createCloudAppenderMock.mockReset();
     nativeThemeMock.shouldUseDarkColors = false;
     setRuntimeLocale(undefined);

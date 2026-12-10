@@ -255,12 +255,12 @@ Before planning a copy:
     in Claude Code (the dollar-prefixed `ARGUMENTS` placeholder, its `[N]`
     indexed form, positional `$N`, and declared argument names), so they need
     no warning. XYCode's skill-directory and session-ID placeholders are named
-    `KIMI_SKILL_DIR` and `KIMI_SESSION_ID`, written in the same dollar-brace
+    `XY_CODE_SKILL_DIR` and `XY_CODE_SESSION_ID`, written in the same dollar-brace
     form as Claude's `${CLAUDE_SKILL_DIR}`.
   - Claude-only: `allowed-tools`, `disallowed-tools`, `context: fork`, `agent`,
     `background`, `model`, `effort`, `hooks`, `paths`, `user-invocable`,
-    `argument-hint`, `${CLAUDE_SKILL_DIR}` (suggest XYCode's `KIMI_SKILL_DIR`
-    placeholder), `${CLAUDE_SESSION_ID}` (suggest XYCode's `KIMI_SESSION_ID`
+    `argument-hint`, `${CLAUDE_SKILL_DIR}` (suggest XYCode's `XY_CODE_SKILL_DIR`
+    placeholder), `${CLAUDE_SESSION_ID}` (suggest XYCode's `XY_CODE_SESSION_ID`
     placeholder), `${CLAUDE_PROJECT_DIR}`, `${CLAUDE_EFFORT}`, and dynamic
     shell injection with ``!`command` ``.
   - Codex-only: `agents/openai.yaml` metadata inside the bundle.

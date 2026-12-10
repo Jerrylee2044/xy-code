@@ -42,7 +42,7 @@ export class HostConnectError extends Error {
   }
 }
 
-const BOOTSTRAP_MARKER = '__KIMI_ENSURE_DAEMON__';
+const BOOTSTRAP_MARKER = '__XY_CODE_ENSURE_DAEMON__';
 const DEFAULT_REMOTE_BIN = '~/.xy-code/bin/kimi';
 const BARE_BIN = /^[A-Za-z0-9._+-]+$/;
 const VERSION_LINE = /^v?\d+\.\d+\.\d+\S*$/;

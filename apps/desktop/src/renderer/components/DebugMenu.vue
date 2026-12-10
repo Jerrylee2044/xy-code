@@ -23,11 +23,11 @@ const runtimeEnv = useRuntimeEnvironment();
 const envModalOpen = ref(false);
 
 const buildInfo = (() => {
-  const version = typeof __KIMI_CLIENT_VERSION__ === 'string' && __KIMI_CLIENT_VERSION__.trim() !== '' ? __KIMI_CLIENT_VERSION__ : '';
-  const sha = typeof __KIMI_COMMIT_SHA__ === 'string' ? __KIMI_COMMIT_SHA__ : '';
+  const version = typeof __XY_CODE_CLIENT_VERSION__ === 'string' && __XY_CODE_CLIENT_VERSION__.trim() !== '' ? __XY_CODE_CLIENT_VERSION__ : '';
+  const sha = typeof __XY_CODE_COMMIT_SHA__ === 'string' ? __XY_CODE_COMMIT_SHA__ : '';
   let built = '';
-  if (typeof __KIMI_BUILD_TIME__ === 'string' && __KIMI_BUILD_TIME__.trim() !== '') {
-    const d = new Date(__KIMI_BUILD_TIME__);
+  if (typeof __XY_CODE_BUILD_TIME__ === 'string' && __XY_CODE_BUILD_TIME__.trim() !== '') {
+    const d = new Date(__XY_CODE_BUILD_TIME__);
     if (!Number.isNaN(d.getTime())) {
       built = d.toLocaleString();
     }
@@ -152,7 +152,7 @@ onUnmounted(() => {
 });
 
 const branchLabel =
-  typeof __KIMI_BRANCH__ === 'string' && __KIMI_BRANCH__.trim() !== '' ? __KIMI_BRANCH__.trim() : 'debug';
+  typeof __XY_CODE_BRANCH__ === 'string' && __XY_CODE_BRANCH__.trim() !== '' ? __XY_CODE_BRANCH__.trim() : 'debug';
 
 function stripUrlProtocol(raw: string): string {
   return raw.replace(/^https?:\/\//i, '').replace(/\/$/, '');

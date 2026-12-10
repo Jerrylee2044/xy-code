@@ -6,7 +6,7 @@
 
 - [#5657](https://github.com/Jerrylee2044/xy-code/pull/5657) [`262d0ce`](https://github.com/Jerrylee2044/xy-code/commit/262d0ce45f485fe0ecdb3c1a92f4e5bdbbf3e864) Thanks [@RealKai42](https://github.com/RealKai42)! - Add a harness subscription that reports the current config warnings whenever they change, for example after config.toml is edited and reloaded.
 
-- [#5333](https://github.com/Jerrylee2044/xy-code/pull/5333) [`a731006`](https://github.com/Jerrylee2044/xy-code/commit/a731006e0204ffb2aafd5eb5b4f24996fbaaa3d8) Thanks [@wbxl2000](https://github.com/wbxl2000)! - Replace single-tier experimental flag defaults with per-surface `experimental` / `beta` / `ga` stages, profile-isolated `[experimental.cli]` / `[experimental.desktop]` config buckets, effect-timing metadata, `getExperimentalBetaState()`, and one-time `KIMI_CODE_EXPERIMENTAL_FLAG=1` startup migration for `tower`; `WaitFor` is no longer enabled by default unless configured via `[experimental.cli] wait_for = true` or `KIMI_CODE_EXPERIMENTAL_WAIT_FOR=1`.
+- [#5333](https://github.com/Jerrylee2044/xy-code/pull/5333) [`a731006`](https://github.com/Jerrylee2044/xy-code/commit/a731006e0204ffb2aafd5eb5b4f24996fbaaa3d8) Thanks [@wbxl2000](https://github.com/wbxl2000)! - Replace single-tier experimental flag defaults with per-surface `experimental` / `beta` / `ga` stages, profile-isolated `[experimental.cli]` / `[experimental.desktop]` config buckets, effect-timing metadata, `getExperimentalBetaState()`, and one-time `XY_CODE_CODE_EXPERIMENTAL_FLAG=1` startup migration for `tower`; `WaitFor` is no longer enabled by default unless configured via `[experimental.cli] wait_for = true` or `XY_CODE_CODE_EXPERIMENTAL_WAIT_FOR=1`.
 
 - [#5562](https://github.com/Jerrylee2044/xy-code/pull/5562) [`f3beb18`](https://github.com/Jerrylee2044/xy-code/commit/f3beb188c18664088d223e33b1d5c13e48954546) Thanks [@Grapedge](https://github.com/Grapedge)! - Add workspace listing, profile lookup, and silent workspace switching for XYCode Code OAuth accounts.
 
@@ -346,7 +346,7 @@
 
 ### Minor Changes
 
-- [#270](https://github.com/Jerrylee2044/xy-code/pull/270) [`ac37d74`](https://github.com/Jerrylee2044/xy-code/commit/ac37d7448458fdb73fbe00e35856dcf44a13f734) - Add experimental goal mode for longer tasks that need more than one turn. Turn it on with `KIMI_CODE_EXPERIMENTAL_GOAL_COMMAND=1` before you start XYCode.
+- [#270](https://github.com/Jerrylee2044/xy-code/pull/270) [`ac37d74`](https://github.com/Jerrylee2044/xy-code/commit/ac37d7448458fdb73fbe00e35856dcf44a13f734) - Add experimental goal mode for longer tasks that need more than one turn. Turn it on with `XY_CODE_CODE_EXPERIMENTAL_GOAL_COMMAND=1` before you start XYCode.
 
   Use `/goal <objective>` in the TUI when you want XYCode to keep working on one task across turns. For example:
 

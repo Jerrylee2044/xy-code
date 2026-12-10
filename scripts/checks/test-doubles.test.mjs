@@ -7,7 +7,7 @@ import {
   ENGINE_HARNESS_IMPORTERS,
   formatReport,
   isCheckedFile,
-  KIMI_CLIENT_PROTOCOL_TESTS,
+  XY_CODE_CLIENT_PROTOCOL_TESTS,
   MODEL_CATALOG_CLIENT_PROTOCOL_TESTS,
   PLUGIN_MARKETPLACE_CLIENT_PROTOCOL_TESTS,
   PROXY_CLIENT_PROTOCOL_TESTS,
@@ -108,7 +108,7 @@ await test('a hand-written config service counts unless the file is a listed cli
     },
   ]);
   assert.deepEqual(counts['kimi-service-stub'], { 'packages/kap-server/test/clientConfigs.test.ts': 4 });
-  for (const reason of KIMI_CLIENT_PROTOCOL_TESTS.values()) assert.ok(reason.length > 0);
+  for (const reason of XY_CODE_CLIENT_PROTOCOL_TESTS.values()) assert.ok(reason.length > 0);
   const added = formatReport(compareCounts({}, counts)).join('\n');
   assert.match(added, /client or resource configs with the testkit fake XYCode services/);
 });

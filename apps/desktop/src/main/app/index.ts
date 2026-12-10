@@ -15,7 +15,7 @@ import {
 
 const DEV_RELAUNCH_EXIT_CODE = 75;
 
-if (!app.isPackaged && process.env['KIMI_DESKTOP_DEV_SUPERVISOR'] === '1') {
+if (!app.isPackaged && process.env['XY_CODE_DESKTOP_DEV_SUPERVISOR'] === '1') {
   let devRelaunchRequested = false;
   const originalExit = app.exit.bind(app);
   app.relaunch = (): void => {

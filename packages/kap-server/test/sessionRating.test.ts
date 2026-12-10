@@ -54,7 +54,7 @@ const OPEN_RIGHT_AWAY_SURVEY_POPUP = {
 
 function serverEnv(extra: Record<string, string>): Record<string, string | undefined> {
   const env: Record<string, string | undefined> = { ...process.env, ...extra };
-  delete env['KIMI_DISABLE_TELEMETRY'];
+  delete env['XY_CODE_DISABLE_TELEMETRY'];
   return env;
 }
 

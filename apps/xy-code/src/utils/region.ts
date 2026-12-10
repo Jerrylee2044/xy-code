@@ -6,7 +6,7 @@ import {
 import {
   createXYCodeRegionResolver,
   XY_CODE_OAUTH_KEY,
-  KIMI_REGION_PROFILES,
+  XY_CODE_REGION_PROFILES,
   resolveXYCodeRuntimeAuth,
   type XYCodeRegion,
   type ManagedXYCodeRuntimeAuth,
@@ -82,11 +82,11 @@ export function currentXYCodeRegion(): XYCodeRegion {
 }
 
 export function currentXYCodeProfile(): XYCodeRegionProfile {
-  return KIMI_REGION_PROFILES[currentXYCodeRegion()];
+  return XY_CODE_REGION_PROFILES[currentXYCodeRegion()];
 }
 
 export function freshXYCodeProfile(): XYCodeRegionProfile {
-  return KIMI_REGION_PROFILES[resolveXYCodeRegionFresh().region];
+  return XY_CODE_REGION_PROFILES[resolveXYCodeRegionFresh().region];
 }
 
 export function refreshXYCodeRegion(): XYCodeRegion {

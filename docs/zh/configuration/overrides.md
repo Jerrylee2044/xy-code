@@ -6,15 +6,15 @@ XY Code CLI 有三个地方可以影响运行参数：配置文件、命令行�
 - **命令行选项** 做本次启动的临时切换，退出后失效
 - **环境变量** 主要负责数据目录定位、OAuth 端点切换，以及少数运行时开关。它**不是配置字段的通用后备来源**
 
-凭证解析不读取 shell 环境变量：在终端 `export KIMI_API_KEY=xxx` 不会生效。原因见下文[供应商凭证](#供应商凭证)。
+凭证解析不读取 shell 环境变量：在终端 `export XY_CODE_API_KEY=xxx` 不会生效。原因见下文[供应商凭证](#供应商凭证)。
 
 ## 环境变量的三类作用
 
 环境变量按作用分三类，不能合并成一条线性优先级：
 
 1. **定位配置文件**：`XY_CODE_HOME` 决定数据根目录，配置文件路径因此变为 `$XY_CODE_HOME/config.toml`。这一步先于其他所有解析，不是普通参数的后备来源。
-2. **运行时开关**：`KIMI_DISABLE_TELEMETRY` 等少量变量直接关闭对应子系统。即使 `config.toml` 里 `telemetry = true`，只要这个变量是真值，遥测就会被禁用。语义是 "额外禁用"，不是 "普通覆盖"。
-3. **运行端点与诊断**：`XY_CODE_OAUTH_HOST`、`XY_CODE_BASE_URL`、`KIMI_LOG_LEVEL` 等在 OAuth 或日志子系统初始化时读取。完整列表见[环境变量](./env-vars.md)。
+2. **运行时开关**：`XY_CODE_DISABLE_TELEMETRY` 等少量变量直接关闭对应子系统。即使 `config.toml` 里 `telemetry = true`，只要这个变量是真值，遥测就会被禁用。语义是 "额外禁用"，不是 "普通覆盖"。
+3. **运行端点与诊断**：`XY_CODE_OAUTH_HOST`、`XY_CODE_BASE_URL`、`XY_CODE_LOG_LEVEL` 等在 OAuth 或日志子系统初始化时读取。完整列表见[环境变量](./env-vars.md)。
 
 ## 普通运行参数的优先级
 
@@ -28,7 +28,7 @@ XY Code CLI 有三个地方可以影响运行参数：配置文件、命令行�
 少数环境变量明确覆盖特定配置字段，例如 `XY_CODE_BACKGROUND_KEEP_ALIVE_ON_EXIT` 的优先级高于 `[background].keep_alive_on_exit`。这类例外在[环境变量](./env-vars.md)和[配置文件](./config-files.md)对应字段里都有标注。
 
 ::: warning
-**普通运行参数不会从 shell 环境变量取后备值。** 供应商的 `api_key` / `base_url` 只从 `config.toml`（包括 `[providers.<name>.env]` 子表）读取，不会回退到 shell 里 `export` 的变量。例外有两处：`KIMI_MODEL_*` 系列和供应商的 `api_key_env` 字段，这两个显式通道*确实*会从 shell 读取凭证，详见[用环境变量定义模型](./env-vars.md#用环境变量定义模型kimi_model_)和[供应商凭证](#供应商凭证)。
+**普通运行参数不会从 shell 环境变量取后备值。** 供应商的 `api_key` / `base_url` 只从 `config.toml`（包括 `[providers.<name>.env]` 子表）读取，不会回退到 shell 里 `export` 的变量。例外有两处：`XY_CODE_MODEL_*` 系列和供应商的 `api_key_env` 字段，这两个显式通道*确实*会从 shell 读取凭证，详见[用环境变量定义模型](./env-vars.md#用环境变量定义模型kimi_model_)和[供应商凭证](#供应商凭证)。
 :::
 
 目前 CLI 只读取一份用户级配置文件，没有项目级配置文件机制。需要在不同项目间隔离配置时，用 `XY_CODE_HOME` 指向不同的数据目录，见下文[典型场景](#典型场景)。
@@ -41,7 +41,7 @@ XY Code CLI 有三个地方可以影响运行参数：配置文件、命令行�
 
 1. `[providers.<name>].api_key`：配置文件里直接写的密钥
 2. `[providers.<name>].api_key_env`：指定一个 shell 环境变量名，从该变量读取密钥
-3. `[providers.<name>.env]` 子表里的对应键（`KIMI_API_KEY`、`ANTHROPIC_API_KEY` 等）：上面两个字段都不存在时才读这里
+3. `[providers.<name>.env]` 子表里的对应键（`XY_CODE_API_KEY`、`ANTHROPIC_API_KEY` 等）：上面两个字段都不存在时才读这里
 4. 三者都缺 → 启动报错，提示该供应商缺少凭证
 
 `api_key` 和 `api_key_env` 是互斥的替代项，不是优先级回退链：只能设置其中一个——同时设置会被判为配置冲突，`api_key_env` 与 `oauth` 同设同样会被拒绝。
@@ -97,7 +97,7 @@ XY_CODE_HOME="$PWD/.kimi-sandbox" xycode
 
 ```toml
 [providers.kimi.env]
-KIMI_API_KEY = "sk-test"
+XY_CODE_API_KEY = "sk-test"
 ```
 
 **跳过审批运行批处理任务**：

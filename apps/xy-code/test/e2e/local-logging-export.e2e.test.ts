@@ -12,7 +12,7 @@ import { createXYCodeHarness } from '@xy-code/xy-code-sdk';
 
 const GLOBAL_LOG = 'logs/global/xy-code.log';
 const MAIN_WIRE = 'agents/main/wire.jsonl';
-const ENABLED = process.env['KIMI_E2E'] === '1';
+const ENABLED = process.env['XY_CODE_E2E'] === '1';
 
 let homeDir: string;
 let workDir: string;
@@ -21,7 +21,7 @@ beforeEach(async () => {
   homeDir = await mkdtemp(join(tmpdir(), 'kimi-cli-log-home-'));
   workDir = await mkdtemp(join(tmpdir(), 'kimi-cli-log-work-'));
   vi.stubEnv('XY_CODE_HOME', homeDir);
-  vi.stubEnv('KIMI_LOG_LEVEL', 'info');
+  vi.stubEnv('XY_CODE_LOG_LEVEL', 'info');
 });
 
 afterEach(async () => {

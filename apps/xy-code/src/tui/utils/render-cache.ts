@@ -1,4 +1,4 @@
-let enabled = process.env['KIMI_TUI_NO_RENDER_CACHE'] !== '1';
+let enabled = process.env['XY_CODE_TUI_NO_RENDER_CACHE'] !== '1';
 
 export function isRenderCacheEnabled(): boolean {
   return enabled;

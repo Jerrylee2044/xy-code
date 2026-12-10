@@ -160,7 +160,7 @@ of the Python child process. It was removed with that process model.
 - MCP server environment variables remain in `mcp.json`.
 - proxy and other process-level variables are inherited from the Extension
   Host environment.
-- a legacy `KIMI_SHARE_DIR` in the removed setting is consulted only as an
+- a legacy `XY_CODE_SHARE_DIR` in the removed setting is consulted only as an
   additional migration source.
 - other values from the removed global environment map are not migrated.
 
@@ -241,7 +241,7 @@ maintain another config/session translator.
 ### Sources and target
 
 - default source: `~/.kimi`;
-- optional additional source: a valid legacy `KIMI_SHARE_DIR` from the removed
+- optional additional source: a valid legacy `XY_CODE_SHARE_DIR` from the removed
   VS Code setting;
 - target: the SDK-resolved XY Code home.
 

@@ -16,8 +16,8 @@ import { ProviderCatalogService } from '#/features/providerCatalog/catalog/provi
 const ENV_KEYS = [
   'OPENAI_API_KEY',
   'OPENAI_BASE_URL',
-  'KIMI_API_KEY',
-  'KIMI_BASE_URL',
+  'XY_CODE_API_KEY',
+  'XY_CODE_BASE_URL',
   'GOOGLE_API_KEY',
   'VERTEXAI_API_KEY',
 ] as const;
@@ -310,7 +310,7 @@ describe('ProviderCatalogService routes', () => {
 
 describe('resolveProviderEndpoint', () => {
   it('resolves the kimi endpoint chain from process.env', () => {
-    vi.stubEnv('KIMI_API_KEY', 'sk-kimi-env');
+    vi.stubEnv('XY_CODE_API_KEY', 'sk-kimi-env');
     expect(resolveProviderEndpoint('kimi')).toEqual({
       apiKey: 'sk-kimi-env',
       baseUrl: 'https://api.moonshot.ai/v1',
@@ -318,8 +318,8 @@ describe('resolveProviderEndpoint', () => {
   });
 
   it('reads a caller-supplied env bag instead of process.env', () => {
-    vi.stubEnv('KIMI_API_KEY', 'sk-kimi-env');
-    expect(resolveProviderEndpoint('kimi', { KIMI_BASE_URL: 'https://example.com/v1' })).toEqual({
+    vi.stubEnv('XY_CODE_API_KEY', 'sk-kimi-env');
+    expect(resolveProviderEndpoint('kimi', { XY_CODE_BASE_URL: 'https://example.com/v1' })).toEqual({
       baseUrl: 'https://example.com/v1',
     });
   });
@@ -365,8 +365,8 @@ describe('kimi provider definitions', () => {
     expect(responses?.requester).toBeDefined();
     for (const definition of [native, anthropic, responses]) {
       expect(definition?.endpoint).toEqual({
-        apiKeyEnv: 'KIMI_API_KEY',
-        baseUrlEnv: 'KIMI_BASE_URL',
+        apiKeyEnv: 'XY_CODE_API_KEY',
+        baseUrlEnv: 'XY_CODE_BASE_URL',
         defaultBaseUrl: 'https://api.moonshot.ai/v1',
       });
       expect(definition?.hostHeaders).toBe('full');

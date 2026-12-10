@@ -12,7 +12,7 @@ export function resolveLegacySourceHome(
   cwd: string,
 ): LegacySourceResolution {
   const defaultHome = join(home, '.kimi');
-  const shareDir = env['KIMI_SHARE_DIR'];
+  const shareDir = env['XY_CODE_SHARE_DIR'];
   if (shareDir === undefined || shareDir.trim() === '') {
     return { sourceHome: defaultHome, origin: 'default' };
   }

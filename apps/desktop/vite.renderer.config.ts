@@ -18,8 +18,8 @@ const preset = xyCodeRendererViteConfig({
   root,
   iconsDir,
   defines: {
-    __KIMI_DEV_PROXY_TARGET__: JSON.stringify(''),
-    __KIMI_CLIENT_VERSION__: JSON.stringify(pkg.version),
+    __XY_CODE_DEV_PROXY_TARGET__: JSON.stringify(''),
+    __XY_CODE_CLIENT_VERSION__: JSON.stringify(pkg.version),
     __XY_CODE_DESKTOP__: JSON.stringify(true),
   },
 });

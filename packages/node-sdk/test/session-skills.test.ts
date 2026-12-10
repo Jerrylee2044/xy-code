@@ -25,7 +25,7 @@ const { Session } = await import('#/index');
 const tempDirs: string[] = [];
 
 const CONFIG_ENV_PATTERN =
-  /^(KIMI_MODEL_|KIMI_LOOP_|KIMI_MCP_|KIMI_WEB_|KIMI_IMAGE_|XY_CODE_BACKGROUND_|XY_CODE_MODEL_CATALOG_)/;
+  /^(XY_CODE_MODEL_|XY_CODE_LOOP_|XY_CODE_MCP_|XY_CODE_WEB_|XY_CODE_IMAGE_|XY_CODE_BACKGROUND_|XY_CODE_MODEL_CATALOG_)/;
 
 function scrubConfigEnv(): void {
   for (const [key, value] of Object.entries(process.env)) {

@@ -5,12 +5,12 @@ const os = require('node:os');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 
-const notarize = process.env.KIMI_DESKTOP_NOTARIZE === 'true';
+const notarize = process.env.XY_CODE_DESKTOP_NOTARIZE === 'true';
 
-const azureTrustedSigning = process.env.KIMI_DESKTOP_AZURE_TRUSTED_SIGNING === 'true';
+const azureTrustedSigning = process.env.XY_CODE_DESKTOP_AZURE_TRUSTED_SIGNING === 'true';
 
-const canary = process.env.KIMI_DESKTOP_CANARY === 'true';
-const preview = process.env.KIMI_DESKTOP_PREVIEW === 'true';
+const canary = process.env.XY_CODE_DESKTOP_CANARY === 'true';
+const preview = process.env.XY_CODE_DESKTOP_PREVIEW === 'true';
 if (canary && preview) throw new Error('Canary and Preview builds are mutually exclusive');
 const iconChannel = preview ? 'preview' : canary ? 'canary' : null;
 

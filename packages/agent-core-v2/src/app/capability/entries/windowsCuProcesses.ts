@@ -7,8 +7,8 @@ import type { CapabilityEntryContext } from './context';
 export function windowsCuProcessScript(stop: boolean): string {
   return `
 $ErrorActionPreference = 'Stop'
-$candidates = @($env:KIMI_CU_WINDOWS_EXE)
-if ($env:KIMI_CU_WINDOWS_HOME) { $candidates += (Join-Path $env:KIMI_CU_WINDOWS_HOME 'kimi-cu.exe') }
+$candidates = @($env:XY_CODE_CU_WINDOWS_EXE)
+if ($env:XY_CODE_CU_WINDOWS_HOME) { $candidates += (Join-Path $env:XY_CODE_CU_WINDOWS_HOME 'kimi-cu.exe') }
 if ($env:LOCALAPPDATA) { $candidates += (Join-Path $env:LOCALAPPDATA 'XYCodeCU\\kimi-cu.exe') }
 if ($env:ProgramFiles) { $candidates += (Join-Path $env:ProgramFiles 'XYCodeCU\\kimi-cu.exe') }
 $paths = @($candidates | Where-Object { -not [string]::IsNullOrWhiteSpace($_) } | ForEach-Object { [IO.Path]::GetFullPath($_) })

@@ -432,8 +432,8 @@ describe('progressive tool disclosure end-to-end', () => {
     },
   );
 
-  it('does not wait for pending startup MCP discovery when KIMI_MCP_STARTUP_WAIT_MS is 0', async (context) => {
-    vi.stubEnv('KIMI_MCP_STARTUP_WAIT_MS', '0');
+  it('does not wait for pending startup MCP discovery when XY_CODE_MCP_STARTUP_WAIT_MS is 0', async (context) => {
+    vi.stubEnv('XY_CODE_MCP_STARTUP_WAIT_MS', '0');
     const ready = createControlledPromise<void>();
     const waiting = createControlledPromise<void>();
     await withTestkitMcpAgent(context, { ready, onWait: waiting.resolve }, async (agent, model) => {

@@ -379,14 +379,14 @@ export class LegacyMigrationManager {
         warnings.push({
           code: "invalid-share-dir",
           message:
-            "The legacy KIMI_SHARE_DIR is relative, but no workspace is open; this migration source was ignored.",
+            "The legacy XY_CODE_SHARE_DIR is relative, but no workspace is open; this migration source was ignored.",
         });
       } else {
         sourceHome = resolve(this.workspaceRoot, shareDir.value);
         warnings.push({
           code: "relative-share-dir",
           sourceHome,
-          message: `The legacy relative KIMI_SHARE_DIR was resolved against the workspace: ${sourceHome}`,
+          message: `The legacy relative XY_CODE_SHARE_DIR was resolved against the workspace: ${sourceHome}`,
         });
       }
 
@@ -394,7 +394,7 @@ export class LegacyMigrationManager {
         warnings.push({
           code: "source-equals-target",
           sourceHome,
-          message: "The legacy KIMI_SHARE_DIR resolves to the XY Code home and was ignored.",
+          message: "The legacy XY_CODE_SHARE_DIR resolves to the XY Code home and was ignored.",
         });
       } else if (
         sourceHome !== undefined &&
@@ -426,12 +426,12 @@ function readLegacyShareDir(
     };
   }
 
-  const value = (environmentVariables as Record<string, unknown>)["KIMI_SHARE_DIR"];
+  const value = (environmentVariables as Record<string, unknown>)["XY_CODE_SHARE_DIR"];
   if (value === undefined) return { kind: "missing" };
   if (typeof value !== "string" || value.trim().length === 0) {
     return {
       kind: "invalid",
-      message: "The legacy KIMI_SHARE_DIR must be a non-empty string and was ignored.",
+      message: "The legacy XY_CODE_SHARE_DIR must be a non-empty string and was ignored.",
     };
   }
   return { kind: "value", value };

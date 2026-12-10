@@ -18,7 +18,7 @@
 
 - [#5579](https://github.com/Jerrylee2044/xy-code/pull/5579) [`6c6021b`](https://github.com/Jerrylee2044/xy-code/commit/6c6021b89e556277b9456ab92f8c52e85143178a) Thanks [@Grapedge](https://github.com/Grapedge)! - Add personal and business workspace switching in the account menu.
 
-- [#5333](https://github.com/Jerrylee2044/xy-code/pull/5333) [`a731006`](https://github.com/Jerrylee2044/xy-code/commit/a731006e0204ffb2aafd5eb5b4f24996fbaaa3d8) Thanks [@wbxl2000](https://github.com/wbxl2000)! - Split Settings > Lab into `Beta` (`Context usage` and `Prompt prediction`, with an `Enable all Beta features` switch) and `Experimental` (`Progress updates`, `Session mentions`, `Tabbed session list`, and `Tower multi-agent mode`), store Desktop Lab toggles under `[experimental.desktop]` in `config.toml` (isolated from CLI `[experimental.cli]` and login-shell `KIMI_CODE_EXPERIMENTAL_*` exports) with automatic migration from legacy `localStorage`, and scope `KIMI_CODE_EXPERIMENTAL_FLAG=1` to `Beta` features; the `WaitFor` tool is also no longer enabled by default (set `[experimental.desktop] wait_for = true` or `KIMI_CODE_EXPERIMENTAL_WAIT_FOR=1` to enable it).
+- [#5333](https://github.com/Jerrylee2044/xy-code/pull/5333) [`a731006`](https://github.com/Jerrylee2044/xy-code/commit/a731006e0204ffb2aafd5eb5b4f24996fbaaa3d8) Thanks [@wbxl2000](https://github.com/wbxl2000)! - Split Settings > Lab into `Beta` (`Context usage` and `Prompt prediction`, with an `Enable all Beta features` switch) and `Experimental` (`Progress updates`, `Session mentions`, `Tabbed session list`, and `Tower multi-agent mode`), store Desktop Lab toggles under `[experimental.desktop]` in `config.toml` (isolated from CLI `[experimental.cli]` and login-shell `XY_CODE_CODE_EXPERIMENTAL_*` exports) with automatic migration from legacy `localStorage`, and scope `XY_CODE_CODE_EXPERIMENTAL_FLAG=1` to `Beta` features; the `WaitFor` tool is also no longer enabled by default (set `[experimental.desktop] wait_for = true` or `XY_CODE_CODE_EXPERIMENTAL_WAIT_FOR=1` to enable it).
 
 - [#5748](https://github.com/Jerrylee2044/xy-code/pull/5748) [`7e16ccd`](https://github.com/Jerrylee2044/xy-code/commit/7e16ccddabeaf5c4a8fdab589fe0b96ee4357284) Thanks [@sailist](https://github.com/sailist)! - Add organization-managed policy support for enforcing configuration, system-prompt instructions, hooks, MCP servers, read-only managed plugins, and model, permission, tool, and plugin restrictions. Administrators can place `config.toml`, `config.d/*.toml`, `policy.toml`, `AGENTS.md`, `rules/*.md`, `mcp.json`, or `plugins/<dir>/` in `/Library/Application Support/XYCode/Code` (macOS), `/etc/kimi/code` (Linux), or `%ProgramData%\XYCode\Code` (Windows) to apply them to every session, including resumed sessions.
 
@@ -26,7 +26,7 @@
 
 - [#5091](https://github.com/Jerrylee2044/xy-code/pull/5091) [`48de2e1`](https://github.com/Jerrylee2044/xy-code/commit/48de2e11765a2190488f2d757c4b9fa20f5ce1c7) Thanks [@chengluyu](https://github.com/chengluyu)! - Add per-session git worktrees. Choose Worktree in the Environment selector when starting a session on a git project to run it on its own branch in a separate directory, and manage worktrees in Settings > Worktrees.
 
-- [#5521](https://github.com/Jerrylee2044/xy-code/pull/5521) [`ccbe111`](https://github.com/Jerrylee2044/xy-code/commit/ccbe111d7203de72eef4128ab478f13f92cec1f1) Thanks [@sailist](https://github.com/sailist)! - Start new sessions with swarm mode on when the `KIMI_CODE_SWARM=1` environment variable is set. Turning swarm mode on no longer injects a workflow reminder into the conversation.
+- [#5521](https://github.com/Jerrylee2044/xy-code/pull/5521) [`ccbe111`](https://github.com/Jerrylee2044/xy-code/commit/ccbe111d7203de72eef4128ab478f13f92cec1f1) Thanks [@sailist](https://github.com/sailist)! - Start new sessions with swarm mode on when the `XY_CODE_CODE_SWARM=1` environment variable is set. Turning swarm mode on no longer injects a workflow reminder into the conversation.
 
 - [#5663](https://github.com/Jerrylee2044/xy-code/pull/5663) [`5eb183d`](https://github.com/Jerrylee2044/xy-code/commit/5eb183d973d818688bf47b6cde5c84648e4b5c80) Thanks [@wbxl2000](https://github.com/wbxl2000)! - Keep pins, sidebar order and layout, and onboarding in the data directory instead of in each window, so Desktop, `kimi web` and Remote Control show the same sidebar. Project names that were only renamed in one window move to the server, so every window shows them.
 
@@ -202,7 +202,7 @@
 
 - [#5730](https://github.com/Jerrylee2044/xy-code/pull/5730) [`d4f14dd`](https://github.com/Jerrylee2044/xy-code/commit/d4f14dda086bdede47bd656386500981e2ba85a5) Thanks [@7Sageer](https://github.com/7Sageer)! - After context compaction, the agent sees the current list of loadable MCP tools right away instead of being told that already disconnected tools are available.
 
-- [#5479](https://github.com/Jerrylee2044/xy-code/pull/5479) [`59dda4a`](https://github.com/Jerrylee2044/xy-code/commit/59dda4ada5a5f0b621d156e580fa9b9032b611bf) Thanks [@RealKai42](https://github.com/RealKai42)! - Fix Tower tool calls timing out while waiting for Tower's state or inbox lock when several agents write at the same time. Tower is experimental; enable it with `[experimental] tower = true` in `config.toml` or `KIMI_CODE_EXPERIMENTAL_TOWER=1`.
+- [#5479](https://github.com/Jerrylee2044/xy-code/pull/5479) [`59dda4a`](https://github.com/Jerrylee2044/xy-code/commit/59dda4ada5a5f0b621d156e580fa9b9032b611bf) Thanks [@RealKai42](https://github.com/RealKai42)! - Fix Tower tool calls timing out while waiting for Tower's state or inbox lock when several agents write at the same time. Tower is experimental; enable it with `[experimental] tower = true` in `config.toml` or `XY_CODE_CODE_EXPERIMENTAL_TOWER=1`.
 
 - [#5481](https://github.com/Jerrylee2044/xy-code/pull/5481) [`b31ad09`](https://github.com/Jerrylee2044/xy-code/commit/b31ad09c4fead200f583f520bdb2a2fe73fb7de0) Thanks [@tpoisonooo](https://github.com/tpoisonooo)! - Fix Tower mode mutual exclusion with Plan, Swarm, and Goal modes, and remove the NotifyUser tool from Tower worker profiles.
 
@@ -356,7 +356,7 @@
 
 - [#5079](https://github.com/Jerrylee2044/xy-code/pull/5079) [`5db75e0`](https://github.com/Jerrylee2044/xy-code/commit/5db75e0c20dd74fa92225f26c95116fcc4594cb1) Thanks [@liruifengv](https://github.com/liruifengv)! - Show background task notifications as collapsible rows styled like tool calls, with correct task duration and status.
 
-- [#5079](https://github.com/Jerrylee2044/xy-code/pull/5079) [`5db75e0`](https://github.com/Jerrylee2044/xy-code/commit/5db75e0c20dd74fa92225f26c95116fcc4594cb1) Thanks [@liruifengv](https://github.com/liruifengv)! - Expose `KIMI_CODE_SESSION_ID` and `KIMI_CODE_WORKSPACE_ID` to shell tool subprocesses.
+- [#5079](https://github.com/Jerrylee2044/xy-code/pull/5079) [`5db75e0`](https://github.com/Jerrylee2044/xy-code/commit/5db75e0c20dd74fa92225f26c95116fcc4594cb1) Thanks [@liruifengv](https://github.com/liruifengv)! - Expose `XY_CODE_CODE_SESSION_ID` and `XY_CODE_CODE_WORKSPACE_ID` to shell tool subprocesses.
 
 - [#5079](https://github.com/Jerrylee2044/xy-code/pull/5079) [`5db75e0`](https://github.com/Jerrylee2044/xy-code/commit/5db75e0c20dd74fa92225f26c95116fcc4594cb1) Thanks [@liruifengv](https://github.com/liruifengv)! - Fix annotations not working on local HTML files in the built-in browser.
 
@@ -1788,7 +1788,7 @@
 
 ### Patch Changes
 
-- [#150](https://github.com/Jerrylee2044/xy-code-app/pull/150) [`9e0e486`](https://github.com/Jerrylee2044/xy-code-app/commit/9e0e4863573eadf47a59096888e3285dbd2362f9) - 桌面端现在会读取 shell 环境中的 KIMI_CODE_HOME 等环境变量。
+- [#150](https://github.com/Jerrylee2044/xy-code-app/pull/150) [`9e0e486`](https://github.com/Jerrylee2044/xy-code-app/commit/9e0e4863573eadf47a59096888e3285dbd2362f9) - 桌面端现在会读取 shell 环境中的 XY_CODE_CODE_HOME 等环境变量。
 
 - [#148](https://github.com/Jerrylee2044/xy-code-app/pull/148) [`6720944`](https://github.com/Jerrylee2044/xy-code-app/commit/6720944aeddf174ab680c602aa6c6efea63f836e) - 修复打开已被删除或移动的文件时提示「无法读取这个文件」的问题。
 

@@ -4,7 +4,7 @@ export type { DaemonXYCodeWebApiOptions } from './daemon/client';
 export { createXYCodeWebApi } from './createXYCodeWebApi';
 export type { HostRoutingControls } from './hostRouting';
 export type { CreateXYCodeWebApiDeps } from './createXYCodeWebApi';
-export { DaemonHttpClient, KIMI_AUTH_REQUIRED_CODE, KIMI_AUTH_REJECTED_CODE, SERVER_AUTH_UNAUTHORIZED_CODE } from './daemon/http';
+export { DaemonHttpClient, XY_CODE_AUTH_REQUIRED_CODE, XY_CODE_AUTH_REJECTED_CODE, SERVER_AUTH_UNAUTHORIZED_CODE } from './daemon/http';
 export type { DaemonHttpClientOptions } from './daemon/http';
 export { DaemonEventSocket } from './daemon/ws';
 export type { DaemonEventSocketHandlers, DaemonEventSocketOptions } from './daemon/ws';

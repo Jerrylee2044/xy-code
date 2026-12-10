@@ -95,7 +95,7 @@ beforeEach(async () => {
   Object.defineProperty(process, 'platform', { value: 'darwin' });
   vi.resetModules();
   vi.useFakeTimers();
-  vi.stubEnv('KIMI_SCREENSHOT_FAKE_FRAME', '1');
+  vi.stubEnv('XY_CODE_SCREENSHOT_FAKE_FRAME', '1');
   readBackBounds = (bounds) => bounds;
   windows.length = 0;
   ipc.removeAllListeners();
@@ -257,7 +257,7 @@ describe('screenshot startup cancellation and output', () => {
 
   it('cancels Windows capture on the first global Escape without showing late frames or macOS permission prompts', async () => {
     Object.defineProperty(process, 'platform', { value: 'win32' });
-    vi.stubEnv('KIMI_SCREENSHOT_FAKE_FRAME', '0');
+    vi.stubEnv('XY_CODE_SCREENSHOT_FAKE_FRAME', '0');
     let finish!: (sources: unknown[]) => void;
     getSources.mockImplementation(() => new Promise((resolve) => { finish = resolve; }));
     const result = capture.captureScreenshot();
@@ -278,7 +278,7 @@ describe('screenshot startup cancellation and output', () => {
 
   it('uses composited display frames and forwards only overlay IDs on Windows', async () => {
     Object.defineProperty(process, 'platform', { value: 'win32' });
-    vi.stubEnv('KIMI_SCREENSHOT_FAKE_FRAME', '0');
+    vi.stubEnv('XY_CODE_SCREENSHOT_FAKE_FRAME', '0');
     configureScreenshotOverlay.mockImplementation((_win: OverlayWindow, display: (typeof displays)[number]) => Promise.resolve(placement(display)));
     getSources.mockResolvedValue(displays.map((display) => ({
       display_id: String(display.id),
@@ -321,7 +321,7 @@ describe('screenshot startup cancellation and output', () => {
 
   it('captures fractional-scale Windows displays at the exact pixel size of their monitors', async () => {
     Object.defineProperty(process, 'platform', { value: 'win32' });
-    vi.stubEnv('KIMI_SCREENSHOT_FAKE_FRAME', '0');
+    vi.stubEnv('XY_CODE_SCREENSHOT_FAKE_FRAME', '0');
     const scale = 1.462499976158142;
     const fractional = [
       { id: 1, bounds: { x: 0, y: 0, width: 69, height: 42 }, scaleFactor: scale },
@@ -355,7 +355,7 @@ describe('screenshot startup cancellation and output', () => {
 
   it('rounds the capture size up to whole pixels when monitor geometry is unavailable', async () => {
     Object.defineProperty(process, 'platform', { value: 'linux' });
-    vi.stubEnv('KIMI_SCREENSHOT_FAKE_FRAME', '0');
+    vi.stubEnv('XY_CODE_SCREENSHOT_FAKE_FRAME', '0');
     vi.stubEnv('XDG_SESSION_TYPE', 'x11');
     const getAllDisplays = vi.spyOn(screen, 'getAllDisplays').mockReturnValue([{ id: 1, bounds: { x: 0, y: 0, width: 69, height: 42 }, scaleFactor: 1.462499976158142 }]);
     getSources.mockReturnValue(new Promise(() => {}));
@@ -409,7 +409,7 @@ describe('screenshot startup cancellation and output', () => {
     expect(startupContents.listenerCount('before-input-event')).toBe(0);
   });
   it.runIf(process.platform === 'darwin')('cancels on the first Escape during capture and ignores late frames', async () => {
-    vi.stubEnv('KIMI_SCREENSHOT_FAKE_FRAME', '0');
+    vi.stubEnv('XY_CODE_SCREENSHOT_FAKE_FRAME', '0');
     let resolveFrames!: (frames: never[]) => void;
     captureNativeScreenshotFrames.mockReturnValue(new Promise((resolve) => { resolveFrames = resolve; }));
     const result = capture.captureScreenshot();
@@ -479,7 +479,7 @@ describe('screenshot startup cancellation and output', () => {
 describe('screen recording permissions', () => {
   beforeEach(() => {
     Object.defineProperty(process, 'platform', { value: 'darwin' });
-    vi.stubEnv('KIMI_SCREENSHOT_FAKE_FRAME', '0');
+    vi.stubEnv('XY_CODE_SCREENSHOT_FAKE_FRAME', '0');
     captureNativeScreenshotFrames.mockResolvedValue(displays.map((display) => ({
       displayId: String(display.id), png: Buffer.from('frame'), width: 320, height: 200,
     })));
@@ -685,7 +685,7 @@ describe('screen recording permissions', () => {
 describe('Windows capture recovery', () => {
   beforeEach(() => {
     Object.defineProperty(process, 'platform', { value: 'win32' });
-    vi.stubEnv('KIMI_SCREENSHOT_FAKE_FRAME', '0');
+    vi.stubEnv('XY_CODE_SCREENSHOT_FAKE_FRAME', '0');
   });
 
   it.each(['empty', 'failure'])('offers recovery for %s frames without macOS permission or restart actions', async (mode) => {
@@ -903,7 +903,7 @@ describe('screenshot overlay visibility', () => {
 
   it('ends a pending capture immediately when native preparation fails before frames arrive', async () => {
     Object.defineProperty(process, 'platform', { value: 'win32' });
-    vi.stubEnv('KIMI_SCREENSHOT_FAKE_FRAME', '0');
+    vi.stubEnv('XY_CODE_SCREENSHOT_FAKE_FRAME', '0');
     getSources.mockReturnValue(new Promise(() => {}));
     configureScreenshotOverlay.mockRejectedValueOnce(new Error('native setup failed'));
     const result = capture.captureScreenshot();
@@ -914,7 +914,7 @@ describe('screenshot overlay visibility', () => {
 
   it.each([0, 1])('reports an incomplete Windows capture with %i frames without opening macOS permission guidance', async (count) => {
     Object.defineProperty(process, 'platform', { value: 'win32' });
-    vi.stubEnv('KIMI_SCREENSHOT_FAKE_FRAME', '0');
+    vi.stubEnv('XY_CODE_SCREENSHOT_FAKE_FRAME', '0');
     getSources.mockResolvedValue(displays.slice(0, count).map((display) => ({
       display_id: String(display.id),
       thumbnail: { toPNG: () => Buffer.from('png'), toBitmap: () => Buffer.alloc(320 * 200 * 4), getSize: () => ({ width: 320, height: 200 }), isEmpty: () => false },
@@ -934,7 +934,7 @@ describe('screenshot overlay visibility', () => {
 
   it('serves uncompressed Windows frames only during their capture and never calls PNG encoding', async () => {
     Object.defineProperty(process, 'platform', { value: 'win32' });
-    vi.stubEnv('KIMI_SCREENSHOT_FAKE_FRAME', '0');
+    vi.stubEnv('XY_CODE_SCREENSHOT_FAKE_FRAME', '0');
     const toPNG = vi.fn(() => { throw new Error('unexpected-png-encoding'); });
     getSources.mockResolvedValue(displays.map((display) => ({
       display_id: String(display.id),
@@ -957,7 +957,7 @@ describe('screenshot overlay visibility', () => {
   });
 
   it.runIf(process.platform === 'darwin')('opens permission settings without capturing or showing overlays when access is denied', async () => {
-    vi.stubEnv('KIMI_SCREENSHOT_FAKE_FRAME', '0');
+    vi.stubEnv('XY_CODE_SCREENSHOT_FAKE_FRAME', '0');
     getMediaAccessStatus.mockReturnValue('denied');
     const result = capture.captureScreenshot();
     await vi.advanceTimersByTimeAsync(0);
@@ -971,7 +971,7 @@ describe('screenshot overlay visibility', () => {
   });
 
   it.runIf(process.platform === 'darwin')('does not request screen access after cancelling the first-use explanation', async () => {
-    vi.stubEnv('KIMI_SCREENSHOT_FAKE_FRAME', '0');
+    vi.stubEnv('XY_CODE_SCREENSHOT_FAKE_FRAME', '0');
     getMediaAccessStatus.mockReturnValue('not-determined');
     const result = capture.captureScreenshot();
     await vi.advanceTimersByTimeAsync(0);
@@ -1070,7 +1070,7 @@ describe('screenshot overlay visibility', () => {
   });
 
   it.runIf(process.platform === 'darwin')('uses shadow-preserving native frames at each display resolution without showing overlays early', async () => {
-    vi.stubEnv('KIMI_SCREENSHOT_FAKE_FRAME', '0');
+    vi.stubEnv('XY_CODE_SCREENSHOT_FAKE_FRAME', '0');
     configureScreenshotOverlay.mockReturnValueOnce('9001').mockReturnValueOnce('9002');
     const bytes = Buffer.from('native-frame-with-shadows');
     captureNativeScreenshotFrames.mockResolvedValue([
@@ -1094,7 +1094,7 @@ describe('screenshot overlay visibility', () => {
   });
 
   it.runIf(process.platform === 'darwin')('discards a native capture that arrives after cancellation', async () => {
-    vi.stubEnv('KIMI_SCREENSHOT_FAKE_FRAME', '0');
+    vi.stubEnv('XY_CODE_SCREENSHOT_FAKE_FRAME', '0');
     let finish!: (frames: unknown[]) => void;
     captureNativeScreenshotFrames.mockReturnValue(new Promise((resolve) => { finish = resolve; }));
     const result = capture.captureScreenshot();

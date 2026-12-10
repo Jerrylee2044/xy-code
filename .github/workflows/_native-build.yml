@@ -103,7 +103,7 @@ jobs:
 
       - name: Install dependencies
         env:
-          KIMI_SKIP_DESKTOP_PTY_REBUILD: ${{ github.workflow == 'Release' && '1' || '' }}
+          XY_CODE_SKIP_DESKTOP_PTY_REBUILD: ${{ github.workflow == 'Release' && '1' || '' }}
         run: pnpm install --frozen-lockfile
 
       - name: Setup macOS keychain (release only)
@@ -144,7 +144,7 @@ jobs:
       - name: Build native executable (local profile)
         if: '!(runner.os == ''macOS'' && inputs.sign-macos)'
         env:
-          KIMI_AZURE_TRUSTED_SIGNING: ${{ runner.os == 'Windows' && inputs.sign-windows && 'true' || 'false' }}
+          XY_CODE_AZURE_TRUSTED_SIGNING: ${{ runner.os == 'Windows' && inputs.sign-windows && 'true' || 'false' }}
           AZURE_TRUSTED_SIGNING_ENDPOINT: ${{ vars.AZURE_TRUSTED_SIGNING_ENDPOINT }}
           AZURE_TRUSTED_SIGNING_ACCOUNT_NAME: ${{ vars.AZURE_TRUSTED_SIGNING_ACCOUNT_NAME }}
           AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE_NAME: ${{ vars.AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE_NAME }}

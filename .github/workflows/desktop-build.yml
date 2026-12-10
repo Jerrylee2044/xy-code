@@ -337,16 +337,16 @@ jobs:
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: ${{ runner.os == 'macOS' && 'true' || 'false' }}
           CSC_KEYCHAIN: ${{ env.APPLE_KEYCHAIN_PATH }}
-          KIMI_DESKTOP_NOTARIZE: ${{ runner.os == 'macOS' && 'true' || 'false' }}
+          XY_CODE_DESKTOP_NOTARIZE: ${{ runner.os == 'macOS' && 'true' || 'false' }}
           APPLE_API_KEY_ID: ${{ secrets.APPLE_NOTARIZATION_KEY_ID }}
           APPLE_API_ISSUER: ${{ secrets.APPLE_NOTARIZATION_ISSUER_ID }}
           # canary=true 时 electron-builder 切到 XY Code Canary 身份
           #（独立 appId/productName/黄图标，electron-builder.config.cjs）。
-          KIMI_DESKTOP_CANARY: ${{ (inputs.canary || github.event_name == 'schedule' || (github.event_name == 'push' && github.workflow == 'Desktop build' && startsWith(github.ref, 'refs/heads/release/'))) && 'true' || 'false' }}
-          KIMI_DESKTOP_PREVIEW: ${{ inputs.preview && 'true' || 'false' }}
+          XY_CODE_DESKTOP_CANARY: ${{ (inputs.canary || github.event_name == 'schedule' || (github.event_name == 'push' && github.workflow == 'Desktop build' && startsWith(github.ref, 'refs/heads/release/'))) && 'true' || 'false' }}
+          XY_CODE_DESKTOP_PREVIEW: ${{ inputs.preview && 'true' || 'false' }}
           # Windows 固定走 Azure Artifact Signing（electron-builder.config.cjs 的
           # azureSignOptions）；Entra 服务主体凭据即 EnvironmentCredential 三件套。
-          KIMI_DESKTOP_AZURE_TRUSTED_SIGNING: ${{ runner.os == 'Windows' && 'true' || 'false' }}
+          XY_CODE_DESKTOP_AZURE_TRUSTED_SIGNING: ${{ runner.os == 'Windows' && 'true' || 'false' }}
           AZURE_TRUSTED_SIGNING_ENDPOINT: ${{ vars.AZURE_TRUSTED_SIGNING_ENDPOINT }}
           AZURE_TRUSTED_SIGNING_ACCOUNT_NAME: ${{ vars.AZURE_TRUSTED_SIGNING_ACCOUNT_NAME }}
           AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE_NAME: ${{ vars.AZURE_TRUSTED_SIGNING_CERTIFICATE_PROFILE_NAME }}

@@ -2,7 +2,7 @@ const Module = require('node:module');
 const electron = require('electron');
 
 const { app, dialog, shell, BaseWindow, BrowserWindow } = electron;
-const quiet = process.env.KIMI_DESKTOP_E2E === 'quiet';
+const quiet = process.env.XY_CODE_DESKTOP_E2E === 'quiet';
 
 const calls = [];
 const focusRequests = [];
@@ -15,7 +15,7 @@ globalThis.__kimiE2eAnsweredCalls = answeredCalls;
 
 if (quiet && process.platform === 'darwin') app.setActivationPolicy('prohibited');
 
-if (process.env.KIMI_E2E_DOWNLOADS_DIR) app.setPath('downloads', process.env.KIMI_E2E_DOWNLOADS_DIR);
+if (process.env.XY_CODE_E2E_DOWNLOADS_DIR) app.setPath('downloads', process.env.XY_CODE_E2E_DOWNLOADS_DIR);
 
 function describe(args) {
   const options = args.find(arg => arg !== null && typeof arg === 'object' && !('webContents' in arg));

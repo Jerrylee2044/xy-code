@@ -40,11 +40,11 @@ export function mcpTunablesFromSection(section: McpSection | undefined): McpTuna
   };
 }
 
-export const MCP_STARTUP_TIMEOUT_ENV = 'KIMI_MCP_STARTUP_TIMEOUT_MS';
-export const MCP_STARTUP_WAIT_ENV = 'KIMI_MCP_STARTUP_WAIT_MS';
-export const MCP_TOOL_TIMEOUT_ENV = 'KIMI_MCP_TOOL_TIMEOUT_MS';
-export const MCP_RECONNECT_INITIAL_DELAY_ENV = 'KIMI_MCP_RECONNECT_INITIAL_DELAY_MS';
-export const MCP_RECONNECT_MAX_DELAY_ENV = 'KIMI_MCP_RECONNECT_MAX_DELAY_MS';
+export const MCP_STARTUP_TIMEOUT_ENV = 'XY_CODE_MCP_STARTUP_TIMEOUT_MS';
+export const MCP_STARTUP_WAIT_ENV = 'XY_CODE_MCP_STARTUP_WAIT_MS';
+export const MCP_TOOL_TIMEOUT_ENV = 'XY_CODE_MCP_TOOL_TIMEOUT_MS';
+export const MCP_RECONNECT_INITIAL_DELAY_ENV = 'XY_CODE_MCP_RECONNECT_INITIAL_DELAY_MS';
+export const MCP_RECONNECT_MAX_DELAY_ENV = 'XY_CODE_MCP_RECONNECT_MAX_DELAY_MS';
 
 function parseTimeoutMsEnv(raw: string): number | undefined {
   const parsed = Number(raw);

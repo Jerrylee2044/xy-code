@@ -133,7 +133,7 @@ describe('runHeadlessMigrate', () => {
     ).rejects.toThrow();
   });
 
-  it('honors KIMI_SHARE_DIR as the source and keeps skills on the default home', async () => {
+  it('honors XY_CODE_SHARE_DIR as the source and keeps skills on the default home', async () => {
     const shareDir = join(home, 'share');
     await mkdir(join(shareDir), { recursive: true });
     await writeFile(join(shareDir, 'config.toml'), 'default_thinking = true\n', 'utf-8');
@@ -141,11 +141,11 @@ describe('runHeadlessMigrate', () => {
     await writeFile(join(sourceHome(), 'skills', 'mine', 'SKILL.md'), '# skill', 'utf-8');
     const code = await runHeadlessMigrate(
       { configOnly: false },
-      { env: { KIMI_SHARE_DIR: shareDir }, userHome: home, targetHome: target, write },
+      { env: { XY_CODE_SHARE_DIR: shareDir }, userHome: home, targetHome: target, write },
     );
     expect(code).toBe(MIGRATE_HEADLESS_EXIT.success);
     const out = lines.join('\n');
-    expect(out).toContain(`source: ${shareDir} (KIMI_SHARE_DIR)`);
+    expect(out).toContain(`source: ${shareDir} (XY_CODE_SHARE_DIR)`);
     expect(out).toContain('skills: copied=1');
     const report = JSON.parse(await readFile(join(target, 'migration-report.json'), 'utf-8'));
     expect(report.summary.config.migrated).toBe(true);

@@ -23,14 +23,14 @@ function setWindowLocationWithSession(search: string, session: Record<string, st
 
 describe('kimi_origin query injection (desktop app:// renderer)', () => {
   it('readXYCodeApiConfig prefers the injected origin over env', () => {
-    vi.stubEnv('VITE_KIMI_SERVER_HTTP_URL', 'http://10.0.0.5:9999');
+    vi.stubEnv('VITE_XY_CODE_SERVER_HTTP_URL', 'http://10.0.0.5:9999');
     setWindowLocation('?kimi_origin=http%3A%2F%2F127.0.0.1%3A4242');
 
     expect(readXYCodeApiConfig().serverHttpUrl).toBe('http://127.0.0.1:4242');
   });
 
   it('serverEndpointLabel reflects the injected origin', () => {
-    vi.stubEnv('VITE_KIMI_SERVER_HTTP_URL', '');
+    vi.stubEnv('VITE_XY_CODE_SERVER_HTTP_URL', '');
     setWindowLocation('?kimi_origin=http%3A%2F%2F127.0.0.1%3A4242');
 
     const env = import.meta.env as { DEV: boolean };
@@ -43,8 +43,8 @@ describe('kimi_origin query injection (desktop app:// renderer)', () => {
     }
   });
 
-  it('falls back to VITE_KIMI_SERVER_HTTP_URL when no kimi_origin is present', () => {
-    vi.stubEnv('VITE_KIMI_SERVER_HTTP_URL', 'http://10.0.0.5:9999');
+  it('falls back to VITE_XY_CODE_SERVER_HTTP_URL when no kimi_origin is present', () => {
+    vi.stubEnv('VITE_XY_CODE_SERVER_HTTP_URL', 'http://10.0.0.5:9999');
     setWindowLocation('');
 
     expect(readXYCodeApiConfig().serverHttpUrl).toBe('http://10.0.0.5:9999');

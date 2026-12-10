@@ -5,9 +5,9 @@ import { type LoopControl, LoopControlSchema, loopControlToToml } from './loopCo
 
 export const LOOP_CONTROL_SECTION = 'loopControl';
 
-export const LOOP_MAX_STEPS_PER_TURN_ENV = 'KIMI_LOOP_MAX_STEPS_PER_TURN';
-export const LOOP_MAX_ATTEMPTS_PER_STEP_ENV = 'KIMI_LOOP_MAX_ATTEMPTS_PER_STEP';
-export const LOOP_MAX_RETRIES_PER_STEP_ENV = 'KIMI_LOOP_MAX_RETRIES_PER_STEP';
+export const LOOP_MAX_STEPS_PER_TURN_ENV = 'XY_CODE_LOOP_MAX_STEPS_PER_TURN';
+export const LOOP_MAX_ATTEMPTS_PER_STEP_ENV = 'XY_CODE_LOOP_MAX_ATTEMPTS_PER_STEP';
+export const LOOP_MAX_RETRIES_PER_STEP_ENV = 'XY_CODE_LOOP_MAX_RETRIES_PER_STEP';
 
 function parseNonNegativeInt(raw: string): number | undefined {
   const value = raw.trim();

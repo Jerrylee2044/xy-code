@@ -393,13 +393,13 @@ xycode provider <action> [options]
 | 参数 / 选项 | 说明 |
 | --- | --- |
 | `<url>` | Registry 地址 |
-| `--api-key <key>` | 访问 registry 时携带的 Bearer token。未传时回退到环境变量 `KIMI_REGISTRY_API_KEY`；可选，两者都不传即可导入公开 registry |
+| `--api-key <key>` | 访问 registry 时携带的 Bearer token。未传时回退到环境变量 `XY_CODE_REGISTRY_API_KEY`；可选，两者都不传即可导入公开 registry |
 
 ```sh
 xycode provider add https://registry.example.com/v1/models/api.json --api-key YOUR_KEY
 
 # 或通过环境变量（适合 CI / .envrc）
-KIMI_REGISTRY_API_KEY=YOUR_KEY xycode provider add https://registry.example.com/v1/models/api.json
+XY_CODE_REGISTRY_API_KEY=YOUR_KEY xycode provider add https://registry.example.com/v1/models/api.json
 
 # 公开 registry：无需密钥
 xycode provider add https://registry.example.com/v1/models/api.json
@@ -448,7 +448,7 @@ xycode provider catalog list anthropic
 | 参数 / 选项 | 说明 |
 | --- | --- |
 | `<providerId>` | catalog 中的供应商 id，如 `anthropic`、`openai` |
-| `--api-key <key>` | 供应商 API key。未传时回退到 `KIMI_REGISTRY_API_KEY`，必填 |
+| `--api-key <key>` | 供应商 API key。未传时回退到 `XY_CODE_REGISTRY_API_KEY`，必填 |
 | `--default-model <modelId>` | 可选，导入后把 `default_model` 设为 `<providerId>/<modelId>` |
 | `--base-url <url>` | 覆盖 catalog 声明的端点；catalog 未提供端点（或仅有环境变量占位符）时必填 |
 | `--url <url>` | 覆盖 catalog 地址，默认 `https://models.dev/api.json` |

@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { xyCodeEnvBaseUrl } from './managed-xy-code';
 import {
   clearXYCodeRegionCache,
-  KIMI_REGION_CACHE_FILENAME,
+  XY_CODE_REGION_CACHE_FILENAME,
   readXYCodeRegionCache,
   writeXYCodeRegionCache,
   type XYCodeRegionCacheRecord,
@@ -16,7 +16,7 @@ import {
   type LocalRegionSignals,
 } from './region-local';
 import {
-  KIMI_REGION_MARKER_FILENAME,
+  XY_CODE_REGION_MARKER_FILENAME,
   readXYCodeRegionMarker,
   resolveXYCodeRegionFromParts,
   type XYCodeRegion,
@@ -147,8 +147,8 @@ export function createXYCodeRegionResolver(
 ): XYCodeRegionResolver {
   const env = options.env ?? process.env;
   const collectSignals = options.collectSignals ?? collectLocalRegionSignals;
-  const markerPath = join(options.homeDir, KIMI_REGION_MARKER_FILENAME);
-  const cachePath = join(options.homeDir, KIMI_REGION_CACHE_FILENAME);
+  const markerPath = join(options.homeDir, XY_CODE_REGION_MARKER_FILENAME);
+  const cachePath = join(options.homeDir, XY_CODE_REGION_CACHE_FILENAME);
   let memo: { readonly basis: string; readonly resolution: XYCodeRegionResolution } | undefined;
   let authRead: FileRead<XYCodeRegionAuthRead> | undefined;
   let markerRead: FileRead<XYCodeRegion | undefined> | undefined;
@@ -205,7 +205,7 @@ export function createXYCodeRegionResolver(
     const basis = JSON.stringify([
       authBasis(auth),
       env['XY_CODE_OAUTH_HOST'],
-      env['KIMI_OAUTH_HOST'],
+      env['XY_CODE_OAUTH_HOST'],
       env['XY_CODE_BASE_URL'],
       authFileFingerprint,
       markerFingerprint,

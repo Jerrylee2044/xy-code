@@ -15,7 +15,7 @@ interface SessionListProps {
   onClose: () => void;
 }
 
-const KIMI_SESSIONS_KEY = ["xyCodeSessions"] as const;
+const XY_CODE_SESSIONS_KEY = ["xyCodeSessions"] as const;
 const NO_SESSIONS: SessionInfo[] = [];
 
 function formatRelativeDate(timestamp: number): string {
@@ -91,7 +91,7 @@ export function SessionList({ onClose }: SessionListProps) {
 
   const queryClient = useQueryClient();
   const { data: xyCodeSessions = NO_SESSIONS, isPending: loading } = useQuery({
-    queryKey: KIMI_SESSIONS_KEY,
+    queryKey: XY_CODE_SESSIONS_KEY,
     queryFn: () => bridge.getAllXYCodeSessions(),
   });
 
@@ -161,7 +161,7 @@ export function SessionList({ onClose }: SessionListProps) {
         await startNewConversation();
       }
 
-      queryClient.setQueryData<SessionInfo[]>(KIMI_SESSIONS_KEY, (prev) => prev?.filter((s) => s.id !== deleteTarget.id) ?? []);
+      queryClient.setQueryData<SessionInfo[]>(XY_CODE_SESSIONS_KEY, (prev) => prev?.filter((s) => s.id !== deleteTarget.id) ?? []);
     } catch (error) {
       console.error("[SessionList] Failed to delete session:", error);
       toast.error(`Unable to delete the conversation: ${error instanceof Error ? error.message : String(error)}`);

@@ -146,7 +146,7 @@ describe('PluginManager', () => {
         event: 'Stop',
         command: 'echo stop',
         cwd: root,
-        env: { XY_CODE_HOME: home, KIMI_PLUGIN_ROOT: root },
+        env: { XY_CODE_HOME: home, XY_CODE_PLUGIN_ROOT: root },
       },
     ]);
     await expect(manager.enabledCommands()).resolves.toEqual([

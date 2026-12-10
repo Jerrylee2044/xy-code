@@ -47,7 +47,7 @@ async function shutdown(code) {
 }
 
 try {
-  await run('pnpm', ['exec', 'tsdown'], { KIMI_DESKTOP_DEV: '1' });
+  await run('pnpm', ['exec', 'tsdown'], { XY_CODE_DESKTOP_DEV: '1' });
 } catch (error) {
   process.stderr.write(`[dev] tsdown build failed: ${String(error)}\n`);
   await shutdown(1);
@@ -63,8 +63,8 @@ function launchElectron() {
     stdio: 'inherit',
     env: {
       ...process.env,
-      KIMI_RENDERER_DEV_URL: devUrl,
-      KIMI_DESKTOP_DEV_SUPERVISOR: '1',
+      XY_CODE_RENDERER_DEV_URL: devUrl,
+      XY_CODE_DESKTOP_DEV_SUPERVISOR: '1',
     },
   });
   activeElectronChild = child;

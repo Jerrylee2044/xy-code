@@ -118,7 +118,7 @@ export async function main(args) {
     process.stderr.write(
       [
         `✗ test-preset: ${problems.length} problem(s) with the testkit test-process preset`,
-        '  Why: a Vitest project without useIsolatedTestProcess() reads the developer\'s home, git config and KIMI_* variables and can reach the network, so its tests pass or fail depending on the machine.',
+        '  Why: a Vitest project without useIsolatedTestProcess() reads the developer\'s home, git config and XY_CODE_* variables and can reach the network, so its tests pass or fail depending on the machine.',
         ...problems.map((problem) => `  - ${problem}`),
         `  What to do: add a setup file that calls useIsolatedTestProcess() and list it in the project's setupFiles (see packages/testkit/docs/fixtures.md). A project that cannot use the preset goes into ${EXCEPTIONS_FILE} with the reason, and the PR says why.`,
       ].join('\n') + '\n',

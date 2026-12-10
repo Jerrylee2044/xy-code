@@ -316,7 +316,7 @@ Administrators can place standard [plugin packages](../customization/plugins.md)
 | Capability | Managed behavior |
 | --- | --- |
 | `systemPrompt` / `systemPromptPath` | Treated as organization-managed instructions, sorted by plugin ID and appended after `AGENTS.md` and `rules/*.md` under `## plugins/<id>`, sharing the 64 KB aggregate limit; each plugin is capped at 32 KB and exceeding either limit blocks startup. Never wrapped in the untrusted "reference data" plugin section; injected dynamically at request time and refreshed on resume |
-| `hooks` | Run immediately after `config.toml` `[[hooks]]` and before user `[[hooks]]` and user plugin hooks; `cwd` and `KIMI_PLUGIN_ROOT` point to the managed plugin directory |
+| `hooks` | Run immediately after `config.toml` `[[hooks]]` and before user `[[hooks]]` and user plugin hooks; `cwd` and `XY_CODE_PLUGIN_ROOT` point to the managed plugin directory |
 | `mcpServers` | Named `plugin-<id>:<server>` and registered through the dedicated `managed-plugin` MCP source (priority `150`, above `caller(100)` and below `managed(200)`) in the session startup baseline; users cannot override or disable them from other sources, and they work in untrusted projects |
 | `skills` | Keep the `<pluginId>:<skill>` namespace and register through the high-priority `managed-plugin` source; if a user or project Skill declares the same qualified name in frontmatter, the managed plugin wins |
 | `agents` | Register through the highest-priority `managed-plugin` source, overriding same-named subagents from user, project, and explicit sources |

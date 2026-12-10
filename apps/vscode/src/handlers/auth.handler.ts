@@ -4,7 +4,7 @@ import {
   BusinessMembershipRevokedError,
   describeManagedOAuthFailure,
   XY_CODE_OAUTH_KEY,
-  KIMI_REGION_PROFILES,
+  XY_CODE_REGION_PROFILES,
   xyCodeRegionProfile,
   OAuthAccessDeniedError,
   OAuthWorkspaceSwitchError,
@@ -141,7 +141,7 @@ function regionForLogin(): XYCodeRegion | undefined {
     if (oauth.key === XY_CODE_OAUTH_KEY) return "mainland-cn";
     if (
       oauth.oauthHost !== undefined &&
-      oauth.oauthHost.replace(/\/+$/, "") === KIMI_REGION_PROFILES.global.oauthHost
+      oauth.oauthHost.replace(/\/+$/, "") === XY_CODE_REGION_PROFILES.global.oauthHost
     ) {
       return "global";
     }

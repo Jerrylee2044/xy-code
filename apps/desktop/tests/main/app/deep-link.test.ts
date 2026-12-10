@@ -146,7 +146,7 @@ describe('registerDeepLinkScheme', () => {
   it.each(['1', 'quiet'])('skips registration in e2e mode %s so tests never take over the system handler', (mode) => {
     asWindows();
     mocks.app.isPackaged = false;
-    vi.stubEnv('KIMI_DESKTOP_E2E', mode);
+    vi.stubEnv('XY_CODE_DESKTOP_E2E', mode);
     registerDeepLinkScheme();
     expect(mocks.app.setAsDefaultProtocolClient).not.toHaveBeenCalled();
   });
@@ -167,7 +167,7 @@ describe('registerDeepLinkScheme', () => {
   it('reports xy-code:// links as unavailable in e2e mode', () => {
     asWindows();
     mocks.app.isPackaged = false;
-    vi.stubEnv('KIMI_DESKTOP_E2E', '1');
+    vi.stubEnv('XY_CODE_DESKTOP_E2E', '1');
     expect(deepLinkSchemeAvailable()).toBe(false);
   });
 
@@ -182,7 +182,7 @@ describe('registerDeepLinkScheme', () => {
   it('registers canary scheme for unpackaged dev canary launches on Windows', () => {
     asWindows();
     mocks.app.isPackaged = false;
-    vi.stubEnv('KIMI_DESKTOP_CANARY', 'true');
+    vi.stubEnv('XY_CODE_DESKTOP_CANARY', 'true');
     registerDeepLinkScheme();
     expect(mocks.app.setAsDefaultProtocolClient).toHaveBeenCalledExactlyOnceWith(
       CANARY_DEEP_LINK_SCHEME,

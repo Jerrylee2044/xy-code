@@ -1,6 +1,6 @@
 import { join } from 'node:path';
 
-const STRIPPED_PREFIXES = ['KIMI_', 'XY_CODE_', 'GIT_'];
+const STRIPPED_PREFIXES = ['XY_CODE_', 'XY_CODE_', 'GIT_'];
 
 const STRIPPED_KEYS = new Set([
   'OPENAI_API_KEY',
@@ -40,7 +40,7 @@ export const UNIT_TEST_SWITCHES: Readonly<Record<string, string>> = {
 export const TEST_GIT_CONFIG = join(import.meta.dirname, 'gitconfig');
 
 export const TEST_ENV_DEFAULTS: Readonly<Record<string, string>> = {
-  KIMI_DISABLE_TELEMETRY: '1',
+  XY_CODE_DISABLE_TELEMETRY: '1',
   GIT_CONFIG_NOSYSTEM: '1',
   GIT_CONFIG_GLOBAL: TEST_GIT_CONFIG,
   ...UNIT_TEST_SWITCHES,

@@ -1440,7 +1440,7 @@ function makeModelInfo(
   };
 }
 
-const KIMI_BASE_URL = 'https://api.kimi.com/coding/v1';
+const XY_CODE_BASE_URL = 'https://api.kimi.com/coding/v1';
 
 describe('managed protocol routing', () => {
   it('reads protocol from the /models response', async () => {
@@ -1478,13 +1478,13 @@ describe('managed protocol routing', () => {
   it('records openai_responses protocol without anthropic routing fields', () => {
     const config: ManagedXYCodeConfigShape = { providers: {} };
     applyManagedXYCodeConfig(config, {
-      baseUrl: KIMI_BASE_URL,
+      baseUrl: XY_CODE_BASE_URL,
       models: [makeModelInfo('k3', { protocol: 'openai_responses', supportsReasoning: true })],
     });
 
     expect(config.providers[XY_CODE_PROVIDER_NAME]).toMatchObject({
       type: 'kimi',
-      baseUrl: KIMI_BASE_URL,
+      baseUrl: XY_CODE_BASE_URL,
       apiKey: '',
     });
     const alias = config.models?.['xy-code/k3'];
@@ -1496,13 +1496,13 @@ describe('managed protocol routing', () => {
   it('keeps the provider on the kimi REST base and records the model protocol when anthropic', () => {
     const config: ManagedXYCodeConfigShape = { providers: {} };
     applyManagedXYCodeConfig(config, {
-      baseUrl: KIMI_BASE_URL,
+      baseUrl: XY_CODE_BASE_URL,
       models: [makeModelInfo('kimi-for-coding', { protocol: 'anthropic' })],
     });
 
     expect(config.providers[XY_CODE_PROVIDER_NAME]).toMatchObject({
       type: 'kimi',
-      baseUrl: KIMI_BASE_URL,
+      baseUrl: XY_CODE_BASE_URL,
       apiKey: '',
     });
     expect(config.models?.['xy-code/kimi-for-coding']).toMatchObject({
@@ -1515,13 +1515,13 @@ describe('managed protocol routing', () => {
   it('keeps the kimi protocol and baseUrl when the model has no anthropic protocol', () => {
     const config: ManagedXYCodeConfigShape = { providers: {} };
     applyManagedXYCodeConfig(config, {
-      baseUrl: KIMI_BASE_URL,
+      baseUrl: XY_CODE_BASE_URL,
       models: [makeModelInfo('kimi-for-coding')],
     });
 
     expect(config.providers[XY_CODE_PROVIDER_NAME]).toMatchObject({
       type: 'kimi',
-      baseUrl: KIMI_BASE_URL,
+      baseUrl: XY_CODE_BASE_URL,
       apiKey: '',
     });
     expect(config.models?.['xy-code/kimi-for-coding']?.provider).toBe(XY_CODE_PROVIDER_NAME);
@@ -1531,18 +1531,18 @@ describe('managed protocol routing', () => {
   it('drops the model protocol on refresh when the server stops declaring anthropic', () => {
     const config: ManagedXYCodeConfigShape = { providers: {} };
     applyManagedXYCodeConfig(config, {
-      baseUrl: KIMI_BASE_URL,
+      baseUrl: XY_CODE_BASE_URL,
       models: [makeModelInfo('kimi-for-coding', { protocol: 'anthropic' })],
     });
     expect(config.models?.['xy-code/kimi-for-coding']?.protocol).toBe('anthropic');
 
     applyManagedXYCodeConfig(config, {
-      baseUrl: KIMI_BASE_URL,
+      baseUrl: XY_CODE_BASE_URL,
       models: [makeModelInfo('kimi-for-coding')],
     });
     expect(config.providers[XY_CODE_PROVIDER_NAME]).toMatchObject({
       type: 'kimi',
-      baseUrl: KIMI_BASE_URL,
+      baseUrl: XY_CODE_BASE_URL,
     });
     expect(config.models?.['xy-code/kimi-for-coding']?.protocol).toBeUndefined();
   });

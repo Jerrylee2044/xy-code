@@ -8,8 +8,8 @@ import {
 
 import type { MCPClient, MCPToolDefinition, MCPToolResult } from './types';
 
-export const KIMI_MCP_CLIENT_NAME = 'xy-code';
-export const KIMI_MCP_CLIENT_VERSION = getCoreVersion();
+export const XY_CODE_MCP_CLIENT_NAME = 'xy-code';
+export const XY_CODE_MCP_CLIENT_VERSION = getCoreVersion();
 
 export interface UnexpectedCloseReason {
   readonly error?: Error;

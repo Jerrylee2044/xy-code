@@ -191,7 +191,7 @@ describe('LLMRequester service migration coverage', () => {
 
     it('sends the env-forced XYCode effort to the provider', async () => {
       await ctx.dispose();
-      vi.stubEnv('KIMI_MODEL_THINKING_EFFORT', 'max');
+      vi.stubEnv('XY_CODE_MODEL_THINKING_EFFORT', 'max');
       ctx = createTestAgent({ model: model() });
       model().script(say('ok'));
       llmRequester = ctx.get(IAgentLoopService);

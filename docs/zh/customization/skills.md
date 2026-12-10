@@ -17,7 +17,7 @@ Skill 文件需放在[已知的扫描目录](#skill-存放位置)中。支持两
 skills/
 ├── review-pr/              # 目录形式 → Skill 名 review-pr
 │   ├── SKILL.md            # 主文件
-│   └── checklist.md        # 辅助文件，正文用 ${KIMI_SKILL_DIR} 引用
+│   └── checklist.md        # 辅助文件，正文用 ${XY_CODE_SKILL_DIR} 引用
 └── commit.md               # 扁平形式 → Skill 名 commit
 ```
 
@@ -30,7 +30,7 @@ Skill 名的推导规则：
 扁平形式还有两点限制：
 
 - 只有直接放在 Skills 目录顶层的 `.md` 文件会被识别；子目录里散放的 `.md`（`SKILL.md` 除外）不会被当作 Skill。
-- 扁平 Skill 没有自己的目录，`${KIMI_SKILL_DIR}` 指向 Skills 目录本身，不便携带辅助文件——需要辅助文件时请改用目录形式。
+- 扁平 Skill 没有自己的目录，`${XY_CODE_SKILL_DIR}` 指向 Skills 目录本身，不便携带辅助文件——需要辅助文件时请改用目录形式。
 
 ### 文件格式
 
@@ -78,7 +78,7 @@ arguments:
 - `$ARGUMENTS`：调用时附带的完整原始参数字符串
 - `$ARGUMENTS[0]`、`$ARGUMENTS[1]` 及简写 `$0`、`$1`：按空白分词后的位置参数（从 0 开始）
 - `$<name>`：`arguments` 中声明的命名参数
-- `${KIMI_SKILL_DIR}`：当前 Skill 文件所在目录
+- `${XY_CODE_SKILL_DIR}`：当前 Skill 文件所在目录
 
 位置参数支持单双引号包裹：在 `/skill:commit "fix login" patch` 中，`$0` 展开为 `fix login`。若正文不含任何参数占位符，调用时附带的文本会以 `\n\nARGUMENTS: <文本>` 的形式追加到正文末尾。
 

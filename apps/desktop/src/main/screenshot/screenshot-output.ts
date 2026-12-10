@@ -23,7 +23,7 @@ const pinsByToken = new Map<string, PinnedImage>();
 const pinsByContents = new Map<number, PinnedImage>();
 
 function rendererPageUrl(page: string, params: URLSearchParams): string {
-  const dev = process.env['KIMI_RENDERER_DEV_URL'];
+  const dev = process.env['XY_CODE_RENDERER_DEV_URL'];
   if (!app.isPackaged && dev !== undefined && dev.trim() !== '') {
     return `${new URL(`${page}/index.html`, dev).toString()}?${params.toString()}`;
   }

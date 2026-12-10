@@ -1088,7 +1088,7 @@ describe('refreshProviderModels', () => {
           type: 'kimi',
           baseUrl,
           apiKey: '',
-          env: { KIMI_API_KEY: 'sk-env-key' },
+          env: { XY_CODE_API_KEY: 'sk-env-key' },
         },
       },
       models: {

@@ -16,10 +16,10 @@ import { IProviderCatalogService } from '#/features/providerCatalog/catalog/prov
 export function xyCodeRegionEnv(bootstrap: IBootstrapService): NodeJS.ProcessEnv {
   const env = { ...process.env };
   const oauthHost = bootstrap.getEnv('XY_CODE_OAUTH_HOST');
-  const legacyOAuthHost = bootstrap.getEnv('KIMI_OAUTH_HOST');
+  const legacyOAuthHost = bootstrap.getEnv('XY_CODE_OAUTH_HOST');
   const baseUrl = bootstrap.getEnv('XY_CODE_BASE_URL');
   if (oauthHost !== undefined) env['XY_CODE_OAUTH_HOST'] = oauthHost;
-  if (legacyOAuthHost !== undefined) env['KIMI_OAUTH_HOST'] = legacyOAuthHost;
+  if (legacyOAuthHost !== undefined) env['XY_CODE_OAUTH_HOST'] = legacyOAuthHost;
   if (oauthHost === undefined && legacyOAuthHost !== undefined) {
     delete env['XY_CODE_OAUTH_HOST'];
   }

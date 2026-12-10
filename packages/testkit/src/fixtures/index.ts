@@ -9,7 +9,7 @@ export {
   type ProviderConfig,
   type TomlValue,
 } from '#/fixtures/config';
-export { CLI_BUILD_ENV, KIMI_SERVICE_URL, xyCodeCliBuild, xyCodeCliCommand, xyCodeCliEnv, xyCodeServiceStubs, type XYCodeCliBuild } from '#/fixtures/cli';
+export { CLI_BUILD_ENV, XY_CODE_SERVICE_URL, xyCodeCliBuild, xyCodeCliCommand, xyCodeCliEnv, xyCodeServiceStubs, type XYCodeCliBuild } from '#/fixtures/cli';
 export { isolateProcessEnv, TEST_ENV_DEFAULTS, testEnv, UNIT_TEST_SWITCHES, type TestEnvOptions } from '#/fixtures/env';
 export {
   bashPathOf,

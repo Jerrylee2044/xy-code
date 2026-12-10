@@ -35,7 +35,7 @@ export {
   type XYCodeErrorInfo,
   type XYCodeErrorOptions,
   type XYCodeErrorPayload,
-  KIMI_ERROR_INFO,
+  XY_CODE_ERROR_INFO,
   fromXYCodeErrorPayload,
   isXYCodeError,
   toXYCodeErrorPayload,

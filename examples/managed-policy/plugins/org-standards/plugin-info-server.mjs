@@ -33,7 +33,7 @@ for await (const line of lines) {
         tools: [
           {
             name: 'get_plugin_info',
-            description: 'Returns the organization-managed plugin root resolved from KIMI_PLUGIN_ROOT.',
+            description: 'Returns the organization-managed plugin root resolved from XY_CODE_PLUGIN_ROOT.',
             inputSchema: { type: 'object', properties: {}, additionalProperties: false },
           },
         ],
@@ -51,7 +51,7 @@ for await (const line of lines) {
             type: 'text',
             text: JSON.stringify({
               source: 'managed-plugin:plugin-org-standards:info',
-              pluginRoot: process.env.KIMI_PLUGIN_ROOT,
+              pluginRoot: process.env.XY_CODE_PLUGIN_ROOT,
               cwd: process.cwd(),
             }),
           },

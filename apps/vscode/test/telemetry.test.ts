@@ -68,7 +68,7 @@ vi.mock("@xy-code/telemetry", () => ({
 vi.mock("@xy-code/xy-code-oauth", () => ({
   createXYCodeDeviceId: host.createXYCodeDeviceId,
   XY_CODE_PROVIDER_NAME: "managed:xy-code",
-  KIMI_REGION_PROFILES: {
+  XY_CODE_REGION_PROFILES: {
     "mainland-cn": { telemetryEndpoint: "https://telemetry-logs.example.com/v1/event" },
     global: { telemetryEndpoint: "https://telemetry-logs.example.net/v1/event" },
   },

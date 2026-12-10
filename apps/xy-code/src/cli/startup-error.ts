@@ -1,4 +1,4 @@
-import { KIMI_ERROR_INFO, isXYCodeError } from '@xy-code/xy-code-sdk/lite';
+import { XY_CODE_ERROR_INFO, isXYCodeError } from '@xy-code/xy-code-sdk/lite';
 import { chalkStderr } from 'chalk';
 
 import { STARTUP_ERROR_COLOR } from '#/constant/startup-error';
@@ -23,7 +23,7 @@ export function formatStartupError(
     return `${errorStyle(`error: failed to ${operation}: ${formatUnknownErrorMessage(error)}`)}\n`;
   }
 
-  const info = KIMI_ERROR_INFO[error.code];
+  const info = XY_CODE_ERROR_INFO[error.code];
   const lines = [
     errorStyle(`error: ${info.title}`),
     '',

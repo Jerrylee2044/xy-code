@@ -490,7 +490,7 @@ describe('PluginManager consumption plane', () => {
         'plugin-demo:finance': expect.objectContaining({
           command: 'finance-mcp',
           cwd: managedRoot,
-          env: expect.objectContaining({ XY_CODE_HOME: home, KIMI_PLUGIN_ROOT: managedRoot }),
+          env: expect.objectContaining({ XY_CODE_HOME: home, XY_CODE_PLUGIN_ROOT: managedRoot }),
         }),
         'plugin-demo:docs': expect.objectContaining({ url: 'https://example.com/mcp' }),
         'plugin-demo:events': expect.objectContaining({
@@ -632,7 +632,7 @@ describe('PluginManager consumption plane', () => {
         env: expect.objectContaining({
           CUSTOM: '1',
           XY_CODE_HOME: home,
-          KIMI_PLUGIN_ROOT: managedRoot,
+          XY_CODE_PLUGIN_ROOT: managedRoot,
         }),
       }),
     );
@@ -644,7 +644,7 @@ describe('PluginManager consumption plane', () => {
         enabled: true,
       }),
     );
-    expect(JSON.stringify(docs?.config)).not.toContain('KIMI_PLUGIN_ROOT');
+    expect(JSON.stringify(docs?.config)).not.toContain('XY_CODE_PLUGIN_ROOT');
   });
 
   it('mcpServerEntries() skips plugins in error state', async () => {
@@ -719,7 +719,7 @@ describe('PluginManager consumption plane', () => {
         command: './hooks/guard.sh',
         timeout: 10,
         cwd: installedRoot,
-        env: { XY_CODE_HOME: home, KIMI_PLUGIN_ROOT: installedRoot },
+        env: { XY_CODE_HOME: home, XY_CODE_PLUGIN_ROOT: installedRoot },
       },
     ]);
   });
@@ -904,7 +904,7 @@ describe('PluginManager consumption plane', () => {
           cwd: managedRoot,
           env: expect.objectContaining({
             XY_CODE_HOME: home,
-            KIMI_PLUGIN_ROOT: managedRoot,
+            XY_CODE_PLUGIN_ROOT: managedRoot,
             ELECTRON_RUN_AS_NODE: '1',
           }),
         }),

@@ -481,7 +481,7 @@ describe('Agent config', () => {
 
 describe('ConfigService env overlay (live)', () => {
   it('re-applies env bindings on every get()', async () => {
-    const env: Record<string, string> = { KIMI_DISABLE_CRON: '0' };
+    const env: Record<string, string> = { XY_CODE_DISABLE_CRON: '0' };
     const disposables = new DisposableStore();
     const ix = disposables.add(new TestInstantiationService());
     ix.stub(ILogService, stubLog());
@@ -494,9 +494,9 @@ describe('ConfigService env overlay (live)', () => {
     await config.ready;
 
     expect(config.get<CronConfig>('cron').disabled).toBe(false);
-    env['KIMI_DISABLE_CRON'] = '1';
+    env['XY_CODE_DISABLE_CRON'] = '1';
     expect(config.get<CronConfig>('cron').disabled).toBe(true);
-    env['KIMI_DISABLE_CRON'] = '0';
+    env['XY_CODE_DISABLE_CRON'] = '0';
     expect(config.get<CronConfig>('cron').disabled).toBe(false);
 
     disposables.dispose();
@@ -620,7 +620,7 @@ describe('ConfigService env overlay (live)', () => {
   });
 
   it('keeps the XYCode effort force separate from the configured effort', async () => {
-    const env: Record<string, string> = { KIMI_MODEL_THINKING_EFFORT: 'max' };
+    const env: Record<string, string> = { XY_CODE_MODEL_THINKING_EFFORT: 'max' };
     const disposables = new DisposableStore();
     const ix = disposables.add(new TestInstantiationService());
     ix.stub(ILogService, stubLog());
@@ -687,7 +687,7 @@ describe('ConfigService env overlay (live)', () => {
   });
 
   it('marks the env-injected flat model ready in the auth legacy summary', async () => {
-    const env: Record<string, string> = { KIMI_MODEL_NAME: 'kimi-for-coding' };
+    const env: Record<string, string> = { XY_CODE_MODEL_NAME: 'kimi-for-coding' };
     const disposables = new DisposableStore();
     const ix = disposables.add(new TestInstantiationService());
     ix.stub(ILogService, stubLog());
@@ -727,7 +727,7 @@ describe('services config section env bindings', () => {
     return { config: ix.get(IConfigService), disposables };
   }
 
-  it('resolves moonshot_search / moonshot_fetch fields from KIMI_WEB_* env vars', async () => {
+  it('resolves moonshot_search / moonshot_fetch fields from XY_CODE_WEB_* env vars', async () => {
     const { config, disposables } = createConfig({
       [WEB_SEARCH_BASE_URL_ENV]: 'https://search-env.example/search',
       [WEB_SEARCH_API_KEY_ENV]: 'env-search-key',
@@ -932,25 +932,25 @@ describe('image config section', () => {
 
     expect(config.get<ImageConfig>(IMAGE_SECTION)).toEqual({});
 
-    env['KIMI_IMAGE_MAX_EDGE_PX'] = 'abc';
-    env['KIMI_IMAGE_READ_BYTE_BUDGET'] = '-1';
+    env['XY_CODE_IMAGE_MAX_EDGE_PX'] = 'abc';
+    env['XY_CODE_IMAGE_READ_BYTE_BUDGET'] = '-1';
     expect(config.get<ImageConfig>(IMAGE_SECTION)).toEqual({});
 
-    env['KIMI_IMAGE_MAX_EDGE_PX'] = '1500';
-    env['KIMI_IMAGE_READ_BYTE_BUDGET'] = '131072';
+    env['XY_CODE_IMAGE_MAX_EDGE_PX'] = '1500';
+    env['XY_CODE_IMAGE_READ_BYTE_BUDGET'] = '131072';
     expect(config.get<ImageConfig>(IMAGE_SECTION)).toEqual({
       maxEdgePx: 1500,
       readByteBudget: 131072,
     });
 
-    env['KIMI_IMAGE_MAX_EDGE_PX'] = '2500';
+    env['XY_CODE_IMAGE_MAX_EDGE_PX'] = '2500';
     expect(config.get<ImageConfig>(IMAGE_SECTION).maxEdgePx).toBe(2500);
 
     disposables.dispose();
   });
 
   it('restores env-owned fields to the raw value on set() while the env var is set', async () => {
-    const env: Record<string, string> = { 'KIMI_IMAGE_MAX_EDGE_PX': '1500' };
+    const env: Record<string, string> = { 'XY_CODE_IMAGE_MAX_EDGE_PX': '1500' };
     const disposables = new DisposableStore();
     const ix = disposables.add(new TestInstantiationService());
     const storage = new InMemoryStorageService();
@@ -3557,7 +3557,7 @@ describe('ConfigService persistence guards', () => {
   it('restores env-masked values from the freshly re-read file instead of the stale snapshot', async () => {
     const { config, disposables, storage } = await createGuardedConfig(
       'default_model = "acme/m1"\n\n[providers.acme]\ntype = "openai"\napi_key = "sk-acme"\n\n[models."acme/m1"]\nprovider = "acme"\nmodel = "m1"\n',
-      { KIMI_MODEL_NAME: 'env-model' },
+      { XY_CODE_MODEL_NAME: 'env-model' },
     );
     expect(config.get(DEFAULT_MODEL_SECTION)).toBe('__kimi_env_model__');
 

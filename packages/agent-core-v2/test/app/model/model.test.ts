@@ -305,7 +305,7 @@ function expectConfigInvalid(fn: () => unknown): void {
 }
 
 describe('xyCodeModelEnvOverlay', () => {
-  it('does nothing when KIMI_MODEL_NAME is absent', () => {
+  it('does nothing when XY_CODE_MODEL_NAME is absent', () => {
     const effective = {
       models: {
         existing: { provider: 'p', model: 'm', maxContextSize: 1000 },
@@ -319,10 +319,10 @@ describe('xyCodeModelEnvOverlay', () => {
     expect(result.effective).toEqual(effective);
   });
 
-  it('applies request overrides when KIMI_MODEL_NAME is absent', () => {
+  it('applies request overrides when XY_CODE_MODEL_NAME is absent', () => {
     const { changed, effective } = applyXYCodeModelEnvOverlay({
-      KIMI_MODEL_TEMPERATURE: '0.3',
-      KIMI_MODEL_THINKING_KEEP: 'all',
+      XY_CODE_MODEL_TEMPERATURE: '0.3',
+      XY_CODE_MODEL_THINKING_KEEP: 'all',
     });
 
     expect(changed).toEqual(['modelOverrides']);
@@ -334,7 +334,7 @@ describe('xyCodeModelEnvOverlay', () => {
 
   it('synthesizes an env model alias and default model from the minimal env set', () => {
     const { changed, effective } = applyXYCodeModelEnvOverlay({
-      KIMI_MODEL_NAME: 'kimi-for-coding',
+      XY_CODE_MODEL_NAME: 'kimi-for-coding',
     });
 
     expect(changed).toEqual(['models', 'providers', 'defaultModel']);
@@ -354,7 +354,7 @@ describe('xyCodeModelEnvOverlay', () => {
 
   it('omits baseUrl for openai so the base SDK default applies at construction', () => {
     const { effective } = applyXYCodeModelEnvOverlay(
-      { KIMI_MODEL_NAME: 'env-model' },
+      { XY_CODE_MODEL_NAME: 'env-model' },
       { providers: { [ENV_MODEL_PROVIDER_KEY]: { type: 'openai' } } },
     );
 
@@ -365,7 +365,7 @@ describe('xyCodeModelEnvOverlay', () => {
 
   it('omits baseUrl for anthropic so the SDK picks its default', () => {
     const { effective } = applyXYCodeModelEnvOverlay(
-      { KIMI_MODEL_NAME: 'env-model' },
+      { XY_CODE_MODEL_NAME: 'env-model' },
       { providers: { [ENV_MODEL_PROVIDER_KEY]: { type: 'anthropic' } } },
     );
 
@@ -376,7 +376,7 @@ describe('xyCodeModelEnvOverlay', () => {
 
   it('honors an explicit baseUrl over the type default', () => {
     const { effective } = applyXYCodeModelEnvOverlay(
-      { KIMI_MODEL_NAME: 'env-model' },
+      { XY_CODE_MODEL_NAME: 'env-model' },
       {
         providers: {
           [ENV_MODEL_PROVIDER_KEY]: { type: 'openai', baseUrl: 'https://api.example.com/v1' },
@@ -391,7 +391,7 @@ describe('xyCodeModelEnvOverlay', () => {
 
   it('keeps an explicit env provider type instead of the kimi default', () => {
     const { changed, effective } = applyXYCodeModelEnvOverlay(
-      { KIMI_MODEL_NAME: 'env-model' },
+      { XY_CODE_MODEL_NAME: 'env-model' },
       { providers: { [ENV_MODEL_PROVIDER_KEY]: { type: 'openai', baseUrl: 'http://x' } } },
     );
 
@@ -404,7 +404,7 @@ describe('xyCodeModelEnvOverlay', () => {
   it('preserves configured aliases while adding the env alias', () => {
     const existing = { provider: 'p', model: 'm', maxContextSize: 1000 };
     const { effective } = applyXYCodeModelEnvOverlay(
-      { KIMI_MODEL_NAME: 'env-model' },
+      { XY_CODE_MODEL_NAME: 'env-model' },
       { models: { existing } },
     );
 
@@ -416,18 +416,18 @@ describe('xyCodeModelEnvOverlay', () => {
 
   it('maps extended model metadata and request overrides', () => {
     const { changed, effective } = applyXYCodeModelEnvOverlay({
-      KIMI_MODEL_NAME: 'env-model',
-      KIMI_MODEL_MAX_CONTEXT_SIZE: '1000000',
-      KIMI_MODEL_MAX_OUTPUT_SIZE: '8192',
-      KIMI_MODEL_CAPABILITIES: 'Image_In, thinking , tool_use',
-      KIMI_MODEL_DISPLAY_NAME: 'Custom Model',
-      KIMI_MODEL_REASONING_KEY: 'reasoning',
-      KIMI_MODEL_ADAPTIVE_THINKING: 'true',
-      KIMI_MODEL_TEMPERATURE: '0.3',
-      KIMI_MODEL_TOP_P: ' 0.95 ',
-      KIMI_MODEL_THINKING_KEEP: 'all',
-      KIMI_MODEL_MAX_COMPLETION_TOKENS: '4096',
-      KIMI_MODEL_MAX_TOKENS: '2048',
+      XY_CODE_MODEL_NAME: 'env-model',
+      XY_CODE_MODEL_MAX_CONTEXT_SIZE: '1000000',
+      XY_CODE_MODEL_MAX_OUTPUT_SIZE: '8192',
+      XY_CODE_MODEL_CAPABILITIES: 'Image_In, thinking , tool_use',
+      XY_CODE_MODEL_DISPLAY_NAME: 'Custom Model',
+      XY_CODE_MODEL_REASONING_KEY: 'reasoning',
+      XY_CODE_MODEL_ADAPTIVE_THINKING: 'true',
+      XY_CODE_MODEL_TEMPERATURE: '0.3',
+      XY_CODE_MODEL_TOP_P: ' 0.95 ',
+      XY_CODE_MODEL_THINKING_KEEP: 'all',
+      XY_CODE_MODEL_MAX_COMPLETION_TOKENS: '4096',
+      XY_CODE_MODEL_MAX_TOKENS: '2048',
     });
 
     expect(changed).toEqual(['models', 'providers', 'defaultModel', 'modelOverrides']);
@@ -451,26 +451,26 @@ describe('xyCodeModelEnvOverlay', () => {
     });
   });
 
-  it('falls back to legacy KIMI_MODEL_MAX_TOKENS for completion overrides', () => {
+  it('falls back to legacy XY_CODE_MODEL_MAX_TOKENS for completion overrides', () => {
     const { effective } = applyXYCodeModelEnvOverlay({
-      KIMI_MODEL_NAME: 'env-model',
-      KIMI_MODEL_MAX_TOKENS: '2048',
+      XY_CODE_MODEL_NAME: 'env-model',
+      XY_CODE_MODEL_MAX_TOKENS: '2048',
     });
 
     expect(effective['modelOverrides']).toEqual({ maxCompletionTokens: 2048 });
   });
 
   it.each([
-    ['KIMI_MODEL_MAX_CONTEXT_SIZE', '0'],
-    ['KIMI_MODEL_MAX_CONTEXT_SIZE', '1.5'],
-    ['KIMI_MODEL_MAX_OUTPUT_SIZE', 'nope'],
-    ['KIMI_MODEL_ADAPTIVE_THINKING', 'maybe'],
-    ['KIMI_MODEL_TEMPERATURE', 'abc'],
-    ['KIMI_MODEL_TEMPERATURE', '1.2.3'],
-    ['KIMI_MODEL_TOP_P', 'NaN'],
+    ['XY_CODE_MODEL_MAX_CONTEXT_SIZE', '0'],
+    ['XY_CODE_MODEL_MAX_CONTEXT_SIZE', '1.5'],
+    ['XY_CODE_MODEL_MAX_OUTPUT_SIZE', 'nope'],
+    ['XY_CODE_MODEL_ADAPTIVE_THINKING', 'maybe'],
+    ['XY_CODE_MODEL_TEMPERATURE', 'abc'],
+    ['XY_CODE_MODEL_TEMPERATURE', '1.2.3'],
+    ['XY_CODE_MODEL_TOP_P', 'NaN'],
   ])('throws config.invalid for invalid %s=%s', (key, value) => {
     expectConfigInvalid(() =>
-      applyXYCodeModelEnvOverlay({ KIMI_MODEL_NAME: 'env-model', [key]: value }),
+      applyXYCodeModelEnvOverlay({ XY_CODE_MODEL_NAME: 'env-model', [key]: value }),
     );
   });
 

@@ -2,7 +2,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { KIMI_REGION_PROFILES } from '@xy-code/xy-code-oauth';
+import { XY_CODE_REGION_PROFILES } from '@xy-code/xy-code-oauth';
 import { serviceError, startXYCodeServices, type XYCodeServices } from '@xy-code/testkit/services';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -40,9 +40,9 @@ describe('clientConfigsBaseUrl', () => {
 
   it('falls back to the region profile when the override is missing or blank', () => {
     expect(clientConfigsBaseUrl(undefined, 'mainland-cn')).toBe(
-      KIMI_REGION_PROFILES['mainland-cn'].baseUrl,
+      XY_CODE_REGION_PROFILES['mainland-cn'].baseUrl,
     );
-    expect(clientConfigsBaseUrl('   ', 'global')).toBe(KIMI_REGION_PROFILES.global.baseUrl);
+    expect(clientConfigsBaseUrl('   ', 'global')).toBe(XY_CODE_REGION_PROFILES.global.baseUrl);
   });
 });
 

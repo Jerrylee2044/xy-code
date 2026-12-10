@@ -58,7 +58,7 @@ export class LatencyStats {
 export function installInputLatencyProbe(tui: TUI): void {
   const stats = new LatencyStats();
   const pending: number[] = [];
-  const logPath = process.env['KIMI_TUI_INPUT_LATENCY_LOG'];
+  const logPath = process.env['XY_CODE_TUI_INPUT_LATENCY_LOG'];
   if (logPath) mkdirSync(path.dirname(logPath), { recursive: true });
 
   tui.addInputListener(() => {

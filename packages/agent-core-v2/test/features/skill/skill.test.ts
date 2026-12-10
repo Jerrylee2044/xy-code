@@ -162,7 +162,7 @@ describe('SkillTool', () => {
   it('renders arguments and session context through the model-tool path', async () => {
     skills.register(
       stubSkill('rename-session', {
-        content: 'Run "$ARGUMENTS" with "${KIMI_SESSION_ID}"',
+        content: 'Run "$ARGUMENTS" with "${XY_CODE_SESSION_ID}"',
       }),
     );
 
@@ -177,7 +177,7 @@ describe('SkillTool', () => {
 
     expect(text).toContain('Tokenizer Myths');
     expect(text).toContain(sessionId);
-    expect(text).not.toContain('${KIMI_SESSION_ID}');
+    expect(text).not.toContain('${XY_CODE_SESSION_ID}');
     expect(text).toContain('dir="/skills/rename-session"');
     expect(text).not.toContain('Tool output exceeded');
   });

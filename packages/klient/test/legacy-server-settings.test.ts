@@ -23,7 +23,7 @@ it('runs the legacy live suites against the server and report directory the deve
     const vitest = fileURLToPath(new URL('vitest.mjs', import.meta.resolve('vitest/package.json')));
     const child = spawn(process.execPath, [vitest, 'run', 'test/e2e/legacy/client.test.ts'], {
       cwd: resolve(import.meta.dirname, '..'),
-      env: { ...process.env, KIMI_SERVER_URL: `http://127.0.0.1:${String(address.port)}`, KIMI_SERVER_E2E_REPORT_DIR: reportDir },
+      env: { ...process.env, XY_CODE_SERVER_URL: `http://127.0.0.1:${String(address.port)}`, XY_CODE_SERVER_E2E_REPORT_DIR: reportDir },
     });
     const [stdout, stderr, [code]] = await Promise.all([text(child.stdout), text(child.stderr), once(child, 'close')]);
 

@@ -1,5 +1,5 @@
 import type { LlmEndpointDeclaration } from '#/llm/endpoint';
-import { KIMI_DEFAULT_BASE_URL } from '#/llm/builtin/provider/kimi/protocol';
+import { XY_CODE_DEFAULT_BASE_URL } from '#/llm/builtin/provider/kimi/protocol';
 
 export const openAIEndpoint: LlmEndpointDeclaration = {
   apiKeyEnv: 'OPENAI_API_KEY',
@@ -26,11 +26,11 @@ export const bedrockEndpoint: LlmEndpointDeclaration = {
   baseUrlEnv: 'AWS_BEDROCK_BASE_URL',
 };
 
-export const KIMI_API_KEY_ENV = 'KIMI_API_KEY';
-export const KIMI_BASE_URL_ENV = 'KIMI_BASE_URL';
+export const XY_CODE_API_KEY_ENV = 'XY_CODE_API_KEY';
+export const XY_CODE_BASE_URL_ENV = 'XY_CODE_BASE_URL';
 
 export const xyCodeEndpoint: LlmEndpointDeclaration = {
-  apiKeyEnv: KIMI_API_KEY_ENV,
-  baseUrlEnv: KIMI_BASE_URL_ENV,
-  defaultBaseUrl: KIMI_DEFAULT_BASE_URL,
+  apiKeyEnv: XY_CODE_API_KEY_ENV,
+  baseUrlEnv: XY_CODE_BASE_URL_ENV,
+  defaultBaseUrl: XY_CODE_DEFAULT_BASE_URL,
 };

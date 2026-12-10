@@ -255,8 +255,8 @@ describe('startDesktopServer', () => {
   it('gives only the selected local executable the bundled shell environment', async () => {
     const pathKey = Object.keys(process.env).find(key => key.toUpperCase() === 'PATH') ?? 'PATH';
     const originalPath = process.env[pathKey];
-    const originalShell = process.env['KIMI_SHELL_PATH'];
-    const runtime = { KIMI_SHELL_PATH: process.execPath, [pathKey]: 'D:\\Desktop Tools\\usr\\bin' };
+    const originalShell = process.env['XY_CODE_SHELL_PATH'];
+    const runtime = { XY_CODE_SHELL_PATH: process.execPath, [pathKey]: 'D:\\Desktop Tools\\usr\\bin' };
     resolveWindowsBashEnvMock.mockResolvedValue(runtime);
     startServerMock.mockResolvedValue({ host: '127.0.0.1', port: 54321, core: core(), close: vi.fn() });
 
@@ -267,13 +267,13 @@ describe('startDesktopServer', () => {
     try {
       expect(services.invokeFunction(a => a.get(IHostBrowser))).toBe(browserHost);
       expect(env?.[pathKey]).toBe(originalPath);
-      expect(env?.['KIMI_SHELL_PATH']).toBe(originalShell);
+      expect(env?.['XY_CODE_SHELL_PATH']).toBe(originalShell);
       const host = services.invokeFunction(a => a.get(IHostEnvironment));
       await host.ready;
-      expect(host.shellPath === runtime.KIMI_SHELL_PATH).toBe(process.platform === 'win32');
+      expect(host.shellPath === runtime.XY_CODE_SHELL_PATH).toBe(process.platform === 'win32');
       const processes = services.invokeFunction(a => a.get(IHostProcessService));
       const childEnv = async (command: string) => {
-        const child = await processes.spawn(command, ['-p', 'JSON.stringify([process.env.PATH, process.env.KIMI_SHELL_PATH, process.env.XY_CODE_SESSION_ID])'], { env: { XY_CODE_SESSION_ID: 'test-session' } });
+        const child = await processes.spawn(command, ['-p', 'JSON.stringify([process.env.PATH, process.env.XY_CODE_SHELL_PATH, process.env.XY_CODE_SESSION_ID])'], { env: { XY_CODE_SESSION_ID: 'test-session' } });
         try {
           const [output, code] = await Promise.all([text(child.stdout), child.wait()]);
           expect(code).toBe(0);
@@ -285,7 +285,7 @@ describe('startDesktopServer', () => {
       await expect(childEnv(process.execPath)).resolves.toEqual([runtime[pathKey], originalShell ?? null, 'test-session']);
       await expect(childEnv('node')).resolves.toEqual([originalPath, originalShell ?? null, 'test-session']);
       expect(process.env[pathKey]).toBe(originalPath);
-      expect(process.env['KIMI_SHELL_PATH']).toBe(originalShell);
+      expect(process.env['XY_CODE_SHELL_PATH']).toBe(originalShell);
     } finally {
       services.dispose();
       await handle.close();
@@ -350,7 +350,7 @@ describe('startDesktopServer', () => {
       core: core(),
       close: vi.fn().mockResolvedValue(undefined),
     });
-    vi.stubEnv('KIMI_BROWSER_TEST_TOKEN', 'browser-test-token');
+    vi.stubEnv('XY_CODE_BROWSER_TEST_TOKEN', 'browser-test-token');
 
     await startDesktopServer({});
     expect(startBrowserTestEndpointMock).not.toHaveBeenCalled();

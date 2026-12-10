@@ -21,7 +21,7 @@ import {
   fromXYCodeErrorPayload,
   isDaemonFileUrl,
   isXYCodeError,
-  KIMI_ERROR_INFO,
+  XY_CODE_ERROR_INFO,
   XYCodeHarness,
   limitAgentReplayByTurns,
   SDKRpcClientBase,
@@ -5921,7 +5921,7 @@ describe('XYCodeHarness worktrees', () => {
 
   it('registers every worktree engine error code in the SDK', () => {
     for (const code of Object.values(WorktreeErrors.codes)) {
-      expect(Object.hasOwn(KIMI_ERROR_INFO, code)).toBe(true);
+      expect(Object.hasOwn(XY_CODE_ERROR_INFO, code)).toBe(true);
     }
   });
 

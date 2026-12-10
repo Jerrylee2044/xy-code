@@ -5,7 +5,7 @@ import { DEFAULT_XY_CODE_OAUTH_HOST } from './constants';
 import { OAuthUnauthorizedError } from './errors';
 import { parseXYCodeCustomHeaders } from './identity';
 import { DEFAULT_XY_CODE_BASE_URL, xyCodeBaseUrl } from './managed-usage';
-import { MANAGED_KIMI_MODEL_FIELDS, mergeRefreshedModelAlias } from './model-alias-merge';
+import { MANAGED_XY_CODE_MODEL_FIELDS, mergeRefreshedModelAlias } from './model-alias-merge';
 import { isRecord } from './utils';
 
 export const XY_CODE_PLATFORM_ID = 'xy-code';
@@ -93,7 +93,6 @@ export interface ManagedXYCodeLoginAuth {
 export interface ManagedXYCodeEnv {
   readonly XY_CODE_BASE_URL?: string | undefined;
   readonly XY_CODE_OAUTH_HOST?: string | undefined;
-  readonly KIMI_OAUTH_HOST?: string | undefined;
 }
 
 export class ManagedXYCodeModelsAuthError extends OAuthUnauthorizedError {
@@ -301,7 +300,7 @@ export function xyCodeEnvBaseUrl(env: ManagedXYCodeEnv = process.env): string | 
 }
 
 export function xyCodeEnvOAuthHost(env: ManagedXYCodeEnv = process.env): string | undefined {
-  return env.XY_CODE_OAUTH_HOST ?? env.KIMI_OAUTH_HOST;
+  return env.XY_CODE_OAUTH_HOST ?? env.XY_CODE_OAUTH_HOST;
 }
 
 const SHARED_DEFAULT_BASE_URLS: ReadonlySet<string> = new Set([
@@ -617,7 +616,7 @@ export function applyManagedXYCodeConfig(
     existingModels[key] = mergeRefreshedModelAlias(
       existing,
       toManagedModelAlias(XY_CODE_PROVIDER_NAME, model),
-      MANAGED_KIMI_MODEL_FIELDS,
+      MANAGED_XY_CODE_MODEL_FIELDS,
     );
   }
 
@@ -666,7 +665,7 @@ export function applyManagedApiKeyProviderModels(
     existingModels[key] = mergeRefreshedModelAlias(
       existing,
       toManagedModelAlias(providerId, model),
-      MANAGED_KIMI_MODEL_FIELDS,
+      MANAGED_XY_CODE_MODEL_FIELDS,
     );
   }
 

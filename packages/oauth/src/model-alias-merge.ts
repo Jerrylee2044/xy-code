@@ -1,7 +1,7 @@
 import { isRecord } from './utils';
 import type { ManagedXYCodeModelAlias, ManagedXYCodeModelAliasOverrides } from './managed-xy-code';
 
-export const MANAGED_KIMI_MODEL_FIELDS: ReadonlySet<string> = new Set([
+export const MANAGED_XY_CODE_MODEL_FIELDS: ReadonlySet<string> = new Set([
   'provider',
   'model',
   'maxContextSize',

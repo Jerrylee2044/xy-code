@@ -92,11 +92,11 @@ Slow startups and temporary drops do not block conversation: initial discovery h
 
 | Behavior | `[mcp]` field / environment variable | Default |
 | --- | --- | --- |
-| Initial discovery wait cap | `startup_wait_ms` / `KIMI_MCP_STARTUP_WAIT_MS` | `2000` ms; `0` skips waiting |
-| Connection timeout | `startup_timeout_ms` / `KIMI_MCP_STARTUP_TIMEOUT_MS` | `30000` ms |
-| Single tool-call timeout | `tool_timeout_ms` / `KIMI_MCP_TOOL_TIMEOUT_MS` | Per-server `toolTimeoutMs` |
-| First reconnect delay | `reconnect_initial_delay_ms` / `KIMI_MCP_RECONNECT_INITIAL_DELAY_MS` | `5000` ms |
-| Maximum reconnect delay | `reconnect_max_delay_ms` / `KIMI_MCP_RECONNECT_MAX_DELAY_MS` | `300000` ms |
+| Initial discovery wait cap | `startup_wait_ms` / `XY_CODE_MCP_STARTUP_WAIT_MS` | `2000` ms; `0` skips waiting |
+| Connection timeout | `startup_timeout_ms` / `XY_CODE_MCP_STARTUP_TIMEOUT_MS` | `30000` ms |
+| Single tool-call timeout | `tool_timeout_ms` / `XY_CODE_MCP_TOOL_TIMEOUT_MS` | Per-server `toolTimeoutMs` |
+| First reconnect delay | `reconnect_initial_delay_ms` / `XY_CODE_MCP_RECONNECT_INITIAL_DELAY_MS` | `5000` ms |
+| Maximum reconnect delay | `reconnect_max_delay_ms` / `XY_CODE_MCP_RECONNECT_MAX_DELAY_MS` | `300000` ms |
 
 Timeout precedence is: server field > environment variable > `config.toml` > built-in default. See [Configuration files](../configuration/config-files.md#mcp).
 

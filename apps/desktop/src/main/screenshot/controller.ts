@@ -354,7 +354,7 @@ async function recoverCapture(session: CaptureSession, reason: string, permissio
 }
 
 function rendererPageUrl(page: string, params: URLSearchParams): string {
-  const dev = process.env['KIMI_RENDERER_DEV_URL'];
+  const dev = process.env['XY_CODE_RENDERER_DEV_URL'];
   if (!app.isPackaged && dev !== undefined && dev.trim() !== '') {
     return `${new URL(`${page}/index.html`, dev).toString()}?${params.toString()}`;
   }
@@ -790,7 +790,7 @@ export function captureScreenshot(): Promise<ScreenshotCaptureResult> {
   }
   const session = createSession();
   activeSession = session;
-  void runCapture(session, process.env['KIMI_SCREENSHOT_FAKE_FRAME'] === '1').catch((error) => {
+  void runCapture(session, process.env['XY_CODE_SCREENSHOT_FAKE_FRAME'] === '1').catch((error) => {
     if (isCurrent(session)) settle(session, { status: 'error', reason: `startup-failed:${captureErrorReason(error)}` });
   });
   return session.promise.then((result) => {

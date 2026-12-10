@@ -136,13 +136,13 @@ export async function locateWindowsGitBash(
   }
 
   throw new ProbeShellNotFoundError(
-    'Git Bash was not found on this Windows host. Install Git for Windows from https://gitforwindows.org/ or set KIMI_SHELL_PATH to a bash.exe.',
+    'Git Bash was not found on this Windows host. Install Git for Windows from https://gitforwindows.org/ or set XY_CODE_SHELL_PATH to a bash.exe.',
     checked,
   );
 }
 
 async function* windowsGitBashCandidates(deps: WindowsGitProbe): AsyncGenerator<string> {
-  const override = (deps.windowsShellPath ?? deps.env['KIMI_SHELL_PATH'])?.trim();
+  const override = (deps.windowsShellPath ?? deps.env['XY_CODE_SHELL_PATH'])?.trim();
   if (override) yield override;
 
   for (const gitExe of windowsGitExecutablesOnPath(deps.env['PATH'])) {

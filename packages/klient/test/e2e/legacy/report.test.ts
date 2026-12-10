@@ -301,7 +301,7 @@ describe('server-e2e report', () => {
   it('records createCaseLogger entries under the active case', () => {
     const reportDir = tmpReportDir();
     resetReportDir(reportDir);
-    vi.stubEnv('KIMI_SERVER_E2E_REPORT_DIR', reportDir);
+    vi.stubEnv('XY_CODE_SERVER_E2E_REPORT_DIR', reportDir);
     const log = createCaseLogger('refresh: auth');
     log('http envelope', { method: 'GET', path: '/auth', code: 0 });
 

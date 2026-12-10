@@ -14,7 +14,7 @@
 
 - [#5592](https://github.com/Jerrylee2044/xy-code/pull/5592) [`10cbda8`](https://github.com/Jerrylee2044/xy-code/commit/10cbda8cc3f4e39e860caba6f321c26023a4e196) Thanks [@pvzheroes125](https://github.com/pvzheroes125)! - Fix updated MCP tools appearing unavailable in ongoing and restored conversations.
 
-- [#5333](https://github.com/Jerrylee2044/xy-code/pull/5333) [`a731006`](https://github.com/Jerrylee2044/xy-code/commit/a731006e0204ffb2aafd5eb5b4f24996fbaaa3d8) Thanks [@wbxl2000](https://github.com/wbxl2000)! - Stop enabling the `WaitFor` tool by default or via `KIMI_CODE_EXPERIMENTAL_FLAG=1`; set `[experimental.cli] wait_for = true` in `config.toml` or `KIMI_CODE_EXPERIMENTAL_WAIT_FOR=1` to enable it.
+- [#5333](https://github.com/Jerrylee2044/xy-code/pull/5333) [`a731006`](https://github.com/Jerrylee2044/xy-code/commit/a731006e0204ffb2aafd5eb5b4f24996fbaaa3d8) Thanks [@wbxl2000](https://github.com/wbxl2000)! - Stop enabling the `WaitFor` tool by default or via `XY_CODE_CODE_EXPERIMENTAL_FLAG=1`; set `[experimental.cli] wait_for = true` in `config.toml` or `XY_CODE_CODE_EXPERIMENTAL_WAIT_FOR=1` to enable it.
 
 - [#5452](https://github.com/Jerrylee2044/xy-code/pull/5452) [`90c3ca6`](https://github.com/Jerrylee2044/xy-code/commit/90c3ca6b01d2cd837b1f461eca4e6ecf4f316fe3) Thanks [@RealKai42](https://github.com/RealKai42)! - Keep files excluded by `.gitignore` out of `@` file suggestions outside a git repository when fd is installed.
 
@@ -56,7 +56,7 @@
 
 - [#5638](https://github.com/Jerrylee2044/xy-code/pull/5638) [`1f2f714`](https://github.com/Jerrylee2044/xy-code/commit/1f2f71446afd323119650e99b5466aaa29bc0ebb) Thanks [@sailist](https://github.com/sailist)! - Keep the request tool list unchanged when MCP servers connect after startup or add tools mid-session, preserving prompt cache prefixes. On models without dynamic tool loading, these tools are only announced in a reminder; increase `[mcp] startup_wait_ms` or start a new session to call them directly.
 
-- [#5521](https://github.com/Jerrylee2044/xy-code/pull/5521) [`ccbe111`](https://github.com/Jerrylee2044/xy-code/commit/ccbe111d7203de72eef4128ab478f13f92cec1f1) Thanks [@sailist](https://github.com/sailist)! - Start new sessions with swarm mode on when the `KIMI_CODE_SWARM=1` environment variable is set, and stop injecting the swarm-mode workflow reminder when swarm mode turns on.
+- [#5521](https://github.com/Jerrylee2044/xy-code/pull/5521) [`ccbe111`](https://github.com/Jerrylee2044/xy-code/commit/ccbe111d7203de72eef4128ab478f13f92cec1f1) Thanks [@sailist](https://github.com/sailist)! - Start new sessions with swarm mode on when the `XY_CODE_CODE_SWARM=1` environment variable is set, and stop injecting the swarm-mode workflow reminder when swarm mode turns on.
 
 - [#5749](https://github.com/Jerrylee2044/xy-code/pull/5749) [`dae55c9`](https://github.com/Jerrylee2044/xy-code/commit/dae55c916d9ea10fea5853b1aa2522b2a8a141a3) Thanks [@sailist](https://github.com/sailist)! - Stop spurious tool update reminders when MCP tools only change loading mode, and deliver updated tool descriptions without disabling the tool.
 
@@ -303,9 +303,9 @@
   not migrated. Sign in to XYCode Code again and re-authorize affected MCP
   servers after upgrading.
 - Removed the `kimi.executablePath` and `kimi.environmentVariables` settings.
-  The old `kimi.environmentVariables.KIMI_SHARE_DIR` value is consulted only to
+  The old `kimi.environmentVariables.XY_CODE_SHARE_DIR` value is consulted only to
   discover legacy data during migration; it is not applied to the new runtime.
-  The system-level `KIMI_CODE_HOME` environment variable remains supported.
+  The system-level `XY_CODE_CODE_HOME` environment variable remains supported.
 
 ### Changed
 
@@ -320,7 +320,7 @@
   skipped or needs to be retried, run **XYCode Code: Migrate Legacy Data** from the
   Command Palette.
 - When VS Code and the XYCode Code terminal app resolve to the same
-  `KIMI_CODE_HOME`, they use the same configuration and session storage. Running
+  `XY_CODE_CODE_HOME`, they use the same configuration and session storage. Running
   the same session concurrently from multiple processes is not supported or
   protected by cross-process locking.
 - The model picker groups models by provider when multiple providers are

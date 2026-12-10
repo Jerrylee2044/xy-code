@@ -3,7 +3,7 @@ import * as vscode from "vscode";
 import {
   createXYCodeDeviceId,
   XY_CODE_PROVIDER_NAME,
-  KIMI_REGION_PROFILES,
+  XY_CODE_REGION_PROFILES,
 } from "@xy-code/xy-code-oauth";
 import {
   XYCodeAuthFacade,
@@ -55,7 +55,7 @@ export function activateExtensionTelemetry(options: ExtensionTelemetryOptions): 
     region: resolution.region,
     regionSource: resolution.source,
     resolveRegion,
-    endpoint: () => KIMI_REGION_PROFILES[resolveRegion().region].telemetryEndpoint,
+    endpoint: () => XY_CODE_REGION_PROFILES[resolveRegion().region].telemetryEndpoint,
     getAccessToken: async () => (await auth.getCachedAccessToken(XY_CODE_PROVIDER_NAME)) ?? null,
     onUnexpectedError: (error) => options.log(`Telemetry dropped a property: ${error.message}`),
   });

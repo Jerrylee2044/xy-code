@@ -80,7 +80,7 @@ async function startClientServer(
     logLevel: 'silent',
     telemetry: false,
     skipInstanceRegistry: true,
-    env: { ...process.env, XY_CODE_GLOBAL_SEARCH: '1', KIMI_DISABLE_TELEMETRY: '1' },
+    env: { ...process.env, XY_CODE_GLOBAL_SEARCH: '1', XY_CODE_DISABLE_TELEMETRY: '1' },
   });
   const client = new KapClient({
     origin: () => `http://127.0.0.1:${server.port}`,

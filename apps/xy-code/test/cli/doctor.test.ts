@@ -434,7 +434,7 @@ max_retries_per_step = 3
 
   it('warns about a deprecated env var that supplies a value', async () => {
     await writeFile(join(dir, 'config.toml'), '[loop_control]\n', 'utf-8');
-    vi.stubEnv('KIMI_LOOP_MAX_RETRIES_PER_STEP', '5');
+    vi.stubEnv('XY_CODE_LOOP_MAX_RETRIES_PER_STEP', '5');
     const { deps, stdout, stderr } = makeDeps();
 
     const code = await handleDoctor(deps, { target: 'config' });
@@ -442,19 +442,19 @@ max_retries_per_step = 3
     expect(code).toBe(0);
     expect(stderr.join('')).toBe('');
     expect(stdout.join('')).toContain(
-      'Environment variable KIMI_LOOP_MAX_RETRIES_PER_STEP is deprecated; use KIMI_LOOP_MAX_ATTEMPTS_PER_STEP instead.',
+      'Environment variable XY_CODE_LOOP_MAX_RETRIES_PER_STEP is deprecated; use XY_CODE_LOOP_MAX_ATTEMPTS_PER_STEP instead.',
     );
   });
 
   it('does not warn about the deprecated env var when the primary one is set', async () => {
     await writeFile(join(dir, 'config.toml'), '[loop_control]\n', 'utf-8');
-    vi.stubEnv('KIMI_LOOP_MAX_RETRIES_PER_STEP', '5');
-    vi.stubEnv('KIMI_LOOP_MAX_ATTEMPTS_PER_STEP', '5');
+    vi.stubEnv('XY_CODE_LOOP_MAX_RETRIES_PER_STEP', '5');
+    vi.stubEnv('XY_CODE_LOOP_MAX_ATTEMPTS_PER_STEP', '5');
     const { deps, stdout } = makeDeps();
 
     const code = await handleDoctor(deps, { target: 'config' });
 
     expect(code).toBe(0);
-    expect(stdout.join('')).not.toContain('KIMI_LOOP_MAX_RETRIES_PER_STEP');
+    expect(stdout.join('')).not.toContain('XY_CODE_LOOP_MAX_RETRIES_PER_STEP');
   });
 });

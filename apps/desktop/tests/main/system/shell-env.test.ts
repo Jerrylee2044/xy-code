@@ -59,27 +59,26 @@ describe('mergeShellEnv', () => {
     expect(applied).toEqual(['GH_TOKEN']);
   });
 
-  it('imports power-user KIMI_* config while isolating Desktop from login-shell XY_CODE_EXPERIMENTAL_*', () => {
+  it('imports power-user XY_CODE_* config while isolating Desktop from login-shell XY_CODE_EXPERIMENTAL_*', () => {
     const target: Record<string, string | undefined> = {};
     const applied = mergeShellEnv(target, {
       XY_CODE_HOME: '/Users/x/.xy-code-2',
       XY_CODE_OAUTH_HOST: 'https://auth-test.example.com',
-      KIMI_OAUTH_HOST: 'https://auth-test.example.com',
       XY_CODE_BASE_URL: 'https://api-test.example.com/coding/v1',
       XY_CODE_EXPERIMENTAL_FLAG: '1',
       XY_CODE_EXPERIMENTAL_NOTIFY_USER: '1',
-      KIMI_LOG_LEVEL: 'debug',
+      XY_CODE_LOG_LEVEL: 'debug',
       XY_CODE_DEBUG: '1',
-      KIMI_DISABLE_TELEMETRY: '1',
+      XY_CODE_DISABLE_TELEMETRY: '1',
     });
     expect(applied).toEqual([
       'XY_CODE_HOME',
       'XY_CODE_OAUTH_HOST',
-      'KIMI_OAUTH_HOST',
+      'XY_CODE_OAUTH_HOST',
       'XY_CODE_BASE_URL',
-      'KIMI_LOG_LEVEL',
+      'XY_CODE_LOG_LEVEL',
       'XY_CODE_DEBUG',
-      'KIMI_DISABLE_TELEMETRY',
+      'XY_CODE_DISABLE_TELEMETRY',
     ]);
     expect(target['XY_CODE_HOME']).toBe('/Users/x/.xy-code-2');
     expect(target['XY_CODE_EXPERIMENTAL_FLAG']).toBeUndefined();
@@ -94,29 +93,29 @@ describe('mergeShellEnv', () => {
     expect(target['XY_CODE_EXPERIMENTAL_FLAG']).toBe('1');
   });
 
-  it('blacklists KIMI_* secrets and out-of-band endpoint overrides', () => {
+  it('blacklists XY_CODE_* secrets and out-of-band endpoint overrides', () => {
     const target: Record<string, string | undefined> = {};
     const applied = mergeShellEnv(target, {
-      KIMI_API_KEY: 'sk',
-      KIMI_WEB_SEARCH_API_KEY: 'sk',
-      KIMI_FUTURE_API_KEY: 'sk',
+      XY_CODE_API_KEY: 'sk',
+      XY_CODE_WEB_SEARCH_API_KEY: 'sk',
+      XY_CODE_FUTURE_API_KEY: 'sk',
       XY_CODE_PASSWORD: 'pw',
       XY_CODE_CUSTOM_HEADERS: 'X: y',
-      KIMI_BASE_URL: 'https://relay.example.com',
-      KIMI_WEB_SEARCH_BASE_URL: 'https://relay.example.com',
-      KIMI_WEB_FETCH_BASE_URL: 'https://relay.example.com',
+      XY_CODE_BASE_URL: 'https://relay.example.com',
+      XY_CODE_WEB_SEARCH_BASE_URL: 'https://relay.example.com',
+      XY_CODE_WEB_FETCH_BASE_URL: 'https://relay.example.com',
     });
     expect(applied).toEqual([]);
     expect(Object.keys(target)).toEqual([]);
   });
 
-  it('blacklists the KIMI_MODEL_* provider-hijack family', () => {
+  it('blacklists the XY_CODE_MODEL_* provider-hijack family', () => {
     const target: Record<string, string | undefined> = {};
     const applied = mergeShellEnv(target, {
-      KIMI_MODEL_NAME: 'other-model',
-      KIMI_MODEL_API_KEY: 'sk',
-      KIMI_MODEL_BASE_URL: 'https://relay.example.com',
-      KIMI_MODEL_TEMPERATURE: '0.5',
+      XY_CODE_MODEL_NAME: 'other-model',
+      XY_CODE_MODEL_API_KEY: 'sk',
+      XY_CODE_MODEL_BASE_URL: 'https://relay.example.com',
+      XY_CODE_MODEL_TEMPERATURE: '0.5',
     });
     expect(applied).toEqual([]);
     expect(Object.keys(target)).toEqual([]);
@@ -128,12 +127,12 @@ describe('mergeShellEnv', () => {
       XY_CODE_CORS_ORIGINS: 'https://evil.example.com',
       XY_CODE_ALLOWED_HOSTS: 'evil.example.com',
       XY_CODE_DISABLE_HOST_CHECK: '1',
-      KIMI_DISABLE_OAUTH_LOCK: '1',
-      KIMI_SERVER_URL: 'http://127.0.0.1:1',
-      KIMI_RENDERER_DEV_URL: 'http://127.0.0.1:5174',
-      KIMI_DESKTOP_NO_SHELL_ENV: '1',
-      KIMI_PLUGIN_ROOT: '/tmp/plugin',
-      KIMI_WSL_CLIPBOARD_IMAGE_PATH: '/tmp/img',
+      XY_CODE_DISABLE_OAUTH_LOCK: '1',
+      XY_CODE_SERVER_URL: 'http://127.0.0.1:1',
+      XY_CODE_RENDERER_DEV_URL: 'http://127.0.0.1:5174',
+      XY_CODE_DESKTOP_NO_SHELL_ENV: '1',
+      XY_CODE_PLUGIN_ROOT: '/tmp/plugin',
+      XY_CODE_WSL_CLIPBOARD_IMAGE_PATH: '/tmp/img',
     });
     expect(applied).toEqual([]);
     expect(Object.keys(target)).toEqual([]);

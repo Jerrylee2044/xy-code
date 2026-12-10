@@ -16,7 +16,7 @@ import { getDataDir } from '#/utils/paths';
 import { detectNativeInstall } from '../../update/source';
 import { getVersion } from '../../version';
 
-const ENSURE_DAEMON_MARKER = '__KIMI_ENSURE_DAEMON__';
+const ENSURE_DAEMON_MARKER = '__XY_CODE_ENSURE_DAEMON__';
 const ENSURE_DAEMON_MANAGED_BY = 'ensure-daemon';
 
 const LOCK_FILE = 'ensure-daemon.lock';

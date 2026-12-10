@@ -16,7 +16,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Error2 } from '#/errors';
 import { HttpMcpClient } from '#/mcpCore/client-http';
 import {
-  KIMI_MCP_CLIENT_NAME,
+  XY_CODE_MCP_CLIENT_NAME,
   McpToolListChangeSource,
   type SessionEvidenceListener,
 } from '#/mcpCore/client-shared';
@@ -641,7 +641,7 @@ describe('McpConnectionManager', () => {
       if (resolved === undefined) throw new Error('Expected mock MCP server to connect');
       const result = await resolved.client.callTool('whoami', {});
       expect((result.content[0] as { type: 'text'; text: string }).text).toBe(
-        KIMI_MCP_CLIENT_NAME,
+        XY_CODE_MCP_CLIENT_NAME,
       );
     } finally {
       await cm.shutdown();
@@ -1646,13 +1646,13 @@ describe('McpConnectionManager', () => {
       await cm.connectAll({
         nope: {
           transport: 'stdio',
-          ...stderrThenExitServer('fatal: missing API token KIMI_X'),
+          ...stderrThenExitServer('fatal: missing API token XY_CODE_X'),
           startupTimeoutMs: 4_000,
         },
       });
       const entry = cm.get('nope');
       expect(entry?.status).toBe('failed');
-      expect(entry?.error).toContain('fatal: missing API token KIMI_X');
+      expect(entry?.error).toContain('fatal: missing API token XY_CODE_X');
     } finally {
       await cm.shutdown();
     }

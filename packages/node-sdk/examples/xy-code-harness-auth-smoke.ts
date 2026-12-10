@@ -9,14 +9,14 @@ import { smokeIdentityFromEnv, runPromptToEnd } from './runtime-smoke-helpers';
 const MANAGED_XY_CODE_PROVIDER = 'managed:xy-code';
 
 async function main(): Promise<void> {
-  const explicitHomeDir = process.env['KIMI_SDK_AUTH_SMOKE_HOME'];
-  const explicitWorkDir = process.env['KIMI_SDK_AUTH_SMOKE_WORK_DIR'];
+  const explicitHomeDir = process.env['XY_CODE_SDK_AUTH_SMOKE_HOME'];
+  const explicitWorkDir = process.env['XY_CODE_SDK_AUTH_SMOKE_WORK_DIR'];
   const homeDir = explicitHomeDir ?? (await mkdtemp(join(tmpdir(), 'kimi-sdk-auth-smoke-home-')));
   const workDir = explicitWorkDir ?? (await mkdtemp(join(tmpdir(), 'kimi-sdk-auth-smoke-work-')));
   const keepToken = shouldKeepToken(explicitHomeDir !== undefined);
-  const forceLogin = process.env['KIMI_SDK_AUTH_SMOKE_FORCE_LOGIN'] === '1';
+  const forceLogin = process.env['XY_CODE_SDK_AUTH_SMOKE_FORCE_LOGIN'] === '1';
   const prompt =
-    process.env['KIMI_SDK_AUTH_SMOKE_PROMPT'] ?? 'Reply with exactly: XYCode SDK auth smoke ok';
+    process.env['XY_CODE_SDK_AUTH_SMOKE_PROMPT'] ?? 'Reply with exactly: XYCode SDK auth smoke ok';
   const harness = createXYCodeHarness({ homeDir, identity: smokeIdentityFromEnv() });
 
   process.stdout.write(`home: ${homeDir}\n`);
@@ -105,7 +105,7 @@ function printUsage(result: Awaited<ReturnType<XYCodeHarness['auth']['getManaged
 }
 
 function shouldKeepToken(hasExplicitHomeDir: boolean): boolean {
-  const value = process.env['KIMI_SDK_AUTH_SMOKE_KEEP_TOKEN'];
+  const value = process.env['XY_CODE_SDK_AUTH_SMOKE_KEEP_TOKEN'];
   if (value !== undefined) return value === '1' || value === 'true';
   return hasExplicitHomeDir;
 }

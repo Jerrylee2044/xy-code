@@ -58,7 +58,7 @@ export async function startDesktopServer(
   process.env['XY_CODE_REGION_MARKER'] = 'off';
 
   const browserHost = createDesktopBrowserHost(browserAgentControl, browserSubagentControl, { collect: collectBrowserDialogReminder });
-  const browserTestToken = opts.debugEndpoints === true ? process.env['KIMI_BROWSER_TEST_TOKEN'] : undefined;
+  const browserTestToken = opts.debugEndpoints === true ? process.env['XY_CODE_BROWSER_TEST_TOKEN'] : undefined;
   let browserTestEndpoint: BrowserTestEndpoint | undefined;
   let handle: Awaited<ReturnType<typeof startServer>>;
   try {
@@ -68,7 +68,7 @@ export async function startDesktopServer(
       logger: opts.logger ?? createDesktopServerLogger(),
       webAssetsDir: opts.webAssetsDir,
       env: { ...process.env },
-      serverVersion: __KIMI_CORE_VERSION__,
+      serverVersion: __XY_CODE_CORE_VERSION__,
       clientKind: DESKTOP_CLIENT_KIND,
       hostIdentity: {
         ...host.identity,

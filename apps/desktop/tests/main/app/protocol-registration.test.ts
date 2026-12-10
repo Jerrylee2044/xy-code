@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-const compiler = process.env['KIMI_NSIS_PATH'];
+const compiler = process.env['XY_CODE_NSIS_PATH'];
 const enabled = process.platform === 'win32' && compiler !== undefined && existsSync(compiler);
 const registryPath = `Software\\Classes\\xy-code-protocol-test-${randomUUID()}`;
 const registryKey = `HKCU\\${registryPath}`;
@@ -24,7 +24,7 @@ describe.skipIf(!enabled)('Windows installer protocol lifecycle', () => {
     for (const [output, extra] of [[install, []], [uninstall, ['/DTEST_UNINSTALL']]] as const) {
       execFileSync(compiler!, [
         '/V2', `/DTEST_OUTPUT=${output}`,
-        `/DKIMI_PROTOCOL_REGISTRY_KEY=${registryPath}`,
+        `/DXY_CODE_PROTOCOL_REGISTRY_KEY=${registryPath}`,
         `/DPROTOCOL_INCLUDE=${join(desktopRoot, 'build/protocol-registration.nsh')}`,
         ...extra, join(desktopRoot, 'tests/main/fixtures/protocol-registration.nsi'),
       ], { windowsHide: true });
@@ -75,7 +75,7 @@ describe('installer channel isolation', () => {
       'const c=require(process.argv[1]); console.log(JSON.stringify({include:c.nsis.include,protocols:c.protocols}));',
       join(desktopRoot, 'electron-builder.config.cjs'),
     ], {
-      env: { ...process.env, KIMI_DESKTOP_CANARY: canary, KIMI_DESKTOP_PREVIEW: preview },
+      env: { ...process.env, XY_CODE_DESKTOP_CANARY: canary, XY_CODE_DESKTOP_PREVIEW: preview },
       encoding: 'utf8', windowsHide: true,
     });
     const config = JSON.parse(output) as { include?: string; protocols: Array<{ schemes: string[] }> };

@@ -1,3 +1,3 @@
 import { useIsolatedTestProcess } from '@xy-code/testkit/vitest/preset';
 
-useIsolatedTestProcess({ set: { KIMI_DISABLE_TELEMETRY: undefined } });
+useIsolatedTestProcess({ set: { XY_CODE_DISABLE_TELEMETRY: undefined } });
