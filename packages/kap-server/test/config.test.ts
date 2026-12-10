@@ -606,7 +606,7 @@ describe('configChangedPublisher', () => {
     setBacking({
       providers: {},
       services: {
-        moonshotSearch: {
+        webSearch: {
           baseUrl: 'https://s.test',
           apiKey: 'sk-svc',
           customHeaders: { Authorization: 'Bearer abc', 'x-team': 'core' },
@@ -620,7 +620,7 @@ describe('configChangedPublisher', () => {
     expect(published).toHaveLength(1);
     const config = published[0]?.payload.config as Record<string, unknown>;
     const services = config['services'] as Record<string, Record<string, unknown>>;
-    expect(services['moonshotSearch']).toEqual({
+    expect(services['webSearch']).toEqual({
       baseUrl: 'https://s.test',
       has_api_key: true,
       custom_header_keys: ['Authorization', 'x-team'],

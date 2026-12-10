@@ -4,7 +4,7 @@
   "private": true,
   "description": "Shared telemetry infrastructure for XY Code",
   "license": "MIT",
-  "author": "Moonshot AI",
+  "author": "XY Code",
   "homepage": "https://github.com/Jerrylee2044/xy-code/tree/main/packages/telemetry#readme",
   "repository": {
     "type": "git",

@@ -92,7 +92,7 @@ export type {
   XYCodeConfigPatch,
   LoopControl,
   ModelAlias,
-  MoonshotServiceConfig,
+  WebServiceConfig,
   OAuthRef,
   ProviderConfig,
   ProviderType,

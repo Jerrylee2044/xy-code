@@ -15,7 +15,7 @@ import {
 describe('LLM endpoint resolution', () => {
   it('as an API consumer, I want default and explicit endpoints resolved at request time', () => {
     expect(resolveEndpointDeclaration(xyCodeEndpoint, {})).toMatchObject({
-      baseUrl: 'https://api.moonshot.ai/v1',
+      baseUrl: 'https://api.example.com/v1',
       baseUrlIsDefault: true,
     });
     expect(resolveEndpointDeclaration(xyCodeEndpoint, {

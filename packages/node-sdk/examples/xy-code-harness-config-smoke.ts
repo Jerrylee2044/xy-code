@@ -44,12 +44,12 @@ async function main(): Promise<void> {
       compactionTriggerRatio: 0.85,
     },
     services: {
-      moonshotSearch: {
+      webSearch: {
         baseUrl: 'https://api.xycode.com/coding/v1/search',
         apiKey: '',
         oauth: { storage: 'file', key: 'oauth/xy-code' },
       },
-      moonshotFetch: {
+      webFetch: {
         baseUrl: 'https://api.xycode.com/coding/v1/fetch',
         apiKey: '',
         oauth: { storage: 'file', key: 'oauth/xy-code' },
@@ -65,7 +65,7 @@ async function main(): Promise<void> {
     '[providers."managed:xy-code"]',
     '[providers."managed:xy-code".oauth]',
     '[models."xy-code/xycode-for-coding"]',
-    '[services.moonshot_search]',
+    '[services.web_search]',
   ]) {
     if (!text.includes(expected)) {
       throw new Error(`missing ${expected} in written config`);

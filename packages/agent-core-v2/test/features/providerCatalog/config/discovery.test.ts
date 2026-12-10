@@ -808,40 +808,6 @@ describe('refreshProviderModels api_key_env credentials', () => {
     }
   });
 
-  it('refreshes an open-platform provider through api_key_env without persisting the secret', async () => {
-    vi.stubEnv('XY_CODE_TEST_OPEN_PLATFORM_KEY', 'sk-open-platform');
-    const fetchMock = vi.fn(
-      async () =>
-        new Response(
-          JSON.stringify({ data: [{ id: 'xycode-k2', context_length: 262144 }] }),
-          { status: 200, headers: { 'Content-Type': 'application/json' } },
-        ),
-    );
-    vi.stubGlobal('fetch', fetchMock);
-    const { host, discovery, providers } = await createHost({
-      providers: {
-        'moonshot-cn': { type: 'xycode', apiKeyEnv: 'XY_CODE_TEST_OPEN_PLATFORM_KEY' },
-      },
-      models: {},
-    });
-    try {
-      const result = await discovery.refreshProviderModels({ scope: 'all' });
-      expect(result.failed).toEqual([]);
-      expect(fetchMock).toHaveBeenCalledWith(
-        'https://api.moonshot.cn/v1/models',
-        expect.objectContaining({
-          headers: expect.objectContaining({ Authorization: 'Bearer sk-open-platform' }),
-        }),
-      );
-      expect(providers.listProviderConfigs()['moonshot-cn']).toEqual({
-        type: 'xycode',
-        baseUrl: 'https://api.moonshot.cn/v1',
-        apiKeyEnv: 'XY_CODE_TEST_OPEN_PLATFORM_KEY',
-      });
-    } finally {
-      host.dispose();
-    }
-  });
 });
 
 describe('refreshProviderModels defaultModel self-heal', () => {

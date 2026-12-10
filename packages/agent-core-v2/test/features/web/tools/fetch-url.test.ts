@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
 
 import type { ExecutableToolContext, ExecutableToolResult, ToolExecution } from '#/tool/toolContract';
 import { LocalFetchURLProvider } from '#/features/web/app/providers/local-fetch-url';
-import { MoonshotFetchURLProvider } from '#/features/web/app/providers/moonshot-fetch-url';
+import { RemoteFetchURLProvider } from '#/features/web/app/providers/remote-fetch-url';
 import { FetchURLTool } from '#/features/web/tools/fetch-url/fetchUrlTool';
 import type { UrlFetcher, UrlFetchResult } from '#/features/web/app/tools/fetch-url-types';
 
@@ -165,7 +165,7 @@ describe('FetchURLTool default timeout', () => {
         });
       });
       const localFetch = vi.fn<UrlFetcher['fetch']>();
-      const provider = new MoonshotFetchURLProvider({
+      const provider = new RemoteFetchURLProvider({
         apiKey: 'YOUR_API_KEY',
         baseUrl: 'https://example.com/fetch',
         fetchImpl,

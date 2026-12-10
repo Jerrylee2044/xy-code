@@ -190,18 +190,18 @@ export { HookDefSchema };
 
 export type HookDefConfig = z.infer<typeof HookDefSchema>;
 
-export const MoonshotServiceConfigSchema = z.object({
+export const WebServiceConfigSchema = z.object({
   baseUrl: z.string().optional(),
   apiKey: z.string().optional(),
   oauth: OAuthRefSchema.optional(),
   customHeaders: StringRecordSchema.optional(),
 });
 
-export type MoonshotServiceConfig = z.infer<typeof MoonshotServiceConfigSchema>;
+export type WebServiceConfig = z.infer<typeof WebServiceConfigSchema>;
 
 export const ServicesConfigSchema = z.object({
-  moonshotSearch: MoonshotServiceConfigSchema.optional(),
-  moonshotFetch: MoonshotServiceConfigSchema.optional(),
+  webSearch: WebServiceConfigSchema.optional(),
+  webFetch: WebServiceConfigSchema.optional(),
 });
 
 export type ServicesConfig = z.infer<typeof ServicesConfigSchema>;
@@ -316,10 +316,10 @@ const McpConfigPatchSchema = McpConfigSchema.partial();
 const ImageConfigPatchSchema = ImageConfigSchema.partial();
 const ModelCatalogConfigPatchSchema = ModelCatalogConfigSchema.partial();
 const ExperimentalConfigPatchSchema = ExperimentalConfigSchema;
-const MoonshotServiceConfigPatchSchema = MoonshotServiceConfigSchema.partial();
+const WebServiceConfigPatchSchema = WebServiceConfigSchema.partial();
 const ServicesConfigPatchSchema = z.object({
-  moonshotSearch: MoonshotServiceConfigPatchSchema.optional(),
-  moonshotFetch: MoonshotServiceConfigPatchSchema.optional(),
+  webSearch: WebServiceConfigPatchSchema.optional(),
+  webFetch: WebServiceConfigPatchSchema.optional(),
 });
 
 export const XYCodeConfigPatchSchema = z

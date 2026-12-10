@@ -727,7 +727,7 @@ describe('services config section env bindings', () => {
     return { config: ix.get(IConfigService), disposables };
   }
 
-  it('resolves moonshot_search / moonshot_fetch fields from XY_CODE_WEB_* env vars', async () => {
+  it('resolves web_search / web_fetch fields from XY_CODE_WEB_* env vars', async () => {
     const { config, disposables } = createConfig({
       [WEB_SEARCH_BASE_URL_ENV]: 'https://search-env.example/search',
       [WEB_SEARCH_API_KEY_ENV]: 'env-search-key',
@@ -737,8 +737,8 @@ describe('services config section env bindings', () => {
     await config.ready;
 
     expect(config.get<ServicesConfig>(SERVICES_SECTION)).toEqual({
-      moonshotSearch: { baseUrl: 'https://search-env.example/search', apiKey: 'env-search-key' },
-      moonshotFetch: { baseUrl: 'https://fetch-env.example/fetch', apiKey: 'env-fetch-key' },
+      webSearch: { baseUrl: 'https://search-env.example/search', apiKey: 'env-search-key' },
+      webFetch: { baseUrl: 'https://fetch-env.example/fetch', apiKey: 'env-fetch-key' },
     });
 
     disposables.dispose();
@@ -749,13 +749,13 @@ describe('services config section env bindings', () => {
     const { config, disposables } = createConfig(env);
     await config.ready;
     await config.set(SERVICES_SECTION, {
-      moonshotSearch: {
+      webSearch: {
         baseUrl: 'https://file.example/search',
         apiKey: 'file-search-key',
         oauth: { storage: 'file', key: 'oauth/search' },
         customHeaders: { Authorization: 'Bearer configured-search-secret' },
       },
-      moonshotFetch: {
+      webFetch: {
         baseUrl: 'https://file.example/fetch',
         apiKey: 'file-fetch-key',
         oauth: { storage: 'file', key: 'oauth/fetch' },
@@ -770,11 +770,11 @@ describe('services config section env bindings', () => {
     });
 
     expect(config.get<ServicesConfig>(SERVICES_SECTION)).toEqual({
-      moonshotSearch: {
+      webSearch: {
         baseUrl: 'https://search-env.example/search',
         apiKey: 'env-search-key',
       },
-      moonshotFetch: {
+      webFetch: {
         baseUrl: 'https://fetch-env.example/fetch',
         apiKey: 'env-fetch-key',
       },
@@ -788,7 +788,7 @@ describe('services config section env bindings', () => {
     const { config, disposables } = createConfig(env);
     await config.ready;
     await config.set(SERVICES_SECTION, {
-      moonshotSearch: {
+      webSearch: {
         baseUrl: 'https://file.example/search',
         oauth: { storage: 'file', key: 'oauth/search' },
         customHeaders: { 'X-Service': 'search' },
@@ -796,7 +796,7 @@ describe('services config section env bindings', () => {
     });
     env[WEB_SEARCH_API_KEY_ENV] = 'env-search-key';
 
-    expect(config.get<ServicesConfig>(SERVICES_SECTION)?.moonshotSearch).toEqual({
+    expect(config.get<ServicesConfig>(SERVICES_SECTION)?.webSearch).toEqual({
       baseUrl: 'https://file.example/search',
       apiKey: 'env-search-key',
       customHeaders: { 'X-Service': 'search' },
@@ -809,10 +809,10 @@ describe('services config section env bindings', () => {
     const { config, disposables } = createConfig({ [WEB_SEARCH_BASE_URL_ENV]: '   ' });
     await config.ready;
     await config.set(SERVICES_SECTION, {
-      moonshotSearch: { baseUrl: 'https://file.example/search' },
+      webSearch: { baseUrl: 'https://file.example/search' },
     });
 
-    expect(config.get<ServicesConfig>(SERVICES_SECTION)?.moonshotSearch).toEqual({
+    expect(config.get<ServicesConfig>(SERVICES_SECTION)?.webSearch).toEqual({
       baseUrl: 'https://file.example/search',
     });
 
@@ -826,18 +826,18 @@ describe('services config section env bindings', () => {
     });
     await config.ready;
     await config.set(SERVICES_SECTION, {
-      moonshotSearch: { baseUrl: 'https://file.example/search' },
+      webSearch: { baseUrl: 'https://file.example/search' },
     });
 
     const effective = config.get<ServicesConfig>(SERVICES_SECTION);
-    expect(effective?.moonshotFetch).toEqual({
+    expect(effective?.webFetch).toEqual({
       baseUrl: 'https://fetch-env.example/fetch',
       apiKey: 'env-fetch-key',
     });
 
     await config.replace(SERVICES_SECTION, effective);
     expect(config.inspect<ServicesConfig>(SERVICES_SECTION).userValue).toEqual({
-      moonshotSearch: { baseUrl: 'https://file.example/search' },
+      webSearch: { baseUrl: 'https://file.example/search' },
     });
 
     disposables.dispose();
@@ -849,13 +849,13 @@ describe('services config section env bindings', () => {
     });
     await config.ready;
     await config.set(SERVICES_SECTION, {
-      moonshotSearch: { baseUrl: 'https://file.example/search' },
+      webSearch: { baseUrl: 'https://file.example/search' },
     });
 
     await config.replace(SERVICES_SECTION, undefined);
 
     expect(config.inspect<ServicesConfig>(SERVICES_SECTION).userValue).toBeUndefined();
-    expect(config.get<ServicesConfig>(SERVICES_SECTION)?.moonshotSearch?.baseUrl).toBe(
+    expect(config.get<ServicesConfig>(SERVICES_SECTION)?.webSearch?.baseUrl).toBe(
       'https://search-env.example/search',
     );
 

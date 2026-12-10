@@ -4,7 +4,7 @@
   "private": true,
   "description": "XY Code product logic shared by clients and hosts.",
   "license": "MIT",
-  "author": "Moonshot AI",
+  "author": "XY Code",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Jerrylee2044/xy-code.git",

@@ -22,7 +22,7 @@ describe('providers TOML transforms', () => {
     const from = providersFromToml({
       'my-provider': {
         type: 'xycode',
-        base_url: 'https://api.moonshot.ai/v1',
+        base_url: 'https://api.thirdPartyProvider.ai/v1',
         custom_headers: { 'x-a': 'b' },
         default_model: 'xycode-k2',
         oauth: { storage: 'file', key: 'k', oauth_host: 'example.com' },
@@ -30,7 +30,7 @@ describe('providers TOML transforms', () => {
     }) as Record<string, Record<string, unknown>>;
     expect(from['my-provider']).toEqual({
       type: 'xycode',
-      baseUrl: 'https://api.moonshot.ai/v1',
+      baseUrl: 'https://api.thirdPartyProvider.ai/v1',
       customHeaders: { 'x-a': 'b' },
       defaultModel: 'xycode-k2',
       oauth: { storage: 'file', key: 'k', oauthHost: 'example.com' },
@@ -39,7 +39,7 @@ describe('providers TOML transforms', () => {
     const back = providersToToml(from, undefined) as Record<string, Record<string, unknown>>;
     expect(back['my-provider']).toEqual({
       type: 'xycode',
-      base_url: 'https://api.moonshot.ai/v1',
+      base_url: 'https://api.thirdPartyProvider.ai/v1',
       custom_headers: { 'x-a': 'b' },
       default_model: 'xycode-k2',
       oauth: { storage: 'file', key: 'k', oauth_host: 'example.com' },
@@ -92,14 +92,14 @@ describe('ProviderCatalogService', () => {
     await Promise.resolve();
     expect(ready).toBe(false);
 
-    service.loadProviderConfigs({ moonshot: { type: 'xycode' } }, 'moonshot');
+    service.loadProviderConfigs({ thirdPartyProvider: { type: 'xycode' } }, 'thirdPartyProvider');
     await Promise.resolve();
     expect(ready).toBe(false);
     service.loadModelRecords({}, undefined);
     await service.ready;
     expect(ready).toBe(true);
-    expect(service.getProviderConfig('moonshot')).toEqual({ type: 'xycode' });
-    expect(service.getDefaultProviderId()).toBe('moonshot');
+    expect(service.getProviderConfig('thirdPartyProvider')).toEqual({ type: 'xycode' });
+    expect(service.getDefaultProviderId()).toBe('thirdPartyProvider');
   });
 
   it('supports CRUD and diffs state changes into onDidChangeProviders', async () => {
@@ -113,35 +113,35 @@ describe('ProviderCatalogService', () => {
       events.push({ added: e.added, removed: e.removed, changed: e.changed }),
     );
 
-    const moonshot: ProviderConfig = { type: 'xycode', baseUrl: 'https://api.moonshot.ai/v1' };
-    await service.setProviderConfig('moonshot', moonshot);
-    expect(service.getProviderConfig('moonshot')).toEqual(moonshot);
-    expect(service.listProviderConfigs()).toEqual({ moonshot });
-    expect(events).toEqual([{ added: ['moonshot'], removed: [], changed: [] }]);
+    const thirdPartyProvider: ProviderConfig = { type: 'xycode', baseUrl: 'https://api.thirdPartyProvider.ai/v1' };
+    await service.setProviderConfig('thirdPartyProvider', thirdPartyProvider);
+    expect(service.getProviderConfig('thirdPartyProvider')).toEqual(thirdPartyProvider);
+    expect(service.listProviderConfigs()).toEqual({ thirdPartyProvider });
+    expect(events).toEqual([{ added: ['thirdPartyProvider'], removed: [], changed: [] }]);
 
-    const updated: ProviderConfig = { ...moonshot, apiKey: 'sk-1' };
-    await service.setProviderConfig('moonshot', updated);
-    expect(events.at(-1)).toEqual({ added: [], removed: [], changed: ['moonshot'] });
+    const updated: ProviderConfig = { ...thirdPartyProvider, apiKey: 'sk-1' };
+    await service.setProviderConfig('thirdPartyProvider', updated);
+    expect(events.at(-1)).toEqual({ added: [], removed: [], changed: ['thirdPartyProvider'] });
 
-    await service.setProviderConfig('moonshot', updated);
+    await service.setProviderConfig('thirdPartyProvider', updated);
     expect(events).toHaveLength(2);
 
-    await service.deleteProviderConfig('moonshot');
-    expect(service.getProviderConfig('moonshot')).toBeUndefined();
-    expect(events.at(-1)).toEqual({ added: [], removed: ['moonshot'], changed: [] });
+    await service.deleteProviderConfig('thirdPartyProvider');
+    expect(service.getProviderConfig('thirdPartyProvider')).toBeUndefined();
+    expect(events.at(-1)).toEqual({ added: [], removed: ['thirdPartyProvider'], changed: [] });
   });
 
   it('loadAll fires only for real diffs on re-sync', async () => {
-    const service = createService({ moonshot: { type: 'xycode' } });
+    const service = createService({ thirdPartyProvider: { type: 'xycode' } });
     const events: unknown[] = [];
     service.onDidChangeProviders((e) =>
       events.push({ added: e.added, removed: e.removed, changed: e.changed }),
     );
 
-    service.loadProviderConfigs({ moonshot: { type: 'xycode' } }, undefined);
+    service.loadProviderConfigs({ thirdPartyProvider: { type: 'xycode' } }, undefined);
     expect(events).toHaveLength(0);
 
-    service.loadProviderConfigs({ moonshot: { type: 'xycode' }, other: { baseUrl: 'https://example.com' } }, undefined);
+    service.loadProviderConfigs({ thirdPartyProvider: { type: 'xycode' }, other: { baseUrl: 'https://example.com' } }, undefined);
     expect(events).toEqual([{ added: ['other'], removed: [], changed: [] }]);
   });
 
@@ -155,16 +155,16 @@ describe('ProviderCatalogService', () => {
   });
 
   it('clears the defaultProvider pointer when the default provider is deleted', async () => {
-    const service = createService({ moonshot: { type: 'xycode' } });
+    const service = createService({ thirdPartyProvider: { type: 'xycode' } });
     const pointerEvents: Array<string | undefined> = [];
     service.onDidChangeDefaultProvider((e) => pointerEvents.push(e.id));
 
-    await service.setDefaultProviderId('moonshot');
-    expect(service.getDefaultProviderId()).toBe('moonshot');
+    await service.setDefaultProviderId('thirdPartyProvider');
+    expect(service.getDefaultProviderId()).toBe('thirdPartyProvider');
 
-    await service.deleteProviderConfig('moonshot');
+    await service.deleteProviderConfig('thirdPartyProvider');
     expect(service.getDefaultProviderId()).toBeUndefined();
-    expect(pointerEvents).toEqual(['moonshot', undefined]);
+    expect(pointerEvents).toEqual(['thirdPartyProvider', undefined]);
   });
 
   it('a mutation resolves only after the listeners’ waitUntil work completes', async () => {
@@ -178,7 +178,7 @@ describe('ProviderCatalogService', () => {
       );
     });
 
-    await service.setProviderConfig('moonshot', { type: 'xycode' });
+    await service.setProviderConfig('thirdPartyProvider', { type: 'xycode' });
     expect(persistDone).toBe(true);
   });
 });

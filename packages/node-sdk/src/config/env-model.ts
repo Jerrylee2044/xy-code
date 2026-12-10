@@ -16,7 +16,7 @@ export const ENV_MODEL_ALIAS_KEY = '__xycode_env_model__';
 const ALLOWED_TYPES: readonly ProviderType[] = ['xycode', 'anthropic', 'openai'];
 
 const DEFAULT_BASE_URL: Partial<Record<ProviderType, string>> = {
-  xycode: 'https://api.moonshot.ai/v1',
+  xycode: 'https://api.deepseek.com/v1',
   openai: 'https://api.openai.com/v1',
 };
 

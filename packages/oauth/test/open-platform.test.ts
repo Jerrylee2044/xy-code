@@ -12,20 +12,28 @@ import {
   type ManagedXYCodeConfigShape,
 } from '../src/open-platform';
 
+const TEST_PLATFORM: import('../src/open-platform').OpenPlatformDefinition = {
+  id: 'example-platform',
+  name: 'Example Platform',
+  baseUrl: 'https://api.example.com/v1',
+  consoleUrl: 'https://platform.example.com',
+  allowedPrefixes: ['example-'],
+};
+
 function makeModelsResponse(): Response {
   return new Response(
     JSON.stringify({
       data: [
         {
-          id: 'xycode-k2-0712-preview',
+          id: 'example-model',
           context_length: 256000,
           supports_reasoning: true,
           supports_image_in: true,
           supports_video_in: true,
-          display_name: 'XYCode K2 0712 Preview',
+          display_name: 'Example Model',
         },
         {
-          id: 'xycode-k2-lite',
+          id: 'example-model-lite',
           context_length: 128000,
           supports_reasoning: false,
           supports_image_in: false,
@@ -33,7 +41,7 @@ function makeModelsResponse(): Response {
           supports_tool_use: false,
         },
         {
-          id: 'non-xycode-model',
+          id: 'other-model-item',
           context_length: 1000,
           supports_reasoning: false,
         },
@@ -44,50 +52,37 @@ function makeModelsResponse(): Response {
 }
 
 describe('OPEN_PLATFORMS', () => {
-  it('contains moonshot.cn and moonshot.ai', () => {
-    expect(getOpenPlatformById('moonshot-cn')).toMatchObject({
-      name: 'XYCode Platform (API key · platform.xycode.com)',
-      baseUrl: 'https://api.moonshot.cn/v1',
-      consoleUrl: 'https://platform.xycode.com',
-      allowedPrefixes: ['xycode-k'],
-    });
-    expect(getOpenPlatformById('moonshot-ai')).toMatchObject({
-      name: 'XYCode Platform (API key · platform.xycode.ai)',
-      baseUrl: 'https://api.moonshot.ai/v1',
-      consoleUrl: 'https://platform.xycode.ai',
-      allowedPrefixes: ['xycode-k'],
-    });
+  it('ships no vendor platform', () => {
+    expect(OPEN_PLATFORMS).toEqual([]);
     expect(getOpenPlatformById('unknown')).toBeUndefined();
   });
 
   it('isOpenPlatformId works', () => {
-    expect(isOpenPlatformId('moonshot-cn')).toBe(true);
-    expect(isOpenPlatformId('moonshot-ai')).toBe(true);
-    expect(isOpenPlatformId('xy-code')).toBe(false);
+    expect(isOpenPlatformId('example-platform')).toBe(false);
   });
 });
 
 describe('fetchOpenPlatformModels', () => {
   it('lists and parses models from the platform endpoint', async () => {
     const fetchMock = vi.fn(async () => makeModelsResponse());
-    const platform = getOpenPlatformById('moonshot-cn')!;
+    const platform = TEST_PLATFORM;
 
     const models = await fetchOpenPlatformModels(platform, 'sk-test', fetchMock as unknown as typeof fetch);
 
     expect(models).toHaveLength(3);
     expect(models[0]).toMatchObject({
-      id: 'xycode-k2-0712-preview',
+      id: 'example-model',
       contextLength: 256000,
       supportsReasoning: true,
       supportsImageIn: true,
       supportsVideoIn: true,
-      displayName: 'XYCode K2 0712 Preview',
+      displayName: 'Example Model',
     });
     expect(models[1]?.supportsToolUse).toBe(false);
-    expect(models[2]?.id).toBe('non-xycode-model');
+    expect(models[2]?.id).toBe('other-model-item');
 
     expect(fetchMock).toHaveBeenCalledWith(
-      'https://api.moonshot.cn/v1/models',
+      'https://api.example.com/v1/models',
       expect.objectContaining({
         headers: expect.objectContaining({
           Authorization: 'Bearer sk-test',
@@ -102,7 +97,7 @@ describe('fetchOpenPlatformModels', () => {
       async () =>
         new Response(JSON.stringify({ error: { message: 'invalid API key' } }), { status: 401 }),
     );
-    const platform = getOpenPlatformById('moonshot-cn')!;
+    const platform = TEST_PLATFORM;
 
     const error = await fetchOpenPlatformModels(
       platform,
@@ -117,7 +112,7 @@ describe('fetchOpenPlatformModels', () => {
 
   it('throws on unexpected response shape', async () => {
     const fetchMock = vi.fn(async () => new Response(JSON.stringify({}), { status: 200 }));
-    const platform = getOpenPlatformById('moonshot-cn')!;
+    const platform = TEST_PLATFORM;
 
     await expect(
       fetchOpenPlatformModels(platform, 'sk-test', fetchMock as unknown as typeof fetch),
@@ -127,15 +122,15 @@ describe('fetchOpenPlatformModels', () => {
 
 describe('filterModelsByPrefix', () => {
   it('filters by allowedPrefixes when present', () => {
-    const platform = getOpenPlatformById('moonshot-cn')!;
+    const platform = TEST_PLATFORM;
     const models = [
-      { id: 'xycode-k2-0712-preview', contextLength: 256000, supportsReasoning: true, supportsImageIn: true, supportsVideoIn: true },
+      { id: 'example-model', contextLength: 256000, supportsReasoning: true, supportsImageIn: true, supportsVideoIn: true },
       { id: 'gpt-4', contextLength: 1000, supportsReasoning: false, supportsImageIn: false, supportsVideoIn: false },
     ];
 
     const filtered = filterModelsByPrefix(models as unknown as import('../src/managed-xy-code').ManagedXYCodeModelInfo[], platform);
     expect(filtered).toHaveLength(1);
-    expect(filtered[0]?.id).toBe('xycode-k2-0712-preview');
+    expect(filtered[0]?.id).toBe('example-model');
   });
 
   it('returns all models when allowedPrefixes is absent', () => {
@@ -162,13 +157,13 @@ describe('fetchOpenPlatformModels supports_thinking_type', () => {
           JSON.stringify({
             data: [
               {
-                id: 'xycode-k2-deep',
+                id: 'example-model-deep',
                 context_length: 256000,
                 supports_reasoning: true,
                 supports_thinking_type: 'only',
               },
               {
-                id: 'xycode-k2-lite',
+                id: 'example-model-lite',
                 context_length: 128000,
                 supports_reasoning: false,
               },
@@ -177,7 +172,7 @@ describe('fetchOpenPlatformModels supports_thinking_type', () => {
           { status: 200, headers: { 'Content-Type': 'application/json' } },
         ),
     );
-    const platform = getOpenPlatformById('moonshot-cn')!;
+    const platform = TEST_PLATFORM;
 
     const models = await fetchOpenPlatformModels(platform, 'sk-test', fetchMock as unknown as typeof fetch);
 
@@ -256,10 +251,10 @@ describe('applyOpenPlatformConfig', () => {
     const config: ManagedXYCodeConfigShape = {
       providers: {},
     };
-    const platform = getOpenPlatformById('moonshot-cn')!;
+    const platform = TEST_PLATFORM;
     const models = [
-      { id: 'xycode-k2-0712-preview', contextLength: 256000, supportsReasoning: true, supportsImageIn: true, supportsVideoIn: true, displayName: 'XYCode K2' },
-      { id: 'xycode-k2-lite', contextLength: 128000, supportsReasoning: false, supportsImageIn: false, supportsVideoIn: false },
+      { id: 'example-model', contextLength: 256000, supportsReasoning: true, supportsImageIn: true, supportsVideoIn: true, displayName: 'Example Model' },
+      { id: 'example-model-lite', contextLength: 128000, supportsReasoning: false, supportsImageIn: false, supportsVideoIn: false },
     ];
 
     const result = applyOpenPlatformConfig(config, {
@@ -271,23 +266,23 @@ describe('applyOpenPlatformConfig', () => {
     });
 
     expect(result).toEqual({
-      defaultModel: 'moonshot-cn/xycode-k2-0712-preview',
+      defaultModel: 'example-platform/example-model',
       defaultThinking: true,
     });
 
-    expect(config.providers['moonshot-cn']).toMatchObject({
+    expect(config.providers['example-platform']).toMatchObject({
       type: 'xycode',
-      baseUrl: 'https://api.moonshot.cn/v1',
+      baseUrl: 'https://api.example.com/v1',
       apiKey: 'sk-test',
     });
-    expect(config.models?.['moonshot-cn/xycode-k2-0712-preview']).toMatchObject({
-      provider: 'moonshot-cn',
-      model: 'xycode-k2-0712-preview',
+    expect(config.models?.['example-platform/example-model']).toMatchObject({
+      provider: 'example-platform',
+      model: 'example-model',
       maxContextSize: 256000,
       capabilities: ['thinking', 'image_in', 'video_in', 'tool_use'],
-      displayName: 'XYCode K2',
+      displayName: 'Example Model',
     });
-    expect(config.defaultModel).toBe('moonshot-cn/xycode-k2-0712-preview');
+    expect(config.defaultModel).toBe('example-platform/example-model');
     expect(config.thinking?.enabled).toBe(true);
     expect(config.services).toBeUndefined();
   });
@@ -295,16 +290,16 @@ describe('applyOpenPlatformConfig', () => {
   it('clears stale models for the same provider', () => {
     const config: ManagedXYCodeConfigShape = {
       providers: {
-        'moonshot-cn': { type: 'xycode', baseUrl: 'https://api.moonshot.cn/v1', apiKey: 'sk-old' },
+        'example-platform': { type: 'xycode', baseUrl: 'https://api.example.com/v1', apiKey: 'sk-old' },
       },
       models: {
-        'moonshot-cn/stale': { provider: 'moonshot-cn', model: 'stale', maxContextSize: 1000 },
+        'example-platform/stale': { provider: 'example-platform', model: 'stale', maxContextSize: 1000 },
         'other/model': { provider: 'other', model: 'other-model', maxContextSize: 1000 },
       },
     };
-    const platform = getOpenPlatformById('moonshot-cn')!;
+    const platform = TEST_PLATFORM;
     const models = [
-      { id: 'xycode-k2-0712-preview', contextLength: 256000, supportsReasoning: true, supportsImageIn: true, supportsVideoIn: true },
+      { id: 'example-model', contextLength: 256000, supportsReasoning: true, supportsImageIn: true, supportsVideoIn: true },
     ];
 
     applyOpenPlatformConfig(config, {
@@ -315,29 +310,29 @@ describe('applyOpenPlatformConfig', () => {
       credential: { apiKey: 'sk-new' },
     });
 
-    expect(config.models?.['moonshot-cn/stale']).toBeUndefined();
+    expect(config.models?.['example-platform/stale']).toBeUndefined();
     expect(config.models?.['other/model']).toBeDefined();
   });
 
   it('preserves hand-edited fields that upstream does not declare', () => {
     const config: ManagedXYCodeConfigShape = {
       providers: {
-        'moonshot-cn': { type: 'xycode', baseUrl: 'https://api.moonshot.cn/v1', apiKey: 'sk-old' },
+        'example-platform': { type: 'xycode', baseUrl: 'https://api.example.com/v1', apiKey: 'sk-old' },
       },
       models: {
-        'moonshot-cn/xycode-k2-0712-preview': {
-          provider: 'moonshot-cn',
-          model: 'xycode-k2-0712-preview',
+        'example-platform/example-model': {
+          provider: 'example-platform',
+          model: 'example-model',
           maxContextSize: 256000,
           maxOutputSize: 8192,
           supportEfforts: ['low', 'high'],
         } as Record<string, unknown>,
       },
     };
-    const platform = getOpenPlatformById('moonshot-cn')!;
+    const platform = TEST_PLATFORM;
     const models = [
       {
-        id: 'xycode-k2-0712-preview',
+        id: 'example-model',
         contextLength: 256000,
         supportsReasoning: true,
         supportsImageIn: true,
@@ -353,7 +348,7 @@ describe('applyOpenPlatformConfig', () => {
       credential: { apiKey: 'sk-new' },
     });
 
-    const alias = config.models?.['moonshot-cn/xycode-k2-0712-preview'];
+    const alias = config.models?.['example-platform/example-model'];
     expect(alias?.['maxOutputSize']).toBe(8192);
     expect(alias?.['supportEfforts']).toBeUndefined();
   });
@@ -361,21 +356,21 @@ describe('applyOpenPlatformConfig', () => {
   it('preserves open-platform overrides during refresh', () => {
     const config: ManagedXYCodeConfigShape = {
       providers: {
-        'moonshot-cn': { type: 'xycode', baseUrl: 'https://api.moonshot.cn/v1', apiKey: 'sk-old' },
+        'example-platform': { type: 'xycode', baseUrl: 'https://api.example.com/v1', apiKey: 'sk-old' },
       },
       models: {
-        'moonshot-cn/xycode-k2-0712-preview': {
-          provider: 'moonshot-cn',
-          model: 'xycode-k2-0712-preview',
+        'example-platform/example-model': {
+          provider: 'example-platform',
+          model: 'example-model',
           maxContextSize: 256000,
           overrides: { supportEfforts: ['low'] },
         } as Record<string, unknown>,
       },
     };
-    const platform = getOpenPlatformById('moonshot-cn')!;
+    const platform = TEST_PLATFORM;
     const models = [
       {
-        id: 'xycode-k2-0712-preview',
+        id: 'example-model',
         contextLength: 256000,
         supportsReasoning: true,
         supportsImageIn: false,
@@ -392,17 +387,17 @@ describe('applyOpenPlatformConfig', () => {
       credential: { apiKey: 'sk-new' },
     });
 
-    const alias = config.models?.['moonshot-cn/xycode-k2-0712-preview'];
+    const alias = config.models?.['example-platform/example-model'];
     expect(alias?.['supportEfforts']).toEqual(['low', 'high']);
     expect(alias?.['overrides']).toEqual({ supportEfforts: ['low'] });
   });
 
   it('writes a concrete effort into config.thinking when provided', () => {
     const config: ManagedXYCodeConfigShape = { providers: {} };
-    const platform = getOpenPlatformById('moonshot-cn')!;
+    const platform = TEST_PLATFORM;
     const models = [
       {
-        id: 'xycode-k2-0712-preview',
+        id: 'example-model',
         contextLength: 256000,
         supportsReasoning: true,
         supportsImageIn: false,
@@ -424,10 +419,10 @@ describe('applyOpenPlatformConfig', () => {
 
   it('omits effort for a boolean on (no concrete effort)', () => {
     const config: ManagedXYCodeConfigShape = { providers: {} };
-    const platform = getOpenPlatformById('moonshot-cn')!;
+    const platform = TEST_PLATFORM;
     const models = [
       {
-        id: 'xycode-k2-0712-preview',
+        id: 'example-model',
         contextLength: 256000,
         supportsReasoning: true,
         supportsImageIn: false,
@@ -450,7 +445,7 @@ describe('applyOpenPlatformConfig', () => {
   it('drops custom-registry provenance when materializing an open platform', () => {
     const config: ManagedXYCodeConfigShape = {
       providers: {
-        'moonshot-cn': {
+        'example-platform': {
           type: 'openai',
           baseUrl: 'https://registry.example.test/v1',
           apiKey: 'sk-registry',
@@ -462,10 +457,10 @@ describe('applyOpenPlatformConfig', () => {
         },
       },
     };
-    const platform = getOpenPlatformById('moonshot-cn')!;
+    const platform = TEST_PLATFORM;
     const models = [
       {
-        id: 'xycode-k2',
+        id: 'example-model-c',
         contextLength: 131072,
         supportsReasoning: false,
         supportsImageIn: false,
@@ -481,24 +476,24 @@ describe('applyOpenPlatformConfig', () => {
       credential: { apiKey: 'sk-registry' },
     });
 
-    expect(config.providers['moonshot-cn']).not.toHaveProperty('source');
+    expect(config.providers['example-platform']).not.toHaveProperty('source');
   });
 
   it('persists the apiKeyEnv declaration instead of a resolved secret and keeps hand-written fields', () => {
     const config: ManagedXYCodeConfigShape = {
       providers: {
-        'moonshot-cn': {
+        'example-platform': {
           type: 'xycode',
-          baseUrl: 'https://api.moonshot.cn/v1',
+          baseUrl: 'https://api.example.com/v1',
           apiKey: 'sk-resolved-secret',
           customHeaders: { 'X-Team': 'infra' },
         },
       },
     };
-    const platform = getOpenPlatformById('moonshot-cn')!;
+    const platform = TEST_PLATFORM;
     const models = [
       {
-        id: 'xycode-k2',
+        id: 'example-model-c',
         contextLength: 131072,
         supportsReasoning: false,
         supportsImageIn: false,
@@ -514,9 +509,9 @@ describe('applyOpenPlatformConfig', () => {
       credential: { apiKeyEnv: 'XY_CODE_TEST_OPEN_PLATFORM_KEY' },
     });
 
-    expect(config.providers['moonshot-cn']).toEqual({
+    expect(config.providers['example-platform']).toEqual({
       type: 'xycode',
-      baseUrl: 'https://api.moonshot.cn/v1',
+      baseUrl: 'https://api.example.com/v1',
       apiKeyEnv: 'XY_CODE_TEST_OPEN_PLATFORM_KEY',
       customHeaders: { 'X-Team': 'infra' },
     });

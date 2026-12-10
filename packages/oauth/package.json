@@ -4,7 +4,7 @@
   "private": true,
   "description": "XYCode OAuth toolkit for managed XY Code authentication",
   "license": "MIT",
-  "author": "Moonshot AI",
+  "author": "XY Code",
   "homepage": "https://github.com/Jerrylee2044/xy-code/tree/main/packages/oauth#readme",
   "repository": {
     "type": "git",

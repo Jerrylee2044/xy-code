@@ -27,7 +27,7 @@ import {
 import { classifyXYCodeQuotaError } from './errors';
 import { normalizeXYCodeToolSchema } from './schema';
 
-export const XY_CODE_DEFAULT_BASE_URL = 'https://api.moonshot.ai/v1';
+export const XY_CODE_DEFAULT_BASE_URL = 'https://api.deepseek.com/v1';
 
 export interface XYCodeThinkingConfig {
   type?: 'enabled' | 'disabled';

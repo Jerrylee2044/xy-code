@@ -20,7 +20,7 @@ import { type ProviderConfig } from '#/features/providerCatalog/catalog/provider
 import { isOAuthCatalogVendor } from '#/features/providerCatalog/catalog/provider/provider-definition';
 
 import { SERVICES_SECTION, type ServicesConfig } from '#/features/web/config/configSection';
-import { MoonshotWebSearchProvider } from './providers/moonshot-web-search';
+import { WebSearchApiProvider } from './providers/web-search-api';
 import type { WebSearchProvider } from '#/features/web/tools/web-search/web-search';
 import { IWebSearchProviderService } from './webSearch';
 import { IProviderCatalogService } from '#/features/providerCatalog/catalog/providerCatalogService';
@@ -55,10 +55,10 @@ export class WebSearchProviderService implements IWebSearchProviderService {
     return search !== undefined || this.managedTokenProvider() !== undefined;
   }
 
-  private configuredSearch(): (ServicesConfig['moonshotSearch'] & { baseUrl: string }) | undefined {
-    const search = this.config.get<ServicesConfig>(SERVICES_SECTION)?.moonshotSearch;
+  private configuredSearch(): (ServicesConfig['webSearch'] & { baseUrl: string }) | undefined {
+    const search = this.config.get<ServicesConfig>(SERVICES_SECTION)?.webSearch;
     if (search?.baseUrl === undefined) return undefined;
-    return search as ServicesConfig['moonshotSearch'] & { baseUrl: string };
+    return search as ServicesConfig['webSearch'] & { baseUrl: string };
   }
 
   private modelSearchProvider(modelAlias?: string):
@@ -86,7 +86,7 @@ export class WebSearchProviderService implements IWebSearchProviderService {
     if (resolved === undefined) return undefined;
     const { modelId, model, providerName, provider, searchUrl } = resolved;
     const auth = resolveModelAuthMaterial({ modelId, model, provider, providerName });
-    return new MoonshotWebSearchProvider({
+    return new WebSearchApiProvider({
       baseUrl: searchUrl,
       tokenProvider: this.providerTokenProvider(providerName, auth),
       apiKey: auth.apiKey,
@@ -136,13 +136,13 @@ export class WebSearchProviderService implements IWebSearchProviderService {
   }
 
   private buildServicesSearchProvider(
-    search: ServicesConfig['moonshotSearch'] & { baseUrl: string },
+    search: ServicesConfig['webSearch'] & { baseUrl: string },
   ): WebSearchProvider {
     const tokenProvider =
       search.oauth === undefined
         ? undefined
         : this.oauth.resolveTokenProvider(XY_CODE_PROVIDER_NAME, search.oauth);
-    return new MoonshotWebSearchProvider({
+    return new WebSearchApiProvider({
       baseUrl: search.baseUrl,
       tokenProvider,
       apiKey: nonEmptyString(search.apiKey),
@@ -156,7 +156,7 @@ export class WebSearchProviderService implements IWebSearchProviderService {
     if (managed === undefined) return undefined;
     const { provider, tokenProvider } = managed;
     const baseUrl = `${(provider.baseUrl ?? xyCodeBaseUrl()).replace(/\/+$/, '')}/search`;
-    return new MoonshotWebSearchProvider({
+    return new WebSearchApiProvider({
       baseUrl,
       tokenProvider,
       defaultHeaders: { ...this.bootstrap.args.requestHeaders },

@@ -38,7 +38,5 @@ export {
   promptFeedbackInput,
   promptLogoutProviderSelection,
   promptModelSelectionForCatalog,
-  promptModelSelectionForOpenPlatform,
-  promptPlatformSelection,
   runModelSelector,
 } from './prompts';

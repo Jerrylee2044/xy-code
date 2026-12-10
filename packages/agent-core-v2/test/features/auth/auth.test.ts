@@ -930,12 +930,12 @@ describe('OAuthService', () => {
 
   it('logout removes managed web services while preserving unrelated services', async () => {
     services = ServicesConfigSchema.parse({
-      moonshotSearch: {
+      webSearch: {
         baseUrl: 'https://api.example.com/search',
         apiKey: '',
         oauth: { storage: 'file', key: 'oauth/xy-code' },
       },
-      moonshotFetch: {
+      webFetch: {
         baseUrl: 'https://api.example.com/fetch',
         apiKey: '',
         oauth: { storage: 'file', key: 'oauth/xy-code' },
@@ -1695,9 +1695,9 @@ describe('WebSearchProviderService', () => {
     });
   });
 
-  it('builds a search provider from the services.moonshot_search api_key config', async () => {
+  it('builds a search provider from the services.web_search api_key config', async () => {
     servicesConfig = {
-      moonshotSearch: {
+      webSearch: {
         baseUrl: 'https://search.example.com/search',
         apiKey: 'search-key',
         customHeaders: { 'X-Custom': 'yes' },
@@ -1728,9 +1728,9 @@ describe('WebSearchProviderService', () => {
     expect(headers['X-Custom']).toBe('yes');
   });
 
-  it('prefers the services.moonshot_search config over the managed oauth provider', async () => {
+  it('prefers the services.web_search config over the managed oauth provider', async () => {
     servicesConfig = {
-      moonshotSearch: { baseUrl: 'https://config.example.com/search', apiKey: 'config-key' },
+      webSearch: { baseUrl: 'https://config.example.com/search', apiKey: 'config-key' },
     };
     providers = {
       [OAUTH_PROVIDER]: {
@@ -1756,9 +1756,9 @@ describe('WebSearchProviderService', () => {
     expect(resolveTokenProvider).not.toHaveBeenCalled();
   });
 
-  it('builds a search provider from the services.moonshot_search oauth ref', async () => {
+  it('builds a search provider from the services.web_search oauth ref', async () => {
     servicesConfig = {
-      moonshotSearch: {
+      webSearch: {
         baseUrl: 'https://search.example.com/search',
         oauth: { storage: 'file', key: 'oauth/xy-code' },
       },
@@ -1781,8 +1781,8 @@ describe('WebSearchProviderService', () => {
     expect((init.headers as Record<string, string>)['Authorization']).toBe('Bearer access-token');
   });
 
-  it('returns undefined when services.moonshot_search has no baseUrl and no managed oauth', () => {
-    servicesConfig = { moonshotSearch: { apiKey: 'search-key' } };
+  it('returns undefined when services.web_search has no baseUrl and no managed oauth', () => {
+    servicesConfig = { webSearch: { apiKey: 'search-key' } };
     expect(createService().getWebSearchProvider()).toBeUndefined();
     expect(resolveTokenProvider).not.toHaveBeenCalled();
   });
@@ -1796,7 +1796,7 @@ describe('WebSearchProviderService', () => {
       },
     };
     servicesConfig = {
-      moonshotSearch: { baseUrl: 'https://search.example.com/search', apiKey: 'k' },
+      webSearch: { baseUrl: 'https://search.example.com/search', apiKey: 'k' },
     };
     const svc = new WebSearchProviderService(
       {
@@ -1833,7 +1833,7 @@ describe('WebSearchProviderService', () => {
     expect(svc.hasWebSearchProvider()).toBe(true);
   });
 
-  it('prefers active model provider searchUrl over OAuth moonshot_search while honoring explicit non-OAuth overrides', async () => {
+  it('prefers active model provider searchUrl over OAuth web_search while honoring explicit non-OAuth overrides', async () => {
     providers = {
       'registry-xycode': {
         type: 'xycode',
@@ -1858,7 +1858,7 @@ describe('WebSearchProviderService', () => {
       'registry-plain/gpt': { provider: 'registry-plain', model: 'gpt', maxContextSize: 131072 },
     };
     servicesConfig = {
-      moonshotSearch: {
+      webSearch: {
         baseUrl: 'https://managed.example.test/v1/search',
         apiKey: '',
         oauth: { storage: 'file', key: 'oauth/xy-code' },
@@ -1890,7 +1890,7 @@ describe('WebSearchProviderService', () => {
     expect(fetchMock.mock.calls[1]?.[0]).toBe('https://managed.example.test/v1/search');
 
     servicesConfig = {
-      moonshotSearch: {
+      webSearch: {
         baseUrl: 'https://override.example.test/search',
         apiKey: 'override-key',
       },
@@ -1949,39 +1949,39 @@ describe('services config section', () => {
     expect(registry.getSection(SERVICES_SECTION)).toBeDefined();
     expect(
       registry.validate(SERVICES_SECTION, {
-        moonshotSearch: { baseUrl: 'https://api.example.com/search', apiKey: 'search-key' },
-        moonshotFetch: { baseUrl: 'https://api.example.com/fetch' },
+        webSearch: { baseUrl: 'https://api.example.com/search', apiKey: 'search-key' },
+        webFetch: { baseUrl: 'https://api.example.com/fetch' },
         customService: { baseUrl: 'https://service.example.com', retries: 3 },
       }),
     ).toEqual({
-      moonshotSearch: { baseUrl: 'https://api.example.com/search', apiKey: 'search-key' },
-      moonshotFetch: { baseUrl: 'https://api.example.com/fetch' },
+      webSearch: { baseUrl: 'https://api.example.com/search', apiKey: 'search-key' },
+      webFetch: { baseUrl: 'https://api.example.com/fetch' },
       customService: { baseUrl: 'https://service.example.com', retries: 3 },
     });
     expect(() =>
-      registry.validate(SERVICES_SECTION, { moonshotSearch: { baseUrl: 42 } }),
+      registry.validate(SERVICES_SECTION, { webSearch: { baseUrl: 42 } }),
     ).toThrow();
   });
 
   it('maps services from TOML snake_case to camelCase', () => {
     expect(
       servicesFromToml({
-        moonshot_search: {
+        web_search: {
           base_url: 'https://api.example.com/search',
           api_key: 'search-key',
           custom_headers: { 'X-Search': '1' },
           oauth: { storage: 'file', key: 'oauth/xy-code', oauth_host: 'https://auth.example.com' },
         },
-        moonshot_fetch: { base_url: 'https://api.example.com/fetch', api_key: 'fetch-key' },
+        web_fetch: { base_url: 'https://api.example.com/fetch', api_key: 'fetch-key' },
       }),
     ).toEqual({
-      moonshotSearch: {
+      webSearch: {
         baseUrl: 'https://api.example.com/search',
         apiKey: 'search-key',
         customHeaders: { 'X-Search': '1' },
         oauth: { storage: 'file', key: 'oauth/xy-code', oauthHost: 'https://auth.example.com' },
       },
-      moonshotFetch: { baseUrl: 'https://api.example.com/fetch', apiKey: 'fetch-key' },
+      webFetch: { baseUrl: 'https://api.example.com/fetch', apiKey: 'fetch-key' },
     });
   });
 
@@ -1989,7 +1989,7 @@ describe('services config section', () => {
     expect(
       servicesToToml(
         {
-          moonshotSearch: {
+          webSearch: {
             baseUrl: 'https://api.example.com/search',
             apiKey: 'search-key',
             customHeaders: { 'X-Search': '1' },
@@ -2003,7 +2003,7 @@ describe('services config section', () => {
         { custom_service: { base_url: 'https://service.example.com' } },
       ),
     ).toEqual({
-      moonshot_search: {
+      web_search: {
         base_url: 'https://api.example.com/search',
         api_key: 'search-key',
         custom_headers: { 'X-Search': '1' },
@@ -2015,11 +2015,11 @@ describe('services config section', () => {
 
   it('preserves unknown services when managed services are removed', () => {
     const rawServices = {
-      moonshot_search: {
+      web_search: {
         base_url: 'https://api.example.com/search',
         oauth: { storage: 'file', key: 'oauth/xy-code' },
       },
-      moonshot_fetch: {
+      web_fetch: {
         base_url: 'https://api.example.com/fetch',
         oauth: { storage: 'file', key: 'oauth/xy-code' },
       },

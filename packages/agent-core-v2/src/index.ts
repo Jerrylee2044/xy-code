@@ -618,7 +618,7 @@ export * from '#/app/region/regionService';
 export * from '#/features/web/config/configSection';
 export * from '#/features/web/app/webSearch/webSearch';
 export * from '#/features/web/app/webSearch/webSearchService';
-export * from '#/features/web/app/webSearch/providers/moonshot-web-search';
+export * from '#/features/web/app/webSearch/providers/web-search-api';
 export * from '#/features/auth/authLegacy';
 export * from '#/features/auth/authLegacyService';
 export * from '#/app/file/fileService';
@@ -661,7 +661,7 @@ import '#/features/web/webFeature';
 export * from '#/features/web/app/web';
 export * from '#/features/web/app/webService';
 export * from '#/features/web/app/providers/local-fetch-url';
-export * from '#/features/web/app/providers/moonshot-fetch-url';
+export * from '#/features/web/app/providers/remote-fetch-url';
 
 export * from '#/agent/blob/agentBlobService';
 export * from '#/agent/blob/agentBlobServiceImpl';

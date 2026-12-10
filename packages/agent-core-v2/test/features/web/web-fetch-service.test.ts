@@ -14,7 +14,7 @@ import { IConfigService } from '#/app/config/config';
 import { ITelemetryService, noopTelemetryService } from '#/app/telemetry/telemetry';
 import { type ProviderConfig } from '#/features/providerCatalog/catalog/provider/provider';
 import { LocalFetchURLProvider } from '#/features/web/app/providers/local-fetch-url';
-import { MoonshotFetchURLProvider } from '#/features/web/app/providers/moonshot-fetch-url';
+import { RemoteFetchURLProvider } from '#/features/web/app/providers/remote-fetch-url';
 import { IWebFetchService, type UrlFetcher } from '#/features/web/app/web';
 import { WebFetchService } from '#/features/web/app/webService';
 
@@ -99,7 +99,7 @@ describe('WebFetchService', () => {
         }
       }
       if (source === 'services config') {
-        servicesConfig = { moonshotFetch: { baseUrl: 'https://fetch.example.com/fetch', apiKey: 'fetch-key' } };
+        servicesConfig = { webFetch: { baseUrl: 'https://fetch.example.com/fetch', apiKey: 'fetch-key' } };
       } else if (source === 'managed oauth') {
         providers[OAUTH_PROVIDER] = {
           type: 'xycode',
@@ -139,7 +139,7 @@ describe('WebFetchService', () => {
     expect(fetcher()).toBeInstanceOf(LocalFetchURLProvider);
   });
 
-  it('builds a Moonshot fetcher from the managed provider oauth ref', () => {
+  it('builds a Web fetcher from the managed provider oauth ref', () => {
     providers = {
       [OAUTH_PROVIDER]: {
         type: 'xycode',
@@ -147,7 +147,7 @@ describe('WebFetchService', () => {
         oauth: { storage: 'file', key: 'oauth/xy-code' },
       },
     };
-    expect(fetcher()).toBeInstanceOf(MoonshotFetchURLProvider);
+    expect(fetcher()).toBeInstanceOf(RemoteFetchURLProvider);
     expect(resolveTokenProvider).toHaveBeenCalledWith(OAUTH_PROVIDER, {
       storage: 'file',
       key: 'oauth/xy-code',
@@ -182,9 +182,9 @@ describe('WebFetchService', () => {
     expect(headers['X-Custom']).toBe('yes');
   });
 
-  it('builds a Moonshot fetcher from the services.moonshot_fetch api_key config', async () => {
+  it('builds a Web fetcher from the services.web_fetch api_key config', async () => {
     servicesConfig = {
-      moonshotFetch: {
+      webFetch: {
         baseUrl: 'https://fetch.example.com/fetch',
         apiKey: 'fetch-key',
         customHeaders: { 'X-Config': '1' },
@@ -196,7 +196,7 @@ describe('WebFetchService', () => {
     });
     vi.stubGlobal('fetch', fetchMock);
 
-    expect(fetcher()).toBeInstanceOf(MoonshotFetchURLProvider);
+    expect(fetcher()).toBeInstanceOf(RemoteFetchURLProvider);
     expect(resolveTokenProvider).not.toHaveBeenCalled();
     const result = await fetcher().fetch('https://example.com/page');
 
@@ -213,7 +213,7 @@ describe('WebFetchService', () => {
   it('sends the configured identity to a services-config endpoint', async () => {
     identitySlug = 'acme';
     servicesConfig = {
-      moonshotFetch: { baseUrl: 'https://fetch.example.com/fetch', apiKey: 'fetch-key' },
+      webFetch: { baseUrl: 'https://fetch.example.com/fetch', apiKey: 'fetch-key' },
     };
     const fetchMock = vi.fn().mockResolvedValue({ status: 200, text: async () => 'page body' });
     vi.stubGlobal('fetch', fetchMock);
@@ -242,9 +242,9 @@ describe('WebFetchService', () => {
     expect(headers['User-Agent']).toBe('xy-code-cli/test');
   });
 
-  it('prefers the services.moonshot_fetch config over the managed oauth provider', () => {
+  it('prefers the services.web_fetch config over the managed oauth provider', () => {
     servicesConfig = {
-      moonshotFetch: { baseUrl: 'https://config.example.com/fetch', apiKey: 'config-key' },
+      webFetch: { baseUrl: 'https://config.example.com/fetch', apiKey: 'config-key' },
     };
     providers = {
       [OAUTH_PROVIDER]: {
@@ -253,26 +253,26 @@ describe('WebFetchService', () => {
         oauth: { storage: 'file', key: 'oauth/xy-code' },
       },
     };
-    expect(fetcher()).toBeInstanceOf(MoonshotFetchURLProvider);
+    expect(fetcher()).toBeInstanceOf(RemoteFetchURLProvider);
     expect(resolveTokenProvider).not.toHaveBeenCalled();
   });
 
-  it('builds a Moonshot fetcher from the services.moonshot_fetch oauth ref', () => {
+  it('builds a Web fetcher from the services.web_fetch oauth ref', () => {
     servicesConfig = {
-      moonshotFetch: {
+      webFetch: {
         baseUrl: 'https://fetch.example.com/fetch',
         oauth: { storage: 'file', key: 'oauth/xy-code' },
       },
     };
-    expect(fetcher()).toBeInstanceOf(MoonshotFetchURLProvider);
+    expect(fetcher()).toBeInstanceOf(RemoteFetchURLProvider);
     expect(resolveTokenProvider).toHaveBeenCalledWith(OAUTH_PROVIDER, {
       storage: 'file',
       key: 'oauth/xy-code',
     });
   });
 
-  it('yields the local fetcher when services.moonshot_fetch has no baseUrl and no managed oauth', () => {
-    servicesConfig = { moonshotFetch: { apiKey: 'fetch-key' } };
+  it('yields the local fetcher when services.web_fetch has no baseUrl and no managed oauth', () => {
+    servicesConfig = { webFetch: { apiKey: 'fetch-key' } };
     expect(fetcher()).toBeInstanceOf(LocalFetchURLProvider);
     expect(resolveTokenProvider).not.toHaveBeenCalled();
   });

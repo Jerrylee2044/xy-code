@@ -177,7 +177,6 @@
     "packages/kap-server/test/sessions.test.ts": 3,
     "packages/kap-server/test/workspaceFs.test.ts": 2,
     "packages/klient/test/contract-parity.ts": 1,
-    "packages/oauth/test/open-platform.test.ts": 1,
     "packages/product/test/session-rating.test.ts": 1,
     "packages/product/test/survey-turns.test.ts": 1,
     "packages/remote-control/test/remote-control.test.ts": 1

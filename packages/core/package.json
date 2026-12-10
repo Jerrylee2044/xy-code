@@ -4,7 +4,7 @@
   "private": true,
   "description": "Loop, llm, tool, and store runtime without DI.",
   "license": "MIT",
-  "author": "Moonshot AI",
+  "author": "XY Code",
   "homepage": "https://github.com/Jerrylee2044/xy-code/tree/main/packages/core#readme",
   "repository": {
     "type": "git",

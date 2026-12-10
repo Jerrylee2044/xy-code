@@ -313,7 +313,7 @@ describe('resolveProviderEndpoint', () => {
     vi.stubEnv('XY_CODE_API_KEY', 'sk-xycode-env');
     expect(resolveProviderEndpoint('xycode')).toEqual({
       apiKey: 'sk-xycode-env',
-      baseUrl: 'https://api.moonshot.ai/v1',
+      baseUrl: 'https://api.example.com/v1',
     });
   });
 
@@ -367,7 +367,7 @@ describe('xycode provider definitions', () => {
       expect(definition?.endpoint).toEqual({
         apiKeyEnv: 'XY_CODE_API_KEY',
         baseUrlEnv: 'XY_CODE_BASE_URL',
-        defaultBaseUrl: 'https://api.moonshot.ai/v1',
+        defaultBaseUrl: 'https://api.example.com/v1',
       });
       expect(definition?.hostHeaders).toBe('full');
       expect(definition?.modelSource).toBe('oauth-catalog');

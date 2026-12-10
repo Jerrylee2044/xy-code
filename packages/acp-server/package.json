@@ -4,7 +4,7 @@
   "private": true,
   "description": "Agent Client Protocol (ACP) host backed directly by the DI × Scope agent engine (agent-core-v2)",
   "license": "MIT",
-  "author": "Moonshot AI",
+  "author": "XY Code",
   "type": "module",
   "exports": {
     ".": {

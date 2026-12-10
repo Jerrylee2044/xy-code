@@ -11,7 +11,7 @@ import { ITelemetryService } from '#/app/telemetry/telemetry';
 import { isOAuthCatalogVendor } from '#/features/providerCatalog/catalog/provider/provider-definition';
 
 import { LocalFetchURLProvider } from './providers/local-fetch-url';
-import { MoonshotFetchURLProvider } from './providers/moonshot-fetch-url';
+import { RemoteFetchURLProvider } from './providers/remote-fetch-url';
 import type { UrlFetcher } from './tools/fetch-url-types';
 import { IWebFetchService } from './web';
 import { IProviderCatalogService } from '#/features/providerCatalog/catalog/providerCatalogService';
@@ -40,7 +40,7 @@ export class WebFetchService implements IWebFetchService {
   }
 
   private fromServicesConfig(): UrlFetcher | undefined {
-    const fetchConfig = this.config.get<ServicesConfig>(SERVICES_SECTION)?.moonshotFetch;
+    const fetchConfig = this.config.get<ServicesConfig>(SERVICES_SECTION)?.webFetch;
     if (fetchConfig?.baseUrl === undefined) {
       return undefined;
     }
@@ -48,7 +48,7 @@ export class WebFetchService implements IWebFetchService {
       fetchConfig.oauth === undefined
         ? undefined
         : this.oauth.resolveTokenProvider(XY_CODE_PROVIDER_NAME, fetchConfig.oauth);
-    return new MoonshotFetchURLProvider({
+    return new RemoteFetchURLProvider({
       baseUrl: fetchConfig.baseUrl,
       tokenProvider,
       apiKey: nonEmptyString(fetchConfig.apiKey),
@@ -72,7 +72,7 @@ export class WebFetchService implements IWebFetchService {
       return undefined;
     }
     const baseUrl = `${(provider.baseUrl ?? xyCodeBaseUrl()).replace(/\/+$/, '')}/fetch`;
-    return new MoonshotFetchURLProvider({
+    return new RemoteFetchURLProvider({
       baseUrl,
       tokenProvider,
       defaultHeaders: { ...this.bootstrap.args.requestHeaders },

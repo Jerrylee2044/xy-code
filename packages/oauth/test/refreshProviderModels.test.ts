@@ -1176,7 +1176,7 @@ describe('refreshProviderModels', () => {
         },
         'moonshot-lookalike': {
           type: 'xycode',
-          baseUrl: 'https://api.moonshot.cn/v1',
+          baseUrl: 'https://api.example.cn/v1',
           apiKey: 'sk-platform-key',
         },
       },

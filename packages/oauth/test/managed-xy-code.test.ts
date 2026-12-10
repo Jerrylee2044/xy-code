@@ -258,12 +258,12 @@ describe('provisionManagedXYCodeConfig', () => {
       displayName: 'XYCode for Coding',
     });
     expect(config.models?.['xy-code/xycode-k2.5']?.capabilities).toBeUndefined();
-    expect(config.services?.moonshotSearch).toMatchObject({
+    expect(config.services?.webSearch).toMatchObject({
       baseUrl: 'https://api.xycode.com/coding/v1/search',
       apiKey: '',
       oauth: { storage: 'file', key: 'oauth/xy-code' },
     });
-    expect(Object.keys(config.services ?? {})).toEqual(['moonshotSearch', 'moonshotFetch']);
+    expect(Object.keys(config.services ?? {})).toEqual(['webSearch', 'webFetch']);
   });
 
   it('writes scoped OAuth refs when provisioning against a non-default environment', async () => {
@@ -296,12 +296,12 @@ describe('provisionManagedXYCodeConfig', () => {
         oauthHost: 'https://auth.dev.example.test',
       },
     });
-    expect(config.services?.moonshotSearch?.oauth).toEqual({
+    expect(config.services?.webSearch?.oauth).toEqual({
       storage: 'file',
       key: oauthKey,
       oauthHost: 'https://auth.dev.example.test',
     });
-    expect(config.services?.moonshotFetch?.oauth).toEqual({
+    expect(config.services?.webFetch?.oauth).toEqual({
       storage: 'file',
       key: oauthKey,
       oauthHost: 'https://auth.dev.example.test',
@@ -621,8 +621,8 @@ describe('provisionManagedXYCodeConfig', () => {
         },
       },
       services: {
-        moonshotSearch: { baseUrl: 'https://api.xycode.com/coding/v1/search' },
-        moonshotFetch: { baseUrl: 'https://api.xycode.com/coding/v1/fetch' },
+        webSearch: { baseUrl: 'https://api.xycode.com/coding/v1/search' },
+        webFetch: { baseUrl: 'https://api.xycode.com/coding/v1/fetch' },
         customService: { baseUrl: 'https://service.example.test' },
       },
       raw: {
@@ -642,8 +642,8 @@ describe('provisionManagedXYCodeConfig', () => {
           },
         },
         services: {
-          moonshot_search: { base_url: 'https://api.xycode.com/coding/v1/search' },
-          moonshot_fetch: { base_url: 'https://api.xycode.com/coding/v1/fetch' },
+          web_search: { base_url: 'https://api.xycode.com/coding/v1/search' },
+          web_fetch: { base_url: 'https://api.xycode.com/coding/v1/fetch' },
         },
       },
     };
@@ -655,8 +655,8 @@ describe('provisionManagedXYCodeConfig', () => {
     expect(config.providers['custom']).toBeDefined();
     expect(config.models?.['xy-code/xycode-for-coding']).toBeUndefined();
     expect(config.models?.['custom-default']).toBeDefined();
-    expect(config.services?.moonshotSearch).toBeUndefined();
-    expect(config.services?.moonshotFetch).toBeUndefined();
+    expect(config.services?.webSearch).toBeUndefined();
+    expect(config.services?.webFetch).toBeUndefined();
     expect(config.services?.['customService']).toEqual({
       baseUrl: 'https://service.example.test',
     });
@@ -797,12 +797,12 @@ describe('provisionManagedXYCodeConfig', () => {
         },
       },
       services: {
-        moonshotSearch: {
+        webSearch: {
           baseUrl: 'https://api.xycode.com/coding/v1/search',
           apiKey: '',
           oauth: { storage: 'file', key: 'oauth/xy-code' },
         },
-        moonshotFetch: {
+        webFetch: {
           baseUrl: 'https://api.xycode.com/coding/v1/fetch',
           apiKey: '',
           oauth: { storage: 'file', key: 'oauth/xy-code' },
@@ -818,15 +818,15 @@ describe('provisionManagedXYCodeConfig', () => {
       removedProvider: true,
       removedModels: ['xy-code/xycode-for-coding'],
       defaultModelCleared: true,
-      removedServices: ['moonshotSearch', 'moonshotFetch'],
+      removedServices: ['webSearch', 'webFetch'],
     });
     expect(config.providers[XY_CODE_PROVIDER_NAME]).toBeUndefined();
     expect(config.providers['custom']).toMatchObject({ apiKey: 'sk-existing' });
     expect(config.defaultModel).toBeUndefined();
     expect(config.models?.['xy-code/xycode-for-coding']).toBeUndefined();
     expect(config.models?.['custom-default']).toMatchObject({ provider: 'custom' });
-    expect(config.services?.moonshotSearch).toBeUndefined();
-    expect(config.services?.moonshotFetch).toBeUndefined();
+    expect(config.services?.webSearch).toBeUndefined();
+    expect(config.services?.webFetch).toBeUndefined();
     expect(config.services?.['otherService']).toMatchObject({
       baseUrl: 'https://service.example.test',
     });

@@ -42,7 +42,7 @@ describe('isManagedXYCodeBaseUrl', () => {
     expect(isManagedXYCodeBaseUrl('https://api.xycode.com/coding/v2')).toBe(false);
     expect(isManagedXYCodeBaseUrl('https://api.xycode.com/v1')).toBe(false);
     expect(isManagedXYCodeBaseUrl('https://gateway.example.com/coding/v1')).toBe(false);
-    expect(isManagedXYCodeBaseUrl('https://api.moonshot.cn/v1')).toBe(false);
+    expect(isManagedXYCodeBaseUrl('https://api.example.cn/v1')).toBe(false);
   });
 
   it('rejects undefined and unparseable values', () => {

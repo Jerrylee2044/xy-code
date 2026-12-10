@@ -69,11 +69,11 @@ reserved_context_size = 50000
 [task]
 keep_alive_on_exit = false
 
-[services.moonshot_search]
+[services.web_search]
 base_url = "https://api.kimi.com/coding/v1/search"
 api_key = ""
 
-[services.moonshot_fetch]
+[services.web_fetch]
 base_url = "https://api.kimi.com/coding/v1/fetch"
 api_key = ""
 
@@ -533,7 +533,7 @@ wait_for = true
 
 ## `services`
 
-`services` configures two built-in services: web search (`moonshot_search`) and web fetch (`moonshot_fetch`). Only these two fixed keys are recognized; other keys are ignored. Both entries share the same fields:
+`services` configures two built-in services: web search (`web_search`) and web fetch (`web_fetch`). Only these two fixed keys are recognized; other keys are ignored. Both entries share the same fields:
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -542,14 +542,14 @@ wait_for = true
 | `oauth` | `table` | No | OAuth credential reference, same structure as `providers.*.oauth` |
 | `custom_headers` | `table<string, string>` | No | Custom HTTP headers attached to each request |
 
-`base_url` and `api_key` can also come from environment variables, which take priority over the config file: `XY_CODE_WEB_SEARCH_BASE_URL` / `XY_CODE_WEB_SEARCH_API_KEY` for `moonshot_search`, and `XY_CODE_WEB_FETCH_BASE_URL` / `XY_CODE_WEB_FETCH_API_KEY` for `moonshot_fetch`. An env base URL defines a separate service endpoint, so the persisted API key, OAuth reference, and custom headers are not forwarded to it; set the matching env API key when that endpoint requires authentication. An env API key without an env base URL keeps the configured endpoint and custom headers but replaces both configured credential forms. Setting the base URL and API key through env without any config section also enables the service.
+`base_url` and `api_key` can also come from environment variables, which take priority over the config file: `XY_CODE_WEB_SEARCH_BASE_URL` / `XY_CODE_WEB_SEARCH_API_KEY` for `web_search`, and `XY_CODE_WEB_FETCH_BASE_URL` / `XY_CODE_WEB_FETCH_API_KEY` for `web_fetch`. An env base URL defines a separate service endpoint, so the persisted API key, OAuth reference, and custom headers are not forwarded to it; set the matching env API key when that endpoint requires authentication. An env API key without an env base URL keeps the configured endpoint and custom headers but replaces both configured credential forms. Setting the base URL and API key through env without any config section also enables the service.
 
 ```toml
-[services.moonshot_search]
+[services.web_search]
 base_url = "https://api.moonshot.cn/v1/search"
 api_key = "sk-xxx"
 
-[services.moonshot_fetch]
+[services.web_fetch]
 base_url = "https://api.moonshot.cn/v1/fetch"
 api_key = "sk-xxx"
 ```

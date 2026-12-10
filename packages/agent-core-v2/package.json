@@ -4,7 +4,7 @@
   "private": true,
   "description": "The unified agent engine for XY Code (v2 — DI Scope architecture)",
   "license": "MIT",
-  "author": "Moonshot AI",
+  "author": "XY Code",
   "homepage": "https://github.com/Jerrylee2044/xy-code/tree/main/packages/agent-core-v2#readme",
   "repository": {
     "type": "git",

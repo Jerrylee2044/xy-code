@@ -34,7 +34,7 @@ import {
   type XYCodeConfig,
   type McpConfig,
   type ModelAlias,
-  type MoonshotServiceConfig,
+  type WebServiceConfig,
   type OAuthRef,
   type ProviderConfig,
   type SecondaryModelConfig,
@@ -560,20 +560,20 @@ function thinkingToToml(thinking: ThinkingConfig, rawThinking: unknown): Record<
 
 function servicesToToml(services: ServicesConfig, rawServices: unknown): Record<string, unknown> {
   const out = cloneRecord(rawServices);
-  if (services.moonshotSearch !== undefined) {
-    out['moonshot_search'] = serviceToToml(services.moonshotSearch);
+  if (services.webSearch !== undefined) {
+    out['web_search'] = serviceToToml(services.webSearch);
   } else {
-    delete out['moonshot_search'];
+    delete out['web_search'];
   }
-  if (services.moonshotFetch !== undefined) {
-    out['moonshot_fetch'] = serviceToToml(services.moonshotFetch);
+  if (services.webFetch !== undefined) {
+    out['web_fetch'] = serviceToToml(services.webFetch);
   } else {
-    delete out['moonshot_fetch'];
+    delete out['web_fetch'];
   }
   return out;
 }
 
-function serviceToToml(service: MoonshotServiceConfig): Record<string, unknown> {
+function serviceToToml(service: WebServiceConfig): Record<string, unknown> {
   const out: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(service)) {
     if (key === 'oauth' && value !== undefined) {

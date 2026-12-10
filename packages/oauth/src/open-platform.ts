@@ -19,22 +19,7 @@ export interface OpenPlatformDefinition {
   readonly allowedPrefixes?: readonly string[] | undefined;
 }
 
-export const OPEN_PLATFORMS: readonly OpenPlatformDefinition[] = [
-  {
-    id: 'moonshot-cn',
-    name: 'XYCode Platform (API key · platform.xycode.com)',
-    baseUrl: 'https://api.moonshot.cn/v1',
-    consoleUrl: 'https://platform.xycode.com',
-    allowedPrefixes: ['xycode-k'],
-  },
-  {
-    id: 'moonshot-ai',
-    name: 'XYCode Platform (API key · platform.xycode.ai)',
-    baseUrl: 'https://api.moonshot.ai/v1',
-    consoleUrl: 'https://platform.xycode.ai',
-    allowedPrefixes: ['xycode-k'],
-  },
-];
+export const OPEN_PLATFORMS: readonly OpenPlatformDefinition[] = [];
 
 export function getOpenPlatformById(id: string): OpenPlatformDefinition | undefined {
   return OPEN_PLATFORMS.find((p) => p.id === id);

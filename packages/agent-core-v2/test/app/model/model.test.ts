@@ -348,7 +348,7 @@ describe('xyCodeModelEnvOverlay', () => {
       },
     });
     expect(effective['providers']).toEqual({
-      [ENV_MODEL_PROVIDER_KEY]: { type: 'xycode', baseUrl: 'https://api.moonshot.ai/v1' },
+      [ENV_MODEL_PROVIDER_KEY]: { type: 'xycode', baseUrl: 'https://api.example.com/v1' },
     });
   });
 

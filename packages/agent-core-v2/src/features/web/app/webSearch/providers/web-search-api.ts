@@ -5,7 +5,7 @@ export interface BearerTokenProvider {
   getAccessToken(options?: { readonly force?: boolean | undefined }): Promise<string>;
 }
 
-export interface MoonshotWebSearchProviderOptions {
+export interface WebSearchApiProviderOptions {
   tokenProvider?: BearerTokenProvider;
   apiKey?: string;
   baseUrl: string;
@@ -29,7 +29,7 @@ interface MoonshotSearchResponse {
   search_results?: MoonshotSearchResult[];
 }
 
-export class MoonshotWebSearchProvider implements WebSearchProvider {
+export class WebSearchApiProvider implements WebSearchProvider {
   private readonly tokenProvider: BearerTokenProvider | undefined;
   private readonly apiKey: string | undefined;
   private readonly baseUrl: string;
@@ -37,7 +37,7 @@ export class MoonshotWebSearchProvider implements WebSearchProvider {
   private readonly customHeaders: Record<string, string>;
   private readonly fetchImpl: typeof fetch;
 
-  constructor(options: MoonshotWebSearchProviderOptions) {
+  constructor(options: WebSearchApiProviderOptions) {
     this.tokenProvider = options.tokenProvider;
     this.apiKey = options.apiKey;
     this.baseUrl = options.baseUrl;
@@ -63,7 +63,7 @@ export class MoonshotWebSearchProvider implements WebSearchProvider {
       const detail = await safeReadText(response);
       throw new Error2(
         ErrorCodes.WEB_FETCH_FAILED,
-        `Moonshot search request failed: HTTP 401 (auth/unauthorized). ${detail}`.trim(),
+        `Web search request failed: HTTP 401 (auth/unauthorized). ${detail}`.trim(),
         { details: { status: response.status } },
       );
     }
@@ -72,7 +72,7 @@ export class MoonshotWebSearchProvider implements WebSearchProvider {
       const detail = await safeReadText(response);
       throw new Error2(
         ErrorCodes.WEB_FETCH_FAILED,
-        `Moonshot search request failed: HTTP ${String(response.status)}. ${detail}`.trim(),
+        `Web search request failed: HTTP ${String(response.status)}. ${detail}`.trim(),
         { details: { status: response.status } },
       );
     }
@@ -126,7 +126,7 @@ export class MoonshotWebSearchProvider implements WebSearchProvider {
     if (this.apiKey !== undefined && this.apiKey.length > 0) return this.apiKey;
     throw new Error2(
       ErrorCodes.AUTH_TOKEN_MISSING,
-      'Moonshot search service is not configured: missing API key or token provider.',
+      'Web search service is not configured: missing API key or token provider.',
     );
   }
 }

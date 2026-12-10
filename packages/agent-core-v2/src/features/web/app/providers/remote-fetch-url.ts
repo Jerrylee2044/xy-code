@@ -7,7 +7,7 @@ interface BearerTokenProvider {
   getAccessToken(options?: { readonly force?: boolean | undefined }): Promise<string>;
 }
 
-export interface MoonshotFetchURLProviderOptions {
+export interface RemoteFetchURLProviderOptions {
   tokenProvider?: BearerTokenProvider;
   apiKey?: string;
   baseUrl: string;
@@ -18,7 +18,7 @@ export interface MoonshotFetchURLProviderOptions {
   telemetry?: ITelemetryService;
 }
 
-export class MoonshotFetchURLProvider implements UrlFetcher {
+export class RemoteFetchURLProvider implements UrlFetcher {
   private readonly tokenProvider: BearerTokenProvider | undefined;
   private readonly apiKey: string | undefined;
   private readonly baseUrl: string;
@@ -28,7 +28,7 @@ export class MoonshotFetchURLProvider implements UrlFetcher {
   private readonly fetchImpl: typeof fetch;
   private readonly telemetry: ITelemetryService;
 
-  constructor(options: MoonshotFetchURLProviderOptions) {
+  constructor(options: RemoteFetchURLProviderOptions) {
     this.tokenProvider = options.tokenProvider;
     this.apiKey = options.apiKey;
     this.baseUrl = options.baseUrl;
@@ -79,7 +79,7 @@ export class MoonshotFetchURLProvider implements UrlFetcher {
       }
       throw new HttpFetchError(
         response.status,
-        `Moonshot fetch request failed: HTTP ${String(response.status)}. ${detail}`.trim(),
+        `Web fetch request failed: HTTP ${String(response.status)}. ${detail}`.trim(),
       );
     }
     return response.text();
@@ -124,7 +124,7 @@ export class MoonshotFetchURLProvider implements UrlFetcher {
     if (this.apiKey !== undefined && this.apiKey.length > 0) return this.apiKey;
     throw new Error2(
       ErrorCodes.AUTH_TOKEN_MISSING,
-      'Moonshot fetch service is not configured: missing API key or token provider.',
+      'Web fetch service is not configured: missing API key or token provider.',
     );
   }
 }

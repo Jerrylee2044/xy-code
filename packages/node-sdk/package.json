@@ -4,7 +4,7 @@
   "private": true,
   "description": "TypeScript SDK for the XY Code Agent",
   "license": "MIT",
-  "author": "Moonshot AI",
+  "author": "XY Code",
   "homepage": "https://github.com/Jerrylee2044/xy-code/tree/main/packages/node-sdk#readme",
   "repository": {
     "type": "git",

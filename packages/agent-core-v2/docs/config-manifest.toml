@@ -411,15 +411,15 @@ merge_all_available_skills = true
 #   scope: core
 #   hooks: custom fromToml · custom toToml · stripEnv
 #   env:
-#     moonshot_search.base_url <- XY_CODE_WEB_SEARCH_BASE_URL (custom parse)
-#     moonshot_search.api_key <- XY_CODE_WEB_SEARCH_API_KEY (custom parse)
-#     moonshot_fetch.base_url <- XY_CODE_WEB_FETCH_BASE_URL (custom parse)
-#     moonshot_fetch.api_key <- XY_CODE_WEB_FETCH_API_KEY (custom parse)
+#     web_search.base_url <- XY_CODE_WEB_SEARCH_BASE_URL (custom parse)
+#     web_search.api_key <- XY_CODE_WEB_SEARCH_API_KEY (custom parse)
+#     web_fetch.base_url <- XY_CODE_WEB_FETCH_BASE_URL (custom parse)
+#     web_fetch.api_key <- XY_CODE_WEB_FETCH_API_KEY (custom parse)
 # ##########################################################################
 
 [services]
 
-# [services.moonshot_search]
+# [services.web_search]
   # base_url: string
   # api_key: string
   # oauth: object
@@ -428,7 +428,7 @@ merge_all_available_skills = true
     # oauth_host: string
   # custom_headers: record<string, string>
 
-# [services.moonshot_fetch]
+# [services.web_fetch]
   # base_url: string
   # api_key: string
   # oauth: object

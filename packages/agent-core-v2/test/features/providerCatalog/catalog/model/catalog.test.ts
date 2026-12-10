@@ -87,7 +87,7 @@ function createHost(
 
 const xyCodeSections: Record<string, unknown> = {
   providers: {
-    xycode: { type: 'xycode', apiKey: 'sk-test', baseUrl: 'https://api.moonshot.ai/v1' },
+    xycode: { type: 'xycode', apiKey: 'sk-test', baseUrl: 'https://api.example.com/v1' },
   },
   models: {
     k1: { provider: 'xycode', model: 'xycode-k2', maxContextSize: 262144 },
@@ -112,7 +112,7 @@ describe('Model assembly (pure data)', () => {
       expect(model.protocol).toBe('openai');
       expect(model.providerType).toBe('xycode');
       expect(model.providerName).toBe('xycode');
-      expect(model.endpoint.baseUrl).toBe('https://api.moonshot.ai/v1');
+      expect(model.endpoint.baseUrl).toBe('https://api.example.com/v1');
       expect(model.spec.maxContextSize).toBe(262144);
       expect(model.endpoint.headers).toMatchObject({
         'User-Agent': 'xycode-test/1.0',
@@ -484,7 +484,7 @@ describe('Model assembly (pure data)', () => {
     const { host, catalog } = createHost(
       {
         providers: {
-          xycode: { type: 'xycode', oauth: { storage: 'file', key: 'xycode' }, baseUrl: 'https://api.moonshot.ai/v1' },
+          xycode: { type: 'xycode', oauth: { storage: 'file', key: 'xycode' }, baseUrl: 'https://api.example.com/v1' },
         },
         models: { k1: { provider: 'xycode', model: 'xycode-k2', maxContextSize: 1 } },
       },
@@ -556,7 +556,7 @@ describe('ProviderCatalogService caching and config-event invalidation', () => {
   it('drops only the changed entries when a watched config section changes', async () => {
     const { host, catalog, models, providers } = createHost({
       providers: {
-        xycode: { type: 'xycode', apiKey: 'sk-test', baseUrl: 'https://api.moonshot.ai/v1' },
+        xycode: { type: 'xycode', apiKey: 'sk-test', baseUrl: 'https://api.example.com/v1' },
         openai: { type: 'openai', apiKey: 'sk-o', baseUrl: 'https://api.openai.com/v1' },
       },
       models: {
@@ -607,7 +607,7 @@ describe('headers merge order', () => {
         xycode: {
           type: 'xycode',
           apiKey: 'sk',
-          baseUrl: 'https://api.moonshot.ai/v1',
+          baseUrl: 'https://api.example.com/v1',
           customHeaders: { 'User-Agent': 'custom-ua', 'X-Custom': 'c' },
         },
       },

@@ -47,7 +47,7 @@ describe('xyCodeModelEnvOverlay.apply', () => {
     });
     expect((effective['providers'] as Record<string, unknown>)[ENV_MODEL_PROVIDER_KEY]).toEqual({
       type: 'xycode',
-      baseUrl: 'https://api.moonshot.ai/v1',
+      baseUrl: 'https://api.deepseek.com/v1',
     });
     expect(effective['defaultModel']).toBe(ENV_MODEL_ALIAS_KEY);
   });

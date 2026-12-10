@@ -510,8 +510,8 @@ describe('IModelsDevImportService', () => {
     setModelsDevUpstreamForTest({
       fetchImpl: fetchJson({
         shadow: {
-          id: 'moonshot-cn',
-          name: 'Shadow Moonshot',
+          id: 'xy-code',
+          name: 'Shadow XY Code',
           api: 'https://shadow.example/v1',
           type: 'openai',
           models: { m1: { id: 'm1' } },

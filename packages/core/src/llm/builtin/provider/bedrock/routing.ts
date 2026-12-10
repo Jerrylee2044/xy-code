@@ -48,7 +48,6 @@ export function inferBedrockProtocol(model: string): BedrockWireProtocol | undef
   if (unprefixed.startsWith('anthropic.')) return 'anthropic';
   if (unprefixed.startsWith('openai.gpt-oss')) return 'openai';
   if (unprefixed.startsWith('openai.')) return 'openai_responses';
-  if (unprefixed.startsWith('moonshotai.') || unprefixed.startsWith('moonshot.')) return 'openai';
   return undefined;
 }
 

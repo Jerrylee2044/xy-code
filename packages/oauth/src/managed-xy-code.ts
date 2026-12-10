@@ -162,8 +162,8 @@ export interface ManagedXYCodeServiceConfig {
 }
 
 export interface ManagedXYCodeServicesConfig {
-  moonshotSearch?: ManagedXYCodeServiceConfig | undefined;
-  moonshotFetch?: ManagedXYCodeServiceConfig | undefined;
+  webSearch?: ManagedXYCodeServiceConfig | undefined;
+  webFetch?: ManagedXYCodeServiceConfig | undefined;
   readonly [key: string]: unknown;
 }
 
@@ -624,12 +624,12 @@ export function applyManagedXYCodeConfig(
   config.defaultModel = selectedDefault.modelKey;
   config.thinking = { ...config.thinking, enabled: selectedDefault.thinking };
   config.services = {
-    moonshotSearch: {
+    webSearch: {
       baseUrl: `${baseUrl}/search`,
       apiKey: '',
       oauth,
     },
-    moonshotFetch: {
+    webFetch: {
       baseUrl: `${baseUrl}/fetch`,
       apiKey: '',
       oauth,
@@ -693,8 +693,8 @@ export function applyManagedXYCodeLogoutConfig(config: ManagedXYCodeConfigShape)
   }
 
   if (config.services !== undefined) {
-    delete config.services.moonshotSearch;
-    delete config.services.moonshotFetch;
+    delete config.services.webSearch;
+    delete config.services.webFetch;
     if (Object.keys(config.services).length === 0) {
       config.services = undefined;
     }
@@ -781,13 +781,13 @@ export function clearManagedXYCodeConfig(
   }
 
   const removedServices: string[] = [];
-  if (config.services?.moonshotSearch !== undefined) {
-    delete config.services.moonshotSearch;
-    removedServices.push('moonshotSearch');
+  if (config.services?.webSearch !== undefined) {
+    delete config.services.webSearch;
+    removedServices.push('webSearch');
   }
-  if (config.services?.moonshotFetch !== undefined) {
-    delete config.services.moonshotFetch;
-    removedServices.push('moonshotFetch');
+  if (config.services?.webFetch !== undefined) {
+    delete config.services.webFetch;
+    removedServices.push('webFetch');
   }
   if (config.services !== undefined && Object.keys(config.services).length === 0) {
     config.services = undefined;
