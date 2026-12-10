@@ -48,7 +48,7 @@ describe('isKnownDeepLink', () => {
   });
 
   it('accepts scheme/host case variants but keeps the path case-sensitive', () => {
-    expect(isKnownDeepLink('KIMI-CODE://auth/success')).toBe(true);
+    expect(isKnownDeepLink('xy-code://auth/success')).toBe(true);
     expect(isKnownDeepLink('xy-code://AUTH/success')).toBe(true);
     expect(isKnownDeepLink('xy-code://auth/Success')).toBe(false);
   });
@@ -76,8 +76,8 @@ describe('extractDeepLink', () => {
   });
 
   it('finds a deep link with an uppercased scheme (same protocol)', () => {
-    expect(extractDeepLink(['XY Code.exe', 'KIMI-CODE://unknown/path'])).toBe(
-      'KIMI-CODE://unknown/path',
+    expect(extractDeepLink(['XY Code.exe', 'xy-code://unknown/path'])).toBe(
+      'xy-code://unknown/path',
     );
   });
 
@@ -85,8 +85,8 @@ describe('extractDeepLink', () => {
     expect(extractDeepLink(['XY Code Canary.exe', 'xy-code-canary://pr-preview/6054'])).toBe(
       'xy-code-canary://pr-preview/6054',
     );
-    expect(extractDeepLink(['XY Code Canary.exe', 'KIMI-CODE-CANARY://unknown'])).toBe(
-      'KIMI-CODE-CANARY://unknown',
+    expect(extractDeepLink(['XY Code Canary.exe', 'xy-code-canary://unknown'])).toBe(
+      'xy-code-canary://unknown',
     );
   });
 
@@ -234,7 +234,7 @@ describe('handleDeepLink', () => {
 
   it('shows the main window for a case-variant of the whitelisted URL', () => {
     const showMainWindow = vi.fn();
-    handleDeepLink('KIMI-CODE://AUTH/success', showMainWindow);
+    handleDeepLink('xy-code://AUTH/success', showMainWindow);
     expect(showMainWindow).toHaveBeenCalledOnce();
   });
 
@@ -307,7 +307,7 @@ describe('workspace deep links', () => {
 describe('session deep links', () => {
   it.each([
     ['xy-code://sessions/session_00000000-0000-4000-8000-000000000003', 'session_00000000-0000-4000-8000-000000000003'],
-    ['KIMI-CODE://SESSIONS/Session_1', 'Session_1'],
+    ['xy-code://SESSIONS/Session_1', 'Session_1'],
   ])('opens the session in %s after showing the window', (url, sessionId) => {
     const show = vi.fn();
     const auth = vi.fn();
@@ -347,7 +347,7 @@ describe('session deep links', () => {
 describe('canary PR preview deep links', () => {
   it.each([
     ['xy-code-canary://pr-preview/6054', 6054],
-    ['KIMI-CODE-CANARY://PR-PREVIEW/42', 42],
+    ['xy-code-canary://PR-PREVIEW/42', 42],
     ['xy-code-canary://pr-preview?pr=6054', 6054],
     ['xy-code-canary://pr-preview/?pr=999999999', 999999999],
   ])('opens PR preview modal prefill for %s in canary builds after showing the window', (url, pr) => {

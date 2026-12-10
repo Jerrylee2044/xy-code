@@ -353,12 +353,12 @@ describe('Markdown file path links with resolveFilePath', () => {
 
   it('resolves angle-bracketed image sources containing spaces', async () => {
     const prop = vi.fn(async (src: string) => `data:image/png;base64,iVBORw0KGgo=`);
-    app = createApp({ render: () => h(Markdown, { text: '![logo](<KIMI CODE LOGO/Original Logo.png>)', resolveImage: prop }) });
+    app = createApp({ render: () => h(Markdown, { text: '![logo](<XY CODE LOGO/Original Logo.png>)', resolveImage: prop }) });
     app.use(createXYCodeI18n({ locale: 'en' }));
     app.mount(host);
     await vi.waitFor(async () => {
       await nextTick();
-      expect(prop).toHaveBeenCalledWith('KIMI CODE LOGO/Original Logo.png');
+      expect(prop).toHaveBeenCalledWith('XY CODE LOGO/Original Logo.png');
     });
   });
 });

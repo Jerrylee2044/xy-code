@@ -70,11 +70,11 @@ describe('bounded text scanning', () => {
   });
 
   it('rewrites angle-bracketed image sources containing spaces', () => {
-    const text = '![x](<KIMI CODE LOGO/Original Logo.png> "title")';
+    const text = '![x](<XY CODE LOGO/Original Logo.png> "title")';
     const sources = imageSources(text);
-    expect(sources.map(({ src }) => src)).toEqual(['KIMI CODE LOGO/Original Logo.png']);
+    expect(sources.map(({ src }) => src)).toEqual(['XY CODE LOGO/Original Logo.png']);
     expect(rewriteImageSources(text, sources, (src) => `/files/${src}`)).toBe(
-      '![x](</files/KIMI CODE LOGO/Original Logo.png> "title")',
+      '![x](</files/XY CODE LOGO/Original Logo.png> "title")',
     );
   });
 

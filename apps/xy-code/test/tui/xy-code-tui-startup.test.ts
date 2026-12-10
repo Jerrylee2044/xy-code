@@ -3680,7 +3680,7 @@ describe('XYCodeTUI startup', () => {
   it('resumes a startup session whose Windows workdir differs in drive and letter case', async () => {
     const session = makeSession({ id: 'ses-target' });
     const harness = makeHarness(session, {
-      listSessions: vi.fn(async () => [{ id: 'ses-target', workDir: 'c:/users/KIMI/Project' }]),
+      listSessions: vi.fn(async () => [{ id: 'ses-target', workDir: 'c:/users/XYCODE/Project' }]),
     });
     const driver = makeDriver(harness, {
       ...makeStartupInput({ session: 'ses-target' }),

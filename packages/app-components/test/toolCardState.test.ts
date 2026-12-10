@@ -312,7 +312,7 @@ describe('task list panels', () => {
     app.mount(host);
     await settle();
 
-    expect(host.textContent).toContain('KIMI-FOR-CODING');
+    expect(host.textContent).toContain('XY-CODE-FOR-CODING');
     expect(host.textContent).toContain('Effort:high');
     expect(host.textContent).toContain('1s');
     expect(host.querySelector(cancelledSelector)).not.toBeNull();

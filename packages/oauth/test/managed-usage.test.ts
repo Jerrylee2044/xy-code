@@ -34,7 +34,7 @@ describe('isManagedXYCodeBaseUrl', () => {
   });
 
   it('is case-insensitive on the origin but strict on the path', () => {
-    expect(isManagedXYCodeBaseUrl('https://API.KIMI.COM/coding/v1')).toBe(true);
+    expect(isManagedXYCodeBaseUrl('https://API.XYCODE.COM/coding/v1')).toBe(true);
     expect(isManagedXYCodeBaseUrl('https://api.xycode.com/CODING/v1')).toBe(false);
   });
 

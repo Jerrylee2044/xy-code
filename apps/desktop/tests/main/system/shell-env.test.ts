@@ -138,7 +138,7 @@ describe('mergeShellEnv', () => {
     expect(Object.keys(target)).toEqual([]);
   });
 
-  it('still imports non-KIMI *_API_KEY secrets for tools and MCP servers', () => {
+  it('still imports non-XY_CODE *_API_KEY secrets for tools and MCP servers', () => {
     const target: Record<string, string | undefined> = {};
     const applied = mergeShellEnv(target, { OPENAI_API_KEY: 'sk', TAVILY_API_KEY: 'tv' });
     expect(applied).toEqual(['OPENAI_API_KEY', 'TAVILY_API_KEY']);

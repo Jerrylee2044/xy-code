@@ -370,10 +370,10 @@ describe('app second-instance routing', () => {
     await vi.waitFor(() => expect(mocks.createWindow).toHaveBeenCalledOnce());
 
     const onSecondInstance = mocks.listeners.get('second-instance');
-    onSecondInstance?.({}, ['electron.exe', 'KIMI-CODE://unknown/path']);
+    onSecondInstance?.({}, ['electron.exe', 'xy-code://unknown/path']);
     expect(mocks.showMainWindow).not.toHaveBeenCalled();
 
-    onSecondInstance?.({}, ['electron.exe', 'KIMI-CODE://auth/success']);
+    onSecondInstance?.({}, ['electron.exe', 'xy-code://auth/success']);
     expect(mocks.showMainWindow).toHaveBeenCalledOnce();
   });
 

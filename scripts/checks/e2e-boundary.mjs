@@ -369,7 +369,7 @@ function applyTestSwitches(found, entries, checked) {
   for (const entry of entries) {
     const label = `test switch ${String(entry.name)}`;
     if (!hasReason(entry)) problems.push(tableFinding(label, 'state in a non-empty reason why the switch only changes environment-level side effects'));
-    if (typeof entry.name !== 'string' || !/^(?:XY_CODE|KIMI)_[A-Z0-9_]+$/.test(entry.name)) {
+    if (typeof entry.name !== 'string' || !/^XY_CODE_[A-Z0-9_]+$/.test(entry.name)) {
       problems.push(tableFinding(label, 'name must be one XY_CODE_* or XY_CODE_* variable name'));
       continue;
     }
