@@ -4083,7 +4083,7 @@ export class KimiTUI {
       this.showStatus(`Selected session's working directory no longer exists:\n  ${session.work_dir}`, 'warning');
       return;
     }
-    const command = `cd ${quoteShellArg(session.work_dir)} && kimi --resume ${quoteShellArg(session.id)}`;
+    const command = `cd ${quoteShellArg(session.work_dir)} && xycode --resume ${quoteShellArg(session.id)}`;
     const message = `Current session is in a different working directory.\n  To resume, run: ${command}`;
     try {
       await copyTextToClipboard(command);
@@ -5418,7 +5418,7 @@ export class KimiTUI {
       if (isGitBashMissingError(error)) return false;
       throw new Error(
         `Could not check whether this project is trusted: ${formatErrorMessage(error)}\n` +
-          `The project was not opened. Fix the problem and run kimi again; trust settings are kept in ${this.harness.homeDir}.`,
+          `The project was not opened. Fix the problem and run xycode again; trust settings are kept in ${this.harness.homeDir}.`,
         { cause: error },
       );
     }

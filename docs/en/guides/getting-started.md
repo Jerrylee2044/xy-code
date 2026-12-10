@@ -34,7 +34,7 @@ irm https://code.kimi.ai/xy-code/install.ps1 | iex
 
 :::
 
-The script automatically downloads the latest release, verifies the checksum, and places the `kimi` executable on your `PATH`.
+The script automatically downloads the latest release, verifies the checksum, and places the `xycode` executable on your `PATH`.
 
 ### npm installation
 
@@ -58,23 +58,23 @@ pnpm add -g @moonshot-ai/xy-code
 
 ## First launch
 
-Move into your project directory and run `kimi` to start the interactive UI:
+Move into your project directory and run `xycode` to start the interactive UI:
 
 ```sh
 cd your-project
-kimi
+xycode
 ```
 
 To run a single instruction without entering the interactive UI, use `-p`:
 
 ```sh
-kimi -p "Take a look at this project's directory structure"
+xycode -p "Take a look at this project's directory structure"
 ```
 
 To resume the previous session, add `-c`:
 
 ```sh
-kimi -c
+xycode -c
 ```
 
 On first launch you need to configure an API source. In the interactive UI, enter `/login` to begin the login flow:
@@ -151,16 +151,16 @@ XY Code CLI stores its local data under `~/.xy-code/` by default — config file
 After installation, verify that the executable is ready:
 
 ```sh
-kimi --version
+xycode --version
 ```
 
-**Upgrade**: run `kimi upgrade` — the CLI checks for the latest version and presents update options. Choose `Install update now` to upgrade based on your current install source. You can also upgrade directly via the package manager:
+**Upgrade**: run `xycode upgrade` — the CLI checks for the latest version and presents update options. Choose `Install update now` to upgrade based on your current install source. You can also upgrade directly via the package manager:
 
 ```sh
 npm install -g @moonshot-ai/xy-code@latest
 ```
 
-**Uninstall**: if you installed via the script, delete the `kimi` executable. If you installed via npm:
+**Uninstall**: if you installed via the script, delete the `xycode` executable. If you installed via npm:
 
 ```sh
 npm uninstall -g @moonshot-ai/xy-code

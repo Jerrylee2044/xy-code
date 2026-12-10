@@ -2448,7 +2448,7 @@ describe('KimiTUI startup', () => {
     picker.handleInput('\u001B[B');
     picker.handleInput('\r');
 
-    const expectedResumeCmd = `cd ${quoteShellArg(otherDir)} && kimi --resume ${quoteShellArg('ses-other-cwd')}`;
+    const expectedResumeCmd = `cd ${quoteShellArg(otherDir)} && xycode --resume ${quoteShellArg('ses-other-cwd')}`;
     await vi.waitFor(() => {
       expect(copyTextToClipboardMock).toHaveBeenCalledWith(expectedResumeCmd);
     });
@@ -2488,7 +2488,7 @@ describe('KimiTUI startup', () => {
     picker.handleInput('\u001B[B');
     picker.handleInput('\r');
 
-    const expectedResumeCmd = `cd ${quoteShellArg(otherDir)} && kimi --resume ${quoteShellArg('ses-other-cwd')}`;
+    const expectedResumeCmd = `cd ${quoteShellArg(otherDir)} && xycode --resume ${quoteShellArg('ses-other-cwd')}`;
     await vi.waitFor(() => {
       expect(copyTextToClipboardMock).toHaveBeenCalledWith(expectedResumeCmd);
     });
@@ -2531,7 +2531,7 @@ describe('KimiTUI startup', () => {
       expect(stop).toHaveBeenCalledWith(0);
     });
     expect(resumeSession).not.toHaveBeenCalled();
-    const expectedResumeCmd = `cd ${quoteShellArg(otherDir)} && kimi --resume ${quoteShellArg('ses-other-cwd')}`;
+    const expectedResumeCmd = `cd ${quoteShellArg(otherDir)} && xycode --resume ${quoteShellArg('ses-other-cwd')}`;
     expect(copyTextToClipboardMock).toHaveBeenCalledWith(expectedResumeCmd);
     expect(stop).toHaveBeenCalledOnce();
   });
@@ -4590,7 +4590,7 @@ describe('KimiTUI startup', () => {
       const failure = await driver.start().then(() => undefined, (error: unknown) => error as Error);
 
       expect(failure?.message).toContain('Could not check whether this project is trusted: failed to decode workspace-trust/wd_proj-a as json');
-      expect(failure?.message).toContain('The project was not opened. Fix the problem and run kimi again; trust settings are kept in /home/example/.xy-code.');
+      expect(failure?.message).toContain('The project was not opened. Fix the problem and run xycode again; trust settings are kept in /home/example/.xy-code.');
       expect(mountSpy).not.toHaveBeenCalled();
       expect(migrationSpy).not.toHaveBeenCalled();
       expect(trustWorkspace).not.toHaveBeenCalled();
@@ -4897,7 +4897,7 @@ describe('KimiTUI startup', () => {
     try {
       await expect(driver.init()).rejects.toThrow('Session "ses-other" was created under a different directory.');
       expect(stderr.mock.calls.map(([chunk]) => String(chunk)).join('')).toContain(
-        `  cd "${otherDir}" && kimi -r ses-other`,
+        `  cd "${otherDir}" && xycode -r ses-other`,
       );
     } finally {
       stderr.mockRestore();
@@ -4919,7 +4919,7 @@ describe('KimiTUI startup', () => {
       );
       const written = stderr.mock.calls.map(([chunk]) => String(chunk)).join('');
       expect(written).toContain(`  ${missing}`);
-      expect(written).not.toContain('kimi -r');
+      expect(written).not.toContain('xycode -r');
     } finally {
       stderr.mockRestore();
     }
@@ -5062,7 +5062,7 @@ describe('KimiTUI resume location and sessions tabs', () => {
       'Session "ses-other" was created under a different directory.',
     );
 
-    expect(String(stderrWrite.mock.calls[0]?.[0])).toContain(`cd "${project}" && kimi -r ses-other`);
+    expect(String(stderrWrite.mock.calls[0]?.[0])).toContain(`cd "${project}" && xycode -r ses-other`);
     expect(harness.resumeSession).not.toHaveBeenCalled();
     expect(driver.state.appState.workDir).toBe(elsewhere);
   });
@@ -7185,7 +7185,7 @@ describe('OSC 7577 program resume lifecycle', () => {
     expect(events()).toEqual([
       {
         kind: 'resume',
-        argv: ['kimi', '-r', 'ses-first'],
+        argv: ['xycode', '-r', 'ses-first'],
         cwd: '/tmp/proj-a',
       },
     ]);
@@ -7221,7 +7221,7 @@ describe('OSC 7577 program resume lifecycle', () => {
     expect(events()).toEqual([
       {
         kind: 'resume',
-        argv: ['kimi', '-r', 'ses-resumed'],
+        argv: ['xycode', '-r', 'ses-resumed'],
         cwd: '/tmp/proj-a',
       },
     ]);
@@ -7248,21 +7248,21 @@ describe('OSC 7577 program resume lifecycle', () => {
       content: 'initial message',
     });
     expect(events()).toEqual([
-      { kind: 'resume', argv: ['kimi', '-r', 'ses-old'], cwd: '/tmp/proj-a' },
+      { kind: 'resume', argv: ['xycode', '-r', 'ses-old'], cwd: '/tmp/proj-a' },
     ]);
 
     tui.setExternalEditorRunning(true);
     expect(events()).toHaveLength(1);
     tui.setExternalEditorRunning(false);
     expect(events()).toEqual([
-      { kind: 'resume', argv: ['kimi', '-r', 'ses-old'], cwd: '/tmp/proj-a' },
-      { kind: 'resume', argv: ['kimi', '-r', 'ses-old'], cwd: '/tmp/proj-a' },
+      { kind: 'resume', argv: ['xycode', '-r', 'ses-old'], cwd: '/tmp/proj-a' },
+      { kind: 'resume', argv: ['xycode', '-r', 'ses-old'], cwd: '/tmp/proj-a' },
     ]);
 
     await tui.createNewSession();
     expect(events()).toEqual([
-      { kind: 'resume', argv: ['kimi', '-r', 'ses-old'], cwd: '/tmp/proj-a' },
-      { kind: 'resume', argv: ['kimi', '-r', 'ses-old'], cwd: '/tmp/proj-a' },
+      { kind: 'resume', argv: ['xycode', '-r', 'ses-old'], cwd: '/tmp/proj-a' },
+      { kind: 'resume', argv: ['xycode', '-r', 'ses-old'], cwd: '/tmp/proj-a' },
       { kind: 'clear' },
     ]);
   });
@@ -7314,7 +7314,7 @@ describe('OSC 7577 program resume lifecycle', () => {
     });
     expect(tui.hasSessionContent()).toBe(true);
     expect(events()).toEqual([
-      { kind: 'resume', argv: ['kimi', '-r', 'ses-undo'], cwd: '/tmp/proj-a' },
+      { kind: 'resume', argv: ['xycode', '-r', 'ses-undo'], cwd: '/tmp/proj-a' },
     ]);
 
     await handleUndoCommand(tui, '1');
@@ -7322,7 +7322,7 @@ describe('OSC 7577 program resume lifecycle', () => {
     expect(undoHistory).toHaveBeenCalledWith(1);
     expect(tui.hasSessionContent()).toBe(false);
     expect(events()).toEqual([
-      { kind: 'resume', argv: ['kimi', '-r', 'ses-undo'], cwd: '/tmp/proj-a' },
+      { kind: 'resume', argv: ['xycode', '-r', 'ses-undo'], cwd: '/tmp/proj-a' },
       { kind: 'clear' },
     ]);
   });

@@ -240,7 +240,7 @@ export async function handleSecondaryModelCommand(host: SlashCommandHost, args: 
   if (Object.keys(models).length === 0) {
     host.showNotice(
       'No models configured',
-      'Run /login to sign in to Kimi, or /provider to add another provider from a model catalog.',
+      'Run /login to sign in to XY Code, or /provider to add another provider from a model catalog.',
     );
     return;
   }
@@ -455,7 +455,7 @@ export async function showModelPicker(host: SlashCommandHost, selectedValue: str
   if (entries.length === 0) {
     host.showNotice(
       'No models configured',
-      'Run /login to sign in to Kimi, or /provider to add another provider from a model catalog.',
+      'Run /login to sign in to XY Code, or /provider to add another provider from a model catalog.',
     );
     return;
   }

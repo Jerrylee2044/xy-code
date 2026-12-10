@@ -136,7 +136,7 @@ async function findOrStart(deps: EnsureDaemonDeps): Promise<EnsureDaemonResult> 
     if (!stopped) {
       throw new EnsureDaemonError(
         'version_mismatch_busy',
-        `a kimi server of version ${existing.version} is still running work on this host; retry after it finishes`,
+        `an XY Code server of version ${existing.version} is still running work on this host; retry after it finishes`,
       );
     }
     let closed = false;
@@ -152,7 +152,7 @@ async function findOrStart(deps: EnsureDaemonDeps): Promise<EnsureDaemonResult> 
     if (!closed) {
       throw new EnsureDaemonError(
         'start_timeout',
-        'the previous kimi server did not shut down in time',
+        'the previous XY Code server did not shut down in time',
       );
     }
   }
@@ -165,7 +165,7 @@ async function findOrStart(deps: EnsureDaemonDeps): Promise<EnsureDaemonResult> 
     }
     await deps.wait(POLL_INTERVAL_MS);
   }
-  throw new EnsureDaemonError('start_timeout', `the kimi server did not start; see ${logPath}`);
+  throw new EnsureDaemonError('start_timeout', `the XY Code server did not start; see ${logPath}`);
 }
 
 export async function ensureDaemon(deps: EnsureDaemonDeps): Promise<EnsureDaemonResult> {
@@ -206,7 +206,7 @@ function spawnDetachedServer(socketPath: string, logPath: string, agentSocket: s
     child.on('error', () => {});
     child.unref();
     if (child.pid === undefined) {
-      throw new EnsureDaemonError('start_timeout', `unable to start the kimi server; see ${logPath}`);
+      throw new EnsureDaemonError('start_timeout', `unable to start the XY Code server; see ${logPath}`);
     }
   } finally {
     closeSync(log);

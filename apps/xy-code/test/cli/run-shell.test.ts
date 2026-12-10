@@ -502,7 +502,7 @@ describe('runShell', () => {
           ' 2 commits exist only in this worktree. To keep them on a branch:\n' +
           `   git -C ${quoteShellArg('/home/user/.xy-code/worktrees/wd_repo_abc/fix-login')} switch -c <branch-name>\n`,
         'stdout: Bye!\n',
-        'stderr:\n To resume this session: kimi -r ses-1\n',
+        'stderr:\n To resume this session: xycode -r ses-1\n',
       ]);
     } finally {
       for (const spy of spies) spy.mockRestore();
@@ -1198,7 +1198,7 @@ describe('runShell', () => {
       expect(mocks.harnessTrack).not.toHaveBeenCalledWith('exit', expect.anything());
       expect(mocks.shutdownTelemetry).toHaveBeenCalledOnce();
       expect(stdout.text()).toBe(' Bye!\n');
-      expect(stderr.text()).toContain(' To resume this session: kimi -r ses-1');
+      expect(stderr.text()).toContain(' To resume this session: xycode -r ses-1');
     } finally {
       exitSpy.mockRestore();
       stdout.restore();
@@ -1246,7 +1246,7 @@ describe('runShell', () => {
         ExitCalled,
       );
 
-      expect(stderr.text()).toContain(' To resume this session: kimi -r ses-1');
+      expect(stderr.text()).toContain(' To resume this session: xycode -r ses-1');
       expect(stderr.text()).toContain('open ');
       expect(stderr.text()).toContain(openedUrl);
     } finally {

@@ -46,7 +46,7 @@ const platforms = {};
 for (const sumFile of sumFiles.sort()) {
   const target = basename(sumFile, '.sha256').replace(/^xy-code-/, '').replace(/\.zip$/, '');
   const zipName = `xy-code-${target}.zip`;
-  const exeName = target.startsWith('win32') ? 'kimi.exe' : 'kimi';
+  const exeName = target.startsWith('win32') ? 'xycode.exe' : 'xycode';
   const binaryName = target.startsWith('win32') ? `xy-code-${target}.exe` : `xy-code-${target}`;
   const artifactBase = `xy-code-${target}`;
   const zstName = `${artifactBase}.zst`;

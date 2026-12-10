@@ -19,7 +19,7 @@ export function registerAcpCommand(parent: Command): void {
       'Run the device-code login flow then exit (entry point for ACP terminal-auth).',
       false,
     )
-    .option('--region <region>', 'Login region used together with --login: "mainland-cn" (kimi.com) or "global" (kimi.ai).')
+    .option('--region <region>', 'Login region used together with --login: "mainland-cn" (Mainland China) or "global" (Global).')
     .action(async (opts: { login?: boolean; region?: string }) => {
       const rootOptions = parent.opts<{ environment?: string; environmentCwd?: string }>();
       if (rootOptions.environment !== undefined) {

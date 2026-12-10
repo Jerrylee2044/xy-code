@@ -8,7 +8,7 @@ export function registerLoginCommand(parent: Command): void {
     .description('Authenticate with XY Code CLI via the device-code flow.')
     .option(
       '--region <region>',
-      'Login region: "mainland-cn" (kimi.com) or "global" (kimi.ai).',
+      'Login region: "mainland-cn" (Mainland China) or "global" (Global).',
     )
     .action(async (opts: { region?: string }) => {
       await runLoginFlow({

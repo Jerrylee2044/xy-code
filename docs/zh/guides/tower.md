@@ -26,7 +26,7 @@ Tower 是一种实验性多 Agent 协作模式。它把较大的开发任务拆�
 
 Tower 默认关闭，可以通过以下方式启用实验功能。
 
-如需长期启用，在 `config.toml`（默认位于 `~/.xy-code/config.toml`——`kimi` / `kimi web` 使用 `[experimental.cli]`，桌面端使用 `[experimental.desktop]`，详见 [配置文件](../configuration/config-files.md#experimental)）中加入：
+如需长期启用，在 `config.toml`（默认位于 `~/.xy-code/config.toml`——`xycode` / `xycode web` 使用 `[experimental.cli]`，桌面端使用 `[experimental.desktop]`，详见 [配置文件](../configuration/config-files.md#experimental)）中加入：
 
 ```toml
 [experimental.cli]
@@ -36,7 +36,7 @@ tower = true
 也可以在 `/lab` 中启用 **Tower mode** 并应用修改，效果相同。若只想在当前进程中启用，可在启动前设置环境变量：
 
 ```sh
-XY_CODE_EXPERIMENTAL_TOWER=1 kimi
+XY_CODE_EXPERIMENTAL_TOWER=1 xycode
 ```
 
 环境变量必须在启动前设置。运行过程中修改 `/lab` 或 `config.toml` 后，需要重启 XY Code，因为 Tower 的工具和 worker profile 只在进程启动时加载。启用实验功能后，`/tower` 才会出现在命令列表中。

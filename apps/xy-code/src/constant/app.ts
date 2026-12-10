@@ -3,7 +3,7 @@ import { ErrorCodes, type ClientKind, type HostUiCapability } from '@moonshot-ai
 import { currentKimiManagedRuntimeAuth, currentKimiProfile } from '#/utils/region';
 
 export const PRODUCT_NAME = 'XY Code';
-export const CLI_COMMAND_NAME = 'kimi';
+export const CLI_COMMAND_NAME = 'xycode';
 export const PROCESS_NAME = 'xy-code';
 
 export const CLI_USER_AGENT_PRODUCT = 'xy-code-cli';

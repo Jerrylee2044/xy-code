@@ -457,7 +457,7 @@ async function resolveNativeSession(
     if ((await agent.accessor.get(IAgentPlanService).status()) === null) return;
     stderr.write(
       `Session "${sessionId}" is in Plan mode, and its plan cannot be approved in print mode; ` +
-        `review it with \`kimi -r ${sessionId}\`.\n`,
+        `review it with \`xycode -r ${sessionId}\`.\n`,
     );
   };
 
@@ -589,7 +589,7 @@ export function formatTrustGatedMcpWarning(servers: readonly TrustGatedMcpServer
   const list = servers.map((server) => `${server.name} (${server.target})`).join(', ');
   return (
     `Warning: this project is not trusted; skipped ${servers.length} project-level MCP ${noun}: ${list}.\n` +
-    '  Run `kimi` here and choose "Trust and continue", or set XY_CODE_TRUST_WORKSPACE=1, to enable them.\n\n'
+    '  Run `xycode` here and choose "Trust and continue", or set XY_CODE_TRUST_WORKSPACE=1, to enable them.\n\n'
   );
 }
 

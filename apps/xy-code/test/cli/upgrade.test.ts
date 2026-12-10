@@ -326,7 +326,7 @@ describe('handleUpgrade', () => {
       await expect(handleUpgrade(CANARY, { ...deps, ...writable })).resolves.toBe(0);
 
       expect(deps.installUpdate).not.toHaveBeenCalled();
-      expect(stdout.join('')).toContain('XY_CODE_UPDATE_CHANNEL=canary kimi update --yes');
+      expect(stdout.join('')).toContain('XY_CODE_UPDATE_CHANNEL=canary xycode update --yes');
       expect(stdout.join('')).not.toContain('/install.sh');
     });
 
@@ -344,7 +344,7 @@ describe('handleUpgrade', () => {
       expect(deps.promptForInstallChoice).toHaveBeenCalledWith(expect.objectContaining({
         currentVersion: '2.5.0',
         plan,
-        installCommand: 'XY_CODE_UPDATE_CHANNEL=canary kimi update --yes',
+        installCommand: 'XY_CODE_UPDATE_CHANNEL=canary xycode update --yes',
       }));
       expect(deps.installUpdate).toHaveBeenCalledWith('native', plan, 'darwin');
       expect(stdout.join('')).toContain(`Switched @moonshot-ai/xy-code to canary ${CANARY}`);
@@ -388,7 +388,7 @@ describe('handleUpgrade', () => {
       expect(deps.promptForInstallChoice).not.toHaveBeenCalled();
       expect(stdout.join('')).toContain('Release channel: latest -> canary');
       expect(stdout.join('')).toContain(CANARY);
-      expect(stdout.join('')).toContain('XY_CODE_UPDATE_CHANNEL=canary kimi update --yes');
+      expect(stdout.join('')).toContain('XY_CODE_UPDATE_CHANNEL=canary xycode update --yes');
       expect(stdout.join('')).not.toContain('/install.sh');
 
       const yesRun = captureOutput();
@@ -492,7 +492,7 @@ describe('handleUpgrade', () => {
 
       expect(deps.refreshUpdateCache).toHaveBeenCalledWith('stable');
       expect(deps.installUpdate).not.toHaveBeenCalled();
-      expect(stdout.join('')).toContain('To update manually, run: kimi update --yes');
+      expect(stdout.join('')).toContain('To update manually, run: xycode update --yes');
     });
 
     it('uses the configured stable channel over environment and install source defaults', async () => {

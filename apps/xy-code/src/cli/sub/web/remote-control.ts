@@ -60,7 +60,7 @@ export function formatRemoteControlOutput(options: RemoteControlOutputOptions): 
     `  ${muted('Use XY Code on this machine from your phone or another computer.')}`,
     '',
     `  ${label('1.')} Scan the QR code, or open ${link(options.url)}`,
-    `  ${label('2.')} Log in with your Kimi account`,
+    `  ${label('2.')} Log in with your XY Code account`,
     `  ${label('3.')} Start chatting — sessions run on this machine`,
     '',
     `  ${status('✓')} ${muted(`Connected to ${new URL(options.url).host}, waiting for remote devices…`)}`,

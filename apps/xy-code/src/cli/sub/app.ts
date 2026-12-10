@@ -10,7 +10,7 @@ export function registerAppCommand(program: Command): void {
     .action((path?: string) => {
       const root = resolve(path ?? process.cwd());
       openUrl(`xy-code://open?root=${encodeURIComponent(root)}&new=1`, () => {
-        process.stderr.write('Could not open XY Code desktop. Run `kimi install-desktop` to install it.\n');
+        process.stderr.write('Could not open XY Code desktop. Run `xycode install-desktop` to install it.\n');
         process.exitCode = 1;
       });
     });

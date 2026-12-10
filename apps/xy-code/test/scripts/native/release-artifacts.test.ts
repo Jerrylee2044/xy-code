@@ -19,7 +19,7 @@ const manifestScript = resolve(appRoot, 'scripts/native/produce-manifest.mjs');
 const artifactsDir = resolve(appRoot, 'dist-native/artifacts');
 const onWindows = process.platform === 'win32';
 const target = onWindows ? 'win32-test-zip-artifact' : 'test-zip-artifact';
-const executableName = onWindows ? 'kimi.exe' : 'kimi';
+const executableName = onWindows ? 'xycode.exe' : 'xycode';
 const bareBinaryName = onWindows ? `xy-code-${target}.exe` : `xy-code-${target}`;
 const fakeBinary = resolve(appRoot, 'dist-native/bin', target, executableName);
 

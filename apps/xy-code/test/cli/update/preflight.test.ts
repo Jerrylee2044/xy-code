@@ -1468,10 +1468,10 @@ describe('runUpdatePreflight', () => {
       mockSpawnExit(0);
       const plan = switchPlan('latest', 'canary', CANARY);
       expect(installCommandFor('native', CANARY, 'darwin', 'canary')).toBe(
-        'XY_CODE_UPDATE_CHANNEL=canary kimi update --yes',
+        'XY_CODE_UPDATE_CHANNEL=canary xycode update --yes',
       );
       expect(installCommandFor('native', CANARY, 'win32', 'canary')).toBe(
-        "$env:XY_CODE_UPDATE_CHANNEL='canary'; kimi update --yes",
+        "$env:XY_CODE_UPDATE_CHANNEL='canary'; xycode update --yes",
       );
 
       await installUpdate('native', plan, 'darwin');

@@ -1,19 +1,19 @@
-# `kimi acp` Subcommand
+# `xycode acp` Subcommand
 
-`kimi acp` switches XY Code CLI to **ACP (Agent Client Protocol)** mode: it communicates with an ACP client (such as Zed, JetBrains AI Chat, etc.) via JSON-RPC over stdin/stdout, letting the IDE directly drive kimi's sessions, prompts, and tool calls.
+`xycode acp` switches XY Code CLI to **ACP (Agent Client Protocol)** mode: it communicates with an ACP client (such as Zed, JetBrains AI Chat, etc.) via JSON-RPC over stdin/stdout, letting the IDE directly drive kimi's sessions, prompts, and tool calls.
 
 ```sh
-kimi acp
+xycode acp
 ```
 
 Once started, the command prints no banner and immediately waits for the ACP client to send an `initialize` request on stdin. Logs are written to stderr (as well as the diagnostic log under `~/.xy-code/logs/`), so the ACP channel itself stays clean.
 
 The command exits when the client closes stdin. On `SIGINT`, `SIGTERM` or `SIGHUP` it closes its sessions and the MCP servers and commands it started, then exits with code `128` plus the signal number, for example `143` for `SIGTERM`, within 8 seconds. A second signal exits at once, still stopping those processes.
 
-When Kimi starts a turn on its own — to report a completed background task, to continue after a `Stop` hook blocks, or to run a scheduled task — `kimi acp` sends the reply and tool calls to the IDE through `session/update`, even after the previous `session/prompt` has ended. A new prompt sent while that turn is running receives `turn.agent_busy` and can be retried when the turn is complete.
+When Kimi starts a turn on its own — to report a completed background task, to continue after a `Stop` hook blocks, or to run a scheduled task — `xycode acp` sends the reply and tool calls to the IDE through `session/update`, even after the previous `session/prompt` has ended. A new prompt sent while that turn is running receives `turn.agent_busy` and can be retried when the turn is complete.
 
 ::: tip Who calls this?
-You typically do not need to run `kimi acp` manually — this command is the subprocess entry point for IDEs. For IDE-side configuration, see [Using in IDEs](../customization/ides.md).
+You typically do not need to run `xycode acp` manually — this command is the subprocess entry point for IDEs. For IDE-side configuration, see [Using in IDEs](../customization/ides.md).
 :::
 
 ## Capability matrix
@@ -102,4 +102,4 @@ When an ACP client provides `mcpServers` in `session/new` or `session/load`, the
 ## Next steps
 
 - [Using in IDEs](../customization/ides.md) — Zed / JetBrains configuration steps and troubleshooting
-- [`kimi` Command Reference](./kimi-command.md) — Complete subcommand list
+- [`xycode` Command Reference](./kimi-command.md) — Complete subcommand list

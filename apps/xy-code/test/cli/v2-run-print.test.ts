@@ -471,7 +471,7 @@ describe('runV2Print', () => {
       content: [{ type: 'text', text: 'say hello' }],
       attributes: { origin: { kind: 'user' } },
     });
-    expect(stderr.write).toHaveBeenNthCalledWith(1, 'kimi version 1.2.3-test\n');
+    expect(stderr.write).toHaveBeenNthCalledWith(1, 'xycode version 1.2.3-test\n');
     expect(stderr.text()).toContain('Warning: deprecated setting\n');
     expect(stderr.text()).toContain('Error: config could not be read\n');
     expect(stderr.text().match(/working/g)).toHaveLength(1);
@@ -879,7 +879,7 @@ describe('runV2Print', () => {
     await runV2Print(opts({ session: 'ses_1' }) as never, '1.2.3-test', { stdout, stderr });
 
     expect(stderr.text()).toContain(
-      'Session "ses_1" is in Plan mode, and its plan cannot be approved in print mode; review it with `kimi -r ses_1`.',
+      'Session "ses_1" is in Plan mode, and its plan cannot be approved in print mode; review it with `xycode -r ses_1`.',
     );
     const plan = agentServices.get(IAgentPlanService) as { cancel: ReturnType<typeof vi.fn> };
     expect(plan.cancel).not.toHaveBeenCalled();
@@ -1042,7 +1042,7 @@ describe('runV2Print', () => {
       await rm(otherDir, { recursive: true, force: true });
     }
 
-    expect(stderr.text()).toContain(`  cd "${otherDir}" && kimi -r ses_other`);
+    expect(stderr.text()).toContain(`  cd "${otherDir}" && xycode -r ses_other`);
     expect(sessions.resume).not.toHaveBeenCalled();
   });
 
@@ -1075,7 +1075,7 @@ describe('runV2Print', () => {
     }
 
     expect(stderr.text()).toContain(`  ${missing}`);
-    expect(stderr.text()).not.toContain('kimi -r');
+    expect(stderr.text()).not.toContain('xycode -r');
     expect(sessions.resume).not.toHaveBeenCalled();
   });
 

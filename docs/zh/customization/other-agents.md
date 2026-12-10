@@ -6,14 +6,14 @@ XY Code CLI 与桌面端内置了 **Kimi Agent Protocol (KAP)** 本地服务，�
 
 | 你想做什么                | 协议和使用方式                              | 特点                                                                                                                          |
 | -------------------- | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
-| 执行一次性任务，如 benchmark 测试，仅需结果的任务派发等             | `kimi -p`，详见 [print 模式](../reference/kimi-command.md#print-模式) | 执行一次性无交互任务，跑完即退出。                                                                                 |
-| 在其他客户端中集成 XY Code，如 IDE、自己开发的客户端等  | ACP 协议，命令为 `kimi acp`，详见 [XY Code ACP](../reference/kimi-acp.md) | 接入 Zed、JetBrains 等支持 ACP 的编辑器，与当前窗口绑定并由编辑器执行文件与终端操作。                                                                        |
+| 执行一次性任务，如 benchmark 测试，仅需结果的任务派发等             | `xycode -p`，详见 [print 模式](../reference/kimi-command.md#print-模式) | 执行一次性无交互任务，跑完即退出。                                                                                 |
+| 在其他客户端中集成 XY Code，如 IDE、自己开发的客户端等  | ACP 协议，命令为 `xycode acp`，详见 [XY Code ACP](../reference/kimi-acp.md) | 接入 Zed、JetBrains 等支持 ACP 的编辑器，与当前窗口绑定并由编辑器执行文件与终端操作。                                                                        |
 | 在其他 Agent 中协同开发或管理会话 | Kimi Agent 协议（本页教程）                  | 连接本机 XY Code 进行更复杂的会话交互，如双向交接任务、整理本机历史会话、进行 Agent-to-Agent 讨论等。|
 
 ## 前置准备
 
 - **版本要求**：XY Code CLI >= v2.7.0；XY Code Desktop >= v1.4.0；
-- **已完成登录或模型配置**：首次使用前请先完成登录（`kimi login`）或配置模型供应商，见[开始使用](../guides/getting-started.md)。
+- **已完成登录或模型配置**：首次使用前请先完成登录（`xycode login`）或配置模型供应商，见[开始使用](../guides/getting-started.md)。
 
 ## 使用场景
 
@@ -54,4 +54,4 @@ npx skills add https://code.kimi.com/xy-code/skills/use-xy-code.md -g
 ## 相关文档
 
 - [print 模式](../reference/kimi-command.md#print-模式) — 单次执行、结构化输出与退出码
-- [在 IDE 中使用](./ides.md) — 通过 `kimi acp` 接入 Zed 与 JetBrains IDE
+- [在 IDE 中使用](./ides.md) — 通过 `xycode acp` 接入 Zed 与 JetBrains IDE

@@ -228,7 +228,7 @@ describe('parsePrNumberInput and extractNpmTarballToDirectory', () => {
     [' #5970 ', 5970],
     ['PR #42', 42],
     ['https://github.com/Jerrylee2044/xy-code/pull/5970', 5970],
-    ['https://github.com/moonshotai/xy-code/pull/5970/files#diff-1', 5970],
+    ['https://github.com/Jerrylee2044/xy-code/pull/5970/files#diff-1', 5970],
     ['', null],
     ['0', null],
     ['-5', null],

@@ -6,10 +6,10 @@ XY Code CLI 支持通过 [Agent Client Protocol (ACP)](https://agentclientprotoc
 
 在配置 IDE 之前，请确保已安装 XY Code CLI 并完成登录配置。
 
-ACP server 以子命令 `kimi acp` 暴露，IDE 通过子进程方式启动它，并在标准输入/输出上跑 JSON-RPC。每次 IDE 创建会话时，CLI 会复用它的鉴权状态——不需要重复登录。
+ACP server 以子命令 `xycode acp` 暴露，IDE 通过子进程方式启动它，并在标准输入/输出上跑 JSON-RPC。每次 IDE 创建会话时，CLI 会复用它的鉴权状态——不需要重复登录。
 
 ::: tip 路径提示
-macOS 下从 IDE GUI 启动的子进程通常**不会**继承终端 shell 的 `PATH`，所以如果 `kimi` 不在 `/usr/local/bin` 这类系统目录里，IDE 配置中要使用绝对路径。终端里运行 `which kimi` 可以查到当前生效的路径。
+macOS 下从 IDE GUI 启动的子进程通常**不会**继承终端 shell 的 `PATH`，所以如果 `xycode` 不在 `/usr/local/bin` 这类系统目录里，IDE 配置中要使用绝对路径。终端里运行 `which kimi` 可以查到当前生效的路径。
 :::
 
 ## 在 Zed 中使用
@@ -23,7 +23,7 @@ macOS 下从 IDE GUI 启动的子进程通常**不会**继承终端 shell 的 `P
   "agent_servers": {
     "XY Code CLI": {
       "type": "custom",
-      "command": "kimi",
+      "command": "xycode",
       "args": ["acp"],
       "env": {}
     }
@@ -34,7 +34,7 @@ macOS 下从 IDE GUI 启动的子进程通常**不会**继承终端 shell 的 `P
 配置说明：
 
 - `type`：固定值 `"custom"`
-- `command`：XY Code CLI 的可执行路径。如果 `kimi` 不在 PATH 中，请使用完整路径（例如 `/Users/you/.local/bin/kimi`）。
+- `command`：XY Code CLI 的可执行路径。如果 `xycode` 不在 PATH 中，请使用完整路径（例如 `/Users/you/.local/bin/kimi`）。
 - `args`：启动参数。`acp` 子命令切换到 ACP 模式。
 - `env`：附加环境变量，通常留空即可。Zed 会自动注入一份默认环境。
 
@@ -86,11 +86,11 @@ Paseo 的通用 ACP 适配层不会帮你走登录流程，所以请先完成终
 
 ## 故障排查
 
-- **会话立刻被中断 / IDE 提示 "agent exited"**：通常是 `command` 路径不对或 kimi 没登录。先在终端跑一次 `kimi acp` 验证：如果阻塞等待标准输入则说明 CLI 本身没问题，问题在 IDE 配置；如果立刻报错则按报错提示处理（多数是没 `/login`）。
-- **IDE 显示 "auth required"**：表示 CLI 没有可用的鉴权令牌。退出 IDE，在终端执行 `kimi` 完成登录后再启动 IDE 即可。
-- **MCP 工具看不到**：参考 [`kimi acp`](../reference/kimi-acp.md) 中的能力表确认 IDE 配的 MCP 传输类型是否被支持。当前 XY Code CLI 的 ACP server 支持 `http`、`stdio` 与 `sse` 三种传输方式；`acp` 传输的 MCP server 会被静默丢弃并在日志中给出 warn。
+- **会话立刻被中断 / IDE 提示 "agent exited"**：通常是 `command` 路径不对或 kimi 没登录。先在终端跑一次 `xycode acp` 验证：如果阻塞等待标准输入则说明 CLI 本身没问题，问题在 IDE 配置；如果立刻报错则按报错提示处理（多数是没 `/login`）。
+- **IDE 显示 "auth required"**：表示 CLI 没有可用的鉴权令牌。退出 IDE，在终端执行 `xycode` 完成登录后再启动 IDE 即可。
+- **MCP 工具看不到**：参考 [`xycode acp`](../reference/kimi-acp.md) 中的能力表确认 IDE 配的 MCP 传输类型是否被支持。当前 XY Code CLI 的 ACP server 支持 `http`、`stdio` 与 `sse` 三种传输方式；`acp` 传输的 MCP server 会被静默丢弃并在日志中给出 warn。
 
 ## 下一步
 
-- [kimi acp 参考](../reference/kimi-acp.md) — ACP 能力矩阵和方法覆盖详情
+- [xycode acp 参考](../reference/kimi-acp.md) — ACP 能力矩阵和方法覆盖详情
 - [kimi 命令参考](../reference/kimi-command.md) — 完整子命令列表

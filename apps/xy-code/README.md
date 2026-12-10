@@ -29,7 +29,7 @@ irm https://code.kimi.com/xy-code/install.ps1 | iex
 Then run it with a new Terminal session:
 
 ```sh
-kimi --version
+xycode --version
 ```
 
 ### Alternative: npm
@@ -54,7 +54,7 @@ Open a project and start the interactive UI:
 
 ```sh
 cd your-project
-kimi
+xycode
 ```
 
 On first launch, run `/login` inside XY Code CLI and choose either XY Code OAuth or a Kimi Platform API key. After login, try a first task:

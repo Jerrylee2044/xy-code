@@ -354,7 +354,7 @@ export function writeExperimentalVersion(
     stdout.write(`${JSON.stringify(message)}\n`);
     return;
   }
-  stderr.write(`kimi version ${version}\n`);
+  stderr.write(`xycode version ${version}\n`);
 }
 
 export function writeResumeHint(
@@ -363,7 +363,7 @@ export function writeResumeHint(
   stdout: PromptOutput,
   stderr: PromptOutput,
 ): void {
-  const command = `kimi -r ${sessionId}`;
+  const command = `xycode -r ${sessionId}`;
   const content = `To resume this session: ${command}`;
   if (outputFormat === 'stream-json') {
     const message: PromptJsonResumeMetaMessage = {

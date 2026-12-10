@@ -50,7 +50,7 @@ export async function runHeadlessMigrate(
     write: deps?.write ?? defaultWrite,
   };
   const log = (msg: string): void => {
-    resolved.write(`[kimi-migrate ${timestamp()}] ${msg}`);
+    resolved.write(`[xycode-migrate ${timestamp()}] ${msg}`);
   };
 
   const source = resolveLegacySourceHome(resolved.env, resolved.userHome, resolved.cwd);

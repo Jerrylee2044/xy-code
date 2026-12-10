@@ -115,7 +115,7 @@ describe('FileTokenStorage', () => {
     await storage.save('xy-code', sampleToken());
     await storage.save('other-provider', sampleToken());
     const names = await storage.list();
-    expect(names.toSorted()).toEqual(['xy-code', 'other-provider']);
+    expect(names.toSorted()).toEqual(['other-provider', 'xy-code']);
   });
 
   it('list() ignores non-JSON files in the credentials dir', async () => {

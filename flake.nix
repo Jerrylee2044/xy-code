@@ -231,21 +231,21 @@
               runHook preInstall
 
               install -Dm755 \
-                "apps/xy-code/dist-native/bin/${nativeTarget}/kimi" \
-                "$out/bin/kimi"
+                "apps/xy-code/dist-native/bin/${nativeTarget}/xycode" \
+                "$out/bin/xycode"
 
               runHook postInstall
             '';
 
             postInstall = ''
-              wrapProgram $out/bin/kimi --prefix PATH : ${lib.makeBinPath [ pkgs.ripgrep pkgs.fd ]}
+              wrapProgram $out/bin/xycode --prefix PATH : ${lib.makeBinPath [ pkgs.ripgrep pkgs.fd ]}
             '';
 
             meta = {
               description = "XY Code CLI";
               homepage = "https://github.com/Jerrylee2044/xy-code";
               license = lib.licenses.mit;
-              mainProgram = "kimi";
+              mainProgram = "xycode";
               platforms = systems;
             };
           });
@@ -259,7 +259,7 @@
       apps = forAllSystems (pkgs: {
         xy-code = {
           type = "app";
-          program = "${self.packages.${pkgs.system}.xy-code}/bin/kimi";
+          program = "${self.packages.${pkgs.system}.xy-code}/bin/xycode";
         };
         default = self.apps.${pkgs.system}.xy-code;
       });

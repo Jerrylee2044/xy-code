@@ -30,7 +30,7 @@ irm https://code.kimi.com/xy-code/install.ps1 | iex
 Then, run it with a new shell session:
 
 ```sh
-kimi --version
+xycode --version
 ```
 
 For npm install, upgrade, uninstall, see [Getting Started](https://jerrylee2044.github.io/xy-code/en/guides/getting-started).
@@ -41,7 +41,7 @@ Open a project and start the interactive UI:
 
 ```sh
 cd your-project
-kimi
+xycode
 ```
 
 On first launch, run `/login` inside XY Code CLI and choose either XY Code OAuth or a Moonshot AI Open Platform API key. After login, try your first task:
@@ -60,11 +60,11 @@ Take a look at this project and explain its main directories.
 - **Rich plugin ecosystem.** Install skills, MCP servers, and data sources from the marketplace or any GitHub repo, with each install's trust level surfaced up front.
 - **Subagents for focused, parallel work.** Dispatch built-in `coder`, `explore`, and `plan` subagents in isolated contexts while keeping the main conversation clean.
 - **Lifecycle hooks.** Run local commands at key points to gate risky tool calls, audit decisions, trigger desktop notifications, or connect to your own automation.
-- **Editor & IDE integration (ACP).** Drive a XY Code CLI session straight from Zed, JetBrains, or any [Agent Client Protocol](https://agentclientprotocol.com/) client with `kimi acp`.
+- **Editor & IDE integration (ACP).** Drive a XY Code CLI session straight from Zed, JetBrains, or any [Agent Client Protocol](https://agentclientprotocol.com/) client with `xycode acp`.
 
 ## Use it in your editor (ACP)
 
-XY Code CLI speaks the [Agent Client Protocol](https://agentclientprotocol.com/), so ACP-compatible editors and IDEs (Zed, JetBrains, …) can drive a session over stdio. Log in once, then point your editor at the `kimi acp` subcommand — no extra login needed.
+XY Code CLI speaks the [Agent Client Protocol](https://agentclientprotocol.com/), so ACP-compatible editors and IDEs (Zed, JetBrains, …) can drive a session over stdio. Log in once, then point your editor at the `xycode acp` subcommand — no extra login needed.
 
 For Zed, add this to `~/.config/zed/settings.json`:
 
@@ -73,7 +73,7 @@ For Zed, add this to `~/.config/zed/settings.json`:
   "agent_servers": {
     "XY Code CLI": {
       "type": "custom",
-      "command": "kimi",
+      "command": "xycode",
       "args": ["acp"],
       "env": {}
     }
@@ -81,7 +81,7 @@ For Zed, add this to `~/.config/zed/settings.json`:
 }
 ```
 
-Then open a new conversation in Zed's Agent panel. See [Using in IDEs](https://jerrylee2044.github.io/xy-code/en/customization/ides) for JetBrains setup and troubleshooting, and the [`kimi acp` reference](https://jerrylee2044.github.io/xy-code/en/reference/kimi-acp) for the full capability matrix.
+Then open a new conversation in Zed's Agent panel. See [Using in IDEs](https://jerrylee2044.github.io/xy-code/en/customization/ides) for JetBrains setup and troubleshooting, and the [`xycode acp` reference](https://jerrylee2044.github.io/xy-code/en/reference/kimi-acp) for the full capability matrix.
 
 ## Docs
 

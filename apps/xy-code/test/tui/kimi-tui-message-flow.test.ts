@@ -3399,7 +3399,7 @@ command = "vim"
       'k2',
     );
     const transcript = stripSgr(renderTranscript(driver));
-    expect(transcript).toContain("Thanks for taking the time to write this. It'll help us make Kimi better");
+    expect(transcript).toContain("Thanks for taking the time to write this. It'll help us make XY Code better");
     expect(transcript).toContain('Feedback ID: 3');
     expect(transcript).toContain('attachment upload failed');
   });
@@ -15109,8 +15109,8 @@ capabilities = ["image_in", "video_in"]
 
   it('forks the active session and stays in the source session', async () => {
     const resumeCommand = process.platform === 'win32'
-      ? 'pushd "/tmp/proj-a" && kimi --resume "ses-fork"'
-      : "cd '/tmp/proj-a' && kimi --resume 'ses-fork'";
+      ? 'pushd "/tmp/proj-a" && xycode --resume "ses-fork"'
+      : "cd '/tmp/proj-a' && xycode --resume 'ses-fork'";
     const originalTitle = process.title;
     const source = makeSession({
       id: 'ses-source',
@@ -15154,8 +15154,8 @@ capabilities = ["image_in", "video_in"]
 
   it('still prints the fork resume command when the clipboard copy fails', async () => {
     const resumeCommand = process.platform === 'win32'
-      ? 'pushd "/tmp/proj-a" && kimi --resume "ses-fork"'
-      : "cd '/tmp/proj-a' && kimi --resume 'ses-fork'";
+      ? 'pushd "/tmp/proj-a" && xycode --resume "ses-fork"'
+      : "cd '/tmp/proj-a' && xycode --resume 'ses-fork'";
     vi.mocked(copyTextToClipboard).mockRejectedValueOnce(new Error('no clipboard'));
     const source = makeSession({ id: 'ses-source' });
     const forked = makeSession({ id: 'ses-fork' });
@@ -15209,7 +15209,7 @@ capabilities = ["image_in", "video_in"]
 
       await vi.waitFor(() => {
         expect(copyTextToClipboard).toHaveBeenCalledWith(
-          'pushd "D:\\proj" && kimi --resume "ses-fork"',
+          'pushd "D:\\proj" && xycode --resume "ses-fork"',
         );
       });
       expect(driver.getCurrentSessionId()).toBe('ses-source');

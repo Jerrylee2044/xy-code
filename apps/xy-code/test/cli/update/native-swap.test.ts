@@ -17,7 +17,7 @@ import { getNativeStagedStateFile, getNativeStagingDir } from '#/utils/paths';
 import type { UpdateChannel } from '#/cli/update/types';
 
 function stagedExeFileName(version: string): string {
-  return `kimi-${version}`;
+  return `xycode-${version}`;
 }
 
 const fsMocks = vi.hoisted(() => ({
@@ -182,7 +182,7 @@ describe('maybeRelaunchWithStagedNativeUpdate', () => {
   beforeEach(async () => {
     workDir = await mkdtemp(join(tmpdir(), 'kimi-swap-test-'));
     homeDir = join(workDir, 'home');
-    exePath = join(workDir, 'bin', 'kimi');
+    exePath = join(workDir, 'bin', 'xycode');
     await mkdir(join(workDir, 'bin'), { recursive: true });
     await writeFile(exePath, 'old-binary');
     vi.stubEnv('XY_CODE_HOME', homeDir);
@@ -524,7 +524,7 @@ describe('maybeRelaunchWithStagedNativeUpdate', () => {
     const newExe = await readFile(exePath);
     expect(newExe.equals(Buffer.alloc(STAGED_EXE_SIZE, 1))).toBe(true);
     const names = await readdir(join(workDir, 'bin'));
-    expect(names.toSorted()).toEqual(['kimi', 'kimi.bak']);
+    expect(names.toSorted()).toEqual(['xycode', 'xycode.bak']);
     expect((await stat(`${exePath}.bak`)).isDirectory()).toBe(true);
   });
 

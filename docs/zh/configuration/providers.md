@@ -8,7 +8,7 @@ XY Code CLI 支持同时接入多家模型供应商服务，模型在供应商�
 
 | 类型 | 协议 | 典型用途 |
 | --- | --- | --- |
-| [`kimi`](#kimi) | OpenAI 兼容 | XY Code 托管服务、Kimi Platform API 密钥 |
+| [`xycode`](#kimi) | OpenAI 兼容 | XY Code 托管服务、Kimi Platform API 密钥 |
 | [`anthropic`](#anthropic) | Anthropic Messages | Claude 系列模型 |
 | [`openai`](#openai) | OpenAI Chat Completions | OpenAI 及兼容服务、DeepSeek、Qwen 等 |
 | [`openai_responses`](#openai_responses) | OpenAI Responses API | OpenAI 较新的 Responses 接口 |
@@ -68,9 +68,9 @@ XY Code CLI 支持同时接入多家模型供应商服务，模型在供应商�
 通过 `/login` 登录的 XY Code OAuth 托管账号不会在 `/provider` 里显示，请用 `/login` 和 `/logout` 管理。
 :::
 
-非交互环境下也可以用 shell 命令完成同样操作：[`kimi provider`](../reference/kimi-command.md#kimi-provider)。
+非交互环境下也可以用 shell 命令完成同样操作：[`xycode provider`](../reference/kimi-command.md#xycode-provider)。
 
-## `kimi`
+## `xycode`
 
 用于对接 Moonshot AI 的 OpenAI 兼容接口，包括 XY Code 托管服务和 Kimi Platform API 密钥。
 

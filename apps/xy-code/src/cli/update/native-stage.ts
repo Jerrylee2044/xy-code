@@ -59,7 +59,7 @@ let stageTempCounter = 0;
 function uniqueStagedExeFileName(version: string, platform: NodeJS.Platform): string {
   const infix = `.${process.pid}.${Date.now()}.${stageTempCounter}`;
   stageTempCounter += 1;
-  return platform === 'win32' ? `kimi-${version}${infix}.exe` : `kimi-${version}${infix}`;
+  return platform === 'win32' ? `xycode-${version}${infix}.exe` : `xycode-${version}${infix}`;
 }
 
 export function stagedExePath(exePath: string, staged: StagedNativeUpdate): string {
@@ -139,8 +139,8 @@ export async function hashFileSha256(filePath: string): Promise<string | null> {
 }
 
 function isUpdaterOwnedStagingFile(entry: string): boolean {
-  if (!entry.startsWith('kimi-')) return false;
-  let name = entry.slice('kimi-'.length);
+  if (!entry.startsWith('xycode-')) return false;
+  let name = entry.slice('xycode-'.length);
   if (name.endsWith('.part')) name = name.slice(0, -'.part'.length);
   if (name.endsWith('.zst')) name = name.slice(0, -'.zst'.length);
   if (name.endsWith('.exe')) name = name.slice(0, -'.exe'.length);

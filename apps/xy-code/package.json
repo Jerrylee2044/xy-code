@@ -23,7 +23,7 @@
     "tui"
   ],
   "bin": {
-    "kimi": "dist/main.mjs"
+    "xycode": "dist/main.mjs"
   },
   "files": [
     "dist",

@@ -102,7 +102,7 @@ update_channel = "stable"
 - **优先级最高**：受管层设置后覆盖用户 `config.toml` 和 CLI 的 `XY_CODE_UPDATE_CHANNEL` 环境变量（该环境变量只接受 `"latest"` 和 `"canary"`）。
 - **不自动降级**：进入 `"stable"` 渠道后，如果本机当前版本高于或等于稳定渠道指针版本，客户端会原地等待，等稳定渠道推出更高版本后再升级，不会自动降级。
 - **指针尚未发布**：如果 `"stable"` 渠道指针尚未发布（HTTP 404），客户端按暂无可用更新处理，不报错，也不回退到 `"latest"`。
-- **生效范围**：CLI（启动更新检查、后台安装、`kimi upgrade`）和 Desktop（打包最新版更新检查与强制升级弹窗）都通过标准配置接口读取合并后的最终值；Desktop 的 Canary 和 Preview 构建仍按各自构建版本行为处理。
+- **生效范围**：CLI（启动更新检查、后台安装、`xycode upgrade`）和 Desktop（打包最新版更新检查与强制升级弹窗）都通过标准配置接口读取合并后的最终值；Desktop 的 Canary 和 Preview 构建仍按各自构建版本行为处理。
 - **强制升级**：云端 `client_upgrade_policy` 可通过 `channels.stable.cli_min_version` / `channels.stable.desktop_min_version` 单独配置稳定渠道的最低版本；未配置时不回退到全局最低版本，即不触发强制升级。
 
 ### 受管 hooks（`[[hooks]]`）
@@ -156,7 +156,7 @@ hook 的完整输入输出协议、退出码 `2` 阻断语义见 [Hooks](../cust
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `allowed_providers` | `array<string>` | 允许的供应商白名单，同时匹配供应商**名称**（如 `managed:xy-code`）和供应商**类型**（如 `kimi`）；命中其一即通过 |
+| `allowed_providers` | `array<string>` | 允许的供应商白名单，同时匹配供应商**名称**（如 `managed:xy-code`）和供应商**类型**（如 `xycode`）；命中其一即通过 |
 | `allowed_models` | `array<string>` | 允许的模型白名单，同时匹配模型**别名**（如 `xy-code/k3`）和模型 **ID**（如 `k3`）；命中其一即通过 |
 | `denied_models` | `array<string>` | 拒绝的模型黑名单，匹配别名或模型 ID；优先于 `allowed_models` |
 

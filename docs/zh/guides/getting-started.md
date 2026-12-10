@@ -34,7 +34,7 @@ irm https://code.kimi.com/xy-code/install.ps1 | iex
 
 :::
 
-脚本会自动下载最新版本、校验 checksum，并把 `kimi` 可执行文件放到你的 `PATH` 中。
+脚本会自动下载最新版本、校验 checksum，并把 `xycode` 可执行文件放到你的 `PATH` 中。
 
 ### npm 安装
 
@@ -58,23 +58,23 @@ pnpm add -g @moonshot-ai/xy-code
 
 ## 第一次启动
 
-进入项目目录后直接运行 `kimi` 启动交互界面：
+进入项目目录后直接运行 `xycode` 启动交互界面：
 
 ```sh
 cd your-project
-kimi
+xycode
 ```
 
 只想执行一条指令而不进入交互界面时，使用 `-p`：
 
 ```sh
-kimi -p "帮我看一下这个项目的目录结构"
+xycode -p "帮我看一下这个项目的目录结构"
 ```
 
 继续上一次会话加 `-c`：
 
 ```sh
-kimi -c
+xycode -c
 ```
 
 首次启动时需要配置 API 来源。在交互界面中输入 `/login` 进入登录流程：
@@ -151,16 +151,16 @@ XY Code CLI 的本地数据默认保存在 `~/.xy-code/` 下，包含配置文�
 安装完成后，验证可执行文件是否就绪：
 
 ```sh
-kimi --version
+xycode --version
 ```
 
-**升级**：运行 `kimi upgrade`，CLI 会检查最新版本并展示更新选项。选择 `Install update now` 后根据当前安装来源执行升级；也可以直接用包管理器：
+**升级**：运行 `xycode upgrade`，CLI 会检查最新版本并展示更新选项。选择 `Install update now` 后根据当前安装来源执行升级；也可以直接用包管理器：
 
 ```sh
 npm install -g @moonshot-ai/xy-code@latest
 ```
 
-**卸载**：脚本安装的用户删除 `kimi` 可执行文件即可；npm 安装的用户：
+**卸载**：脚本安装的用户删除 `xycode` 可执行文件即可；npm 安装的用户：
 
 ```sh
 npm uninstall -g @moonshot-ai/xy-code

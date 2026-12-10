@@ -1,6 +1,6 @@
 # 在网页中使用
 
-XY Code Web 是 XY Code CLI 内置的浏览器图形界面：在终端运行 `kimi web`，就能在浏览器里新建会话、对话、处理审批、查看文件改动——界面更易读，会话和数据仍全部保存在你的本机。
+XY Code Web 是 XY Code CLI 内置的浏览器图形界面：在终端运行 `xycode web`，就能在浏览器里新建会话、对话、处理审批、查看文件改动——界面更易读，会话和数据仍全部保存在你的本机。
 
 ![XY Code Web 界面](../../media/kimi-web-ui.jpg)
 
@@ -9,11 +9,11 @@ XY Code Web 是 XY Code CLI 内置的浏览器图形界面：在终端运行 `ki
 <div class="step">
 <span class="step-num">1</span> <strong>安装并登录 XY Code CLI</strong>
 
-`kimi web` 是 CLI 的内置命令，未安装 CLI 时不可用。安装与登录见 [开始使用](./getting-started.md)。
+`xycode web` 是 CLI 的内置命令，未安装 CLI 时不可用。安装与登录见 [开始使用](./getting-started.md)。
 </div>
 
 <div class="step">
-<span class="step-num">2</span> <strong>在终端运行 <code>kimi web</code></strong>
+<span class="step-num">2</span> <strong>在终端运行 <code>xycode web</code></strong>
 
 如果你已经在 CLI 里，也可以输入 `/web`，把当前会话交接到浏览器。
 </div>
@@ -82,14 +82,14 @@ Web 支持的斜杠命令见上文 [常用斜杠命令](#常用斜杠命令)，�
 ## 安全注意
 
 - **建议设置并列凭证**：绑定局域网地址后，额外设置 `XY_CODE_PASSWORD` 环境变量，服务端会对鉴权失败自动限流。
-- **不要彻底关闭鉴权**：`--dangerous-bypass-auth` 会关闭所有鉴权，任何能访问该端口的人都能控制你的会话、文件系统和 shell。仅在可信网络或自有鉴权代理之后使用，详见 [kimi 命令参考](../reference/kimi-command.md#kimi-web)。
+- **不要彻底关闭鉴权**：`--dangerous-bypass-auth` 会关闭所有鉴权，任何能访问该端口的人都能控制你的会话、文件系统和 shell。仅在可信网络或自有鉴权代理之后使用，详见 [kimi 命令参考](../reference/kimi-command.md#xycode-web)。
 
 
 ## 常见问题
 
 ### 端口被占用了怎么办
 
-不用处理。`kimi web` 会自动用下一个端口重试（58628、58629……），以启动横幅里实际打印的地址为准。
+不用处理。`xycode web` 会自动用下一个端口重试（58628、58629……），以启动横幅里实际打印的地址为准。
 
 ### 浏览器打不开地址
 
@@ -97,7 +97,7 @@ Web 支持的斜杠命令见上文 [常用斜杠命令](#常用斜杠命令)，�
 
 ### token 失效了怎么恢复
 
-运行 `kimi web rotate-token` 生成新 token，然后用启动横幅里的新地址重新打开。所有运行中的实例会自动换用新 token，无需重启。
+运行 `xycode web rotate-token` 生成新 token，然后用启动横幅里的新地址重新打开。所有运行中的实例会自动换用新 token，无需重启。
 
 ### 同一 WiFi 下其他设备访问不到
 
@@ -107,5 +107,5 @@ Web 支持的斜杠命令见上文 [常用斜杠命令](#常用斜杠命令)，�
 
 - [print 模式](../reference/kimi-command.md#print-模式) — 单次执行、结构化输出与退出码
 - [与其他 Agent 协作](../customization/other-agents.md) — 从 Claude Code、Codex、Cursor 等 Agent 驱动与交接会话
-- [kimi 命令](../reference/kimi-command.md#kimi-web) — `kimi web` 的全部命令行选项
+- [kimi 命令](../reference/kimi-command.md#xycode-web) — `xycode web` 的全部命令行选项
 - [远程控制](./remote-control.md) — 从公网任意设备远程查看和接管本机会话

@@ -154,8 +154,8 @@ describe('stageNativeUpdate', () => {
   let exePath: string;
 
   beforeEach(async () => {
-    workDir = await mkdtemp(join(tmpdir(), 'kimi-stage-test-'));
-    exePath = join(workDir, 'bin', 'kimi');
+    workDir = await mkdtemp(join(tmpdir(), 'xycode-stage-test-'));
+    exePath = join(workDir, 'bin', 'xycode');
     fsMocks.calls.length = 0;
     fsMocks.shortWriteBudget = 0;
   });
@@ -182,7 +182,7 @@ describe('stageNativeUpdate', () => {
       sha256: sha256Hex(PAYLOAD),
       exeSize: PAYLOAD.length,
     });
-    expect(result.staged.exeFileName).toMatch(/^kimi-0\.7\.0\.\d+\.\d+\.\d+$/);
+    expect(result.staged.exeFileName).toMatch(/^xycode-0\.7\.0\.\d+\.\d+\.\d+$/);
 
     const stagedOnDisk = await readStagedNativeUpdate(exePath);
     expect(stagedOnDisk).toEqual(result.staged);
@@ -742,15 +742,15 @@ describe('stageNativeUpdate', () => {
     const stagingDir = getNativeStagingDir(exePath);
     const { mkdir } = await import('node:fs/promises');
     await mkdir(stagingDir, { recursive: true });
-    await agedOrphan(join(stagingDir, 'kimi-9.9.9'), Buffer.from('orphan-exe'));
-    await agedOrphan(join(stagingDir, 'kimi-9.9.9.part'), Buffer.from('partial'));
-    const claimExe = 'kimi-8.8.8';
+    await agedOrphan(join(stagingDir, 'xycode-9.9.9'), Buffer.from('orphan-exe'));
+    await agedOrphan(join(stagingDir, 'xycode-9.9.9.part'), Buffer.from('partial'));
+    const claimExe = 'xycode-8.8.8';
     await writeFile(join(stagingDir, claimExe), Buffer.from('swap-in-progress'));
     await writeFile(
       join(stagingDir, 'staged.json.swap-1234'),
       JSON.stringify({ exeFileName: claimExe }),
     );
-    const youngExe = 'kimi-7.7.7';
+    const youngExe = 'xycode-7.7.7';
     await writeFile(join(stagingDir, youngExe), Buffer.from('just-published'));
 
     const result = await stageNativeUpdate({
@@ -762,8 +762,8 @@ describe('stageNativeUpdate', () => {
     });
     expect(result.status).toBe('staged');
 
-    await expect(stat(join(stagingDir, 'kimi-9.9.9'))).rejects.toThrow();
-    await expect(stat(join(stagingDir, 'kimi-9.9.9.part'))).rejects.toThrow();
+    await expect(stat(join(stagingDir, 'xycode-9.9.9'))).rejects.toThrow();
+    await expect(stat(join(stagingDir, 'xycode-9.9.9.part'))).rejects.toThrow();
     await expect(stat(join(stagingDir, 'staged.json.swap-1234'))).resolves.toBeDefined();
     await expect(stat(join(stagingDir, claimExe))).resolves.toBeDefined();
     await expect(stat(join(stagingDir, youngExe))).resolves.toBeDefined();
@@ -789,7 +789,7 @@ describe('stageNativeUpdate', () => {
     await mkdir(join(stagingDir, 'some-other-tool'), { recursive: true });
     await writeFile(join(stagingDir, 'user-notes.txt'), 'not ours', 'utf-8');
     await writeFile(join(stagingDir, 'some-other-tool', 'cache.bin'), 'not ours either');
-    await agedOrphan(join(stagingDir, 'kimi-9.9.9'), Buffer.from('orphan-exe'));
+    await agedOrphan(join(stagingDir, 'xycode-9.9.9'), Buffer.from('orphan-exe'));
 
     const result = await stageNativeUpdate({
       version: VERSION,
@@ -800,7 +800,7 @@ describe('stageNativeUpdate', () => {
     });
     expect(result.status).toBe('staged');
 
-    await expect(stat(join(stagingDir, 'kimi-9.9.9'))).rejects.toThrow();
+    await expect(stat(join(stagingDir, 'xycode-9.9.9'))).rejects.toThrow();
     await expect(stat(join(stagingDir, 'user-notes.txt'))).resolves.toBeDefined();
     await expect(stat(join(stagingDir, 'some-other-tool', 'cache.bin'))).resolves.toBeDefined();
   });
@@ -809,10 +809,10 @@ describe('stageNativeUpdate', () => {
     const stagingDir = getNativeStagingDir(exePath);
     const { mkdir } = await import('node:fs/promises');
     await mkdir(stagingDir, { recursive: true });
-    await agedOrphan(join(stagingDir, 'kimi-1.2.3-rc.1'), Buffer.from('orphan'));
-    await agedOrphan(join(stagingDir, 'kimi-1.2.3+build.5.exe'), Buffer.from('orphan'));
-    await agedOrphan(join(stagingDir, 'kimi-1.2.3-rc.1.123.0.part'), Buffer.from('partial'));
-    await agedOrphan(join(stagingDir, 'kimi-4.5.6.1234.1700000000000.0'), Buffer.from('orphan'));
+    await agedOrphan(join(stagingDir, 'xycode-1.2.3-rc.1'), Buffer.from('orphan'));
+    await agedOrphan(join(stagingDir, 'xycode-1.2.3+build.5.exe'), Buffer.from('orphan'));
+    await agedOrphan(join(stagingDir, 'xycode-1.2.3-rc.1.123.0.part'), Buffer.from('partial'));
+    await agedOrphan(join(stagingDir, 'xycode-4.5.6.1234.1700000000000.0'), Buffer.from('orphan'));
 
     const result = await stageNativeUpdate({
       version: VERSION,
@@ -823,15 +823,15 @@ describe('stageNativeUpdate', () => {
     });
     expect(result.status).toBe('staged');
 
-    await expect(stat(join(stagingDir, 'kimi-1.2.3-rc.1'))).rejects.toThrow();
-    await expect(stat(join(stagingDir, 'kimi-1.2.3+build.5.exe'))).rejects.toThrow();
-    await expect(stat(join(stagingDir, 'kimi-1.2.3-rc.1.123.0.part'))).rejects.toThrow();
-    await expect(stat(join(stagingDir, 'kimi-4.5.6.1234.1700000000000.0'))).rejects.toThrow();
+    await expect(stat(join(stagingDir, 'xycode-1.2.3-rc.1'))).rejects.toThrow();
+    await expect(stat(join(stagingDir, 'xycode-1.2.3+build.5.exe'))).rejects.toThrow();
+    await expect(stat(join(stagingDir, 'xycode-1.2.3-rc.1.123.0.part'))).rejects.toThrow();
+    await expect(stat(join(stagingDir, 'xycode-4.5.6.1234.1700000000000.0'))).rejects.toThrow();
   });
 
   it("preserves another worker's staged result when this attempt fails", async () => {
     const stagingDir = getNativeStagingDir(exePath);
-    const exeFileName = `kimi-${VERSION}`;
+    const exeFileName = `xycode-${VERSION}`;
     const otherPayload = Buffer.from('other-worker-payload');
     const fetchImpl = vi.fn(async (input: string | URL) => {
       const url = String(input);
@@ -877,7 +877,7 @@ describe('stageNativeUpdate', () => {
 
   it('preserves the staged exe a live swap claim references when this attempt fails', async () => {
     const stagingDir = getNativeStagingDir(exePath);
-    const exeFileName = `kimi-${VERSION}`;
+    const exeFileName = `xycode-${VERSION}`;
     const fetchImpl = vi.fn(async (input: string | URL) => {
       const url = String(input);
       if (url === nativeManifestUrl(VERSION)) {
@@ -916,8 +916,8 @@ describe('promoteStagedUpdateToManual', () => {
   let exePath: string;
 
   beforeEach(async () => {
-    workDir = await mkdtemp(join(tmpdir(), 'kimi-promote-test-'));
-    exePath = join(workDir, 'bin', 'kimi');
+    workDir = await mkdtemp(join(tmpdir(), 'xycode-promote-test-'));
+    exePath = join(workDir, 'bin', 'xycode');
   });
 
   afterEach(async () => {
@@ -970,8 +970,8 @@ describe('readStagedNativeUpdate', () => {
   let exePath: string;
 
   beforeEach(async () => {
-    workDir = await mkdtemp(join(tmpdir(), 'kimi-staged-read-test-'));
-    exePath = join(workDir, 'bin', 'kimi');
+    workDir = await mkdtemp(join(tmpdir(), 'xycode-staged-read-test-'));
+    exePath = join(workDir, 'bin', 'xycode');
   });
 
   afterEach(async () => {
