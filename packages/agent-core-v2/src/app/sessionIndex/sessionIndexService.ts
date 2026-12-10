@@ -1,0 +1,1028 @@
+import { setTimeout as delay } from 'node:timers/promises';
+
+import { DisposableStore, MutableDisposable, type IDisposable } from '#/_base/di/lifecycle';
+import { ref, type LiveRef } from '#/_base/di/instantiation';
+import { IProjectService } from '#/app/project/project';
+import { IProjectPersistence } from '#/app/project/projectPersistence';
+import { LifecycleScope } from '#/app/scopes';
+import { ScopeActivation, registerScopedService } from '#/_base/di/scope';
+import { ILogService } from '#/_base/log/log';
+import { IntervalTimer } from '#/_base/utils/timer';
+import { IBootstrapService } from '#/app/bootstrap/bootstrap';
+import { IConfigService } from '#/app/config/config';
+import { ITelemetryService } from '#/app/telemetry/telemetry';
+import type { SessionIndexDegradedEvent } from '#/app/telemetry/events';
+import {
+  SESSION_INDEX_KEY,
+  SESSION_INDEX_SCOPE,
+  readSessionIndexEntries,
+} from '#/app/project/projectAlias';
+import { isVisibleToClient } from '#/app/clientKind/clientKind';
+import { isError2 } from '#/errors';
+import { databaseBaseEnabled } from '#/persistence/configSection';
+import { IAtomicDocumentStore } from '#/persistence/interface/atomicDocumentStore';
+import { ISessionLockService } from '#/persistence/interface/sessionLock';
+import { SessionErrors } from '#/session/errors';
+import { normalizeSessionDirs } from '#/session/workspaceContext/workspaceRoots';
+import {
+  IQueryStore,
+  QueryStoreVersionMismatchError,
+  type Checkpoint,
+  type Page,
+  type QueryFilter,
+} from '#/persistence/interface/queryStore';
+import { IFileSystemStorageService } from '#/persistence/interface/storage';
+
+import {
+  CHILD_SESSION_KIND,
+  CHILD_SESSION_KIND_KEY,
+  ISessionIndex,
+  ISessionIndexMirror,
+  PARENT_SESSION_ID_KEY,
+  type SessionCountQuery,
+  type SessionIndexStatus,
+  type SessionIndexState,
+  type SessionListQuery,
+  type SessionSummary,
+} from './sessionIndex';
+import { markSessionDirty, listDirtyMarks } from './sessionIndexDirtyJournal';
+import {
+  SESSION_COLLECTION,
+  SESSION_INDEX_MANIFEST,
+  SESSION_INDEX_PROJECTION_LOCK_ID,
+  SESSION_INDEX_SCHEMA_VERSION,
+} from './sessionIndexModel';
+import {
+  SessionIndexProjector,
+  type AuthoritativeScan,
+} from './sessionIndexProjector';
+import {
+  listProjectIds,
+  readSessionSummary,
+  SessionScanCache,
+  summaryMatchesChildOf,
+} from './sessionIndexSource';
+
+const RECONCILE_INTERVAL_MS = 60_000;
+const DEGRADED_RETRY_MS = 30_000;
+const SCHEMA_MISMATCH_REASON = 'schema mismatch';
+const PROJECTION_LOCK_MAX_WAIT_MS = 300_000;
+const PROJECTION_LOCK_BACKOFF_MS = [50, 100, 200, 400, 500] as const;
+const UNBOUNDED = Number.MAX_SAFE_INTEGER;
+
+interface CursorPosition {
+  readonly u: number;
+  readonly id: string;
+  readonly before: boolean;
+}
+
+function canonicalOrder(a: SessionSummary, b: SessionSummary): number {
+  if (a.updatedAt !== b.updatedAt) return b.updatedAt - a.updatedAt;
+  return a.id < b.id ? 1 : a.id > b.id ? -1 : 0;
+}
+
+function matchesCursor(summary: SessionSummary, position: CursorPosition): boolean {
+  if (position.before) {
+    return (
+      summary.updatedAt < position.u ||
+      (summary.updatedAt === position.u && summary.id < position.id)
+    );
+  }
+  return (
+    summary.updatedAt > position.u ||
+    (summary.updatedAt === position.u && summary.id > position.id)
+  );
+}
+
+function singleSummaryPage(
+  summary: SessionSummary | undefined,
+  query: SessionListQuery,
+): Page<SessionSummary> {
+  const items =
+    summary !== undefined && (!summary.archived || query.includeArchived === true)
+      ? [summary]
+      : [];
+  return { items: query.limit !== undefined ? items.slice(0, query.limit) : items };
+}
+
+function isSessionSummaryShape(value: unknown): value is SessionSummary {
+  if (value === null || typeof value !== 'object') return false;
+  const summary = value as Record<string, unknown>;
+  return (
+    typeof summary['id'] === 'string' &&
+    typeof summary['workspaceId'] === 'string' &&
+    typeof summary['createdAt'] === 'number' &&
+    typeof summary['updatedAt'] === 'number' &&
+    typeof summary['archived'] === 'boolean'
+  );
+}
+
+class SessionTopK {
+  private readonly heap: SessionSummary[] = [];
+
+  constructor(private readonly capacity: number) {}
+
+  offer(summary: SessionSummary): void {
+    if (this.capacity <= 0) return;
+    if (this.heap.length < this.capacity) {
+      this.heap.push(summary);
+      this.bubbleUp(this.heap.length - 1);
+      return;
+    }
+    if (canonicalOrder(summary, this.heap[0]!) >= 0) return;
+    this.heap[0] = summary;
+    this.bubbleDown(0);
+  }
+
+  sorted(): SessionSummary[] {
+    return this.heap.toSorted(canonicalOrder);
+  }
+
+  private worse(a: SessionSummary, b: SessionSummary): boolean {
+    return canonicalOrder(a, b) > 0;
+  }
+
+  private bubbleUp(start: number): void {
+    let index = start;
+    while (index > 0) {
+      const parent = (index - 1) >> 1;
+      if (!this.worse(this.heap[index]!, this.heap[parent]!)) break;
+      [this.heap[index], this.heap[parent]] = [this.heap[parent]!, this.heap[index]!];
+      index = parent;
+    }
+  }
+
+  private bubbleDown(start: number): void {
+    let index = start;
+    const length = this.heap.length;
+    for (;;) {
+      const left = index * 2 + 1;
+      if (left >= length) return;
+      const right = left + 1;
+      let worst = left;
+      if (right < length && this.worse(this.heap[right]!, this.heap[left]!)) worst = right;
+      if (!this.worse(this.heap[worst]!, this.heap[index]!)) return;
+      [this.heap[index], this.heap[worst]] = [this.heap[worst]!, this.heap[index]!];
+      index = worst;
+    }
+  }
+}
+
+export class FileSessionIndex implements ISessionIndex {
+  declare readonly _serviceBrand: undefined;
+
+  private state: SessionIndexState = 'uninitialized';
+  private generation: number | undefined;
+  private statusReason: string | undefined;
+  private degradedCount = 0;
+  private nextPrepareRetryAt = 0;
+  private lastDegradedKey: string | undefined;
+  private prepareFlight: Promise<SessionIndexStatus> | undefined;
+  private projectFlight: Promise<void> | undefined;
+  private reconcileFlight: Promise<void> | undefined;
+  private readonly shutdown = new AbortController();
+  private readonly activeOperations = new Set<Promise<unknown>>();
+  private disposeFlight: Promise<void> | undefined;
+  private readonly disposables = new DisposableStore();
+  private readonly reconcileTimer = this.disposables.add(new IntervalTimer({ unref: true }));
+  private readonly projector: SessionIndexProjector;
+  private readonly scanCache: SessionScanCache;
+  private primarySnapshot?: Readonly<Record<string, string>>;
+  private primaryRefreshTail: Promise<void> = Promise.resolve();
+  private readonly workspacePersistenceSubscription = this.disposables.add(
+    new MutableDisposable<IDisposable>(),
+  );
+
+  constructor(
+    @IBootstrapService private readonly bootstrap: IBootstrapService,
+    @IFileSystemStorageService private readonly storage: IFileSystemStorageService,
+    @IAtomicDocumentStore private readonly docs: IAtomicDocumentStore,
+    @IQueryStore private readonly queryStore: IQueryStore,
+    @IConfigService private readonly config: IConfigService,
+    @ISessionIndexMirror private readonly mirror: ISessionIndexMirror,
+    @ISessionLockService private readonly sessionLocks: ISessionLockService,
+    @ITelemetryService private readonly telemetry: ITelemetryService,
+    @ILogService private readonly log: ILogService,
+    @ref(IProjectService) private readonly workspaces: LiveRef<IProjectService>,
+    @ref(IProjectPersistence) private readonly workspaceStore: LiveRef<IProjectPersistence>,
+  ) {
+    this.scanCache = new SessionScanCache(storage, docs, bootstrap.scope('sessions'));
+    this.projector = new SessionIndexProjector({
+      storage,
+      docs,
+      queryStore,
+      log,
+      sessionsScope: bootstrap.scope('sessions'),
+      scanCache: this.scanCache,
+      shutdownSignal: this.shutdown.signal,
+      primaryByWorkspace: () => this.primaryByWorkspace(),
+    });
+    const subscribe = (): void => {
+      this.workspacePersistenceSubscription.value = this.workspaceStore.current?.onDidChange(() => {
+        this.primaryRefreshTail = this.primaryRefreshTail.then(
+          () => this.refreshPrimaries(),
+          () => this.refreshPrimaries(),
+        );
+        void this.primaryRefreshTail.catch((error) => {
+          this.log.warn('session index primary refresh failed', { error: String(error) });
+        });
+      });
+    };
+    this.disposables.add(this.workspaceStore.onDidChange(subscribe));
+    subscribe();
+  }
+
+  dispose(): Promise<void> {
+    if (this.disposeFlight === undefined) {
+      this.shutdown.abort(new Error('session index is closed'));
+      this.disposables.dispose();
+      this.disposeFlight = Promise.allSettled([
+        ...this.activeOperations,
+        this.prepareFlight,
+        this.projectFlight,
+        this.reconcileFlight,
+        this.primaryRefreshTail,
+      ]).then(() => undefined);
+    }
+    return this.disposeFlight;
+  }
+
+  private async runWhileOpen<T>(operation: () => Promise<T>): Promise<T> {
+    this.shutdown.signal.throwIfAborted();
+    const pending = operation();
+    this.activeOperations.add(pending);
+    try {
+      return await pending;
+    } finally {
+      this.activeOperations.delete(pending);
+    }
+  }
+
+  private ensureReconcileTimer(): void {
+    if (!this.shutdown.signal.aborted && !this.reconcileTimer.isSet()) {
+      this.reconcileTimer.cancelAndSet(
+        () => void this.runWhileOpen(() => this.tick()),
+        RECONCILE_INTERVAL_MS,
+      );
+    }
+  }
+
+  async prepare(options?: { deadlineMs?: number }): Promise<SessionIndexStatus> {
+    if (this.shutdown.signal.aborted || !this.readModelEnabled()) return this.status();
+    if (this.statusReason === SCHEMA_MISMATCH_REASON) return this.status();
+    this.prepareFlight ??= this.doPrepare().finally(() => {
+      this.prepareFlight = undefined;
+    });
+    if (options?.deadlineMs === undefined) return this.prepareFlight;
+    return (await this.withDeadline(this.prepareFlight, options.deadlineMs)) ?? this.status();
+  }
+
+  status(): SessionIndexStatus {
+    return {
+      state: this.readModelEnabled() ? this.state : 'uninitialized',
+      generation: this.generation,
+      reason: this.statusReason,
+      degradedCount: this.degradedCount,
+    };
+  }
+
+  private async withDeadline<T>(promise: Promise<T>, deadlineMs: number | undefined): Promise<T | undefined> {
+    if (deadlineMs === undefined) return promise;
+    let timer: NodeJS.Timeout | undefined;
+    try {
+      return await Promise.race([
+        promise,
+        new Promise<undefined>((resolve) => {
+          timer = setTimeout(() => resolve(undefined), deadlineMs);
+        }),
+      ]);
+    } finally {
+      if (timer !== undefined) clearTimeout(timer);
+    }
+  }
+
+  private async doPrepare(): Promise<SessionIndexStatus> {
+    if (this.state === 'ready') return this.status();
+    this.state = 'preparing';
+    try {
+      this.primarySnapshot ??= await this.primaryByWorkspace();
+      const manifest = await this.queryStore.getCheckpoint(SESSION_INDEX_MANIFEST);
+      if (manifest !== undefined && (manifest.schemaVersion ?? 0) > SESSION_INDEX_SCHEMA_VERSION) {
+        this.markSchemaMismatch('session index schema is newer than this version');
+        return this.status();
+      }
+      if (manifest === undefined || manifest.schemaVersion !== SESSION_INDEX_SCHEMA_VERSION) {
+        await this.ensureProjection(false);
+      } else {
+        this.generation = manifest.seq;
+        if (!(await this.manifestPrimariesFresh(manifest))) {
+          await this.ensureProjection(false);
+        } else if (!(await this.manifestFresh(manifest))) {
+          try {
+            await this.reconcile(manifest.seq);
+          } catch (error) {
+            if (error instanceof QueryStoreVersionMismatchError) throw error;
+            const published = await this.queryStore
+              .getCheckpoint(SESSION_INDEX_MANIFEST)
+              .catch(() => undefined);
+            if (published === undefined) throw error;
+            this.log.warn('session index startup reconciliation failed; serving the published generation', {
+              error: String(error),
+            });
+          }
+        }
+      }
+      const published = await this.queryStore.getCheckpoint(SESSION_INDEX_MANIFEST);
+      if (published !== undefined && published.schemaVersion === SESSION_INDEX_SCHEMA_VERSION) {
+        this.generation = published.seq;
+        this.markReady();
+      }
+    } catch (error) {
+      if (error instanceof QueryStoreVersionMismatchError) {
+        this.markSchemaMismatch('session index schema is newer than this version', error);
+      } else {
+        this.markDegraded('prepare failed', error);
+      }
+    }
+    return this.status();
+  }
+
+  private async manifestPrimariesFresh(manifest: Checkpoint): Promise<boolean> {
+    return samePrimaryByProject(manifest.workspacePrimaries, await this.primaryByWorkspace());
+  }
+
+  private manifestFresh(manifest: Checkpoint): Promise<boolean> {
+    return this.workspaceSignalsFresh(manifest.workspaceSignals, manifest.workspacePrimaries);
+  }
+
+  private async workspaceSignalsFresh(
+    signals: Record<string, number> | undefined,
+    workspacePrimaries: Readonly<Record<string, string>> | undefined,
+  ): Promise<boolean> {
+    if (signals === undefined) return false;
+    try {
+      const [marks, workspaceIds, primaries] = await Promise.all([
+        listDirtyMarks(this.storage, this.sessionsScope),
+        listProjectIds(this.storage, this.sessionsScope),
+        this.primaryByWorkspace(),
+      ]);
+      if (!samePrimaryByProject(workspacePrimaries, primaries)) return false;
+      if (marks.length > 0) return false;
+      if (workspaceIds.length !== Object.keys(signals).length) return false;
+      const currentSignals = await Promise.all(
+        workspaceIds.map(
+          async (workspaceId) =>
+            [workspaceId, await this.storage.mtime(this.sessionsScope, workspaceId)] as const,
+        ),
+      );
+      return currentSignals.every(
+        ([workspaceId, mtime]) => signals[workspaceId] !== undefined && mtime === signals[workspaceId],
+      );
+    } catch (error) {
+      this.log.warn('session index freshness check failed; treating the index as stale', {
+        error: String(error),
+      });
+      return false;
+    }
+  }
+
+  private ensureProjection(force = false): Promise<void> {
+    if (this.shutdown.signal.aborted) return Promise.resolve();
+    this.projectFlight ??= this.runProjection(force).finally(() => {
+      this.projectFlight = undefined;
+    });
+    return this.projectFlight;
+  }
+
+  private async withProjectionLock<T>(operation: () => Promise<T>): Promise<T> {
+    const deadline = Date.now() + PROJECTION_LOCK_MAX_WAIT_MS;
+    const signal = this.shutdown.signal;
+    let attempt = 0;
+    while (Date.now() <= deadline) {
+      signal.throwIfAborted();
+      try {
+        this.sessionLocks.hold(SESSION_INDEX_PROJECTION_LOCK_ID, { required: true });
+        try {
+          return await operation();
+        } finally {
+          this.sessionLocks.release(SESSION_INDEX_PROJECTION_LOCK_ID);
+        }
+      } catch (error) {
+        if (!isError2(error) || error.code !== SessionErrors.codes.SESSION_OCCUPIED) throw error;
+        const delayMs = PROJECTION_LOCK_BACKOFF_MS[
+          Math.min(attempt++, PROJECTION_LOCK_BACKOFF_MS.length - 1)
+        ]!;
+        await delay(delayMs, undefined, { signal }).catch((error: unknown) => {
+          signal.throwIfAborted();
+          throw error;
+        });
+      }
+    }
+    throw new Error('timed out waiting for the session index projection lock');
+  }
+
+  private async runProjection(force = false): Promise<void> {
+    const startedAt = Date.now();
+    try {
+      const result = await this.withProjectionLock(async () => {
+        const manifest = await this.queryStore.getCheckpoint(SESSION_INDEX_MANIFEST);
+        if (manifest !== undefined && (manifest.schemaVersion ?? 0) > SESSION_INDEX_SCHEMA_VERSION) {
+          throw new QueryStoreVersionMismatchError(manifest.schemaVersion!);
+        }
+        if (
+          !force &&
+          manifest !== undefined &&
+          manifest.schemaVersion === SESSION_INDEX_SCHEMA_VERSION &&
+          (await this.manifestFresh(manifest))
+        ) {
+          return undefined;
+        }
+        this.shutdown.signal.throwIfAborted();
+        const next = (manifest?.seq ?? 0) + 1;
+        return this.projector.project(next);
+      });
+      if (result === undefined) {
+        const published = await this.queryStore.getCheckpoint(SESSION_INDEX_MANIFEST);
+        if (published !== undefined) {
+          this.generation = published.seq;
+          this.markReady();
+        } else {
+          this.markDegraded('published generation lost');
+        }
+        return;
+      }
+      this.generation = result.generation;
+      this.markReady();
+      this.telemetry.track2('session_index_projected', {
+        duration_ms: Date.now() - startedAt,
+        session_count: result.sessions,
+        generation: result.generation,
+      });
+    } catch (error) {
+      if (this.shutdown.signal.aborted && error === this.shutdown.signal.reason) return;
+      if (error instanceof QueryStoreVersionMismatchError) {
+        this.markSchemaMismatch('session index schema is newer than this version', error);
+        return;
+      }
+      const published = await this.queryStore
+        .getCheckpoint(SESSION_INDEX_MANIFEST)
+        .catch(() => undefined);
+      if (published !== undefined && published.schemaVersion === SESSION_INDEX_SCHEMA_VERSION) {
+        this.generation = published.seq;
+        this.markReady();
+        this.log.warn('session index re-projection failed; staying on the previous generation', {
+          generation: published.seq,
+          error: String(error),
+        });
+      } else {
+        this.markDegraded('projection failed', error);
+      }
+    }
+  }
+
+  reconcileNow(): Promise<void> {
+    return this.runWhileOpen(async () => {
+      if (!this.readModelEnabled()) return;
+      const manifest = await this.queryStore.getCheckpoint(SESSION_INDEX_MANIFEST);
+      if (manifest === undefined) return;
+      this.generation = manifest.seq;
+      await this.reconcile(manifest.seq);
+    });
+  }
+
+  private async reconcile(generation: number): Promise<void> {
+    const run = async (): Promise<void> => {
+      if (!this.shutdown.signal.aborted) await this.projector.reconcile(generation);
+    };
+    const flight = this.reconcileFlight?.then(run, run) ?? run();
+    this.reconcileFlight = flight;
+    try {
+      await flight;
+    } finally {
+      if (this.reconcileFlight === flight) this.reconcileFlight = undefined;
+    }
+  }
+
+  async reprojectNow(): Promise<void> {
+    if (this.shutdown.signal.aborted || !this.readModelEnabled()) return;
+    await this.ensureProjection(true);
+  }
+
+  stopReconcileLoop(): void {
+    this.reconcileTimer.cancel();
+  }
+
+  private async tick(): Promise<void> {
+    if (!this.readModelEnabled()) return;
+    if (this.statusReason === SCHEMA_MISMATCH_REASON) return;
+    if (this.state === 'degraded') {
+      void this.prepare();
+      return;
+    }
+    if (this.state !== 'ready') return;
+    try {
+      const manifest = await this.queryStore.getCheckpoint(SESSION_INDEX_MANIFEST);
+      if (manifest === undefined) {
+        this.markDegraded('published generation lost');
+        void this.prepare();
+        return;
+      }
+      if (manifest.schemaVersion !== SESSION_INDEX_SCHEMA_VERSION) {
+        if ((manifest.schemaVersion ?? 0) > SESSION_INDEX_SCHEMA_VERSION) {
+          this.markSchemaMismatch('session index schema is newer than this version');
+        } else {
+          this.markDegraded('session index schema mismatch');
+          void this.prepare();
+        }
+        return;
+      }
+      this.generation = manifest.seq;
+      if (await this.manifestFresh(manifest)) return;
+      if (!(await this.manifestPrimariesFresh(manifest))) {
+        await this.ensureProjection();
+      } else {
+        await this.reconcile(manifest.seq);
+      }
+    } catch (error) {
+      this.log.warn('session index reconciliation failed', { error: String(error) });
+      if (error instanceof QueryStoreVersionMismatchError) {
+        this.markSchemaMismatch('session index schema is newer than this version', error);
+      }
+    }
+  }
+
+  private markReady(): void {
+    if (this.state === 'degraded') {
+      this.log.info('session index read model recovered', { degradedCount: this.degradedCount });
+    }
+    this.state = 'ready';
+    this.statusReason = undefined;
+    this.lastDegradedKey = undefined;
+    this.ensureReconcileTimer();
+    this.mirror.generationPublished();
+  }
+
+  private markSchemaMismatch(reason: string, error?: unknown): void {
+    this.markDegraded(SCHEMA_MISMATCH_REASON, error ?? reason);
+    this.statusReason = SCHEMA_MISMATCH_REASON;
+    this.nextPrepareRetryAt = Number.POSITIVE_INFINITY;
+    this.reconcileTimer.cancel();
+  }
+
+  private markDegraded(reason: string, error?: unknown): void {
+    this.state = 'degraded';
+    this.statusReason = reason;
+    this.degradedCount += 1;
+    this.nextPrepareRetryAt = Date.now() + DEGRADED_RETRY_MS;
+    this.ensureReconcileTimer();
+    const detail =
+      error instanceof Error ? error.message : typeof error === 'string' ? error : undefined;
+    const episodeKey = `${reason}:${detail ?? ''}`;
+    if (episodeKey === this.lastDegradedKey) return;
+    this.lastDegradedKey = episodeKey;
+    this.log.warn('session index read model degraded; serving authoritative reads', {
+      reason,
+      ...(detail !== undefined ? { error: detail } : {}),
+      degradedCount: this.degradedCount,
+    });
+    const properties: SessionIndexDegradedEvent = {
+      reason,
+      degraded_count: this.degradedCount,
+    };
+    if (error !== undefined) {
+      properties.error_type = isError2(error)
+        ? error.code
+        : error instanceof Error
+          ? error.name
+          : 'Unknown';
+    }
+    this.telemetry.track2('session_index_degraded', properties);
+  }
+
+  get(id: string): Promise<SessionSummary | undefined> {
+    return this.runWhileOpen(() =>
+      this.withReadModel(
+        () => this.getFromReadModel(id),
+        () => this.getLegacy(id),
+      ),
+    );
+  }
+
+  listRecent(query: SessionListQuery): Promise<Page<SessionSummary>> {
+    return this.runWhileOpen(() =>
+      this.withReadModel(
+        () => this.listRecentFromReadModel(query),
+        () => this.listLegacy(query),
+      ),
+    );
+  }
+
+  count(query: SessionCountQuery): Promise<number> {
+    return this.runWhileOpen(() =>
+      this.withReadModel(
+        () => this.countFromReadModel(query),
+        () => this.countLegacy(query),
+      ),
+    );
+  }
+
+  remove(id: string): Promise<void> {
+    return this.runWhileOpen(async () => {
+      const indexWriteInProgress = this.projectFlight !== undefined || this.reconcileFlight !== undefined;
+      this.projector.invalidateScan(id);
+      await this.mirror.evict(id);
+      await Promise.allSettled([this.prepareFlight, this.projectFlight, this.reconcileFlight]);
+      await this.withReadModel(
+        (generation) =>
+          indexWriteInProgress
+            ? this.reconcile(generation)
+            : this.queryStore.delete(SESSION_COLLECTION, id),
+        () => Promise.resolve(),
+      );
+      try {
+        await markSessionDirty(this.storage, this.sessionsScope, id);
+      } catch (error) {
+        this.log.warn('session index dirty mark failed', { error: String(error) });
+      }
+    });
+  }
+
+  private async withReadModel<T>(
+    op: (generation: number) => Promise<T>,
+    legacy: () => Promise<T>,
+  ): Promise<T> {
+    if (!this.readModelEnabled()) return legacy();
+    if (this.state === 'uninitialized') {
+      void this.prepare();
+      return legacy();
+    }
+    if (this.state === 'preparing') return legacy();
+    if (this.state === 'degraded') {
+      if (this.statusReason !== SCHEMA_MISMATCH_REASON && Date.now() >= this.nextPrepareRetryAt) {
+        void this.prepare();
+      }
+      return legacy();
+    }
+    let manifest: Checkpoint | undefined;
+    try {
+      manifest = await this.queryStore.getCheckpoint(SESSION_INDEX_MANIFEST);
+    } catch (error) {
+      if (error instanceof QueryStoreVersionMismatchError) {
+        this.markSchemaMismatch('session index schema is newer than this version', error);
+      } else {
+        this.markDegraded('read model read failed', error);
+      }
+      return legacy();
+    }
+    if (manifest === undefined) {
+      this.markDegraded('published generation lost');
+      void this.prepare();
+      return legacy();
+    }
+    if (manifest.schemaVersion !== SESSION_INDEX_SCHEMA_VERSION) {
+      if ((manifest.schemaVersion ?? 0) > SESSION_INDEX_SCHEMA_VERSION) {
+        this.markSchemaMismatch('session index schema is newer than this version');
+      } else {
+        this.markDegraded('session index schema mismatch');
+        void this.prepare();
+      }
+      return legacy();
+    }
+    this.generation = manifest.seq;
+    try {
+      return await op(manifest.seq);
+    } catch (error) {
+      if (error instanceof QueryStoreVersionMismatchError) {
+        this.markSchemaMismatch('session index schema is newer than this version', error);
+      } else {
+        this.markDegraded('read model read failed', error);
+      }
+      return legacy();
+    }
+  }
+
+  private async getFromReadModel(id: string): Promise<SessionSummary | undefined> {
+    const queued = this.mirror.pending().find((summary) => summary.id === id);
+    if (queued !== undefined) return queued;
+    const cached: unknown = await this.queryStore.get(SESSION_COLLECTION, id);
+    if (isSessionSummaryShape(cached)) return normalizeSessionDirs(cached);
+    const summary = await this.getLegacy(id);
+    if (summary !== undefined) this.mirror.record(summary);
+    return summary;
+  }
+
+  private async listRecentFromReadModel(query: SessionListQuery): Promise<Page<SessionSummary>> {
+    if (query.sessionId !== undefined) {
+      return singleSummaryPage(await this.getFromReadModel(query.sessionId), query);
+    }
+
+    const position = await this.resolveCursor(query);
+    if (position === null) return { items: [] };
+    const queued = this.mirror.pending();
+    const queuedIds = new Set(queued.map((summary) => summary.id));
+    const limit = query.limit ?? UNBOUNDED;
+    const filter = this.listFilter(query, position);
+    const target = limit === UNBOUNDED ? UNBOUNDED : limit + 1;
+    const fetchPage = async (fetchLimit: number): Promise<SessionSummary[]> => {
+      const page = await this.queryStore.pageByColumn<SessionSummary>(SESSION_COLLECTION, {
+        column: 'updatedAt',
+        dir: 'desc',
+        filter,
+        limit: fetchLimit,
+      });
+      return page.items.map((item) => normalizeSessionDirs(item));
+    };
+    const raw = await fetchPage(target);
+    const visible = raw.filter((summary) => !queuedIds.has(summary.id));
+    const stored =
+      visible.length === raw.length || raw.length < target || target === UNBOUNDED
+        ? visible
+        : (await fetchPage(target + queuedIds.size)).filter((summary) => !queuedIds.has(summary.id)).slice(0, target);
+    const hasMore = stored.length > limit;
+    const items = hasMore ? stored.slice(0, limit) : stored;
+    return this.mergePending(
+      { items, nextCursor: hasMore ? items.at(-1)!.id : undefined },
+      query,
+      queued,
+      position,
+    );
+  }
+
+  private async countFromReadModel(query: SessionCountQuery): Promise<number> {
+    const queued = this.mirror.pending();
+    const filter: Record<string, unknown> = {};
+    if (query.workspaceIds !== undefined) {
+      filter['workspaceId'] =
+        query.workspaceIds.length === 1
+          ? query.workspaceIds[0]
+          : { $in: [...query.workspaceIds] };
+    }
+    if (query.includeArchived !== true) filter['archived'] = false;
+    if (query.visibility !== undefined) filter['visibility'] = { $visibleTo: query.visibility };
+    if (queued.length > 0) filter['id'] = { $nin: queued.map((summary) => summary.id) };
+    const stored = await this.queryStore.count(SESSION_COLLECTION, filter);
+    const counted = queued.filter(
+      (summary) =>
+        (query.workspaceIds === undefined || query.workspaceIds.includes(summary.workspaceId)) &&
+        (query.includeArchived === true || !summary.archived) &&
+        isVisibleToClient(summary.visibility, query.visibility),
+    );
+    return stored + counted.length;
+  }
+
+  private mergePending(
+    page: Page<SessionSummary>,
+    query: SessionListQuery,
+    queued: readonly SessionSummary[],
+    position: CursorPosition | undefined,
+  ): Page<SessionSummary> {
+    const pending = queued.filter(
+      (summary) =>
+        (query.workspaceIds === undefined || query.workspaceIds.includes(summary.workspaceId)) &&
+        (query.includeArchived === true || !summary.archived) &&
+        isVisibleToClient(summary.visibility, query.visibility) &&
+        summaryMatchesChildOf(summary, query.childOf) &&
+        (position === undefined || matchesCursor(summary, position)),
+    );
+    if (pending.length === 0) return page;
+    const merged = new Map<string, SessionSummary>();
+    for (const summary of pending) merged.set(summary.id, summary);
+    for (const summary of page.items) {
+      if (!merged.has(summary.id)) merged.set(summary.id, summary);
+    }
+    const items = [...merged.values()].toSorted(canonicalOrder);
+    if (query.limit === undefined) return { items };
+    const kept = items.slice(0, query.limit);
+    const hasMore = page.nextCursor !== undefined || items.length > query.limit;
+    return { items: kept, nextCursor: hasMore ? kept.at(-1)!.id : undefined };
+  }
+
+  private async resolveCursor(query: SessionListQuery): Promise<CursorPosition | null | undefined> {
+    const id = query.before ?? query.after;
+    if (id === undefined) return undefined;
+    const queued = this.mirror.pending().find((summary) => summary.id === id);
+    const stored: unknown = queued === undefined ? await this.queryStore.get(SESSION_COLLECTION, id) : undefined;
+    const cursor = queued ?? (isSessionSummaryShape(stored) ? stored : undefined);
+    if (cursor === undefined) return null;
+    return { u: cursor.updatedAt, id, before: query.before !== undefined };
+  }
+
+  private listFilter(query: SessionListQuery, position?: CursorPosition): QueryFilter {
+    const filter: Record<string, unknown> = {};
+    if (query.workspaceIds !== undefined) {
+      filter['workspaceId'] =
+        query.workspaceIds.length === 1
+          ? query.workspaceIds[0]
+          : { $in: [...query.workspaceIds] };
+    }
+    if (query.childOf !== undefined) {
+      filter[`custom.${PARENT_SESSION_ID_KEY}`] = query.childOf;
+      filter[`custom.${CHILD_SESSION_KIND_KEY}`] = CHILD_SESSION_KIND;
+    }
+    if (query.includeArchived !== true) filter['archived'] = false;
+    if (query.visibility !== undefined) filter['visibility'] = { $visibleTo: query.visibility };
+    if (position !== undefined) {
+      const { u, id } = position;
+      filter['$or'] = position.before
+        ? [{ updatedAt: { $lt: u } }, { updatedAt: u, id: { $lt: id } }]
+        : [{ updatedAt: { $gt: u } }, { updatedAt: u, id: { $gt: id } }];
+    }
+    return filter;
+  }
+
+  private get sessionsScope(): string {
+    return this.bootstrap.scope('sessions');
+  }
+
+  private matchesLegacyQuery(summary: SessionSummary, query: SessionListQuery): boolean {
+    return (
+      (query.workspaceIds === undefined || query.workspaceIds.includes(summary.workspaceId)) &&
+      (query.includeArchived === true || !summary.archived) &&
+      isVisibleToClient(summary.visibility, query.visibility) &&
+      summaryMatchesChildOf(summary, query.childOf)
+    );
+  }
+
+  private resolveLegacyCursor(
+    query: SessionListQuery,
+    scan: AuthoritativeScan,
+    pendingById: ReadonlyMap<string, SessionSummary>,
+  ): CursorPosition | null | undefined {
+    const id = query.before ?? query.after;
+    if (id === undefined) return undefined;
+    const cursor = pendingById.get(id) ?? scan.summaries.find((summary) => summary.id === id);
+    if (cursor === undefined || !this.matchesLegacyQuery(cursor, query)) return null;
+    return { u: cursor.updatedAt, id, before: query.before !== undefined };
+  }
+
+  private async listLegacy(query: SessionListQuery): Promise<Page<SessionSummary>> {
+    if (query.sessionId !== undefined) {
+      return singleSummaryPage(await this.getLegacy(query.sessionId), query);
+    }
+
+    const allowedWorkspaces = query.workspaceIds === undefined ? undefined : new Set(query.workspaceIds);
+    const scan = await this.projector.sharedScanForRead((value) => this.authoritativeScanFresh(value));
+    const pendingById = new Map(this.mirror.pending().map((summary) => [summary.id, summary]));
+    const position = this.resolveLegacyCursor(query, scan, pendingById);
+    if (position === null) return { items: [] };
+    const limit = query.limit ?? UNBOUNDED;
+    const top = new SessionTopK(limit === UNBOUNDED ? UNBOUNDED : limit + 1);
+
+    for (const summary of scan.summaries) {
+      if (pendingById.has(summary.id)) continue;
+      if (allowedWorkspaces !== undefined && !allowedWorkspaces.has(summary.workspaceId)) continue;
+      if (query.includeArchived !== true && summary.archived) continue;
+      if (!isVisibleToClient(summary.visibility, query.visibility)) continue;
+      if (!summaryMatchesChildOf(summary, query.childOf)) continue;
+      if (position !== undefined && !matchesCursor(summary, position)) continue;
+      top.offer(summary);
+    }
+
+    const merged = new Map<string, SessionSummary>();
+    for (const summary of top.sorted()) merged.set(summary.id, summary);
+    for (const summary of pendingById.values()) {
+      if (!this.matchesLegacyQuery(summary, query)) continue;
+      if (position !== undefined && !matchesCursor(summary, position)) continue;
+      merged.set(summary.id, summary);
+    }
+
+    const sorted = [...merged.values()].toSorted(canonicalOrder);
+    if (query.limit === undefined) return { items: sorted };
+    const kept = sorted.slice(0, query.limit);
+    return {
+      items: kept,
+      nextCursor: sorted.length > query.limit ? kept.at(-1)!.id : undefined,
+    };
+  }
+
+  private authoritativeScanFresh(scan: AuthoritativeScan): Promise<boolean> {
+    return this.workspaceSignalsFresh(scan.workspaceSignals, scan.primaryByWorkspace);
+  }
+
+  private async refreshPrimaries(): Promise<void> {
+    if (this.shutdown.signal.aborted) return;
+    const next = await this.primaryByWorkspace();
+    const previous = this.primarySnapshot;
+    this.primarySnapshot = next;
+    if (previous !== undefined && samePrimaryByProject(previous, next)) return;
+    if (!this.readModelEnabled() || this.state === 'uninitialized' || this.state === 'preparing') return;
+    await this.ensureProjection();
+  }
+
+  private async primaryByWorkspace(): Promise<Readonly<Record<string, string>>> {
+    const workspaces = this.workspaces.current;
+    if (workspaces === undefined) return {};
+    return Object.fromEntries((await workspaces.list()).map((workspace) => [workspace.id, workspace.root]));
+  }
+
+  private async getLegacy(id: string): Promise<SessionSummary | undefined> {
+    const primaryByWorkspace = await this.primaryByWorkspace();
+    const hinted = await this.workspaceHintFor(id);
+    if (hinted !== undefined) {
+      const summary = await readSessionSummary(
+        this.docs,
+        this.sessionsScope,
+        hinted,
+        id,
+        primaryByWorkspace[hinted],
+      );
+      if (summary !== undefined) return summary;
+    }
+    for (const workspaceId of await listProjectIds(this.storage, this.sessionsScope)) {
+      if (workspaceId === hinted) continue;
+      const summary = await readSessionSummary(
+        this.docs,
+        this.sessionsScope,
+        workspaceId,
+        id,
+        primaryByWorkspace[workspaceId],
+      );
+      if (summary !== undefined) return summary;
+    }
+    return undefined;
+  }
+
+  private sessionIndexHint:
+    | { readonly mtimeMs: number | undefined; readonly byId: ReadonlyMap<string, string> }
+    | undefined;
+
+  private async workspaceHintFor(id: string): Promise<string | undefined> {
+    let mtimeMs: number | undefined;
+    try {
+      mtimeMs = await this.storage.mtime(SESSION_INDEX_SCOPE, SESSION_INDEX_KEY);
+    } catch {
+      return undefined;
+    }
+    const cached = this.sessionIndexHint;
+    if (cached !== undefined && cached.mtimeMs === mtimeMs) return cached.byId.get(id);
+    const byId = new Map<string, string>();
+    if (mtimeMs !== undefined) {
+      let entries;
+      try {
+        entries = await readSessionIndexEntries(this.storage);
+      } catch {
+        return undefined;
+      }
+      for (const entry of entries) {
+        const workspaceId = this.workspaceIdFromSessionDir(entry.sessionDir);
+        if (workspaceId !== undefined) byId.set(entry.sessionId, workspaceId);
+      }
+    }
+    this.sessionIndexHint = { mtimeMs, byId };
+    return byId.get(id);
+  }
+
+  private workspaceIdFromSessionDir(sessionDir: string): string | undefined {
+    const root = this.storage.pathFor(this.sessionsScope, '');
+    if (root === undefined) return undefined;
+    const prefix = `${root.replaceAll('\\', '/').replace(/\/+$/, '')}/`;
+    const normalized = sessionDir.replaceAll('\\', '/');
+    if (!normalized.startsWith(prefix)) return undefined;
+    const rest = normalized.slice(prefix.length);
+    const slash = rest.indexOf('/');
+    if (slash <= 0) return undefined;
+    return rest.slice(0, slash);
+  }
+
+  private async countLegacy(query: SessionCountQuery): Promise<number> {
+    const allowed = query.workspaceIds === undefined ? undefined : new Set(query.workspaceIds);
+    const scan = await this.projector.sharedScanForRead((value) => this.authoritativeScanFresh(value));
+    const pendingById = new Map(this.mirror.pending().map((summary) => [summary.id, summary]));
+    let count = 0;
+
+    for (const summary of scan.summaries) {
+      if (pendingById.has(summary.id)) continue;
+      if (allowed !== undefined && !allowed.has(summary.workspaceId)) continue;
+      if (!isVisibleToClient(summary.visibility, query.visibility)) continue;
+      if (query.includeArchived === true || !summary.archived) count += 1;
+    }
+    for (const summary of pendingById.values()) {
+      if (allowed !== undefined && !allowed.has(summary.workspaceId)) continue;
+      if (!isVisibleToClient(summary.visibility, query.visibility)) continue;
+      if (query.includeArchived === true || !summary.archived) count += 1;
+    }
+    return count;
+  }
+
+  private readModelEnabled(): boolean {
+    return databaseBaseEnabled(this.config);
+  }
+}
+
+function samePrimaryByProject(
+  left: Readonly<Record<string, string>> | undefined,
+  right: Readonly<Record<string, string>>,
+): boolean {
+  if (left === undefined) return false;
+  const leftIds = Object.keys(left);
+  const rightIds = Object.keys(right);
+  return leftIds.length === rightIds.length && leftIds.every((id) => left[id] === right[id]);
+}
+
+registerScopedService(
+  LifecycleScope.App,
+  ISessionIndex,
+  FileSessionIndex,
+  ScopeActivation.OnScopeCreated,
+  'sessionIndex',
+);

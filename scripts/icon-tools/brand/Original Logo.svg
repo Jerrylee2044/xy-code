@@ -1,0 +1,17 @@
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M 38 14 L 82 14 C 94.1503 14 104 23.8497 104 36 L 104 84 C 104 96.1503 94.1503 106 82 106 L 38 106 C 25.8497 106 16 96.1503 16 84 L 16 36 C 16 23.8497 25.8497 14 38 14 Z" fill="#6D5EF5"/>
+<path d="M 38 14 L 82 14 C 94.1503 14 104 23.8497 104 36 L 104 84 C 104 96.1503 94.1503 106 82 106 L 38 106 C 25.8497 106 16 96.1503 16 84 L 16 36 C 16 23.8497 25.8497 14 38 14 Z" fill="url(#paint0_radial)"/>
+<path d="M 37 30 C 37 32.7614 34.7614 35 32 35 C 29.2386 35 27 32.7614 27 30 C 27 27.2386 29.2386 25 32 25 C 34.7614 25 37 27.2386 37 30 Z" fill="white"/>
+<path d="M 51 30 C 51 32.7614 48.7614 35 46 35 C 43.2386 35 41 32.7614 41 30 C 41 27.2386 43.2386 25 46 25 C 48.7614 25 51 27.2386 51 30 Z" fill="white"/>
+<rect x="24" y="42" width="72" height="56" rx="12" fill="#0B1020"/>
+<path d="M 38 60 L 48 70 L 38 80" stroke="white" stroke-width="6" stroke-linecap="round"/>
+<path d="M 55 80 H 71" stroke="#FBBF24" stroke-width="6" stroke-linecap="round"/>
+<path d="M 96 16.5 C 96.9 22.2 97.8 24.2 105.5 26 C 97.8 27.8 96.9 29.8 96 35.5 C 95.1 29.8 94.2 27.8 86.5 26 C 94.2 24.2 95.1 22.2 96 16.5 Z" fill="#F59E0B"/>
+<defs>
+<radialGradient id="paint0_radial" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(60 58) scale(56)">
+<stop stop-color="#5B5BD6"/>
+<stop offset="0.759254" stop-color="#8B5CF6"/>
+<stop offset="1" stop-color="#C084FC"/>
+</radialGradient>
+</defs>
+</svg>

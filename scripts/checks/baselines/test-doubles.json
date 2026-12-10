@@ -1,0 +1,18 @@
+{
+  "desktop-stub-model": {
+    "apps/desktop/e2e/agents-subagents.spec.ts": 2,
+    "apps/desktop/e2e/agents-tasks-todos.spec.ts": 2,
+    "apps/desktop/e2e/bash-background.spec.ts": 2,
+    "apps/desktop/e2e/downloads-and-print.spec.ts": 2,
+    "apps/desktop/tests/main/e2e-stub-model.test.ts": 1
+  },
+  "kimi-service-stub": {
+    "packages/kap-server/test/clientConfigs.test.ts": 1
+  },
+  "model-catalog-stub": {
+    "packages/klient/test/helpers/conformance.ts": 1
+  },
+  "plugin-marketplace-stub": {
+    "packages/kap-server/test/plugins.test.ts": 1
+  }
+}

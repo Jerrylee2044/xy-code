@@ -1,0 +1,58 @@
+{
+  "name": "@moonshot-ai/xy-code-oauth",
+  "version": "0.6.0",
+  "private": true,
+  "description": "Kimi OAuth toolkit for managed XY Code authentication",
+  "license": "MIT",
+  "author": "Moonshot AI",
+  "homepage": "https://github.com/Jerrylee2044/xy-code/tree/main/packages/oauth#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jerrylee2044/xy-code.git",
+    "directory": "packages/oauth"
+  },
+  "bugs": {
+    "url": "https://github.com/Jerrylee2044/xy-code/issues"
+  },
+  "keywords": [
+    "kimi",
+    "oauth",
+    "authentication",
+    "auth",
+    "cli"
+  ],
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*.ts"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./device": {
+      "types": "./src/device.ts",
+      "default": "./src/device.ts"
+    },
+    "./provider-credential": {
+      "types": "./src/provider-credential.ts",
+      "default": "./src/provider-credential.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "proper-lockfile": "^4.1.2",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@moonshot-ai/testkit": "workspace:^",
+    "@types/proper-lockfile": "^4.1.4"
+  }
+}
