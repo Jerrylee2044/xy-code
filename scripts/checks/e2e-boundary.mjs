@@ -17,7 +17,7 @@ const SCENARIO_SUPPORT = ['tests/e2e/support/scenario', 'tests/e2e/support/scena
 const TESTKIT_MODEL = '@moonshot-ai/testkit/model';
 const TESTKIT_FIXTURES = '@moonshot-ai/testkit/fixtures';
 const PLAYWRIGHT = '@playwright/test';
-const KIMI_NAME = /(?:XY_CODE|KIMI)_[A-Z0-9_]+/g;
+const KIMI_NAME = /(?:XY_CODE(?:_[A-Z0-9_]+)?|KIMI_[A-Z0-9_]+)/g;
 const TABLE_RULE = 'exceptions';
 
 const ALLOWED_EVERYWHERE = new Set([

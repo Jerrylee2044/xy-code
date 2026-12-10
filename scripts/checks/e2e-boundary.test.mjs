@@ -480,7 +480,7 @@ await test('formatReport groups findings by rule and says why the rule exists an
   assert.match(report, /✗ e2e-boundary: tests\/e2e uses an entry point a user cannot reach\n {2}tests\/e2e\/surfaces\/desktop\.ts:1 {2}\.evaluate\(/);
   assert.match(report, /✗ e2e-boundary: tests\/e2e skips, retries or waits a fixed time\n {2}tests\/e2e\/surfaces\/desktop\.ts:2 {2}waitForTimeout\(/);
   assert.match(report, /✗ e2e-boundary: a scenario or self-test reads its environment\n {2}tests\/e2e\/scenarios\/files\/read-and-edit\.spec\.ts:2 {2}process\./);
-  assert.match(report, /✗ e2e-boundary: tests\/e2e uses a KIMI_\* name that is not documented for users\n {2}tests\/e2e\/surfaces\/desktop\.ts:3 {2}KIMI_DESKTOP_E2E/);
+  assert.match(report, /✗ e2e-boundary: tests\/e2e uses a KIMI_\* or XY_CODE_\* name that is not documented for users\n {2}tests\/e2e\/surfaces\/desktop\.ts:3 {2}KIMI_DESKTOP_E2E/);
   assert.match(report, /✗ e2e-boundary: scripts\/checks\/e2e-boundary\.json has an invalid or stale entry\n {2}scripts\/checks\/e2e-boundary\.json {2}exception backdoor "\.route\(" in tests\/e2e\/support\/scenario\.ts/);
   assert.equal(report.match(/^ {2}Why: /gm).length, 6);
   assert.equal(report.match(/^ {2}What to do: /gm).length, 6);
